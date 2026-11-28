@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:47:58+08:00
+verdict_note: 苏州V3 命中 SelectDialog.open、companyCancel/index.vue 等，与注销弹窗改用 SelectDialog 一致。
+---
 # 机构注销选择弹窗应使用 SelectDialog
 在企业注销列表中，使用 `SelectCompanyDialog` 会导致空白弹窗；已替换为 `SelectDialog.open`。
 
@@ -17,7 +22,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：dbc2df17-64c5-4d5a-b8ed-a9c2aaee2dce
-
 
 <!-- MEMORY_FIELDS
 {

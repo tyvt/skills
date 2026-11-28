@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:44:58+08:00
+verdict_note: 委托代售E2E的fixtures/entrust-sale-helpers.js存在，测试要求类记忆所涉文件与现状一致。
+---
 - 委托代售 E2E 委托期限日期选择当月单元格，避免面板不稳定
 - E2E 中 textarea 填写方式需调整
 - 楼幢批量删除按钮定位需与行内删除按钮区分

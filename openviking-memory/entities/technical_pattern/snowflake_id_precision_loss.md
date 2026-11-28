@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:52:38+08:00
+verdict_note: 技术模式记忆：19位雪花ID超 2^53 用 Number 丢精度属通用事实；dist portal.js 见 String( 转换，方向吻合，无反证。
+---
 # Snowflake ID precision loss in JS Number
 19-digit database snowflake IDs exceed JavaScript Number.MAX_SAFE_INTEGER (2^53), so converting them with Number() corrupts the trailing digits and breaks backend lookups.
 

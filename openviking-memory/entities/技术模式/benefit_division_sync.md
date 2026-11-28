@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:13:19+08:00
+verdict_note: i淮安H5 benefit/index.vue 源码命中 syncProjectRowFromApi/listComplexCommunitySubdistrictByToken，区划同步描述属实
+---
 # 首页进公共收益未同步区划
 i淮安H5 从首页进入公共收益页因未同步区划导致街道社区为空。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:14:57+08:00
+verdict_note: pubParkingRate/index.vue 存在且含 3 处 align-right，detail.vue 存在，金额右对齐修复属实。
+---
 # 停车费率金额右对齐修复
 苏住房G项目pubParkingRate列表及详情页修复了金额列应右对齐却左对齐的问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:59:40+08:00
+verdict_note: 现状 message/index.vue 用 updateReadFlag 但无 markMessageRead；home/index.vue-231 仍 !=='1'，与记忆所述修复不符
+---
 # 消息已读标记与首页校验不一致
 在B-end物业管理移动应用中，消息详情未调用 updateReadFlag 标记为已读，且首页的未读校验与列表不一致；已通过新的标记和校验调整修复。
 

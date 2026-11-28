@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:41:37+08:00
+verdict_note: 园区物管2.0 fundPanorama 命中 renderFundTrendMixed(51)、label-{show-false}，labelFmtWan 已删除(0)，去 series label 属实。
+---
 # 线柱混图去 series label
 数据沙盘 fundPanorama 等 ECharts 柱+双折线混图应去掉各 series label，仅保留 tooltip 避免顶部数字拥挤。
 

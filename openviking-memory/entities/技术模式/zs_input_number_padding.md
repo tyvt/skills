@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:19:00+08:00
+verdict_note: 惠山二期G zs-input-number.vue 确认 -not(.is-without-controls) 与 15px，112px 已 0 命中，padding 修复属实。
+---
 # zs-input-number 无按钮时保留 padding 并截断文本
 `zs-input-number.vue` 的样式规则在 `:controls=false` (类 `is-without-controls`) 时仍然适用，占据 112px padding 并截断文本。
 

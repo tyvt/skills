@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:14:56+08:00
+verdict_note: sfb 合并验收口径为流程性记忆，zhi2-mobile-shimin 仓存在，先复现后合并+构建验证方法无矛盾证据。
+---
 # 跨 sfb 分支合并验收口径
 苏住房C小程序把原分支近一月修复的 bug 与需求合并到 sfb 分支，要求除 sfb 特殊逻辑外业务逻辑与页面展示保持一致。
 

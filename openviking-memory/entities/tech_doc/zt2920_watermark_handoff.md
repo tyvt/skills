@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:52:26+08:00
+verdict_note: 苏住房C ZsUploader.vue 含 buildUploadPayload、watermark 实存；交接链技术前提与代码一致。
+---
 # ZT2920 C-end H5 Watermark Migration Handoff Chain
 Handoff chain for Zentao 2920 C-end H5 watermark migration in the zhi2-mobile-shimin-h5-zhishu-c-unlimited project, continued on 2026-11-26.
 

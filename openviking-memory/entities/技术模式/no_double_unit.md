@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:43:48+08:00
+verdict_note: 园区物管2.0 命中 hundredFromCount 与 buildOperatingAssetsOption，禁止二次换算单位属实
+---
 # 接口已换算单位数据禁止前端二次换算
 园区物管2.0 大屏/图表页接口或 mock 返回已带单位（百个/万元）的数据时，前端展示层不得再套换算函数，否则数值偏小错位。
 

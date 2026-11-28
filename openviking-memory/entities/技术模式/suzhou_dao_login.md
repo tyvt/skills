@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:23:15+08:00
+verdict_note: 门户 zhi2-web-admin/src/api/security/suzhouDao.js、SuzhouDaoAuthCallback/Success.vue、UnifiedLogin 命中 getQrLoginParam/suzhouDao，扫码登录职责拆分属实。
+---
 # 苏周到扫码登录接口与职责拆分
 门户 UnifiedLogin 接入苏周到实现仅在 zhi2-web-admin 子模块（根 portal 项目无业务源码），Vue 2.7 + Vue Router 3 + Element UI + Vite，axios 经 @/api 封装；login 仅在授权回调页调用。
 

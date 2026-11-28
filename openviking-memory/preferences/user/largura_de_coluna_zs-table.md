@@ -1,7 +1,7 @@
 ---
 audit_status: valid
-last_checked: 2026-11-27T23:41:40+08:00
-verdict_note: zs-table.vue实含queueDistributeAfterColumnsUpdated与scheduleDistributeRemainingWidth，苏州V3代码吻合。
+last_checked: 2026-11-29T02:21:35+08:00
+verdict_note: 苏州V3 zs-table.vue 命中 queueDistributeAfterColumnsUpdated、scheduleDistributeRemainingWidth，列宽修复属实
 ---
 - 避免在 `zs-table` 中出现列宽度闪烁：不要将 `scheduleDistributeRemainingWidth` (rAF + setTimeout 16ms) 的异步逻辑与 `scheduleDomWidthMeasure` (rAF) 重叠。
 - 在 `zs-table.vue` 中添加 `queueDistributeAfterColumnsUpdated`，在 `tableData` 变化后通过 `$nextTick` 执行。

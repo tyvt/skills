@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:00:14+08:00
+verdict_note: 在苏住房C全量 src 中 normalizePageUrl=0、pages_vote/decision=0，记忆核心的旧路径兼容映射函数不存在，描述与现状不符。
+---
 # 业主决策消息点击无响应修复
 苏住房C小程序「我的-消息」点击业主决策消息无响应，已通过旧路径兼容映射修复。
 
@@ -14,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

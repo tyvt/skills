@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:16:11+08:00
+verdict_note: 苏住房G：operatorAuthRangeTable.vue/detailB.vue/utils.js命中，区域编码回显描述属实。
+---
 # zs-region-select 从非左侧树选项回显代码
 在苏住房G中，zs-region-select 的 regionOptions 来源于平台配置的区域树，而非左侧树选中的区域（例如 320505）；当 el-select 找不到匹配标签时，只读回显会显示原始代码。
 
@@ -18,7 +23,6 @@
 - 所属项目：苏住房G
 - 验证证据：extracted source=cursor project=苏住房G
 - 来源会话：99982c86-0783-4c2e-a90e-818364f2c016
-
 
 <!-- MEMORY_FIELDS
 {

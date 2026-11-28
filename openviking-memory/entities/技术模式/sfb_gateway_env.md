@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:17:42+08:00
+verdict_note: 苏住房C 无 VITE_APP_SFB_* 环境变量、无 dispatcher.js；SFB 网关实现在 苏州市区苏服办/宿迁苏服办 等仓，与记忆标注项目不符，无法证实
+---
 # 苏服办网关环境变量只保留需申请4类
 苏住房C 小程序接入江苏省苏服办网关时，env 文件堆了 9 个 VITE_APP_SFB_* 变量，需只保留需申请的 4 类、固定值下沉代码默认。
 

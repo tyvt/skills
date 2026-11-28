@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:53:09+08:00
+verdict_note: 园区公共收益 getters.js/Navbar/AppMain/home 均含 displayNickName，姓名（部门）集中展示属实
+---
 # G 端账号顶栏/首页/水印统一展示「姓名（部门）」
 terminalType 为 G 且具备 deptName 时昵称统一展示「姓名（部门）」，集中到 store getters displayNickName 避免各页手写拼接。
 

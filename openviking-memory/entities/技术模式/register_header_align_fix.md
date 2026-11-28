@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:14:57+08:00
+verdict_note: 苏州市房地产监测V3 register 系列文件含 --register-content-max-width 变量，与对齐方案一致。
+---
 # 注册页主标题与分区标题对齐修复
 苏州市房地产监测V3 项目调整注册页 `RegisterPageHeader` 对齐逻辑，使主标题与分区标题文字左缘一致。
 

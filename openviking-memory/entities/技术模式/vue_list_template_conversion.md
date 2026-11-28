@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:33:32+08:00
+verdict_note: 产品2.0 ListTemplate 256、listMixins 400命中，改造模式存在；记忆自标"其余待补充"，gcht 具体文件未检出但核心事实成立
+---
 # 6个Vue列表页统一改造为ListTemplate+listMixins
 产品2.0 将 6 个列表页改为 `ListTemplate` + `listMixins`（script-only），参考 `xy/index.vue`。
 
@@ -14,7 +19,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

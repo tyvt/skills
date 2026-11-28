@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:20:59+08:00
+verdict_note: 苏州市房地产监测V3 personnelRecord.js updatePersonnel POST /personnelRecord/update，detail.vue 含 isFormDisabled，与统一 update 方案一致。
+---
 # 从业人员仅待提交态可编辑且统一update接口
 苏州市房地产监测V3 中从业人员数据仅待提交态可编辑，编辑接口统一调用 `/company/personnelRecord/update`。
 

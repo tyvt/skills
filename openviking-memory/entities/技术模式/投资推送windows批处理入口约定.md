@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:48:13+08:00
+verdict_note: fund 仅有 run_report.bat、run_push.bat；描述的 run_sync_cache.bat、run_backtest_inception.bat 不存在（实际为 run_sync_stockdb.bat 等），入口清单与现状不符。
+---
 # 投资推送Windows批处理入口约定
 投资推送项目通过 Windows 批处理文件作为日常操作的统一入口，串联对应 Python 脚本完成报告、推送、缓存与回测。
 

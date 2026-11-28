@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:51:40+08:00
+verdict_note: 苏州市房地产监测V3 detail-form.scss 有 FORM_COL_WIDE 注释，detail-template.vue 有 getItemStyle/DetailTemplate，三列布局属实
+---
 # 封闭设施宽列布局异常修复
 苏州市房地产监测V3 中「封闭设施」区块位置字段误设 FORM_COL_WIDE 占两列，与数量字段拼成两列布局，已改回三列排列。
 

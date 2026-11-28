@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:27:31+08:00
+verdict_note: indicator-config__name-cell、zs-table-column--auto-width、indicatorComponents 均命中。
+---
 # 表格列未设 width 触发全局样式强制单行省略
 苏住房G 评价/信用指标表格「指标名称」列因未设 width 被加 auto-width 类，全局样式强制单行省略。
 

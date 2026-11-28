@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:56:36+08:00
+verdict_note: DecisionResult/最近一次决策仅见于 i淮安H5 等仓，所称苏住房C 无对应代码，项目归属与现状不符
+---
 # 决策结果页（common）空白修复
 苏住房C小程序修复 common/DecisionResult.vue「最近一次决策」下方空白过大问题。
 

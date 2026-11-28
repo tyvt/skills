@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:21:08+08:00
+verdict_note: 实机全库核对：涉及文件命中 4/4（ListTemplate.js、index.scss、index.vue、zs-table.vue），代码现状与记忆描述一致。
+---
 # 列表卡片内表格自动撑满高度致多余空白
 园区物管2.0 中 .list-card 容器内 zs-table 自动撑满高度产生多余空白，需取消自动撑满改为按内容收缩。
 
@@ -14,7 +19,6 @@
 - 验证证据：extracted source=cursor project=园区物管2.0
 - 验证：src=园区物管2.0/036.md；涉及文件 zs-table.vue、pubParkingRate/index.vue、index.scss、ListTemplate.js。
 - 所属项目：园区物管2.0；来源会话：a3cdf258-43f5-4adb-9bc0-7f0801f15768；代码基线：none。
-
 
 <!-- MEMORY_FIELDS
 {

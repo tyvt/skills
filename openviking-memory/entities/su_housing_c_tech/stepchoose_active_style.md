@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:13:06+08:00
+verdict_note: rgba(19,84,190,0.08)/checkbox-item 仅命中 szffluzm 打包产物 css，源码 optional/StepChoose.vue 不存在，无法证明有效
+---
 # StepChoose选中背景与间距未匹配设计
 苏住房C 投票/决策页 `StepChoose` 选项卡的选中态样式与间距未匹配设计稿，已在 cursor 会话 dc5fd0f1 修复。
 

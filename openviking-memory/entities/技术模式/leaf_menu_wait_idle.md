@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:24:11+08:00
+verdict_note: waitForLeafPageReady/LEAF_MIN_STAY_MS 真实代码 n=0，仅见归档；该 spec 与 2-0 项目不存在，无法证明。
+---
 # 叶子菜单等待改用网络空闲加最短停留
 E2E 中将固定 waitForTimeout 改为网络空闲加最短停留的辅助函数，兼顾测试速度与稳定。
 ## 问题现象

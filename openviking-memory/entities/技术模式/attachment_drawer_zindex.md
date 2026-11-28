@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:41:42+08:00
+verdict_note: ImageViewer/index.vue命中raiseAboveOverlay与custom-image-viewer-mask，z-index遮挡修复属实。
+---
 # 附件抽屉写死z-index致全局图片预览被遮挡
 园区公共收益项目(zhi2-web-admin)中附件抽屉写死 z-index 致全局 ImageViewer 图片预览被遮挡，已通过新增 raiseAboveOverlay 修复。
 

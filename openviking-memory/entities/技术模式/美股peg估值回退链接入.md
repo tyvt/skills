@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:22:12+08:00
+verdict_note: 实机全库核对：涉及文件命中 1/1（us_index_signal.py），关键符号命中 1/2（is_buy），代码现状与记忆描述一致。
+---
 # 美股PEG估值回退链接入
 美股买入估值使用 Forward PE 缓存与增速多级回退链，并要求 PEG 实际接入 is_buy 判定。
 

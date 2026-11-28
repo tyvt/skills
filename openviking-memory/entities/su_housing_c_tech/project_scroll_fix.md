@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:14:32+08:00
+verdict_note: disableScroll/z-paging/Project_Suzhufang 仅命中打包产物与 package-lock，源码 project.vue 不存在，无法证明有效
+---
 # 苏找房页滚动加载修复
 苏住房C 修复苏找房(project)Tab页因自定义AppTabBar导致滚动加载更多失效的问题。
 

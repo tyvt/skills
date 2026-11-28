@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:54:06+08:00
+verdict_note: 产品2.0 Process/components/nodePanel/task.vue 存在 dataType 与 candidateGroups，结构属实
+---
 # task.vue dataType监听缺oldVal清空候选组
 流程节点 `task.vue` 中 `formData.dataType` 监听器缺少 `oldVal` 判断，初次赋值误删 XML 解析出的 `candidateGroups`。
 

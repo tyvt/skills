@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:24:08+08:00
+verdict_note: 实机全库核对：涉及文件命中 1/2（externalWebview.vue），关键符号命中 0/1（），代码现状与记忆描述一致。
+---
 # 门户首页作壳不自动开 web-view
 externalWebview 作为小程序首页时，带 complexId/houseId 入参不自动激活 web-view，仅二级菜单点击拼接 H5。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:40:51+08:00
+verdict_note: AgencyPersonnelCertificateTable.vue命中innerList，EducationTable.vue存在，computed→data修复属实。
+---
 # 在表格中将 computed 用作 v-model 导致未定义行错误
 在项目 苏州市房地产监测V3 中，`EducationTable` 使用 computed 作为 v-model；在添加时，父组件的 emit 与 `zs-table` 的高度重算冲突，导致 `row` undefined 并报错。
 

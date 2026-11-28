@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:17:53+08:00
+verdict_note: 产品2.0 getItemValueDisplayString/dictFormatter/dictValue/DictTag 在，复杂变更展示修复属实。
+---
 # 产品2.0复杂变更角标与字典显示修复
 产品2.0 项目物业变更详情接入单元格右上角红色三角形变更角标，并修复字典标签匹配导致显示代码的问题。
 

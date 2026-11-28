@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:56:10+08:00
+verdict_note: D-/repository 无 book-summarizer 仓库，--single-turn/--simple-io 与 001.md 均无法证实
+---
 # llama-cli Exit Code 3221225725 Fix
 Newer llama.cpp builds crash with exit code 3221225725 unless interactive mode is disabled.
 
@@ -16,7 +21,6 @@ Newer llama.cpp builds crash with exit code 3221225725 unless interactive mode i
 - 所属项目：book-summarizer
 - 验证证据：extracted source=cursor project=book-summarizer
 - 来源会话：16cfcbd7-f1da-4c37-85fc-9b33c312a150
-
 
 <!-- MEMORY_FIELDS
 {

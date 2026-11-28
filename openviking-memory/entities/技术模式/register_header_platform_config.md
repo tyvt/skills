@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:45:35+08:00
+verdict_note: RegisterPageHeader/index.vue 真实存在，命中 displayPlatformName/resolveServerAssetUrl，顶栏从 platformConfig 读平台名与 LOGO 属实。
+---
 # 注册页顶栏从系统配置读取平台名与LOGO
 RegisterPageHeader/index.vue 通过 mapState 读取 Vuex 的 platformConfig，动态展示平台名与 LOGO。
 

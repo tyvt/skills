@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T20:23:44+08:00
+verdict_note: savedTransactions/513880/518880 全仓源码0命中，index.html 无所述ETF买入流水，记忆描述与现状证据不符
+---
 # index.html ETF买入交易流水
 `index.html` 中 `savedTransactions` 新增的 ETF 买入交易记录。
 

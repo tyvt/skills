@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:15:08+08:00
+verdict_note: 淮安物管：Headline/index.vue与complex/detail.vue命中，收起态tab同步修复属实。
+---
 # Headline 收起占位导致内嵌 Tab 露出修复
 淮安物管详情页 Headline 收起后内嵌 zs-tabs/表格仍露出的 CSS/逻辑修复约定。
 

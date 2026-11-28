@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:21:45+08:00
+verdict_note: zs-path 命中苏住房C产物及苏住房后端 DispatcherController，gateway.do 命中同源项目，网关转发描述成立。
+---
 # 苏服办网关统一转发模式
 苏住房C 按江苏省「苏服办」接入规范改造接口层，后端只上架 2 个统一转发接口，前端统一请求、后端内部转发到真实业务接口。
 ## 背景与目的

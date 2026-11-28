@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:47:45+08:00
+verdict_note: 门户 store/getters.js 与 layout/index.vue 同时命中 isSuperAdmin 与 hideLayoutChrome/shouldHideLayoutChrome，超管保留壳层逻辑属实。
+---
 # 门户新首页隐藏布局壳层并豁免超管
 门户 index-new 等首页对普通用户隐藏 Sidebar/TagsView，但超管保留壳层。
 ## 实现规则

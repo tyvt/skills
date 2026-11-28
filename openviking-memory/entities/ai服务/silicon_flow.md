@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:54:45+08:00
+verdict_note: 硅基流动 OpenAI 兼容端点 api.siliconflow.cn/v1 属稳定外部事实，非幻觉/垃圾/隐私违规。
+---
 # 硅基流动
 Silicon Flow（硅基流动）是提供兼容 OpenAI 接口的大模型 API 服务，可作为 Cursor 的模型后端。
 ## 接入 Cursor 要点

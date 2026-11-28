@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:36:34+08:00
+verdict_note: 命中 ensureLingxiLogin(13) 于 H5 App.vue，登录遮罩防 loading 残留属实。
+---
 # 登录流程前后加遮罩防loading不关
 登录流程前后加全屏遮罩并统一收尾，确保 loading 无论成功失败均会被关闭、不残留。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:24:27+08:00
+verdict_note: VITE_APP_OWNER_ELECT_DETAIL 命中产品2.0/vote/detail.vue-349，VoteQrcodeDialog.vue 存在，二维码环境变量属实
+---
 # 二维码地址拼接应抽为独立环境变量
 废弃 `appURL` 拼接逻辑，新增 `VITE_APP_OWNER_DECISION_DETAIL_URL` 与 `VITE_APP_OWNER_ELECT_DETAIL_URL` 写入环境变量。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 所属项目：G
 - 验证证据：extracted source=cursor project=G
-
 
 <!-- MEMORY_FIELDS
 {

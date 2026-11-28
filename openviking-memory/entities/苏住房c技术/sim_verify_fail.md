@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:39:07+08:00
+verdict_note: 命中 startFacialRecognitionVerify(10)、wechat/verify(5)，模拟器人脸核身 fail 回调结论与代码链路一致。
+---
 # 模拟器实名认证不发wechat/verify
 苏住房C 居民实名认证在开发者工具/模拟器中完全不发出 /security/ctAuth/wechat/verify 请求，根因为人脸核身 fail 回调而非前端代码问题。
 

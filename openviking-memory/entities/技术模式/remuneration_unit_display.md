@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:25:27+08:00
+verdict_note: 淮安物管 实见 remunerationExtractionMethod(3处)与「酬金数额」(3处)，动态单位修复相关字段均在，一致。
+---
 # 酬金数额单位动态显示修复
 淮安物管物业合同详情中酬金提取方式为固定金额（月）时，酬金数额错误显示百分号，已改为动态 unit 修复。
 

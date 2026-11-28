@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T05:01:25+08:00
+verdict_note: 惠山二期H5 实存 VITE_BACK_URL 与 lingxi.js 回跳逻辑，用真实地址留登录态的修复与描述一致。
+---
 # 灵锡绑房回跳须用真实地址留登录态
 惠山二期H5/惠山小程序中绑房回跳因固定 `VITE_BACK_URL` 与真实地址不一致致登录态丢失，修复为使用实际 webview 地址。
 
@@ -25,7 +29,6 @@
 - 验证证据：extracted source=cursor project=惠山二期H5
 - 验证证据：src=惠山二期H5/002.md
 - 来源会话ID：b9f46e5c-31b8-4bcb-a8ee-185ec72988e3；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

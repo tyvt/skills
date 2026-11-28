@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:48:23+08:00
+verdict_note: 门户tests/e2e/portal-home-visual.spec.ts中page.route/route(/api计数均为0，全仓无page.route，记忆所述Playwright路由通配坑与现状不符。
+---
 # Playwright 路由通配符误拦 Vite 模块
 门户 e2e 在 Vite dev 下注册 Playwright page.route mock 时，宽泛 glob 会误拦源码模块请求。
 

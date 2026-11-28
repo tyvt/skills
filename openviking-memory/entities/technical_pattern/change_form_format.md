@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:22:24+08:00
+verdict_note: 实机全库核对：涉及文件命中 9/9（AgencyBasicInfoForm.vue、DeveloperBasicInfoDetail.vue、DeveloperBasicInfoForm.vue、companyBasicInfoShared.js），关键符号命中 5/6（resolveFormChangeTooltip、DeveloperBasicInfoForm、formChangeToolti
+---
 # 变更表单值格式化后相同则隐藏原值角标
 变更编辑页比较变更前/当前值未统一格式化（如 `/`与空白、数字类型、区划取值），语义相同误显红色「原值」角标。
 

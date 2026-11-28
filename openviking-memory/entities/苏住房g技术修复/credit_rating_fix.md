@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:24:52+08:00
+verdict_note: COMPLEX_FIELD_META/companyCreditLevel 命中产品2.0/zs-advanced-query/complexFieldConfig.js-42，征信评级修复属实
+---
 # 物业企业信用等级字段字典键不一致修复（苏住房G）
 苏住房G 项目修复公共查询中物业企业信用等级字段因前后端字典键不匹配而错误显示为输入框的问题。
 

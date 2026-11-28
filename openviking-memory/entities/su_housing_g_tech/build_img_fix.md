@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:15:58+08:00
+verdict_note: 苏住房G：import.vue/detail.vue命中/assets/images路径修正，构建图片资源修复属实。
+---
 # 构建报错图片资源缺失与路径修复
 苏住房G 构建报错因缺少图片资源及 Vite 中 `public` 目录路径写法错误，已补充图片并修正路径修复。
 

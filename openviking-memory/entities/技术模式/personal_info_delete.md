@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T20:52:14+08:00
+verdict_note: iHomePC personalInfo.vue 现无 deletePersonalInfo 方法、无删除按钮（delete=False），与"删除按钮仅清表单"描述不符。
+---
 # 个人基本信息删除仅清空表单未调接口
 个人中心 personalInfo.vue 的删除按钮只重置表单不调用后端删除接口，属逻辑缺陷。
 

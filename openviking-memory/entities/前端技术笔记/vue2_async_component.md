@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:46:25+08:00
+verdict_note: 声称TagsView/index.vue改用defineAsyncComponent，但产品2.0现行仍为() => import(...)（48/49行），defineAsyncComponent缺失，描述与现状不符。
+---
 # Vue2异步组件写法致Vue3渲染Promise文本
 TagsView/index.vue 中子组件使用 Vue2 异步写法，在 Vue3 下被当作函数组件返回 Promise 而渲染为 [object Promise]，需用 defineAsyncComponent 包裹。
 
@@ -18,7 +23,6 @@ TagsView/index.vue 中子组件使用 Vue2 异步写法，在 Vue3 下被当作�
 ## 验证与归属
 - 所属项目：2-0
 - 验证证据：extracted source=cursor project=2-0
-
 
 <!-- MEMORY_FIELDS
 {

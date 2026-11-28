@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:17:00+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/4（company-helpers.js、company-personnel-flow.spec.js、company-record-change.spec.js），代码现状与记忆描述一致。
+---
 # 真实接口 E2E 遇「审核中/在途」数据：管理员驳回后复用续跑
 企业信息变更类真实 UI 全流程 E2E 遇目标企业已「审核中」导致流程卡死时，用管理员账号驳回该数据并续跑优于 skip。
 

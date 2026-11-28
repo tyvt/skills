@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:12:51+08:00
+verdict_note: 园区物管2.0 HouseAssetDialog.vue 命中 assetImageUrls、resolveServerAssetUrl，与记忆多路径拆分一致。
+---
 # attachments 多路径字段拆分处理
 园区物管2.0 资产详情弹窗图片不显示，根因是 attachments 字段为逗号分隔多路径，被整体当单 URL 处理。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:50:25+08:00
+verdict_note: resolvedOrganType(19)/companyCancel(19)/companyOrganContext(21)命中真实代码，机构注销列表用companyType修复存在，描述一致。
+---
 # 机构注销列表应使用 companyType
 注销列表中的“机构类型”搜索条件错误地使用了 organType；后端要求使用 companyType 作为用户筛选条件。
 
@@ -23,7 +28,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：50257d35-25d2-4753-bbb1-55a3c981474e
-
 
 <!-- MEMORY_FIELDS
 {

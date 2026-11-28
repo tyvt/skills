@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:11:13+08:00
+verdict_note: 宿迁存量房：contAllQueryList.vue命中7处，筛选区固定宽换行左溢修复属实。
+---
 # contAllQueryList 筛选操作区固定宽换行左溢
 宿迁存量房 contAllQueryList.vue 新增筛选条件后，固定宽度占位项把操作区挤到下一行；操作区 19% 宽度小于四个按钮总宽，flex-end 布局使按钮向左溢出。移除固定占位并让搜索操作区宽度随内容自适应即可修复。
 

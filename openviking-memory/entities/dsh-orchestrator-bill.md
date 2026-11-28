@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:04:04+08:00
+verdict_note: skills/dsh/langgraph-orchestrator/.sessions目录与scripts/cost_bill.py经ls确认均存在，账单路径指引属实
+---
 # DSH 编排器账单文件
 
 DSH 编排器（langgraph-orchestrator）的账单不在业务仓库里。

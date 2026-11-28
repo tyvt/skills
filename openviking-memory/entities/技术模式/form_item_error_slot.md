@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:13:08+08:00
+verdict_note: form-item-error-slot 在 element-ui.scss-232 命中，index.scss/element-ui.scss/detail-form.scss 均存在，属实。
+---
 # 表单项未预留错误槽位致校验撑高
 苏州市房地产监测V3 中全局 `.el-form-item` 未预留错误槽位，校验绝对定位导致行高跳动，已通过预留 padding-bottom 修复。
 

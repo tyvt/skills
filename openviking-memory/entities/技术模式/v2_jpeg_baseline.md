@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:41:12+08:00
+verdict_note: 苏住房G 命中 index-v2.vue、home-v2-mocks.js、TodoPanel.vue，与像素验收基线描述一致。
+---
 # 首页v2像素验收JPEG基线卡点
 苏住房G首页v2按设计稿做e2e像素对比要求95%相似度，实测仅89.4%，瓶颈在基线本身是JPEG截图而非布局。
 

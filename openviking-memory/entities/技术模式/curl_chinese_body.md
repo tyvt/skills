@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:21:09+08:00
+verdict_note: D-/android-work 下 captured_generate_req.json 与 curl 脚本实际存在，中文报文经验有产物支撑
+---
 # Windows curl 中文报文内联陷阱
 Windows 下将含中文的 JSON body 内联进 curl 命令行会被本地代码页转码，导致服务端回「请求数据格式错误」假象。
 

@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T15:16:32+08:00
+verdict_note: 淮安存量房 agreement/detail.vue 源码命中 moneyCalculation/regulatoryAmount/transferAmount，金额计算修复属实
+---
 # 监管划转金额计算修复
 淮安存量房 zhi2-web-admin 中协议详情页监管划转金额计算的已知缺陷与修复约定。
 
@@ -23,7 +27,6 @@
 - 验证证据：extracted source=cursor project=淮安存量房
 - 验证证据：src=淮安存量房/002.md；提取来源=cursor，项目=淮安存量房
 - 来源会话：c0853ff6-9071-4f61-b126-927718e7cf7e；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

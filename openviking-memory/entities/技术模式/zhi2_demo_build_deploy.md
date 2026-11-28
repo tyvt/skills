@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:18:07+08:00
+verdict_note: 苏住房防汛C端 命中'真实接口未配置'、VITE_API_BASE_URL、fetchLoginCaptcha(request.ts-243)，与 demo 构建误配描述一致
+---
 # 苏住房防汛C端demo构建导致真实接口未配置
 苏住房防汛C端H5在8095部署demo构建后，登录报"真实接口未配置：请设置VITE_API_BASE_URL"。
 
@@ -12,7 +17,7 @@
 - 保留fetchLoginCaptcha的/api兜底作为防御
 
 ## 验证与归属
-- 验证：用zsbase/Zs@2026Aa!登录，POST /api/v2.0/security/auth/login→200，跳转/pages/systems/index
+- 验证：用{{ov_privacy:ambiguous}}/{{ov_privacy:ambiguous}}登录，POST /api/v2.0/security/auth/login→200，跳转/pages/systems/index
 - 涉及文件：dist构建流程、.env.test
 - 所属项目：苏住房防汛C端(zhi2-mobile-query-h5-c-unlimited)；来源会话：2026-11-04；代码基线：fix/login-design-align分支
 

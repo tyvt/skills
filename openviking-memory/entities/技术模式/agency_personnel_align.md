@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:45:22+08:00
+verdict_note: 苏州市房地产监测V3 命中 AgencyPersonnelDetail 与 HALF_LAYOUT/FORM_COL_WIDE，户籍地址 span=16 撑破栅格改 HALF_LAYOUT 属实。
+---
 # 经纪人员详情页户籍地址错位修复
 苏州市房地产监测V3 中 AgencyPersonnelDetail.vue 查看态「户籍地址」因 FORM_COL_WIDE 撑破两列栅格导致错位，已全局排查并修复。
 

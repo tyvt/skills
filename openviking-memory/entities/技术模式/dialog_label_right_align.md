@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:43:40+08:00
+verdict_note: zs-form.vue命中labelPosition及'right'，index.scss命中el-dialog__body与el-form--label-top，标签右对齐实现属实。
+---
 # 弹窗表单标签右对齐控制
 苏州市房地产监测V3 中弹窗表单标签右对齐由 zs-form.vue 与 index.scss 共同控制。
 

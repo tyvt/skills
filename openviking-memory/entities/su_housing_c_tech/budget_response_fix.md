@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:44:03+08:00
+verdict_note: 苏住房C 命中 getAnnualBudgetByComplexId、budgetDataList，与年度预算解析修复一致。
+---
 # 年度预算数据解析为空修复
 苏住房C小程序年度预算页因响应解析错误导致「暂无相关数据」，已修复。
 

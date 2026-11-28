@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:04:08+08:00
+verdict_note: zs-table.vue 与 styles/index.scss 存在（表格组件与样式文件命中），列表高度跟随内容改造目标与现状一致。
+---
 # 列表页表格高度跟随内容修复
 园区物管2.0 列表页表格高度改为跟随内容，去除 .list-card 内多余空白。
 

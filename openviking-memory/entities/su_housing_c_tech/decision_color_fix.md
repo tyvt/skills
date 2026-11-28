@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:18:21+08:00
+verdict_note: 苏住房C 仓 CardCell/DecisionRecord/CardList/DecisionResult 命中；决策选举页颜色名称修复描述属实。
+---
 # 决策与选举页意见颜色及名称显示修复
 苏住房C投票模块决策页意见颜色丢失与选举页名称显示异常已修复，恢复颜色绑定并规避小程序label冲突。
 

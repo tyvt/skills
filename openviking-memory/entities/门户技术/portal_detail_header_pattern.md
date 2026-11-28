@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:22:46+08:00
+verdict_note: PortalDetailFooter/Header/RentalDetailDialog 命中门户/zhi2-web-admin，详情头模式属实
+---
 # 门户 publicPortal 详情弹窗统一 Header/Footer 与标签列宽
 首页开业信息公示等 publicPortal 弹窗抽公共 PortalDetailHeader/Footer，统一标签列宽与间距。
 ## 做法要点

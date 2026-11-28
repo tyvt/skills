@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:37:40+08:00
+verdict_note: 苏住房G feeDeclare2/detail.vue-176 命中 -showSubmit="formMode != 'edit'" 且无 forceShowSubmit，提交按钮修复属实。
+---
 # fee_declare_submit_edit_only
 在 feeDeclare2/detail.vue 中，提交按钮应由 formMode 控制，而不是由旧逻辑控制。
 
@@ -12,7 +17,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
 - 来源会话：9ce5c9a2-4e7d-41cf-bb2c-201ef6f68770
-
 
 <!-- MEMORY_FIELDS
 {

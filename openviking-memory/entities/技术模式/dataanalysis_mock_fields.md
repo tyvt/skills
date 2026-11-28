@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:55:44+08:00
+verdict_note: 苏州市房地产监测V3 dataAnalysis/mock/index.js 实存 heatStockList/industryComplaintTrend/newKpis，数据契约字段名属实。
+---
 # 数智分析看板数据契约在 mock/index.js
 数智分析各看板页数据来自 `mock/index.js` 具名导出，字段名以实际导出为准，照抄任务描述会导致图表空白。
 

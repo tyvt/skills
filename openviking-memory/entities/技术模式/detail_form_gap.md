@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T18:56:36+08:00
+verdict_note: 苏州市房地产监测V3 zs-dialog.vue-816 与 detail-form.scss-178 含 detail-block-gap，24px 间距统一描述与代码一致。
+---
 # 详情表单垂直间距统一为 24px
 原始的 `.el-form-item` 的 `padding-bottom` 加上 `section-form` 的 `row-gap` 导致了异常的间距；将 `--detail-block-gap` 统一为 24px 并清零该项的 padding。
 
@@ -14,7 +18,6 @@
 - 验证证据: src=苏州市房地产监测V3/109.md
 - 涉及文件: styles/detail-form.scss, vite.config.js, styles/index.scss, styles/variables.css, styles/element-ui.scss, presale/entrustSale/detail.vue, zs-dialog/zs-dialog.vue
 - 所属项目: 苏州市房地产监测V3; 会话: 14ac23b1-f562-46c6-80d9-d8e3b7a96870; baseline: none
-
 
 <!-- MEMORY_FIELDS
 {

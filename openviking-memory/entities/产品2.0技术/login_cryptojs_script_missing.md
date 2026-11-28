@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:02:19+08:00
+verdict_note: 产品2.0 index.html 引用 crypto-js.min.js，login/passwordEncrypt 使用 CryptoJS，描述属实
+---
 # 登录CryptoJS未定义脚本缺失
 产品2.0后台登录按钮点击报错 CryptoJS undefined，根因是 index.html 漏引 crypto-js.min.js 的 script 标签。
 

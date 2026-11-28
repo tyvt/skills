@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:46:37+08:00
+verdict_note: 园区V0 命中 submitConTig 与 MfapFinalSharePublicDetail，打印补交明细替代导出 Excel 后漏设标志位致二次提交被拦截的描述属实。
+---
 # 打印补交明细后无法提交业务
 园区V0 中将「导出 Excel」替换为「打印补交明细」后，漏设提交标志位导致二次提交被拦截的缺陷。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区V0
-
 
 <!-- MEMORY_FIELDS
 {

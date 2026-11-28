@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:42:28+08:00
+verdict_note: V3 e2e/presale 下存在 entrust-sale-detail-layout.spec.js、entrust-sale-real-api-flow.spec.js，委托销售 E2E 记忆属实。
+---
 # 委托代售详情页布局优化与 E2E 修复
 苏州市房地产监测V3 中委托代售（entrust sale）详情页重跑验证，主流程跑通并顺带修复 E2E 测试。
 

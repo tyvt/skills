@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:51:56+08:00
+verdict_note: ImageGrid 组件与 maintain-detail 在代码中实存，分包组件移主包描述属实。
+---
 # ImageGrid移至主包公共组件
 泰兴小程序因分包间不能互相引用组件，`maintain-detail` 引用 `pages_owner` 分包的 `ImageGrid` 报错，已将其移至主包。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:20:16+08:00
+verdict_note: 园区物管2.0 src/mixins/form.js 确认 getDetailRequiredParams 与 validateDetailRequiredParams，参数守卫描述属实。
+---
 # form.js getDetail 必需参数守卫钩子
 园区物管2.0 的 form.js（detailMixins 体系）里 getDetail 在路由参数缺失（如 id 为空）时仍发起请求，拼出路径不完整的 detail URL。
 

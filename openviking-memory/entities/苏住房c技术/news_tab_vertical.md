@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:10:22+08:00
+verdict_note: 苏住房C：pages/news/index.vue命中flex-shrink/nowrap，区域tab竖排CSS修复属实。
+---
 # 行业资讯页区域Tab竖排问题
 苏住房C小程序行业资讯页的区域tab因flex子项被压缩且误留word-break导致中文逐字换行竖排。
 

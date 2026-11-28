@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:15:55+08:00
+verdict_note: 产品2.0 workOrder/order/index.vue 含 system/dept/complexTree 与 tree-params，与描述一致。
+---
 # 用于工单的可配置区域树
 region-tree-layout 组件接受可配置的树 URL 和参数，并传递给 regionTree.vue。
 
@@ -18,7 +23,6 @@ region-tree-layout 组件接受可配置的树 URL 和参数，并传递给 regi
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：ca01e574-0616-48a5-8f5a-4a6bbe304b4b
-
 
 <!-- MEMORY_FIELDS
 {

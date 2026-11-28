@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:16:04+08:00
+verdict_note: 苏住房G zhi2-web-admin/src/views/flood/inspection/detail.vue 与 docs/flood/common-errors.md 均命中 resetSummary/patrolPersonNum，修复描述属实。
+---
 # ZenTao Bug 6435
 ZenTao defect 6435: flood inspection detail page default-date, column-freeze and date-column cleanup fix, resolved via DBX transactional write-back on 2026-11-10.
 

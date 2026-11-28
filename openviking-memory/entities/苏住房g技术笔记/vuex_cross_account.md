@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:18:33+08:00
+verdict_note: 苏住房G store/modules/user.js-215/236 两处 dispatch('common/clearAllSearchParams',null,{root-true})，cachedSearchParams/FedLogOut 均在，完全吻合
+---
 # [苏房] Vuex cachedSearchParams 跨账号残留
 物管办账号选部门树节点退出，再用物业账号登录同列表，数据仍按物管办 parentDeptId 过滤，像串号。
 

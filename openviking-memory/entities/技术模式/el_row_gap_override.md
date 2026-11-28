@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:11:20+08:00
+verdict_note: detail-form.scss 实含 row-gap、.el-row、.detail-from-container > .el-form gap 覆盖，属实
+---
 # El Row 覆盖可变 Gap
 细节容器 `.detail-from-container.el-row` 带有 `gap: 0` 的特异性高于 `.detail-from-container { gap: var(--detail-block-gap) }`，取消了 Headline 块之间的间距。
 
@@ -21,7 +26,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：5180d428-0584-4329-9241-d8565c0dbc3e
-
 
 <!-- MEMORY_FIELDS
 {

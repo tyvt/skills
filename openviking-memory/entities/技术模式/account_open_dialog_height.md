@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:51:30+08:00
+verdict_note: 产品2.0的ScopeSelectDialog.vue含dialog-box高度var(--zs-dialog-content-max-height)与flex链，高度优化核心标记属实
+---
 # 业主账户开户弹窗表格高度优化
 产品2.0 项目优化维修资金账户管理业主账户开户弹窗，使表格可视区域占满弹窗可用高度。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:56:57+08:00
+verdict_note: 苏住房G/产品2.0代码命中 isAccountTypeEmpty、accountTypeSelectOptions/AllOptions、sys_account_type_all，originForm判空门控属实。
+---
 # 自动生成禁止编辑字段遇历史空值会死锁须读originForm
 苏住房G项目中用户管理新增「账号类型」自动生成而禁用编辑，但历史数据该字段为空，编辑时字段既禁用又必填导致整张表单无法保存。
 
@@ -22,7 +27,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

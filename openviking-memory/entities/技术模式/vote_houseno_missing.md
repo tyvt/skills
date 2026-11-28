@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:18:48+08:00
+verdict_note: 泰兴G 命中 VoteRangeDialog、houseNo、DecisionRangeTable，与记忆户室号字段补充一致。
+---
 # 业主表决线下录入弹窗未展示户室号
 VoteRangeDialog.vue 线下投票录入仅展示幢号与单元，缺失 houseNo 户室号字段。
 

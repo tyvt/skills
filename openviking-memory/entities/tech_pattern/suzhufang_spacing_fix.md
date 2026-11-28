@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:46:57+08:00
+verdict_note: commonNew/houseCard.vue .house-name 为 text-overflow-ellipsis 单行省略(L319)，与中文房名提前换行修复核心一致（Project_Suzhufang 路径现已变更）。
+---
 # SuzhaoFang list spacing inconsistent and Chinese house name early wrap
 In SuHousingC, `Project_Suzhufang.vue` list container padding differed from new/second-hand house, and `houseCard.vue` Chinese name wrapped early, fixed in cursor session bd5fe3c1.
 

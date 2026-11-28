@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:32:27+08:00
+verdict_note: 产品2.0 businessItemTable.vue-5-7 operationButtons 在 v-for 内、import subTableMixins，循环外残留模板已清除，一致。
+---
 # businessItemTable循环外引用button致Vue警告
 businessItemTable.vue 的 v-for 外残留 {{button.label}} 等模板片段，button 未定义触发 Vue 警告。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:58:42+08:00
+verdict_note: 产品2.0 zs-select-dialog.vue 实存 mixins-[tableComponents] 且 selectable 为 prop，与改用轻量 mixin 的描述一致。
+---
 # zs-select-dialog 混入 table mixin 与 prop selectable 同名冲突
 zs-select-dialog.vue 同时声明函数型 prop `selectable` 又混入含同名 data 的 table mixin，触发 Vue 同名冲突告警且行为互相踩，应改用轻量 tableComponents mixin。
 

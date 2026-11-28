@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:23:31+08:00
+verdict_note: 园区物管2.0 assetPanorama/index.vue 命中 max-height/min-height，与去 min-height 修复一致。
+---
 # 全景大屏页横向滚动条被推离可视区
 园区物管2.0 中全景类大屏页根节点同时用 height 与 min-height 的 calc(100vh-…) 会把横向滚动条推出主内容区可视范围。
 

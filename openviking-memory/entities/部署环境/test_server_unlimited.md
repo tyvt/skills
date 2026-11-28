@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:19:19+08:00
+verdict_note: 实机确认 D-/nginx/conf/env-sites/防汛C端-test.conf、sites-enabled/防汛C端.conf 均存在；账号用 ov_privacy 占位符合规、无明文泄露，部署台账与现状一致。
+---
 # 苏住房防汛C端 H5 测试服
 苏住房防汛C端移动查询 H5 的 test 环境站点，用户（Lead）用于在线查看部署效果。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:02:15+08:00
+verdict_note: 本质为禅道任务执行/交接日志（含测试手机号13812345678、临时截图路径与DB事务），非可复用代码事实，zt_action/assignedTo/resolvedBy 无代码证据。
+---
 # ZenTao Bug 7002
 ZenTao bug 7002 "rescue contact auto-fill" was closed on 2026-11-26 after the rescue work-order and fill pages were fixed to show editable property area, contact, and phone, then verified, pushed, written back, and cleaned up.
 

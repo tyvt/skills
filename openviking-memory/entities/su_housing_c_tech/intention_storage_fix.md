@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:18:24+08:00
+verdict_note: 苏住房C my.vue viewItem（L142-143）仍用 sessionStorage.setItem，记忆称已改为 uni.setStorageSync，与现状证据不符。
+---
 # intention/list 联系方式跳转修复
 苏住房C 小程序 pages_transaction/intention/list 在微信小程序点击「联系方式」报错。
 

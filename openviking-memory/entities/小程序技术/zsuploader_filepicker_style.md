@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:13:52+08:00
+verdict_note: 苏住房C 命中 file-picker__box 与 ZsUploader，与记忆尺寸档位修复一致。
+---
 # ZsUploader 基于 uni-file-picker 显示异常
 苏住房C 小程序 FormManual 图片上传区域因封装 uni-file-picker 尺寸档位未复位导致高度错位。
 

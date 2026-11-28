@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:16:58+08:00
+verdict_note: 门户 publicPortal 目录确认 PortalDialogHost.vue 与 portal_city_banner，Banner SVG 性能描述有对应文件。
+---
 # 门户二级页 Banner SVG 性能风险
 PortalDialogHost 顶部 banner 使用超大内嵌位图 SVG 会拖慢首屏。
 

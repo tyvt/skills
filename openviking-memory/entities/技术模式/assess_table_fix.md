@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:18:40+08:00
+verdict_note: credit/assessment/search.vue 存在，含 minWidth、考评周期、span 渲染，表头修复属实。
+---
 # 综合查询页表格表头修复
 苏住房G 项目 credit/assessment/search.vue 修复了表头省略、表头与数据列错位及考评周期列过宽问题。
 

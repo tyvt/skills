@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T07:21:10+08:00
+verdict_note: 记忆归属产品2.0，但产品2.0 仓内 guaranteeDepositAgreementEnd、loadAgreementById 均 NONE；核心专有符号仅出现在榆林G，detailMixins/propertyAgreement 为跨仓通用名。无法在声明项目证明，按描述与现状不符判无效。
+---
 # 详情页终止按钮跳转带数据新建页
 房屋质量保证金协议终止入口从列表页移到详情页，点终止打开新建页并自动带出源协议数据，需避开 detailMixins add 模式不取数与路由拼错两个坑。
 ## 问题现象

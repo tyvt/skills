@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:15:44+08:00
+verdict_note: 苏州V3 detailMixins.js 命中 moduleName，form.js 命中 validateDetailRequiredParams，QualificationFormSection.vue 用 registerFormConsumerMixin
+---
 # QualificationFormSection 与 detailMixins 修复
 苏州市房地产监测V3 项目修复子组件误调 getDetail() 导致 [getDetail] 缺少接口必需参数问题。
 

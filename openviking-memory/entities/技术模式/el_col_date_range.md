@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:08:57+08:00
+verdict_note: 苏州市房地产监测V3 personnelCertificate/detail.vue 命中 detail-from-container、section-form、section-field 栅格布局，日期对齐方案属实
+---
 # el-col最小宽度撑开日期范围致证书有效期未对齐
 苏州市房地产监测V3 中 personnelCertificate/detail.vue 的 daterange 在 el-row/el-col 下被 Element 默认最小宽度撑出列宽，致证书有效期未对齐。
 

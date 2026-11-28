@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:17:16+08:00
+verdict_note: mapOverview/index.vue-1408 命中 28px minmax(48px,1fr) minmax(88px,auto) 及 nowrap，三列网格修复属实
+---
 # 物业排名表头小屏换行改三列网格
 园区物管2.0 地图概览页物业排名表头在小屏下因两列布局过窄导致名称列竖排换行，改为三列网格修复。
 

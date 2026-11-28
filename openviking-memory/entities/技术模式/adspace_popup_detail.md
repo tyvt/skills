@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:14:57+08:00
+verdict_note: AdvertiseAssetDialog(18)/revenueContractId(322)命中真实代码，惠山二期G空置广告位弹窗不跳过备案详情方案存在，描述一致。
+---
 # 小区台账空置广告位弹窗：不跳过备案详情
 惠山二期G 项目中，统计地图/小区台账点空置广告位无图，因无 revenueContractId 误跳过备案详情的修复套路。
 

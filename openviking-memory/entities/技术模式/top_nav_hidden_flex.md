@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:54:18+08:00
+verdict_note: 门户 Navbar.vue-2/499 含 navbar--no-top-nav、-13/551 含 top-nav-container，无顶部菜单右对齐 flex-end 修复属实。
+---
 # 无顶部菜单时顶部保留右侧操作区
 修正：隐藏顶部水平菜单会导致门户中操作区域向左偏移。
 
@@ -22,7 +27,6 @@
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
 - 来源会话：f0d5550d-7371-4ca0-ba93-0e9506808d82
-
 
 <!-- MEMORY_FIELDS
 {

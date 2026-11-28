@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T08:19:36+08:00
+verdict_note: 记忆称 DecisionResult.vue 仅存 pages_vote、无 pages_owner 副本；实测苏住房C zhi2-mobile-shimin 存在 pages_owner/decision/common/DecisionResult.vue，i淮安H5 亦有多份 pages_owner 副本，描述与现状矛盾。
+---
 # DecisionResult.vue 仅存于 pages_vote 分包
 DecisionResult.vue 共 4 个实例，均位于 pages_vote 分包下的 elect 与 decision 子目录。
 

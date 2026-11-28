@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:49:23+08:00
+verdict_note: 产品2.0 zs-operate-column.vue 命中 operate-column-button-container 且含 flex-start，操作列按钮容器改左对齐属实。
+---
 # 操作列按钮容器左对齐改造
 在产品2.0的zs-operate-column.vue中将按钮容器从居中改为左对齐，单按钮与三按钮场景一致。
 

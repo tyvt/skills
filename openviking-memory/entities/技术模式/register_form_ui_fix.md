@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:19:26+08:00
+verdict_note: register-form.scss 含 section-title-label/input-with-actions，InstitutionRegisterSingleForm 存在，样式修复属实
+---
 # 注册表单GIS与标题样式修复
 苏州市房地产监测V3 中开发企业与经纪机构注册表单的 GIS 对齐、注册地址输入框及标题竖线样式已统一修复。
 

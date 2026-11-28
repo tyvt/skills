@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:53:30+08:00
+verdict_note: decisionCommon/VoteRangeDialog.vue-200 实存 ['maintain','general'].includes(decisionPolicy)，一般表决单页修复属实。
+---
 # 一般表决线下投票弹框误显候选人选举修复
 太仓G 一般表决详情页点击「线下投票录入」时，弹框误走了「候选人选举」两步流程，已修复为单页表单。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:15:24+08:00
+verdict_note: refund/detail.vue 实含 REFUND_NOTICE_VALIDITY/readonly/@focus openRegProjectWithAgreementSelect，属实
+---
 # 定金退款新增提示与监管项目选择
 苏州市房地产监测V3 的定金退款详情页改造已完成，包含进页提示与监管项目弹窗选择。
 

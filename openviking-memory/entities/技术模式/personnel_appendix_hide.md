@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:20:37+08:00
+verdict_note: showAppendixSection 位于 companyManagement 的 AgencyBasicInfoForm/DeveloperBasicInfoForm，toB/personnelRecord 详情存在，隐藏要件区方案属实。
+---
 # 隐藏开发企业从业人员要件上传模块
 苏州市房地产监测V3 已完成修改，开发企业从业人员详情页的「要件上传」模块已隐藏，经纪机构从业人员不受影响。
 

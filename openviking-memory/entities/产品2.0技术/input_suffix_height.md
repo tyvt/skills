@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T12:39:21+08:00
+verdict_note: 产品2.0 element-ui.scss 输入组仍保留 align-items-stretch(L145) 与 align-self-stretch(L160)，与记忆称已移除 stretch、改 center 不符。
+---
 # 输入框后缀高度不一致双根因
 带后缀（如面积后缀 ㎡）的输入框组本地 dev 正常、生产后缀高出一截，根因为错误 flex 拉伸策略与 CSS 加载顺序竞态叠加。
 

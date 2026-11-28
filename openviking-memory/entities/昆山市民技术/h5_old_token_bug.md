@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:15:55+08:00
+verdict_note: 昆山市民 wxLogin.js/loginWithWxCode 在 src 与 dist 命中，代码一致
+---
 # H5复用旧token因登录短路与persist
 昆山市民H5复用旧token导致请求带旧凭证的bug根因与修复记录。
 

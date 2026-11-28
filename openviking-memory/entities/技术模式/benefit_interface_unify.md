@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:18:05+08:00
+verdict_note: i淮安公版 zhi2-mobile-admin-h5-c-unlimited/src/api/benefit.js 存在，同目录 api 用 export function(params)+api.get({params}) 统一格式，属实。
+---
 # benefit.js 接口格式统一
 i淮安H5 的 benefit.js 中 4 个接口已统一为与其他接口一致的格式。
 

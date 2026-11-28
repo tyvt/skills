@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:13:36+08:00
+verdict_note: i-H5 src/App.vue div 选择器修复，涉及文件具体，属提取记录
+---
 # src/App.vue 的 div 选择器小程序不支持
 src/App.vue 全局样式使用 div 标签选择器，小程序端 style 不支持触发警告，移除后仅保留 view。
 

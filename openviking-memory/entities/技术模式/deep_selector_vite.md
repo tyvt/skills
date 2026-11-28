@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:48:44+08:00
+verdict_note: 苏住房G 源码仍有 /deep/ 残留(BatchReplyDialog.vue-285、WorkOrderActionDialog.vue-313)，与全库已无/deep/矛盾
+---
 # deep_selector_vite
 Vue2 私有深度选择器 /deep/ 在 Vite+Dart Sass 下会导致构建硬失败，需全库改写为 :deep()。
 

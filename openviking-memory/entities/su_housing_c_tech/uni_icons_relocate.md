@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:49:12+08:00
+verdict_note: relocate-uni-icons 脚本仅命中归档，苏住房C 真实源码未命中，无法证明分包补丁脚本存在。
+---
 # uni-icons 分包路径修复
 苏住房C 小程序修复 uni-icons 因分包路径解析导致 vendor.js 引用错误的问题，新增构建补丁脚本。
 

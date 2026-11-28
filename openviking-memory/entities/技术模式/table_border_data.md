@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T08:23:48+08:00
+verdict_note: ScopeSelectDialog.vue data() 未含 border-true，模板亦无 -border="border"；出现的 border 均为图例色/CSS，描述的 data.border 修复不在现状。
+---
 # 模板 :border="border" 需要在 data 中定义 border
 在园区物管2.0项目中，在 el-table 中使用 :border="border" 但 data() 中未定义 border 会触发 Vue 运行时警告。
 

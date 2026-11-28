@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:44:08+08:00
+verdict_note: 项目内命中 ContractOperationActions 与 .buttons > div-empty，v-hasPermi 空 flex 子项致间距异常及其兜底修复描述属实。
+---
 # 权限指令包裹按钮留空flex子项致间距异常
 苏州市房地产监测V3 中 `v-hasPermi` 指令包裹按钮且内层 `v-if` 不显示时，留空 flex 子项占位导致按钮间距异常。
 

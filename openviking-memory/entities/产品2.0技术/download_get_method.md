@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:49:36+08:00
+verdict_note: downloadGet(58)/errorReport(27)命中真实代码，产品2.0 GET下载走downloadGet的修复存在，描述与代码一致。
+---
 # GET下载接口须用downloadGet
 产品2.0 物业费账单「下载错误报告」接口是 GET，但页面用固定走 POST 的 this.download() 导致下载失败。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:56:12+08:00
+verdict_note: 无锡市区G src/utils/innerLink.js 含 iframe 池化逻辑，layout/components/iframeToggle/index.vue 实存，持久化方案属实。
+---
 # 切换标签时因 InnerLink 销毁导致的 iframe 重新加载
 避免切换标签页时重新加载的持久化 iframe 视图池方案。
 

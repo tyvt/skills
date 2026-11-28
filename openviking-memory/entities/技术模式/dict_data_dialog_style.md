@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:23:00+08:00
+verdict_note: 苏州V3 index.scss 命中 zs-search-form、justify-content-flex-start，样式对齐修复属实
+---
 # 字典数据弹窗样式错乱修复
 苏州市房地产监测V3 中「字典数据」弹窗（`system/dict/components/DictDataDialog.vue`）搜索条与按钮未对齐，已修复样式。
 

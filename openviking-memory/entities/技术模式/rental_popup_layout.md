@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:48:48+08:00
+verdict_note: 门户 publicPortal 下 PortalDialogHost.vue、UnifiedLogin.vue 存在并含操作指引/卡片布局，四列网格修复有代码支撑。
+---
 # 首页租赁机构弹窗布局修复
 门户首页租赁机构相关弹窗（开业信息公示 → 基本信息）原双列网格布局导致数值竖排，已改为四列网格等修复方案。
 
@@ -20,7 +25,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

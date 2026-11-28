@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:14:47+08:00
+verdict_note: 苏住房G currentProjectId、terminalType、feeDeclare2 在 B 端分页接口中，布尔短路修复属实。
+---
 # B端分页接口 disabled 布尔类型修复
 苏住房G 中 B 端用户分页接口因 `&&` 短路返回字符串而非布尔值，导致 disabled 类型报错，已修复。
 

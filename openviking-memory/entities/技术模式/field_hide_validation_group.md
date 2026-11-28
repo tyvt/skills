@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:47:50+08:00
+verdict_note: 苏住房G property/complex/detail.vue、complexBuildingAuth/detail.vue 命中，字段隐藏成组处理描述与文件一致。
+---
 # 字段级隐藏需与校验/变更对比成组处理
 以「物业管理区域隐藏住宅性质字段」为例，V3 字段隐藏必须编辑表单、必填校验、只读详情、变更对比四处声明同步改，否则出现列表没了详情还在、保存被必填拦住、变更对比凭空多一项。
 
@@ -15,7 +20,6 @@
 - 验证证据：会话 4e58a576，4 个文件同改（property/complex、complexBuildingAuth、complexChange、publicQuery/complex 的 detail.vue），说明「后端字段 propertyProjectType 仍保留，仅前端 UI 隐藏」，列表页无该列故未改
 - 涉及文件：zhi2-web-admin/src/views/property/complex/detail.vue；complexBuildingAuth/detail.vue；complexChange/detail.vue；publicQuery/complex/detail.vue
 - 所属项目：苏住房G；来源会话ID：4e58a576-9c70-464d-9300-446437e74594；代码基线：4fad664
-
 
 <!-- MEMORY_FIELDS
 {

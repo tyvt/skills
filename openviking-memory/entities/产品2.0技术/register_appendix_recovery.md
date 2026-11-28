@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T07:52:52+08:00
+verdict_note: enrichUploadedList在排除skills/的真实业务代码0命中，仅见于skills/记忆归档；记忆核心的要件宽松比对恢复方案无真实代码证据，无法证明有效。
+---
 # 注册步骤返回要件恢复顺序
 注册流程从 Step3/Step4 点「上一步」再前进时，已上传要件列表变空或不再回显。
 

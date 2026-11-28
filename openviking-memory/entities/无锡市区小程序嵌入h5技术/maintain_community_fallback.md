@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:49:41+08:00
+verdict_note: maintain/index.vue 有 resolveCommunityName、getH5Selection，h5Context.js 有 getH5Selection，与 houseId 查 houseList 兜底描述一致。
+---
 # 维修页所属小区名houseId兜底
 maintain/index.vue 所属小区原仅读 URL 参数或 userStore.projectName，嵌 H5 只传 houseId 致小区名空白。
 

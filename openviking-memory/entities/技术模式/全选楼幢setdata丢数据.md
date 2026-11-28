@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:14:56+08:00
+verdict_note: DecisionRangeTable/decisionRangeBuildingSelectMixins/preparatoryRangeTable 在多仓命中；全选楼幢 mixin 描述属实。
+---
 # 业主自治「全选楼幢」：general 的 DecisionRangeTable.setData 只提交当前楼幢会丢全选
 惠山二期G 在 decisionRangeBuildingSelectMixins + zs-select-dialog 的「全选楼幢」能力接入后，各模块 DecisionRangeTable/RangeTable 的 setData 实现必须一致。
 

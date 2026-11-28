@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:13:46+08:00
+verdict_note: 宜兴公共收益仓 pubManagementOrg、zs-search-form、listMixins、detailMixins、pubRegulatoryAccount 全部命中；列表页架构描述属实。
+---
 # 管理主体列表页动态路由与zs-search-form
 `pubManagementOrg/index.vue` 为 Vue 2 列表页主文件，路由由后端菜单动态加载，筛选字段经 `computed.formItems` 与 `data.queryParams` 定义并由 `<zs-search-form>` 渲染。
 

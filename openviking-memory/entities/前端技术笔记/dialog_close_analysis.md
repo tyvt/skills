@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:22:45+08:00
+verdict_note: OpeningBuildingDialog.vue 含 submitForm 与 close，确认关闭逻辑分析属实。
+---
 # 开户楼幢弹窗确认关闭逻辑分析（OpeningBuildingDialog）
 产品2.0 的 zhi2-web-admin 中对 OpeningBuildingDialog.vue「确定」按钮与 close() 关系进行了是否点击后无法关闭的分析。
 

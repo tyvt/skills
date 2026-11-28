@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:18:43+08:00
+verdict_note: 全仓未找到 pages_main/login；i淮安H5 等 pages.json 仍为 pages/login/index，与迁移描述矛盾
+---
 # 页面迁分包后旧路由路径残留导致page not found
 苏住房C登录页从 pages/login 迁到 pages_main/login 后，多处调用点仍跳旧路径，触发 navigateTo:fail page "pages/login/index" is not found。
 

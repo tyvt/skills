@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T12:33:28+08:00
+verdict_note: 记忆称全库搜索「统一社会信用代码校验」无命中、报错来自网关；实机 V3 presale/leaseContract/components/PartyDialog.vue-331 存在 Error('统一社会信用代码校验不通过')，前端有自身文案，描述与现状不符。
+---
 # 苏州市区苏服办承租方统一信用代码校验报错溯源
 苏州市区苏服办项目中「承租方选择统一社会信用代码校验不通过」报错文案的归属与修复说明。
 

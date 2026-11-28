@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:21:59+08:00
+verdict_note: 记忆正文自记2026-11-26检查为invalid：涉及父仓与9个提交SHA，本地无仓库含这些commit，无法实机证明。
+---
 # zhi3-web-admin-h5-g-unlimited
 房地产综合服务平台门户父仓库，包含 zhi2-web-admin 子模块。
 
@@ -21,7 +26,6 @@
 ## 工作流事实
 - 提交顺序：先推子模块，再提交父仓 gitlink 并推送（submodule-commit 固定顺序）。
 - 保留未动他人 stash（#6358、6235），未进入并行 worktree。
-
 
 <!-- MEMORY_FIELDS
 {

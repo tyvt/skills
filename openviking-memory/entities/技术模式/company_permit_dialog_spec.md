@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:16:23+08:00
+verdict_note: 门户 publicPortal/PropertyDetailDialog.vue-274 定义 --portal-form-label-width-168px，portal.scss-147 有 40px 内边距 form-box 规范，与描述一致
+---
 # 使用 zs-dialog 的企业/许可证详情对话框
 门户中的企业和许可证详情对话框遵循 zs-dialog + .form-box，标签在固定宽度列中右对齐。
 

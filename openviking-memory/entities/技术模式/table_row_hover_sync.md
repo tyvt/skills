@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:56:11+08:00
+verdict_note: zs-operate-column.vue-178-182 实存 .hover-row 同步 var(--table-row-hover-background-color)，跨表体悬停色修复在代码中。
+---
 # 表格行悬停色跨表体同步
 zs-table 等表格需统一行悬停背景色，固定列与操作列因独立 DOM 必须同步 hover-row。
 

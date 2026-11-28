@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:15:35+08:00
+verdict_note: 苏州市房地产监测V3 vite.config.js 中确认 getFileProxyTarget 与 VITE_APP_PROXY_ADDRESS，代理复用描述属实。
+---
 # vite文件代理复用接口代理地址
 苏州市房地产监测V3 的 vite.config.js 中 getFileProxyTarget 直接返回 VITE_APP_PROXY_ADDRESS，使开发服务器 /zhi2* 文件代理与接口代理同目标。
 

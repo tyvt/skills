@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:43:17+08:00
+verdict_note: 苏住房G evaluation/indicatorComponents/index.vue 与 element-ui.scss 命中，名称列换行修复描述与文件一致。
+---
 # 信用指标名称列换行修复
 苏住房G(zhi2-web-admin)信用指标库基础/良好/不良信息列表页修复"指标名称"列单行省略问题。
 

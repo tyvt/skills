@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:09:46+08:00
+verdict_note: 苏州V3：ruoyi.js命中buildDetailNavigation 5处，query.id传真实主键修复属实。
+---
 # 经纪机构管理员详情缺失真实主键修复
 苏州市房地产监测V3 项目中，列表点「查看」进入经纪机构管理员详情时未携带真实业务主键，导致详情页误取模块段为 ID。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:15:21+08:00
+verdict_note: 苏州市房地产监测V3 table.js 与 change/index 中 selectable computed/data 冲突修复在，属实。
+---
 # 企业变更备案列表删除入口隐藏修复
 苏州市房地产监测V3 中修复企业变更确认备案列表多选删除入口无法隐藏的问题。
 

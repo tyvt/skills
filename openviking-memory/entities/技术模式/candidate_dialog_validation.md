@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:47:59+08:00
+verdict_note: CandidateDialog.vue命中appointmentStartDate，照片/日期取消必填属实。
+---
 # 取消候选人对话框中照片和日期的必填要求
 在登记场景中移除照片和任命日期的 required 验证的规范。
 
@@ -18,7 +23,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：14cca6c3-1374-4ef4-99d2-752064a64d18
-
 
 <!-- MEMORY_FIELDS
 {

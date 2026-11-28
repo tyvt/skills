@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:52:18+08:00
+verdict_note: 苏住房C authentication.vue 含 icon-checked/icon-nocheck，TypeChoose.vue 存在，图标引用与修复描述属实
+---
 # 业主认证选择圆圈样式缺失修复
 苏住房C 业主认证页面右侧勾选圆圈加载不出来，根因是 icon-checked.svg / icon-nocheck.svg 在重构中被删但页面仍引用。
 

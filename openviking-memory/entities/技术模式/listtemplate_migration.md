@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:20:21+08:00
+verdict_note: 产品2.0 @/mixins/ListTemplate.js、commercialProject、transaction 中 ListTemplate 迁移在，属实。
+---
 # ListTemplate.js 全局替换迁移
 Vue2 向 Vue3 迁移时，用批量脚本将 ListTemplate.js mixin 替换为内联 `<template>` 块。
 ## 背景

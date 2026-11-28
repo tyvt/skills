@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:20:53+08:00
+verdict_note: 苏住房G 确认 getUnitAttrInputProps、validateTemplateTree（monthlyReport.js）与 TemplateTreeTable.vue，月报模板改造属实。
+---
 # 物业管理信息月报表模板配置前端改造（苏住房G）
 苏住房G 项目完成物业管理信息月报表模板配置页的前端改造，调整填报校验与列展示逻辑。
 

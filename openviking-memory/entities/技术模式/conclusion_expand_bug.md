@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:21:21+08:00
+verdict_note: 太仓一网通办H5 ResultStatisticsTab.vue 命中 word-break/conclusion，与换行样式修复一致。
+---
 # 一般表决结果结论展开收起换行失效
 太仓一网通办H5 的一般表决结果「结论说明」展开后长字符串横向撑出容器，因换行样式误置于收起选择器内。
 

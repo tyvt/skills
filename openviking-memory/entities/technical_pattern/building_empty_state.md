@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:41:19+08:00
+verdict_note: buildingTable.vue L14 为纯文本「暂无数据，请先到物业管理区域详情页维护授权的楼幢范围」，文件内无 OverviewEmptyTip/goEmptyFiling，与描述一致。
+---
 # Building Empty State Plain Text
 buildingTable.vue empty data prompt was changed to plain text, removing the OverviewEmptyTip component and jump logic.
 
@@ -20,7 +25,6 @@ buildingTable.vue empty data prompt was changed to plain text, removing the Over
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：b5037f07-6db9-4962-b4ff-c907c3a62fea
-
 
 <!-- MEMORY_FIELDS
 {

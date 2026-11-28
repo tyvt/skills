@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:42:49+08:00
+verdict_note: companyBasicInfoShared.js 有 resolveShareholderListFromDetailPayload(L48)，DeveloperBasicInfoDetail.vue 已 import getCompanyRecordDetail(L113)，与股东列表加载描述一致。
+---
 # 企业基本信息股东列表展示修复
 苏州市房地产监测V3 中企业基本信息详情新增从 `/company/companyRecord/detail` 解析并加载股东列表的能力。
 

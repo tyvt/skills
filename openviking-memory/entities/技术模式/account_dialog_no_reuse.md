@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:18:20+08:00
+verdict_note: 产品2.0 accountSplit/detail.vue-136 使用 account-name-dialog，zs-select-dialog 组件存在，与弹窗复用规则的结构描述一致
+---
 # 账户选择弹窗未复用 zs-select-dialog
 accountNameDialog.vue 使用了自定义的 zs-dialog+zs-table，与 zs-select-dialog 标准不一致。
 
@@ -26,7 +31,6 @@ accountNameDialog.vue 使用了自定义的 zs-dialog+zs-table，与 zs-select-d
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：c7c58078-a865-450f-bba0-bff68effa3c3
-
 
 <!-- MEMORY_FIELDS
 {

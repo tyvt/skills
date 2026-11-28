@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:58:11+08:00
+verdict_note: 园区物管2.0 存在 assetLeaseApply/resourcesLeaseContractFiling 及 getQueryParams，属实
+---
 # 园区物管2.0 Vue methods 重复定义致 pre-commit 失败
 园区物管2.0 中两个 Vue 文件在 `methods` 里重复定义同名方法，触发 `duplicate-attributes/no-duplicate-vue-options` 规则导致提交失败。
 

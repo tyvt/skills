@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:47:31+08:00
+verdict_note: my.vue/list.vue/detail.vue 在苏住房C存在，pages_transaction/intention/list 与 StorageSync 命中。
+---
 # 微信小程序无sessionStorage致intention跳转异常
 微信小程序无 `sessionStorage`，`pages_transaction/intention/list` 复用 `my.vue` 时 `viewItem` 误用浏览器 API 致跳转异常。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:52:39+08:00
+verdict_note: Navbar.vue 未找到 setVisibleNumber/ITEM_WIDTH/120px 常量（grep 无匹配），120px 多源同步改动无法证实。
+---
 # 顶栏菜单宽度多源同步
 苏住房G 顶栏菜单宽度不是单个 CSS 值，.nav-item、.more-menu-trigger、more-menu-dropdown 与 setVisibleNumber 常量必须同步改为 120px。
 ## 问题背景

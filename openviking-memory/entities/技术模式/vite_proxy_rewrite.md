@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:16:41+08:00
+verdict_note: 产品2.0 vite.config.js 含 createProxyConfig、shouldStripApiPrefix(/api 开头)、/v3.0 保留逻辑，rewrite 契约属实。
+---
 # Vite 代理 rewrite 契约：只剥 /api 保留 /v3.0（产品2.0）
 产品2.0 本地 dev 代理 rewrite 只能剥离 /api 前缀、必须保留 /v3.0，经 frontend-proxy 响应头验证实际转发地址。
 

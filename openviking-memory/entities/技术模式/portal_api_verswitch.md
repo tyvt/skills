@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:15:34+08:00
+verdict_note: 门户项目 VITE_APP_PORTAL_BASE_API/VITE_APP_BASE_API 与 production 环境配置在，版本切换描述属实。
+---
 # 门户 API 大版本切换三处同改再 npm run test
 门户 monorepo 切换 API 网关版本号需父仓 env 与 nginx 及子模块 vite 代理三处同改，再打包验证，避免 dev 通而 test/生产打旧网关。
 

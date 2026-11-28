@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:20:13+08:00
+verdict_note: zs-dialog.vue 用 gap-12px 且无 margin-right-24px/padding-left-20px 叠加，dialog-box 改用 gap 的方向属实（现值 12px 非 16px）。
+---
 # dialog-box 左右边距叠加致间距过大
 在苏州市房地产监测V3中，dialog-box 因左右边距叠加导致间距过大，已改用 gap 修复。
 

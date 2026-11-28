@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:39:28+08:00
+verdict_note: 苏住房C publicNotice 编译CSS 含 grid-template-columns/break-all，源码 publicNotice/components 内 grid-template-columns 命中，格布局修复可证
+---
 # 双晒公示页两列网格布局修复
 苏住房C(zhi2-mobile-shimin)小程序中双晒公示页因卡片最小宽度超出容器导致两列布局失效，已通过CSS Grid等方案修复。
 

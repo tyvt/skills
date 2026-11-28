@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:40:56+08:00
+verdict_note: 产品2.0 确认 pubFinanceManage 目录不存在，pubStandardAccountSet/pubVoucherTemplate/pubTradeModel 均存在，分散落点属实。
+---
 # 公共收益财务管理模块分散无聚合页
 在产品2.0的zhi2-web-admin中，公共收益-财务管理功能没有pubFinanceManage聚合页，而是分散在三个独立业务目录。
 

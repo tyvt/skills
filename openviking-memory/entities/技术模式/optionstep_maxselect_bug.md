@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:09:53+08:00
+verdict_note: 太仓一网通办H5 OptionStepChoose.vue与currentGroup.optionNum/minOptionNum命中，分组上限误判修复有代码依据
+---
 # OptionStepChoose 选项表决最多选择项数错误
 太仓一网通办H5 的选项表决页面因 maxSelect 优先级错误，导致 C 端可选出超过分组配置上限的选项数。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=太仓一网通办H5
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:16:28+08:00
+verdict_note: 宜兴公共收益 building/detail.vue 含 clearLandPlot、landPlotCode、@clear 与 beforeSaveHook 调用，修复属实。
+---
 # 楼幢详情清除地块未同步清理ID修复
 宜兴公共收益项目在 `building/detail.vue` 与 `buildingChange/detail.vue` 中新增 `clearLandPlot` 方法，修复删除地块名称后仍提交 `landPlotId`/`landPlotCode` 的问题。
 

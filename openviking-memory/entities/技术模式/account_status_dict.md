@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:24:59+08:00
+verdict_note: ACCOUNT_STATUS、BankAccountTable、accountStatus 命中，benefit_account_status 已移除，与统一字典一致。
+---
 # 银行账户状态字典统一到ACCOUNT_STATUS
 多个页面「银行账户状态」字段因绑定不同字典导致销户编码6无法回显，需统一到银行侧ACCOUNT_STATUS。
 

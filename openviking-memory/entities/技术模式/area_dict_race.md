@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:50:06+08:00
+verdict_note: 园区公共收益/园区物管2.0 命中 syncSubdistrictCommunityFromCodes、initCurrentProject、getSubdistrictNameByCode，字典竞态修复属实。
+---
 # B端默认小区街道/社区反查为空
 园区物管2.0 中 B 端新增页带默认小区进入时，街道、社区字段因字典异步加载竞态与提前 return 而缺失。
 

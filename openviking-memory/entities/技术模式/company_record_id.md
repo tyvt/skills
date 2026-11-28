@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:20:29+08:00
+verdict_note: 园区物管2.0 大量使用 companyRecordId 且 getCompanyRecordId 已 0 命中，与统一 companyRecordId/删除回退方法一致；核心模式属实。
+---
 # 企业关联 ID 统一 companyRecordId
 园区物管2.0 后台涉及物业/开发商/企业关联的字段一律只认 companyRecordId，提交字段名保留 companyId。
 

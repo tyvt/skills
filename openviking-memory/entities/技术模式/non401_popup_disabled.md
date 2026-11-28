@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:45:32+08:00
+verdict_note: 园区物管2.0 request.js 响应拦截器 401 走 showAuthDialog(L132)、其余错误分支仅 Promise.reject 无 MessageBox，与「非401弹窗暂禁用、仅留401」描述一致。
+---
 # 非401接口异常全局弹窗暂禁用
 园区物管2.0 的 axios 响应拦截器中注释业务码非200与请求失败的 MessageBox 弹窗，仅保留401登录过期提示。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:21:11+08:00
+verdict_note: 惠山物管V1.conf listen 8100、root 该仓 dist、proxy_pass 180.101.184.99-8280 + proxy_ssl_verify off，与描述一致。
+---
 # 惠山物管V1 本地 nginx 部署
 惠山物管V1 前端在本机 nginx 上的自建部署站点，服务 localhost:8100。
 

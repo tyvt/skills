@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:43:18+08:00
+verdict_note: bProjectDialog.vue含generation/dataLoading/dialogVisible，layout/index.vue含currentProjectId/syncProjectDialogVisibility，修复标记齐全
+---
 # 物业管理区域弹窗2秒自动进入修复
 园区公共收益项目物业管理区域选择弹窗（bProjectDialog.vue）2秒自动进入失效问题已修复。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
-
 
 <!-- MEMORY_FIELDS
 {

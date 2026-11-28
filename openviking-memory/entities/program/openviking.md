@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:16:07+08:00
+verdict_note: 元信息记忆：OpenViking服务及D-/repository/OpenViking仓真实存在，start-server.bat/ov.conf架构描述与现状一致。
+---
 # OpenViking Memory Server
 OpenViking 是 agent 本地部署的记忆与向量数据库服务，嵌入依赖 Ollama。
 

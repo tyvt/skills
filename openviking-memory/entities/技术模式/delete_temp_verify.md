@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:23:21+08:00
+verdict_note: 描述的多仓工作区路径校验+git status 验证流程与 AGENTS.md'过程产物清零'规则及扬州存量房仓结构一致，属有效流程经验
+---
 # 删除临时目录可验证工作流
 任务收尾删除分析禅道需求所建临时目录时，需先核对绝对路径与文件数，删后用 Test-Path 与 git status 证明未误伤仓库。
 

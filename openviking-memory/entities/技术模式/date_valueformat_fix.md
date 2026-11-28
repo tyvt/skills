@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:45:53+08:00
+verdict_note: 昆山G 源码 increment/useFund/insuranceApply/detail.vue 存在，value-format 命中，日期值格式修复属实。
+---
 # el-date-picker 非Date对象导致 getHours 报错
 昆山G 多个详情页用 Element UI el-date-picker 时，因 value-format 写错与接口时间格式不匹配，点日历格触发 modifyDate 内 TypeError: date.getHours is not a function。
 

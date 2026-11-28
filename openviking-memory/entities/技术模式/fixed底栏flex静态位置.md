@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:55:17+08:00
+verdict_note: 园区物管2.0 login.vue 存在 login--form-only 与 align-items-flex-end，描述属实
+---
 # fixed底栏被flex静态位置摆偏
 position:fixed 底栏在兄弟节点使用 align-items:flex-end 的 flex 布局下会按静态位置摆放，导致整块底栏偏到一侧、文字不居中。
 

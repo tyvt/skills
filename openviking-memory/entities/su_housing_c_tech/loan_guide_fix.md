@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:51:38+08:00
+verdict_note: 苏住房C 源码命中 houseLoanGuide/index 与 appAnalytics，去掉 link/to 改手动跳转并埋点的修复属实。
+---
 # 房贷指南页点击跳转被埋点中断修复
 苏住房C 小程序 `houseLoanGuide/index.vue` 因同时用 `link`+`:to` 与 `@click` 埋点，埋点报错时页面无法跳转，已修复。
 

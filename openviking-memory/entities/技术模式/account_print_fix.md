@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:18:16+08:00
+verdict_note: pubRegulatoryAccount/detail.vue 存在，showPrint 与 bizState 命中，打印按钮条件修复属实。
+---
 # 开户申请详情打印按钮修复（苏住房G）
 苏住房G 项目修复开户申请详情页在「待提交」状态错误显示打印按钮的问题。
 

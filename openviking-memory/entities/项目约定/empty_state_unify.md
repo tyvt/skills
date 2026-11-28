@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T03:43:34+08:00
+verdict_note: 苏住房C 命中 baseCard.vue、ZsEmpty.vue，与跨分支合并逐文件取舍描述一致。
+---
 # 同源副本空状态统一规范
 苏住房C 同类详情页空状态统一为缺省图加「暂无数据」，以主字段判据加 v-else ZsEmpty 实现。
 ## 统一方案
@@ -11,7 +15,6 @@
 ## 验证与归属
 - 涉及文件：community/info/index.vue、subdistrict/info/index.vue、committee/info/index.vue、ZsEmpty.vue
 - 所属项目：苏住房C；来源会话 6999b799；代码基线 0cea241
-
 
 <!-- MEMORY_FIELDS
 {

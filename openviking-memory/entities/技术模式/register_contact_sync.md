@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:19:15+08:00
+verdict_note: 苏州市房地产监测V3 命中'请输入联系人'、register-helpers.js-566 fillStep1，与联系人字段同步测试辅助函数描述一致
+---
 # 联系人字段替代次企业名需同步测试辅助函数
 苏州市房地产监测V3 注册流程因办公信息区新增「联系人」字段，需同步修改 register-helpers.js 的 fillStep1 定位与新增校验测试。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:02:18+08:00
+verdict_note: 苏住房G Navbar.vue 实存 scrollWidth/requestAnimationFrame 测宽滚动方案，标题溢出滚动描述属实。
+---
 # 导航栏系统标题溢出滚动
 苏住房G Navbar 系统标题固定宽展示不全时，需用隐藏探针测宽 + 位移滚动实现完整露出。
 

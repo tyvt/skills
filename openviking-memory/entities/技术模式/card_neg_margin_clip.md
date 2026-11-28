@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:53:07+08:00
+verdict_note: 门户 index-new.vue 及各 home 卡片组件(HomeQuickLinks/HomeNoticeList)实存，home-card-body 用 overflow 布局；负 margin 已去除，与修复描述一致（具体 SCSS 变量被重构）。
+---
 # 首页卡片负上边距与溢出隐藏裁切
 门户首页 index-new 卡片因 .card-body 设负 margin-top 且容器 overflow:hidden，导致顶部图标与文字被裁切。
 

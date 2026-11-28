@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:49:49+08:00
+verdict_note: administrativeArea、ECONOMIC_INSTITUTIONS_REGION、normalizeCompanyBasicForm 均在代码中实存，接口字段适配属实。
+---
 # 经纪机构接口 administrativeArea 字段适配
 苏州市房地产监测V3 完成经纪机构 getOwnCompany 接口返回 administrativeArea 替代 provinceCityArea 的前端适配。
 

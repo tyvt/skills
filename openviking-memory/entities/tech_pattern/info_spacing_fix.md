@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:18:28+08:00
+verdict_note: project/info/index.vue 仍含 mt-20(1)/20rpx(2)，无 module-gap/10px，描述与现状不符。
+---
 # Info page module spacing 20rpx not unified to 10px
 In SuHousingC mobile, several info pages used 20rpx module spacing inconsistent with baseCard's 10px rule, fixed in cursor session a98e9087.
 

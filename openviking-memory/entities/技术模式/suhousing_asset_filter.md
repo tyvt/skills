@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:51:54+08:00
+verdict_note: 苏住房G存在 benefit/housePart/index.vue，forPart、pubHouse、经营用房命中，资产过滤修复属实。
+---
 # 资产部位弹窗过滤修复（苏住房G）
 苏住房G 项目资产部位新增时选择资产弹窗带出未备案经营用房的修复记录。
 

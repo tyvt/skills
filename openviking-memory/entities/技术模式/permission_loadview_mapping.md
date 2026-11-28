@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:15:22+08:00
+verdict_note: permission.js-131 loadView、main.js-28 import.meta.glob、houseInstructionExt 均命中，兼容映射属实。
+---
 # permission loadView 组件路径兼容映射
 产品2.0 中 zhi2-web-admin 后端下发的动态路由 `component` 字符串（如 `property/houseInstructionExt/index`）在前端 `src/views` 下找不到同名页面（目录已改名/迁移），`loadView` 经 `import.meta.glob` 映射失败并打印 `loadView 未找到组件`。
 

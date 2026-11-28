@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:58:55+08:00
+verdict_note: 门户 login.vue 命中 showPasswordLogin 计算属性，配合 import.meta.env.DEV 判断，开发放开登录 Tab 属实。
+---
 # 开发环境放开账号密码登录 Tab
 门户本地 npm run dev 需直接看到「账号密码登录」Tab 时，在 showPasswordLogin 中增加 import.meta.env.DEV 判断。
 

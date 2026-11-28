@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:51:42+08:00
+verdict_note: 小程序 wygl-wxxcx-dev-slh 存在 pages/face/verify.vue、externalWebview.vue，切换流程路径命中。
+---
 # 个人中心切换房屋走添加房屋流程
 handleHouseSwitch 改为调用 navigateToAddHouse()，让切换房屋走添加房屋重新选房流程。
 

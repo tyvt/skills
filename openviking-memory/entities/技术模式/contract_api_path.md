@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:11:57+08:00
+verdict_note: contractRequest.js 实含 getFlowViewer/isApprovalAuth 走 /flowable/task/flowViewer，属实
+---
 # 合同审批接口路径须为 flowable/task
 苏州市房地产监测V3 的 contractRequest.js 将合同审批接口路径由 /flowable/definition 改为 /flowable/task 以匹配路由。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:43:32+08:00
+verdict_note: 产品2.0全库无040100与registerBusCode，companyRegister.js不在该产品，描述的具体修复标记缺失
+---
 # 企业注册审核按钮显示修复
 产品2.0 的企业注册审核按钮因业务编码缺失而不显示的问题已修复。
 

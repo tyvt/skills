@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:52:25+08:00
+verdict_note: repair/detail.vue-120 实存 satisfaction-popup 类与 uni-popup__wrapper 收窄样式，修复描述属实。
+---
 # 页面级裸选 uni-popup wrapper 污染全页弹层
 报事报修详情页裸选 `:deep(.uni-popup__wrapper){height:100%}` 命中全页所有弹层，居中弹窗被撑满贴顶。
 ## 现象

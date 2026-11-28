@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:37:10+08:00
+verdict_note: 昆山市民 balancePublicity、echarts-uniapp、notMerge 均命中，柱状图复用修复可证
+---
 # 经营性收支公示柱状图 echarts 复用 Bug
 昆山市民小程序经营性收支公示页因误用 encode 且无 dataset、重复 init 导致图表错乱与重影。
 

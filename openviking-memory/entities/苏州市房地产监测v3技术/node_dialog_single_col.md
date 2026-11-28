@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:41:31+08:00
+verdict_note: NodeDetailsDialog.vue el-row(L5)在 zs-form(L6)外层、el-col -span=24(L12)为直接子节点，PaymentBuildingDialog.vue 存在，一行一列结构与描述一致。
+---
 # 节点明细弹窗一行一列修复
 苏州市房地产监测V3 项目修复节点明细弹窗字段未单列排布、仍显示多列的问题。
 

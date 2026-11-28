@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:43:17+08:00
+verdict_note: 部门接口重写声称产品2.0，但产品2.0 无 portalApiRewrite.js、/portal/dept/list 0命中；该文件在门户仓，项目归属与现状不符
+---
 # 部门管理页旧接口重写修复
 产品2.0 中部门管理页展开子部门时仍请求旧接口 `system/dept/list`，原因是懒加载路径缺少前导 `/`，`portalApiRewrite` 无法匹配重写规则。
 

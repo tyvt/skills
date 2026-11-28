@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:41:24+08:00
+verdict_note: 苏州V3 命中 buildSurveyChangeAddPayload(2处)与 surveyChangeConstants.js，接口 enterpriseId 必传描述属实
+---
 # 预售变更新增接口企业信息改为必传
 /presale/surveyChange/add 的 enterpriseId、enterpriseName 需必传，surveyChangeConstants.js 中 buildSurveyChangeAddPayload 改为始终包含企业信息。
 

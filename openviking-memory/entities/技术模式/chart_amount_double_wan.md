@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:00:13+08:00
+verdict_note: 园区物管2.0 dataHelpers.js-93 parseCategoryAmount 已改用 toChartWanAmount(-100)，yMax=Math.ceil(maxVal*1.12)(-102)，与描述一致
+---
 # 资金全景分类图金额二次÷10000导致柱形不显示
 园区物管2.0 资金全景页分类金额图因 parseCategoryAmount 对已是万元的接口数据再次 ÷10000，金额被缩小一万倍，柱形几乎不可见。
 

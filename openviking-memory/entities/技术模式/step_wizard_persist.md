@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:59:08+08:00
+verdict_note: 泰兴小程序 record/add.vue 含 uni.setStorageSync，三步向导主链路属实（editStep 等细项未逐字命中）
+---
 # 添加巡检记录三步向导且数据不丢
 `add.vue` 实现选程序、管步骤、填信息三步向导，动态切换字段且步骤间数据不丢。
 ## 实现逻辑

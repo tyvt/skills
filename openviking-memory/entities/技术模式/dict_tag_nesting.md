@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:58:56+08:00
+verdict_note: 产品2.0 detail-template.vue 实存 dict-tag 组件引用，值容器嵌套问题的修复对象在代码中。
+---
 # dict-tag 块级根节点嵌套 span 布局错乱
 园区物管2.0 中 dict-tag 组件根节点是块级 div，套进 span 值容器会被浏览器拆标签重排 DOM 导致布局错乱，需改用 div 容器等修复。
 

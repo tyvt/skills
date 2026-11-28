@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:03:57+08:00
+verdict_note: collectionDialog.vue 命中 queryOrderStatus、createFromBill、payExpireTime、spOrder，收款码支付描述属实。
+---
 # spfeebill_collection_pay_qr
 产品2.0 中 `collectionDialog.vue` 接入支付信息接口并完成二维码生成流程。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

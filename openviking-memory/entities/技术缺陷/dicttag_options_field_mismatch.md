@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:24:35+08:00
+verdict_note: 项目 bugfix 无对应仓库；hasDefaultOptions/isDefaultOptions/isEnableOptions/contentInfo2 全库代码0命中（仅记忆档案有），无法证实。
+---
 # DictTag选项字段名不匹配致options为undefined
 在 `detail.vue` 的 `contentInfo2` 中误用 `hasDefaultOptions` / `hasEnableOptions`，实际应为 `isDefaultOptions` / `isEnableOptions`，导致传给 `dict-tag` 的 `options` 为 undefined 而报错。
 

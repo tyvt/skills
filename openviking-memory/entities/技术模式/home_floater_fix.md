@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:04:13+08:00
+verdict_note: 苏住房C 源码无 HomeRobotFloater.vue、无 home_robot_floater_pos 缓存键；仅 Home_Suzhufang.vue 引用 jqr_2.png，拖拽图比修复无法证实
+---
 # HomeRobotFloater 拖拽与图比修复
 苏住房C 移动端 HomeRobotFloater 组件因固定方框铺满导致竖图变形且缺少拖动逻辑，已改为按图比容器并用 touch 更新位置。
 

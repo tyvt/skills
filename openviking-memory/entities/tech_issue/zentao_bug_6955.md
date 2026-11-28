@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:22:47+08:00
+verdict_note: 苏住房防汛C端 index.vue 有 loadRegions()（48/118行），苏住房G RepairPanel.vue 存在，bug6955 交接事实与代码一致。
+---
 # Zentao Bug 6955 Home Data Not Displaying
 Zentao bug 6955 "API returns data but it does not display; broke after removing mock data" concerns the Suzhou Housing flood-control C-end mobile H5 home page (http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6955).
 

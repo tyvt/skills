@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:57:54+08:00
+verdict_note: 苏住房G feeDeclare2/index.vue 含 multiDeleteButton、ListOperationButtonContainer，批量删除按钮修复实存。
+---
 # 物业费简易申报批量删除按钮缺失修复
 苏住房G 项目物业费简易申报（feeDeclare2）列表页因自定义 operationButtons 覆盖 mixin 默认批量删除按钮，导致「批量删除」按钮缺失，已补充。
 

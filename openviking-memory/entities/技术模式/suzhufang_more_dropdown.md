@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:53:40+08:00
+verdict_note: 苏住房G Navbar.vue 存在 width-max-content 宽度策略，与更多功能下拉宽度修复一致
+---
 # 苏住房G 顶栏更多功能下拉宽度修复
 苏住房G 项目修复顶栏「更多功能」下拉菜单在窄父级下中文逐字竖排、显示不全的问题。
 ## 问题根因

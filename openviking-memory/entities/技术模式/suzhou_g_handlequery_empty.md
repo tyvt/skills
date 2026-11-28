@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:16:12+08:00
+verdict_note: companyProjectStats/index.vue 存在，handleQuery 与 getDetails 命中，空实现修复属实。
+---
 # 苏住房G统计页handleQuery空实现导致搜索无请求
 G端后台统计页（如companyProjectStats、feeStandardStats）点搜索完全不发请求，根因是复刻模板时handleQuery写成空方法体。
 
@@ -23,7 +28,6 @@ G端后台统计页（如companyProjectStats、feeStandardStats）点搜索完�
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

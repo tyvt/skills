@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:19:22+08:00
+verdict_note: 苏住房C chitchat.vue 命中 auto-robot.png，ZsImage 组件与 pages/message 结构在，机器人头像改 ZsImage 修复属实。
+---
 # 微聊机器人头像加载失败修复
 苏住房C `pages_main/message/index` 中机器人客服头像因使用原生 image 标签致路径错误空白，已改为 ZsImage 组件修复。
 

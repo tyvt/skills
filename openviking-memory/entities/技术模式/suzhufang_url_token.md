@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:14:57+08:00
+verdict_note: 苏住房防汛C端 src/utils/request.ts 与 App.vue 中确认 peekUrlToken/stripUrlToken/validateAndLoadUser，URL token 登录描述属实。
+---
 # 苏住房防汛C端H5_URL token自动登录
 苏住房防汛C端移动查询H5（uni-app H5）通过URL拼接token实现外链免密自动登录。
 

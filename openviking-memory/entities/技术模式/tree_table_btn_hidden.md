@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:50:49+08:00
+verdict_note: tool/print/index.vue与fjflpz/index.vue含table-container/busCode，布局溢出修复结构属实
+---
 # 左树右列表页新增按钮被溢出挤出
 苏住房G项目打印配置等「左菜单树(200px)+右列表」布局页表格正常但右上角「新增」「删除」按钮看不到，根因为布局溢出。
 

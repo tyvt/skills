@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:16:13+08:00
+verdict_note: 苏州V3 permitCancel/index.vue primaryKey=presalePermitCancelId，permitConstants.js 有 PERMIT_APPENDIX_BUS_CODE，一致
+---
 # 预售注销列表硬编码路径致跳转错位
 苏州市房地产监测V3 中 `permitCancel/index.vue` 硬编码模块路径致跳至预售许可申请详情，改为基于 meta 推导本模块路径。
 

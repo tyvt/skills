@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:47:36+08:00
+verdict_note: 产品2.0无api/pricehouse/recordPriceHouse.js；其他仓同名文件仅见delRecordPriceHouse，全仓无priceRecordIds，记忆所述请求体修复无法证实。
+---
 # recordPriceHouse 删除接口参数修复
 删除接口 /presale/recordPriceHouse/delete 请求体缺少 priceRecordIds 参数名，已修复。
 

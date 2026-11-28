@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:19:13+08:00
+verdict_note: 太仓G optionDecision 权限前缀与 decisionStateValue 计算属性存在，状态/权限统一判断的代码事实成立。
+---
 # 选项表决详情操作按钮不显示修复
 太仓G端选项表决详情页操作按钮（提前结束、延期等）不显示，需统一权限指令与状态判断。
 

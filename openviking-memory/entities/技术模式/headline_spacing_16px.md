@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:58:03+08:00
+verdict_note: 苏州市房地产监测V3 styles/index.scss 等多处含 presale-detail-section-stack，间距修复属实
+---
 # Headline 区块纵向间距统一为16px
 苏州市房地产监测V3 通过 presale-detail-section-stack 包裹各 Headline 修复机构/租赁等区块间距过挤。
 
@@ -10,7 +15,6 @@
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 涉及文件：AgencyEntryNetworkSections.vue、LeaseEntryNetworkSections.vue、DeveloperEntryNetworkSections.vue、index.scss
 - 所属项目：苏州市房地产监测V3；来源会话：8c3c7790-3198-42c7-8854-d0b971635778；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

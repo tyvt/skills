@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:22:48+08:00
+verdict_note: 园区公共收益 accountInfo.vue 命中 sendLoading、countTimer、validateField，短信按钮交互属实
+---
 # 短信验证码按钮交互契约
 注册等页的「发送验证码」按钮在子组件中实现，须保证点击即有反馈、失败能立刻重试。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:22:21+08:00
+verdict_note: 小程序项目内已无 location.png（仅 iHome小程序 有同名文件），死链清理属实。
+---
 # static/images 死链清理需路径与文件名双匹配
 清理小程序 static/images 未使用图片时，须同时用完整路径与文件名（含中文/zhishu 间接引用）匹配，零引用才删除。
 

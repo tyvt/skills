@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:15:37+08:00
+verdict_note: 园区V0 PiePercentUtil 最大余额法，涉及 piePercentUtil.js，归属明确
+---
 # 饼图扇区独立四舍五入超过100%
 在 EstateManagement-Park 项目的饼图中，每个扇区的分别四舍五入导致总和超过100%。
 
@@ -15,7 +20,6 @@
 ## 验证与归属
 - 所属项目：园区物管V0
 - 验证证据：extracted source=cursor project=园区物管V0
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:41:25+08:00
+verdict_note: 防汛C端源码命中 .scroll-tabs 及 theme.css，与单行横向滚动修复一致。
+---
 # 学习园地页签单行横向滚动修复
 苏住房防汛C端移动查询H5 中将学习园地页签改为单行展示、横向滚动并隐藏滚动条，不换行。
 

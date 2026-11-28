@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:12:04+08:00
+verdict_note: CheckPage.vue、业务表 T_FLOOD_INSPECTION、提交 f86a6b9cc 在对应仓库源码均无证据（仅记忆文档出现），无法证明。
+---
 # 防汛检查列表列宽规范
 防台防汛检查与复盘列表因单据编号及时间列宽不足被截断，已按业务库最大长度定宽。
 

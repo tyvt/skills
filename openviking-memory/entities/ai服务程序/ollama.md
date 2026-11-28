@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:13:48+08:00
+verdict_note: 本机实机核对：ollama 0.40.16在跑(记忆记11-02装的0.40.13，属正常升级)，ollama list 有 bge-m3-ov/bge-m3，11434端点与派生模型核心事实成立。
+---
 # Ollama
 本地大模型与嵌入向量服务程序，用于运行 LLM 和 embedding 模型。
 

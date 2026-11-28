@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:54:42+08:00
+verdict_note: isMultiple/zs-search-form 命中真实代码(大量)，zs-search-form.vue组件存在，bizState多选配置方案与代码无矛盾。
+---
 # 搜索表单：bizState 多选已修正
 修正了表单项 `bizState` 因缺少 `multiple` 属性而错误地进行多选的问题。
 
@@ -14,7 +19,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：0bc574c1-233a-406d-9cc5-678ea3dabed5
-
 
 <!-- MEMORY_FIELDS
 {

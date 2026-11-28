@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:12:34+08:00
+verdict_note: 太仓一网通办H5 StepConfirm.vue 含 selectedOptionItems/OPTION/optionGroupList，修复属实
+---
 # StepConfirm missing OPTION branch causes blank content
 In 太仓一网通办H5, StepConfirm.vue only implements the MAINTAIN display branch and lacks an OPTION branch template, leaving the confirmation page content area blank.
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:11:07+08:00
+verdict_note: ZsPopup.vue 含 popup-footer/border-none/border-radius/!important，弹窗按钮样式收口属实
+---
 # ZsPopup弹窗按钮样式统一调整
 苏住房C小程序修复退出登录/注销账号等ZsPopup弹窗按钮圆角透出背景色、默认边框未清除的问题。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

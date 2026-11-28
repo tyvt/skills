@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:04:22+08:00
+verdict_note: fund仓库config/network.py读取SERVERCHAN_SENDKEY、README含rqalpha_env、validate/market/cyb脚本齐备，密钥与gitignore约定有代码依据
+---
 # push_env密钥管理与gitignore约定
 投资推送项目中含 SERVERCHAN_SENDKEY 的 push.env 不得入库，若历史泄露需轮转密钥，并规范 .gitignore 覆盖。
 

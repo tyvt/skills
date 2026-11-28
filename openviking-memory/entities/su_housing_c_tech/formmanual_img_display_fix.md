@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:15:55+08:00
+verdict_note: 苏住房C 命中 file-picker__box、FormManual、ZsUploader，与记忆 ZsUploader 布局修复一致。
+---
 # FormManual 图片上传组件显示问题修复
 苏住房C 实名认证页 FormManual 修复 ZsUploader 布局异常、手持证件照文字重叠及自定义图标结构问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:46:49+08:00
+verdict_note: 苏住房C/zhi2-mobile-shimin的src/pages/commonNew/bottomBtn.vue存在，新房详情底部共享组件关联描述与现状一致。
+---
 # 新房详情底部穿屏关联bottomBtn组件
 新房详情主页面底部固定栏共享组件的技术关联关系。
 
@@ -20,7 +25,6 @@
 ## 验证与归属
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

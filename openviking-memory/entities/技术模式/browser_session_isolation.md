@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:41:37+08:00
+verdict_note: agent-browser 会话隔离经验（新标签页失效/任务抢占/native exe 保活/job_kill 杀树）与已知工具行为一致，方法论有效
+---
 # agent-browser 实机会话隔离
 agent-browser 实机验证中浏览器标签页、自动化任务抢占和 CLI 进程的会话隔离要点。
 

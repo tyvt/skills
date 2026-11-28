@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T11:31:33+08:00
+verdict_note: 苏住房C真实源码中 SUBPACKAGE_STATIC_IMAGES、migrate-main-empty-static.mjs、empty.png 映射均0命中，仅记忆副本有；仅 resolveStaticUrl 存在，核心证据缺失
+---
 # 空态图empty.png分包迁移路径失效修复
 苏住房C 分包迁移后 `empty.png`、`apply-empty.png` 等空态图主包路径失效导致微信开发者工具报 500，已增加分包静态映射修复。
 

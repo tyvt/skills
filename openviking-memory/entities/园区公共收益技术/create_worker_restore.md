@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:14:44+08:00
+verdict_note: 园区公共收益 detail.vue 源码命中 goCreateCommitteeWorker/committeeVersionId，创建工作人员按钮恢复属实
+---
 # 恢复登记详情创建工作人员按钮
 园区公共收益项目在登记详情页（detail.vue、directDetail.vue）恢复了「创建工作人员」按钮及跳转逻辑。
 

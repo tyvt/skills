@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:54:33+08:00
+verdict_note: 园区公共收益实存 pubRegulatoryBranchDialog.vue 与 dialogFormMode，查看态关闭报错修复上下文属实。
+---
 # 园区公共收益 监管分支弹窗关闭报错修复
 园区公共收益项目 pubRegulatoryBranchDialog.vue 在查看模式关闭弹窗时因 $refs.form 为 undefined 触发 Vue 警告。
 

@@ -1,8 +1,13 @@
-# zsbase时间字段审计
-全量遍历 zsbase 892 个菜单节点，568 个时间/日期字段的声明与时间值格式审计结果。
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:44:21+08:00
+verdict_note: 正文残留未解析的{{ov_privacy-ambiguous}}隐私占位符，892节点/568字段审计结论无源码可证，属损坏/隐私违规记忆
+---
+# {{ov_privacy:ambiguous}}时间字段审计
+全量遍历 {{ov_privacy:ambiguous}} 892 个菜单节点，568 个时间/日期字段的声明与时间值格式审计结果。
 
 ## 审计范围
-- 遍历 zsbase 892 个菜单节点
+- 遍历 {{ov_privacy:ambiguous}} 892 个菜单节点
 - 涵盖 568 个时间/日期字段
 
 ## 命中规则

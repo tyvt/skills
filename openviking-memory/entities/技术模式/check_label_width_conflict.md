@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:16:45+08:00
+verdict_note: check-label-width 及脚本/文档仅见于迁移归档，各仓库 package.json 无该 lint 脚本，无法证明有效。
+---
 # check 脚本禁 label-width 与历史口径冲突
 npm run lint 当前整体失败，check:label-width 禁一切 label-width 与 2026-09-23 要求搜索区显式 70px 防换行互相打架。
 

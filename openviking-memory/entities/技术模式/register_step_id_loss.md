@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:34:27+08:00
+verdict_note: 苏州V3 getInstitutionRegisterDetail 6命中、loadRegisterDetailIfNeeded 2命中，与记忆一致
+---
 # 后退注册步骤时丢失ID
 在项目 苏州市房地产监测V3 中，Step3 的 `@prev` 调用了不带参数的 `goStep2`，将 `companyRegisterId` 写为 `undefined` 并清空了 `queryRegisterRecord`。
 
@@ -16,7 +21,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：9fe9ee18-7352-4a5c-bc63-a249f00380ff
-
 
 <!-- MEMORY_FIELDS
 {

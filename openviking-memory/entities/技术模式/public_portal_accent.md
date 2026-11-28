@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:48:31+08:00
+verdict_note: 门户 PortalDialogHost.vue 与 portalTheme.js 命中 resolvePortalAccent，UnifiedLogin 命中 PORTAL_SEGMENT_STOCK，弹层主题色规则属实。
+---
 # 门户公开弹层主题色规则
 公开门户弹层主题色集中在 portalTheme，由 portalSegment 与 resolvePortalAccent 共同决定。
 
@@ -20,7 +25,6 @@
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
 - 来源会话：b642c935-7aec-4bc3-b375-5091c39f01f7
-
 
 <!-- MEMORY_FIELDS
 {

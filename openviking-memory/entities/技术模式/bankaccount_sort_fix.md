@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:15:16+08:00
+verdict_note: 无锡市区G BankAccountTable.vue 命中 queryTime、bankAccountBalance、orderBy，默认排序修复属实
+---
 # 银行明细默认排序参数修复
 无锡市区G 子模块 zhi2-web-admin 的账户详情银行明细表格默认排序错误，需改为按查询时间倒序。
 

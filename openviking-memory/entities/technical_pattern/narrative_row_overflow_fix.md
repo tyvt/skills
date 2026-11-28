@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:20:35+08:00
+verdict_note: 苏州市房地产监测V3 PresalePlanFillForm.vue / CashsalePlanFillForm.vue 含 narrative-text，与修复一致。
+---
 # 叙事行两端对齐与输入框满宽致溢出
 苏州市房地产监测V3预售许可页中，叙事行两端对齐与输入框满宽导致布局溢出，已通过 flex 包裹与固定输入框宽度修复。
 

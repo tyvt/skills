@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:52:02+08:00
+verdict_note: __hasFetchedList/__platformDefaultPageSizeValue/listDisplay 仅见于迁移归档，现网 table.js 已无，符合"已删除"记录。
+---
 # table.js移除listDisplay旧逻辑
 在 `zhi2-web-admin/src/mixins/table.js` 中删除了 `listDisplay` 相关废弃逻辑，lint 无新增报错。
 

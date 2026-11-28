@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:30:54+08:00
+verdict_note: 产品2.0 public/version.json gitBranch=develop/v2.6.2，cherry-pick 跨版本分支同步场景的分支背景属实；属流程经验类记忆，无代码反证。
+---
 # 小范围修复跨版本分支同步规范
 缺陷已在主干修好后需带到多条版本分支时，用 cherry-pick 修复提交而非全量 merge，以降低冲突与评审成本。
 

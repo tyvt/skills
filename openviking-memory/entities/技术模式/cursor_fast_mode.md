@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:28:15+08:00
+verdict_note: service_tier 仅命中 OpenViking docs 归档；langgraph-orchestrator/config.py 与提交 7b0456fe 本地不可核实，无法证明。
+---
 # Cursor 通道 Fast 模式（service_tier）接入
 
 magpie cursor 通道通过请求参数 service_tier=priority 启用 Fast 模式（约 1.5x 速度），需客户端透传与网关模型支持两侧同时满足。

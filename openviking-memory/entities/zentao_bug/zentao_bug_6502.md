@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T14:13:11+08:00
+verdict_note: 现行 App.vue 仅见 onLaunch/reLaunch/clearToken 与 /v2.0/security/auth/portal/token?ticket= 流程，所述 isTokenAlive/getInfo/401·403 校验与 isDemoDataMode 均已不存在，描述与现状不符。
+---
 # 禅道 Bug 6502
 苏住房防汛C端移动查询H5「手持端直接打开地址显示登录状态」问题；2026-11-12 完成根因定位与代码修复，禅道回写为已解决（resolvedBy=tiany，assignedTo=lichandan）。
 

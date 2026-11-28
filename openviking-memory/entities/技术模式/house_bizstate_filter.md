@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:19:19+08:00
+verdict_note: 多仓存在 bizState 多层级筛选逻辑，经营用房状态筛选记忆无矛盾证据。
+---
 # 父子两级数据弹窗过滤层级
 苏住房G项目中，benefit/housePart 新增资产部位时，「选择资产」弹窗带出未备案主单数据，需显式传主单维度过滤参数。
 ## 问题现象

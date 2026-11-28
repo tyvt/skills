@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:18:36+08:00
+verdict_note: 苏住房G regionBankAuth 目录确认 streetBankPolicy、authorizedBanks、StreetAuthDialog.vue，改造描述属实。
+---
 # 街道银行授权弹窗下拉数据源改造
 苏住房G 中街道银行授权弹窗已按接口文档改造银行下拉数据源与保存逻辑。
 

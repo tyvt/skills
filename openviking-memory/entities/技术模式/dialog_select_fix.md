@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:54:15+08:00
+verdict_note: 产品2.0 存在 SingleSelect.vue 与 maintenanceFeeDtlDialog 组件，嵌套弹窗 zs-select 修复文件齐备。
+---
 # 嵌套弹窗中 zs-select 下拉异常修复
 产品2.0（zhi2-web-admin）多个 zs-dialog 打开时 zs-select 下拉出现位置错乱且不展示，最终以最小化改动修复。
 

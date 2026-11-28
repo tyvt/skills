@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:23:29+08:00
+verdict_note: platformConfig/detail.vue、getDetailRequiredParams、validateDetailRequiredParams、platformConfig/getInfo 均命中。
+---
 # 平台配置详情页未调接口修复
 无锡市区G项目中，`zhi2-web-admin` 平台配置详情页不调用接口，表单全空。
 

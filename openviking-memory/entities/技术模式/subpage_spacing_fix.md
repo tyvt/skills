@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:54:53+08:00
+verdict_note: 苏住房C 存在 category-feedback/repair 及 176rpx/192rpx 固定高度，属实
+---
 # 业主端子页面间距修复
 苏住房C 业主端「我有话说」与「我要报修」两个子页面存在网格/列表间距不均问题，已按原版固定高度与内边距修复。
 

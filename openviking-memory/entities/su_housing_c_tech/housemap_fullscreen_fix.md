@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T14:47:12+08:00
+verdict_note: 苏住房C houseMap.vue、ZsMap.vue 精确命中，地图铺满全屏修复描述与文件一致。
+---
 # 地图未铺满全屏问题修复
 苏住房C「地图找房」页因容器高度计算错误导致底部留白，已分两次修复铺满全屏。
 
@@ -17,7 +21,6 @@
 - 所属项目：苏住房C（zhi2-mobile-shimin）
 - 来源会话ID：a8639b2e-9ee0-4789-a462-e47f95ce5510；5735d92c-20ba-4d48-87c7-2b6597fa43b8
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

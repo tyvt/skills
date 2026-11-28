@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:48:10+08:00
+verdict_note: tableColumnsKey/doLayout 仅命中归档，minWidth 命中第三方库，苏住房G search.vue 泛命中，核心修复未获证明。
+---
 # zs-table-column 插槽根节点 div 致复杂列定宽截断
 综合查询页动态考评列列表头显示成「物业...」，因插槽用 div 被判定复杂列固定宽 80px，且动态列异步追加致错位。
 

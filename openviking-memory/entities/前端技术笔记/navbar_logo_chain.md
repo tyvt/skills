@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:12:09+08:00
+verdict_note: Navbar.vue 实含 sysLogo/platformConfig/resolveServerAssetUrl，logo 优先级链属实
+---
 # 顶栏 LOGO 优先级链
 登录页与登录后顶栏的 LOGO 统一走「后台配置 sysLogo 覆盖内置静态图、defaultLogo 兜底」的同一优先级链。
 

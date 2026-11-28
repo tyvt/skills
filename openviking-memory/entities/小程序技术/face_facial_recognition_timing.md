@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:18:39+08:00
+verdict_note: 小程序 wygl-wxxcx-dev-slh/pages/face/face.vue-132 startFacialRecognitionVerify、158 webview not ready+verifyRetryCount<maxVerifyRetry，与时序/重试描述一致
+---
 # face.vue 人脸识别时序与重试
 pages/face/face.vue 采用 Vue2 写法，调整人脸识别调用时机与失败重试，规避 webview not ready 报错。
 

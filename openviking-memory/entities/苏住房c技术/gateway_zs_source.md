@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:46:16+08:00
+verdict_note: 苏住房C源码无gateway.js/buildGatewayHeader/zsSource，v1Instance.js未配zs-source；仅编译产物含相关串，源码级修复无法证实
+---
 # 苏服办网关 V1/V2 并存用 zs-source 请求头标识
 苏住房C 同一客户端并存两套苏服办网关接口，用 zs-source 请求头在网关层标识版本而非业务页判断。
 

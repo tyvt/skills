@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:20:10+08:00
+verdict_note: 苏住房C pages.json 已无 preloadRule/pages_tab，与删除 pages/index/project 预加载规则一致。
+---
 # 微信preloadRule体积超限报错80058
 苏住房C项目中因pages/index/project预加载分包总大小超2MB触发微信报错80058。
 

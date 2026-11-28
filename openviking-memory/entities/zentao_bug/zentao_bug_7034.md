@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:41:50+08:00
+verdict_note: rescue-workorder 等仅命中会话/归档数据，zhi2-mobile-query-h5-c 真实源码未命中，无法证明该修复现状。
+---
 # ZenTao Bug 7034
 ZenTao bug 7034 "rescue work order list does not auto-update after filling" was fixed and closed on 2026-11-27 after hop2 completed the front-end validation gate, commit/push, ZenTao writeback, and cleanup.
 

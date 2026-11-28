@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:12:43+08:00
+verdict_note: 园区物管2.0 zhi2-web-admin 下 car-green/blue/red/grey.png 四图均存在，operatingAssets.vue-204-207 逐一 import，引用链完整，描述属实。
+---
 # benefit下car图标资源存在且引用链路完整
 园区物管2.0 中 benefit 模块 car 图标资源完整且引用正常。
 

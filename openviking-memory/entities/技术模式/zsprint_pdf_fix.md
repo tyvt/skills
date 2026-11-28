@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:17:32+08:00
+verdict_note: ZsPrint/index.vue 中 async getPdfUrl、printConfigId 稳定主键、预开窗口逻辑均存在，多选打印修复属实。
+---
 # 开户申请多选打印PDF修复
 苏住房G 项目 zhi2-web-admin 的 ZsPrint 组件修复了开户申请多选打印只出一份 PDF 的问题。
 

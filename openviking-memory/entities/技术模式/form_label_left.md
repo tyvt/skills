@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:44:21+08:00
+verdict_note: 门户 publicPortal/portal.scss 命中 text-align-left 相关规则，表单标签左对齐改动覆盖多页并经 portal.scss 生效属实。
+---
 # 表单标签左对齐实现与E2E文档断言不一致
 publicPortal 表单标签左对齐改动已覆盖多页并经 portal.scss 生效，但 README 与 E2E 断言仍写右对齐，合并前需同步更新。
 

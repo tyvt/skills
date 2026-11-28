@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:51:36+08:00
+verdict_note: 苏州市房地产监测V3 docs/frontend 含 getRouterPathByFilePath 与 meta.filePath，listMixins 统一跳转避免整页刷新描述有据。
+---
 # cbyh局部handleAdd引发整页刷新
 苏州市房地产监测V3中cbyh/index.vue移除重复局部handleAdd，统一经listMixins跳转避免整页刷新。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:14:51+08:00
+verdict_note: 记忆路径 src/pages_vote 不存在（实际 pages_owner）；optional/StepChoose.vue 仍有 overflow-hidden 三处、无 box-sizing/border-box/padding-24rpx 28rpx，所述修复未落地。
+---
 # 缺少 border-box 的 StepChoose 选项导致宽度溢出
 在 Su Housing C 项目中，缺少 box-sizing border-box 的 StepChoose 选项导致宽度溢出以及高亮背景紧贴边框。
 

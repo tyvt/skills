@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:55:34+08:00
+verdict_note: 惠山二期G buildingTable/index.vue-188 实存 getBuildHouse()，BuildingStateTable 存在，buildingFloorGroup.js 已删除，与描述一致。
+---
 # 楼盘表直用接口数据且布局防裁切
 惠山二期G 项目楼盘表移除前端分组逻辑直接采用接口数据并保留防裁切布局的模式。
 

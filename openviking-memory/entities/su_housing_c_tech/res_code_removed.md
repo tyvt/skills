@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:06:52+08:00
+verdict_note: 苏住房C property.js-80 及 httpInstance.js 仍有 noReject- true，声称移除 noReject 依赖自动 reject 与现状不符
+---
 # 批量移除res.data.code==200判断
 苏住房C 批量移除 `res.data.code == 200` 成功判断及对应 else 分支，依赖 HTTP 拦截器自动 reject。
 

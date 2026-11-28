@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:54:21+08:00
+verdict_note: V3 Navbar.vue-554/751 的 updateNavIndicator({layoutOnly-true}) 与 normalizeMenuPath 实存，动画区分修复属实。
+---
 # 顶栏菜单切换导航指示器动画修复
 苏州市房地产监测V3 中点击顶栏菜单时导航指示器动画偶发不触发，已通过区分更新类型与切换时间窗修复。
 

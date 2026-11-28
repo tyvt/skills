@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:53:55+08:00
+verdict_note: depositNotice/company/components/AddDialog.vue-353-357 watch selectedCompany 清空 companyId/companyName 属实
+---
 # zsLikeSelect清除不同步表单
 资金代缴单位用zsLikeSelect绑定selectedCompany时，点清除只清UI不清form字段，导致提交异常。
 

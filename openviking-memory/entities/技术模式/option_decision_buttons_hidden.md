@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:54:03+08:00
+verdict_note: mainCardValue(283)/DecisionRangeTable(246)命中真实代码，太仓G选项表决投票信息页按钮显示修复存在，描述一致。
+---
 # 选项表决详情线下投票和导出按钮不显示
 太仓G 选项表决详情页「投票信息」标签页下「导出」和「线下投票录入」按钮不显示，已修复显示逻辑。
 

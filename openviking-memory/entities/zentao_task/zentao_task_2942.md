@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:12:44+08:00
+verdict_note: 苏住房防汛C端 dist-mp-weixin/components/flood/StageFilterDialog.js 命中，交接记录完整
+---
 # ZenTao Task 2942
 Zentao task 2942 is the rescue-workorder fill popup development task for property management area and warning-item selection.
 

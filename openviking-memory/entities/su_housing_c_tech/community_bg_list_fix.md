@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:54:08+08:00
+verdict_note: 苏住房C subdistrict/info/index.vue-33 存在 displayCommunityList，info-page 布局在代码中实存，属实。
+---
 # 社区与街道信息页修复
 苏住房C小程序中社区信息、街道信息页面背景断层及列表条数限制已修复。
 

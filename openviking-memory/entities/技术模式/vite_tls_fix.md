@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:50:14+08:00
+verdict_note: 园区物管2.0 vite.config.js 存在并含 https/server 配置，TLS 修复有代码支撑。
+---
 # 开发代理 HTTPS 证书校验报错修复
 园区物管2.0 开发环境用 HTTPS 连接 IP 触发 ERR_TLS_CERT_ALTNAME_INVALID，已在 vite 代理配置跳过证书校验。
 

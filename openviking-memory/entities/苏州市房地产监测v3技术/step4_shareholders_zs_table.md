@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:26:59+08:00
+verdict_note: V3 实见 Step4Shareholders.vue、assertRegisterStep4Ui、RegisterStepper(4处)，zs-table 标准布局改造落地，一致。
+---
 # Step4股东信息采用zs-table标准布局
 苏州市房地产监测V3注册流程的 Step4Shareholders.vue 改用 zs-table 标准布局替代 el-table。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:47:31+08:00
+verdict_note: ZsPopup.vue的.popup-container--after为空壳无背景，模板含-class=type，.error/.warning/.success无CSS定义，发现属实（蓝色渐变仅在confirm-button）
+---
 # ZsPopup 伪元素为空壳且类型样式 CSS 缺失
 ZsPopup.vue 中 .popup-container::after 为无背景空壳伪元素，全库无蓝色渐变样式。
 

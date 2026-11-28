@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:48:01+08:00
+verdict_note: complexFieldConfig.js 有 COMPLEX_FIELD_META 与 propertyCompanyCreditRating，旧 key companyCreditLevel 已不存在，与字典 key 对齐修复描述一致。
+---
 # 公共查询动态字段元数据键匹配
 公共查询条件由后端字典 complex_field 动态下发，前端字段元数据 key 必须与后端 dictValue 逐字一致，否则静默降级为文本输入框。
 

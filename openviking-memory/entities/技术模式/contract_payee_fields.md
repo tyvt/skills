@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:42:22+08:00
+verdict_note: 命中 payeeBankAccount(257)、pubAllotNotice(418)，收款字段与拨付带入属实。
+---
 # 支出合同收款字段与资金拨付带入
 园区公共收益项目(zhi2-web-admin)中，支出合同(pubExpenditureContract)需维护收款五字段，资金拨付(pubAllotNotice)选合同时从合同带入而非用款申请。
 

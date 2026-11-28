@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:56:31+08:00
+verdict_note: V3 存在 getEntryNetworkDetail；后端有 EntryNetworkDetailVo，属实
+---
 # 开发企业入网认证详情请求修复
 苏州市房地产监测V3 中开发企业入网认证页因 formMode 落成 add 导致详情接口未请求，已在 created/activated 调用 getEntryNetworkDetail 修复。
 

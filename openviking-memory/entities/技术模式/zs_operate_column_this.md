@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:18:48+08:00
+verdict_note: houseTable.vue 含 canOperate，zs-operate-column 组件存在，置灰方案属实
+---
 # zs-operate-column方法引用丢失this导致置灰失效
 在buttons配置里传实例方法引用（如disabled: this.disableButton）时，组件回调this不指向Vue实例，bizState判断恒失效。
 

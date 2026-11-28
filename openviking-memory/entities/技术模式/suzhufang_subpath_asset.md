@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:13:31+08:00
+verdict_note: 苏住房G 实含 resolvePublicAssetUrl/resolveServerAssetUrl/window.location.href/bulkImportDialog，属实
+---
 # 苏住房G 子路径资源地址解析
 苏住房G 前端部署在 /test/ 等子路径时，后端返回的相对资源路径须按当前页面地址解析，禁止写死部署前缀。
 ## 问题现象
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

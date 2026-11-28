@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:24:40+08:00
+verdict_note: 无锡H5 elevatorPubEngCons/detail.vue 实见 -auto=false、if(!mainId){complete([])}、nextTick+reload，index 兼容 maintenanceId，一致。
+---
 # 电梯维护费明细异步参数丢失修复
 修复电梯维护费/公共能耗明细因异步导致 mainId 丢失、列表无法加载的问题。
 

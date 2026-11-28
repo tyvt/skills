@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:15:33+08:00
+verdict_note: 苏住房C：utils/index.js精确命中linkifyPhoneNumbersInHtml，号码转tel链接修复属实。
+---
 # linkify_phone_html 号码转 tel 链接修复
 `utils/index.js` 的 `linkifyPhoneNumbersInHtml` 修复：按通用标签切分，仅处理纯文本片段，避免整段 HTML 被跳过。
 ## 背景与原因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:17:48+08:00
+verdict_note: 门户 zhi2-web-admin 命中 showTopNav(Navbar.vue)、shouldHideLayoutChrome/hideLayoutChrome(layout/index.vue)，条件一致性修复属实。
+---
 # 门户 index-new showTopNav 与 shouldHideLayoutChrome 条件不一致
 门户首页 index-new 通过 homeDataMixin 设置 Vuex `app.hideLayoutChrome` 隐藏页签并启用 portal-home-layout。
 ## 问题根因

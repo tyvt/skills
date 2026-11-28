@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:51:02+08:00
+verdict_note: linkifyPhoneNumbersInHtml(3)命中真实业务代码(苏住房C zhi2-mobile-shimin utils/index.js)，记录编号误识别电话修复存在，描述一致。
+---
 # 房源核验记录编号误显蓝色链接修复
 苏住房C小程序房源核验失败页记录编号被误识别为电话号码显示为蓝色可点击，已通过正则加数字边界修复。
 

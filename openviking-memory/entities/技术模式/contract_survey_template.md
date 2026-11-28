@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:43:51+08:00
+verdict_note: DetailTemplate/DETAIL_COL_THREE 仅命中计划与归档，苏州V3 真实源码未命中，无法证明改造。
+---
 # 合同范本与问卷模板详情页 DetailTemplate 改造
 苏州市房地产监测V3 完成合同范本与问卷模板详情页使用 DetailTemplate 展示并规范对齐。
 

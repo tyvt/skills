@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:16:24+08:00
+verdict_note: 门户 zhi2-web-admin 确认 public-portal e2e 配置脚本、public-portal-skeleton.spec.ts 与 installPublicPortalMocks，E2E 描述属实。
+---
 # Public Portal E2E Test
 Playwright e2e setup for the zhi2-web-admin public portal (门户) deployment served on nginx port 8092.
 

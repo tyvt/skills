@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:18:22+08:00
+verdict_note: 苏州V3 companyCancel 的 companyType 命中，代码一致
+---
 # 机构注销管理列表页入参修复
 苏州市房地产监测V3 中机构注销管理列表页「机构类型」搜索条件误用 `organType`，已改为 `companyType` 并固定上下文参数。
 

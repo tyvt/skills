@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:47:07+08:00
+verdict_note: 门户.gitignore含test-results与screenshots忽略规则，E2E产物忽略属实
+---
 # 在 gitignore 中忽略门户的 E2E 产物
 门户的 E2E 测试生成的临时产物必须被 Git 忽略。
 

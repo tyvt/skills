@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:11:49+08:00
+verdict_note: 产品2.0：procedure/detail.vue命中4处，style块缺失结束标签致SCSS报错修复属实。
+---
 # Vue scoped样式块缺失结束标签致SCSS解析报错
 在Vue单文件组件中，第一个`<style lang="scss" scoped>`块末尾若遗漏`</style>`，后续`<style lang="scss">`会被视为同一段SCSS，因语法非法报`expected selector`。
 

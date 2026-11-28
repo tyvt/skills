@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:00:26+08:00
+verdict_note: 苏住房C src/api/security.js 含 getTokenV1/tokenV1，构建产物含 initSfbUser，V2换V1 token 链路有佐证。
+---
 # 苏服办登录漏调V2换V1 token
 苏住房C的苏服办免登链路initSfbUser只写V2 token漏换V1，导致依赖apiV1功能不可用。
 

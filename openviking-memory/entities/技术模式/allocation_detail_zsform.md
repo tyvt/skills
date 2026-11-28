@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:54:55+08:00
+verdict_note: 产品2.0 无 supervision/agreement/allocation/detail.vue，operation-btn-group/zs-attachment 改造无法证实
+---
 # 调拨详情页改用 zs-form 与操作组
 调拨详情页移除 operation-container 与 zs-attachment，顶部改用 operation-btn-group 并配置参数。
 ## 顶部改造

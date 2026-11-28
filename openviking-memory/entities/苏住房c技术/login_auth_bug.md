@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:16:48+08:00
+verdict_note: 苏住房C src 全仓无 refreshAuthState（仅记忆副本出现）；虽 getUserInfo 为 async 且引入 listStatus，但记忆核心新增函数不存在，现状不符
+---
 # 登录后业主认证态缺失bug
 登录成功进入各tab仍误提示「请先进行业主身份认证」，根因为getUserInfo未await身份列表且登录只存token未刷新认证态。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:58:02+08:00
+verdict_note: 苏州V3 InstitutionRegisterPage.vue、CompanyRegisterSingleForm.vue、institutionRegister.js、Step1BasicInfo.vue 均实存。
+---
 # 经纪租赁注册联调失败根因后端返回500
 苏州市房地产监测V3 中经纪/租赁机构一步注册改造的真实接口联调失败根因为后端 saveAndSubmit 返回 500，非前端逻辑缺陷。
 

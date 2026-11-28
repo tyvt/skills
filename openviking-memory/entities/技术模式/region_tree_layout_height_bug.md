@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:11:33+08:00
+verdict_note: 苏住房G 实含 getBottomSafeInset、getFillHeightFromContainerBounds、RegionTreeLayout、window.innerHeight，属实
+---
 # 苏房V3列表页首次仅显4行刷新正常的高度测量根因
 物业管理区域信息页在奇安信可信浏览器上首次进入列表只露4行多、刷新后正常，根因是zs-table底部安全区测量函数把容器下方空白反向扣减高度。
 

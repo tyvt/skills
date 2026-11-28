@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:16:38+08:00
+verdict_note: Home_Suzhufang.vue 实含 .search-strip/aspectFit/aspectFill/.banner-img-wrap/#eef2f8，属实
+---
 # 首页三处 UI 修复
 苏住房C小程序根据截图标注完成首页 3 处 UI 修复，修改 `Home_Suzhufang.vue` 与 `OnlineServiceGrid.vue`。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

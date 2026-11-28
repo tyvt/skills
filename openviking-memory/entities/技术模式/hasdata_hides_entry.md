@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:55:42+08:00
+verdict_note: 产品2.0 complex/detail.vue-83/148 含 showBenefitTable，propertyContractTable 存在，有数据才显示入口描述属实。
+---
 # 组件v-if="!hasData"隐藏有数据备案入口
 多个子组件使用`v-if="!hasData"`控制右上角备案入口，有数据时入口隐藏，需移除判断令入口常显。
 

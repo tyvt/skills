@@ -1,7 +1,7 @@
 ---
-audit_status: valid
-last_checked: 2026-11-26T19:17:29+08:00
-verdict_note: 门户 home/index-new.vue 及各 layout 存在 handleTodoRowClick 绑定，行点击去重改造属实（todoOperateButtons 命名已变）。
+audit_status: invalid
+last_checked: 2026-11-28T22:47:22+08:00
+verdict_note: 门户全仓（含 index-new.vue）无 todoOperateButtons 计算属性命中；虽 zs-operate-column 组件存在，但记忆核心实现点无法证实，判无效。
 ---
 - 将待办任务表格中的操作列替换为 `zs-operate-column` 并与列表页面对齐；添加计算属性 `todoOperateButtons`（`permission: false`, `attrs: { type: 'primary', plain: true }`）。
 - 将行点击事件绑定到 `handleTodoRowClick` 以避免“处理”按钮和行点击之间对 `handleProcess` 的重复触发；移除未使用的 `.action-btn` 样式。

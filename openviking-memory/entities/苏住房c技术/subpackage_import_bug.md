@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:48:05+08:00
+verdict_note: utils/index.js含resolveStaticUrl，pages_my/verification/TypeChoose.vue含verification-bg-1.png与pages_my传参，方案属实
+---
 # 分包内静态资源禁止import
 小程序里 import 静态资源生成按文件物理位置推算的路径，页面在别的分包就必然404，须用 resolveStaticUrl 显式传分包名。
 

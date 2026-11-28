@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:53:31+08:00
+verdict_note: V3 InformationPush 存在 InformationPushDetail、regulatorProjectId、infoReportChange，属实
+---
 # 信息推送详情页组件修复
 苏州市房地产监测V3 中修复 InformationPush 模块 detail.vue 与 changeDetail.vue 的 Vue 警告与组件名问题。
 

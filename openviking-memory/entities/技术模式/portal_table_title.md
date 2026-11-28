@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:16:01+08:00
+verdict_note: 门户 building/plot/detail.vue 等源码命中 楼幢列表 标题映射，表格标题描述属实
+---
 # 门户表格标题
 楼幢页面中空的表格标题阻碍了表头的显示。
 
@@ -22,7 +27,6 @@
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
 - 来源会话：889b9339-9da0-4b8d-a47b-2acdb56919b7
-
 
 <!-- MEMORY_FIELDS
 {

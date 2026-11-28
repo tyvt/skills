@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:10:21+08:00
+verdict_note: 苏州市房地产监测V3 staffManagement/detail.vue含FULL_LAYOUT与detail-template、Headline/index命中，整行字段对齐修复有代码依据
+---
 # 机构备案详情字段对齐修复
 苏州市房地产监测V3 修复机构备案「基本信息」整行字段与上方三列第一列数值起始位置不对齐问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:22:33+08:00
+verdict_note: optionDecision/detail.vue 含 mainCardValue 与 cardValue，watch 重置切 Tab 修复属实。
+---
 # 选项表决详情切到「投票信息」须 watch mainCardValue 重置 cardValue
 太仓G端选项表决详情从表决项切到顶层「投票信息」时，因 cardValue 滞留导致底部区域空白，需 watch mainCardValue 强制重置。
 

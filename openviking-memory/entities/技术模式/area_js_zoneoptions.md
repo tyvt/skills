@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:17:43+08:00
+verdict_note: 苏住房G mixins/area.js 命中，getZoneNameByCode 核对结论有据
+---
 # area.js getZoneNameByCode 读不存在的 this.zoneOptions
 area.js 的 getZoneNameByCode 方法内部读取了本 mixin 及其依赖中根本不存在的 this.zoneOptions，任何调用路径都会抛出 TypeError。
 

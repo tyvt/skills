@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:13:50+08:00
+verdict_note: 资金监管协议注释在 agreement.js-3 命中，detail.vue 与 agreement.js 均存在，属实。
+---
 # 资金监管协议详情页与API
 资金监管协议详情主页面与CRUD API位置约定，API注释明确为"查询/修改资金监管协议"。
 

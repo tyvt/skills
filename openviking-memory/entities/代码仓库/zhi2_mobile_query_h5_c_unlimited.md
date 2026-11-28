@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:14:51+08:00
+verdict_note: zhi2-mobile-query-h5-c-unlimited（苏住房防汛C端）存在提交 a8f6c97 与分支 fix/home-visual-20261114，与描述吻合。
+---
 # zhi2-mobile-query-h5-c-unlimited
 苏住房防汛 C 端移动查询 H5 前端仓库；`fix/home-visual-20261114` 已于 2026-11-15 快进合并进 `dev` 并推送 `origin/dev`。
 

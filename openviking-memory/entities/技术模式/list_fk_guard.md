@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:46:03+08:00
+verdict_note: collectionDialog.onOpen直接从bills[0].complexId取ID并调listPayablePaymentChannel，无/property/spFeeBill/payDetail调用，描述机制不符
+---
 # 操作前置守卫依赖缺失外键静默拦截
 物业费账单列表点收款提示缺少物业管理区域信息且接口未发，根因为handlePay用列表行缺失的complexId做硬校验。
 

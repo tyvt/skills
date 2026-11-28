@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:13:09+08:00
+verdict_note: feeBindScopeTable.vue 实含 receivableAmount/actualReceivedAmount/toFixed，金额列属实
+---
 # 物业费申报明细新增金额列（苏住房G）
 苏住房G 项目物业费申报（feeDeclare2）的「申报明细」表格新增应收与实收总金额两列。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:53:29+08:00
+verdict_note: 产品2.0 main.js-198/214 含 pickErrorMsgFromUrl、errorMsg，URL errorMsg 全局 $message.error 提示描述属实。
+---
 # URL errorMsg 参数全局错误提示
 产品2.0 在应用入口读取 URL 中的 errorMsg 参数，用 Element $message.error 展示对应文案。
 

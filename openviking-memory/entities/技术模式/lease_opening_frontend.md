@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:05:44+08:00
+verdict_note: 苏州市房地产监测V3 命中 saveLeaseOpeningEntryNet、030310、bizState，租赁企业开业前端属实
+---
 # 租赁企业开业前端联调
 苏州市房地产监测V3 租赁企业开业前端按接口文档实现联调，覆盖主页面路由、只读/可编辑表单态与双附件包。
 ## 实现要点

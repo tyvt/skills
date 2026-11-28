@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:29:51+08:00
+verdict_note: 苏住房G 实见 approvalDeptName(3处)、labelAbove(3处)、pubAllotNotice(14处)，社区见证字段落地，一致。
+---
 # 资金拨付详情展示社区见证
 苏住房G资金拨付(pubAllotNotice)详情页在「用款申请」项上方展示社区审批见证信息。
 

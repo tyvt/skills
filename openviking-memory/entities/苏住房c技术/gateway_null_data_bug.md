@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:13:44+08:00
+verdict_note: 苏住房C src/api/gateway.js 源码不存在，null 处理仅在 package-lock/decoder.js 命中，无法证明有效
+---
 # 网关data为null字符串致解析走兜底
 苏服办网关返回 data 为字符串 "null" 导致解析走兜底的缺陷。
 
@@ -26,7 +31,6 @@
 ## 验证与归属
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

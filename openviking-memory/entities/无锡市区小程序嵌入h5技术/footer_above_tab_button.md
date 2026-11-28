@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:42:14+08:00
+verdict_note: 无锡H5 custom-tabbar.vue、188rpx、340rpx 均命中，落款 bottom 避让凸起按钮描述属实
+---
 # 落款bottom须高于中间凸起按钮避免遮挡
 无锡市区小程序嵌入 H5 中间凸起按钮顶部位于 160rpx，落款 bottom 须大于该值并调整页面底部内边距避免遮挡。
 

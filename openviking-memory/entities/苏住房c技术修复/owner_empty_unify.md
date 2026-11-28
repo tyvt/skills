@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:49:18+08:00
+verdict_note: 苏住房C存在 committee/community/subdistrict 的 info/index 路由，空值统一跳转属实。
+---
 # 业主分包空页面样式统一
 苏住房C小程序业主分包的街道信息、社区信息页已统一为空数据时显示 ZsEmpty 缺省样式。
 

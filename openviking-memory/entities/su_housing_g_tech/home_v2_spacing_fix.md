@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:52:30+08:00
+verdict_note: grid-auto-rows(59)/kd__row--grow(2)/sc__bd-inner(4)命中真实代码(苏住房G home v2)，首页V2布局空白收紧实现存在，描述一致。
+---
 # 首页 V2 布局空白收紧
 苏住房G 首页 V2 已多轮收紧关键数据导航与首页第一行的多余空白，最新一轮补全 flex 样式链消除卡片底部留白。
 

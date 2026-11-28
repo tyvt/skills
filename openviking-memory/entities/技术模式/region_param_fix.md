@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:46:44+08:00
+verdict_note: entrustSale/detail.vue 用 region、normalizeDetail(L209)、buildSavePayload(L224)，文件内无 areaCode，与 areaCode→region 对齐描述一致。
+---
 # 委托代售 areaCode 改为 region 对齐
 苏州市房地产监测V3 的 zhi2-web-admin 完成了委托代售新增/修改接口入参 `areaCode` → `region` 的前端对齐。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:19:20+08:00
+verdict_note: 淮安物管 propertyContract/components/detail.vue landArea 用 amount-input（unit=㎡），与 amount 类型修复一致。
+---
 # 物业合同备案面积字段空值显示修复
 淮安物管物业合同备案详情页占地面积等字段为空时误显示 `undefined㎡`，已修复为占位符 `-`。
 

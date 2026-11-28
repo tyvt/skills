@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:49:59+08:00
+verdict_note: vite.config.js与resolveServerAssetUrl.js含zhi2-dev/v3.0，env/.env含VITE_APP_FILE_PROXY_ADDRESS，代理修复属实
+---
 # 图片代理路径修复
 苏州市房地产监测V3 修复 dev 图片代理被错误拼接 `/v3.0` 导致 404 的问题。
 

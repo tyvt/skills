@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:16:15+08:00
+verdict_note: zs-button.vue 含 checkPermission(permission) 与 permission prop，api-map-check.md 可查，权限模式属实
+---
 # 按钮权限走zs-button:permission而非v-hasPermi（std-evaluation）
 本项目前端按钮权限用zs-button的:permission属性经checkPermission/hasPermission校验，后端stdEvaluation包@PreAuthorize实测0命中。
 

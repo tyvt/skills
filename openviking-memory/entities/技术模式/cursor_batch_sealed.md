@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:19:30+08:00
+verdict_note: 实机确认 skills/dsh/patches/cursor-batch-sealed/ 下 README.md、patch-batch-sealed.mjs、smoke.mjs、batch-sealed.test.mjs 齐全，补丁记忆与现状一致。
+---
 # Cursor 通道批处理封口 502 报错根因与修复
 Cursor 通道整轮失败报 native call arrived after its batch was sealed，根因是 magpie cursor 插件封批守卫未区分重传 exec 帧，已通过两段式守卫补丁修复；后因插件自动升级演变为需多目标打补丁。
 
@@ -30,7 +35,6 @@ Cursor 通道整轮失败报 native call arrived after its batch was sealed，�
 - magpie-bun 已重启（新进程 15876，17:46:13，日志确认 plugin: host starts），补丁进内存生效；README 原引用不存在的 status.mjs 已修正并补多目标说明。
 - 已提交 skills 仓库 cf59a8ff（含 .plan session-96d34dee903e.md）推送 origin。
 - 教训：给 magpie 插件打补丁必须覆盖 install-cache 版本化目录，单盯 .config 必在下次升级后失效。
-
 
 <!-- MEMORY_FIELDS
 {

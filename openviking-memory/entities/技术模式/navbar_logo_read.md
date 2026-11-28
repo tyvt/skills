@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:19:56+08:00
+verdict_note: 产品2.0 Navbar.vue/app.js 源码命中 sysLogo/defaultLogo/platformConfig，logo 动态读取描述属实
+---
 # Navbar Logo 改为 Store 动态读取
 产品2.0 的 Navbar.vue 已将 logo 来源从静态引入改为从 store 动态读取，保留兜底。
 

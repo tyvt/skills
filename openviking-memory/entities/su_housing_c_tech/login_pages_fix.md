@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:22:52+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/src/pages.json 恢复 pages/login/index、forget、password、success 四条路由，登录路由缺失修复属实。
+---
 # 登录页路由缺失修复
 苏住房C 小程序因 `pages.json` 登录路由被删但代码仍跳转，导致 `navigateTo:fail page is not found`，已恢复路由。
 

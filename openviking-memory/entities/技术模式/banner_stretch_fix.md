@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:18:39+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/4（ZsImage.vue、index.vue、useStatusBar.js），代码现状与记忆描述一致。
+---
 # 组织架构页顶部横幅拉伸修复
 泰兴小程序物业端组织架构页顶部横幅图因组件样式覆盖与高度错误导致拉伸变形，已调整为完整铺满屏宽。
 

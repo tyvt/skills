@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:13:32+08:00
+verdict_note: 门户 UnifiedLogin.vue 源码命中 COMMERCIAL_CONTRACT_TEXT_2016_PDF/handleNavigate/window.open，PDF 分支描述属实
+---
 # 统一登录页静态PDF菜单分支
 统一登录页菜单项指向静态 `.pdf` 时须用 `window.open` 单独分支，且部署前须确认 public 文件存在。
 

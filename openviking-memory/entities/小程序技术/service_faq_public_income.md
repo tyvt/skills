@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:21:16+08:00
+verdict_note: 小程序 wygl-wxxcx-dev-slh/pages/service/index/index.vue 含「公共收益能用在哪些地方」，与答案更新一致。
+---
 # 公共收益使用范围客服答案
 pages/service/index/index.vue 智能客服中「公共收益能用在哪些地方？」的答案已更新为9项具体用途。
 

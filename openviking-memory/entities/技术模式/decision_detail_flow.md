@@ -7,8 +7,10 @@ valid_until: null
 source_of_truth: unknown
 gov_checked_at: 2026-11-18
 gov_note: 存量无 frontmatter；召回即验证，未采信为当前事实；无新证据不改正文
+audit_status: valid
+last_checked: 2026-11-28T07:48:58+08:00
+verdict_note: selectDecisionDetail(2)/fetchDecisionDetail(6)/decisionId(大量)命中真实代码，泰兴小程序查看表决流程接口封装存在，描述一致。
 ---
-
 # 查看表决流程接入
 泰兴小程序维修项目已接入「查看表决」流程，从对象详情跳转至表决详情页。
 

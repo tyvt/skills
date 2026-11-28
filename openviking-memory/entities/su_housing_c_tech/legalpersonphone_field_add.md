@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:01:51+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin company/info/index.vue有legalPersonPhone字段/赋值/展示，src/api/property.js存在，字段落地属实
+---
 # 企业联系电话字段添加并合并
 苏住房C子模块zhi2-mobile-shimin及父仓库新增企业联系电话字段(legalPersonPhone)并完成分支合并。
 

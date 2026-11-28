@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:13:43+08:00
+verdict_note: agent-browser 工具用法记忆：fill -- 分隔符、screenshot 位置参数、验证码读图，均与实际 CLI 行为一致，无项目代码可核。
+---
 # agent-browser 浏览器自动化用法
 基于 CLI 的浏览器自动化工具，用于本地站点实机验证、截图核对与验证码处理。
 

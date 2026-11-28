@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:54:31+08:00
+verdict_note: 产品2.0 toB/companyRecord/detail.vue-191 使用并注册 propertyContractTable，与补注册修复一致
+---
 # companyRecord detail.vue 补注册 propertyContractTable 组件
 在 `/toB/companyInfo` 对应的 `src/views/toB/companyRecord/detail.vue` 中使用了 `<propertyContractTable>` 但未 import 与注册，导致运行时 `Failed to resolve component` 告警，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:19:57+08:00
+verdict_note: 产品2.0 map.vue 中 getBuildingPaths/createSafeLatLng/isFinite/LatLng/Number 均在，腾讯地图 NaN 安全处理属实。
+---
 # 产品2.0 腾讯地图多边形坐标安全构造
 统计地图页因园区多边形 path 按错误分隔符解析成 NaN 崩溃，所有 LatLng 构造须走安全校验函数。
 

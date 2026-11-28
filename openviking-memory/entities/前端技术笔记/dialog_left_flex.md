@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:15:17+08:00
+verdict_note: 苏州市房地产监测V3 chooseHouseDialog.vue 等含 flex-0 0 290px 与 width 290px，与描述吻合。
+---
 # .dialog-left flex:1 致弹窗留白
 80% width dialogs had excess whitespace on the left after adding flex:1 to .dialog-left for height alignment.
 
@@ -22,7 +27,6 @@
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

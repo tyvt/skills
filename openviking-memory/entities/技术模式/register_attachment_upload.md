@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:23:30+08:00
+verdict_note: 苏州V3 register/Step3Appendix.vue 与 docs/frontend/common-errors.md 命中 getUnionAcceptTypes/uploadTip，注册附件重复提示删除属实。
+---
 # 三种注册流程附件上传组件
 苏州市房地产监测V3 的 zhi2-web-admin 中，三种注册流程的附件上传相关组件与提示文案位置说明（截至2026-11-13重复提示已删除）。
 

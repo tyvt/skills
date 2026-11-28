@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:14:52+08:00
+verdict_note: 产品2.0 pubBankDetailDay/index.vue 源码命中 手工对账/管理账户，对账界面优化属实
+---
 # 公共收益业务对账界面优化
 产品2.0 项目完成公共收益→账务对账→业务对账界面优化，涉及 benefit/pubBankDetailDay 与 benefit/bankDetailDay。
 
@@ -22,7 +27,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

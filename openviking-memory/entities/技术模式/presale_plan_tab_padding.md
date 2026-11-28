@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:18:19+08:00
+verdict_note: PresalePlanFillForm.vue 实含 tabs-bar/padding，属实
+---
 # 预售方案维护页 Tab 上内边距修复
 苏州市房地产监测V3 项目在预售方案维护页 `PresalePlanFillForm` 中为 Tab 栏增加 16px 上内边距，与预售申请详情里「楼幢信息」等区块的 Tab 顶距一致。
 

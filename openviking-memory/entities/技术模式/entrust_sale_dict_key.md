@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:14:36+08:00
+verdict_note: entrustSale/detail.vue 存在且用 getDicts(biz_state)+dictLabel 做业务状态字典回显，文件与机制属实。
+---
 # 委托代售详情页字典回显须匹配后端Key
 在 `src/views/presale/entrustSale/detail.vue` 中，业务状态字典 key 对齐后端 `BI` 枚举，保障详情页字典值正确回显。
 

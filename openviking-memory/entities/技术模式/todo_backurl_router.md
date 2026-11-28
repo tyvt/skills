@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:53:33+08:00
+verdict_note: 惠山二期G src/utils/ruoyi.js 含 navigateToTodoTask，main.js 含 resolveBackNavigationTarget，backUrl 返回链路属实。
+---
 # 将 backUrl 传入 Vue Router 3 的待办返回
 在 zhi2-web-admin 项目（Huishan Fase 2G）中，在“flowable 待办 → 业务详情 → 返回”场景下，定义如何将 backUrl 字符串有效且安全地传递给 Vue Router 3。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:18:42+08:00
+verdict_note: 产品2.0 QueryResetButtons/resetRangeFilter/treeRenderKey/subTableMixins/nextTick 在，Vue2 @reset 树形重置记忆属实。
+---
 # Vue 2 中 @reset 事件不稳定且树结构重置不完整
 在产品 2.0 的 zhi2-web-admin 中，Vue 2 的 @reset 事件无法稳定触发父组件，并且在过滤左侧树结构后，仅清除关键字无法恢复节点。
 

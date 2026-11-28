@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:49:11+08:00
+verdict_note: canCallWithAuthCodeZero(2)命中真实业务代码(小程序 wygl-wxxcx-dev-slh externalWebview.vue)，develop/trial 下authCode=0仍调selectMyHouse逻辑存在。
+---
 # 开发版与体验版 authCode=0 仍调用 selectMyHouse
 develop+trial 环境下 authCode=0 时仍正常请求 selectMyHouse，仅 release（正式版）跳过。
 

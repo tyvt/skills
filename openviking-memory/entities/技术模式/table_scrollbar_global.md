@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:00:39+08:00
+verdict_note: 苏住房G src/styles/index.scss 实存 -horizontal 与 scrollbar-thumb，横向滚动条全局常显规则属实。
+---
 # 表格横向滚动条全局常显规则
 苏住房G 中表格横向滚动条需始终显示时，必须落到 styles/index.scss 全局规则且横向单独放宽。
 

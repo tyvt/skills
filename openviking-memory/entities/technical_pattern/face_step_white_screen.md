@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:15:08+08:00
+verdict_note: 太仓一网通办H5 vote.js/election.ts 含 myOptionList/tMfOptionApplyList，FaceStep.vue 有 retry、wx.miniProgram、selectedOptionList，属实。
+---
 # FaceStep White Screen from Empty Array Truthiness
 In 太仓一网通办H5, an empty array `myOptionList` being truthy in JS skipped `optionGroupList`, causing empty optionList, face return submit failure, and FaceStep white screen.
 

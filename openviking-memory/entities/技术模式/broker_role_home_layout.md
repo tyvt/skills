@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:57:20+08:00
+verdict_note: 门户存在 inferTerminalType、resolveHomeLayoutVariant、hasBrokerHomeRole、jjjg，属实
+---
 # 经纪角色优先推断首页布局
 `inferTerminalType` 与 `resolveHomeLayoutVariant` 原先忽略经纪企业角色致首页误判，已改为企业角色优先使用 `broker` 布局。
 

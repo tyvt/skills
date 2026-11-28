@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:23:04+08:00
+verdict_note: 所属项目产品2.0未找到 guaranteeDeposit 修复符号；mSourceCode 实际在榆林G同源代码，项目归属与现状不符。
+---
 # 业务申请编号查询mSouseCode拼写错误
 在guaranteeDeposit组件中查询参数误写为mSouseCode，后端实际接收mSourceCode导致查询失效。
 

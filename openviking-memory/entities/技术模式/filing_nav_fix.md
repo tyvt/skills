@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:16:57+08:00
+verdict_note: 苏州V3 ruoyi.js 源码命中 buildDetailNavigation/changeDetail，价格备案变更导航修复属实
+---
 # 价格备案详情导航修复
 苏州市房地产监测V3 修复价格备案「备案列表」与「变更列表」共用页面时，变更菜单误进备案详情的问题。
 

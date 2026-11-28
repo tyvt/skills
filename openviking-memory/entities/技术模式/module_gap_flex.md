@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:04:38+08:00
+verdict_note: 苏住房C project/info/index.vue含.project-page flex布局，module-gap全仓=0(与'删掉无效module-gap类'一致)，父级flex gap间距约定属实
+---
 # uni-app 自定义组件根节点 margin 不生效改用父级 flex gap
 苏住房C 的 zhi2-mobile-shimin 中，父组件 scoped 样式作用不到自定义组件根节点，模块间距须用父容器 flex + gap 控制。
 

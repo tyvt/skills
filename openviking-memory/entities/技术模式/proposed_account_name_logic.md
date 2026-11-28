@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:43:39+08:00
+verdict_note: updateProposedAccountName/isProposedAccountNameDisabled 真实源码未命中（仅归档/会话），行号描述无法证明。
+---
 # 拟开户账户名称推导逻辑
 园区公共收益 zhi2-web-admin 的 pubRegulatoryAccount/detail.vue 中 form.proposedAccountName 字段的推导规则与触发时机。
 

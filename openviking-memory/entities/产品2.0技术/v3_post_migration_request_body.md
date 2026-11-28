@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:46:24+08:00
+verdict_note: 记忆归属产品2.0，但产品2.0/src/utils 下 apiV3Normalize.js 不存在、request.js 无 config.data==null 兜底；相关符号仅见于苏州市房地产监测V3，描述与归属项目现状不符。
+---
 # 加密/V3 POST 化改造后 GET→POST 迁移请求体坑
 等保加密改造把非白名单 GET 统一改写为 POST 后，出现空 body、路径参数、字典 body 形态三类静默失败。
 

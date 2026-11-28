@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:28:02+08:00
+verdict_note: 苏州V3 system/user/detail.vue 命中 IDCardNumber/idType，与证件号必填及格式校验修复一致。
+---
 # 用户管理证件号码必填且校验身份证格式
 苏州市房地产监测V3 中用户管理新建与编辑缺失证件类型及号码必填校验，需补充规则并校验身份证格式。
 

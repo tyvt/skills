@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T03:19:34+08:00
+verdict_note: 苏住房G formatters/index.js subdistrictFormatter 命中，代码一致
+---
 # 开户申请管理主体名称弹窗街道社区编码显示问题（苏住房G）
 苏住房G 项目 benefit/pubRegulatoryAccount/detail.vue 中开户申请→管理主体名称弹窗（showCompanyDialog）街道、社区列显示编码而非名称。
 
@@ -16,7 +20,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
 - 所属项目：苏住房G；来源会话ID：63c29103-0eb8-4867-986d-5ca6a0993ecb；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

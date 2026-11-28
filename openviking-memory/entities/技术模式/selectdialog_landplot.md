@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:00:04+08:00
+verdict_note: 园区公共收益 存在 clearSelectionOnTreeChange、landPlotId、zs-select-dialog-func，属实
+---
 # 楼幢弹窗禁止跨宗地多选
 园区公共收益项目楼幢授权类弹窗要求单次仅选一个宗地下的楼幢，通过 `clearSelectionOnTreeChange` 与提交校验实现。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:46:46+08:00
+verdict_note: 苏住房C uni.scss、TypeChoose.vue、App.vue、FormLocal.vue 命中，背景色铺满修复描述与文件一致。
+---
 # 全局页面背景色铺满修复
 小程序根节点 min-height:100% 依赖父级高度致背景不铺满，改用 uni-page-body 100vh 加根节点 inherit 全局解决。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:51:19+08:00
+verdict_note: personnelCertificate.js 含 companyAdd/companyUpdate，personnel-record.spec.js 实存；记录 E2E 500 待排查，属实。
+---
 # 企业证书companyAdd通Update报500
 苏州市房地产监测V3 中 E2E 验证企业证书 companyAdd 成功但 companyUpdate 编辑阶段响应 500，需排查后端接口逻辑。
 
@@ -13,7 +18,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

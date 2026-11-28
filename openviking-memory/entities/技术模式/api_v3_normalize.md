@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:35:33+08:00
+verdict_note: apiV3Normalize.js 存在于 zhi2-web-admin 体系（苏州V3），拦截器实现与记忆转换规则相符；项目归属标签略有出入但产物真实
+---
 # apiV3Normalize 接口拦截转换
 `产品2.0` 项目通过 `src/utils/apiV3Normalize.js` 拦截器将 V2 风格接口自动转换为 V3 规范。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

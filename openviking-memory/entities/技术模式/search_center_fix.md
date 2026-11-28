@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:49:29+08:00
+verdict_note: zs-search-form.vue 含 multiLineRowAlign、multiLineButtonMarginTop、QueryResetButtons，与两行搜索栏垂直居中修复描述一致。
+---
 # 两行搜索栏垂直居中修复
 苏州市房地产监测V3 的 zs-search-form 相关组件修复了两行搜索栏按钮与搜索项未垂直居中问题。
 

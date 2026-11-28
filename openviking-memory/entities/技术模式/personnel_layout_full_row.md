@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:20:52+08:00
+verdict_note: 苏州市房地产监测V3 PersonnelBasicInfoLayout.vue-93 有 .el-col--full-row 豁免、AgencyPersonnelBasicInfoFormFields.vue-35 挂类、FORM_COL_FULL 存在，完全吻合
+---
 # 整行字段未豁免导致半宽
 在项目 苏州市房地产监测V3 中，人员信息布局组件强制两列未豁免，导致整行字段出现半宽。
 

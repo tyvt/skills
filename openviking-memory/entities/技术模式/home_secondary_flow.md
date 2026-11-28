@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:55:58+08:00
+verdict_note: 门户 HomeLayoutAdmin.vue-211/435 存在 secondHandHouseTrade→biz-flow-secondary--wide，与functionCode加宽一致
+---
 # 首页次要业务行按 functionCode 加宽
 HomeLayoutAdmin 次要板块行用 nth-child(1/2) 分配 flex 在三列场景会不一致，需统一 flex 并仅对特定 functionCode 加宽类。
 

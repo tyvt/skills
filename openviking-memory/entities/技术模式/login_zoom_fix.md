@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:22:08+08:00
+verdict_note: login.vue 含 520px+object-fit-cover，syncLoginBoxLayout 已删除，固定尺寸修复属实。
+---
 # 登录框加载放大修复
 苏州市房地产监测V3 中登录框因 JS 动态计算尺寸加载放大，改为固定尺寸消除问题。
 

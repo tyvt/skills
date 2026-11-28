@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:51:10+08:00
+verdict_note: 苏住房G存在 index.vue/companyListQuery.js，zs-search-form 与 bizState 命中，排查结论有代码支撑。
+---
 # 筛选参数 bizState 多值逗号串排查
 苏住房G 筛选参数 bizState 出现多值逗号串而页面单选，根因为 zs-search-form 对 bizState 全局 multiple 改写历史翻转。
 ## 问题根因

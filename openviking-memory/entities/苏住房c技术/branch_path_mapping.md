@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:17:08+08:00
+verdict_note: 苏住房C main-v2.1 分支 ZsPaging 路径为 @/components/ZsPaging（pages.json 与 import 均证实），与对照表一致。
+---
 # 苏住房C同源项目分支路径适配
 苏住房C 的 zhi2-mobile-shimin 与泰兴小程序、苏州房地产监测V3 同源复制，但 main-v2.1 与 -mp 两分支已分叉出不同路径体系，迁移须按对照表改。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:47:11+08:00
+verdict_note: 园区公共收益 命中 getLandPlotCodeRequestHeaders 与 zs-remark，宗地号中文请求头编码修复属实
+---
 # 宗地号含中文致保存报服务器异常
 园区公共收益物业管理区域新增保存报「服务器异常」，根因是请求头写入了中文。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:12:47+08:00
+verdict_note: security.js 含 bindHouseByLingXi/POST /security/ctAuth/lingXi/bindHouse/authCode，属实
+---
 # 灵锡登录成功后仍需单独调用绑房接口
 惠山二期H5中灵锡登录与绑房是两个独立步骤，仅登录成功不代表绑房成功。
 

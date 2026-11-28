@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:22:38+08:00
+verdict_note: 太仓G VoteViewLite.vue 命中 toFixed(2)，小数位修复属实
+---
 # VoteViewLite 未使用 toFixed 导致生成过多小数位
 VoteViewLite.vue 中的计算比例属性直接返回了 float，且 v-money:2 指令未格式化异步更新。
 

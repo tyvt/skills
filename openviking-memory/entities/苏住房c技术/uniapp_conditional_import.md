@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:15:50+08:00
+verdict_note: echarts-uniapp.vue-16 import echarts-instance.js，单一实例模块方案属实
+---
 # uni-app 条件编译同名 import 触发 ESLint 重复声明
 苏住房C小程序提交时 pre-commit 的 ESLint 报重复定义，根因是 uni-app 条件编译块里同名 import 被静态分析误判，需抽单一实例模块按平台赋值。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:13:40+08:00
+verdict_note: i淮安H5 automaticAdd.vue 命中 addOwnerDirectly、submitting 防重复锁，与记忆一致。
+---
 # 添加业主接口加loading防重复提交
 i淮安H5 在确认添加业主调用 addOwnerDirectly 时增加全屏 loading 遮罩与提交锁。
 

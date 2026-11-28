@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:42:18+08:00
+verdict_note: 门户homeDataMixin.js含layoutVariant逻辑，index-new.vue作为编排器存在，三角色布局改造描述与现状一致。
+---
 # 门户首页角色化布局改造
 门户首页改为按 layoutVariant 渲染三种角色布局（admin/developer/broker），构建已通过。
 
@@ -25,7 +30,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
 - 验证证据：cursor 会话提取；所属项目：门户；来源会话：6756ce12-ea8e-4edc-8e34-96c59e3ed137
-
 
 <!-- MEMORY_FIELDS
 {

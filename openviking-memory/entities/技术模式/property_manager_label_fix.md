@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:11:36+08:00
+verdict_note: 苏住房G 的 propertyManager/detail.vue 命中'物业服务人员姓名'文案，与记忆标签修复一致。
+---
 # 物业人员新增页字段标签修复
 苏住房G项目propertyManager/detail.vue新增时职位未选导致字段标签误显示「姓名」，已固定为「物业服务人员姓名」。
 

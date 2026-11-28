@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:36:21+08:00
+verdict_note: git 核对 无锡市区小程序嵌入H5 存在 tag 202611131548 且分支 main-sfb，与记忆父仓 tag/分支一致。
+---
 # zhi2-mobile-shimin-h5-c-unlimited
 无锡市民/苏服办 C 端父仓库，包含 zhi2-mobile-admin-h5-c-unlimited 子模块，当前工作分支 main-sfb。
 
@@ -18,7 +23,6 @@
 
 ## 相关缺陷
 - 业主决策确认后打开失败/无反应的排查与修复详见 bug/sfb_vote_open 实体。
-
 
 <!-- MEMORY_FIELDS
 {

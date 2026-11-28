@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:19:41+08:00
+verdict_note: contractRevoke/detail.vue 实存且含 zs-input/el-input 闭合标签主题；zs-input 亦为合法组件，修复描述与现状一致。
+---
 # 修复带有 zs 前缀的 Vue 闭合标签
 在 苏州市房地产监测V3 项目中，闭合标签 `</el-input>` 和 `</el-button-group>` 被错误地写成了 `</zs-input>` 和 `</zs-button-group>`，导致 Vite 编译错误。
 

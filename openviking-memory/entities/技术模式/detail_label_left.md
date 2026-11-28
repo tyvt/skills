@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:13:28+08:00
+verdict_note: 监测V3 detail-template.vue 命中 getLabelAlignClass、detail-label-main，与记忆标签左对齐一致。
+---
 # detail-template 标签列全局左对齐
 苏州市房地产监测V3 完成 detail-template 组件标签列全局左对齐改造，仅修改一个文件。
 ## 改动内容

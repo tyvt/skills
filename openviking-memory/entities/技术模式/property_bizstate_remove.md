@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:51:49+08:00
+verdict_note: propertyContract/components/index.vue 仍存 bizState- isAddListPage?'2'-undefined 与「默认仅展示已备案」黄色提示，与记忆称移除默认筛选/提示矛盾。
+---
 # 三列表页移除默认「已备案」筛选（苏住房G）
 苏住房G 物业管理区域列表、前期物业合同列表、物业合同列表已移除业务状态默认「已备案」筛选。
 

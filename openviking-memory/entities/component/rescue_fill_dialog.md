@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:19:19+08:00
+verdict_note: RescueFillDialog.vue 含 loadComplex+StageFilterDialog；rescue-workorder/index.vue 含 useCommonApi+loadComplex，复用组件属实。
+---
 # Rescue Fill Dialog
 RescueFillDialog is the Vue popup component used by ZenTao task 2942 to select warning item and property management area before rescue workorder filling.
 

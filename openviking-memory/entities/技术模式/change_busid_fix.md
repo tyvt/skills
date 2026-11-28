@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:37:23+08:00
+verdict_note: 苏州V3 companyRecord.js-186 resolveLicenseAppendixBusId 精确命中，busId 修复可证
+---
 # 变更审核中按变更ID查询要件修复
 苏州市房地产监测V3 修复变更处于主管部门审核中时要件 busId 误用备案 ID 的问题，改为使用变更单 ID。
 

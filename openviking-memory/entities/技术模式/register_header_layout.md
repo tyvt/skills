@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:42:37+08:00
+verdict_note: V3 命中 RegisterPageHeader(11)、register-page-banner(1)，注册页横幅标题布局属实。
+---
 # 注册页横幅与标题布局规范
 RegisterPageHeader 组件在房地产开发企业/经纪机构账号注册页的横幅背景图已自带平台名，故横幅内不渲染 HTML 标题，页面标题移至横幅下方。
 

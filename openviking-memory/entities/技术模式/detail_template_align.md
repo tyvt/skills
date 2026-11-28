@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:16:32+08:00
+verdict_note: 苏州市房地产监测V3 detail-template.vue 确认 getLabelAlignClass/getLabelContentStyle，默认为 left、flex-start，无 right，左对齐描述属实。
+---
 # detail-template 将标签左对齐
 在苏州市房地产监测V3中，组件 `detail-template.vue` 的标签默认对齐方式已从右侧全局更改为左侧。
 
@@ -17,7 +22,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：0e6522ee-5877-4b0d-9156-b0f67a688a71
-
 
 <!-- MEMORY_FIELDS
 {

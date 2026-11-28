@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:26:32+08:00
+verdict_note: 苏住房C icon-checked/icon-nocheck SVG 已恢复属实，但 TitleCard.vue-4 仍用 <ZsImage -src=iconSrc>，未见内置 CSS 画的选中/未选中圆，所述最终 CSS 方案未落地。
+---
 # SVG图标重构误删改用组件内置CSS绘制
 苏住房C小程序在重构中误删SVG矢量图标文件，导致状态指示类小图标静默失效，最终改用组件内置CSS绘制。
 

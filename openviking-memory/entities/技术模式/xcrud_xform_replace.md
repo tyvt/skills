@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:24:23+08:00
+verdict_note: 园区物管2.0 XForm.vue 命中 xForm/validate，与本地 XForm 替换 xcrud 一致。
+---
 # 移除 xcrud 依赖本地 XForm 兼容替换
 园区物管2.0 工作流设计器移除 xcrud 依赖，以本地 XForm.vue 按能力子集与同签名兼容替换。
 

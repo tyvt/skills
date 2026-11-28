@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:23:31+08:00
+verdict_note: 产品2.0 main.js-206 createInstance 实为 instance.$message.error(text)，无 MessageBox.alert、无 import { MessageBox } from 'element-ui'；所述弹窗导入修复在当前代码不存在。
+---
 # main.js 弹窗未定义修复
 产品2.0 修复 `createInstance` 加密初始化失败时因 `MessageBox` 未导入而抛出 ReferenceError 的问题。
 

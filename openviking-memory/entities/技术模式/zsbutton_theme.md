@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:14:23+08:00
+verdict_note: 泰兴小程序 ZsButton.vue 绑定 -style=btnStyle、导入 STAFF_PRIMARY from theme.js、type=primary 分支均在，主题色统一修复属实。
+---
 # 员工端按钮主题色全局统一
 泰兴小程序员工端 `ZsButton` 组件因读不到页面 `--primary-color` 而回退业主端深蓝，已修复为天蓝 `#1677ff`。
 ## 问题根因

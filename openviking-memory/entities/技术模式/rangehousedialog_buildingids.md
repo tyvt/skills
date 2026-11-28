@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:22:27+08:00
+verdict_note: 太仓G RangeHouseDialog.vue 实存并命中 buildingIds，与传参修复主题一致。
+---
 # RangeHouseDialog 的 buildingIds 误拼字符串致后端报错
 RangeHouseDialog.vue 的 getRightList 将 buildingIds 通过 checkList.join(',') 拼为字符串传给后端，后端需数组，导致报错。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:47:52+08:00
+verdict_note: 代码中 -deep( 广泛用于 zs-select/zs-like-select.vue 等，Vue3 弃用 --v-deep 属实；但 ImageViewer 仍有 --v-deep 残留，核心迁移模式成立。
+---
 # 弃用 ::v-deep 组合符改 :deep()
 Vue3 构建样式告警 ::v-deep 作为组合符已弃用，需全局改为函数式深度选择器。
 ## 问题描述

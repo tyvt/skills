@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:37:53+08:00
+verdict_note: 苏住房G regionBankAuth/index.vue 列 key 含层级+prop+type(L30)、listRequestId 序号保护(73)，切换错乱修复属实。
+---
 # 树层级切换同列文字开关错乱
 苏住房G行政区域银行授权页左侧树在市/区/街道间切换时，「启用状态」列有时显示字典文字、有时显示开关，静止正常，快速切换更乱。
 

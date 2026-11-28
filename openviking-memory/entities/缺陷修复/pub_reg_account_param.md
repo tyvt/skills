@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:22:03+08:00
+verdict_note: pubRegulatoryAccount/detail.vue 等含 isPubRegulatoryAccount/showBankDialog/workBank，筛选参数属实
+---
 # 银行对话框中的公共监管账户筛选
 在 Suzhou Housing G 项目中，参数 isPubRegulatoryAccount 仅当模式不为 'openedAdd' 时发送。
 
@@ -22,7 +27,6 @@
 - 所属项目：苏住房G
 - 验证证据：extracted source=cursor project=苏住房G
 - 来源会话：d88a1f97-8d9a-4d6d-a7cd-02ddf13b5a0d
-
 
 <!-- MEMORY_FIELDS
 {

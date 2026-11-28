@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:38:41+08:00
+verdict_note: V3 versionManagement/template/contractRevoke 三个 index.vue 均无 deleteType/deleteRequest，走 mixin 默认 v1，删除接口对齐属实。
+---
 # 销售合同四菜单删除接口V3对齐
 苏州市房地产监测V3 项目完成销售合同四菜单删除接口 V3 对齐，走 mixin 默认 v1。
 

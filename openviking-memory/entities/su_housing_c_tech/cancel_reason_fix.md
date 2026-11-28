@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T17:10:16+08:00
+verdict_note: 记忆称已去掉 margin-left-24px，但 cancellationReason.vue-132 仍有 margin-left-24px，且无 .other-reason-section，描述与现状不符
+---
 # 账户注销页其他原因输入框偏移修复
 苏住房C小程序注销原因页「其他原因」输入框因多余 margin 向右溢出，已去除使其对齐。
 

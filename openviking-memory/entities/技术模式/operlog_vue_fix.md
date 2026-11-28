@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:17:32+08:00
+verdict_note: 苏住房G operlog 相关 detail.vue 源码命中 moduleName/businessName，Vue 警告修复描述属实
+---
 # 操作日志页 Vue 警告修复（苏住房G）
 苏住房G 项目 system/operlog/index.vue 修复 moduleName/businessName 未定义导致的 Vue 警告。
 

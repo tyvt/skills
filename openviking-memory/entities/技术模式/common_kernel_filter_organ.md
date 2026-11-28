@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:41:26+08:00
+verdict_note: 苏住房G源码 companyManagement/components/index.vue 命中 organType==='02'、sys_yes_no、'是否分支机构'，与描述一致。
+---
 # 共用内核列表按 organType 差异化筛选项
 companyManagement 下多菜单共用列表内核，按 organType 条件替换筛选项，仅影响指定菜单。
 

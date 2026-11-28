@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:44:55+08:00
+verdict_note: PermitHistoryPanel handleView 用 buildNavigationByFilePath('presale/permit/detail')(L149)及 msgError 文案(L155)，与跳转修复描述一致。
+---
 # 预售许可申请历史查看跳转修复
 苏州市房地产监测V3 中预售许可申请历史「查看」跳转逻辑已修复，不再出现「页面未授权或不存在」。
 

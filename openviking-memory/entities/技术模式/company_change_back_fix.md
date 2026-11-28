@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:46:32+08:00
+verdict_note: ruoyi.js buildDetailNavigation(L705) 自动写入 backUrl-listRoute.path(L706)，companyRecord/detail.vue 有 handleChangeBack，与返回按钮修复描述一致。
+---
 # 企业入网变更备案返回按钮修复
 苏州市房地产监测V3 项目修复「详情-企业入网变更备案」页面「返回」按钮无效问题。
 

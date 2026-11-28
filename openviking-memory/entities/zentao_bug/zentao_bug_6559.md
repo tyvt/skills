@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:18:59+08:00
+verdict_note: pubAllotNotice/detail.vue noticeAmount/displayAsWithContract 仅命中归档json，源码不存在；内容为会话流水账
+---
 # 禅道 Bug 6559
 zhi2-web-admin 受益分配通知单（pubAllotNotice）detail.vue 查看态字段缺失与金额兜底缺陷；2026-11-13 完成前端根因定位，计划待人工确认，代码尚未改动。
 

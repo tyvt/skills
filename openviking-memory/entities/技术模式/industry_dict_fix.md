@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:54:29+08:00
+verdict_note: 苏州市房地产监测V3 companyApplyAudit/detail.vue-234 实存 getDicts('INDUSTRY_ASSOCIATION')，字典翻译修复在代码中。
+---
 # 未翻译的 INDUSTRY 字典在详情中显示原始值
 
 在项目 苏州市房地产监测V3 中，`companyApplyAudit/detail.vue` 和 `institutionRegister/detail.vue` 未应用 `INDUSTRY_ASSOCIATION` 字典的翻译。

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:02:56+08:00
+verdict_note: 苏住房防汛C端 form/index.vue-453 含修正后文案「请使用水印相机拍摄…5MB…png/jpg/jpeg…最多5张」，内容属实（行号453而非456）
+---
 # ZenTao Bug 6957 现场图片提示文案
 禅道缺陷 6957：zhi2-mobile-query-h5-c 项目检查填写页「现场图片」上传提示文案错误，已修正并完成实机验证、推送与禅道回写。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:56:44+08:00
+verdict_note: 产品2.0 存在 pubownerDecision 与 .sub-container 样式，描述属实
+---
 # 由重复的 list-card 引起的双边框和水平线
 涉及外部 list-card 导致双边框的广告页面的技术规范。
 ## 问题根因
@@ -14,7 +19,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：37a43ff8-4058-4152-bac5-a0c1e5aa7270
-
 
 <!-- MEMORY_FIELDS
 {

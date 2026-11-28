@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T15:48:26+08:00
+verdict_note: tableColumnMeasure.js-30 实存 isMeasureColumnProp(prop) 及调用，列识别规则描述属实。
+---
 # Area表格列识别与排除规则
 核对 `src/views` 带 `Area` 的表格 `prop` 均能被 `isMeasureColumnProp` 识别，行政区划替换与排除规则一致。
 
@@ -16,7 +20,6 @@
 - 验证证据：src=苏州市房地产监测V3/116.md
 - 涉及文件：路由信息.json、companyRegister/index.vue、ListTemplate.js、zs-table-column.vue、tableColumnMeasure.js、formatters/index.js、package.json
 - 所属项目：苏州市房地产监测V3；来源会话：211494e9-a81b-4b9a-af2c-3ec7d67b86e9；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

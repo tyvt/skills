@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:52:44+08:00
+verdict_note: 苏住房C存在 build.sh、vite.config.ts，dist 输出与子模块 tag 处置有代码支撑。
+---
 # 主分支打包输出目录必须为dist且分支发版需打tag
 苏住房C在 main-v2.1 / sfb 等分支并行发版，主分支 build 脚本输出目录被改成非 dist 破坏构建链路，需恢复 dist 并逐分支核对 tag。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:57:36+08:00
+verdict_note: 苏州市房地产监测V3 detail.vue 含 EntrustBuildingTable，E2E 含 entrust-sale-building-delete-btn，删除按钮修复属实。
+---
 # 委托代售楼幢列表删除按钮修复
 苏州市房地产监测V3 中委托代售详情页 `EntrustBuildingTable.vue` 的行内删除按钮无效问题已修复。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

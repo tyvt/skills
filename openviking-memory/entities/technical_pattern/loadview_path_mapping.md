@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:46:32+08:00
+verdict_note: 园区物管2.0 权威 permission.js 有 loadView 但无 houseInstructionExt/propertyManagementHouseDetail 等映射表命中（仅迁移归档有），无法证明该映射修复。
+---
 # 动态菜单 loadView 路径兼容映射
 后端下发的路由 component 字符串与前端 views 目录迁移改名不一致时，在 permission.js 的 loadView 增加旧路径到新路径的兼容映射表。
 ## 问题背景

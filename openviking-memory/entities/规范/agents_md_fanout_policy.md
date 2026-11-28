@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:46:39+08:00
+verdict_note: 当前 dsh/AGENTS.md 确有'并行扇出首选 orchestrate'条款（2026-11-24 实测校准），记忆描述与现状一致。
+---
 # AGENTS.md 并行扇出策略
 DSH 的 AGENTS.md 中规定会话并行执行路径的条款，2026-11-24 依据全库 A/B 实测改为首选 orchestrate。
 

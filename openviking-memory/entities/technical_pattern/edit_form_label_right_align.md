@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:47:16+08:00
+verdict_note: 代码库中普遍存在 label-position="right" 与 detail-from-container/detail-form 右对齐约定，zs-form 右对齐分支属实。
+---
 # Edit Form Label Right Align
 Zhi2-web-admin adjusted edit-state horizontal form labels to right-align globally in Suzhou real estate monitoring V3.
 
@@ -15,7 +20,6 @@ Zhi2-web-admin adjusted edit-state horizontal form labels to right-align globall
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：fc1bfee3-7801-4bc0-80fd-6f073ce051f3
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:11:33+08:00
+verdict_note: zljg/companyRecord/detail.vue 与 zljg/agencyRecord/detail.vue 壳页面在 V3 源码存在，formMode/companyRecord 命中，描述属实。
+---
 # 租赁机构变更须本菜单页内切换查看编辑
 苏州市房地产监测V3 中租赁端变更逻辑由硬编码跳转改为本菜单页内切换查看/编辑态，避免离开当前菜单。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:58:12+08:00
+verdict_note: 产品2.0 StatisticsDialog.vue 含 88vh，zs-dialog.vue 含 dialog-box，弹窗溢出修复属实。
+---
 # 数据量不可控的 zs-dialog 弹窗溢出
 当详情页打开承载多个数据区块的 zs-dialog 弹窗时，数据量超出视口会将标题栏和关闭按钮顶出屏幕外，导致无法关闭。
 ## 问题根因

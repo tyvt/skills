@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:56:16+08:00
+verdict_note: 园区物管2.0 alert/index.vue 含 transition-transform、box-shadow 0.3s、tableTr，transition-all 已移除，闪烁修复落地。
+---
 # 表格加载后统计卡片闪烁修复
 园区物管2.0 中表格加载完成后统计卡片因宽度变化触发过渡动画而闪烁，已限制过渡属性并固定表格高度。
 

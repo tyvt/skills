@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:53:04+08:00
+verdict_note: FORM_COL_WIDE、getItemStyle 与「封闭设施」在代码中实存，三列布局修复属实。
+---
 # 「封闭设施」区块三列布局修复
 苏州市房地产监测V3 修复「封闭设施」区块位置字段误设为 FORM_COL_WIDE（占 2 列）导致看起来像两列布局的问题。
 

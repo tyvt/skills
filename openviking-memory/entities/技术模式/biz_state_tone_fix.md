@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:49:18+08:00
+verdict_note: 苏州市房地产监测V3 全仓无 bizStateTone 函数（InfoCardDialog.vue、personnelStatus.js 均无），无已备案/有效判绿逻辑，与描述不符。
+---
 # bizStateTone漏已备案致状态圆点误灰修复
 在 `InfoCardDialog.vue` 的 `bizStateTone` 中，字典值「已备案」原落入灰分支致状态圆点误灰，改为先判异常（红）再判备案/有效（绿），未知灰，圆点用 `currentColor` 同步变色。
 

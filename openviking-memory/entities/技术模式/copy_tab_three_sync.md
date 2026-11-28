@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:24:36+08:00
+verdict_note: 园区物管2.0 statisticsMapDetail/index.vue 命中 sourceData/contentShow，与复制Tab三处同步修复一致。
+---
 # 复制Tab区块三处同步遗漏
 园区物管2.0 中从其他页面复制 Tab/区块后，因三类同步点未对齐导致 Tab 不加载、不请求、不展示的已知坑。
 

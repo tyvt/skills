@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:42:53+08:00
+verdict_note: 园区公共收益 CandidateDialog.vue 命中 showPropertyFeeCertificate 与 isOwnerIdentity，业委会候选人物业费证明条件属实。
+---
 # 业委会征集物业费证明依业主身份必填
 园区公共收益项目(zhi2-web-admin)中 CandidateDialog.vue 将 showPropertyFeeCertificate 返回条件改为 isOwnerIdentity，使业委会候选人征集显示必填物业费结清证明。
 

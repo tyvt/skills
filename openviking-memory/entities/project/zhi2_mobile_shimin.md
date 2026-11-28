@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:22:22+08:00
+verdict_note: menuRouteMap/propose-new 命中苏住房C/szffluzm 与 zhi2-mobile-shimin，项目结构与迁移描述属实
+---
 # zhi2-mobile-shimin
 uni-app Vue3 H5 project for Suzhou Housing mobile C-end (owner initiative/signing), frontend dir D:\repository\苏住房C\zhi2-mobile-shimin, connects to backend transaction services, pushed to origin (gitlab.zhi.com).
 

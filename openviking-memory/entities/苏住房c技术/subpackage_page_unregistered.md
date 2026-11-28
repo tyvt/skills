@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:53:18+08:00
+verdict_note: 苏住房C 存在 setting/userInfo、setting/realInfo 与 subPackages 分包注册，描述属实
+---
 # 分包新增.vue未注册pages.json致page not found
 苏住房C小程序在 pages_my 分包新增 setting/userInfo、setting/realInfo 等 .vue 页面后，未在 pages.json 对应分包 pages 数组补注册，运行时报 navigateTo:fail page not found。
 

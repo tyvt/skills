@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:25:53+08:00
+verdict_note: border-top- 1px solid #f0f0f0 命中10处，list-card .el-table 表头顶边线可核。
+---
 - 在 `src/styles/index.scss` 的 `.list-card .el-table` 添加 `border-top: 1px solid #f0f0f0` 补全表头顶边线
 - 底边由分页或 `--bottom-spacing` 处理避免重复
 - 涉及文件：pubCommunityBook/index.vue、ListTemplate.js、fix-list-card.cjs、zs-table.vue、zs-pagination.vue、main.js、index.scss、element-ui.scss

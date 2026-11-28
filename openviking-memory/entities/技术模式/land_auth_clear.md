@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:19:08+08:00
+verdict_note: 园区公共收益 zs-select-dialog-func.vue 与 property/complex/detail.vue 命中 clearSelectionOnTreeChange，跨宗地清空防提交属实。
+---
 # 楼幢授权仅宗地维度切换清空已选防跨地提交
 楼幢授权去除项目维度仅保留宗地，须约束单宗地操作，SelectDialog新增clearSelectionOnTreeChange配置。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:44:05+08:00
+verdict_note: 江阴H5的src/api/security.ts含loginByUid及token字段，option外链登录链路描述与现状一致。
+---
 # 江阴H5 option 外链登录链路
 江阴H5 通过 URL 的 `option` 参数实现外链免密登录，以密文调用 `loginByUid` 完成单点进入。
 

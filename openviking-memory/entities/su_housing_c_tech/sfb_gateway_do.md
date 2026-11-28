@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:21:35+08:00
+verdict_note: 苏住房C 无 gateway.do/zs-path/VITE_APP_USE_SFB_DISPATCHER、无 dispatcher.js；SFB 网关实现在别仓，与记忆标注项目不符，无法证实
+---
 # 苏服办网关分发请求格式
 苏住房C 在开启 VITE_APP_USE_SFB_DISPATCHER=1 后，所有接口统一 POST 到苏服办开放平台 gateway.do，由 header 中的 zs-path 指定真实路径。
 

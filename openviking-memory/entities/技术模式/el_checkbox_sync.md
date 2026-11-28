@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T08:13:13+08:00
+verdict_note: unitCheckState/syncUnitCheckState 在排除skills/的真实业务代码0命中，仅见于skills/记忆归档自引用；BuildingTable.vue存在但无此v-model/watch实现，无法证明有效。
+---
 # el-checkbox 单独使用须 v-model 配合 watch 同步
 `el-checkbox` 单独使用仅靠 `:value` 无法刷新视图，须用 `v-model` 绑定状态对象并借 `watch` 同步选中。
 

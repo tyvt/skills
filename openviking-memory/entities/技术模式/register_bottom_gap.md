@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:42:12+08:00
+verdict_note: 苏州市房地产监测V3 InstitutionRegisterSingleForm.vue 唯一命中，租赁机构底部空白修复与文件一致。
+---
 # 租赁机构注册底部空白过大修复
 苏州市房地产监测V3 租赁机构注册页因全局 padding 与协议 margin 叠加导致底部空白过大的 bug 与修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:10:11+08:00
+verdict_note: 监测V3 中 getRouteProjectIdForLimitAdd、syncAddModeProjectIdFromRoute 命中 limitFormMixin.js，findBuildingList 命中，与记忆改动一致。
+---
 # 房屋限制管理跳转projectId传错修复
 苏州市房地产监测V3中从「房屋限制管理」项目详情跳转后 findBuildingList 的 projectId 传错问题已修复。
 

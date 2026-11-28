@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:46:59+08:00
+verdict_note: 苏州市房地产监测V3 DeveloperBasicInfoDetail.vue、attachmentDraw.vue、companyRecord.js 存在，审核总线码修复描述具体。
+---
 # 企业详情未传审核总线码与变更ID致查看缺失
 苏州市房地产监测V3 中企业基本信息详情页未向 operation-btn-group 传递审核总线码与变更单 ID，导致审核流程查看按钮缺失。
 

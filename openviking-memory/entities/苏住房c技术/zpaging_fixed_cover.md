@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:18:52+08:00
+verdict_note: newHouse/index.vue 存在并引用 conditionScreening，z-paging 与 sticky 在源码命中，属实。
+---
 # z-paging默认fixed全屏铺开致导航栏遮挡与sticky失效
 苏住房C的uni-app列表页因z-paging默认fixed:true全屏固定定位，导致列表遮挡自定义导航栏且筛选栏sticky不吸顶。
 

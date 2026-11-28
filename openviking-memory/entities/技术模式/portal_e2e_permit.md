@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:50:59+08:00
+verdict_note: public-portal-visual.spec.ts-9 实存 expectSharedFormDialogLayout 且用于 permit 双栏断言，描述属实。
+---
 # 门户E2E双栏permit区对齐断言
 public-portal-visual.spec.ts 中 expectSharedFormDialogLayout 对容器下全部 .portal-detail-row 要求标签/值落在同一绝对列（max-min ≤ 1px）。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:31:09+08:00
+verdict_note: V3 实见 no-auto-query(8处)、PresaleSelectBuildingDialog、CashsaleSelectBuildingDialog，自动查询修复落地，一致。
+---
 # 选择楼幢弹窗关闭打开时自动查询
 苏州市房地产监测V3 修复「选择楼幢」弹窗因公共组件 `zs-select-dialog` 在 `opened` 时自动执行 `getList()` 清空表格导致列表不显示的问题。
 

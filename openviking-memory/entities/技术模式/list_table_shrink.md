@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:30:08+08:00
+verdict_note: V3 zs-table.vue 实见 inListCard、shouldSparseAutoHeight、shouldAutoFillHeight，列表收缩修复落地，一致。
+---
 # 列表页表格空白区域修复（苏州市房地产监测V3）
 苏州市房地产监测V3 修复列表页表格下方空白区域，表格数据少于 10 行时自动按内容收缩。
 

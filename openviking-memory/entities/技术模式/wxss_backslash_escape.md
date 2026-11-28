@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:07:42+08:00
+verdict_note: 泰兴小程序 uno.config.ts/OptionCardList.vue 命中 leading-1-4，leading-1.4 已不存在，WXSS 转义修复属实
+---
 # WXSS不支持选择器反斜杠转义致报错
 泰兴小程序 uno.config.ts 的 leading-1.4 规则生成带反斜杠选择器，微信 WXSS 不支持而编译报错。
 ## 问题根因

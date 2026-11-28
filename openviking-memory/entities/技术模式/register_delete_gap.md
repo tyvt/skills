@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T12:37:26+08:00
+verdict_note: 记忆称仓库仅 uploadAnonymous 无 deleteAnonymous；实机 appendixAnonymous.js 有 deleteAnonymousAppendix，institutionRegister.js 调用它，描述与现状不符。
+---
 # 注册流程中不一致的删除 API
 在项目 苏州市房地产监测V3 中，三个注册流程在 Step3 的附件删除实现上不一致。
 

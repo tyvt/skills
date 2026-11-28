@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T20:59:01+08:00
+verdict_note: 产品2.0 中 guaranteeDeposit* 系列文件及 TERMINATED_AGREEMENT_STATE/fetchAccountAndAgreement 均为 0，仅见于迁移归档，描述与现状不符。
+---
 # 房屋质量保证金前端校验移除
 产品2.0 项目中移除了房屋质量保证金相关页面的前端业务校验逻辑，统一由后端处理。
 

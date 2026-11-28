@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:01:39+08:00
+verdict_note: 产品2.0 含 operation-hint/pubHouseTable/assetLeaseApply，说明文字统一样式修复属实。
+---
 # 租赁合同备案列表说明文字统一为 operation-hint 样式
 公共收益-租赁合同备案下三个模块的列表页顶部说明文字各写一份样式，与同模块房源表风格不一致，需统一对齐 pubHouseTable 的 operation-hint。
 

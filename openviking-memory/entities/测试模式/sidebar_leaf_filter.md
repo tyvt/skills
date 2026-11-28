@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:21:01+08:00
+verdict_note: 全库 grep navbar-sidebar-accessibility.spec.js 无任何命中，记忆声称涉及的 E2E 用例文件在代码库不存在，无法证明有效。
+---
 # 嵌套侧栏E2E叶子过滤
 在 zhi2-web-admin 的 navbar-sidebar-accessibility E2E 用例中，Playwright 的 getByTestId 默认匹配所有后代，导致嵌套目录误点深层叶子。
 
@@ -22,7 +27,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=2-0
-
 
 <!-- MEMORY_FIELDS
 {

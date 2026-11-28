@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:14:59+08:00
+verdict_note: 园区物管2.0 pieLegendHover.js 存在，导出 bindPieLegendHover 并被 assetPanorama/index.vue 引入，图例高亮方案属实。
+---
 # 饼图扇区悬停不触发图例高亮放大
 园区物管2.0 饼图扇区 hover 不会自动放大图例文字，因 ECharts legend.emphasis 仅鼠标直接悬停图例生效，新增 pieLegendHover.js 手动更新图例 data。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:41:58+08:00
+verdict_note: 苏住房G的rangeTable.vue含complexId处理，选中区域与全局不同时附加complexId，与记忆描述一致。
+---
 # 服务周报区域complexId缺失修复
 苏住房G项目修复了服务周报选择发布范围与右上角全局区域不一致时未传递complexId导致数据错误的问题。
 

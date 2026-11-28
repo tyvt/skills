@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:52:03+08:00
+verdict_note: 太仓G 源码 VotingItemsTable.vue/detai.vue 命中 bizState 关联，删除按钮按状态控制属实。
+---
 # 带有固定 disabled 的待定投票项删除按钮
 VotingItemsTable.vue 中的删除按钮具有固定的 disabled，且不对 bizState 做出反应。
 

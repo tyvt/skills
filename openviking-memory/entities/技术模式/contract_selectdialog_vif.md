@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:19:49+08:00
+verdict_note: template/detail.vue-184 SelectDialog v-if=showProjectDialog，残留空白修复属实
+---
 # 合同范本详情SelectDialog残留空白修复
 修复了苏州市房地产监测V3中合同范本详情页因内联SelectDialog缺少v-if导致关闭后残留空白区域的问题。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

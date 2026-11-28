@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:49:52+08:00
+verdict_note: grok-4.7 作为 plan_reviewer 由 AGENTS.md 强制约定，核心角色描述获现行规则佐证。
+---
 # 编排器模型路由与 token 成本发现
 magpie/workbuddy 多模型编排中 grok-4.7 的 execute 角色实为 plan_review，真实命令执行由 deepseek-v4.1-flash 承担，grok 的额外成本主要来自安全守卫升级。
 

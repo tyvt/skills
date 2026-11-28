@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:05:08+08:00
+verdict_note: 苏州市房地产监测V3 staffManagement/components/detail.vue init()第557行、getId判断第576行、getDetail()第577行，补调详情请求已落地
+---
 # 详情组件覆盖 init 而未调用 getDetail
 
 在项目 苏州市房地产监测V3 中，文件 `staffManagement/components/detail.vue` 和 `toB/personnelRecord/components/detail.vue` 覆盖了 `detailMixins` 的 `init()`，仅处理新增逻辑，在查看/编辑时未调用 `getDetail()`，导致缺少详情请求。

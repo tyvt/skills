@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:15:13+08:00
+verdict_note: zs-table-column.vue 含 attrs.function 调用点，assetPositionSubTable/contractSubTable 存在，与描述一致
+---
 # zs-table-column link缺function报错
 zs-table-column 在 type="link" 时若未绑定 :function，点击会抛 TypeError: attrs.function is not a function。
 

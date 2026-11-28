@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:15:46+08:00
+verdict_note: 苏州V3：contractRequest.js/chooseHouseDialog.vue命中unwrapCreatedId，合同主键修复属实。
+---
 # 签订按钮合同主键未传递修复
 苏州市房地产监测V3 修复预售合同「签订」按钮未正确传递新建合同主键的问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:59:14+08:00
+verdict_note: 门户 PropertyDetailDialog.vue 实存 permitDisplay/mockPermit，列表详情 mock 混用问题描述属实。
+---
 # 门户许可详情mock与列表行合并缺字段
 门户 publicPortal 中 PropertyDetailDialog 用 permitDisplay 合并独立预览用的 mockPermit 与列表行 record。
 

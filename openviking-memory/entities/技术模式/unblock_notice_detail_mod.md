@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:58:00+08:00
+verdict_note: 苏州市房地产监测V3 notice/detail.vue 实存 hasPrintStateOptions/HeadTitle/撤销，通知书字段改造属实。
+---
 # 划拨通知书详情页撤销与打印字段改造
 苏州市房地产监测V3 的划拨通知书详情页（`supervision/unblock/notice/detail.vue`）已按需求改完撤销信息蓝条与打印字段。
 

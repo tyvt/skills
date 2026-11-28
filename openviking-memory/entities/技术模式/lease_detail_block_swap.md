@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:11:48+08:00
+verdict_note: 产品2.0 命中 subVenueTable、assetsLeaseContractFiling、resourcesLeaseContractFiling，与记忆两栏换序涉及文件一致。
+---
 # 租赁合同详情两栏区块换序规范
 公共收益租赁合同备案详情页调换两栏区块时，编辑态与查看态须同步换序，子表取数回传链路不得随位置变更删除。
 

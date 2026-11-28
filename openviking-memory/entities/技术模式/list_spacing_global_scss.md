@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:17:56+08:00
+verdict_note: 产品2.0 index.scss lease-contract-list 与三页面命中，代码一致
+---
 # 后台列表页块间间距与操作栏对齐统一进全局 index.scss
 产品2.0 多个同构列表页的搜索区与表格卡片间距、操作栏垂直居中应写进全局 scss 语义类，而非各页面写一套。
 

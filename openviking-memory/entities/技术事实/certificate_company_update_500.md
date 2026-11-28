@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:20:09+08:00
+verdict_note: 苏州V3 personnelCertificate.js-16 companyUpdate 接口存在，现象记录与现状不冲突
+---
 # 证书 companyUpdate 编辑接口返回 500
 苏州市房地产监测V3 中企业人员证书编辑接口 POST /company/personnelCertificate/companyUpdate 返回 500 服务器异常，需排查。
 

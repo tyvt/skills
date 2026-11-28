@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:45:26+08:00
+verdict_note: 三文件存在，onRemoveBuilding/onBatchRemoveBuildings、/presale/cashsale/save、CashsaleDetail 命中，回调持久化属实。
+---
 # 现售楼幢删除调后端接口修复
 苏州市房地产监测V3 修复现售楼幢删除不调后端接口问题，新增回调与持久化逻辑。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

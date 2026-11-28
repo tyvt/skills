@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:53:07+08:00
+verdict_note: V3 apiV3Normalize.js-77/81 存在 ACTION_PARAM_KEY_OVERRIDES 且 getByKey-'configKey'，修复属实
+---
 # 在 V3 规范化中覆盖 getByKey
 `getByKey` 被 `ByKey` 规则推断为 `key`，导致 `apiV3Normalize.js` 中的 `ACTION_PATH_PARAM_KEYS` 映射不起作用。
 

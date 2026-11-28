@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T02:45:55+08:00
+verdict_note: 苏住房G的TagManageDialog.vue含表头text-align-right样式，操作列右对齐修复属实。
+---
 # 标签管理弹窗操作列表头右对齐修复（苏住房G）
 苏住房G 项目公共查询标签管理（publicQuery/complex）修复操作列表头未与下方按钮右对齐的问题。
 
@@ -15,7 +19,6 @@
 
 ## 验证与归属
 - 所属项目：苏住房G；来源会话：918213cd-0110-443d-8bd5-d53a2af3069d；验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:26:53+08:00
+verdict_note: fund/duckdb_cache.py 含 _read_connection/_write_connection/ensure_schema，report.py 存在，修复完全命中。
+---
 # DuckDB单进程多连接自锁修复
 DuckDB「被占用」报错常源于单进程内多连接未关闭，读路径须用只读连接且用毕关闭。
 

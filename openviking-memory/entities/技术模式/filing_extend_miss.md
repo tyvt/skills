@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:17:27+08:00
+verdict_note: 实含 assignProjectFormFields/projectExtend/prjCountryFee/investCountry/getProportion，属实
+---
 # 备案详情漏读extend致国有投资显-
 苏州市房地产监测V3 项目备案详情因漏读接口 extend 字段，导致国有投资金额及占比在后端仅回写 extend 时显示 "-"。
 

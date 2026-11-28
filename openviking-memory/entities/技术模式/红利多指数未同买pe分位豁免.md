@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:15:19+08:00
+verdict_note: 实机全库核对：涉及文件命中 4/4（backtest_buy_signals.py、config.py、core.py、dividend_data.py），代码现状与记忆描述一致。
+---
 # [投资推送] 红利同规则多指数未同买：PE 分位与近1年区间低位豁免
 中证红利低波类指数共用同一套买入门禁时，仍可能因 PE 分位与近1年区间位置联动豁免差异导致「A/B 有信号、C 无信号」。
 

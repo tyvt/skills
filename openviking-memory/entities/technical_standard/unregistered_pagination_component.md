@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T16:15:12+08:00
+verdict_note: zs-select-dialog.vue / -func.vue 使用 zs-pagination，无残留 <pagination>，与修复一致。
+---
 # Unregistered Pagination Component Causes Vue Warning
 Usage of unregistered `<pagination>` tag in pop-ups triggered `[Vue warn]: Unknown custom element` in Suzhou Real Estate Monitoring V3 (zhi2-web-admin).
 
@@ -23,7 +27,6 @@ Usage of unregistered `<pagination>` tag in pop-ups triggered `[Vue warn]: Unkno
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：cf3b0379-9286-40e8-bc28-5a333098c2a0
-
 
 <!-- MEMORY_FIELDS
 {

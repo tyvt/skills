@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:43:11+08:00
+verdict_note: 苏住房G的preparatoryRangeTable.vue含isSyncingSelection标记及nextTick恢复逻辑，与记忆描述一致。
+---
 # 表格同步选中触发selection-change丢选
 Element 表格同步选中时触发 selection-change 事件清空 checked，导致丢选。
 

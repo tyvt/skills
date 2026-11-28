@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:17:07+08:00
+verdict_note: 苏州市房地产监测V3 AgencyEntryNetworkDetail.vue 命中 buildEntryNetworkSavePayload，companyAlias/INDUSTRY_ASSOCIATION 均在，别名与协会字段提交属实。
+---
 # 机构录入保存包含别名和协会字段
 在 苏州市房地产监测V3 项目中，在 `AgencyEntryNetworkDetail.vue` 中非租赁机构录入的保存提交了可选字段 `companyAlias` 和 `industryAssociation`。
 

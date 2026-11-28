@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:23:58+08:00
+verdict_note: 园区物管2.0 projectContext.js 命中 currentProjectId，与 getter+localStorage 恢复修复一致。
+---
 # 切换小区刷新后查询参数丢失
 Navbar 切换小区后刷新页面，各业务列表页（67 处）查询条件 complexId/projectId/parentDeptId 全部丢失，需 getter+localStorage 恢复。
 
@@ -21,7 +26,6 @@ Navbar 切换小区后刷新页面，各业务列表页（67 处）查询条件 
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

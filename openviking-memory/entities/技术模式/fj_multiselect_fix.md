@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:53:22+08:00
+verdict_note: 苏州市房地产监测V3 FjDialog.vue 有 zs-select/rolesOptions，MultiSelect.vue 有 normalizeValues/split，多选回显修复属实
+---
 # 附件类型可见授权回显异常修复
 苏州市房地产监测V3 修复 `FjDialog.vue` 中「附件类型可见授权」多选回显只显示小圆点的问题。
 

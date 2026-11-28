@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:01:01+08:00
+verdict_note: 苏州市房地产监测V3 实存 EducationTable.vue 的 trainYear 与 AgencyPersonnelDetail.vue，computed v-model 修复对象存在。
+---
 # EducationTable用computed做v-model致行未定义
 EducationTable 使用 computed 做 v-model，新增时父组件 emit 与 zs-table 重算高度时序错位，row 为 undefined 访问 row.trainYear 报错。
 

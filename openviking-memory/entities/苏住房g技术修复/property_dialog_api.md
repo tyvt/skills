@@ -1,4 +1,8 @@
-
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:05:09+08:00
+verdict_note: 苏住房G propertyContract/components/detail.vue-1707 仍为 /property/complex/pageSelective，声称改为 page 的权限修复不在当前代码
+---
 # 物业合同选择物业管理区域接口变更（苏住房G）
 苏住房G 项目物业总/分公司账号在前期物业合同和物业合同新增时，选择物业管理区域弹窗接口已从 pageSelective 改为 page，修复了跨公司数据可见的权限问题。
 
@@ -17,7 +21,6 @@
 - 所属项目：苏住房G；来源会话：98cc2303-a6dc-46a0-878d-c6dfc0825641、cc4f079f-88ee-4ef4-b39b-a0af7e710279
 - 验证证据：extracted source=cursor project=苏住房G；代码基线：none
 - 部署要求：重新部署前端后在测试环境验证
-
 
 <!-- MEMORY_FIELDS
 {

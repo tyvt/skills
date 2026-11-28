@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:22:13+08:00
+verdict_note: 无锡小程序嵌入H5 elevatorPubEngCons/detail.vue 命中 z-paging 与 v-model=list，列表改造属实
+---
 # 电梯公共收益明细页detail.vue修复
 电梯公共收益明细页detail.vue存在数据不显示、tag切换无效、样式错乱、未用主题色等问题，已按列表页规范统一修复。
 

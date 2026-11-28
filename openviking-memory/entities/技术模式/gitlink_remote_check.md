@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:19:43+08:00
+verdict_note: gitlink 远端核验为流程经验（含远端 SHA 85cde6a），当前本地代码无法实机证实
+---
 # 父仓 gitlink 同步前远端优先核验
 处理父仓子模块 gitlink 提升前，先用 fetch/ls-remote 读取远端权威状态，不要只信本地 upstream 的 ahead/behind。
 

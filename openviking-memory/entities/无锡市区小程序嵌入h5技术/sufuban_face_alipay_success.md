@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:17:33+08:00
+verdict_note: 无锡市区小程序嵌入H5 sfbFaceAuth.js 命中 tokenType 与“人脸识别失败”；getTicket 缺失与记忆所述“不调 getTicket”一致，成功回调修复属实。
+---
 # 苏服办人脸识别支付宝成功回调修复
 无锡市区小程序嵌入H5中支付宝扫脸已成功却被旧逻辑判定为失败的前端修复约定。
 

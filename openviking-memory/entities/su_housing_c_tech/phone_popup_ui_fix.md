@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:47:19+08:00
+verdict_note: 苏住房C 源码全仓无 WechatPhoneAuthPopup.vue，声称的弹窗UI调整无法用代码证实
+---
 # 手机号授权弹窗 UI 调整
 苏住房C 小程序完成 WechatPhoneAuthPopup.vue 的 UI 调整，对齐设计稿标注。
 

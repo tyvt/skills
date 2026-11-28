@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:03:09+08:00
+verdict_note: 命中 formatCommunityDisplay、communityOptions、dictFormatter，社区编码回显修复属实。
+---
 # 详情页社区编码回显修复
 苏住房G详情页因Vue2依赖收集不稳定导致所属社区显示编码而非名称，已通过void触发依赖并改用匹配函数修复。
 ## 问题根因

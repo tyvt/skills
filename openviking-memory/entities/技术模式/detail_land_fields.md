@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:42:39+08:00
+verdict_note: 宜兴公共收益building/project/detail.vue仅含landPlotName，土地使用权人/land_use等10项宗地字段已删除，地块名称改非必填，符合记忆。
+---
 # 详情页删除宗地字段保留form兼容后端
 两个详情页同步删除土地使用权人等10项宗地字段时，地块名称改非必填并移除校验及`land_use`等字典加载；编辑表单模板、`contentInfo`展示及校验规则更新，`form`对象保留被删属性兼容后端接口。
 

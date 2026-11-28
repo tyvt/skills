@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:18:26+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/3（index-v2.vue、main.js、preview-main.js），代码现状与记忆描述一致。
+---
 # 预览入口 stub 缺失全局方法致白屏
 苏住房G 首页V2独立预览入口 preview-main.js 仅 stub 部分依赖，未覆盖页面 created 调用的全局方法致崩溃。
 ## 问题根因

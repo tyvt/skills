@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:16:43+08:00
+verdict_note: 园区物管2.0 property/complex/components/RegionTreeLayout.vue 命中 default-expand-level/cachedParentDeptId，与默认选中顶级、展开二级描述一致。
+---
 # 部门树默认选中顶级且只展开二级
 园区物管2.0 物业复杂页面 regionTree 组件调整默认选中与展开行为。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:16:11+08:00
+verdict_note: 产品2.0 home/components/LineChart.vue 仍为 default-()=>{}，addEventListener 仍传 this.charts.resize()，无 filter(Boolean)/()=>({}) 兜底；所述修复未落地。
+---
 # ECharts series 为 undefined 导致渲染崩溃修复
 产品2.0 中图表组件存在 `setOption` 传入 `undefined` 的写法，导致 ECharts 渲染时访问 `series.type` 崩溃（`LineView.js:567 Uncaught ... reading 'type'`）。
 

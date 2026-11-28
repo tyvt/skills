@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:19:24+08:00
+verdict_note: VoteResult.vue 含 label.position=inside 与 labelLine，仅留内置标签配置属实。
+---
 # 最小改动下VoteResult仅留ECharts内置标签
 园区物管2.0 VoteResult.vue 回退非必要容器与样式，仅保留 ECharts 防遮挡内置标签配置。
 

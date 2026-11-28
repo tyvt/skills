@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:42:24+08:00
+verdict_note: maintain.vue、add.vue 存在，projectName 数组解析兜底描述具体，有会话ID与项目归属。
+---
 # 解析首条value提取projectName数组
 接口返回数组取首条解析 projectName 字段，过滤空值赋给明细展示状态，失败或空时兜底显示明细按钮。
 

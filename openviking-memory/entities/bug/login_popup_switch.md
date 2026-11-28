@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-28T21:43:46+08:00
+verdict_note: 榆林G 源码命中 ENABLE_B_TERMINAL_PROJECT_DIALOG_ON_LOGIN 与 bProjectDialog，登录项目弹窗开关属实；虽带 suspect frontmatter 但代码证据支持有效。
 ---
 # 登录选择项目弹窗开关逻辑
 企业端登录后的项目选择弹窗由开关 ENABLE_B_TERMINAL_PROJECT_DIALOG_ON_LOGIN 按特定条件控制。

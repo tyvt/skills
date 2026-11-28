@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:21:51+08:00
+verdict_note: mainFundUsePublicity/detail.vue-174 精确命中 parseInt(this.form.publicityPeriodYear,10)，类型修复属实
+---
 # 维修资金支出公示周期年份类型比较修复
 园区公共收益项目维修资金支出公示详情选择"公示周期"当前年份时校验失败的根因与修复。
 

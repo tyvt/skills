@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:51:53+08:00
+verdict_note: index.scss 有 .detail-from-container，HeadTitle margin-bottom-12px，.el-row 24px gap，间距修复属实
+---
 # 详情页容器覆盖 el-row 间隙并归零标题边距
 苏州市房地产监测V3 于 index.scss 设 .detail-from-container 为 12px 间距以覆盖 el-row 的 24px gap 并归零 HeadTitle 边距。
 

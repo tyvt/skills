@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:47:50+08:00
+verdict_note: vite.config.js-365 实存 dayjs-"dayjs" 全局映射，与 CDN 外部全局描述一致。
+---
 # 产品2.0 dayjs 外部全局变量误用 import 触发 ESLint 修复
 产品2.0 中 `dayjs` 在 `vite.config.js` 配置为外部全局变量（CDN 注入），误用 npm import 导致 ESLint 报错，已修复。
 

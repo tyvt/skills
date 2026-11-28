@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:17:30+08:00
+verdict_note: 苏州市房地产监测V3 多文件含 _rowKey 生成/剥离模式；ServiceSchemePanel.vue 本轮未见（疑重构更名），核心机制属实。
+---
 # 表格多选列未配row-key致ElTable警告
 苏州市房地产监测V3 中 ServiceSchemePanel.vue 的 zs-table 使用 zs-select-column 未配置 row-key 触发 Vue 警告，已通过增 _rowKey 修复。
 

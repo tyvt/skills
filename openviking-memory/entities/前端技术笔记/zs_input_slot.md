@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:15:43+08:00
+verdict_note: 产品2.0 的 zs-input.vue 存在但无 $slots，记忆'仅当 $slots.xxx 存在才渲染插槽'无法在代码中证实，判无效。
+---
 # zs-input 固写插槽致输入框预留前后缀
 zs-input.vue 无条件渲染 append/prepend/suffix/prefix 插槽模板，el-input 检测到即预留区域导致自动显示前后缀，需按需渲染插槽。
 
@@ -18,7 +23,6 @@ zs-input.vue 无条件渲染 append/prepend/suffix/prefix 插槽模板，el-inpu
 ## 验证与归属
 - 所属项目：2-0
 - 验证证据：extracted source=cursor project=2-0
-
 
 <!-- MEMORY_FIELDS
 {

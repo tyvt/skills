@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:47:31+08:00
+verdict_note: 门户 supplement.css 中无 mmd-main/min-height-460px/overflow-y-auto 等声称的滚动修复规则
+---
 # 门户市场监测大屏高度不足内部滚动
 门户（zhi2-web-admin）项目市场监测大屏在屏幕高度不足时，原样式用 overflow:hidden 裁切内容导致溢出不可滚动，改为视口内主内容区纵向滚动。
 

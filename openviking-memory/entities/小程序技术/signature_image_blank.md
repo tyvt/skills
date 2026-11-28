@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:54:05+08:00
+verdict_note: 苏住房C 源码无 sign-picture-wrap/153px 容器(仅编译产物命中)，与签字图空白修复描述不符
+---
 # 签字图不显示+大片空白：图片容器须固定尺寸并兼容sign字段
 苏住房C（uni-app小程序zhi2-mobile-shimin）投票决策结果页 DecisionResult 的「最近一次决策」下方大片空白，签字图未显示。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:20:51+08:00
+verdict_note: detail-template.vue 含 resolveServerAssetUrl 相对路径，图片地址修复属实。
+---
 # DetailTemplate图片转绝对路径致依赖反代
 园区公共收益项目(zhi2-web-admin)中，detail-template.vue 图片地址转站点根绝对路径须依赖 /zhi2 反代，需改相对路径保持一致。
 

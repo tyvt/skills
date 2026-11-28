@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T08:15:52+08:00
+verdict_note: ZsMap.vue 实为 <script setup>+defineProps/defineEmits，无 describe 的 export default inheritAttrs-false，<map> 无手动 class/style 绑定，描述与现状不符。
+---
 # ZsMap.vue defineOptions 报错修复
 苏住房C 小程序 ZsMap.vue 在微信小程序运行时报 defineOptions is not defined。
 

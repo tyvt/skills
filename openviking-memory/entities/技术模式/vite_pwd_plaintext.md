@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:15:10+08:00
+verdict_note: 惠山二期G api/system/profile.js 确认 updateProfilePwd、encryptPassword、CryptoJS，改密加密描述属实。
+---
 # Vite dev 改密仍明文：window.CryptoJS 时序未就绪
 惠山二期G 项目中，Vite 开发模式下改密接口因全局 CryptoJS 未就绪而退化为明文传输的缺陷与修复方案。
 

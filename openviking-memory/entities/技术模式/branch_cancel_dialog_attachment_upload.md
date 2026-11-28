@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:59:13+08:00
+verdict_note: 苏州V3 CancelDialog.vue 含 AppendixPictureUpload.vue、listAppendixPackage、/file/appendix/upload，必填附件上传实存。
+---
 # 分支注销弹窗新增必填附件上传
 苏州市房地产监测V3 新增 AppendixPictureUpload.vue 并在 CancelDialog.vue 接入必填附件上传组件。
 

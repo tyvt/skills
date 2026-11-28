@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:52:40+08:00
+verdict_note: WARNING_STATISTICS_MOCK(12)/USE_MOCK_DATA(53)命中真实代码(园区物管2.0 mapOverview)，mock收敛公共常量模块方案存在，描述一致。
+---
 # 多页共享 mock 数据收敛到常量模块
 园区物管2.0 大屏/统计类页面临时用 mock 顶替接口且多页展示同一套指标时，mock 应统一收敛到公共常量模块，页面只做字段映射。
 

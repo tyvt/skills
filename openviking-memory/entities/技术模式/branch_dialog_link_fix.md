@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:42:04+08:00
+verdict_note: 全库命中 defalutStr(160)、BranchOneDialog(1373)，弹窗列链接化及 defalutStr 初始化属实。
+---
 # 银行网点弹窗列链接化修复
 苏州市房地产监测V3 中修复 BranchOneDialog 与 YhwdDialog 弹窗无法选择网点的问题，将列改为可点击链接。
 

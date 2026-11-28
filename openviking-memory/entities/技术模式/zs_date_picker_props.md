@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:53:55+08:00
+verdict_note: zs-date-picker.vue-33 仍用 this.$attrs.value，未见显式 modelValue prop 声明，与记忆称声明 modelValue 修复矛盾。
+---
 # zs-date-picker Vue3 v-model 走 props
 产品2.0 搜索表单动态组件 zs-date-picker 在 Vue3 中须显式声明 modelValue prop，否则选中值无法回填。
 

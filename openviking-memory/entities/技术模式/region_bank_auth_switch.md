@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:41:40+08:00
+verdict_note: 苏住房G zhi2-web-admin/src/views/system/regionBankAuth/index.vue 命中 handleEnableChange、enable-status 接口及'未备案的不能执行启用或禁用'提示。
+---
 # 区域银行授权启用开关列改造
 苏住房G 项目 system/regionBankAuth 模块将区级列表启用/禁用改为项目标准开关列并对接启用状态接口。
 

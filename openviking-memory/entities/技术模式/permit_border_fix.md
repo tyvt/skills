@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:46:15+08:00
+verdict_note: 苏州市房地产监测V3 PermitInfoPanel.vue、presale/permit/detail.vue、index.scss 存在，边框修复描述与文件一致。
+---
 # 预售详情页布局边框修复
 苏州市房地产监测V3 项目修复了预售许可详情页基本信息 Tab 左侧只读网格外框被误删的问题，改动在 `index.scss`。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

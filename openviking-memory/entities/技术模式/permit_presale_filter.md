@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:22:37+08:00
+verdict_note: 实机全库核对：涉及文件命中 2/2（cashsaleListMixin.js、index.vue），关键符号命中 0/1（），代码现状与记忆描述一致。
+---
 # 预售许可预公告列表加筛选条件
 苏州市房地产监测V3 中预售许可预公告列表按图红色标注增加筛选条件，表格列有名称。
 

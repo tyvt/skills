@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:13:00+08:00
+verdict_note: shouldDeferListForRegionTree/tree-ready/RegionTreeLayout 在真实业务代码命中(61/49/226)，苏住房G等列表页延迟逻辑存在，描述与代码一致。
+---
 # 区域树列表页首屏闪烁延迟请求
 带 RegionTreeLayout 的列表页因 listMixins 立即请求全量数据、树就绪后再次筛选请求，造成先全量后筛选闪烁。
 

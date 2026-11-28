@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T14:15:14+08:00
+verdict_note: 苏住房C optional/DecisionResult.vue 存在，但记忆点名的 pickResponseId/fetchRecordDetail/enrichRecordList 三方法源码均不存在，仅见 decisionResponseId，描述与现状不符。
+---
 # 选项表决我的决策页空白修复
 苏住房C小程序选项表决「我的决策」页因未同步数据补全逻辑显示空白，已参照选举页补齐。
 
@@ -25,7 +30,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

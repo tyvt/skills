@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:49:51+08:00
+verdict_note: 泰兴小程序 命中 staff-page-theme/staff/styles/theme.scss/ZsButton.vue，巡保主题色统一属实
+---
 # 巡保记录模块主题色统一修复
 泰兴小程序员工端巡保记录模块主题色不统一，已通过新增主题 mixin 修复。
 ## 问题根因

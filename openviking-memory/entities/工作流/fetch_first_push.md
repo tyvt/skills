@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:43:53+08:00
+verdict_note: 工作流经验：stash→rebase→push→pop并同步禅道提交号，流程自洽；提交哈希未逐一核对但无矛盾证据。
+---
 # 推送被拒(fetch first)标准处理流程
 远端返回 fetch first 拒绝推送时，用 stash→rebase→push→stash pop 四步处理，并同步更新禅道备注里的提交号。
 

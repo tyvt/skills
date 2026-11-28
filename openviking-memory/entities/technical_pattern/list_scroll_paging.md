@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:17:15+08:00
+verdict_note: 泰兴G：zs-select-dialog-func.vue命中checkTreeFill 11处、各CandidateDialog命中，滚动分页修复属实。
+---
 # List Scroll Paging Failure When Not Filled
 List data not filling visible height causes no scrollbar, so scroll-to-bottom event never fires and pagination load fails.
 
@@ -17,7 +22,6 @@ List data not filling visible height causes no scrollbar, so scroll-to-bottom ev
 - 所属项目：泰兴G
 - 验证证据：extracted source=cursor project=泰兴G
 - 来源会话：908f5228-a584-4485-a746-432febf5a60f
-
 
 <!-- MEMORY_FIELDS
 {

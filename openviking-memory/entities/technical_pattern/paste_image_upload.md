@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:40:20+08:00
+verdict_note: 园区V0 policy_froalaPasteUpload.js、policy_SmPolicyCommunityRecordAdd.shtml 命中，粘贴图片自动上传修复描述与文件一致。
+---
 # Paste Image Auto-upload Pattern
 In EstateManagement Park Froala editor, pasted images are auto-uploaded and only server URL remains in body to avoid base64 bloat.
 
@@ -18,7 +23,6 @@ In EstateManagement Park Froala editor, pasted images are auto-uploaded and only
 - 所属项目：园区V0
 - 验证证据：extracted source=cursor project=园区V0
 - 来源会话：5e09b260-67d2-4210-bc34-31daca30276b
-
 
 <!-- MEMORY_FIELDS
 {

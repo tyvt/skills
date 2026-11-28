@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:54:59+08:00
+verdict_note: 苏州市房地产监测V3 InfoCardDialog.vue 有 vue-qr/margin-0 auto/max-width-100%，卡片布局修复属实
+---
 # 工作牌与信息卡弹窗布局修复
 苏州市房地产监测V3 的 zhi2-web-admin 修复了机构人员详情页中工作牌与电子信息卡弹窗的布局错乱与未居中问题。
 

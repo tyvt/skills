@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:45:43+08:00
+verdict_note: policy_SmPolicyCommunityRecordAdd.js 有请填写小区公告内容(L105)、querySelectorAll(img…)(L101)、html()||'(L94)，Edit.js 同逻辑，与图片公告可保存修复一致。
+---
 # 园区物管V0 小区公告仅上传图片无法保存
 园区物管V0 小区公告富文本组件仅上传图片时误报「请填写内容」无法保存，已修复。
 

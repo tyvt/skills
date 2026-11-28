@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:17:04+08:00
+verdict_note: 苏住房C Project_Suzhufang.vue 命中 header-wrap、home-nav-wrap，Header/Banner 间距修复存在
+---
 # 首页Header与Banner间隙修复
 苏住房C(zhi2-mobile-shimin) 首页 Project_Suzhufang.vue 调整 `.header-wrap` 与 `.home-nav-wrap` 间距，去除 Banner 与白色区域间隙。
 

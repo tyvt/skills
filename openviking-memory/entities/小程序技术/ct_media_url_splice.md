@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:52:13+08:00
+verdict_note: 小程序 wygl-wxxcx-dev-slh/api/common.js-3/170 含 resolveCtMediaUrl，portal-env-config.js 含 CT_AUTH_BASE_URL，/sz 前缀拼接描述属实。
+---
 # 轮播图图片地址拼接逻辑
 小程序中 resolveCtMediaUrl 拼接 CT 接口返回的图片地址时需保留 /sz 路径前缀。
 

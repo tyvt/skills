@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:17:22+08:00
+verdict_note: D-/nginx/conf/sites-enabled/门户.conf listen 8092、root D-/repository/门户/dist，与描述一致。
+---
 # Portal Site
 原「门户」前端（旧 checkout，分支 develop）通过 nginx 部署，与「门户H5」(master) 是不同项目。
 ## Description

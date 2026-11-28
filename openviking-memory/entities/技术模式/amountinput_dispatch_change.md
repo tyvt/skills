@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:21:56+08:00
+verdict_note: el.form.blur/change 分发与 AmountInput/zs-input.vue 命中产品2.0/zhi2-web-admin，校验事件契约属实
+---
 # AmountInput 校验事件分发契约
 AmountInput 等自封装 v-model 输入组件需手动向最近 ElFormItem 分发 el.form.blur/change，否则 el-form 校验误判空或静默失效。
 
@@ -23,7 +28,6 @@ AmountInput 等自封装 v-model 输入组件需手动向最近 ElFormItem 分�
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

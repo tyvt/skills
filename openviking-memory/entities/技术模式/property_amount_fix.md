@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T14:09:27+08:00
+verdict_note: 产品2.0 property详情含type-'amount'与landArea的amount-input(unit㎡)，area未维护显示undefined的修复口径与代码一致
+---
 # 物业合同面积字段显示修复
 产品2.0 的 zhi2-web-admin 中物业合同详情页面积字段因手动拼接导致未维护时显示 undefined㎡，已改为 amount 类型。
 ## 问题原因
@@ -15,7 +19,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

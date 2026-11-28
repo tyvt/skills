@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:12:06+08:00
+verdict_note: 苏州市房地产监测V3 permitExtend/index.vue 源码命中 延期申请编号/presalePermitExtendId/handleView，列配置描述属实
+---
 # permitExtend 列配置
 permitExtend/index.vue columns() 将项目名称设置为文本，将延期申请编号设置为详情链接。
 
@@ -14,7 +19,6 @@ permitExtend/index.vue columns() 将项目名称设置为文本，将延期申�
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：c0158687-53dd-4468-a19c-21916c1b2d50
-
 
 <!-- MEMORY_FIELDS
 {

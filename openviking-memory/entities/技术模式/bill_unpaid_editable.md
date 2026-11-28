@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:02:38+08:00
+verdict_note: 命中 isBillEditable、paidState、billStatus，未支付可编辑能力描述属实。
+---
 # 物业服务费账单未支付可编辑功能
 产品2.0 的 spFeeBill 模块新增「未支付可编辑」能力，仅待支付且未作废账单可编辑。
 
@@ -20,7 +25,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

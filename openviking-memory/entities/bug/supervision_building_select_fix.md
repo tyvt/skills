@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-28T15:19:36+08:00
+verdict_note: 苏州V3 SupervisionTable 源码命中 buildingNo/constructionNo/buildingArea，api/lzzh.js 命中新URL selectBuilding，接口更换属实
 ---
 # 监管项目备案选择楼幢接口更换
 苏州市房地产监测V3 项目中，完成监管项目备案「选择楼幢」接口更换与字段映射修复。

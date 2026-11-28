@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:21:03+08:00
+verdict_note: PriceTrendDialog.vue 含 -visible+@update-visible，对话框插槽与 v-model 修复属实。
+---
 # zhi2-web-admin Vue 对话框插槽与 v-model 修复模式
 产品2.0前端多个对话框组件存在插槽嵌套错误与 prop 上误用 v-model 的问题，已统一修复。
 

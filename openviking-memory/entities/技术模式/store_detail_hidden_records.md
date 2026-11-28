@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:57:41+08:00
+verdict_note: 门户 BrokerPages.vue 含 broker-store-fields、portal.scss 实存，隐藏交易记录与单列样式规范一致。
+---
 # 门店详情隐藏交易记录且不扩路由兜底
 store-detail 按需求隐藏交易记录表格，字段与 mock、模板分支对齐无缺陷；正常路径仅从列表进入且 mock 携带 parentAgency，未扩展路由兜底。
 

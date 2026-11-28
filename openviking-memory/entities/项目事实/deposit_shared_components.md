@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:46:31+08:00
+verdict_note: 产品2.0的depositNotice/components/AccountDetailDialog.vue含depositType属性，四模块共用组件描述属实。
+---
 # 缴存模块共用组件
 产品2.0 的 zhi2-web-admin 中电梯缴存、公共收益缴存、续筹缴存与资金补交共用 depositNotice/components/ 下组件，改一次覆盖四模块。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

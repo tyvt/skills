@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:14:06+08:00
+verdict_note: 产品2.0 BuildingTableDialog.vue 与 zs-dialog.vue 中 dialog__body display-flex 布局在，flex 修复属实。
+---
 # zs-dialog 内部 flex 横排拆列修复
 产品2.0 中 zs-dialog 内部 .dialog-box 默认 display:flex（row），多直接子节点会被横排拆列。
 ## 问题根因

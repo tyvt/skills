@@ -1,5 +1,10 @@
-# 登录状态脚本等待路由且未生成 zsbase
-在 zhi2-web-admin（产品 2.0）中，旧的 save-auth-state.mjs 使用动态路由的 meta.filePath 作为登录结束标志，在生产环境中失败且未生成 zsbase.json。
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:49:38+08:00
+verdict_note: 产品2.0 源码无 save-auth-state.mjs 及所列 price-filing spec 文件，无法证实
+---
+# 登录状态脚本等待路由且未生成 {{ov_privacy:ambiguous}}
+在 zhi2-web-admin（产品 2.0）中，旧的 save-auth-state.mjs 使用动态路由的 meta.filePath 作为登录结束标志，在生产环境中失败且未生成 {{ov_privacy:ambiguous}}.json。
 ## 问题根因
 - save-auth-state.mjs 依赖于动态路由的 meta.filePath 作为登录完成的信号。
 - 在生产环境中该条件很少被满足，导致超时且 storageState() 未执行。

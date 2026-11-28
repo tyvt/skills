@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:05:46+08:00
+verdict_note: 泰兴G autonomy/option/components/VotingItemsDialog.vue存在且minOptionNum命中，选项数校验规则有代码载体
+---
 # 投票选项最小/大选择项数缺总数校验
 VotingItemsDialog.vue 原缺最小/大选择项不超投票选项总数的校验，致可设超限值。
 ## 问题根因

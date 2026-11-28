@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:43:44+08:00
+verdict_note: 苏住房G的zs-operate-column.vue依赖checkPermission决定显隐且无超管旁路，与记忆描述一致。
+---
 # zs-button 依赖菜单权限且前端无超管旁路
 苏住房G 前端把按钮显隐完全交给后端下发的菜单加权限字符，zs-button 依赖 checkPermission 且无超管旁路，菜单未注册时按钮静默不渲染。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:28:22+08:00
+verdict_note: FormLocal.vue、AgreementCheck.vue、label-width 均命中。
+---
 # 无标签表单行 label-width 占位致 checkbox 偏右
 苏住房C 市民端实名认证页协议勾选行因 uni-forms 保留 label-width 占位而偏右，改用 label-width="0" 与 flex 行内排布修复。
 

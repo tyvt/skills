@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:59:32+08:00
+verdict_note: 命中 mapQxtEntInfo、QxtEntInfoVo、runQxtEntExtract、businessTermEnd，企信通映射与长期期限属实。
+---
 # 企信通企业信息提取映射
 苏州市房地产监测V3 中企业注册信用代码提取统一采用企信通（Qxt）映射并识别长期营业期限。
 

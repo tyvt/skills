@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:45:21+08:00
+verdict_note: 门户homeLayout.js含IMG_BASE=homeNew，UnifiedLogin/HomeHeroBanner/portal.scss含homeNew与portal_page_bg，符合约定
+---
 # 门户 Vite 静态图引用约定
 门户首页与 publicPortal 背景、头图等静态资源应使用站点根路径 `/assets/images/homeNew/...` 引用。
 

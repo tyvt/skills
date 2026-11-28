@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:55:45+08:00
+verdict_note: 苏住房C house/history.vue-25 为 res.rows?.map，与null rows可选链修复一致
+---
 # z-paging 返回 rows:null 致列表永久加载
 苏住房C 列表页用 z-paging 取数，接口返回 rows:null 时 res.rows.map() 抛错且 Promise 悬空，列表永远停在「正在加载」。
 

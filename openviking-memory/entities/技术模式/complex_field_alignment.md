@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:49:14+08:00
+verdict_note: 园区公共收益 publicQuery/complex/detail.vue 实存 landPlotCode 等字段，complex_project_type 改造属实。
+---
 # 物业管理区域备案变更字段对齐
 园区小区备案将「住宅性质」改为「项目类型」projectType 并新增多项字段、变更单对齐与历史字段兼容的改造约定。
 ## 字段改造

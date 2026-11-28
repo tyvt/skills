@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:14:34+08:00
+verdict_note: 编译产物 index-89b8d857.js 含 promptSfbLogin/loginWithSfbTicket/ensureSfbTicket/hasLightAppJssdk，SSO封装属实
+---
 # 苏住房C登录统一改苏服办SSO封装
 zhi2-mobile-shimin移除自有登录页，完全走苏服办容器SSO，封装utils/sfb.js并全量替换登录跳转。
 

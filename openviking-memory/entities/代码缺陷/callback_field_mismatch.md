@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:16:49+08:00
+verdict_note: 产品2.0 propertyTenderPlan/detail.vue 第314行命中 form.companyRecordId||form.companyId 兜底，setCompany/handlePick 齐全，字段不一致修复属实。
+---
 # 选关联回调与跳转读取字段不一致
 产品2.0 中表单选关联数据回调写入 companyId，但跳转函数读 companyRecordId 导致点击跳转静默失效。
 

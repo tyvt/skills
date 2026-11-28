@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:59:44+08:00
+verdict_note: cost-meter/lib/index.js 命中 perStepUncachedBudget、bareReasoningEscalate、bigMissStreak 预算参数，插件描述属实。
+---
 # cost-meter
 DSH 本地插件，按步控制推理与输出 token 预算，越界时告警或硬中断。
 

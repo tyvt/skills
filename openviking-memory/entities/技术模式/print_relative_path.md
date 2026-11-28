@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:30:32+08:00
+verdict_note: ZsPrint、resolveServerAssetUrl 命中，window.origin 已移除（符合改用相对路径）。
+---
 # 打印附件相对路径解析修复
 园区公共收益项目中，打印逻辑使用 window.origin 拼接绝对路径导致子目录部署路径错误，已改用相对路径解析。
 

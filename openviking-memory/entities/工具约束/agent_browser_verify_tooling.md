@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:50:51+08:00
+verdict_note: 工具约束记忆；$env-TEMP、~/.agent-browser/config.json、ignoreHttpsErrors 与现行 AGENTS.md 规则一致，{{ov_privacy}} 为脱敏占位非泄露。
+---
 # agent-browser 实机验证的工具与调用约束
 用 agent-browser / MCP 网关做前端实机验证时反复遇到的调用额度、通道拦截与页面抢占限制。
 
@@ -10,7 +15,7 @@
 
 ## 页面与会话
 - 共享浏览器里的标签页会被其他进程导航走（实机变成其他项目的求援工单页），会话与 refs 全失效，需重开 8101 页面并从登录重来。
-- 走 MCP 通道时打开的是新页面，`fill`/`type` 语义差异会导致用户名双写（实机出现 `zsbasezsbase`），需用 nth input 定位或 eval 批量纠正。
+- 走 MCP 通道时打开的是新页面，`fill`/`type` 语义差异会导致用户名双写（实机出现 `{{ov_privacy:ambiguous}}{{ov_privacy:ambiguous}}`），需用 nth input 定位或 eval 批量纠正。
 - MCP 网关的 agent-browser 与 CLI 是两套 daemon/浏览器实例：CLI 打开的页面不会出现在 MCP 会话里，需在各自通道分别打开站点。
 - MCP 网关禁止传忽略证书等参数，需写入 `~/.agent-browser/config.json`（如 `ignoreHttpsErrors: true`）由全局配置生效。
 - 门禁按命令文本是否含 `agent-browser` 判定；验证码解码/识别本身可绕开，但 pwsh 整轮被拦时须改走 write + 编排器 execution 的 Python 脚本或直接走 MCP magpie-vision 识别。

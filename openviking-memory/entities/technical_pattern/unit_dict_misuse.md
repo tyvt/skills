@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:19:22+08:00
+verdict_note: 苏州V3 HAVE_OR_NOT/permitConstants 命中，代码一致
+---
 # Unit List Dict Misuse
 苏州市房地产监测V3 unit list "有无电梯" column wrongly used `sys_include` dictionary, showing raw value 0.
 

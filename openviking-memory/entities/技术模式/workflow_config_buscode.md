@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:40:15+08:00
+verdict_note: tool/workflow/index.vue命中提示语『请先前往菜单管理配置菜单业务编码』，无busCode不弹窗逻辑一致。
+---
 # 流程配置维护页无busCode禁止开弹窗
 园区公共收益项目中，tool/workflow 与流程配置弹窗联动规则要求业务编码隐藏且来自菜单，无 busCode 时不打开 ConfigDialog。
 

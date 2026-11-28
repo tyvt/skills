@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:13:59+08:00
+verdict_note: i淮安公版全仓无 displayHouseTitle/displayHouseSubTitle/请选择房屋，home.vue 亦不存在，无法证明
+---
 # 首页房屋标题改为houseList取值
 i淮安公版首页房屋标题与副标题改为从 userStore.houseList[0] 取 complexName 和 address，并保留兜底文案。
 

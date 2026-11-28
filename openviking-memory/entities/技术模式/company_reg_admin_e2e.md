@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:48:54+08:00
+verdict_note: 苏州市房地产监测V3 e2e/fixtures/company-register-admin-helpers.js 存在，gotoCompanyRegisterAuditList-49 等函数齐全，E2E 描述属实。
+---
 # 企业注册全流程主管部门审核E2E测试
 苏州市房地产监测V3 项目将主管部门审核纳入企业注册 E2E 测试流程，使用主管部门账号，全部 9 个用例通过（全流程约 50.6s）。
 

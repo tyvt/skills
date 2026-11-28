@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:45:50+08:00
+verdict_note: PresalePlanFillForm.vue含narrative-block、48px、100px、width-100%，宽度修复标记齐全
+---
 # 叙事块内输入框全宽致日期选择器撑满整行
 苏州市房地产监测V3 的 `.narrative-block` 内 `.el-input` 设 `width:100%` 导致日期选择器撑满整行，已改为仅 textarea 全宽并恢复紧凑 inline 宽度。
 

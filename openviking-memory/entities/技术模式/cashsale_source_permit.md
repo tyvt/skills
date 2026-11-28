@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:44:46+08:00
+verdict_note: 苏州市房地产监测V3 命中 sourcePermitNo 与 cashsaleListMixin，现售列表映射 sourcePermitNo、标题改为预售转现售申请编号属实。
+---
 # sourcePermitNo 在现售列表中的映射
 
 在 苏州市房地产监测V3 项目中，预售转现售列表需要映射 `sourcePermitNo` 并修正标签。

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:18:19+08:00
+verdict_note: 苏州V3 entrustSale/detail.vue 命中 mapProjectOption、buildSavePayload、normalizeDetail，数据流修复属实
+---
 # 委托代售详情缺映射函数致数据不通
 苏州市房地产监测V3委托代售详情因缺数据源与表单字段映射，冗余字段未提交且详情被覆盖。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:41:29+08:00
+verdict_note: styles/element-ui.scss-158命中width-auto，el-form-item__content选择器存在，按钮宽度修复属实。
+---
 # 弹窗按钮宽度auto修复全局堆叠
 苏州市房地产监测V3 中全局样式 element-ui.scss 的 .el-form-item__content > .el-button 继承 width:100% 导致弹窗按钮纵向堆叠，已修复。
 

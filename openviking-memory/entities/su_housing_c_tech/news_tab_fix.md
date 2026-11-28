@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:28:22+08:00
+verdict_note: 苏住房C pages/news/index.vue 仍存 word-break-keep-all(103行)，该文件无 flex-shrink/white-space-nowrap；所述 tab 横排修复在主要文件中未落地。
+---
 # 行业资讯页tab竖排修复
 苏住房C「行业资讯」页tab因flex收缩与换行导致竖排，已通过flex-shrink与white-space修复。
 ## 问题根因

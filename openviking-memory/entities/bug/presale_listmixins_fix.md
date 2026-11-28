@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-28T19:52:26+08:00
+verdict_note: 苏州市房地产监测V3 PresaleBuildingTable.vue 已无 listMixins，与移除mixin修复Vue警告一致；原suspect标记经代码证据推翻
 ---
 # 预售楼幢子表误用listMixins修复
 苏州市房地产监测V3 中 PresaleBuildingTable.vue 误用 listMixins 导致 Vue2 警告，已通过移除 mixin 修复。

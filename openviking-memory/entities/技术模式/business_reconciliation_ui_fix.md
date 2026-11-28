@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:43:09+08:00
+verdict_note: 仅泛命中 rec/index.vue、index.vue，无业务对账核心标识符，证据不足。
+---
 # 业务对账页 UI 规范修复
 苏州市房地产监测V3 项目在 `repairFunds/finance/rec/index.vue` 落地业务对账 UI 修复。
 

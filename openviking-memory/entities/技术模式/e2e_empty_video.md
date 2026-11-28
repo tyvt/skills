@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:28:09+08:00
+verdict_note: company-record-change.spec.js 仅在苏州市房地产监测V3（非产品2.0），loginAsCompany 0命中、test.skip 9处，所述双账号改造未见。
+---
 # 跨角色全流程 E2E 录屏为空
 跑 npm run test:e2e:company-record-change 后产出的 company-record-change-full.webm 是空视频，根因是企业端用例被集体 skip 而非合并脚本问题。
 

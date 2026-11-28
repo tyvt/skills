@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:20:47+08:00
+verdict_note: git update-index --cacheinfo 160000 直写 gitlink 为准确的 git 冲突处理知识，无矛盾证据。
+---
 # 子模块指针 rebase 冲突用 gitlink 直写
 父仓库 rebase 时上游改了子模块指针，冲突落在 zhi2-web-admin 这个 gitlink 上，用 git update-index --cacheinfo 160000,<sha> 直接落 gitlink，不要重做子仓 merge。
 ## 问题根因

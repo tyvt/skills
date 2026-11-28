@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:55:40+08:00
+verdict_note: agreement/components/AgreementPrint.vue 实存 regulatoryType 与「自行划转」过滤，打印组件下沉描述属实。
+---
 # 监管协议签署打印组件下沉
 协议签署与带押过户场景中，公共打印组件已回退，业务逻辑下沉到协议模块专用组件。
 

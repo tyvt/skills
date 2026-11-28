@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:12:54+08:00
+verdict_note: 苏州V3：table.js命中(row&&row[key])||this.ids 8处，handleDelete无参修复属实。
+---
 # HandleDelete No-Arg Call
 苏州市房地产监测V3 toolbar delete button `@click="handleDelete()"` with no row data caused error when accessing undefined row primaryKey.
 
@@ -18,7 +23,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：5bbc22cc-cdf5-42d9-8521-6ed4291d2efc
-
 
 <!-- MEMORY_FIELDS
 {

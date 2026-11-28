@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:46:59+08:00
+verdict_note: 苏住房G 命中 minusScorePercentage.vue 与 selectedAssessmentLabel，下拉框宽度+tooltip 修复属实
+---
 # 扣分指标占比分析下拉框修复
 苏住房G 项目 credit/assessment/components/minusScorePercentage.vue 修复了下拉框宽度不足与缺少 tooltip 的问题。
 

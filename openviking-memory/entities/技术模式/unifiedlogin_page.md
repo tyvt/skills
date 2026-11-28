@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:23:34+08:00
+verdict_note: UnifiedLogin.vue 含 guide-card，登录落地页引导卡属实。
+---
 # 门户 UnifiedLogin 页
 门户白名单路由 `/UnifiedLogin` 的 UnifiedLogin.vue 组件，承载登录前落地页与操作指引。
 

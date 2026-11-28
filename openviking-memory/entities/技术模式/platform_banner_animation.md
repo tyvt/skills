@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:48:36+08:00
+verdict_note: platformBannerIntro/platform-banner--intro 命中真实代码(门户 UnifiedLogin.vue)，IntersectionObserver 视口动画实现存在，描述一致。
+---
 # 平台横幅进入视口动画
 门户首页平台横幅（platformBanner）改为滚动进入视口后再播放动画的实现模式。
 

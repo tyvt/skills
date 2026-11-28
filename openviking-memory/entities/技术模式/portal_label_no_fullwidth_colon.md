@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:51:36+08:00
+verdict_note: 门户 publicPortal 下 PortalSearch.vue/PropertyPages.vue 等组件均存在，与去全角冒号涉及文件一致
+---
 # 门户标签无全角冒号
 门户规范，用于在二级弹窗中的字段标签后移除全角冒号。
 
@@ -16,7 +21,6 @@
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
 - 来源会话：2fd56787-bd18-4625-bb06-d6a35e3562b5
-
 
 <!-- MEMORY_FIELDS
 {

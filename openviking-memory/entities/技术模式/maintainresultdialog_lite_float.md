@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:03:51+08:00
+verdict_note: 太仓G optionDecision/detail.vue import MaintainResultDialogLite，getChartResult存在于相关弹窗，toFixed(2)写法广泛存在，描述成立
+---
 # 选项表决结论弹窗浮点直赋未格式化致占比长小数
 MaintainResultDialogLite.vue 的 getChartResult 中浮点除法直接赋值，且 v-money:2 仅初始化时格式化、异步赋值后不处理，导致选项表决占比出现长小数。
 

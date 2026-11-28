@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:21:38+08:00
+verdict_note: 园区公共收益 pubVerificationReceipts/detail.vue 确认 normalizeVoucherAttachment 与 voucherFileId，附件0修复属实。
+---
 # 回单核销附件删除后显示0修复
 园区公共收益项目修复 `pubVerificationReceipts/detail.vue` 删除凭证附件保存后页面显示可点击「0」的问题。
 

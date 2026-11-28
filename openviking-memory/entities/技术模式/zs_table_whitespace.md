@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:02:06+08:00
+verdict_note: zs-table-column.vue 含 slot-width，zs-table 含 getBaseWidth，FranchiseTable 实存，固定宽列空白修复属实。
+---
 # zs-table固定宽自定义列空白修复
 苏州市房地产监测V3 中品牌详情页 `zs-table` 因固定宽自定义列参与剩余宽度均分导致右侧空白的 bug 已修复。
 

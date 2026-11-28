@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:12:17+08:00
+verdict_note: spreadOverlappingMarkers 与 OVERLAP_SPREAD_RADIUS_DEG 在园区物管2.0 statisticsMap/index.vue 命中，描述属实。
+---
 # 地图重叠标注错开显示
 园区物管2.0 的统计地图页新增 spreadOverlappingMarkers 处理相同坐标的气泡重叠问题。
 

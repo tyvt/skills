@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:16:12+08:00
+verdict_note: 园区公共收益 detailMixins.js 命中 skipFormCache/syncOriginFormAfterLoad/originForm，表单缓存跳过修复属实。
+---
 # 程序化赋值误写表单缓存致刷新跳过详情
 detailMixins 的 originForm 提前同步使程序化赋值被误判为用户编辑写入 sessionStorage，刷新读假缓存跳过 getDetail()。
 

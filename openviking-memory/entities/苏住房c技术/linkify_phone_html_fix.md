@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:55:52+08:00
+verdict_note: zhi2-mobile-shimin/utils/index.js-297 实存 linkifyPhoneNumbersInHtml，标签级切分修复属实。
+---
 # 电话号转链接HTML跳过修复
 `utils/index.js` 的 `linkifyPhoneNumbersInHtml` 因切分逻辑缺陷导致整段 HTML 未被转换，已改为标签级切分。
 ## 问题根因

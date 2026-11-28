@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:55:30+08:00
+verdict_note: V3 存在 resolvePermitFileUrl、permitConstants、isRecorded，属实
+---
 # 登记后预售许可证查看按钮未实现
 在苏州市房地产监测V3项目中，登记后详情页面中的“查看预售许可证”按钮未实现；已修复。
 

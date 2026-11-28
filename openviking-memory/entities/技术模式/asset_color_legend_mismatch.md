@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:14:38+08:00
+verdict_note: 园区物管2.0 operatingAssets.vue 含 PAYMENT_STATE_BG 常量，与配色统一方案一致。
+---
 # 资产明细颜色与图例样式不符
 园区物管2.0 中 operatingAssets.vue 的资产状态配色与图例样式类不一致需统一。
 

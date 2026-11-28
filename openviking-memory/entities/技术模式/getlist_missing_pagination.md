@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:54:30+08:00
+verdict_note: 园区物管2.0 rentIncomeExpense.vue 含 getQueryParams/leaseProjectId/pageNum，分页参数修复实存。
+---
 # getList 缺失分页参数
 园区物管2.0 中 getList 原先只拼 projectId 未带分页字段，与 zs-pagination 绑定的 queryParams 不一致导致翻页异常。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

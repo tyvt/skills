@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:20:49+08:00
+verdict_note: C-/Users/Administrator/.dsh/settings.yaml-3/8 配置 magpie baseURL=http-//127.0.0.1-3425/v1，与视觉网关地址/model key 描述一致
+---
 # magpie 视觉网关
 本地运行的多模型编排网关，提供 OpenAI 兼容接口，支持图像输入。
 

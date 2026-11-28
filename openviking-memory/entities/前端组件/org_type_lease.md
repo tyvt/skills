@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:51:56+08:00
+verdict_note: 苏州V3 OrgTypeDialog.vue 含 org-type-lease，路由 leaseInstitutionRegister 与 busCode 030300 均实存。
+---
 # 租赁机构注册入口补全
 苏州市房地产监测V3 登录页「机构注册」弹窗新增「租赁机构注册」入口，跳转 `/leaseInstitutionRegister` 流程。
 ## 问题根因

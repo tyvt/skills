@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:51:20+08:00
+verdict_note: 门户 home/components/layouts 及 HomeDeveloperStatsRow.vue 实存，统计图标组件归属属实。
+---
 # HomeDeveloperStatsRow 统计图标 URL 绑定规则
 开发者首页统计行 HomeDeveloperStatsRow 对 API 返回的 icon 绑定 :src 时按前缀区分是否直通。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:19:35+08:00
+verdict_note: 园区公共收益 OpenDetailDialog.vue 命中 accountTypeOptions，ACCOUNT_TYPE 字典改造存在
+---
 # 业主开户详情账户类型显示数字修复
 园区公共收益项目修复业主开户详情页「账户类型」显示数字的问题，改用 `ACCOUNT_TYPE` 字典。
 

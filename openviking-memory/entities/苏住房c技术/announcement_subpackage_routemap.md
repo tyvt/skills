@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:55:21+08:00
+verdict_note: 苏住房C 源码无 utils/route-map.js 与 normalizeLegacyPageUrl；utils/index.js 仅有 goto，描述的旧前缀兼容映射在代码中不存在。
+---
 # 公告页分包路由兼容修复
 `pages/announcement/detail` 迁至 `pages_main` 分包后后端仍返旧路径，已加 `normalizeLegacyPageUrl` 兼容映射。
 ## 问题根因

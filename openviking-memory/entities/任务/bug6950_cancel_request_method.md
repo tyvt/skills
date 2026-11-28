@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:14:02+08:00
+verdict_note: pubAllotNotice/detail.vue、method-get、noticeDelay 在惠山物管V1及各仓源码均无证据（仅记忆文档），且自述未提交，无法证明。
+---
 # 禅道 bug 6950 资金拨付作废请求方式错误
 惠山物管资金拨付通知详情页的作废操作前端用 GET 调后端接口，而后端只接受 POST，属一级代码错误。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:46:33+08:00
+verdict_note: 防汛C端 命中 src/styles/theme.css 与 field-label，字号统一 14px 属实
+---
 # 防汛表单字段字号统一为14px
 苏住房防汛C端 H5 将防汛相关页面表单同类字段字号统一调整为 14px 的技术修复（2026-11-06）。
 

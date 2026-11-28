@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:50:34+08:00
+verdict_note: candidateCollect/CandidateTable.vue 实存，含 bizState/备案/征集门禁字样，与双重门禁描述一致。
+---
 # candidate_subtable_guard
 筹备组征集详情中报名子表增删操作须受主表 bizState=2 与征集起止日期双重门禁约束的实现约定。
 ## 门禁规则

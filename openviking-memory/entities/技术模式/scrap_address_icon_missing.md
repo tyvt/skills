@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:56:06+08:00
+verdict_note: 物业手持B端 存在 addScrap.vue、icon-address、ZsImage，属实
+---
 # 报废记录地址图标不显因ZsImage继承尺寸
 物业手持B端报废记录添加页设备卡片地址图标因 ZsImage 尺寸继承在 flex 布局下渲染为 0 而不显示。
 

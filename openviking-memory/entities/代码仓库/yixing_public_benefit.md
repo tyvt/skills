@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:13:57+08:00
+verdict_note: 宜兴公共收益分支 develop/v2.6.1 已确认，cacf1d5 为有效 commit，子模块 zhi2-web-admin 存在（记忆写 zhi2_web_admin 略有出入）。
+---
 # yixing_public_benefit
 宜兴公共收益父仓库。
 

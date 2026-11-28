@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:15:58+08:00
+verdict_note: 园区物管2.0 statisticsMap/index.vue 确认 selectedProjectId/overviewContent，子组件 assetLease/incomeExpenseDetail 有 projectId，透传描述属实。
+---
 # statisticsMap projectId 透传模式
 statisticsMap 模块中，marker 点击的 projectId 从 index.vue 一路透传至 overviewContent 及其子组件，用于接口请求的项目隔离。
 

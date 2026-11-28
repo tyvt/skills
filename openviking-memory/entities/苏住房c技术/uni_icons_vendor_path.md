@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T17:15:48+08:00
+verdict_note: 记忆称新增 scripts/relocate-uni-icons.mjs 并在 vite.config.ts closeBundle 自动打补丁；全仓无该脚本，苏住房C vite.config.ts 无 closeBundle/relocate，无法证实
+---
 # 分包easycom组件vendor.js路径多算一层
 苏住房C 小程序 easycom 编译进分包的 uni-icons 产物相对 require 引用 common/vendor.js 层数多算，需构建后补丁脚本自动修复。
 

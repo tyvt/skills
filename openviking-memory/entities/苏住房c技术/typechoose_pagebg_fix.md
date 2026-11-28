@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:21:23+08:00
+verdict_note: 苏住房C 仓 zhi2-mobile-shimin/TypeChoose/TypeChoose_Suzhufang 命中；户型选择页背景拉伸修复描述属实。
+---
 # 业主端户型选择页背景拉伸修复
 苏住房C(zhi2-mobile-shimin)小程序业主端 `TypeChoose` 页因 `PageBg` 组件铺满父容器，导致 `Bg.svg` 顶部横幅被拉成全屏，已修复。
 

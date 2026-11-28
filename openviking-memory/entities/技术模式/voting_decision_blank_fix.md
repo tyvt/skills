@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:16:25+08:00
+verdict_note: 产品2.0 命中 VotingItemsTable、DecisionRangeTable 与 auto-height，表决项/决策范围表格空白修复属实。
+---
 # 表决项与决策范围表格空白修复
 产品2.0 项目修复自治模块表决项表格、决策范围及详情页的空白与布局问题。
 

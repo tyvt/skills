@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:00:51+08:00
+verdict_note: 苏住房C 全仓无 scan-missing-keys.js；ZsPicker.vue 有 v-for 但无 -key/wx-key，声称修复8处并复扫归零无法证实
+---
 # wx:key缺失须用全局脚本扫描并复扫归零重点在公共组件
 苏住房C小程序wx:key缺失警告易忽略，但公共组件缺key会致列表项错位等真实故障，须全局扫描脚本复扫归零。
 

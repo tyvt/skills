@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:48:33+08:00
+verdict_note: 苏住房G的zs-table.vue含shouldSparseAutoHeight与fill-height逻辑，行显示不全修复属实。
+---
 # zs-table fill-height 显示修复（苏住房G）
 苏住房G 项目 zs-table fill-height 与 auto-height 冲突导致行显示不全的修复记录。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:52:20+08:00
+verdict_note: V3 AppendixRequirementGrid 与 e2e/scripts/check-testenv-appendix-build.mjs 实存；禅道 bug 5798 closed/fixed，属实。
+---
 # el-upload before-upload 异步返回 false 拦截失效
 禅道 Bug 5798 揭示 el-upload 的 before-upload 写成 async 返回 Promise<false> 无法拦截上传，且前端白名单须与后端字典对齐。
 

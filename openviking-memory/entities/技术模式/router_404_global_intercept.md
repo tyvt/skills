@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:53:40+08:00
+verdict_note: 产品2.0 router/index.js-125/215 含 handleExternalToken、-66 含 /404，beforeEach 全局拦截 404 改消息提醒描述属实。
+---
 # 产品2.0 路由 404 全局拦截约定
 产品2.0 后台在 router.beforeEach 中统一拦截 to.path==='/404'，改为消息提醒而非渲染 404 页。
 

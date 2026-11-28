@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:58:24+08:00
+verdict_note: 苏住房C ZsImage.vue 等含 resolveStaticUrl，分包静态图机制属实（两辅助函数名未逐字命中）
+---
 # 子包组件原生img相对路径必500
 苏住房C 小程序子包组件内用原生 <img> + 相对路径写静态图必 500，须统一走 ZsImage/resolveStaticUrl 的分包感知解析。
 

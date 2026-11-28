@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:46:27+08:00
+verdict_note: 苏住房G pubRecBankFile/index.vue、resolveServerAssetUrl.js 存在，下载路径相对化修复描述与文件一致。
+---
 # 对账文件下载路径相对化修复
 苏住房G项目zhi2-web-admin的pubRecBankFile模块修复了子路径部署下下载地址丢失部署前缀的问题，已恢复使用resolveServerAssetUrl。
 

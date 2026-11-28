@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:48:48+08:00
+verdict_note: module-main-CI4DD367 仅命中归档，该线上包非本地产物，本地无对应文件，无法实机证明。
+---
 # 线上包module-main-CI4DD367.js安全分析
 园区公共收益项目线上前端主包module-main-CI4DD367.js被安全扫描告警，经排查多为误报，但关联分包硬编码AES密钥为真实风险。
 

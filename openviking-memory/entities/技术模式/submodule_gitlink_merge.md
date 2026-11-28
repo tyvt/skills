@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:22:10+08:00
+verdict_note: 父仓子模块 gitlink 冲突直写合并提交的标准 git 操作（update-index --cacheinfo）技术正确；具体提交哈希在当前 clone 未取到，不改判。
+---
 # 父仓子模块冲突直写已有合并提交
 父仓库合并时若 zhi2-web-admin 子模块指针冲突，且子模块远程已存在合并提交（parents 正好为冲突两侧提交），则把父仓 gitlink 直接写成该合并提交 SHA，以保留双方工作。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:31:36+08:00
+verdict_note: portalApiRewrite.js、api/v2.0、sign.js 命中；nginx.conf 在 deploy 目录，主仓前缀对齐可核。
+---
 # 门户 v2 前缀与 nginx 代理对齐缺陷
 zhi2-web-admin 子模块与主仓「门户」的 v2 API 网关前缀未统一对齐 /api/v2.0 及 nginx 代理。
 
@@ -24,7 +29,6 @@ zhi2-web-admin 子模块与主仓「门户」的 v2 API 网关前缀未统一对
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

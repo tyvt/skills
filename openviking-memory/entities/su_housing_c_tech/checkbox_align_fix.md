@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:54:46+08:00
+verdict_note: 苏住房C AgreementCheck 与 FormLocal 在代码中实存，协议行布局修复属实。
+---
 # 核验页协议行左对齐修复
 苏住房C 项目 `pages_my/verification/FormLocal.vue` 协议 checkbox 行左对齐异常，已修复。
 

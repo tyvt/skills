@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:16:07+08:00
+verdict_note: 园区公共收益 deleteSuccessCallback/pubVerificationReceipts 具体修复记录
+---
 # 回单核销删除单据金额同步修复
 园区公共收益 zhi2-web-admin 修复回单核销详情页删除单据后「基本信息」中「本次核销金额」不更新的问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:52:00+08:00
+verdict_note: 苏州市房地产监测V3 registerAppendixAdminType.js-24/51 含 isTrusteeOnlyAppendixConfig，AppendixPackageSection 引用，受托人附件过滤属实。
+---
 # 按管理员类型过滤受托人附件隐藏了区域
 在苏州市房地产监测V3中，`companyAdmin/detail.vue` 将 `admin-type` 传递给 `AppendixPackageSection`；当 `adminType !== '1'` 时，`appendixHandleConfig` 过滤附件项并可能清空 `fileList`。
 

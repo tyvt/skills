@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:10:50+08:00
+verdict_note: 产品2.0 全仓无 recordPriceMngSuzhou 组件（仅记忆归档中出现），记忆点名的价格登记页面在当前产品2.0 代码中不存在，描述与现状不符。
+---
 # 价格登记页面缺少 mapGetters
 在 zhi2-web-admin (产品 2.0) 中，价格登记页面没有 mapGeters('common', ['areas'])，导致 Vuex getter 错误。
 ## 问题根因

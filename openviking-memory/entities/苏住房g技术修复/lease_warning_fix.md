@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:24:11+08:00
+verdict_note: 苏住房G 实见 isWarningContract(11处)、assetsLeaseContractFiling/parkingSpaceContractFiling 文件，预警勾选与忽略修复落地，一致。
+---
 # 经营用房租赁合同预警勾选与忽略修复
 苏住房G(zhi2-web-admin) 经营用房租赁合同（assetsLeaseContractFiling）已备案预警合同的勾选与忽略预警功能已修复。
 ## 改动要点
@@ -12,7 +17,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

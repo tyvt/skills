@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:27:18+08:00
+verdict_note: el-radio 与 value= 大量命中，label→value 迁移可核。
+---
 # Element Plus el-radio 选中值改用 value
 Element Plus 弃用 el-radio / el-radio-button 用 label 表示选中值的写法（3.0 将移除），控制台会出现 [el-radio] label act as value is about to be deprecated。
 

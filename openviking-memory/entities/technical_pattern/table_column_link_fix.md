@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:44:31+08:00
+verdict_note: zs-table-column.vue 在苏州市房地产监测V3 等多仓命中，列链接失效修复描述与组件一致。
+---
 # Table Column Link Failure Due to Refactor
 A refactor of `zs-table-column.vue` caused table link buttons to fail due to attribute passthrough conflict and incorrect type detection.
 
@@ -21,7 +26,6 @@ A refactor of `zs-table-column.vue` caused table link buttons to fail due to att
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：bb86fbc4-fb2e-46ab-8ef7-7ec642005b52
-
 
 <!-- MEMORY_FIELDS
 {

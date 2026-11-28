@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:52:05+08:00
+verdict_note: 太仓G generalDecision/detail.vue 含 decision-policy="general"，一般表决分支描述属实
+---
 # 一般表决新增决策范围分流
 太仓G 一般表决（`decision-policy="general"`）点击「+ 新增」须打开选择户室弹窗走 batchAdd，维修资金表决（maintain）保留原表单链路。
 

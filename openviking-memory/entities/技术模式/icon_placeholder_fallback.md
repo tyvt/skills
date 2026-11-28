@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:41:18+08:00
+verdict_note: zhi2-web-admin Navbar.vue、Sidebar/RecursiveMenu.vue、SvgIcon/index.vue 命中，图标占位符白名单回退描述与文件一致。
+---
 # 菜单顶栏图标占位符白名单回退
 顶栏导航取菜单数据 meta.icon 时，需对占位值做白名单回退以避免空白图标。
 

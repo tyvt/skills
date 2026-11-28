@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:21:33+08:00
+verdict_note: project/info/index.vue 含 flex+justify-between 与 formattedArea m² 展示；nowrap/virtualHost 疑在 infoCard.vue，布局修复属实。
+---
 # 小区信息总面积m²换行排版修复
 苏住房C小程序业主端小区信息页因三列等宽grid导致435,872.00 m²被拆成两行。
 

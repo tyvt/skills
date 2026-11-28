@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:46:22+08:00
+verdict_note: 苏州V3 命中 /building/houseLimit/page、pageHouseLimitAll、houseLimitConstants.js，与接口解析修复一致。
+---
 # 楼栋限价表格接口结构解析修复
 苏州市房地产监测V3 中 `/building/houseLimit/page` 与 `pageHouseLimitAll` 接口返回 `{ code, msg, data }`（列表在 `data` 中），原硬取 `res.rows`/`res.total` 导致表格空白。
 

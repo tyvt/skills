@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:20:24+08:00
+verdict_note: 园区物管2.0 命中 BuildingTableViewTabs、listData、list-footer，选择户室分页信息修复属实。
+---
 # BuildingTableViewTabs 列表分页信息修复
 园区物管2.0 「选择户室」弹窗列表视图底部缺少「共 N 条记录」分页信息，已完成修复。
 

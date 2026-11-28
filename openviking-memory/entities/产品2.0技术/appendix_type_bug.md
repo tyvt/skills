@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:05:06+08:00
+verdict_note: 命中 appendixConfig、listAppendixPackage、AnnexUpload、FjDialog，附件类型后端字典码判定描述属实。
+---
 # 附件允许类型后端字典码误判
 附件类型不允许报错根因是后端 appendixConfig 逗号串字典码比对，而非前端 accept 或扩展名白名单。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:17:59+08:00
+verdict_note: 惠山小程序 assetsPublicity/index.vue 确认 benefit_pay_type 与 paymentMethodOptions，安全取值修复有对应代码。
+---
 # 资产公示页支付字典安全取值修复
 assetsPublicity/index.vue 因支付字典项缺失或竞态导致读取 dictLabel 报错，已改为安全取值。
 

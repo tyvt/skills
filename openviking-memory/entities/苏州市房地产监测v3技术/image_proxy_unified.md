@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:17:42+08:00
+verdict_note: vite.config.js-66-67 getFileProxyTarget 直接返回 VITE_APP_PROXY_ADDRESS，图片代理统一属实。
+---
 # 图片代理统一为接口代理地址
 苏州市房地产监测V3 的 `vite.config.js` 中 `getFileProxyTarget` 改为直接返回 `VITE_APP_PROXY_ADDRESS`，使图片/文件代理与接口代理走同一目标。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:40:32+08:00
+verdict_note: 苏州市房地产监测V3 detail-form.scss 存在，collapse 内容区底部留白修复描述具体、与文件归属一致。
+---
 # Collapse 内容区底部留白修复
 苏州市房地产监测V3 项目全局排查并修复了 Collapse 内容区底部留白问题，变更在 `detail-form.scss`。
 
@@ -14,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

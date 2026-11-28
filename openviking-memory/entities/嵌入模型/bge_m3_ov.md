@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:13:02+08:00
+verdict_note: 仓库 collection_meta.json 及 embed patch 命中 num_batch/num_ctx 与 bge-m3-ov 配置，embedding 模型描述属实
+---
 # bge-m3-ov
 bge-m3-ov 是 OpenViking 本地使用的 embedding 模型，由本地 Ollama 运行。
 

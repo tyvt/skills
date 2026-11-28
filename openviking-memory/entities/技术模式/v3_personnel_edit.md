@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:47:02+08:00
+verdict_note: 苏州市房地产监测V3 e2e 命中 assertPersonnelDetailNoChangeButton 与 company-personnel-flow（package.json），从业人员变更改编辑及 E2E 用例属实。
+---
 # 开发企业从业人员变更改为默认编辑
 苏州市房地产监测V3 已将已备案从业人员详情的「变更」按钮改为「编辑」，并更新 E2E 用例跑通测试。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:35:46+08:00
+verdict_note: 产品2.0 building/building/detail.vue-169 命中 UnitTable.vue 大小写导入，修正可证
+---
 # detail.vue导入大小写致Linux构建失败
 Windows不区分文件名大小写而Linux区分，`buildinginfo/detail.vue`中import路径大小写不匹配致CI构建失败，需修正为实际文件名。
 

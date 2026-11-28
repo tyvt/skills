@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:55:14+08:00
+verdict_note: index.scss-53 仍为旧选择器 .el-table__body-wrapper-hover---webkit-scrollbar-thumb，未见记忆称的 .el-table-hover > 新写法，矛盾。
+---
 # 表格悬停显示横向滚动条（el-table 横滚条）
 门户调整全局滚动条样式，使鼠标移入表格任意区域即显示主表体横向滚动条滑块。
 

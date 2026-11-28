@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:48:45+08:00
+verdict_note: 门户UnifiedLogin.vue中4.5s/4.5计数均为0，仅有5.5s/1.9s其他动画，记忆所述搜索框4.5s旋转描边调整与现状不符。
+---
 # UnifiedLogin 搜索框旋转描边 CSS 审查
 UnifiedLogin.vue 搜索框旋转描边三处纯 CSS 调整已审过，无必须改问题，可以合并。
 
@@ -11,7 +16,6 @@ UnifiedLogin.vue 搜索框旋转描边三处纯 CSS 调整已审过，无必须�
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

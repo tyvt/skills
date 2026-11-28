@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:54:16+08:00
+verdict_note: fund/buy_amount_budget.py、config/buy_amount.py、backtest_buy_signals.py 实存 get_buy_amount_reference/resolve_backtest_amounts，决策链与描述一致。
+---
 # 买入金额参考链_alloc_ranking_base
 投资推送项目实盘买入金额由 get_buy_amount_reference() 按 alloc → ranking → BASE 顺序决策，回测侧走 resolve_backtest_amounts()。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:42:34+08:00
+verdict_note: 苏住房G/src/utils/monthlyReport.js 命中 STAT_HIERARCHY_FIRST_COL_WIDTH 与 buildStatColumnWidths，detail.vue 亦引用，第一列定宽修复属实。
+---
 # 月报统计详情页第一列定宽修复
 苏住房G项目zhi2-web-admin的monthlyReportStat详情页修复第一列固定280px宽度问题。
 

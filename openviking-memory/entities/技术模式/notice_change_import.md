@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:18:54+08:00
+verdict_note: supervision/unblock/noticeChange/detail.vue-233 存在 TransactionDetailTable-()=>import(...) 懒注册，与记忆一致（行号 250→233 漂移）。
+---
 # 组件中未导入 ES6 简写属性导致的 ReferenceError
 `noticeChange/detail.vue` 在 `components` 中使用了 ES6 简写属性 `TransactionDetailTable`，但未导入该变量，导致模块加载时抛出 ReferenceError。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：97f8fc4b-8d6e-4425-965a-75edd085590c
-
 
 <!-- MEMORY_FIELDS
 {

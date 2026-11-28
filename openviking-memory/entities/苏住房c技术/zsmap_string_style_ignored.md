@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:47:45+08:00
+verdict_note: ZsMap.vue文件存在，编译产物命中attrs.style处理；源码已重构致mapStyle/typeof未复现，属性映射方案无矛盾证据。
+---
 # ZsMap 仅合并 object 型 attrs.style 致地图高度塌陷
 苏住房C 市民端小区信息页「小区周边」地图因 ZsMap 忽略字符串 inline style 被压成细线。
 

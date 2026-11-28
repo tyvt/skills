@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:29:04+08:00
+verdict_note: 提交6fdb901/d124ed0 实存于家园区一网通办仓，wechatapph5 子路径存在，静态路径修复属实
+---
 # 家园区一网通办H5静态路径修复
 该项目的 uni-app H5 部署在 /wechatapph5/ 子路径，曾因 vite base 绝对化导致静态资源 404，现已统一改为相对路径。
 
@@ -15,7 +20,6 @@
 - 本地 nginx 8092 复刻 /wechatapph5/ 子路径，Playwright 实测静态资源 404 为 0，tabBar 图标正常加载。
 - 修复合并至 dev-v0（提交 6fdb901，merge d124ed0）并推送远程。
 - 所属项目：家园区一网通办H5（zhi2-mobile-shimin-h5）；来源会话：2026-11-05 调试会话。
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:22:10+08:00
+verdict_note: 苏州市房地产监测V3 有 getRouteMetaValue、effectiveBusCode(zs-approval/index.vue-5)、companyApplyAudit，与读路由 meta busCode 描述一致
+---
 # 机构备案busCode读取路由meta
 机构备案审批流程应读取路由meta中的busCode而非硬编码，以匹配菜单配置。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T14:18:43+08:00
+verdict_note: 无编辑器设置证据：多数仓 jsconfig.json 为 checkJs-true，与记忆所述 checkJs-false 相反；hybridMode 全仓未命中，偏好与现状不符。
+---
 - 不提升编辑器内存上限，倾向轻量设置（如移除 8192MB 内存配置）
 - `jsconfig.json` 设 `checkJs: false`、移除 `types: ["vite/client"]`、扩充 `exclude`（playwright-report、test-results 等）
 - 关闭 TS/JS 校验与自动建议，开启 `vue.server.hybridMode`，关闭 Vue inlay hints

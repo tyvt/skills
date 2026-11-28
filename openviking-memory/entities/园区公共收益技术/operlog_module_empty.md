@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:01:09+08:00
+verdict_note: 园区公共收益 pageRequestContext.js-114-121 存在 zs-menu-name/getPageRequestHeaders，属实
+---
 # 操作日志操作模块为空诊断
 园区公共收益项目操作日志「操作模块」为空的前端诊断结论，根因在请求头菜单名未正确传递。
 

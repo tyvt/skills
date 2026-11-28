@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:14:14+08:00
+verdict_note: Step1CompanyInfo.vue L162 placeholder=请输入联系人；register-helpers.js L677 register-qualification-form scope，与描述吻合。
+---
 # 注册e2e定位修复
 苏州市房地产监测V3 修复 register-helpers.js 中与 Step1 表单不一致的定位，e2e 测试 6/6 通过。
 

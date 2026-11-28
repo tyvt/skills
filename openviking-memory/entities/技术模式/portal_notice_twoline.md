@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T12:38:27+08:00
+verdict_note: 门户 index-new.vue 无 notice-text/notice-footer/announcementId/flex-wrap 命中，公告现位于 HomeNoticeList.vue，两行版式描述与现状不符。
+---
 # 门户首页公示公告两行版式
 index-new 右侧公示公告列表项采用两行结构：第一行圆点+标题，第二行左侧分类标签、右侧日期+箭头，勿用 flex-wrap。
 

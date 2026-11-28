@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:57:23+08:00
+verdict_note: 代码命中 resolveZhishuAsset、static/images/zhishu、#ifndef MP-WEIXIN 与大量 import.meta.url，分端编译问题属实。
+---
 # uni-app 小程序 import.meta.url 编译失败
 uni-app 编译 mp-weixin 时页面 script 使用 import.meta.url 会触发 babel 编译失败，需分端处理静态资源解析。
 

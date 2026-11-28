@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:00:12+08:00
+verdict_note: 无锡市区小程序嵌入H5 h5Context.js 实存 showSfbLoginErrorModal/performSfbLoginIfNeeded，集中弹窗修复在代码中。
+---
 # 苏服办H5登录失败集中弹窗展示
 无锡市区小程序嵌入H5在苏服办登录失败时，统一通过 h5Context 的 showSfbLoginErrorModal 展示完整入参与响应，并配合 noReject 避免拦截器 Toast 冲突。
 

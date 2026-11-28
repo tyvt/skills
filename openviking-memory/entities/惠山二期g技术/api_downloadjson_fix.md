@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:34:08+08:00
+verdict_note: 惠山二期G src/api/index.js-162 downloadJson、createBlobDownloadRequest 多处命中，与记忆一致
+---
 # downloadJson 接口缺失修复
 惠山二期G 后台 buildingTable 与 project 模块因 `@/api` 缺少 `downloadJson` 导致构建/运行报错的修复记录。
 

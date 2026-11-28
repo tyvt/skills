@@ -1,7 +1,7 @@
 ---
 audit_status: valid
-last_checked: 2026-11-27T18:26:41+08:00
-verdict_note: 苏州市房地产监测V3 detail-form.scss 命中，.collapse-content-not(.hide)去留白规则属实
+last_checked: 2026-11-28T22:17:54+08:00
+verdict_note: detail-form.scss、.collapse-content-not(.hide) 规则命中，折叠区留白样式规范属实
 ---
 - label-left 布局下于 detail-form.scss 新增 .collapse-container > .collapse-content:not(.hide) 规则，将 padding-bottom/margin-bottom 置为 0 以覆盖折叠区底部留白
 - 拆分 el-form--label-top 块并增加 .detail-from-container 选择器

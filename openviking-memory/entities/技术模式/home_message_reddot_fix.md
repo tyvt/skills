@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:06:24+08:00
+verdict_note: 物业手持B端 message/index.vue 无 markMessageRead；home/index.vue-231 仍为 readFlag !== '1' 而非 === '0'，红点修复不在当前代码
+---
 # 首页消息通知未读红点返回不消失
 物业手持B端首页消息通知点击查看详情返回后未读红点仍存在的问题及修复方案。
 

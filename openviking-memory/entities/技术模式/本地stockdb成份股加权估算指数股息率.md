@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:23:44+08:00
+verdict_note: 实机全库核对：涉及文件命中 4/4（config.py、core.py、dividend_data.py、market_data.py），代码现状与记忆描述一致。
+---
 # 本地stockdb成份股加权估算指数股息率
 投资推送项目中用本地 stockdb 成份股加权合成指数股息率，以替代易整段零触发的免费官方历史序列，目标误差约 0.2% 内。
 

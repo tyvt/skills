@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:32:12+08:00
+verdict_note: 苏州V3 AgencyPersonnelDetail 存在、accept-types 存在，agencyPersonnel 目录下误传的 file-type 0命中，符合"移除错误传参"修复
+---
 # ImageUpload误传数组file-type致报错
 苏州市房地产监测V3 的 AgencyPersonnelDetail 向 ImageUpload 误传数组 file-type，导致 allowedTypes 为 undefined 并调用 .join('/') 报错，移除传参修复。
 

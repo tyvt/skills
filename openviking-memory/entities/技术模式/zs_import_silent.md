@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:00:21+08:00
+verdict_note: 苏住房G zs-import 存在 silentSuccess/silent-success，属实
+---
 # zs-import 成功提示与页面提示重叠修复
 公共导入组件 zs-import 与宿主页面成功提示重叠，通过 silentSuccess + auto-close 分工解决。
 

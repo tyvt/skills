@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:18:07+08:00
+verdict_note: 苏住房G regionBankAuth/utils.js 源码命中 resolveDistrictRegionCode/areaCodeTree，区级 regionCode 修复属实
+---
 # 区域银行授权区级节点regionCode缺失修复
 苏住房G项目regionBankAuth模块因areaCodeTree接口返回areaCode但合并时只读region字段，导致区级节点regionCode为空，已修复。
 

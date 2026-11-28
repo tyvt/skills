@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:16:08+08:00
+verdict_note: 门户 PortalTable.vue 存在但无 nowrap，记忆'设 nowrap 不换行'无法在该文件证实，判无效。
+---
 # publicPortal 商品房表格房屋用途列
 门户 publicPortal 商品房表格「房屋用途」列因过窄导致表头换行，需加宽并设 nowrap。
 

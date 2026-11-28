@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:15:18+08:00
+verdict_note: 惠山二期G sso/bTerminalRedirect/index.vue 源码命中 newWindow/opener/location.replace，SSO 跳转修复属实
+---
 # SSO新窗口跳转修复
 惠山二期G 后台 SSO B端授权页通过新窗口打开跳转的缺陷修复。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=惠山二期G
-
 
 <!-- MEMORY_FIELDS
 {

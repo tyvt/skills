@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T12:35:02+08:00
+verdict_note: 记忆称 utils/index.js 新增 resolveRelativePageUrl；实机全库该函数 0 命中，苏住房C 内仅见 uni.navigateTo，无法证实该修复。
+---
 # 投票表决相对路径跳转报错修复
 苏住房C小程序投票表决「参与决策」、业委会选举「参与选举」因相对路径跳转导致 navigateTo 找不到页面，已修复。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

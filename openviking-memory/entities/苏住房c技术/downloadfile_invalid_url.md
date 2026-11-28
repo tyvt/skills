@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:20:57+08:00
+verdict_note: 苏住房C utils/index.js 命中 resolveMediaUrl，Type2.vue 命中 filePreview，URL 修复属实
+---
 # filePreview下载地址被正则压坏协议头
 在苏住房C小程序中，filePreview的小程序分支用`${BASE_URL}${url}.replace(/\/\//g, "/")`拼接域名，把`https://`压成`https:/`，导致downloadFile报invalid url。
 ## 根因

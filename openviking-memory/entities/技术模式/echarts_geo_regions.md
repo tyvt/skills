@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:40:27+08:00
+verdict_note: 园区物管2.0 mapOverview 命中 buildMapGeoCarouselRegions(42) 与高亮样式常量(L52)，轮播高亮实现属实（常量名现为 MAP_ 前缀）。
+---
 # ECharts Geo+SVG 轮播高亮套路
 园区物管2.0 地图大屏用 ECharts geo + registerMap 注册 SVG 底图，轮播切换区域时需同步高亮对应区，与 hover emphasis 效果一致。
 

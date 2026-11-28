@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:47:36+08:00
+verdict_note: 无锡市区小程序嵌入H5 qqMapKey.js、utils/index.js 精确命中，JSONP 105 代理修复描述与文件一致。
+---
 # 小程序 web-view 内腾讯地点搜索 JSONP 报 105 修复
 无锡市区小程序嵌入H5中 H5 被微信小程序 web-view 打开时腾讯地点搜索 JSONP 稳定 105 的修复约定。
 

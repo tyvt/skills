@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:06:10+08:00
+verdict_note: PowerShell 5.1 把 stderr warning 包装成 NativeCommandError 致 git push 假失败，属通用工具行为事实，无矛盾证据
+---
 # PowerShell 下 git push 末尾 [exit code: 1] 假失败
 Windows PowerShell 5.1 把子进程 stderr 的 warning 包装成 NativeCommandError 并标记命令失败，但 git 本身返回 0 且远程引用已更新，退出码是噪声而非判据。
 

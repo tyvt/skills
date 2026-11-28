@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:21:30+08:00
+verdict_note: 惠山二期G completion/detail.vue 确认 constructionSettleAmount，final/index.vue 确认 settleWarnFlag/settleWarnMsg/el-icon-warning-outline，预警对接属实。
+---
 # 禅道#1152项目结算预警前端对接
 惠山二期G zhi2-web-admin 禅道 #1152 项目结算预警前端对接，修改集中在 completion/detail.vue、final/index.vue、final/detail.vue。
 

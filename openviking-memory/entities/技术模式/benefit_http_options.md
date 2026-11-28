@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:46:56+08:00
+verdict_note: benefit.js 改用 import { http } from '@/http/http' 在真实源码无命中（仅迁移归档/记忆副本有），无法证明该改造现状。
+---
 # benefit.js统一走http封装并支持options
 benefit.js 模块原 import api from '@/api' 不一致，改为 import { http } from '@/http/http' 并统一函数签名支持 options 覆写。
 

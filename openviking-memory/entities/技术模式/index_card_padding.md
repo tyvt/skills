@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:19:39+08:00
+verdict_note: 门户 zhi2-web-admin 确认 index-new.vue 与 tests/e2e/portal-home-visual.spec.ts，布局审查所列文件存在。
+---
 # 首页 index-new 去 card-body 顶距同步 flex 对齐
 门户首页 index-new top-row 两卡去 card-body 顶距时须同步左右栏 flex 对齐，否则视觉重心上移、垂直不对齐。
 

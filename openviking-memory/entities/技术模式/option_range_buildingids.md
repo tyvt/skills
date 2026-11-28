@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:49:51+08:00
+verdict_note: 太仓G存在 RangeHouseDialog.vue，buildingIds-this.checkList.join(',') 与两处弹窗路径命中。
+---
 # 决策管理选择户室buildingIds数组格式修复
 太仓G 决策管理「选择户室」弹窗在 RangeHouseDialog.vue 的 getRightList 方法中将 buildingIds 拼成字符串，后端期望数组，已修复老 bug。
 

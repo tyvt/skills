@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:21:32+08:00
+verdict_note: 提示语「该要件暂未配置模板，无法下载」命中 AnnexUpload/index.vue-678，下载模板按钮置灰属实
+---
 # 下载模板按钮始终可见修复
 zhi2-web-admin 附件要件的「下载模板」按钮由「无模板即不渲染」改为「始终渲染、无模板置灰并提示」。
 

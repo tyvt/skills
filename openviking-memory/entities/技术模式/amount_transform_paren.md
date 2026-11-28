@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:51:41+08:00
+verdict_note: D-/repository无i-H5仓库，amountTransform及src/utils/index.js第322行多余括号无法核对，属一次性笔误且不可证
+---
 # src/utils/index.js 多余括号致编译失败
 src/utils/index.js 第322行 amountTransform 函数多余右括号导致语法错误，移除后正常返回格式化数值。
 

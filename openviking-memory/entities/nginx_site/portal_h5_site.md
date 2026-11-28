@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:02:33+08:00
+verdict_note: 仓库及系统路径中未找到门户H5站点目录、8091 nginx conf 或指向 8086 网关的配置，核心部署描述无证据。
+---
 # 门户H5站点
 本地门户H5前端通过 nginx 部署，用于联调本地后端。
 ## Description

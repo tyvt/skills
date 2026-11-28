@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:23:06+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/5（App.vue、index.vue、user.js），代码现状与记忆描述一致。
+---
 # projectAddress显示为横杠修复
 无锡市区小程序嵌入H5修复小程序嵌入时projectAddress因区划字段为空而显示"-"的问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:20:30+08:00
+verdict_note: 门户仓 UnifiedLogin/publicPortal/PortalDialogHost/externalInfo/index-new/index-bak 命中；对外与登录后路由分工描述属实。
+---
 # 门户对外与登录后首页路由分工
 zhi2-web-admin 的「门户首页」有未登录对外（/UnifiedLogin）与登录后工作区（''→/index 的 index-wrapper）两套入口，职责分明。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:30:21+08:00
+verdict_note: 实机 D-\nginx-ui 不存在、未找到 sites database.db（仅 D-\nginx\conf 存在）；所述 nginx-ui 运行目录与登记库无法证实。
+---
 # nginx UI
 nginx-ui 是本地前端项目部署管理程序，运行于 D:\nginx-ui，Web 端口 9000。
 ## 部署架构

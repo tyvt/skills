@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:20:43+08:00
+verdict_note: 苏州市房地产监测V3 仓 permitCancel/ApprovalDialog/permitExtend/PermitApprovalDialog 命中；comment→approveMessage 重命名描述属实。
+---
 # 将审批字段 comment 重命名为 approveMessage
 在 苏州市房地产监测V3 项目中，审批界面的“意见说明”字段已从 `comment` 统一为 `approveMessage`，以与预售主流程保持一致。
 

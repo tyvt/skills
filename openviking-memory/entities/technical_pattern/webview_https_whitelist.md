@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:41:35+08:00
+verdict_note: 无锡市区嵌入H5的common/webView.vue中https/白名单/javascript-/data-等校验代码计数均为0，全仓亦未找到白名单校验，记忆所述安全校验与现状不符。
+---
 # 无锡市区嵌入H5通用webView仅允许https且域名白名单
 安全审计要求堵住WebView开放重定向（任意URL加载），通用webView入口需做协议与域名校验。
 

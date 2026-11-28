@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:45:02+08:00
+verdict_note: 苏住房C存在 useBoundProjects.js/tabBar.js，loadBoundProjects、onTabPageShow、clearProjectInfo 均命中，hook 抽取属实。
+---
 # 绑定小区公共 Hook 抽取
 苏住房C小程序新增 useBoundProjects.js 统一获取业主绑定小区并处理默认选中逻辑。
 

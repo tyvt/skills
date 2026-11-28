@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-28T06:48:25+08:00
+verdict_note: operatingAssets.vue L353 注释「standingBook 路径参数…优先 projectId，再 leaseProjectId，最后 complexId」且 L563 用 selectOperatingAssetsCategory/${projectId}，与 ID 优先级修复描述一致（原 suspect 标记经代码证据支持）。
 ---
 # 台账物业管理区域详情页接口排查与修复
 苏住房G(zhi2-web-admin) 台账物业管理区域详情页显示全 0 和「暂无数据」，根因是 commit 5d50941f2 改 ID 优先级导致传错 ID。

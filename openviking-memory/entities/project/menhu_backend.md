@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:57:34+08:00
+verdict_note: 记忆正文含明文 Redis 密码 Redis_gqpVKeIEUGia1tQe，属隐私违规
+---
 # 门户后端
 Java/Maven 多模块后端项目（Spring Boot 服务），供门户H5等前端调用，含网关与业务模块，支撑登录与子系统功能。
 
@@ -18,7 +23,6 @@ Java/Maven 多模块后端项目（Spring Boot 服务），供门户H5等前端�
 
 ## Relations
 - 与「门户H5」前端联动；2026-11-11 用户要求将门户H5接口代理改指本地该后端以联调。
-
 
 <!-- MEMORY_FIELDS
 {

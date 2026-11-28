@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:28:19+08:00
+verdict_note: detail-collapse-col-gap 命中苏州市房地产监测V3/detail-form.scss-5，详情页折叠间距修复属实
+---
 # 表单折叠块垂直间距问题
 带 Collapse 块的表单缺少垂直间距，与只读布局不一致。
 
@@ -17,7 +22,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：479fbf59-8cc1-4660-b5b4-7e972253abe9
-
 
 <!-- MEMORY_FIELDS
 {

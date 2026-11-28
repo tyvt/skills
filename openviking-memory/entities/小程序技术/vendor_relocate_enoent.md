@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:15:47+08:00
+verdict_note: restore-main-vendor-deps.mjs 不存在，relocate-z-paging/__route__ 无源码证据（仅记忆归档），无法证明。
+---
 # vendor依赖被relocate脚本删除引发ENOENT
 苏住房C市民端(H5→微信小程序)构建产物因relocate脚本删除主包依赖导致ENOENT与__route__未定义。
 

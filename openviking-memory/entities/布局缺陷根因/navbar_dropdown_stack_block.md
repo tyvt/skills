@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:00:16+08:00
+verdict_note: 园区物管2.0 AppMain/statisticsMap 存在 isolation-isolate，属实
+---
 # 顶栏下拉地图页无法点击根因
 园区物管2.0 地图页（benefit/statisticsMap）中 Navbar「更多功能」和用户下拉菜单能展开但点不到。
 

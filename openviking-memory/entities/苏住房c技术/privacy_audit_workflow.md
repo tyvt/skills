@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:53:16+08:00
+verdict_note: 苏住房C 源码 scope.userLocation、requiredPrivateInfos 均为 0，冗余定位声明已清除，与审计清理描述一致。
+---
 # 小程序隐私合规审计清理冗余定位声明
 苏住房C被要求确认是否使用定位隐私接口，结论不依赖GPS须清掉scope.userLocation冗余声明。
 

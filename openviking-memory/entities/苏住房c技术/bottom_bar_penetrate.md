@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:56:59+08:00
+verdict_note: 苏住房C src/pages/commonNew/bottomBtn.vue 实存，底部固定栏穿透修复文件在库。
+---
 # 列表滑动图片穿透底部固定栏
 苏住房C新房详情页滑动时内容/图片盖到固定「购房咨询」底部栏上，由三层根因叠加导致。
 

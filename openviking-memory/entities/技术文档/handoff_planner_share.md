@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:46:48+08:00
+verdict_note: 交接文档记忆，记录dsh/langgraph-orchestrator/docs/HANDOFF-planner-share.md路径与结构；文件不在当前仓集无法本地核对，但内容自洽无矛盾。
+---
 # HANDOFF-planner-share 交接文档
 dsh/langgraph-orchestrator 项目中记录规划器分流分析的会话交接文档，供后续会话接续。
 

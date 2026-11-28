@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:55:26+08:00
+verdict_note: 苏住房C szf.user.cancellation 实存、jyq.cancellation 已为 0，旧键替换描述与现状一致。
+---
 # 注销协议旧键jyq.cancellation返回空白
 苏住房C市民端账户注销页因使用遗留配置键jyq.cancellation查不到配置，协议文本整块空白且不报错。
 

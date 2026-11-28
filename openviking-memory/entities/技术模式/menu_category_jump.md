@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:22:57+08:00
+verdict_note: 苏州市房地产监测V3 Navbar.vue-306-307 读取 portalCategory 并在标题后追加'（大类）'，与跨项目跳转带大类标题描述一致
+---
 # 跨项目跳转用 query 传菜单大类标题
 门户跳本项目时在 URL query 带菜单大类标识，本项目 navbar 在配置标题后追加括号显示。
 

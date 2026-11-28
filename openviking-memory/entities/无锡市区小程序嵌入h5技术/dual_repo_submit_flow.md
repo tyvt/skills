@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:49:42+08:00
+verdict_note: 无锡市区小程序嵌入H5 pages_owner/maintain/index.vue-58/171 含 getAccountTransInfos，维修资金双仓双分支提交描述的代码落脚点属实。
+---
 # 无锡市区嵌入H5双仓与双分支提交流程
 仓库结构为父仓 main-sfb + Git 子模块 zhi2-mobile-admin-h5-c-unlimited，功能修复须在子模块 dev_wuxi-sfb 与 dev_shiqu 两分支都落地。
 

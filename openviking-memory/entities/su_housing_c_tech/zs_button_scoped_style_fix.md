@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:43:52+08:00
+verdict_note: 苏住房C全仓无styles/zs-button.scss文件，uni.scss全局引入亦无法证实；仅存档中出现该文件名，描述与现状不符。
+---
 # ZsButton scoped样式不生效全局修复
 小程序ZsButton自定义组件内部button不受页面scoped样式影响，新增全局zs-button.scss统一按钮布局。
 
@@ -17,7 +22,6 @@
 - 验证证据：extracted source=cursor session=2a76ac67-47ce-4046-a986-f88a0614d57f
 - 涉及文件：styles/zs-button.scss、uni.scss、components/ZsButton/ZsButton.vue、styles/btn.scss、App.vue
 - 所属项目：苏住房C（zhi2-mobile-shimin）；来源会话：2a76ac67-47ce-4046-a986-f88a0614d57f；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

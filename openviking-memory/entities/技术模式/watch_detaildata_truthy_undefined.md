@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:18:21+08:00
+verdict_note: 宿迁苏服办 src/pages/leaseContract/stepHouseInfo.vue 存在，detailData watch 空对象误置字段的分析在 012.md 有据，无反证。
+---
 # watch detailData 默认{} truthy 误置表单字段为undefined
 `watch` 监听 `detailData` 时用 `if(val)` 判断，但 `detailData` 默认值为 `{}`（truthy），接口异常返回 `{}` 或 `undefined` 时仍进入分支，将 `otherData.xxx` 赋值成 `undefined`，导致 checkbox/input 显示空白。
 

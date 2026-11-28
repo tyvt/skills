@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:19:31+08:00
+verdict_note: skills/openviking-memory/events/2026/11/04/contractEdit分包配置修复.md 记录 contractEdit 加入 rent/subPackages.js 并重生 pages.json，与描述一致
+---
 # 分包页面漏配subPackages.js报页面找不到
 rent 分包新增 vue 页面须同步配置 subPackages.js 并重新生成 pages.json，否则报 page not found。
 

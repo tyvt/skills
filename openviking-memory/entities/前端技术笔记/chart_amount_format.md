@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:44:43+08:00
+verdict_note: 园区物管2.0 命中 formatWanIntegerValue/formatWanValue/buildFundIncomeExpenseOption，金额取整致小数丢失修复属实
+---
 # 图表金额格式化误用取整丢失小数
 园区物管2.0 的地图/统计大屏图表误用取整格式化函数，导致 0.几万元显示为 0，数据看似「未展示」。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

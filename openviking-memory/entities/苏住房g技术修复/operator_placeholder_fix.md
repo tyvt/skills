@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:40:45+08:00
+verdict_note: 苏住房G zs-advanced-query/zs-advanced-query.vue 存在，操作符占位符修复描述与组件归属一致。
+---
 # 高级查询操作符下拉框占位符与自动选中修复（苏住房G）
 苏住房G 项目调整公共查询高级筛选组件 `zs-advanced-query` 中操作符下拉框的占位符显示与自动选中逻辑。
 

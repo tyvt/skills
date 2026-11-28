@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:08:45+08:00
+verdict_note: 园区物管2.0 operatingAssets.vue 命中 buildParkingCategoryTableRows 与 parkingSpacePrType，三类车位写死过滤行为属实
+---
 # 停车位资产分组前端写死并按字段过滤
 园区物管2.0 operatingAssets.vue 中停车位资产明细改为前端写死三类（产权/机械/人防），按字段独立过滤，不再请求字典接口。
 

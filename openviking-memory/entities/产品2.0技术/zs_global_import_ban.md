@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:42:11+08:00
+verdict_note: 产品2.0/src/main.js 存在 import.meta.glob，src/components/ZsTencentMap/index.vue 真实存在，与全局注册 zs 组件禁止假路径局部 import 的描述一致。
+---
 # 已全局注册 zs 组件禁止局部 import
 页面复制粘贴时把全局注册的 zs 组件写成不存在路径做局部 import，会引发 Vite resolve 失败，应删除多余本地 import。
 

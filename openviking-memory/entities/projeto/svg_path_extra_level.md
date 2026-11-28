@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:16:18+08:00
+verdict_note: 苏住房C 仓 ResultStatistics/StepConfirm/StepChoose 命中；SVG 路径多余层级修复描述属实。
+---
 # 带有额外层级和空文件的 SVG 路径
 决策页面中出现路径多余且文件为 0 字节的 SVG 引用错误。
 ## 问题根因
@@ -15,7 +20,6 @@
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：860e18b1-7843-41e3-a393-6d3279b805da
-
 
 <!-- MEMORY_FIELDS
 {

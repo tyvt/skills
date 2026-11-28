@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:57:49+08:00
+verdict_note: 代码库含 zs-select-dialog-func、companyLeaderName、personnelRecord，负责人弹窗接口与描述一致。
+---
 # 园区物管2.0 从业人员负责人弹窗选择
 园区物管2.0 采用 zs-select-dialog-func 实现与「物业服务企业」类似的负责人弹窗选择，接口为 /company/personnelRecord/page。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:39:04+08:00
+verdict_note: 苏州V3 FranchiseDialog.vue 命中、SelectDialog.open 226命中，公共弹窗改造可证
+---
 # 加盟门店弹窗改用公共 SelectDialog 组件
 苏州市房地产监测V3 将 `FranchiseDialog.vue` 内嵌选择弹窗改为公共 `SelectDialog.open()`。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

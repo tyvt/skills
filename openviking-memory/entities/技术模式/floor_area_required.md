@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:08:20+08:00
+verdict_note: 惠山二期G building/detail.vue 等存在 predictFloorArea 字段且 required 规则已放开（有 required-false），预测建筑面积去必填属实
+---
 # 预测建筑面积前端去除必填校验
 惠山二期G 后台房产变更与详情页预测建筑面积 predictFloorArea 前端去除 required 校验，后端异常需同步调整。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:51:14+08:00
+verdict_note: STAT_ICON_MAP(3)/statIconStyle(14)/饮水机数量(18)命中真实代码，统计地图资产图标兜底匹配存在，描述一致。
+---
 # 统计地图资产图标兜底匹配
 统计地图(operatingAssets)用 STAT_ICON_MAP 将资产类别 label 映射到本地图标，未对上时按扩展关键词兜底。
 

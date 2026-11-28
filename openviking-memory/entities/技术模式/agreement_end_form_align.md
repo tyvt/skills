@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:14:14+08:00
+verdict_note: 苏州市房地产监测V3 仓 detail-form/detailLayout/supervision/agreement 命中；右缘对齐栅格改动描述属实。
+---
 # 监管协议终止表单右缘对齐
 苏州市房地产监测V3 监管协议终止详情表单已完成右缘对齐与宽字段栅格优化。
 

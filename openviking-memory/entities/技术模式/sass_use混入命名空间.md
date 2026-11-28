@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:19:11+08:00
+verdict_note: 苏州V3 map.vue 未找到 @use 与 sweep-to-right，所述 Sass 迁移在当前代码不存在
+---
 # Dart Sass 迁移到 @use 时混入命名空间处理
 淮安物管 zhi2-web-admin 迁移 Dart Sass 时，statisticsMap/components/map.vue 将 anim.scss 的 @import 改为 @use，需同步处理混入调用命名空间。
 ## 背景

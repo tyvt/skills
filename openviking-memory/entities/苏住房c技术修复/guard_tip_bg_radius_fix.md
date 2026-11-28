@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:53:09+08:00
+verdict_note: 苏住房C pages_guard/index/index.vue 含 icon_tip_bg、tip-text-box，88rpx/圆角修复代码实存。
+---
 # 守护页提示横幅圆角缺失修复
 苏住房C小程序 pages_guard/index/index.vue 中提示横幅右侧装饰图未正确渲染导致圆角过渡消失，已通过固定尺寸与对齐修复。
 

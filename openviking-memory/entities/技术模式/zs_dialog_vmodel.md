@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:12:15+08:00
+verdict_note: 产品2.0：zs-dialog.vue命中dialogVisible 11处，v-model改造属实。
+---
 # zs-dialog Vue3 v-model 绑定模式
 产品2.0 中 zs-dialog 已改造为支持 `v-model` 绑定（modelValue prop），全项目统一用 v-model 打开弹窗。
 

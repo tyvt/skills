@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:25:13+08:00
+verdict_note: homeDataMixin.fetchFunctions、ADMIN_SECTION_CODES、resolveHomeLayoutVariant、HomeLayoutSidebar/Admin 命中；mergeBusinessFlows/commodityHouseTrade 全库0命中，主体布局属实。
+---
 # 门户首页 businessFlows 布局
 门户登录后首页采用 businessFlows 统一驱动侧栏与 admin 布局，authorizedSectionCodes 由本地码表加权限计算，皮肤判定改由 roleKey 驱动。
 
@@ -25,7 +30,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:21:48+08:00
+verdict_note: 产品2.0 ruoyi.js-151 getCurrentRouterByFilePath、layout/index.vue-68 getRouterPathByFilePath、spFeeBill 均在，与导入入口修复描述一致
+---
 # 列表页导入入口依赖导入子菜单路由
 列表页「导入」按钮因后台未配导入子菜单，getRouterPathByFilePath 反查失败抛「没有找到路由」，需探测式跳转加 embedded 内嵌兜底。
 

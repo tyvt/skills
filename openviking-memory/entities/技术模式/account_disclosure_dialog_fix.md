@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:46:08+08:00
+verdict_note: 苏住房G 命中 accountDisclosureDialog.vue 与 accountOpen/components/detail.vue，公开弹窗修复属实
+---
 # 开户申请公开弹窗修复（苏住房G）
 苏住房G 项目中「设置账户公开」弹窗不显示「公开/不公开」选项的问题已修复。
 

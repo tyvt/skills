@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:52:50+08:00
+verdict_note: 产品2.0 router/permission 含 createWebHashHistory 与 GenerateRoutes，与hash路由诊断一致
+---
 # hash 路由 No match 路径形态与动态路由时机
 产品2.0 中 zhi2-web-admin 使用 createWebHashHistory 时，缺 /#/ 或动态路由未 addRoute 会报 No match 警告。
 

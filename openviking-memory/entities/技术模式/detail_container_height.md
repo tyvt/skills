@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:48:38+08:00
+verdict_note: index.scss .detail-container 现为 height-100%(L432)，无 calc(100vh - 120px)、无 #app-main.app-main-has(>.detail-container)；-has 仅用于 .list-container。描述与现状不符。
+---
 # detail-container 高度调整
 项目 苏州市房地产监测V3 的 zhi2-web-admin 中的 `.detail-container` 使用了 `height: calc(100vh - 120px)`，导致底部空间过剩和标题截断。
 

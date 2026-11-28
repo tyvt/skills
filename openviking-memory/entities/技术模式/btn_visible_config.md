@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:18:32+08:00
+verdict_note: 产品2.0 complex/index.vue 源码命中 isShowSycHouseObligeeBtn/getCustomConfig/parseCustomConfigBool，配置化显隐描述属实
+---
 # 按钮显隐改由 getCustomConfig 配置控制
 楼盘详情页按钮显隐需求应改为后端配置驱动，禁止用 projectId 写死判断。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:17:02+08:00
+verdict_note: 苏住房C：register.vue/addHouseContract/bindProject/store命中complexId 12处，上下文参数补齐属实。
+---
 # 业主端添加房屋流程complexId缺失报错
 业主端「添加房屋→人工登记→提交人工审核」因register.vue未从useHouseStore带complexId，后端报「物业管理区域权限不能为空」。
 

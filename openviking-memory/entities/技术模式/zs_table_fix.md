@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:27:31+08:00
+verdict_note: ZsSummaryText/zs-table.vue/receiptin 命中产品2.0/zhi2-web-admin，表格固定列宽与合计修复属实
+---
 # zs_table_fix
 产品2.0 的 `zs-table.vue` 修复固定列小计行样式错乱与伪元素遮罩缺失问题。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

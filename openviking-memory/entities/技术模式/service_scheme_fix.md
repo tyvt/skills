@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:17:26+08:00
+verdict_note: 苏州市房地产监测V3 仓 AgencyBranchDetail/EducationTable/institution 命中；服务方案面板卡死修复描述属实。
+---
 # 服务方案面板卡死修复
 苏州市房地产监测V3 中修复新增服务方案弹窗卡死问题，根因为双向 watch 死循环与表单嵌套。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:15:58+08:00
+verdict_note: 太仓一网通办H5 api/index.ts 命中 baseURL/VITE_APP_API_BASE_URL，vite.config.ts/router 命中 tcwxjj；VITE_APP_MOCK 已删与记忆一致。
+---
 # 新增登录页并移除Mock走真实接口
 太仓一网通办H5 新增 register/phoneUse 登录页，并移除 mock 配置，所有请求统一走真实接口 /tcwxjj/prod-api。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:14:56+08:00
+verdict_note: 命中incomeExpenseDetail.vue 7处，字典缺失致列空白修复属实。
+---
 # incomeExpenseDetail字典缺失致列空白
 incomeExpenseDetail.vue 中两列使用全局 dictFormatter 因未初始化字典选项数组导致单元格显示空白，已补齐字典。
 

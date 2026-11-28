@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:14:25+08:00
+verdict_note: 淮安物管 dataEntryDetail/calcRate toFixed(1) 具体修复记录，归属明确
+---
 # 合计行完成率保留一位小数
 淮安物管物业数据录入详情页合计行完成率由两位小数改为一位小数，满足需求图片精度。
 

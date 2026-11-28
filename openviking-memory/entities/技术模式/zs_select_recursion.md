@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:28:35+08:00
+verdict_note: 产品2.0 zs-select/MultiSelect.vue 仍保留 updated() 内无条件 resetInputHeight()(81-85行)，所述「移除 updated 强制调用」未落地，递归隐患仍在。
+---
 # zs-select MultiSelect 递归更新修复
 修复 MultiSelect.vue 中 updated() 无条件调用 resetInputHeight() 导致的递归更新死循环。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:54:05+08:00
+verdict_note: 门户H5 中 isRemote/demoSystems/VITE_DATA_MODE 引用已清零（均 NONE），.env.test 存在，mock 移除与描述一致。
+---
 # 门户H5移除mock代码
 门户H5 项目移除 mock 逻辑并关闭测试打包 mock，应用列表与登录均走真实接口。
 

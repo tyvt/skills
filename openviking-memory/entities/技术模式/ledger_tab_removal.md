@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:41:55+08:00
+verdict_note: statisticsMap下sourceMenuList/overviewContent及『租赁申请』命中，三处Tab移除方案属实。
+---
 # 按项目裁剪台账 Tab 需三处入口同步移除
 苏住房G已隐藏「租赁申请」菜单，但统计地图/小区台账里仍能看到对应 Tab，点进去必报错，根因是 Tab 配置在三处各自维护。
 

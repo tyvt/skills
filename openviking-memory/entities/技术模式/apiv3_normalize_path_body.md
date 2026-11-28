@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:49:06+08:00
+verdict_note: 产品2.0 代码中无 normalizeTrailingPathParams/isPathId，apiV3Normalize.js 仅在苏州市房地产监测V3；核心函数与归属项目均无法证实。
+---
 # API V3路径参数入参体全局增强
 产品2.0 项目在 apiV3Normalize.js 中统一增强，将路径参数移入 body，业务代码无需逐个修改。
 

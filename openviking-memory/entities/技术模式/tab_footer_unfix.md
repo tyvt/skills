@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:46:50+08:00
+verdict_note: 苏住房C 命中 ZsPageFooter 组件，Tab 页落款去除 fixed 回归文档流的修复与代码组件一致。
+---
 # Tab 页落款 fixed 定位导致不可见
 苏住房C 移动端 Tab 页落款因使用 `fixed` 固定定位脱离文档流，导致在滚动内容中不可见。
 

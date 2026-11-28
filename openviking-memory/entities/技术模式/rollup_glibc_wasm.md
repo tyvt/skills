@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:06:14+08:00
+verdict_note: 苏住房G package-lock.json含@rollup/wasm-node且scripts/vite-build.mjs存在，WASM替换方案有代码依据
+---
 # CI 报 @rollup/rollup-linux-x64-gnu 缺失（glibc 过低）
 苏房G 项目 CI 中 Vite 构建（Rollup 4）报 Cannot find module @rollup/rollup-linux-x64-gnu，真实根因是 Runner 的 glibc 版本过低，而非依赖损坏。
 

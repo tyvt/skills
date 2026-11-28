@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:48:31+08:00
+verdict_note: 主组件 src/views/components/BuildingTable.vue 与 maintenance/components/BuildingTable.vue 均精确存在，双实现属实。
+---
 # BuildingTable.vue
 园区物管2.0 中展示二维楼盘表（名义层×单元×户室格子图）的统一主组件，被 14+ 处引用。
 ## 实现拓扑

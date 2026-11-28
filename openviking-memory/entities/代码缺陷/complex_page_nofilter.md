@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:22:03+08:00
+verdict_note: 苏住房防汛C端 stores/evaluation.ts-87-91 finishedComplexPage 仅按 complexName 分页、无 bizState 过滤，印证'名含 finished 但漏状态过滤'缺陷
+---
 # finishedComplexPage 未按已备案过滤
 等级单据页选小区接口 finishedComplexPage 未加「已备案等级」过滤，返回全量 8004 条小区，首行小区往往无等级单据。
 

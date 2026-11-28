@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:47:24+08:00
+verdict_note: 苏州市房地产监测V3的AgencyPersonnelList.vue使用zs-operate-column且无固定width=480，操作列宽度修复属实。
+---
 # 修复机构人员列表中操作列的固定宽度
 在 苏州市房地产监测V3 项目中，机构人员列表的操作列移除了固定宽度，以减少空白。
 
@@ -18,7 +23,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：c07f2835-00f4-4f26-8f40-499ded465259
-
 
 <!-- MEMORY_FIELDS
 {

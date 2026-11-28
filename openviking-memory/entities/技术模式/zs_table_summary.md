@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:16:15+08:00
+verdict_note: zs-table.vue 中 shouldRenderBottomSummary prop、effectiveBottomSummaryVisible=shouldRenderBottomSummary&&hasBottomSummaryContent、ZsSummaryText 均存在，双来源修复属实。
+---
 # zs-table 小计/合计双来源
 园区物管2.0 中 zs-table 的 shouldRenderBottomSummary 原是计算属性不是 prop，且 ZsSummaryText 写死「合计：」。
 

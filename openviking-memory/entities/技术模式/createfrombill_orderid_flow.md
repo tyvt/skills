@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:19:37+08:00
+verdict_note: collectionDialog.vue 第522行 $post(/property/spOrder/createFromBill)，支付链路用其订单 ID，属实。
+---
 # createFromBill 订单 ID 支付链路统一规范
 产品2.0 物业收费账单模块中，整条支付链路统一使用 `createFromBill` 返回的订单 ID。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

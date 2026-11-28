@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:20:58+08:00
+verdict_note: usemoney/detail.vue data(-320-322) 含 primaryKey/moduleName/businessName，字段补充属实
+---
 # usemoney详情data缺字段致警告与接口错误
 苏州市房地产监测V3 的 zhi2-web-admin 中 usemoney/detail.vue 的 data() 未声明关键字段，导致渲染警告与接口路径错误。
 

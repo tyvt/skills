@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:22:27+08:00
+verdict_note: 无锡市区嵌入H5 zhishuAsset.js 与 custom-tabbar.vue 命中 resolveStaticIcon，/h5/ 子路径图标解析描述属实。
+---
 # H5部署/h5/子路径时Tab图标须resolveStaticIcon
 H5 部署在 /h5/ 子路径时，Tab 图标禁止用 /static 根路径，须用 resolveStaticIcon 解析。
 

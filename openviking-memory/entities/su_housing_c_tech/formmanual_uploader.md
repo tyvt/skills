@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:57:46+08:00
+verdict_note: 苏住房C 存在 camera.png、ZsUploader、FormManual.vue，属实
+---
 # FormManual 身份证上传图标与 ZsUploader 尺寸修复
 苏住房C 实名认证人工审核页修复身份证上传自定义图标缺失问题，并调整 ZsUploader 尺寸。
 

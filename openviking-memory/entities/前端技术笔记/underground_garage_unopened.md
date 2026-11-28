@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:15:07+08:00
+verdict_note: 园区V0 empj_EstateDetail.js 与 isInitpayment 命中，与记忆地下车库未开户判断逻辑一致。
+---
 # 园区物管V0 地下车库「未开户」显示逻辑
 园区物管V0 房产详情页地下车库区域与地上区域的「未开户」判断逻辑不一致，已分析清楚。
 

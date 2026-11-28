@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:17:41+08:00
+verdict_note: 多仓存在 res.rows || res.data 返回结构兼容写法（如 useLoadMore.js），列表接口兼容记忆属实。
+---
 # 列表接口返回结构兼容 res.rows 与 res.data
 同一类后台列表接口部分返回 res.rows 部分返回 res.data，前端取列表需统一兜底避免整页空白。
 

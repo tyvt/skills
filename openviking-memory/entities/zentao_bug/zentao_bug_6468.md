@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:14:08+08:00
+verdict_note: RecordCertificateDialog 仅命中记忆归档 bundle，无源码；内容为禅道交接流水账，非可核对代码事实
+---
 # Zentao Bug 6468
 Zentao defect 6468 covers the 2026-11-11 certificate-dialog fix, its verification, and preparation for ZenTao resolved write-back.
 

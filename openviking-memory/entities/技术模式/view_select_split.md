@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:13:19+08:00
+verdict_note: 产品2.0：ScopeSelectDialog/BuildingTable命中，双视图统计分流描述属实。
+---
 # 双视图选房弹窗统计提交须按视图分流
 ScopeSelectDialog 同时支持列表与楼盘表两种选房视图，数据形态不同，展示统计与提交取数必须同一套分流逻辑。
 

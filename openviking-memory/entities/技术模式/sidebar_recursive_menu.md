@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:17:48+08:00
+verdict_note: RecursiveMenu.vue 存在且在 Sidebar/index.vue-18 引用，自定义递归菜单结构属实。
+---
 # 侧边栏自定义 RecursiveMenu 组件
 园区物管2.0 的侧边栏是自定义递归组件 RecursiveMenu，缩进靠 level prop + paddingLeft 实现，与 el-menu 无关。
 
@@ -26,7 +31,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=2-0
-
 
 <!-- MEMORY_FIELDS
 {

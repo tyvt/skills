@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:54:58+08:00
+verdict_note: V3 src/api/company/personnelRecord.js-175 为 POST('/company/personnelRecord/update')，编辑统一 update 接口属实。
+---
 # 从业人员编辑统一使用update接口
 苏州市房地产监测V3 项目调整从业人员编辑规则：仅待提交（bizState==='0'）可编辑，编辑接口统一走 `/company/personnelRecord/update`。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

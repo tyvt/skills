@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:26:19+08:00
+verdict_note: 产品2.0 9个目标接口多数已迁至 /dataProperty/facility(12处)，facilityChange/Definition/Field/Fund 等旧路径为0；残留 /maintenance/ 行属 maintainproject 等其它接口，核心迁移属实。
+---
 # maintenance 模块接口路径迁移至 dataProperty
 按对照表全局排查并替换 9 个接口路径从 maintenance 改为 dataProperty，已修复。
 

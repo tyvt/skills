@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T18:56:50+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin newHouse/facility 相关页含 facilityCategory，周边图标未初始化报错修复描述有落脚点。
+---
 # 新房详情页周边图标绑定报错修复
 苏住房C新房详情页「项目周边」区域因 facilityCategory 未初始化导致图标绑定报错，已修复。
 
@@ -16,7 +20,6 @@
 - 所属项目：苏住房C（zhi2-mobile-shimin）
 - 来源会话ID：7f29f06a-70ca-4db2-9199-e681d3284e78
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

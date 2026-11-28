@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:00:57+08:00
+verdict_note: 产品2.0 存在 ChooseHouseDialog、listMixins 及 presale 相关页面，属实
+---
 # ListTemplate + listMixins 在商品房销售与维修基金中
 commercialHousingSales 和 repairFunds 的列表页面已重构为 ListTemplate + listMixins。
 
@@ -20,7 +25,6 @@ commercialHousingSales 和 repairFunds 的列表页面已重构为 ListTemplate 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：43c84fe7-2b4f-4b61-b5ff-d697d2feb8ba
-
 
 <!-- MEMORY_FIELDS
 {

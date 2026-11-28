@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:22:53+08:00
+verdict_note: 苏住房G HeatMapPanel.vue 命中 applyDistrictClip，与热力图区域裁剪修复一致。
+---
 # Bug7043 Heatmap Clip Chain
 Handoff chain for chain_id=bug7043-heatmap-clip, created to finish Suzhou housing flood-screen heatmap clipping for Zentao bug7043 and terminated on 2026-11-27 after all seven hop14 todos were cleared.
 
@@ -28,7 +33,6 @@ Handoff chain for chain_id=bug7043-heatmap-clip, created to finish Suzhou housin
 - hop9 doc `D:/plan/苏住房G/HANDOFF-CHAIN-bug7043-heatmap-clip-hop9-20261127-1337.md` scheduled hop10 at 13:38:20; hop10 confirmed the approved plan, baseline build 11:58 exit 0, added sx/sy conversion at `HeatMapPanel.vue:303-317`, passed eslint, wrote `HANDOFF-CHAIN-bug7043-heatmap-clip-hop10-20261127-1340.md`, and scheduled hop11 at 13:40:39 (`schedule-1562ac10…`).
 - hop11 was rejected with wrong submodule `16c89c9ce`/parent `1bc6f80c`, wrong screenshot fileID `24784`, and dist 13:47:57/`16c89c9ce`; hop13 (called hop12 by the reminder but hop13 by document priority) identified sx/sy, wrote `HANDOFF-CHAIN-bug7043-heatmap-clip-hop13-20261127-1416.md`, and scheduled hop14 at 14:21:47 (`schedule-5544f792…`, `session-47d24179…`).
 - hop14 passed baseline job `bash-9498645142fd412a` (exit 0, 50s), rebuilt via `bash-b2f36894621b4224` (exit 0, buildTime 14:24:48, dist newer than source 14:24:15), verified with session `bug7043-fix3-e91695ee90b8` and screenshot `C:/Users/Administrator/AppData/Local/Temp/zentao-7043/flood-gusu-mapzoom-20261127-142704.png` (five format checks), then completed commit/push, Zentao correction, cleanup, and chain termination; cost triggers were hop7 154k, hop8 153k, hop9 160k, hop10 151k, hop13 1.02M.
-
 
 <!-- MEMORY_FIELDS
 {

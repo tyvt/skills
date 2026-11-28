@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:50:30+08:00
+verdict_note: 苏住房C szffluzm 编译产物含 .popup-container，ZsPopup.vue 组件存在，弹窗留白宽度约束描述有组件与产物佐证。
+---
 # ZsPopup弹窗留白修复
 苏住房C小程序中认证失败弹窗左右留白20px问题已通过宽度约束修复。
 

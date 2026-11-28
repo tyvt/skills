@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:17:17+08:00
+verdict_note: 园区物管2.0 login 页 .login--form-only、.el-login-footer、flex-end、position-fixed 均在，页脚修复属实。
+---
 # 登录底栏固定定位水平居中修复
 园区物管2.0 登录页 `.el-login-footer` 因 fixed 定位 left/right 为 auto 且父级 flex-end 导致底栏靠左不居中，需显式贴齐视口左右。
 
@@ -18,7 +23,6 @@
 - 验证证据：src=园区物管2.0
 - 涉及文件：zhi2-web-admin/src/views/login.vue
 - 所属项目：园区物管2.0；代码基线 none；来源会话 4b4a9576-d928-45cc-bdb7-cc109ec7c990
-
 
 <!-- MEMORY_FIELDS
 {

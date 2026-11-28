@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:18:45+08:00
+verdict_note: 园区公共收益 detail.vue 源码命中 subAdvertiseTable/zs-form，子表移出表单修复属实
+---
 # 租赁详情子表移出表单修复取消按钮禁用
 园区公共收益项目将资源租赁合同详情页的三个子表组件移出 `zs-form` 以解决弹窗取消按钮被禁用问题。
 

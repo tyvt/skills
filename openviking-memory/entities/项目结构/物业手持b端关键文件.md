@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:28:58+08:00
+verdict_note: 物业手持B端 workbench/index.vue、pages_facility/record、ZsUploader.vue、H5_BASE、openH5 均命中。
+---
 # Property Handheld B Terminal Key Files
 Property Handheld B Terminal repository contains core workbench, inspection, facility, and H5 handoff files.
 

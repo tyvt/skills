@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:51:12+08:00
+verdict_note: 产品2.0 Headline/index.vue 含 showAction，publicQuery/complex/detail.vue 含 managementOrgPanel，移除 -showAction=false 恢复展开收起属实。
+---
 # Headline 恢复展开和收起（去除 showAction false）
 在 zhi2-web-admin（产品 2.0）中，带有 :showAction="false" 的 Headline 组件隐藏了展开和收起按钮。
 

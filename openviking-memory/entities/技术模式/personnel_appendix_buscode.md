@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:45:20+08:00
+verdict_note: 苏州V3 命中 appendixBusCode、this.auditBusCode、AgencyPersonnelDetail.vue 等，与 busCode 修复一致。
+---
 # 从业人员详情附件busCode修复
 苏州市房地产监测V3 中三个从业人员详情页附件 busCode 误用备案编码，改为返回 auditBusCode 适配变更。
 

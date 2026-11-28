@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:19:47+08:00
+verdict_note: 太仓G zhi1-web-admin/src/views/estate/generalDecision/detail.vue 命中 advanceEnd，延期状态纳入提前结束按钮条件属实。
+---
 # 一般表决延期后提前结束按钮缺失修复
 太仓G端一般表决详情页在表决延期后「提前结束」按钮消失，需将延期状态纳入显示条件。
 

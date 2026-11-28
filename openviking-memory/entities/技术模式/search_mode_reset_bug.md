@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:20:13+08:00
+verdict_note: 园区物管2.0 statisticsMap/index.vue 与 isSearchMode 命中，代码一致
+---
 # 搜索失败未复位isSearchMode致样式错乱
 园区物管2.0 统计地图中 handleSearch 过早设 isSearchMode=true，搜索失败未恢复致地图样式错乱。
 

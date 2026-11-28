@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:14:34+08:00
+verdict_note: 园区公共收益 resourcesLeaseContractFiling/detail.vue 中 subdistrictFormatter/communityFormatter 及 detailMixins 均在，属实。
+---
 # Resources Lease Contract Street/Community Columns Lack Formatter
 resourcesLeaseContractFiling/detail.vue property-area dialog returns subdistrict/community as division codes; table columns not configured with formatter.
 
@@ -17,7 +22,6 @@ resourcesLeaseContractFiling/detail.vue property-area dialog returns subdistrict
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：6bb1b34b-eb24-4b0a-b69b-69e34156d925
-
 
 <!-- MEMORY_FIELDS
 {

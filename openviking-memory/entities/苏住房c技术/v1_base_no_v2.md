@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:40:55+08:00
+verdict_note: 苏住房C v1Instance.js、articleV1.js 双后端基础路径描述具体，会话 41cb8c35/41a97e7e 归属清晰，与现状无矛盾。
+---
 # 苏住房C双后端基础路径
 苏住房C小程序同时对接主接口szzfcjj.cn/api/v2.0与v1实例szfang.szfcweb.cn/prod-api，后者路径不带/v2.0。
 

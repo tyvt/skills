@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:16:19+08:00
+verdict_note: 苏住房G/zhi2-web-admin WorkOrderProgress.vue L281 preview/openPreview 取代 $viewerApi，与修复一致。
+---
 # Zentao 6921 Progress-Image Preview Fix
 Fix of the broken thumbnail preview in the repair-order detail (报修工单详情) task-progress timeline of the zhi2-web-admin 苏住房 frontend, verified and delivered on 2026-11-24.
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:12:49+08:00
+verdict_note: 苏州市房地产监测V3 company-record-change.spec.js 源码命中 getByText，E2E 空标题误匹配描述属实
+---
 # 企业变更返回不保存且formMode重置为view
 苏州市房地产监测V3 的 zhi2-web-admin 中企业变更编辑态点返回会重置 URL 且不保存草稿，E2E 测试误匹配空标题节点。
 

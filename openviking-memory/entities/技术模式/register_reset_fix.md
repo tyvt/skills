@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:55:29+08:00
+verdict_note: 苏州市房地产监测V3 Step1CompanyInfo.vue 含 resetExtracted，utils 有 createRegisterForm，E2E 含 register-btn-reset，属实。
+---
 # 开发企业注册重置按钮修复
 苏州市房地产监测V3 修复开发企业注册 Step1 的「重置」按钮，并补充 E2E 测试。
 

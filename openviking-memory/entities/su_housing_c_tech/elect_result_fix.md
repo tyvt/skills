@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:43:43+08:00
+verdict_note: 苏住房C DecisionResult.vue 命中 decisionOptionResponseAllList、api/autonomy.js 命中 getAppRecordDetail，选举记录加载与姓名修复属实。
+---
 # 选举结果页展示问题修复
 苏住房C小程序中 pages_vote/elect/DecisionResult.vue 修复了选举记录加载与姓名缺失问题。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

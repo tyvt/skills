@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:21:05+08:00
+verdict_note: 苏州市房地产监测V3 playwright.config.js 确认 screenshot-only-on-failure 与 video，companyRegister.vue 存在（截图为 test-results 产物不入源码）。
+---
 # 开发企业要件上传 UI 修复验证
 苏州市房地产监测V3 开发企业注册要件上传 UI 修复后，因 E2E 通过时不截图，补充了 Step3 截图验证。
 

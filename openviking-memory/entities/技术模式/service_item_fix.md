@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:14:38+08:00
+verdict_note: 苏住房G serviceItem/detail.vue 中确认 contentStr、handleContentTypeChange，修复描述属实。
+---
 # 阳光物业服务事项新增页修复（苏住房G）
 苏住房G 项目修复阳光物业服务事项新增页顶部预览消失与类型切换不生效两个问题。
 

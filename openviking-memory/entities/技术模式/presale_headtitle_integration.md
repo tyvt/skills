@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:01:45+08:00
+verdict_note: 命中 CashsaleDetail.vue、CashsaleInfoPanel.vue 与 HeadTitle，预售现售详情页接入顶栏属实。
+---
 # 预售模块详情页接入HeadTitle
 苏州市房地产监测V3 的预售与现售备案详情页已按计划接入 HeadTitle 顶栏组件。
 

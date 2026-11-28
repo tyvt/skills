@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:05:18+08:00
+verdict_note: webView.vue/App.vue 命中 WebViewReturn、webviewKey、iframeChild，统一前缀排查日志属实。
+---
 # WebView第三方页返回按钮排查日志
 无锡市区小程序嵌入H5在第三方URL页面加返回按钮并重定向回业务页时，新增统一前缀[WebViewReturn]的排查日志，控制台过滤WebViewReturn即可看完整链路。
 

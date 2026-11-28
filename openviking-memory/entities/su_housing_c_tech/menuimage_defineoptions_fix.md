@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:17:21+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin 中 MenuImage.vue/virtualHost 存在，源码无 defineOptions，与已修复 defineOptions 一致。
+---
 # MenuImage defineOptions 报错修复
 苏住房C（zhi2-mobile-shimin）的 `MenuImage.vue` 源码已修复 `defineOptions is not defined`（VM126 vendor.js:2）报错，需重新编译以刷新微信开发者工具中的旧产物。
 
@@ -9,7 +14,8 @@
 - 改为 `const i={inheritAttrs:!1,options:{virtualHost:!0}},r=Object.assign(i,{__name:"MenuImage",...`
 
 ## 刷新步骤
-- 确认微信开发者工具导入的是 `D:epository\苏住房C\dist` 目录
+- 确认微信开发者工具导入的是 `D:
+epository\苏住房C\dist` 目录
 - 点击「编译」或「清缓存 → 全部清除」后重新编译；仍报错则关闭项目重新导入 `dist`
 - 用 `npm run dev` 开发模式需先重启 dev 服务再刷新
 

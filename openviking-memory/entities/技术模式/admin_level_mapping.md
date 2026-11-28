@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:55:05+08:00
+verdict_note: V3 companyAdmin/detail.vue-253 有 isMainAdmin，-508 主管理员不可注销；管理员类型展示存在，属实
+---
 # 管理员等级与类型按机构类型展示并由isMainAdmin映射
 经纪机构入口(organType为agency)展示「管理员等级」，开发企业展示「管理员类型」(company_admin_type)，均通过isMainAdmin字段映射。
 

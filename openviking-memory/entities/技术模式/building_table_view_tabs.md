@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:44:19+08:00
+verdict_note: 园区物管2.0 BuildingTableViewTabs.vue 精确命中，楼盘表视图统一改造描述与文件一致。
+---
 # 楼幢信息详情楼盘表统一改造
 园区物管2.0 楼幢信息详情相关弹窗已统一改造，新增共用组件 `BuildingTableViewTabs.vue` 并增强 `zs-select-dialog`，共 14 处页面按参考样式对齐。
 ## 改造内容

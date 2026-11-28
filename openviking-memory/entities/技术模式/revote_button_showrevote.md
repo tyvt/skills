@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:11:25+08:00
+verdict_note: 太仓G 中 showRevote、decisionState 命中多个 decision detail.vue，与记忆'仅表决结束显示重新发起'一致。
+---
 # 重新发起表决按钮状态限制
 太仓G 业委会选举表决详情在未开始状态下误显示「重新发起表决」按钮，已修复为仅在表决结束后才显示。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:18:58+08:00
+verdict_note: 苏州V3 versionIds/deleteType v2 命中，代码一致
+---
 # 合同版本与范本删除逻辑按规范简化（苏州市房地产监测V3）
 苏州市房地产监测V3 将合同版本管理、合同范本列表页删除逻辑按最新规范简化，统一由 mixin 发送删除请求。
 

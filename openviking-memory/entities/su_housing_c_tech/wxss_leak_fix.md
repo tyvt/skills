@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T14:39:42+08:00
+verdict_note: 核心修复文件 scripts/prune-component-wxss-leak.mjs、validate-dist.mjs 全库 os.walk 未命中，LEAK_END 正则符号无代码可核对，无法用现状证据证明记忆描述属实。
+---
 # 主包WXSS样式泄漏正则修复
 苏住房C(zhi2-mobile-shimin)因 uni.scss 添加 min-height:100% 导致 prune-component-wxss-leak.mjs 正则匹配失败，主包超限，已修复正则。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:10:24+08:00
+verdict_note: 门户中 shouldShowLayoutSidebar 命中 store/getters.js、app.js，terminalType 与 sidebar-container 命中，与记忆一致。
+---
 # 侧栏显隐仅判terminalType致经纪留白
 portalLayout.js 的 shouldShowLayoutSidebar 仅判断 terminalType === 'B'，经纪机构账号未标 B 仍渲染空 sidebar-container 留白。
 ## 问题根因

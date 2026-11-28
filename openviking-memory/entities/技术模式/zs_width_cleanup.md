@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:20:17+08:00
+verdict_note: 苏州市房地产监测V3 仓 zs-operate-column/zs-table-column/solicitation/maintenanceApplyTable 命中；列宽属性清理描述属实。
+---
 # zs 列组件列宽属性清理
 苏州市房地产监测V3 项目中清理 zs 系列列组件的硬编码列宽属性，统一由组件自适应。
 

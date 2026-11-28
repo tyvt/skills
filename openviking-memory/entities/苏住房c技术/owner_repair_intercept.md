@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:52:04+08:00
+verdict_note: pages_owner_extra/ownerCard/index.vue不存在，全库无功能暂未开放/menuNav拦截串，value=2在ownerCard中正常跳repair，描述拦截未落地
+---
 # 电子业主卡报事报修拦截提示功能未开放
 苏住房C电子业主卡中对 value==="2" 的报事报修入口优先拦截并提示「功能暂未开放」，与 goMenu/menuNav 处理一致。
 ## 拦截逻辑

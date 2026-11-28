@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:13:48+08:00
+verdict_note: 苏住房C houseMap.vue-219 命中 calc(100vh - 43px - env(safe-area-inset-top))，与描述一致
+---
 # 小程序100vh减导航栏高致地图留白
 苏住房C 微信小程序中 `houseMap.vue` 的 `.container` 用 `calc(100vh - 43px - env(safe-area-inset-top))` 计算高度，因页面内容区已在导航栏下方，导致容器偏矮、底部留白。
 

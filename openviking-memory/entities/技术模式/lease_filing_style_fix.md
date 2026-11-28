@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:18:58+08:00
+verdict_note: 产品2.0 仓 assetsLeaseContractFiling/resourcesLeaseContractFiling/parkingSpaceContractFiling 命中；租赁合同备案样式描述属实。
+---
 # 租赁合同备案模块样式统一修复
 产品2.0 项目在三个租赁合同备案模块统一修复列表页与详情页样式问题。
 

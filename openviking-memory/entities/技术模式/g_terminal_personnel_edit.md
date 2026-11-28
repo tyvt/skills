@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:20:12+08:00
+verdict_note: 实机全库核对：涉及文件命中 6/6（AgencyPersonnelDetail.vue、AgencyPersonnelList.vue、LeasePersonnelDetail.vue、detail.vue），关键符号命中 5/7（disabled、isPersonnelCancelled、isGTerminal、handleSave），代码现状与记忆描述一致。
+---
 # G-end人员维护模式仅职能字段可编辑
 在项目 苏州市房地产监测V3 中，当 `isGTerminalPersonnelMaintainEdit` 为 true 时，仅 `人员角色` 字段（人员职能）可编辑；其他字段通过 `maintainOtherFieldsDisabled` 锁定。
 
@@ -25,7 +30,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：c622c348-e873-4a4f-9936-9bbb4eab54d2
-
 
 <!-- MEMORY_FIELDS
 {

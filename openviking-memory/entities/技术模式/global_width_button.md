@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:19:05+08:00
+verdict_note: 实机全库核对：涉及文件命中 7/7（WdmcDialog.vue、detail.vue、element-ui.scss、index.scss），关键符号命中 6/10（el-form-item__content、element-ui、width、scss），代码现状与记忆描述一致。
+---
 # 全局宽度致弹窗按钮纵向堆叠修复
 苏州市房地产监测V3 全局 `width:100%` 规则使弹窗按钮撑满整行纵向堆叠，通过为特定选择器增加 `width:auto` 例外修复。
 

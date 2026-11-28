@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:45:36+08:00
+verdict_note: 苏住房G pubRegulatoryAccount/detail.vue、area.js、detailMixins.js 存在，多弹窗 formatter 对齐描述具体。
+---
 # 同页多弹窗街道社区编码未统一转中文
 同一详情页内多个选择类弹窗各自内联维护表格列定义，修复 formatter 时容易只改一半，导致部分弹窗仍显示区划编码。
 

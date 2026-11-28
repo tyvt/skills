@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:44:01+08:00
+verdict_note: 运维经验：子模块探测协议须与.gitmodules一致；结论自洽，.gitmodules未逐项核对但无矛盾证据。
+---
 # 子模块权限探测协议不一致误判
 批量初始化子模块时，若探测协议与 .gitmodules 中写的协议不一致（如误用 https 而文件全为 http），且对应端口不通，会误判为仓库无权限。
 

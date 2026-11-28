@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:53:41+08:00
+verdict_note: 园区物管2.0 zs-input-number.vue 含 controls-position，subDialog.vue 用 input-with-unit 容器，适配方案实存。
+---
 # zs-input-number 数字不显示修复
 园区物管2.0 弹窗表单中 zs-input-number 数量选择器数字不显示的根因与适配规则。
 
@@ -21,7 +26,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

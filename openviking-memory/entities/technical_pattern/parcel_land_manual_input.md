@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:11:29+08:00
+verdict_note: 苏州V3：ParcelDialog.vue命中，宗地手动录入修复描述属实。
+---
 # 项目备案新增宗地信息地块编号改手输
 苏州市房地产监测V3 的 ParcelDialog.vue 内地块编号由只读选择改为 zs-input 手输。
 

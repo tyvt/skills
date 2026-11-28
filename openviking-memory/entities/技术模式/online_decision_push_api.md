@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:23:22+08:00
+verdict_note: ownerDecision.js-40 含 /estate/onlineDecisionProperty/hasOnlineDecisionPush，接口路径属实。
+---
 # 业委会选举在线表决推送接口路径
 太仓G端业委会选举「是否已推送在线表决」应请求 onlineDecisionProperty 模块而非 ownerDecision 模块接口。
 

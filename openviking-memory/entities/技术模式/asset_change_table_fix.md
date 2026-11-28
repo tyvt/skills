@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:56:35+08:00
+verdict_note: 产品2.0 命中 list-card/pubHouseDetailChange/pubParkingSpaceDetailChange，表格外边框修复文件与描述一致。
+---
 # 资产变更模块表格样式修复
 产品2.0 项目统一修复资产变更模块下三个列表页的表格外边框缺失问题。
 

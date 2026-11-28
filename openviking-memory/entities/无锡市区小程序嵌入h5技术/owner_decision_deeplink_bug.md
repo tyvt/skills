@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:16:55+08:00
+verdict_note: 无锡市区小程序嵌入H5 usePortal.js 含 markOwnerDecisionConsumed 与失败分支，与修复一致。
+---
 # 业主决策深链URL查询失败须消费topicvoteid
 无锡H5业主决策深链在URL查询接口失败时也须清理topicvoteid，否则会反复弹窗或跳转陷入循环。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:17:14+08:00
+verdict_note: 宜兴公共收益 zhi2-web-admin/src/views/publicQuery/mapProperty/index.vue 引用 @/views/property/mapProperty/index.vue，仓库与路径属实
+---
 # zhi2_web_admin
 宜兴公共收益前端管理后台代码仓库。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T11:00:07+08:00
+verdict_note: 苏州市房地产监测V3 package.json 无 scan-vue-template/fix-vue-template 脚本，scripts/scan-vue-template.mjs 亦不存在，批量修复工具链无法证实。
+---
 # V3 Vue模板批量修复
 苏州市房地产监测V3 项目通过脚本批量修复 Vue 模板问题，Blocking 问题从 ~152 降至 0，vite build 通过。
 

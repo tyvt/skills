@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:27:43+08:00
+verdict_note: DeveloperBasicInfoDetail/qualification 命中苏州市房地产监测V3/zhi2-web-admin，资质必传提示属实
+---
 # 开发企业基本信息资质与要件显示修复
 苏州市房地产监测V3 项目修复开发企业基本信息的资质信息区块与要件上传显示。
 

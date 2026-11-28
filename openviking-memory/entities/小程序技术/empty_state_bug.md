@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T17:02:19+08:00
+verdict_note: images/empty.png 与 DecisionResult/最近一次决策在苏住房C 未命中，仅见于其他项目，归属与现状不符
+---
 # 列表页空态判定挂success标志致接口异常时整页空白
 苏住房C工作动态等列表页无数据时纯灰背景，既不渲染列表也不渲染空态，根因是空态标志仅在请求成功分支置位且用total===0判定不稳。
 

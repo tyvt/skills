@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:57:59+08:00
+verdict_note: 多仓命中 landPlotCode、landPlotName、complexRange、rangeTableInfo/buildingTable，宗地号列改造属实。
+---
 # 楼幢范围展示字段改宗地号
 园区公共收益域内楼幢范围相关表格列展示从「项目名称 projectName」改为宗地号 landPlotCode、地块名称 landPlotName，与新增楼幢授权弹窗一致。
 

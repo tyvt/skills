@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:45:47+08:00
+verdict_note: 无锡市区小程序嵌入H5命中inspectPortalHomeReturnUrl与logWebViewReturn，webView拦截逻辑属实。
+---
 # 小程序web-view拦截第三方backUrl回自家首页
 pages/common/webView 加载带返回按钮的第三方页时，若 backUrl 命中自家门户首页 hash，必须在小程序侧 redirectTo/reLaunch 原生首页，禁止在 web-view 内再开首页。
 

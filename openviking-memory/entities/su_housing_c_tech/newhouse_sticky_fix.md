@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:15:32+08:00
+verdict_note: 苏住房C utils/index.js 命中 isMiniProgramWebView/getPageHeaderOffset，newHouse/detail.vue 使用之，web-view 吸顶修复属实。
+---
 # 新房详情页web-view内Tab吸顶穿屏修复
 苏住房C苏找房H5嵌在三方小程序 web-view 里运行时，新房详情页Tab吸顶留出空隙导致内容穿屏，已修复。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

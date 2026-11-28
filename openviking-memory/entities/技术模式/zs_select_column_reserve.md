@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:44:27+08:00
+verdict_note: 产品2.0 命中 -reserve-selection="false" 及 zs-select-column.vue，与跨页保留选中修复一致。
+---
 # 列表跨页保留选中致批量带旧数据
 产品2.0 zs-select-column 默认 reserve-selection:true，翻页后旧页勾选仍留在 this.ids，逐页校验类批量操作会带上已翻页旧数据提交报错。
 

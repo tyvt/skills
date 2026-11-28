@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:42:40+08:00
+verdict_note: 苏州市房地产监测V3 html2canvasObjectFit.js 唯一精确命中，object-fit 重绘修复描述与文件一致。
+---
 # 工作牌下载证件照拉伸修复
 苏州市房地产监测V3 修复工作牌/信息卡下载时证件照与 Logo 被拉伸的问题，改用 object-fit 重绘。
 

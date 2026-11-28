@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:18:47+08:00
+verdict_note: superviseBank/detail.vue bankBranchPrefixUrl() 返回 /prefund/bankBranch/，列表 url=${prefix}list，404 修复属实。
+---
 # Bank Branch List Route 404 Fix
 In Suzhou Real Estate Monitoring V3, the bank branch list requested the wrong estate path and returned 404 because the route name lacked commercial; fixed by hardcoding the prefix URL.
 
@@ -18,7 +23,6 @@ In Suzhou Real Estate Monitoring V3, the bank branch list requested the wrong es
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：f9ae239b-1970-4f62-b9f6-43dcba0723b3
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:23:10+08:00
+verdict_note: 门户 有 portalLayout.js/homeDataMixin.js，operableProjectList 在前端无调用（符合非管理端不调用），与侧边栏/接口规则一致
+---
 # 门户非管理端布局接口与侧边栏规则
 门户（zhi2-web-admin）登录后按门户/企业类型渲染首页时，除「管理端」外其他类型（如开发企业）不应请求 operableProjectList，也不展示左侧业务侧边栏。
 

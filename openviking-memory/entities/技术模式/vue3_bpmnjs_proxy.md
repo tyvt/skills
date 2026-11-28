@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:52:34+08:00
+verdict_note: 代码中 markRaw 与 new BpmnJS 实存，markRaw 包裹规避 Proxy 报错属实。
+---
 # Vue3 BpmnJS Proxy报错规避
 Vue3 中 data() 返回对象被 Proxy 深度代理，BpmnJS 实例内部只读 $pkg 属性触发报错，使用 markRaw 包裹可避免。
 

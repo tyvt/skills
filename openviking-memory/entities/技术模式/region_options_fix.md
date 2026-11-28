@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:16:10+08:00
+verdict_note: 实机全库核对：涉及文件命中 5/5（AgencyBasicInfoDetail.vue、AgencyEntryNetworkAdminDetail.vue、AgencyEntryNetworkDetail.vue、area.js），关键符号命中 9/9（AgencyEntryNetworkDetail、AgencyBasicInfoDetail、regionOptions、AgencyEntryN
+---
 # 组件与 mixin 中 computed regionOptions 的冲突
 组件 `AgencyEntryNetworkDetail.vue` 通过 `detailMixins` 混入了 `area.js`，后者已拥有 computed `regionOptions`，且组件的 `data` 定义了同名属性，触发了 Vue2 警告。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：5bc132a2-9d67-4e01-bb16-34e9f3a56c64
-
 
 <!-- MEMORY_FIELDS
 {

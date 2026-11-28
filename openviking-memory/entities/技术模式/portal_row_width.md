@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:58:07+08:00
+verdict_note: 门户 index-new.vue 现仅 107 行，无 665fr/359fr 或顶栏 fr 列宽模型；描述的上下栏不对齐状态在现状代码中无法证实。
+---
 # 门户首页上下栏列宽模型对齐
 index-new 顶栏与底栏列宽模型不一致会导致上下栏不对齐。
 

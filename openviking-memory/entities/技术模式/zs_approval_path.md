@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:33:18+08:00
+verdict_note: 产品2.0 zs-approval/ApprovalProcessDialog.vue-170 精确命中 path- this.path || this.$route.fullPath，与记忆一致
+---
 # zs-approval 审批请求体必须带 path
 [苏房] 使用 zs-approval / ApprovalProcessDialog 提交审批时请求体必须带 path，且 path 要声明为 prop。
 

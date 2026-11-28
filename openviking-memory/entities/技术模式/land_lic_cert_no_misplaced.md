@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:22:22+08:00
+verdict_note: 苏州市房地产监测V3 有 BaseLandLicForm、conLandLic/detail、不动产权证书字段，与权属证书字段位置调整涉及文件一致
+---
 # Land use planning license property cert number misplaced
 In 苏州市房地产监测V3, `BaseLandLicForm.vue` and `changeDetail.vue` place the property rights cert number at the 4th position, not matching the design draft.
 
@@ -18,7 +23,6 @@ In 苏州市房地产监测V3, `BaseLandLicForm.vue` and `changeDetail.vue` plac
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：2ad09f88-3393-44cf-96b0-eda0601788c6
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:13:45+08:00
+verdict_note: 苏州V3：ParcelExtractDialog.vue(14)/ParcelTable.vue(6)命中，宗地提取描述属实。
+---
 # 项目备案详情页宗地信息提取能力
 苏州市房地产监测V3 中项目备案详情页「宗地信息」区块新增「提取」按钮，可从外部地块库拉取并写入宗地数据。
 

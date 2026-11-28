@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:18:29+08:00
+verdict_note: 产品2.0 src/mixins/form.js 与 system/platformConfig/detail.vue 命中 getDetailRequiredParams/detailApiFull，无 id 详情三点重写属实。
+---
 # 无 id 详情接口失效的三点落地清单
 苏住房G详情页接口有返回但页面只显示表单默认值，根因是 mixins/form.js 的 getDetail 默认校验路由 id 导致请求被跳过，需页面内三点重写。
 

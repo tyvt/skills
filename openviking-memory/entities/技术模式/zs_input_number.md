@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:44:42+08:00
+verdict_note: 惠山二期G 源码命中 is-without-controls(element-ui copy.css) 与 zs-input-number.vue，输入控件宽度回落修复属实。
+---
 # zs-input-number无按钮内边距修复
 修复 `zs-input-number` 组件在 `:controls="false"` 时错误保留112px内边距导致文字被裁的技术模式。
 

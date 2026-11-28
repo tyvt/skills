@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:20:04+08:00
+verdict_note: 苏州市房地产监测V3 buildinginfo/components/houseTable.vue queryParams 无固定 bizState（0命中），与移除固定 bizState 一致。
+---
 # 楼幢详情房屋分页移除固定bizState
 houseTable.vue 的分页查询原本固定携带 bizState:'2'，导致仅查已备案房屋，需移除该字段。
 

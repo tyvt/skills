@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:17:40+08:00
+verdict_note: portal-gate-modal.vue 实含 GATE_CONFIG/externalWebview/请先添加房屋，共用样式属实
+---
 # 小屏提示框文字遮挡系共用样式边距不足
 portal-gate-modal组件的login与house类型共用，小屏适配需调整共用样式边距。
 

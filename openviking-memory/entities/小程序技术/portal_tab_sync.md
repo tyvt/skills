@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:46:02+08:00
+verdict_note: 小程序 home.vue、externalWebview.vue、portal-user.js 命中，双Tab小区同步修复描述与文件一致。
+---
 # 门户双Tab小区不同步Bug
 wygl小程序首页home与externalWebview双Tab切换时小区/房屋选择不同步，onShow全量拉profile冲掉picker选中项。
 

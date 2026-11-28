@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:20:19+08:00
+verdict_note: operatingAssets.vue 存在但 mapHouseType/mapVenueType/express_station 均无命中，核心映射函数不存在。
+---
 # 运营资产统计Tab资产类型映射修复
 修复 benefit/statisticsMap/operatingAssets.vue 中两个 Tab 因分类 key 不一致导致资产类型映射错位的问题。
 

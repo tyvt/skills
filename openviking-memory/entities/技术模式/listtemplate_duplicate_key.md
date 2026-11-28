@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:41:53+08:00
+verdict_note: 园区物管2.0 源码命中 acctypeName、column.prop 及 ListTemplate 列复用逻辑，与重复 key 成因一致。
+---
 # ListTemplate 表格列重复 key 致 Duplicate keys 警告
 在 accountCancel/index.vue 等表格中，列配置存在相同 prop 导致 ListTemplate.js 用 column.prop 作 key 时 Vue 报 Duplicate keys。
 ## 根因

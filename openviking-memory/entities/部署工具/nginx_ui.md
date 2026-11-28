@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:48:28+08:00
+verdict_note: D-/nginx-ui目录及其app.ini/database.db/login.mjs/install.mjs均不存在，仅D-/nginx存在，nginx-ui面板本体描述与当前环境不符。
+---
 # Nginx UI
 本机 nginx 管理面板，用于查看与维护 D:\nginx 的站点配置。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:57:10+08:00
+verdict_note: 苏住房G minusScorePercentage.vue 存在 getAverageScoreData 与 pageContentDeductRatio，属实
+---
 # 考评扣分项占比接口调用顺序修复（苏住房G）
 苏住房G 项目 minusScorePercentage.vue 的 getAverageScoreData() 新增 params 兜底判断，避免 params 无值时误调用统计接口。
 

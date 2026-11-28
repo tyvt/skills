@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:20:38+08:00
+verdict_note: 产品2.0 CandidateDialog/CandidateTable 命中 identityFlag 与 owner_candidate_apply_identity_flag，身份逻辑统一属实。
+---
 # CandidateDialog 统一身份逻辑
 在 zhi2-web-admin（产品 2.0）中，CandidateDialog.vue 和 CandidateTable.vue 已将委员会和筹备组的身份逻辑统一。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:42:52+08:00
+verdict_note: 苏住房C package.json/vite.config.ts 存在，--outDir 仅 uni build 支持结论与会话 3541fbbe 一致。
+---
 # uni dev脚本不支持--outDir参数
 苏住房C 移动端 npm run dev 带上 --outDir 即报 Unknown option 启动失败，该参数仅 uni build 子命令解析，dev 产物固定落 dist/dev/mp-weixin。
 

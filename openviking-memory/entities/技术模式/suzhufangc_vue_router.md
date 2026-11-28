@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:11:39+08:00
+verdict_note: 苏住房C src 下无 success.vue，useRoute/isOwner/onLoad 仅命中 szffluzm 打包产物且仍含 useRoute，与『vue-router清零』描述不符
+---
 # 苏住房C 小程序 vue-router 取参失效致按钮无响应
 苏住房C 市民端因项目已移除 vue-router 依赖，页面用 useRoute() 取参会抛错使条件绑定的按钮渲染但无点击事件。
 

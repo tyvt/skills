@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:17:16+08:00
+verdict_note: 苏住房C 命中 ZsDatePicker type=range 与 uni-popup，日期区间弹窗方案存在
+---
 # 日期区间弹窗遮罩遮挡修复
 苏住房C 移动端明细页日期区间自定义选择因自定义遮罩层遮挡导致点击无反应，已修复。
 

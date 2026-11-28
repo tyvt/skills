@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:23:57+08:00
+verdict_note: 苏住房G terminalUser.js 等实见 isBTerminalPractitioner(170处)、isGTerminalLike(11处)、BProjectDialog，B端分层规则落地，一致。
+---
 # 苏住房GB端管理员与从业人员分层
 在苏住房G项目(zhi2-web-admin)中，B端(terminalType==='B')在terminalType之上按isCompanyAdmin再分企业管理员与从业人员两层，区域弹窗仅属从业人员。
 ## 分层规则

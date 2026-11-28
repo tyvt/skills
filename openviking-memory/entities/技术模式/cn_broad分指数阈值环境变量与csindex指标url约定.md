@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:20:06+08:00
+verdict_note: fund/ 中 get_cn_broad_signal_config/CN_BROAD_PER_INDEX_DEFAULTS/read_indicator_history/closeweight 全命中
+---
 # cn_broad分指数阈值环境变量与CSIndex指标URL约定
 投资推送项目里 cn_broad 宽基信号阈值通过环境变量与默认值管理，并约定中证指数估值文件 URL 拼接规则。
 

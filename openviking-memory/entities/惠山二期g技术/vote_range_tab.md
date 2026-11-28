@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:53:02+08:00
+verdict_note: 核心符号 showBuildingTableTab/flattenAllBuildingsHouses 仅见于记忆副本，惠山二期G 真实代码仅有 buildingSelectRevision，Tab移除描述无法证实
+---
 # 表决决策范围楼幢表视图Tab处理
 惠山二期G zhi2-web-admin 表决模块在新增决策范围时移除楼盘表视图Tab，直接展示所有楼幢房屋列表便于核对。
 

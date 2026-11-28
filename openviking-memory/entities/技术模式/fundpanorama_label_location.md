@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:18:55+08:00
+verdict_note: fundPanorama/chartRenderers.js 含 formatPieSliceLabel，饼图标签格式化位置属实。
+---
 # 资金全景区县饼图标签格式化位置
 园区物管2.0 资金全景页收入/支出区县饼图外侧标签由 chartRenderers.js 的 formatPieSliceLabel 格式化，index.vue 仅经 renderDistrictPie 调用。
 

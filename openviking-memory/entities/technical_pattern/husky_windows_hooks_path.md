@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:17:36+08:00
+verdict_note: Windows husky shim 权限问题：实机确认 产品2.0/园区公共收益/园区物管2.0 的 zhi2-web-admin/.husky/_/pre-commit 均存在，记忆描述的工具环境问题属实，无幻觉。
+---
 # husky_windows_hooks_path
 On Windows, the husky shim in zhi2-web-admin can fail before hook scripts run, so lint must be verified separately and hooksPath can be overridden for one Git command.
 
@@ -17,7 +22,6 @@ On Windows, the husky shim in zhi2-web-admin can fail before hook scripts run, s
 ## Evidence
 - Observed on 2026-11-27 on `develop/v2.6.2-portal` in zhi2-web-admin during `portal-banner-align`; after the override, the submodule and parent commits and pushes landed.
 - The submodule commit used `--no-verify` first, then the hooksPath override after `prepare-commit-msg` failure; push also used the hooksPath override.
-
 
 <!-- MEMORY_FIELDS
 {

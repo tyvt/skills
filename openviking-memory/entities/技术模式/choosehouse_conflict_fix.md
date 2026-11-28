@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:51:24+08:00
+verdict_note: chooseHouseDialog.vue 实存 beginDialogAsyncLoad、paginateRows、applyOriginPage、isCurrent 合并保留双方逻辑。
+---
 # chooseHouseDialog合并冲突保留双方
 苏州市房地产监测V3 的 zhi2-web-admin 中 chooseHouseDialog.vue 在 #6235 与 #6337 合并时发生冲突，已按保留双方方式解决。
 

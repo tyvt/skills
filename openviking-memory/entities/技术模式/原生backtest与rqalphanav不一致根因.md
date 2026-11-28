@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T11:00:52+08:00
+verdict_note: 投资推送项目不在 D-/repository，dividend_lowvol_rotation/rqalphanav/compare_baseline/native_cash_ledger 全部 MISS，无实机代码证据。
+---
 # 原生backtest与RQAlphaNAV不一致根因
 原生 backtest 与 RQAlpha 成交一致但 NAV 不符时，根因在现金与公司行为顺序。
 

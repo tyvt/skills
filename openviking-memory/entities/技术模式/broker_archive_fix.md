@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:49:33+08:00
+verdict_note: 门户 BrokerPages.vue-21-23 `v-else-if="state === 'stores' || isBrokerList"` 渲染「基本信息」按钮，-298 isBrokerList、-395 机构档案均在，修复属实。
+---
 # BrokerPages 机构档案列空列修复
 BrokerPages.vue 的「机构档案」列在分支机构列表与经纪人员列表中为空，需补渲染「基本信息」按钮。
 
@@ -16,7 +21,6 @@ BrokerPages.vue 的「机构档案」列在分支机构列表与经纪人员列�
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

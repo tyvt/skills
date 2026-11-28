@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:48:01+08:00
+verdict_note: issue/detail.vue-364/377 催办与回复按钮仍带 plain-true 与 borderColor-'#F39C12'，与记忆称已移除二者改为实心不符，现状证据矛盾。
+---
 # 工单按钮橙色实心被plain描边样式覆盖
 物业手持B端工单详情页催办、回复按钮因设 plain 与 borderColor 致橙色实心样式被描边覆盖。
 

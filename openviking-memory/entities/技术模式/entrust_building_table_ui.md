@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:17:18+08:00
+verdict_note: EntrustBuildingTable.vue 与 e2e fixtures 含 entrust-sale-building-delete-btn，zs-operate-column 对齐属实。
+---
 # 委托代售楼幢表操作列按钮 UI 对齐
 苏州市房地产监测V3 的委托代售楼幢表操作列已对齐预售许可楼幢表样式。
 

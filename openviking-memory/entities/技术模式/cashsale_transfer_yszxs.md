@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:52:32+08:00
+verdict_note: cashsaleConstants.js 含 TRANSFER_APPENDIX_BUS_CODE(yszxs)，CashsaleTransferAppendixPanel.vue 实存，附件拼接方案落地。
+---
 # Cashsale Transfer yszxs Code
 现售转移通过代码 `yszxs` 拼接预销售和订单自身的附件。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:50:18+08:00
+verdict_note: 苏住房G 仍存 approval.js-2 import resolveFlowBusCode from localOrganizationFlow.js 及 localOrganizationFlowMixin、effectiveBusCode，与记忆称已回退至零引用矛盾。
+---
 # 横切式审批流改造与一页一busCode架构冲突
 苏住房G项目中，非本地机构走不同审批流的实现通过动态resolver横切多处，与既定「一页一busCode」架构冲突，需独立分支并整体回退。
 

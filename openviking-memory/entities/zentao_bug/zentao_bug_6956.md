@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:16:05+08:00
+verdict_note: 苏住房防汛C端 tests/e2e/bug6956-dual-session.spec.ts 用 sessionStorage.setItem('flood-token-v1')，与 sessionStorage 隔离修复一致
+---
 # 禅道 Bug 6956
 禅道缺陷 6956：2026-11-25 处理 zhi2-mobile-query-h5-c 的 H5 多标签登录态互相覆盖问题，最终 resolved/fixed 并完成禅道回写与清理。
 

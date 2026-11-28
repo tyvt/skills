@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:53:56+08:00
+verdict_note: V3 PermitInfoPanel.vue-67 使用 amount-input，formatFixedDecimal 实存，面积字段组件切换属实。
+---
 # 预售面积字段切换为 amount-input 组件
 在 苏州市房地产监测V3 模块中，PermitInfoPanel.vue 在编辑模式下使用 amount-input 替代 zs-input 用于货币值输入。
 

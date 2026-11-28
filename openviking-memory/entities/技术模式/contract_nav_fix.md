@@ -7,8 +7,10 @@ valid_until: null
 source_of_truth: unknown
 gov_checked_at: 2026-11-18
 gov_note: 存量无 frontmatter；召回即验证，未采信为当前事实；无新证据不改正文
+audit_status: valid
+last_checked: 2026-11-28T17:16:49+08:00
+verdict_note: template/detail.vue 实含 gotoContractTemplate/buildNavigationByFilePath/preferDetail，代码实现属实（E2E 未跑通不影响描述）
 ---
-
 # 合同范本跳转改造
 苏州市房地产监测V3 中 `commercialHousingSales/presale/template/detail.vue` 的 `gotoContractTemplate` 改为使用公共路由解析函数，跳转更可靠。
 

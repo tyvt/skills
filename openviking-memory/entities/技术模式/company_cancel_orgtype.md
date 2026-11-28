@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:19:29+08:00
+verdict_note: companyCancel/index.vue 仍用 organType/resolvedOrganType（各3处），无 companyType，描述与现状不符。
+---
 # 取消列表中的 organType 参数错误
 视图 companyCancel/index.vue 使用 organType 作为机构类型的筛选条件，但 organType 是固定的上下文参数（agency/lease）；用户的筛选条件应传递 companyType。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：50257d35-25d2-4753-bbb1-55a3c981474e
-
 
 <!-- MEMORY_FIELDS
 {

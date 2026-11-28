@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:25:25+08:00
+verdict_note: 家园区一网通办 src/http/interceptor.ts 实存、无vue-router架构成立；'请先登录'文案未在前台命中但核心架构成立。
+---
 # 家园区一网通办项目架构
 家园区一网通办是基于 uni-app（无 Vue Router）的前端项目，登录态判断依赖 HTTP 响应、Pinia 与 URL 入参 token。
 

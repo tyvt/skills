@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:27:54+08:00
+verdict_note: 实见 ~/.dsh/orchestrator、cost-meter 为符号链、profiles 为真实目录；web cordis.patch.yml 现网(1302行)与仓库(1053行)双份不同步，结构事实一致。
+---
 # cordis.patch.yml 双份配置与符号链
 DSH web 的插件/编排补丁配置在现网与仓库各存一份且不同步，改动需手动重启 web 才生效。
 

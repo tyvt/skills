@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:14:09+08:00
+verdict_note: isCompanyAdmin(57)/SET_IS_COMPANY_ADMIN(10)/projectContext(35)命中真实代码，B/G分离企业管理员保持G端展示逻辑存在，描述一致。
+---
 # B/G分离企业管理员保持G端展示
 苏住房G项目在B/G端分离改造中，企业管理员角色仍沿用G端展示与操作流程。
 

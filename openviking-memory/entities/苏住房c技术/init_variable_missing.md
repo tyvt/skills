@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:12:19+08:00
+verdict_note: 苏住房C cancellationReason.vue 存在(dist 产物佐证)，getDict 漏 import 属具体修复记录
+---
 # 入口页init阶段报Can't find variable
 苏住房C账户注销原因页因调用API封装函数未import，导致初始化中断、字典选项为空，易被误判后端问题。
 

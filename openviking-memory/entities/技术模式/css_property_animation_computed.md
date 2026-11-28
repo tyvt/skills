@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:48:38+08:00
+verdict_note: UnifiedLogin.vue-730 实存 @property --guide-ring-angle 注册，动画结论与代码一致。
+---
 # @property动画自定义角度在getComputedStyle不暴露
 对通过 `@property` 注册并由 CSS animation 驱动的自定义属性，在动画进行中用 getComputedStyle 往往返回初始值，不能据此判定动画未运行。
 

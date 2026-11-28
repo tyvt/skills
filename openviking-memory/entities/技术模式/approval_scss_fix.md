@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:33:53+08:00
+verdict_note: 产品2.0 审批组件 ApprovalHeader.vue 命中 icon-flow.png(34)，全库大量使用 primary-color-rgb，SCSS 变量改 CSS 变量的修复属实（组件名演进为 ApprovalHeader）。
+---
 # 产品2.0通用审批流SCSS变量编译失败修复
 产品2.0迁移的审批流程组件因使用未注入的SCSS变量导致详情页无法进入，已修复。
 

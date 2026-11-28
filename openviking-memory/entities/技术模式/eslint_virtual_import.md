@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:16:40+08:00
+verdict_note: 园区物管2.0 .eslintrc.cjs 第31行 import/no-unresolved ignore 含 ^virtual- 与 \?raw$，虚拟模块导入约定属实。
+---
 # ESLint虚拟模块导入忽略
 园区物管2.0 的 pre-commit ESLint 会因 Vite 虚拟模块与 ?raw 导入报 import/no-unresolved，需在 eslintrc 配 ignore。
 ## 问题背景

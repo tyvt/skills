@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:32:54+08:00
+verdict_note: 苏住房C 编译产物与源码中 decisionOptionResponseAllList 8命中、DecisionResult 存在，双源解析修复可证
+---
 # 投票选举页 recordId 解析来源
 苏住房C 投票选举页 DecisionResult 取 recordId 不能只从 decisionOptionResponseList[0] 取，选举场景该数组为空导致候选人整块不渲染。
 

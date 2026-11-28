@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:33:44+08:00
+verdict_note: 苏州V3 permitConstants.js-293 resolvePlanDocUrl、-296 planDocSite，与记忆逐项吻合
+---
 # 预售计划PDF的URL解析
 在 Suzhou Real Estate Monitoring V3 中，预售计划的 PDF 需读取 `planDocSite` 以避免回退导航到计划页面。
 
@@ -18,7 +23,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：6976122d-456e-461d-a9a7-8ac465dc9b76
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:18:56+08:00
+verdict_note: 太仓一网通办H5 src/store/vote.js 第88行 subject- detail.decisionTitle（原错映 themName 已消失），字段映射修复属实。
+---
 # vote.js主题字段映射错误致卡片不显示
 太仓一网通办H5 的 vote.js 将接口 decisionTitle 错映为 themName，导致详情卡片主题为空不显示。
 

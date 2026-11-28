@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:20:43+08:00
+verdict_note: skills/dsh/orchestrator-gate/lib/index.js 命中 blockSerialFanout、classifyFanout、fanoutStreakThreshold
+---
 # DSH orchestrator-gate 串行扇出拦截插件
 DSH Web 的 orchestrator-gate 插件，用于拦截会话内串行扇出（连续整读/检索触发子代理扩散），实现于 2026-11-12。
 

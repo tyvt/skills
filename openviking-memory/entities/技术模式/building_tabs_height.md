@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:48:01+08:00
+verdict_note: 园区公共收益 命中 BuildingTableViewTabs.vue 与 CandidateDialog.vue，切换视图高度塌陷修复属实
+---
 # BuildingTableViewTabs切换列表弹窗高度塌陷
 楼盘表/列表双视图用 v-show 切换时，切回列表会重算 zs-table 高度致 zs-select-dialog 整体缩小。
 

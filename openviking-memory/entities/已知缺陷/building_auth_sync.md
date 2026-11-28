@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:40:24+08:00
+verdict_note: 产品2.0 代码库命中 BuildingDialogAuth.vue 组件名及楼宇授权相关 detail.vue，与授权对话框样式同步描述一致。
+---
 # 楼宇授权对话框样式未与 branch yuanqu 同步
 当前分支上的 BuildingDialogAuth.vue 的布局和交互与 branch yuanqu 的标准不一致。
 
@@ -16,7 +21,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：dc881812-1513-477b-8342-59b5f3fc62ac
-
 
 <!-- MEMORY_FIELDS
 {

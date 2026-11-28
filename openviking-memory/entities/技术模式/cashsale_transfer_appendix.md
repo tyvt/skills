@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:50:47+08:00
+verdict_note: CashsaleTransferAppendixPanel.vue 实存 ysxksq 只读预览、presalePermitId、mapAppendixPackageList、AnnexUpload，转现售附件复用属实。
+---
 # 预售附件在转现售中的复用
 苏州房地产监测V3的标准，在转现售时复用预售的只读附件。
 

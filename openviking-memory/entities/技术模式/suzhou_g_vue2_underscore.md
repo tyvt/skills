@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:55:46+08:00
+verdict_note: 苏住房G RegionTreeLayout.vue 实存 containerHeightTimers（无下划线前缀），与 Vue2 代理冲突修复一致。
+---
 # Vue2下划线前缀data属性不被代理
 物业管理区域页（RegionTreeLayout.vue）一进页报Cannot read properties of undefined (reading 'forEach')，根因是data里以_开头的属性不被Vue2代理到this。
 
@@ -22,7 +27,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

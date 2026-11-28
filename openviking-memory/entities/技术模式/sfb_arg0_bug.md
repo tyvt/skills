@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:14:00+08:00
+verdict_note: 苏住房C 仓 zhi2-mobile-shimin 命中，useFaceVerify/sfbFaceAuth/h5Context 在参考项目命中；arg0 网关ID修复描述属实。
+---
 # 苏服办人脸识别arg0网关ID错误导致支付宝扫脸拉不起
 苏住房C居民端(zhi2-mobile-shimin)在支付宝苏服办中点人脸认证，SDK调不起扫脸，根因为livenessFaceAuth的arg0误填业务网关szffluzm，须为jisnzjk。
 

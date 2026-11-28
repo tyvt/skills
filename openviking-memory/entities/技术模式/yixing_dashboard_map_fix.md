@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:43:21+08:00
+verdict_note: 苏州市房地产监测命中 svgMap.vue、componentMap.vue 等特异组件，与描述一致。
+---
 # 宜兴物业管理大屏地图修复
 物业管理大屏 dashboard 从淮安项目合并，地图错误显示淮安，修复后显示宜兴。
 

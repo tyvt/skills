@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:53:43+08:00
+verdict_note: 苏住房G getDicts('biz_state') 及 pubRegulatoryAgreement 均存在，字典统一属实
+---
 # 字典编码大小写错位导致筛选反序
 苏住房G共有资金协议列表因getDicts('BIZ_STATE')大写键残留，使筛选参数与展示完全反序，须统一小写biz_state。
 

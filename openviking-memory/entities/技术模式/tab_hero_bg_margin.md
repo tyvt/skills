@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T15:11:53+08:00
+verdict_note: 泰兴小程序 ZsImage.vue 源码含 mode prop 与 aspectFit，与设计修复描述一致
+---
 # 含背景tab页顶部留白边距不一致
 多个员工端 tab 页（home/workbench/profile/organization）含背景图时顶部留白与边距不一致，通过调整 `ZsImage` 的 `mode` 与各自 hero 背景宽度/定位修复。
 ## 问题根因
@@ -14,7 +18,6 @@
 - 涉及文件：src/components/ZsImage/ZsImage.vue、src/pages/staff/home/index.vue、src/pages/staff/workbench/index.vue、src/pages/staff/profile/index.vue、src/pages/staff/organization/index.vue
 - 来源会话ID：46d3f531-42c8-47d5-a99d-50772f08989d
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

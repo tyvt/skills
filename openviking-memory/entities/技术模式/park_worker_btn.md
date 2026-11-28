@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:14:49+08:00
+verdict_note: 园区公共收益 directDetail.vue/detail.vue 的 bizState 状态条件大量命中，代码一致
+---
 # 创建工作人员按钮状态显示修复
 园区公共收益项目修复了「已备案物管会登记详情」中待提交数据仍显示「创建工作人员」按钮的问题。
 

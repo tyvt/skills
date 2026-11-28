@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:55:32+08:00
+verdict_note: 苏住房C transaction.js-248 为 apiV1.get('/transaction/ProjectType/listRecommend')，与请求方法修复逐字一致
+---
 # 移动端接口层请求方法约定
 苏住房C的 src/api/transaction.js 中 listRecommend 原写POST导致列表无数据，需逐接口按实际后端核对方法。
 

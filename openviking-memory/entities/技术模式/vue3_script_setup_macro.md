@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:30:41+08:00
+verdict_note: 苏住房C FilterPopupComponent.vue-31、CompanyItem.vue-18、PropertyCard.vue-19 仍 import { defineProps, defineEmits } from 'vue'，所述移除宏导入未落地。
+---
 # Vue 3 script setup 编译器宏无需导入
 苏住房C 移动端项目在 `<script setup>` 中 `defineProps` 与 `defineEmits` 为编译器宏，自动注入，无需从 `vue` 导入。
 

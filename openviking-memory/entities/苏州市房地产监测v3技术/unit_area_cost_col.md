@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:01:20+08:00
+verdict_note: 命中 FORM_COL_THREE、recordPriceMngSuzhou、detailLayout，单位面积成本列宽修复属实。
+---
 # 单位面积成本列宽修复
 苏州市房地产监测V3中recordPriceMngSuzhou/detail.vue的「单位面积成本」因lg/xl=16占两格致布局缺失，已改FORM_COL_THREE。
 

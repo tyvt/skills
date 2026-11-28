@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:20:47+08:00
+verdict_note: 小程序 externalWebview.vue 含 authCode 处理（14 处）及房屋绑定提示，与描述一致。
+---
 # 正式版authCode=0弹窗提示未选房屋
 wygl小程序externalWebview在正式版且authCode=0时改为展示特定弹窗，不再调用selectMyHouse。
 

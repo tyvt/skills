@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:15:31+08:00
+verdict_note: 监测V3 toB/companyRecord/detail.vue 命中 showSubmitBtn 与 displayStatus，与记忆审核锁定仍显示提交按钮修复一致。
+---
 # 审核锁定仍显示提交按钮修复
 苏州市房地产监测V3 中 companyRecord/detail.vue 在 displayStatus=2 审核锁定时仍渲染自定义提交按钮的逻辑修复。
 

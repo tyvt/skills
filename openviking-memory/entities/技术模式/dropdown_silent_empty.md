@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:03:20+08:00
+verdict_note: 命中 workOrderCategoryId、categoryOptions、AddOrderDialog、data.records，下拉静默为空修复属实。
+---
 # 下拉选项列表静默为空根因与修复
 页面用 `response.data || response.rows` 取选项列表时，若 data 为对象则短路取到对象，.map() 抛错被空 catch 吞掉导致下拉无选项。
 

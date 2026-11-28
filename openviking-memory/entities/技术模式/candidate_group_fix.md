@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:17:41+08:00
+verdict_note: zs-remote-select/index.vue 含 resolveDetailUrl/pendingResolve，XForm.vue 透传，反查方案属实
+---
 # 流程设计器候选组编号显示修复
 苏住房G 项目流程设计器用户任务配置中候选组显示角色 ID 而非名称，已通过 zs-remote-select 反查修复。
 

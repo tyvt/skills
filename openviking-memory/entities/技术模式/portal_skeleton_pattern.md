@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:43:06+08:00
+verdict_note: 门户仓库命中 PortalSkeleton.vue、PortalDialogHost.vue 与 utils/loading.js，骨架屏单一组件约定属实。
+---
 # 公共门户二级页骨架屏
 门户对外首页（UnifiedLogin + publicPortal）为约 24 个二级页提供加载骨架，核心是单组件 `PortalSkeleton.vue` 按真实版式输出占位，落地 15 种版式（列表类、公告正文、汇总、合同查询、楼幢/楼盘表网格、机构/经纪人基本信息等）。
 

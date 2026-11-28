@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:53:25+08:00
+verdict_note: 惠山小程序源码 App.vue 命中 requestCode/authCode，request/index.js 命中 getToken 与 Bearer token，登录流程属实。
+---
 # 惠山小程序登录流程架构
 惠山小程序为JavaScript项目，无独立login页面，登录态通过Pinia user store持久化并统一携带Bearer token。
 

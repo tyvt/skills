@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:53:15+08:00
+verdict_note: 苏住房G publicQuery/complex/index.vue-52 存在 -max-groups="2"，与上限语义修复逐字一致
+---
 # zs-advanced-query最大组数上限
 zs-advanced-query 的 max-groups 是「最大组数」硬上限，默认组数由组件内部兜 1，不能用设 1 来表达默认。
 

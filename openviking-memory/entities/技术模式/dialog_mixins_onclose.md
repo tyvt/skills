@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:51:01+08:00
+verdict_note: 产品2.0 AddDialog 存在 onClose()+dialogMixins 写法(depositNotice 同款)，与所述修复一致
+---
 # dialog_mixins_onclose
 Vue2 弹窗组件若模板写 @close="onClose" 而公共 dialogMixins 仅暴露 close()，会报 Property or method "onClose" is not defined 警告。
 

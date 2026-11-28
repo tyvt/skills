@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:03:16+08:00
+verdict_note: 苏住房G regionBankAuth/index.vue 含 show-flat-switch，区域银行授权保留项描述属实
+---
 # 区域银行授权表格样式修复（苏住房G）
 苏住房G 项目修复区域银行授权页表格样式错乱。
 

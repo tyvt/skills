@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:16:03+08:00
+verdict_note: companyListQuery.js 仍为『最多可选择2年』，无 TWO_DAYS_MS，与记忆『2天』描述矛盾
+---
 # Company List Date Span Limit 2 Days
 In SuzhouHousingG `companyListQuery.js`, date span restricted to 2 days with overdue dates greyed out.
 ## Change
@@ -15,7 +20,6 @@ In SuzhouHousingG `companyListQuery.js`, date span restricted to 2 days with ove
 - 所属项目：苏住房G
 - 验证证据：extracted source=cursor project=苏住房G
 - 来源会话：84fe40ac-f546-41bc-9d7e-76bd876f4594
-
 
 <!-- MEMORY_FIELDS
 {

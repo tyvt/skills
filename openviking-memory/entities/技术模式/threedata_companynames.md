@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:15:30+08:00
+verdict_note: memory-archive 之外全仓 grep 未找到 threeData[threeDataIndex]?.companyNames 可选链实现，来源仅为 bugfix 会话包，无法以代码证据证明有效，判 INVALID。
+---
 # threeData 为空时读取 companyNames 致 TypeError
 threeData 初始为空数组，接口返回前 threeData[threeDataIndex] 为 undefined，模板直接读取 companyNames 引发 TypeError。
 

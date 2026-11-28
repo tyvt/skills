@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:35:28+08:00
+verdict_note: 园区物管2.0 rangeTable.vue 命中 complexChangeRange(76)、totalUnit(481)，合计回退详情接口属实。
+---
 # complexChange 楼幢范围表格合计恒为0
 园区物管2.0 的 complexChange 楼幢范围表格（rangeTable.vue）底部「合计」的「单元数」「房屋套数」恒显示 0，而表格内「小计」行正常。禅道 bug #5765。
 

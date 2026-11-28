@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:43:52+08:00
+verdict_note: PresalePlanFillForm.vue 含 parseCompletionPlanLegacy、normalizePlanRows，与预售方案历史文本逆向解析回填描述一致。
+---
 # 预售方案历史文本未解析致橙色提示残留
 苏州市房地产监测V3 预售方案 PresalePlanFillForm.vue 因历史文本未解析导致橙色 legacyText 残留，新增逆向解析函数回填。
 

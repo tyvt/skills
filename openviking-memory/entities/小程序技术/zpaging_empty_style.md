@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:48:03+08:00
+verdict_note: 苏住房C houseVideo/index.vue、ZsPaging.vue、ZsEmpty.vue 命中，z-paging 空态样式修复描述与文件一致。
+---
 # z-paging空态插槽无样式导致文字靠左图片不显示
 苏住房C「视频看房」等所有用z-paging的页面空态文字靠左、空态图完全不显示。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

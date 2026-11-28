@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:23:15+08:00
+verdict_note: 产品2.0 complexChange/index.vue 命中 $route.query，与同步路由参数修复一致。
+---
 # listMixins 列表页同步路由 query 参数
 产品2.0 中从详情页跳列表页带查询参数时，listMixins 不会消费 $route.query，需在列表页重写 init() 在 getList 前同步路由参数。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

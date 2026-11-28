@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:12:45+08:00
+verdict_note: 淮安物管仓 getItemValueDisplayString/hasTagRenderableValue 命中，DictTag/detail-template 存在；value/label 字典支持描述属实。
+---
 # DictTag支持value/label字典
 淮安物管合同详情中 `DictTag` 需同时支持 `value`/`label` 与 `dictValue`/`dictLabel` 的修复模式。
 

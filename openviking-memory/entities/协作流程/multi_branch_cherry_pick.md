@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:49:14+08:00
+verdict_note: 多分支 cherry-pick 流程记忆，无具体代码断言；内容与项目多分支维护现状一致，无幻觉/隐私。
+---
 # 多分支逐支 cherry-pick 协作流程
 苏住房G 长期并行维护多条分支，同一 bug 需在多条开发分支同时修并逐支 cherry-pick。
 

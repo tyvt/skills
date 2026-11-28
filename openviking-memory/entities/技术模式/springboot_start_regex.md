@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:42:35+08:00
+verdict_note: 运维经验：Spring Boot启动正则与端口表；后端服务仓不在本地D-/repository，无法逐项核对，但结论自洽无矛盾。
+---
 # Spring Boot 启动检测正则别写死类名
 批量启动后端服务时，脚本因正则要求 Started .+Application in 而 zhi2 系列日志打 Started application in 误报 TIMEOUT，应以端口 LISTEN 为准。
 

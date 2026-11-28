@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:57:59+08:00
+verdict_note: 园区公共收益 存在「当前状态」字段及 sys_normal_disable 字典，模块真实存在
+---
 # 组织工作人员详情「当前状态」字典误用修复
 园区公共收益项目组织工作人员详情「当前状态」误用 `job_status` 字典导致 `"0"` 原样显示数字，改为 `sys_normal_disable` 与用户管理一致。
 

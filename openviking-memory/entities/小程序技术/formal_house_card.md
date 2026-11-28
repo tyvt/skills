@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:02:05+08:00
+verdict_note: 小程序 wygl-wxxcx-dev-slh 的 home.vue/externalWebview.vue 实存 hasPortalHouse 与 houseBoundViaAuth，展示逻辑与描述一致。
+---
 # 正式版房屋卡片展示逻辑
 wygl正式版房屋卡片展示用ctUserIdentity，业主决策仍单独校验灵犀绑房houseBoundViaAuth。
 

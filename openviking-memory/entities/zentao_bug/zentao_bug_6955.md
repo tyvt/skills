@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:56:19+08:00
+verdict_note: 苏住房防汛C端 src/pages/home/index.vue-48/118/146 含 loadRegions，未调用的 loadRegions 导致首页无数据显示描述属实。
+---
 # ZenTao Bug 6955 C-end Home Real Data
 ZenTao defect 6955 covered C-end home data not displaying after MOCK removal; root causes were an uncalled loadRegions and empty activeDeptId blocking G-end stats, with 2026-11-25 fixes, build, data display, and later hop3 commit/push while write-back remained pending.
 

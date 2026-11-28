@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:10:34+08:00
+verdict_note: 苏住房C pages_owner/static/images/svg/flag-szf.svg经EXIST=True确认存在，ResultStatistics.vue与StepConfirm.vue引用该SVG，恢复属实
+---
 # 标志SVG文件丢失恢复
 苏住房C项目中 `flag-szf.svg` 丢失导致 `ResultStatistics.vue` 与 `StepConfirm.vue` 构建告警，已从历史提交恢复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:10:53+08:00
+verdict_note: suggest/ResponseDialog.vue 含 signatureUrl、signUrl，签名字段别名容错核心属实（promoterSign 等个别别名未落地）
+---
 # 后端字段未契约化时前端多别名容错
 后端签名字段名未定（#2145/#1977 仍 wait）时，前端主用 `signatureUrl` 并兼容多个兜底别名，先跑通链路并显式记录收敛风险。
 

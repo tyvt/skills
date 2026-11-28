@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:53:45+08:00
+verdict_note: 淮安G pubRegulatoryAccount/index.vue 实存 permission- benefit-pubRegulatoryAccount-export，与描述一致。
+---
 # 列表导出 zs-button 权限配置约定
 淮安物管列表页使用 zs-button 做导出时须配置 permission，否则无权限用户仍可见按钮。
 

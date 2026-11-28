@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:14:57+08:00
+verdict_note: layout/index.vue 实含 contentFullscreen/delAllVisitedViews/tags-view/goMenu，属实
+---
 # 大屏全屏穿透丢失综合大屏页签（Bug 6217）
 榆林G 项目（园区物管2.0）系统监控-综合大屏在全屏模式下穿透后，会丢失「综合大屏」页签。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:13:04+08:00
+verdict_note: 监测V3 placeDmsp.js 命中 land.domain 配置读取，与记忆一致。
+---
 # 地名域名配置改为参数读取
 苏州市房地产监测V3 中地名相关页面（land.do）的域名配置改为从后端参数设置读取。
 

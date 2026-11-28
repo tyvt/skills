@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:15:28+08:00
+verdict_note: 苏住房G styles/index.scss-312 仍有 column-reverse，monthlyReportTemplate/index.vue 有 template-header，与'CSS 不动、DOM 顺序修复'描述一致
+---
 # 详情页模板头部布局修复
 苏住房G 项目因全局样式 .detail-container 使用 flex-direction:column-reverse 导致模板配置页头部被反序显示到底部，已修复。
 
