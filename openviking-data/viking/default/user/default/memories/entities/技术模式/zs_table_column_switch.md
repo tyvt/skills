@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:46:20+08:00
+verdict_note: 苏住房G 命中 zs-table-column.vue 与 showOverflowTooltip，switch 列双坑修复属实
+---
 # zs-table-column switch 列双坑：表头截断与空 tooltip
 [苏房G] zs-table-column 的 type="switch" 列因固定宽 60px 与默认开启 showOverflowTooltip，同时出现表头被截与空黑 tooltip 两处独立问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:39:34+08:00
+verdict_note: V3 命中 AppendixPackageSection(171)、canOperateAppendix(9)，从业人员查看态附件只读修复属实。
+---
 # 从业人员详情附件区查看态修复
 苏州市房地产监测V3 中经纪机构从业人员查看态误渲染可操作附件上传，已改为从审批流取数只读展示。
 

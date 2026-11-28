@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:01:40+08:00
+verdict_note: 淮安物管 pubRegulatoryAccount/detail.vue 未找到 terminationDate 字段，无法证实该描述，判无效
+---
 # 账户详情中终止日期字段被禁用且无值
 在项目淮安物管 (zhi2-web-admin) 中，pubRegulatoryAccount/detail.vue 的终止日期 zs-input 被固定禁用（disabled），无法编辑。
 
@@ -16,7 +21,6 @@
 - 所属项目：淮安物管
 - 验证证据：extracted source=cursor project=淮安物管
 - 来源会话：75ba0721-e96d-4590-bbf7-51d468632dec
-
 
 <!-- MEMORY_FIELDS
 {

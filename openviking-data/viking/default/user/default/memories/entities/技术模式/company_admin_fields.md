@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:10:47+08:00
+verdict_note: 苏州V3：companyAdmin/detail.vue精确命中showAgencyFields，人员类型/住所兜底判断属实。
+---
 # 机构管理员详情页人员类型与住所不显示且不保存
 苏州市房地产监测V3 中 `company/companyAdmin/detail.vue` 因 `isAgency` 依赖 `organType` 且保存报文漏字段，导致查看不显示、编辑不保存人员类型/住所。
 

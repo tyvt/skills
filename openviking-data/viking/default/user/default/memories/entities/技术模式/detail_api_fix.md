@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:14:17+08:00
+verdict_note: 监测V3 命中 detailApiFull、delYhwdgl（POST bankBranch/delete），与记忆 /detail 接口规范修复一致。
+---
 # 全局 /detail 接口路径规范修复
 苏州市房地产监测V3 项目排查并修复多个详情页自定义接口路径，统一走 mixin 默认或规范接口。
 

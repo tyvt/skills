@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:43:04+08:00
+verdict_note: 核心断言 bankReceiptColumns 全仓(排除归档)0命中，pubBankDetailDay 虽在但写死列顺序的数组无实机证据，无法证明有效
+---
 # 银行回单表格列序乱因列宽未固定
 园区公共收益项目(zhi2-web-admin)中，zs-table-column 未设固定宽度时动态计算 min-width 导致 Element Table 列序打乱，需写死顺序与固定宽度重建。
 

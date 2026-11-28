@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:12:58+08:00
+verdict_note: 苏住房C type.vue 存在 publish-type-box flex 布局与 margin-top-80rpx（143行），原生 view 包裹+80rpx 上外边距修复属实；.next-step-btn 类名有出入但核心修复成立。
+---
 # ZsButton外边距失效修复
 苏住房C小程序中写在ZsButton上的margin不生效，已通过原生view包裹并设置margin修复。
 ## 问题根因

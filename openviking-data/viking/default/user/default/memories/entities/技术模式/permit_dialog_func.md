@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:18:09+08:00
+verdict_note: permitSelectConstants.js 存在并导出 buildPermitSelectDialogOptions，被 cashsale/permitCancel 常量引用，Dialog 化属实。
+---
 # permit_dialog_func
 权限选择对话框的内联组件导致表格溢出；在苏州市房地产监测V3项目中被功能性Dialog取代。
 ## 问题
@@ -14,7 +19,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：ab72e6c1-ca61-4d4b-a2cd-bdb43518c52a
-
 
 <!-- MEMORY_FIELDS
 {

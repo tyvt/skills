@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:22:10+08:00
+verdict_note: wxLogin/loginWithWxCode 命中昆山市民/src/App.vue，getInfoByCode存在，缓存旧token修复属实
+---
 # H5环境复用缓存token问题修复
 昆山市民 H5 环境复用缓存旧 token 导致请求携带过期凭证的问题根因与修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:53:03+08:00
+verdict_note: 昆山市民 pages_contract/list.vue 与 useLoadMore.js 均存在，与列表自动加载修复一致
+---
 # 物业合同列表页加载修复
 昆山市民小程序「物业合同」列表页（pages_contract/list）进入不自动加载数据的问题修复记录。
 

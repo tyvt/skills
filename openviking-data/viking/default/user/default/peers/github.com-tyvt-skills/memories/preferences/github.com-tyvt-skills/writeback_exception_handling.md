@@ -8,14 +8,15 @@
 - If MCP health checks report healthy while OpenViking CLI writes fail during embedding, inspect service health and the autostart skill; keep collecting the running job because read, write, and reread processing may still be underway.
 - Before rerunning apply after an embedding failure, do not trust green health endpoints alone: confirm the embedding model is installed, for example bge-m3-ov:latest, and that a real embed call succeeds with the expected dimension, for example /api/embed returning dim:1024.
 - If Ollama embedding disconnects during apply, load the openviking-autostart skill, confirm OpenViking and Ollama are healthy, and retry; if the retried job remains stuck retrying, stop it and rerun cleanly.
+- When apply skips an item with body_changed_since_select (a concurrent edit after select), treat it as an expected skip when the handoff anticipated it: confirm the expected versus actual body hash changed, do not rewrite the memory or count it as a failure, and report the skip with both hashes in the brief.
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "writeback_exception_handling",
-  "source_extraction_id": "8686cc58841f4a43b41db0ae35c629de",
+  "source_extraction_id": "064cb067d40449faaf1ddd8633fe702d",
   "peer_id": "github.com-tyvt-skills",
-  "version": 5,
+  "version": 6,
   "memory_type": "preferences"
 }
 -->

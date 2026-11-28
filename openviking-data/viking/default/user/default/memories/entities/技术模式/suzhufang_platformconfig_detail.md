@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:18:25+08:00
+verdict_note: 苏住房G form.js 命中 getDetailRequiredParams 相关模式、companyRecord/detail.vue 命中 getOwnCompany，与记忆详情接口修复一致。
+---
 # 苏住房G 基础配置详情接口逻辑修复
 苏住房G 项目修复基础配置详情页只显示表单默认值、接口数据未回填的问题。
 ## 问题根因
@@ -11,7 +16,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

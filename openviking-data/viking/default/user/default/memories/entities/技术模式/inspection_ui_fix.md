@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:17:23+08:00
+verdict_note: 泰兴小程序 staff 页面普遍使用 staff-page-theme（add/addScrap/detail 等命中），弹窗主题变量注入描述属实。
+---
 # 巡检程序选中 UI 修复
 泰兴小程序员工端「添加巡检记录」中巡检程序选中 UI 与确定按钮颜色修复完成。
 

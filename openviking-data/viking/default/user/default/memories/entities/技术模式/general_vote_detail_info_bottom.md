@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:49:26+08:00
+verdict_note: 园区公共收益存在三个文件，/general/detail 与 DecisionRangeTable.vue 命中。
+---
 # 一般表决详情基本信息沉底修复
 园区公共收益项目自治通用表决详情页在表决已结束态基本信息模块跑到底部的根因与修复。
 

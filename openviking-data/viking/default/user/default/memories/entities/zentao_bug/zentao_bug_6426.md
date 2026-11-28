@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:50:34+08:00
+verdict_note: 苏住房G 未找到 src/views/flood/rescue/index.vue（MISS files=0），求援工单文案改动的具体文件无法核实。
+---
 # ZenTao Bug 6426
 禅道缺陷 6426：求援工单（rescue work order）列表纯文案修改任务。
 

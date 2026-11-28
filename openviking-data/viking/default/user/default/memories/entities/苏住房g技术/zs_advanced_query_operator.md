@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:15:55+08:00
+verdict_note: 苏住房G 仓 zs-advanced-query/complexFieldConfig/publicQuery 命中；操作符列禁用与默认值修复描述属实。
+---
 # zs-advanced-query操作符列禁用与默认值成对
 苏住房G公共查询complex的zs-advanced-query中，单操作符字段不能禁用中间框，需在选字段时自动补默认操作符解锁值控件。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:22:35+08:00
+verdict_note: portalPersonPhoto.js 导出 isAllowedPersonPhotoUrl，BrokerPages.vue 使用 agencyFields/fullWidth，图片URL白名单方案属实。
+---
 # 门户中经纪人照片 URL 及页面布局的验证
 Vue 审查发现未验证的经纪人照片 URL 以及布局残留。
 

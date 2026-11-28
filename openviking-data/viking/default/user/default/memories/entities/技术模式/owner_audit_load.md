@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:18:30+08:00
+verdict_note: 惠山二期G autoLoadList===false、handleQuery、getList 在，业主审核列表自动加载修复属实。
+---
 # APP业主审核页自动加载修复
 修复APP业主人工审核页进入即弹“请在姓名、证件号、手机号中任选至少两个信息查询”异常的技术模式。
 

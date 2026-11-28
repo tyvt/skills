@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:49:45+08:00
+verdict_note: 苏住房G/e2e/std-evaluation下01-standard-crud.cjs与std-eval-lib.cjs存在，checkType/isGenerateNotice/contentId/rectificationNoticeId命中，依赖链属实
+---
 # 标准化评价E2E造数据依赖链
 标准化评价E2E需按单向依赖链造数据，顺序错会导致新增失败或审批无反应。
 

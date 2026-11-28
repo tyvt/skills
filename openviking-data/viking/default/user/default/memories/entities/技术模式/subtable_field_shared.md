@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:02:43+08:00
+verdict_note: 产品2.0 pubBankReceiptApply 命中 loanDirction，channelInstitution 已不存在，字段订正属实
+---
 # 子表列与弹窗表单字段共用同一份定义
 苏房子表列、查看弹窗与编辑表单的字段清单必须派生自同一份常量/构造器，避免分别维护漂移且列 prop 易错填成相邻字段。
 

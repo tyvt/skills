@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:36:39+08:00
+verdict_note: 产品2.0 zs-operate-column.vue 多处命中、OpenDetailTable 10命中，列宽下沉改造可证
+---
 # 操作列表头「操作」文字被裁切与错位
 维护-开户与自治-表决等页面的子表操作列，表头「操作」文字显示不全或按钮被裁，且各页表现不一致，根因是业务页给 zs-operate-column 写死固定宽度。
 

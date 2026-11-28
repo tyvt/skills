@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:15:39+08:00
+verdict_note: collectionDialog.vue 含「正在生成支付二维码」及 noMessage+payInfo 异步二维码套路，属实。
+---
 # 慢三方支付接口交互套路
 收款/支付弹窗依赖慢三方接口生成二维码时，改为「先弹窗占位、异步拉取、失败可刷新」三段式避免用户无反馈。
 

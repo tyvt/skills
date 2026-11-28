@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:46:54+08:00
+verdict_note: externalWebview.vue/portal-user.js 存在，maybeRunLingXiSelectMyHouse/startLoginFlow 等5标识命中，灵犀选屋链属实。
+---
 # externalWebview 灵犀链路接入
 按 `temp.vue` 在 `externalWebview.vue` 接好灵犀授权链路，实现先登录再调灵犀选屋。
 

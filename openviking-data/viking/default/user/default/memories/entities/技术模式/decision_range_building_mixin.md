@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:02:42+08:00
+verdict_note: 惠山二期G decisionRangeBuildingSelectMixins.js含initHouseChecked(第250行)且被多个DecisionRangeTable混入，描述属实
+---
 # decisionRangeBuildingSelectMixins 户室与全选一致性
 惠山二期G 业主自治「全选楼幢」mixin 中 exist 户室与全选状态三处一致性缺陷与修复约定，适用挂同一 mixin 的多个 RangeTable。
 

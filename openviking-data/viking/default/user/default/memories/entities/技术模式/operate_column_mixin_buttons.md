@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:54:03+08:00
+verdict_note: 产品2.0 zhi2-web-admin 实存 zs-operate-column 组件与 mixins/table.js 的 viewButton 等按钮，与描述一致。
+---
 # 操作列按钮复用 mixin 三件套
 产品2.0 列表/详情子表操作列须复用 mixin 的 viewButton/editButton/deleteButton，zs-operate-column 需带 moduleName/businessName 才能拼对权限码。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

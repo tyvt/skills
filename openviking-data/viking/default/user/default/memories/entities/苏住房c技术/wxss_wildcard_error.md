@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T11:31:46+08:00
+verdict_note: 苏住房C uni.scss 中 zs-picker-root 0命中；核心修复类不存在，与记忆描述不符
+---
 # 小程序 WXSS 不支持通配选择器
 苏住房C小程序编译报 WXSS error at token `*`，根因是微信不支持 `> *` 通配子选择器，需写具体类名撑满宽度。
 

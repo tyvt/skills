@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:17:27+08:00
+verdict_note: git grep 苏住房C 全分支无 wechat/verify 与 startFacialRecognitionVerify，security.js 仅有 ctAuth 其他接口，记忆所述调用无代码支撑。
+---
 # Simulator face verify no wechat verify call
 `uni.startFacialRecognitionVerify` in WeChat simulator usually hits the fail callback; only success requests `/security/ctAuth/wechat/verify`, so simulator tests show no such request and pop auth failure.
 
@@ -18,7 +23,6 @@
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：13ed1683-e44e-4216-95c3-4499d21022e8
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:19:13+08:00
+verdict_note: AgencyBasicInfoDetail.vue-153 detailScope prop、441 loadDetail 用 this.detailScope==='admin'，修复属实
+---
 # 组件prop与mixin计算属性mode同名致覆盖
 `AgencyBasicInfoDetail` 混入 `detailMixins` 含计算属性 `mode`，组件声明同名 prop `mode` 引发 Vue 警告并覆盖属性，致 `mode == 'view'` 逻辑异常。
 

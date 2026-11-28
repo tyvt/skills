@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T23:46:37+08:00
+verdict_note: 苏住房C含StepChoose相关产物，编译产物命中19,84,190/#1354BE，样式调整属实；源码路径已重构但无矛盾证据。
+---
 # 参与决策选项表决页样式调整
 苏住房C `pages_vote/decision/optional/StepChoose.vue` 参与决策（选项表决）页面样式已按图 2 调整。
 
@@ -14,7 +18,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

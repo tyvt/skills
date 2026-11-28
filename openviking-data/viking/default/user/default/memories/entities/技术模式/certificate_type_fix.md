@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:16:14+08:00
+verdict_note: 两处 certificatesDialog.vue 实含 certificateType 必填 rules，属实
+---
 # 证书类型必填符号修复
 苏州市房地产监测V3 在两个证书弹窗的 `rules` 中补充 `certificateType` 必填规则，与机构端实现保持一致。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:55:55+08:00
+verdict_note: 苏住房G home/v2/components/TodoPanel.vue 存在，限定单文件跑 eslint 避全仓噪音属方法论记忆，无反证。
+---
 # eslint全仓扫描不限定单文件致改动误判
 `npm run lint` 全仓扫描且末尾传参不限定单文件，会令既有问题干扰新增错误判断的套路。
 

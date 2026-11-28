@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:12:59+08:00
+verdict_note: 苏住房C 仓 Project_Suzhufang/useLoadMore 命中，ZsPaging 默认空态相关文件存在；描述与现状一致。
+---
 # 苏住房C的z-paging空态使用情况
 苏住房C项目约15个页面未自定义 z-paging 的 #empty 插槽，走默认空态。
 

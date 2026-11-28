@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:20:32+08:00
+verdict_note: portal-h5-webview.js 实存，buildWebViewUrlWithHashRoute/BaseUrl/buildPortalH5FlatQuery 三函数均命中。
+---
 # portal-h5-webview 工具与壳页
 新建 utils/portal-h5-webview.js 与原 externalWebview 逻辑对齐，并新增 pages/webview/portalH5Webview.vue 全屏承载 web-view。
 

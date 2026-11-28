@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:02:41+08:00
+verdict_note: 无锡市区小程序嵌入H5 含 [小区周边/QQMap]/wx.miniProgram.getEnv/return[]/onShow，markers 处理属实
+---
 # 小区周边地图链路静默返回与markers累加
 H5嵌入小程序时小区周边地图无数据，需避免失败路径静默return[]且onShow重拉须重置markers防重复点。
 

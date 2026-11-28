@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:28:32+08:00
+verdict_note: dataId/operlog/ruoyi 命中园区公共收益/zhi2-web-admin，dataId 路由兜底属实
+---
 # 操作日志 dataId 误用路由段
 园区公共收益项目列表删除等操作日志误把路由段（unit、building、add）当 dataId，致关联单据跳转必然失败。
 

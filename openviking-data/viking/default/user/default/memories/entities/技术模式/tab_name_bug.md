@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:48:35+08:00
+verdict_note: 产品2.0 命中 all、zs-button.vue、-name，与 el-tabs 空 name 导致 orderStatus=0 修复一致。
+---
 # el-tabs 空字符串 name 导致 orderStatus=0
 产品2.0 的 el-tabs 把「全部」Tab 的 `:name` 设为空字符串，点击后把 `queryParams.orderStatus` 写成索引 0 而非「不限状态」，使接口误带 `orderStatus=0`。
 

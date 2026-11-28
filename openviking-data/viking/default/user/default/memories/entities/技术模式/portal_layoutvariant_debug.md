@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:18:46+08:00
+verdict_note: 门户 homeDataMixin.js/resolveHomeLayoutVariant 命中，代码一致
+---
 # 门户 homeDataMixin 调试 return 短路 layoutVariant
 `homeDataMixin.js` 的 `layoutVariant` 若在 `resolveHomeLayoutVariant(...)` 之前存在 `return 'developer'` 等调试早退，会永久短路布局变体解析。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:19:48+08:00
+verdict_note: 苏住房C szffluzm 构建产物 pages_transaction-houseLoanGuide-index.js 含 fddydetail，webViewNav+H5 导引属实。
+---
 # 苏住房C政策导引类详情走webViewNav+H5
 苏住房C小程序政策/导引类详情一律走 webViewNav + H5，本地 pages.json 没有对应页面，遇 navigateTo page not found 先确认是否注册。
 

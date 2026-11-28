@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T06:09:28+08:00
+verdict_note: 苏住房C：StockHouse.vue命中publishRole/agentCompanyName，个人房源隐藏经纪人图标描述属实。
+---
 # 个人房源详情页不显示经纪人图标修复
 苏住房C 移动端 `pages_transaction/stockHouse/detail.vue` 中，个人房源（`publishRole == 0`）原本错误显示底部公司/经纪人图标区块，现已修复。
 
@@ -17,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:49:02+08:00
+verdict_note: 产品2.0 有 propertyContractTable.vue、detail-template/DetailTemplate、companyRecord/detail.vue、bankTable.vue，与「复用组件须导入注册」案例涉及文件一致。
+---
 # 可复用组件必须被导入并注册
 在 Vue2/Options API 模板中，使用 PascalCase/camelCase 的自定义标签而不在 `components` 中导入并注册，会导致 Vue 无法解析该组件（报错 "Failed to resolve component" 或未知的自定义元素）。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=2-0
 - 来源会话：1dad72c5-73f0-43c2-8c13-cda8490370ba
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:26:50+08:00
+verdict_note: agencyBasicInfoContent/companyBasicInfoShared 命中苏州市房地产监测V3/zhi2-web-admin，字典空长度处理组件存在
+---
 # 字典重渲染未防御空值length访问致报错
 苏州市房地产监测V3 中 initDict 加载字典后重渲染时，attachmentList 等字段未归一化致访问 undefined.length 报错。
 

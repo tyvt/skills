@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:18:11+08:00
+verdict_note: 太仓一网通办H5 ElectionCardList.vue 含 .card-list 布局（L2/L85）且无错误 card.css 引入，与修复一致。
+---
 # ElectionCardList错误引入详情页样式致卡片无样式堆叠
 在太仓一网通办H5中，ElectionCardList.vue 错误引入了详情页样式 @/views/decision/styles/card.css，该样式缺少 .card-list 布局类，导致卡片无样式堆叠。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=太仓一网通办H5
-
 
 <!-- MEMORY_FIELDS
 {

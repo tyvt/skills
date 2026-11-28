@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:26:29+08:00
+verdict_note: CONTRACT_PAYMENT_NOTE、DEPOSIT_PAYMENT_NOTE、TransactionDetailTable、deposit/notice 均命中。
+---
 # 合同缴款详情标题样式修复
 苏州市房地产监测V3 中合同缴款详情页移除多余 Tab 小标题，统一使用 Headline 区块标题。
 

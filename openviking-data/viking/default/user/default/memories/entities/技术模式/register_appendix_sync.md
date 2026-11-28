@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:32:14+08:00
+verdict_note: V3 实见 030100(12处)、companyRecordId(155处)、Step3Appendix(6处)，要件同步链路相关代码在，一致。
+---
 # 注册单要件未同步备案致 030100 包缺文件
 苏州市房地产监测V3 中，注册单要件审批后未同步至备案 companyRecordId，导致备案侧 busCode=030100 要件包无文件、90s 轮询失败。
 

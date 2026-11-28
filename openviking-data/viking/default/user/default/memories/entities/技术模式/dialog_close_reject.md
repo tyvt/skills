@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:23:07+08:00
+verdict_note: OpeningBuildingDialog.vue submitForm 中 close() 仅在 res.code==200 分支(533/534)且无 catch/finally，与描述一致。
+---
 # 弹窗提交 close 仅在 then 内导致关不掉
 审查弹窗「点确定后关不掉」时，发现 close() 写在 request().then(res=>res.code==200) 分支里，接口 reject 会静默导致弹窗无法关闭。
 ## 问题根因

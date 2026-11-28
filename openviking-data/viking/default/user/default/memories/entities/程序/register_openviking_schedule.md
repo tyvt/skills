@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:11:45+08:00
+verdict_note: 核心脚本 register_openviking_schedule.ps1 在 skills 仓库不存在；OpenViking-Memory-Snapshot 仅见于记忆文档，提交 ab181bdf 无证据。
+---
 # register_openviking_schedule
 OpenViking 计划任务注册 PowerShell 脚本。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:19:09+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/src/utils/tabBar.js 命中 import menuStore（静态导入），动态导入报错修复属实。
+---
 # tabBar.js动态导入报错修复
 苏住房C(zhi2-mobile-shimin)微信小程序因tabBar.js动态import menuStore导致Cannot read property 'loadMenu' of undefined，已改回静态导入。
 

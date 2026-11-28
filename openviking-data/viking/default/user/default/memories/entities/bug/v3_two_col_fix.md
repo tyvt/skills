@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-28T15:49:26+08:00
+verdict_note: detail-template.vue-680 实存 normalizeDetailSpan，且 getItemStyle 使用 flex 分配，全局修复描述属实。
 ---
 # 详情页两列不等分全局修复
 苏州市房地产监测V3 中开发企业入网确认和从业人员管理详情页「封闭设施」两列不等分，已在 detail-template.vue 全局修复。

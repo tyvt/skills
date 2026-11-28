@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:42:06+08:00
+verdict_note: 记忆所属项目i-H5在D-/repository无对应目录；i淮安H5/iHome小程序vite.config的sourcemap为单一VITE_SHOW_SOURCEMAP条件，无法证实i-H5重复定义修复，证据不足。
+---
 # vite.config.ts 中 build.sourcemap 重复定义触发警告
 vite.config.ts 中 build.sourcemap 重复定义会触发 Duplicate key 警告，需合并为单一条件配置。
 

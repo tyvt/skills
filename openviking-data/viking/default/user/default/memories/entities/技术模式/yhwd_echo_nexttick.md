@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:55:19+08:00
+verdict_note: 苏州市房地产监测V3 YhwdDialog.vue-213 存在 detailApiFull，与动态API回显修复一致
+---
 # 承办银行网点回显规范动态API与nextTick
 苏州市房地产监测V3 中承办银行网点弹窗未动态调详情接口且 onOpen 时序不当致回显失败，改用动态 API 与 nextTick 规避。
 

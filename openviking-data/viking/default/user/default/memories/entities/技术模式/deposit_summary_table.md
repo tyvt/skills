@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:19:43+08:00
+verdict_note: 园区物管2.0 命中 bottom-summary-variant、ScopeSelectDialog、PaymentDetailTable，与单位代缴复用清册逻辑描述一致
+---
 # 单位代缴主子表复用个人缴存清册汇总逻辑
 园区物管2.0 中个人缴存与单位代缴共用 ScopeSelectDialog 并复用清册汇总逻辑。
 

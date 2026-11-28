@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T21:42:41+08:00
+verdict_note: 苏住房G building/project 目录与 listMixins.js/table.js 均在源码命中，bizState 勾选限制修复上下文属实。
+---
 # 楼盘项目表格勾选状态限制修复（苏住房G）
 苏住房G 项目楼盘管理（building/project）修复已备案项目无法勾选导致「设置对外权限」「导出小区房屋」按钮置灰的问题。
 
@@ -17,7 +21,6 @@
 
 ## 验证与归属
 - 所属项目：苏住房G；来源会话：e972de96-ea86-4046-8a3e-d5e86948f61f；验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

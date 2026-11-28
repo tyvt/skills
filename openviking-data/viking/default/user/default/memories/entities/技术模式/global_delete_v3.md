@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:51:36+08:00
+verdict_note: mixins/table.js-335 deleteRequest(ids) 直接 this.$post(url,ids)，无 deleteType 包装，全局删除对齐属实。
+---
 # 全局删除接口V3对齐
 苏州市房地产监测V3 完成全局删除接口排查与修复，统一为直接传 ID 数组、不带键名（走 mixin 默认逻辑）。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:43:59+08:00
+verdict_note: V3 源码命中 resolveCompanyRecordChangeFlowBusCode(companyRecordChangeRoute.js) 与 resolvePersonnelChangeBusCode(personnelRecord.js)，路由解析修复属实。
+---
 # Enterprise Detail Page Hardcoded busCode Caused Change Exception
 In 苏州市房地产监测V3 project, enterprise model detail page hardcoded busCode caused process exception; fix uses route resolution helpers.
 

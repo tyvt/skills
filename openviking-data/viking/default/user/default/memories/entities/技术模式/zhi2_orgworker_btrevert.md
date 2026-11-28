@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:18:06+08:00
+verdict_note: 园区公共收益 ownerCommitteeWorker/detail.vue 仍大量使用 committeeVersionId（form/rowKey/goToOrganizationDetail），与回退移除 committeeVersionId 矛盾。
+---
 # 组织工作人员详情回退BusinessType跳转改动
 园区公共收益项目因「组织名称」出现可点击小手图标等问题，回退了 ownerCommitteeWorker 详情中与 BusinessType / 组织跳转相关的改动，保留字典展示修复。
 

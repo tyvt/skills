@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:15:36+08:00
+verdict_note: zs-remote-select/index.vue 实存，含 pageSize/15s 超时，远程选择组件属实
+---
 # zs-remote-select 远程选择组件
 苏住房G 项目新增 zs-remote-select 组件，支持远程搜索与下拉触底加载。
 

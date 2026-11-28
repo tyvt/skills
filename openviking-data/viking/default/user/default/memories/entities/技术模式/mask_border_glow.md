@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:25:28+08:00
+verdict_note: 门户 UnifiedLogin.vue 含 mask 镂空边框光带（-webkit-mask content-box + 渐变角）；@property --border-angle 未找到，核心机制属实。
+---
 # 遮罩镂空边框实现搜索框光带环绕
 搜索框光带改用 CSS mask 镂空边框渲染 3px 边框环，配合 @property --border-angle 旋转实现光带沿外轮廓环绕。
 

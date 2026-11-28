@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:50:00+08:00
+verdict_note: resolveStaticUrl(23)/icon-repair(12)命中真实代码，苏住房C H5内联样式走resolveStaticUrl方案存在，描述一致。
+---
 # 苏服办H5内联样式相对路径图片不显示
 苏住房C市民端H5部署到苏服办后，内联 :style 写的相对路径背景图整块不显示，根因是内联样式绕过 Vite 构建且 H5 base 为 './'。
 

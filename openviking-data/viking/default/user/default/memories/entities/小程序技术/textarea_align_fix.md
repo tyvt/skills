@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:24:10+08:00
+verdict_note: addAlone.vue、uni-forms-item、signInfo.vue、ZsTextarea 均命中。
+---
 # 全局 align-items:center 致 textarea 被下方区块遮挡
 苏住房C 业主端加装电梯申请页「申请说明」textarea 因全局 .uni-forms-item align-items:center 不撑高，被下方区块盖住无法输入。
 

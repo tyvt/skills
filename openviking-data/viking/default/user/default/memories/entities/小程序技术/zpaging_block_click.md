@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:18:56+08:00
+verdict_note: newHouseCertification/index.vue 实含 z-paging/#top/goApply，修复属实
+---
 # z-paging默认fixed铺满遮挡外部按钮
 苏住房C（uni-app小程序zhi2-mobile-shimin）「我的-一手房交易」列表页顶部Banner与「去申请」按钮写在z-paging标签外导致点击无反应。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

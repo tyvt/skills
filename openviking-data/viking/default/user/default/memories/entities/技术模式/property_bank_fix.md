@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:48:11+08:00
+verdict_note: propertyAccount/detail.vue命中isPubRegulatoryAccount-1、treeParams、isStart-'1'；computed名现为pubRegulatoryAccountParams略有出入，核心属实。
+---
 # 物业账户开户银行弹窗 isPubRegulatoryAccount 修复（苏住房G）
 苏住房G 项目中物业账户详情页开户银行弹窗新增监管账户查询参数已修复。
 

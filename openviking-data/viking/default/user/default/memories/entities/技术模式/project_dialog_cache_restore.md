@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:39:17+08:00
+verdict_note: 园区物管2.0 bProjectDialog.vue-244/252 tryRestoreFromCache 命中，缓存恢复修复可证
+---
 # 全局项目选择对话框的缓存恢复
 在 layout/home 层，项目选择对话框使用 localStorage + 权限验证来实现稳定恢复，刷新后无需重新打开。
 

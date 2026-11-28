@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:50:15+08:00
+verdict_note: 惠山二期H5 源码 App.vue 命中 lingxi、home.js 命中 skipHouseAuth，灵犀免房屋认证登出逻辑属实。
+---
 # 关闭外部登录时跳过灵锡房屋授权检查
 惠山二期H5在 VITE_APP_OUT_LOGIN=false 时一律跳过灵锡房屋授权检查，避免测试环境误弹授权提示。
 

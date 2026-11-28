@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:17:28+08:00
+verdict_note: 昆山市民 operationBtn.vue 未见 immediate-true watch，examineDetail.vue 仅命中通用 dataId，关键修复点无法证实
+---
 # 审核详情页刷新丢dataId致节点key空
 昆山市民审核详情页刷新后节点key为空的bug根因与修复记录。
 

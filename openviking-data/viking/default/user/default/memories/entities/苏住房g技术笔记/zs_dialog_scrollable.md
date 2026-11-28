@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:21:42+08:00
+verdict_note: 苏住房G zs-dialog.vue 命中 zs-dialog--scrollable、neutralizeInnerScrollContainers 与 .form-box，分支滚动链根因属实。
+---
 # [苏房] zs-dialog 新增 scrollable 模式致内容溢出不能滚动
 suzhufang 分支弹窗内容超出高度却无滚动条且滚不动，内容被裁掉，同页面在 develop/v2.6.2 正常。
 

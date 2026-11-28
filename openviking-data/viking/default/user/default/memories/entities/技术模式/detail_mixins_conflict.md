@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:18:17+08:00
+verdict_note: 苏州市房地产监测V3 detailCallback/DetailTemplate/detailMixins/regionOptions 在，冲突写 form 修复属实。
+---
 # detailMixins 使用不当导致冲突并覆写 form
 在 Suzhou Real Estate Monitoring V3 项目中，`detailMixins` 引入了来自 area mixin 的 computed `regionOptions`，与 CompanyCancelDetail 的 data 以及 CompanyBasicInfoForm 的 prop 发生冲突；CompanyBasicInfoForm 在 view 模式下使用了 detailMixins，覆写了 form 的 prop。
 
@@ -18,7 +23,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：9aaca310-0d97-443b-83c2-2382ce1e8d98
-
 
 <!-- MEMORY_FIELDS
 {

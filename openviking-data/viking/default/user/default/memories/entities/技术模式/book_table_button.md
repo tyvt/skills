@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:23:13+08:00
+verdict_note: bookDetailTable.vue 命中 button.label，冗余模板修复所在文件存在
+---
 # bookDetailTable模板外置button.label致报错
 bookDetailTable.vue 的 v-for 外误粘 {{button.label}} 片段，button 未定义引发报错。
 

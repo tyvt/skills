@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:18:57+08:00
+verdict_note: 泰兴小程序 result.vue 命中 static/images/payment，支付图标跨分包资源方案存在
+---
 # 分包静态资源跨包访问限制
 泰兴小程序分包间不可跨包访问静态资源，须将静态资源置于引用方分包或主包目录内，否则图标加载失败。
 ## 问题根因

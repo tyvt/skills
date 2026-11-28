@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-02fa7e83-7436-4d75-ad53-ed4b6514c722/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-28T06:37:56.060801+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/禅道任务/禅道2981泰兴g首页迁移.md",
+                "memory_type": "entities",
+                "before": "# 禅道2981泰兴G首页迁移\nThis is a ZenTao task to migrate the Taixing G homepage by referencing the 惠山二期G project, handled through a multi-hop handoff chain on 2026-11-28.\n\n## 目标与验收\n- 原始目标：禅道2981「参考惠山二期G项目迁移首页功能」。\n- 验收口径：完整移植 v2 首页 + 三端分流（C端→index-v2 新版、B端→现有 index.vue 苏住房版、财务 cwzxt→旧版 index-bak）。\n- 苏住房专属面板即使无后端数据也保留，空数据可接受。\n\n## 链条与边界\n- chain_id=禅道2981泰兴G首页迁移; maxHops=10; hop5 reached the 158k cost threshold and handed off to hop6, so the current hop is 6.\n- Handoff doc `HANDOFF-CHAIN-禅道2981泰兴G首页迁移-hop6-20261128-1433.md` (9 sections, chain meta hop=5); hop6 scheduled as `schedule-bb5d5e9d-2cdc-4a01-b519-fcf68d765d10` for 2026-11-28 14:33:47 (new_once).\n- Section 4 still lists 6 unfinished items at handoff, so continuation does not terminate.\n- Confirmed root cause: the guard in `src/router/index.js:164` injects dynamic routes only when roles are empty; with roles pre-set it skips `addRoute`, leaving `/index` at matched=0 and the page blank. Manual `dispatch('GenerateRoutes')` returned 24 routes and rendered the page; hop3's sign.js/404 hypothesis is disproved, so do not modify `sign.js`.\n- sign.js 路径为 `D:/repository/泰兴G/dist/assets/js/sign.js`。\n- build 由 hop1 通过（dist 13:17:56），文档第60行明确禁止重做 build；其余不重跑项包括禅道详情、计划审批、文件复制、dist shim、nginx/部署注册/连通性、privacy_upsert、验证码 OCR、AES key 试错。",
+                "after": "# 禅道2981泰兴G首页迁移\n禅道任务：参考惠山二期G项目迁移泰兴G首页，2026-11-28 通过多跳交接链推进。\n\n## 目标与验收\n- 原始目标：禅道2981「参考惠山二期G项目迁移首页功能」。\n- 验收口径：完整移植 v2 首页 + 三端分流（C端→index-v2 新版、B端→现有 index.vue 苏住房版、财务 cwzxt→旧版 index-bak）。\n- 苏住房专属面板即使无后端数据也保留，空数据可接受。\n\n## 链条与交接\n- chain_id=禅道2981泰兴G首页迁移；maxHops=10。\n- hop5 触及 158k 成本阈值交接 hop6；hop6 于 2026-11-28 完成只读核验后交接 hop7，当前跳为 7。\n- hop6 交接文档 `D:/plan/泰兴G/HANDOFF-CHAIN-禅道2981泰兴G首页迁移-hop7-20261128-1435.md`；hop7 排程 `schedule-2b623ab1`，2026-11-28 14:36:38 触发（target=new_once）。\n- 历史交接：hop6 文档 `HANDOFF-CHAIN-禅道2981泰兴G首页迁移-hop6-20261128-1433.md`（9 节，chain meta hop=5），hop6 排程 `schedule-bb5d5e9d-2cdc-4a01-b519-fcf68d765d10`，2026-11-28 14:33:47（new_once）。\n- 文档第5节 hop=5 为「产出跳」编号、第9节指「续接 hop6」，与「第6跳」提醒一致，无实质冲突；第4节 6 项未完成且 hop6<10，故续接不终止。\n\n## 根因与证据\n- 根因：`src/router/index.js:164` 守卫 `if (store.getters.roles.length === 0)` 门控整个 GetInfo+GenerateRoutes+addRoute 块；roles 预载时走 else 分支 `next()` 跳过注入，导致 `/index` matched=0、页面空白。\n- 证据：手动 `dispatch('GenerateRoutes')` 返回 24 条路由并正常渲染（bodyLen=742）。\n- hop3 的 sign.js/404 假设已被否定，勿修改 `sign.js`；其路径为 `D:/repository/泰兴G/dist/assets/js/sign.js`。\n- build 由 hop1 通过（dist 13:17:56），文档第60行禁止重做 build；其余不重跑项：禅道详情、计划审批、文件复制、dist shim、nginx/部署注册/连通性、privacy_upsert、验证码 OCR、AES key 试错。\n\n## hop6 核验与待办\n- hop6 仅做只读核验，未改任何源码、未跑 build、未提交、未回写禅道。\n- 已核验守卫 `src/router/index.js:164`、permission `addRoutes` state（:13/19-20/47）、build 命令（`package.json:12`）。\n- 待办移交 hop7：改守卫注入条件（幂等判 addRoutes.length，须先出计划送审+人工确认）、C/B/财务三端验证截图、前端验证门、提交推送、禅道2981附图回写、产物清理。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

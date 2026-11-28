@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:48:42+08:00
+verdict_note: 园区V0 EstateManagement-Park/.../dialog.js-403/612 含 handleChooseVote，chooseList/clearSelection 同在，单选清空旧ID修复属实。
+---
 # 园区物管V0 意见维护单选切换残留旧选项ID
 园区物管V0 业主投票意见维护弹窗在单选场景下切换选项时未清空旧选项 ID，已修复。
 

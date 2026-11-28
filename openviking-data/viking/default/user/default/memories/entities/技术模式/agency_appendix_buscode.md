@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:26:17+08:00
+verdict_note: resolveAgencyBasicInfoAppendixBusCode 函数命中，busCode 统一逻辑可核。
+---
 # 基本信息附件按机构类型取 busCode 定 busId
 `companyRecord.js` 新增 `resolveAgencyBasicInfoAppendixBusCode()` 按机构类型返回 `jjjgxx` 或 `zljgxx` 作为附件 busCode。
 

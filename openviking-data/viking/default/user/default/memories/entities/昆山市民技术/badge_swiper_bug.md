@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:15:26+08:00
+verdict_note: 昆山市民全仓无 item-icon-wrap/uni-badge/swiper 裁切修复标识，无法证明
+---
 # 首页 uni-badge 角标被 swiper overflow 裁切
 昆山市民首页与个人中心菜单 uni-badge 因父级 overflow:hidden 被裁切，需调整包裹与容器样式。
 

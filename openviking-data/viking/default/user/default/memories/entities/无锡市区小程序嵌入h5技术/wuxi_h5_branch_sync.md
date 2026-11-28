@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:34:31+08:00
+verdict_note: 无锡子模块 store/app.js 已无 hasDict/setDict/dictList，ZsDict.vue 走 getDict 直请求，字典缓存移除属实。
+---
 # 无锡H5主仓与子模块成对同步
 无锡市区小程序嵌入 H5 采用 superproject + 子模块 zhi2-mobile-admin-h5-c-unlimited 结构，功能改动需主仓与子模块成对同步并提交打 tag。
 
@@ -29,7 +34,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=无锡市区小程序嵌入H5
-
 
 <!-- MEMORY_FIELDS
 {

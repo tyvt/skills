@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:57:36+08:00
+verdict_note: 命中 CompanyBasicInfoDetail.vue 与 LicenseAppendix 组件，复用开发企业模板、附件改 LicenseAppendix 的描述有代码佐证。
+---
 # 开发企业详情页复用模板移除经纪机构逻辑
 苏州市房地产监测V3 中 CompanyBasicInfoDetail.vue 改为复用开发企业模板并移除经纪机构逻辑。
 

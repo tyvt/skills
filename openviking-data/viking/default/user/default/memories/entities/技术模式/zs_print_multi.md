@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:15:10+08:00
+verdict_note: 苏住房G 仓 ZsPrint/pubRegulatoryAccount/OperationBtnGroup/pubVoucherTemplate 命中；多模板打印修复描述属实。
+---
 # ZsPrint 多模板打印只出一份 PDF 修复
 开户申请详情页多选模板打印只出第一份 PDF，通过统一 await、预开窗口、存 printConfigId 解决。
 

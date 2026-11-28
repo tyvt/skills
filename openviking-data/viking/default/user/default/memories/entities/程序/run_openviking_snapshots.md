@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:21:27+08:00
+verdict_note: skills README 与脚本证实 run-openviking-snapshots.ps1 每日03-00调 snapshot-openviking-data.mjs，包装脚本属实。
+---
 # run_openviking_snapshots
 OpenViking 双快照包装 PowerShell 脚本，用于计划任务每日执行。
 

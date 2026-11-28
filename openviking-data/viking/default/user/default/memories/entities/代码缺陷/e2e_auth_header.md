@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:14:42+08:00
+verdict_note: auth-helpers.js 存在 buildApiRequestHeaders(page)，从 sessionStorage 读 Admin-Token 拼 Bearer 头（苏州V3/门户 e2e 实测命中），技术事实属实；项目标注写产品2.0略有出入。
+---
 # E2E page.request 须显式补 Authorization
 产品2.0 的 Playwright 用例用 page.request 直连业务接口时不会自动带 sessionStorage 的 Token，须显式注入 Authorization 头。
 

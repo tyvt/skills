@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:14:59+08:00
+verdict_note: 泰兴小程序全仓无 parseRemark、facility_recommend，核心安全解析函数缺失，无法证明
+---
 # 字典remark未校验致JSON.parse崩溃
 泰兴小程序 src/pages_facility/index.vue 的 initDict 直接 JSON.parse(el.remark) 因 facility_recommend 字典部分 remark 非合法 JSON 而抛错中断 map。
 ## 问题根因

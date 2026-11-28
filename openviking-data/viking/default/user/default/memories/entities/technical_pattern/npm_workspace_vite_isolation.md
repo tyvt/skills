@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:48:01+08:00
+verdict_note: 苏住房防汛C端/scripts/install-deps.mjs-50/55 含 --workspaces=false，README 说明 legacy-peer-deps 与独立 node_modules，属实。
+---
 # npm workspace vite 版本隔离
 npm workspaces 会把子包 vitest 提升到根 node_modules，导致其 peer 的 vite 解析到根项目不兼容版本而崩溃。
 

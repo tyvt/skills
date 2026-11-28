@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:44:08+08:00
+verdict_note: 苏住房C无.type-bg/380rpx包裹盒，PageBg.vue不存在，pages_owner/house/TypeChoose.vue仅7行转引子组件，修复标记缺失
+---
 # PageBg背景图变全屏需固定高度包裹盒
 苏住房C 小程序中 PageBg 组件因绝对定位铺满 flex:1 容器导致背景图变成全屏，需用固定高度包裹盒约束。
 

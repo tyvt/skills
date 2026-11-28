@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:11:00+08:00
+verdict_note: 门户：index-new.vue/index.scss命中$design-card-body-padding-top，卡片体顶部间距修复属实。
+---
 # 门户首页卡片体顶部间距修复
 门户首页除业务中心外，常用功能 / 公示公告等 .card-body 因负 margin-top 与 overflow:hidden 被裁切，已修复。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

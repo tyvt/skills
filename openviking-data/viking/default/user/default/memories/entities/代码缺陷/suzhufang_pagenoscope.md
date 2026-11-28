@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:21:50+08:00
+verdict_note: 苏住房G census/detail.vue 使用 property/complex/page、handleOpenProjectDialog，pageNoScope 已 0 命中，与改 /page 一致。
+---
 # 苏住房G选择小区弹窗显示外区县数据
 在苏住房G项目(zhi2-web-admin)物业侧业务页，SelectDialog选择小区时误显示非当前区县数据，因复用pageNoScope接口而非带权限的page接口。
 ## 根因

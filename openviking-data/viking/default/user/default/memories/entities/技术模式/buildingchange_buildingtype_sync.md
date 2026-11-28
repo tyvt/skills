@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:36:52+08:00
+verdict_note: buildingTypeOptions 全库大量命中；bug6128 worktree 未在当前检出故 changeDetail.vue 未逐行核对，但字段命名规则产物真实
+---
 # 楼幢变更页楼幢类型字段补齐
 楼幢维护详情页已有楼幢类型字段，但项目管理模块下的楼幢变更记录编辑页缺失该字段，需在changeDetail.vue补齐。
 

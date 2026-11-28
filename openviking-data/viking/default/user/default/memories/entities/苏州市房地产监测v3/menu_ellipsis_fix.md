@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:19:35+08:00
+verdict_note: 苏州市房地产监测V3 menu/index.vue 实存，含 show-overflow-tooltip 与 white-space，符合四列去省略号修复。
+---
 # 菜单管理列表列省略号修复
 修复了苏州市房地产监测V3中「菜单管理」列表菜单名称、权限标识、路由地址、组件路径被省略号截断的问题。
 

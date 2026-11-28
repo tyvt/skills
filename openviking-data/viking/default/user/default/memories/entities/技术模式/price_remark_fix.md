@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:16:32+08:00
+verdict_note: 监测V3 命中 FORM_COL_FULL、zs-form-col--full，与记忆备注整行修复一致。
+---
 # 价格备案备注整行宽度修复
 苏州市房地产监测V3 价格备案→基本信息「备注」栏已修复为横向铺满整行。
 

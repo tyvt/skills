@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:18:34+08:00
+verdict_note: zs-select-dialog.vue 有 mergedDialogListeners(301)且 v-on 绑定，dialogAsyncLoad.js 导出 beginDialogAsyncLoad，监听合并属实。
+---
 # 弹窗打开事件监听修复与异步加载
 苏州市房地产监测V3 修复 zs-select-dialog 打开事件覆盖父级监听问题，并新增弹窗异步加载工具。
 

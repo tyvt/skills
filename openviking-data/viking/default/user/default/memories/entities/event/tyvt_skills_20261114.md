@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:19:55+08:00
+verdict_note: skills git cat-file 确认提交 21766e33、4e25406e 均存在，README 提及 dsh-explore/agent-cost-hygiene，与工作记录一致
+---
 # tyvt_skills 2026-11-14 工作记录
 tyvt_skills 仓库在 2026-11-14 的修复实施与工具裁剪事件。
 

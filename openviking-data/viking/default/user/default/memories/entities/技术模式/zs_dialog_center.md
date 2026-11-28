@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:44:45+08:00
+verdict_note: src/directives/dialog/drag.js存在，zs-dialog.vue命中scale3d与v-dialogDrag，flex居中修复属实。
+---
 # zs-dialog弹窗不居中因transform覆盖
 zs-dialog 打开动画 transform 覆盖 translateX(-50%) 且拖拽指令固定 top 致不居中，已修复为 flex 居中。
 

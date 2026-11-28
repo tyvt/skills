@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:43:55+08:00
+verdict_note: 苏住房C authentication.vue、TitleCard.vue、addTypeChoose.vue 精确命中，认证页宽度修复描述与文件一致。
+---
 # 认证页宽度与选择框修复
 苏住房C小程序认证页因flex居中导致卡片未铺满、选择圆圈塌陷不可见，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:16:41+08:00
+verdict_note: 产品2.0 银行详情迁移页 detailMixins/businessName/primaryKey 在，描述属实。
+---
 # 详情页迁移新版框架operation-btn-group传主键字段名
 产品2.0的zhi2-web-admin中，supervision/bank下cbyh/jgwd/wtjgxy三个旧detail.vue迁到新版详情框架，operation-btn-group的primaryKey传字段名而非值。
 

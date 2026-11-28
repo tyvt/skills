@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:56:47+08:00
+verdict_note: ZsDatePicker.vue 实存 uni-datetime-picker，日期空白修复组件与描述一致。
+---
 # uni-datetime-picker 导致日期下方出现空白
 在 B-end 物业管理移动端应用中，uni-datetime-picker 曾在 record/add.vue 的日期选择器下方导致空白；通过扩展 ZsDatePicker 并移除修正样式修复。
 

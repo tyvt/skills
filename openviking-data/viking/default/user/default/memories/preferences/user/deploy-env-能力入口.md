@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:11:51+08:00
+verdict_note: query_env.py 存在，port_base/backend_gateway/secret_ref 在 deploy-env 源码命中，与现行 AGENTS.md 一致。
+---
 - 多环境本地部署：一份 dist 按访问端口切接口目标（同源、前端零环境感知），项目×环境二维，每项目独占端口段；切换环境＝换端口，零代码改动、零 nginx 重启
 - 遇到本地端口规划、后端接口代理到不同环境（本地 local/开发 dev/测试 test/客户测试 uat/生产 prod）时，直接查 deploy-env skill，不要凭空猜端口与网关
 - 查询入口：`skill("deploy-env")` 加载后用 `C:\Program Files\Python310\python.exe D:\repository\skills\deploy-env\query_env.py <project> <env>`（调用前先设 `$env:PYTHONIOENCODING='utf-8'`），返回 port/frontend_url/backend_gateway/login_user/secret_ref

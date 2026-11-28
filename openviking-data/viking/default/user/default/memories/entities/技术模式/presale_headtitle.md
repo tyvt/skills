@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:17:55+08:00
+verdict_note: 苏州市房地产监测V3 有 HeadTitle 组件文档及 CashsaleDetail/PermitInfoPanel 引用，与 HeadTitle 集成描述一致
+---
 # presale_headtitle
 预售详情页集成了 `HeadTitle`，统一了样式并去除了 苏州市房地产监测V3 项目中的重复内容。
 ## 变更
@@ -13,7 +18,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：36af5c21-311a-4501-8279-0576fa11d22e
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:19:01+08:00
+verdict_note: fundPanorama.js 含 fundApplyTrend/leaseApplyTrend，dataHelpers.js 含 contractAmount，映射属实
+---
 # fundApplyTrend 响应格式兼容
 园区物管2.0 资金全景中 fundApplyTrend 接口响应格式与 leaseApplyTrend 一致，代码已原生支持。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

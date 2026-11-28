@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:49:33+08:00
+verdict_note: styles/index.scss含detail-block-gap/developer-basic-info-form/agency-basic-info-form，间距修复属实
+---
 # 详情表单 Collapse 区块间距缺失修复
 苏州市房地产监测V3 修复 DeveloperBasicInfoForm/AgencyBasicInfoForm 内多个 Headline 之间缺少垂直间距的问题。
 

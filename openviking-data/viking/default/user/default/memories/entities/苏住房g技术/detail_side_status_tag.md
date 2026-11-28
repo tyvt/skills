@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:20:42+08:00
+verdict_note: 苏住房G pubAllotNotice/detail.vue 确认 approvalDeptName，detail-template.vue 有 underline 变体；旁挂状态标签描述有对应代码。
+---
 # 详情态旁挂状态标签模式
 苏住房G 资金拨付详情页给字段值右侧旁挂状态标签，复用下划线变体而非改 labelAbove。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:15:11+08:00
+verdict_note: zs-dialog.vue 实含 dialogDragEnabled/v-dialogDrag/--zs-dialog-select-wrapper-padding，属实
+---
 # select-dialog 关闭拖拽并统一留白防冲突
 在苏州市房地产监测V3中，select-dialog 与 drag.js 绝对定位冲突，已通过关闭拖拽并统一留白解决。
 

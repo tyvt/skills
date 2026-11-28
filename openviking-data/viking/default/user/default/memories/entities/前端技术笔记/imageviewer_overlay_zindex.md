@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:09:15+08:00
+verdict_note: 园区公共收益：ImageViewer/index.vue精确命中raiseAboveOverlay，attachmentDraw z-index-3000遮挡根因属实。
+---
 # ImageViewer 预览被附件抽屉遮挡修复
 园区公共收益项目公共设施设备维护详情等页面，从"附件信息"抽屉打开的图片预览被抽屉盖住的根因与修复。
 

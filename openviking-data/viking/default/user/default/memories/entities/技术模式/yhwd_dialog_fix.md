@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:22:22+08:00
+verdict_note: mixins/form.js 的 detailApiFull 与 cbyh/components/YhwdDialog.vue 的 normalizeFormValues 均存在，弹窗修复属实。
+---
 # 承办银行网点详情回显修复
 苏州市房地产监测V3 的承办银行网点子表查看/编辑详情回显已修复，涉及 `YhwdDialog.vue` 与 `YhwdTable.vue`。
 

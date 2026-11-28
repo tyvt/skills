@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:16:31+08:00
+verdict_note: 苏住房C contracts.vue 的 deep 穿透修复，contracts 组件命中
+---
 # scoped 样式不穿透子组件根节点致间距失效
 苏住房C 移动端 `contracts.vue` 父页面 scoped 样式无法穿透 `base-card` 子组件根节点，已用 `:deep()` 修复。
 

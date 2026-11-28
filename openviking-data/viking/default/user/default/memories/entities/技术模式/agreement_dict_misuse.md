@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:59:27+08:00
+verdict_note: 苏住房G 存在 agreement_state；错误字典 mf_guarantee_agreement_state 已不存在，与修复一致
+---
 # 保证金协议详情页字典误用致显数字
 保证金协议详情页误用字典 `mf_guarantee_agreement_state` 致 dict-tag 回退显示原始值 `0`，需统一为 `agreement_state` 字典。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

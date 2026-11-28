@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:07:05+08:00
+verdict_note: 全仓无 ServiceSchemePanel.vue，innerList deep watch 双向监听修复无代码证据
+---
 # 服务方案页双向监听与表单嵌套致卡死
 苏州市房地产监测V3 中 `ServiceSchemePanel.vue` 双向监听与 `zs-form` 嵌套导致页面卡死异常。
 

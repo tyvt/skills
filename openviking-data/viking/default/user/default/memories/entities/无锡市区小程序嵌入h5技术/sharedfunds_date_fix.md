@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:54:18+08:00
+verdict_note: 无锡市区小程序嵌入H5 DetailsTab.vue 含"仅支持查询近3年数据"，uv-datetime-picker 实存，日期限制方案落地。
+---
 # 共有资金明细自定义日期选择优化
 共有资金明细页自定义时间选 3 年前会被静默校正，替换为 uv-datetime-picker 在滚轮层限制范围。
 

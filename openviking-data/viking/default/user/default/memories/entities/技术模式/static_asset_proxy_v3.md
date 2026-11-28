@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:16:30+08:00
+verdict_note: 苏州市房地产监测V3 存在 src/utils/resolveServerAssetUrl.js、vite.config.js、ImageGrid.vue 等，与静态代理路径规范化描述一致。
+---
 # 静态资源代理误拼 /v3.0 且网关无文件服务
 苏州市房地产监测V3 的 zhi2-web-admin 中静态资源误代理至含多余 /v3.0 路径且本地 8080 网关未配置文件服务，通过独立代理与路径规范化修复。
 

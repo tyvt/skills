@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:34:15+08:00
+verdict_note: 苏州V3 contract/chapters/suzhou2016/components/SzBlank.vue 中 s16-blank 36命中，修复落点可证
+---
 # 填空输入框撑大行盒致合同行距紧贴
 Suzhou 2016 presale contract pages had tight line spacing because SzBlank input boxes enlarged the line box.
 

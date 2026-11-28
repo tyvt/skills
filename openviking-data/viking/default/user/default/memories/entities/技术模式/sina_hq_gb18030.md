@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:52:50+08:00
+verdict_note: leek-fund/stockService.ts 在 D-/repository 不存在，hq.sinajs.cn/GB18030 仅见于记忆归档 json，无对应项目代码，判无效。
+---
 # 新浪行情接口编码与请求约定
 新浪行情接口 hq.sinajs.cn 需将股票代码中的点替换为 $，返回 GB18030 编码数据，前端须用 Axios 以 arraybuffer 接收并做 GB18030 解码。
 

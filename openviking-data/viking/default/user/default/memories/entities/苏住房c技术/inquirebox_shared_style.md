@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:10:02+08:00
+verdict_note: 苏住房C inquireBox.vue 实含 .reset-button/border-radius-8px/.btn-box-line/gap-10px，四页共用组件改一处属实
+---
 # 查询条重置/查询间距与圆角改共用组件一处
 苏住房C 四个交易查询页共用 inquireBox.vue，改组件一处即可同时覆盖所有页面按钮样式。
 

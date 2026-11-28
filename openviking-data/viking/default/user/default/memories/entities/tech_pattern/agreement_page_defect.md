@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:12:22+08:00
+verdict_note: 淮安存量房 agreement.js 含「资金监管协议」注释，bankConfirm/AgreementPrint 文件存在，属实
+---
 # Fund Supervision Agreement Page API Defect
 Known state of the fund supervision agreement detail main page, its API comments, and the same defect across bankC* variant pages in Huaian existing-housing zhi2-web-admin.
 

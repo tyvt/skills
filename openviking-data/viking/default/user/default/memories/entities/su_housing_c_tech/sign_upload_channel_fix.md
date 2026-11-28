@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:02:06+08:00
+verdict_note: 苏住房C 源码无 szffluzm-wjsc/isFileUpload/zs-authorization，gateway.js 不在该项目；上传通道修复无代码证据
+---
 # 签字提交上传未走苏服办通道分析
 苏住房C 小程序「参与决策 → 签字 → 提交」上传未走通用苏服办图片上传通道，根因在 `SignBoard.vue`。
 

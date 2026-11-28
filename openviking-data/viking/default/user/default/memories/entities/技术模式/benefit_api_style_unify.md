@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:40:42+08:00
+verdict_note: i淮安公版仓库内未命中 benefit.js 及对应接口改造标识符，无法证明4个接口格式统一。
+---
 # benefit.js 接口格式统一改造
 i淮安公版项目 zhi2-mobile-admin-h5-c-unlimited 的 benefit.js 中 4 个接口已统一为与其他接口一致的格式。
 

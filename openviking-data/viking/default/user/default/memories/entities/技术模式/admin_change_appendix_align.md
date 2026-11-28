@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:26:41+08:00
+verdict_note: AppendixPackageSection、listAppendixPackage、appendixOperable、companyAdmin 均命中。
+---
 # 管理员变更详情页附件展示对齐
 苏州市房地产监测V3 中将管理员变更详情页附件展示对齐为与预售申请相同的要件宫格样式。
 

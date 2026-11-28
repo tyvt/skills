@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:16:51+08:00
+verdict_note: 产品2.0 zs-select-dialog-func.vue 命中 Math.min(rowCount,pageSize) 与 doLayout，缩放滚动修复属实
+---
 # 选择弹窗表格125%缩放滚动修复
 产品2.0 的 zs-select-dialog 在浏览器 125% 缩放下，表格最后一条数据无法滚动到，根因为 tableTrCount 写死与 pageSize 不一致及行高测量偏差。
 

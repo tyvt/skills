@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:23:18+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/3（AgencyPersonnelList.vue、CancelDialog.vue、StatusAdjustDialog.vue），关键符号命中 11/12（zs-form-item、label-width、right、zs-textarea），代码现状与记忆描述一致。
+---
 # 从业人员注销弹窗改用公共组件
 苏州市房地产监测V3 修复从业人员列表注销弹窗留白大且不符场景的问题，新增专用 `CancelDialog.vue` 替代通用 `StatusAdjustDialog`。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:27:24+08:00
+verdict_note: 太仓G DecisionRangeTable.vue 命中 doLayout，与 fixed列/doLayout 修复一致。
+---
 # Tab切换动态插入fixed列致表体空白
 太仓G端选项表决详情切换 Tab 时动态渲染 fixed 操作列触发 Element UI 表格已知问题，表体不渲染但分页有总数。
 

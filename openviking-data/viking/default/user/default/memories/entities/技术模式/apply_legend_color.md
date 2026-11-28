@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:23:44+08:00
+verdict_note: 园区物管2.0 chartConstants.js-104 实见 applySvgRaw.replace(/fill="#[0-9A-Fa-f]{3,8}"/i,...) 只替换十六进制 fill，apply.svg 根节点 fill=none，与描述一致。
+---
 # 用款申请图例颜色与柱体不一致
 园区物管2.0 fundPanorama 用款申请图例颜色与柱体不一致。
 

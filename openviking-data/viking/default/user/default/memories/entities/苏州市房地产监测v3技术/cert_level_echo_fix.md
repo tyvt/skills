@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:51:19+08:00
+verdict_note: AgencyPersonnelCertificateTable.vue以prop=level配dict-url=company_certificate_level并getDicts，编辑表单绑level，回显修复属实
+---
 # 从业人员资格证书等级回显修复
 苏州市房地产监测V3 项目修复从业人员资格证书「证书等级」回显异常问题。
 

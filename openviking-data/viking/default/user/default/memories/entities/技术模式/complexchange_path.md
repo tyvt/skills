@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:51:24+08:00
+verdict_note: 产品2.0 多处 getRouterPathByFilePath('property/complexChange/...') 调用，与空白路由诊断一致
+---
 # complexChange 页面空白路由诊断
 项目 2-0 中 `/property/property/complexChange` 空白，真实路由 path 更可能是 `/property/complexChange/...`。
 ## 现象

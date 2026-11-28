@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:18:04+08:00
+verdict_note: dialogMixins/FjDialog/appendixConfig/ArchiveDetailDialog 在多仓命中；弹窗契约字段补齐规范属实。
+---
 # dialogMixins 弹窗契约字段补齐规范
 使用 dialogMixins 的弹窗必须声明 primaryKey、moduleName、businessName 三个字段，否则详情保存会打到旧的 V2 REST 接口。
 

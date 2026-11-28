@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:01:03+08:00
+verdict_note: 命中 ZsBottomPopup、uni-popup、zIndex-10000 全局覆盖，弹窗层级遮挡修复属实。
+---
 # 底部日期弹窗被tabbar遮挡修复
 泰兴小程序底部自定义日期弹窗因 uni-popup 无 z-index 属性致层级失效，被自定义 tabbar 遮挡，已修复并出包。
 ## 问题根因

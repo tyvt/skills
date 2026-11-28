@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:19:26+08:00
+verdict_note: zs-advanced-query.vue 中 -placeholder 依 field 置空、-disabled=!field、value 用空串，空值统一约定属实。
+---
 # B端选择框空值统一用空串
 B 端选择类字段的「未选」状态应统一用空字符串 '' 表示，避免 null/undefined 在不同序列化链上引发歧义。
 

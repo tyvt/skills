@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:16:20+08:00
+verdict_note: 产品2.0 spFeeBill/components/import.vue 命中 navigateBack、backUrl，与记忆返回修复一致。
+---
 # spfeebill_import_back_fix
 产品2.0 修复账单导入页点击「返回」后提示「页面未授权或不存在」的问题。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

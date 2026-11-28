@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:40:42+08:00
+verdict_note: 苏住房G 命中 resolveDistrictRegionCode(8)、areaCodeTree，区级 regionCode 兜底修复属实。
+---
 # regionBankAuth 区级节点 regionCode 修复
 苏住房G(zhi2-web-admin) `system/regionBankAuth` 页面已修复区级节点 `regionCode` 为空导致请求只带 `parentDeptId` 的问题。
 ## 问题原因

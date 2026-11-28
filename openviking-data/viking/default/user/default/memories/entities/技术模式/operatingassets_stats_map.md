@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:18:05+08:00
+verdict_note: 无 operatingAssets.vue，assetStatsMap 仅见于 mockApi.js，statsConfig/resolvedStatsConfig 均不存在
+---
 # operatingAssets 统计区仅用后端 assetStatsMap
 operatingAssets.vue 删除 statsConfig() 兜底，统计区仅使用后端返回 statistics.assetStatsMap，缺失时显示为空且不报错。
 ## 变更内容

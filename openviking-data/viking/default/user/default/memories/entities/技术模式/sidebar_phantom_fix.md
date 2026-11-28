@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:12:29+08:00
+verdict_note: flattenPhantomMenuParents 在 menuVisibility.js-193、normalizeSidebarRoutes 在 TagsView 命中，属实。
+---
 # 门户侧边栏幽灵父级菜单修复
 门户项目修复侧边栏在顶栏模式下残留「不存在的父级」节点、首页热门应用误提交整棵菜单、无标题父级显示空箭头、顶栏菜单被误关等问题。
 
@@ -21,7 +26,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

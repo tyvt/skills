@@ -1,20 +1,17 @@
-- Before writeback, confirm the apply script path: it is in the project scripts directory and the working directory is D:/repository/skills.
-- Before writeback, run a final privacy and sensitive-information scan on all candidate bodies; after completion, clean temporary validation scripts and keep only cache intermediates.
-- Judgment result fields use judgment only as valid/invalid, note truncated to 500 characters, and reread sha verification before writeback; any body change must update the sha or readback verification fails.
-- After audit writeback, run stats to obtain accurate coverage numbers; use the stats result for the coverage figure in the brief.
-- Long-running apply jobs may perform many sequential `ov write --wait` plus read-back calls and print only at the end, so silence is expected; monitor progress by checking the audit log (audit.jsonl) timestamp and counting this round's applied records instead of repeatedly issuing the same wait.
-- 批量回写时用脚本从 select.json 读取 uri/sha，结合逐条判定生成 result.json 后再执行 apply，避免手写几十条记录出错；长时 apply 可转入后台运行后再收集结果。
-- 当 apply 卡住超过十分钟无输出时，先窄读 apply 实现，判断是否有进度落盘、单次 ov 调用超时上限（120s）和逐条多调用的正常耗时，确认慢属正常后再继续等待，不盲目反复查后台状态。
-- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条列出 INVALID 项的编号、关键符号与不成立的证据，以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。
-- 回写时若记忆文件名含空格（如 `coluna esquerda com scroll limitado.md`），会导致 URI 漂移、back_status=null 而被 skip；此类条目本轮跳过即可，不强行修复，并在简报中如实说明 skipped 数量与原因。
+- 回写前确认 apply 脚本路径位于项目 scripts 目录，工作目录为 D:/repository/skills。
+- 回写前对所有候选正文做最终隐私与敏感信息扫描；完成后清理临时校验脚本，仅保留 cache 中间产物；审计中间文件统一放在 ~/.dsh/cache/memory-audit/，不写入项目目录。
+- 判定结果字段中 judgment 只用 valid/invalid，note 截断到 500 字符；回写前重读 sha 校验，正文任何改动都必须更新 sha，否则回读校验失败。
+- 回写全部完成后再运行 stats 获取准确覆盖率数字，简报中的覆盖率采用 stats 结果。
+- 应用判定前确认 result.json 已从正确工作目录重新生成；若错误目录下的兜底 apply 已启动，先终止并按正确路径重跑，避免写回旧结果。
+- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条依据（按编号标注 ✅valid/❌invalid，并给出项目/关键符号与命中或未命中证据；至少覆盖无效项的编号、关键符号与不成立的证据）、回写校验行（applied 数、verify=ok 全部通过情况、skipped 数及原因；无跳过则如实声明），以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "writeback_prechecks_reporting",
-  "source_extraction_id": "dab11d3dd721421585b22e1163f92da8",
+  "source_extraction_id": "5d5beebf78c24e34bcdd7b93a68d7afe",
   "peer_id": "github.com-tyvt-skills",
-  "version": 5,
+  "version": 21,
   "memory_type": "preferences"
 }
 -->

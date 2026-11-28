@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:36:13+08:00
+verdict_note: 门户 UnifiedLogin.vue 有 openPublicPdf/window.open PDF 处理注释与实现，命中 createObjectURL/UnifiedLogin，PDF 预览修复属实。
+---
 # Vite 开发环境用 window.open 打开 public 下 PDF 落到 index.html
 门户 UnifiedLogin 等 hash 路由页面里，直接 window.open 打开 public 下 PDF 在 Vite dev 常被当成 SPA 导航回 index.html。
 ## 问题现象

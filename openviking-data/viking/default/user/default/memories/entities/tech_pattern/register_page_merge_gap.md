@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T11:32:37+08:00
+verdict_note: 所述提交 6b96b326a 全库0命中，publicPage/index.vue 仅在淮安物管而非淮安存量房；分支未合并的瞬时状态无法用现状代码证明
+---
 # Register Query Page Branch Gap
 淮安存量房 当前分支未合并提交致用户注册查询页缺失的已知状态。
 

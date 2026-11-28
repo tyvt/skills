@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:25:27+08:00
+verdict_note: VoteRangeDialog/dialogForm 命中 zhi2-web-admin，业主投票录入住址字段展示修改对应组件存在
+---
 # 业主表决线下投票录入展示户室号
 在泰兴G项目业主自治模块共用弹窗 `VoteRangeDialog.vue` 中，线下投票录入增加只读「户室号」字段，修复原只展示幢号、单元名称缺失户室号问题。
 

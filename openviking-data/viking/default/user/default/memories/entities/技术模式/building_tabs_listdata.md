@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:18:05+08:00
+verdict_note: BuildingTableViewTabs.vue 含 listData 属性，列表视图分页契约属实。
+---
 # BuildingTableViewTabs列表视图分页缺失
 园区物管2.0 中多个「选择户室」弹窗用楼盘表组件列表视图时缺「共 N 条」分页，因消费方未传分页配置。
 

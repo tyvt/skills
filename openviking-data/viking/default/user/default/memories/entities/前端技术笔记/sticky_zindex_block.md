@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:13:56+08:00
+verdict_note: OperationBtnGroup z-index-1、TagsView、sticky 均在代码中，层叠上下文根因属实
+---
 # sticky 操作栏压住顶栏下拉根因
 Web 后台详情页 OperationBtnGroup（sticky 操作栏）设 z-index:10 时盖住顶栏 Navbar 内 z-index:1000 的下拉菜单，根因为兄弟层叠上下文只比根节点。
 

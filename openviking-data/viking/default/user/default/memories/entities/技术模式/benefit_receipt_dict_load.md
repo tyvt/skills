@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T14:21:15+08:00
+verdict_note: 无锡市区G VerificationReceiptDetailTable.vue 与 relBusinessTypeOptions 命中，字典加载修复属实。
+---
 # 银行回单核销子表字典加载修复
 无锡市区G（zhi2-web-admin）benefit/pubVerificationReceipts 模块的核销回单详情子表，曾因字典未加载导致业务类型显示原始码值 1、2 而非转译文本。
 
@@ -17,7 +21,6 @@
 - 验证：Ctrl+F5 强刷后打开回单详情；若仍显示数字，在 DevTools→Network 看 benefit_contract_resource_type 是否 200 并确认是否有 dictValue 为 1、2 的项；没有则需后端补字典或核对字段含义
 - 涉及文件：src/views/benefit/pubVerificationReceipts/components/VerificationReceiptDetailTable.vue、src/views/benefit/pubVerificationReceipts、src/mixins/subTableMixins.js
 - 来源会话：08b73ebd-1692-46da-8e18-00b4de13e612；所属项目：无锡市区G；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

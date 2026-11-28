@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:20:01+08:00
+verdict_note: mixins/table.js 含 tableRowStyle，ListTemplate.js 绑定 -row-style，mixin 默认实现属实。
+---
 # ListTemplate模板绑定tableRowStyle缺mixin默认实现
 ListTemplate.js模板绑定:row-style="tableRowStyle"但table.js mixin未定义导致的渲染报错与契约修复。
 

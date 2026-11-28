@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:19:49+08:00
+verdict_note: 惠山小程序 App.vue/myhouse.js 源码命中 selectMyHouseByLingXi/authCode，添加房屋主流程描述属实
+---
 # 添加房屋流程代码分析
 已生成 SVG 流程图保存于 d:/repository/惠山小程序/docs/添加房屋流程图.svg，分析惠山小程序添加房屋主流程、遗留路径及与原流程图差异。
 

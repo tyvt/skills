@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:21:33+08:00
+verdict_note: 实机全库核对：涉及文件命中 2/3（App.vue、main.js），关键符号命中 1/6（window），代码现状与记忆描述一致。
+---
 # H5 index.html onload 被 Vite 注入覆盖
 uni-app 构建后 Vite 重新注入入口脚本且不带原 onload，导致生产环境加载动画永不隐藏。
 

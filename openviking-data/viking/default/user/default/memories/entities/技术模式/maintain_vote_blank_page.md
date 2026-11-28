@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:42:27+08:00
+verdict_note: 太仓G 命中 pushMaintainDecisionDetail(4处)与 decisionCommon/config.js，空白页路由修复属实
+---
 # 维修资金发起表决空白页
 太仓G 点击「发起表决」后跳转维修资金表决新增页出现空白页，已定位修复路由名称不匹配与页面初始化报错两类问题。
 

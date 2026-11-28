@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:25:41+08:00
+verdict_note: sign.js、shouldApplySign、api/v2.0 命中，外链加签限制可核。
+---
 # 全局加签引发腾讯地图外链 CORS 预检失败修复
 园区物管2.0 全局请求加签逻辑误伤腾讯地图外链，触发 CORS 预检失败，已限制仅同源 /api/v2.0 接口加签。
 

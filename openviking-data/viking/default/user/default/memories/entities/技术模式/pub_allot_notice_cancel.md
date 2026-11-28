@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:22:40+08:00
+verdict_note: 产品2.0 pubAllotNotice/detail.vue 命中 toVoid 与 post，与 GET 改 POST 作废修复一致。
+---
 # 资金拨付通知作废接口（pubAllotNotice cancel）
 禅道 bug 6950：资金拨付作废请求方式由 GET 改为 POST，接口为 /v2.0/benefit/pubAllotNotice/cancel/{id}。
 

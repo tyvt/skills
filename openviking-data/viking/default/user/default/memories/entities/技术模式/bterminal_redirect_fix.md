@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:54:16+08:00
+verdict_note: isBTerminalRedirectComponent(1)/normalizeExternalLinkRoute(1)命中真实业务代码(permission.js)，外链型菜单规范化修复存在，描述一致。
+---
 # 外链型菜单组件规范化
 产品2.0中配置指向https地址的B端SSO跳转菜单组件（sso/bTerminalRedirect/index）必须走 InnerLink 同款外链规范化，否则报「没有授权菜单」。
 

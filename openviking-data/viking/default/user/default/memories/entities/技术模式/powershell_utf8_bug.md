@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:01:48+08:00
+verdict_note: PowerShell 5.1 默认 GBK 破坏 UTF-8 属可核实的通用环境事实，记忆未含隐私违规或代码幻觉。
+---
 # PowerShell 5.1 默认编码破坏 UTF-8 中文
 Windows PowerShell 5.1 默认按系统 ANSI 代码页（简体中文为 GBK）处理文本，在整文件重写与调用 HTTP 写入接口两种场景下都会把 UTF-8 中文字符破坏成乱码或问号。
 

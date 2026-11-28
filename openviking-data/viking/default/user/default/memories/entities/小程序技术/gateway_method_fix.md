@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:53:50+08:00
+verdict_note: 苏住房C src/api/index.js 有 httpInstance，构建产物含 backendMethod/gatewayInterfaceMethod/szffluzm-yhcq，网关 method 定型属实。
+---
 # 网关传输层GET/POST判定须在调用入口定型
 苏住房C小程序请求经网关按method选interface_id，旧实现回读被改写的config.method致GET认成POST丢参。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:35:42+08:00
+verdict_note: 苏住房G regionBankAuth/index.vue 命中 findParentNode(8)、parentDeptId，部门树重置修复属实。
+---
 # 行政区域银行授权详情返回部门树重置修复
 苏住房G项目区域银行授权从详情返回后部门树回到「苏州市」根节点，已修复。
 
@@ -12,7 +17,6 @@
 ## 涉及文件与归属
 - 文件：zhi2-web-admin/src/views/property/complex/components/RegionTreeLayout.vue、regionTree.vue、src/views/system/regionBankAuth/index.vue
 - 所属项目：苏住房G；来源会话：5decc0c2-1c85-4c33-89ec-7c181923edc0；验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

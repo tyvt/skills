@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:44:33+08:00
+verdict_note: 惠山二期H5 vite.config.ts 含 manualChunks、vue-vendor、owner-shared 拆包，与跨块循环依赖描述一致。
+---
 # vue与组件拆包致H5跨块循环依赖初始化报错
 惠山二期H5 的 vite manualChunks 将 Vue 与组件拆为独立包，H5 下跨包循环依赖致模块初始化报错。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:15:07+08:00
+verdict_note: 惠山二期H5 app.js 检出 isSuZhuFang，vote.js 按 decisionType/businessType 映射表决类型，核心机制一致
+---
 # 表决类型过滤仅排除选举并放开维修资金
 惠山二期H5业主决策表决类型过滤原错误排除维修资金，修正为仅排除选举类型。
 

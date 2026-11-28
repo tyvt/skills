@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:51:25+08:00
+verdict_note: 苏住房C 源码命中 listDecisionRangeId、decisionResponse(autonomy.js)、fileUpload 与 StepSign，签名上传三步接口属实。
+---
 # 业主决策签字提交接口链路
 苏住房C 小程序业主决策/选举表单「选择→确认→签字」提交时，依次调用上传签名、查询决策范围、提交决策三类接口。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:46:09+08:00
+verdict_note: 园区物管2.0 命中 zs-table.vue 及 --before，与空表格底边框收敛方案一致。
+---
 # 空表格底边框叠加收敛
 园区物管2.0 中 el-table 空数据时底边框缺失/偏粗/操作列下多线的根因与收敛方案。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

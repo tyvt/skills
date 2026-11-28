@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:16:58+08:00
+verdict_note: 苏住房G zs-date-picker 组件存在、源码无 monthrange 分支，与记忆'不支持 monthrange、拆两个单月'结论一致。
+---
 # zs-date-picker 缺少 monthrange 分支：拆成两个单月选择器
 在对账文件列表改造中，zs-date-picker 在 range:true 时仅支持 daterange/datetimerange，无 monthrange 分支，需用两个单月选择器实现月份区间。
 ## 问题根因

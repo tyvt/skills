@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:51:44+08:00
+verdict_note: DecisionRangeTable 与 mainCardValue 在选项表决详情中实存，show-icon 绑定问题属实。
+---
 # 选项表决详情操作区 show-icon 绑定过窄
 太仓G端选项表决详情 DecisionRangeTable 顶部操作区因 show-icon 只绑基本信息 Tab 而在投票信息 Tab 整行隐藏。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:23:27+08:00
+verdict_note: AppendixRequirementGrid.vue 第45/98行定义并使用 appendixUploadNoop，回调默认值 noop 修复属实。
+---
 # Grid上传回调默认值null触发prop警告
 苏州市房地产监测V3 的 zhi2-web-admin 中只读路径下 AppendixRequirementGrid 默认回调为 null，绑定至 Card 触发警告。
 

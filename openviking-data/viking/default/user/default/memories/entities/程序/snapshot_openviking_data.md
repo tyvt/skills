@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T07:15:36+08:00
+verdict_note: OpenViking 仓命中，run-openviking-snapshots.ps1/snapshot-openviking-memory.mjs/bySection.vectordb.files 在 skills 仓存在；快照脚本描述属实。
+---
 # snapshot_openviking_data
 OpenViking 全量质量 data 快照脚本，由 Windows 计划任务每日 03:00 调用，生成 vectordb 等质量数据镜像。
 
@@ -15,7 +19,6 @@ OpenViking 全量质量 data 快照脚本，由 Windows 计划任务每日 03:00
 ## 关系
 - 被 `run-openviking-snapshots.ps1` 包装，作为每日计划任务顺序①执行
 - 与 `snapshot-openviking-memory.mjs` 并列由计划任务每天 03:00 调用双快照
-
 
 <!-- MEMORY_FIELDS
 {

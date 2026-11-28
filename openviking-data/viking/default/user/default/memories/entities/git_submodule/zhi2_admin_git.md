@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:58:19+08:00
+verdict_note: portal 父仓 .gitmodules 与 git submodule status 确认 zhi2-web-admin 为独立子模块，工作流描述属实。
+---
 # zhi2-web-admin Git Submodule
 zhi2-web-admin is an independent git submodule of the parent "portal" repo; changes land through the submodule worktree.
 
@@ -28,7 +33,6 @@ zhi2-web-admin is an independent git submodule of the parent "portal" repo; chan
 - If the submodule `.git` link is lost, `git -C $sub` silently falls back to the parent repo; restore the link before pushing. An accidentally deleted worktree can be recovered with the restored link plus checkout, with no loss.
 - 2026-11-09 accidental deletion of main workspace `zhi2-web-admin` `.git` link, worktree, and `node_modules`: kept the gitdir, rebuilt the link, ran `reset --hard HEAD`, restored 870 dependencies with `npm install`; git status became clean and build passed with no loss.
 - 2026-11-27 cleanup after portal-banner-align: leftover job `bash-0f71ed876e434e45` was already gone, five `$TEMP` `portal-banner-*.png` verification screenshots were deleted, and chain `portal-banner-align` hop1 terminated with no pending items.
-
 
 <!-- MEMORY_FIELDS
 {

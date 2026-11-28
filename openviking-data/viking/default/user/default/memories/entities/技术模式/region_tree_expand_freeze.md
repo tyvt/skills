@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:14:32+08:00
+verdict_note: regionTree.vue 实含 node.expanded/requestAnimationFrame/展开中，分批展开属实
+---
 # Element UI 树「全部展开」卡死根因与分批套路
 园区物管2.0 中 Element UI 树组件做「全部展开」时即便用 requestAnimationFrame 分批仍长时间无响应甚至卡死。
 

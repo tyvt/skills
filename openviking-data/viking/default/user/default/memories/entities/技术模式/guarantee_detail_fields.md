@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:37:49+08:00
+verdict_note: 苏州V3 supervision/unblock/guarantee/detail.vue-394-396 primaryKey/moduleName/businessName 三字段齐全，修复可证
+---
 # 担保详情缺少字段导致请求错误
 在项目 Suzhou Real Estate Monitoring V3 中，`guarantee/detail.vue` 的 `data()` 缺少 `primaryKey`、`moduleName`、`businessName`，导致 Vue 警告并阻止 `getDetail()` 挂载 `/prefund/useMoneyApply/detail`。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：e533c035-bd03-4c12-aa72-72937c898843
-
 
 <!-- MEMORY_FIELDS
 {

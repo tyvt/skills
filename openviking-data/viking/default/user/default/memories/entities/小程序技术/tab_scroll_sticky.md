@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:20:57+08:00
+verdict_note: 苏住房C 仓 tabBar/MenuSection/Community_Suzhufang 命中；整页上滑与搜索框吸顶套路描述属实。
+---
 # Tab首页整页上滑与搜索框吸顶套路
 苏住房C「掌服务」Tab页通过合并独立滚动区为单一scroll-view并配合搜索区sticky实现整页上滑与吸顶。
 ## 问题场景

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:35:07+08:00
+verdict_note: 苏住房C utils/index.js-300 命中 /(?<!\d)...\d{8})(?!\d)/ 边界正则，linkifyPhoneNumbersInHtml 存在，修复可证
+---
 # 富文本电话正则无边界染蓝长编号
 苏住房C小程序ZsRichText渲染错误信息时，linkifyPhoneNumbersInHtml正则无数字边界，将长记录编号误识别为电话链接。
 ## 问题现象

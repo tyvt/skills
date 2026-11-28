@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:21:31+08:00
+verdict_note: 全仓 grep HOME_TODO_LIST_LIMIT/displayTodos 均 0 命中；index-new.vue 仅107行把 todos 透传给子组件，实际 index.vue 待办与公告 pageSize 同为5，与记忆所述独立常量+5/3 不符，判 INVALID。
+---
 # 首页待办条数独立于公示公告常量
 门户首页待办与公示公告条数不必共用同一 limit，可定义独立常量并设置接口与 UI 一致。
 

@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b20e8cc7-d47f-467c-a3fe-4ff898549316/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-28T09:21:19.380856+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/writeback_prechecks_reporting.md",
+                "memory_type": "preferences",
+                "before": "- 回写前确认 apply 脚本路径位于项目 scripts 目录，工作目录为 D:/repository/skills。\n- 回写前对所有候选正文做最终隐私与敏感信息扫描；完成后清理临时校验脚本，仅保留 cache 中间产物；审计中间文件统一放在 ~/.dsh/cache/memory-audit/，不写入项目目录。\n- 判定结果字段中 judgment 只用 valid/invalid，note 截断到 500 字符；回写前重读 sha 校验，正文任何改动都必须更新 sha，否则回读校验失败。\n- 回写全部完成后再运行 stats 获取准确覆盖率数字，简报中的覆盖率采用 stats 结果。\n- 应用判定前确认 result.json 已从正确工作目录重新生成；若错误目录下的兜底 apply 已启动，先终止并按正确路径重跑，避免写回旧结果。\n- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条依据（按编号标注 ✅valid/❌invalid，并给出项目/关键符号与命中或未命中证据；至少覆盖无效项的编号、关键符号与不成立的证据）、回写校验行（applied 数、verify=ok 全部通过情况、skipped 数及原因；无跳过则如实声明），以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。\n- apply 通过 `ov` CLI 逐条 read+write，每次触发 reindex（约 12 秒/条，45 条约 15 分钟）；长时间无输出时先查审计日志进度判断是卡死还是正常推进，不要提前终止。\n- When candidate URIs are garbled in select.json, infer the intended URIs but verify the verbatim URIs and SHAs against actual OpenViking records before applying, to avoid apply skips.\n- URI space-to-underscore normalization can make readback verification fail and produce an apply 'skipped' result; treat this as a non-concurrent change, keep the original judgment, and report the skip with its exact reason.\n- If redirected stdout mangles UTF-8 encoding in the generated brief, regenerate the brief file as proper UTF-8 before reading it.",
+                "after": "- 回写前确认 apply 脚本路径位于项目 scripts 目录，工作目录为 D:/repository/skills。\n- 回写前对所有候选正文做最终隐私与敏感信息扫描；完成后清理临时校验脚本，仅保留 cache 中间产物；审计中间文件统一放在 ~/.dsh/cache/memory-audit/，不写入项目目录。\n- 判定结果字段中 judgment 只用 valid/invalid，note 截断到 500 字符；回写前重读 sha 校验，正文任何改动都必须更新 sha，否则回读校验失败。\n- 回写全部完成后再运行 stats 获取准确覆盖率数字，简报中的覆盖率采用 stats 结果。\n- 应用判定前确认 result.json 已从正确工作目录重新生成；若错误目录下的兜底 apply 已启动，先终止并按正确路径重跑，避免写回旧结果。\n- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条依据（按编号标注 ✅valid/❌invalid，并给出项目/关键符号与命中或未命中证据；至少覆盖无效项的编号、关键符号与不成立的证据）、回写校验行（applied 数、verify=ok 全部通过情况、skipped 数及原因；无跳过则如实声明），以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。\n- apply 通过 `ov` CLI 逐条 read+write，每次触发 reindex（约 12 秒/条，45 条约 15 分钟）；长时间无输出时先查审计日志进度判断是卡死还是正常推进，不要提前终止。\n- When candidate URIs are garbled in select.json, infer the intended URIs but verify the verbatim URIs and SHAs against actual OpenViking records before applying, to avoid apply skips.\n- URI space-to-underscore normalization can make readback verification fail and produce an apply 'skipped' result; treat this as a non-concurrent change, keep the original judgment, and report the skip with its exact reason.\n- After an apply skip caused by URI space-to-underscore path normalization, verify the skipped item's side effect: check whether the write landed at the normalized path and whether the original file was actually changed, before reporting that no memory content was modified.\n- If redirected stdout mangles UTF-8 encoding in the generated brief, regenerate the brief file as proper UTF-8 before reading it."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/审计证据核验方法.md",
+                "memory_type": "preferences",
+                "before": "- 基于内容搜索会漏掉文件名不在正文中的文件；对不确定或边界候选项批量核对文件名是否存在。\n- 大批量审计使用一个有界核验脚本逐条检查候选的独特 token 或修复点，输出紧凑 UTF-8 证据供分阶段复核；避免宽泛慢速 glob。\n- 边界代码修复记忆必须在具体仓库中用声称的精确文件路径做定向核对，并检查当前文件内容，不能只依赖仓库级 token 扫描。\n- 控制台中文乱码但候选文件本身是有效 UTF-8（如 select.json）时，用 Python 提取紧凑的 uri/hash 索引和完整内容到可读文件，不直接读原始控制台输出。\n- 对只有截图推断、且项目没有本地仓库或代码证据的记忆，判定为无效，因为无法佐证。\n- 对剩余模糊候选项，用连续的多轮聚焦复核检查精确代码行、文件列表和 git 历史后再定稿。\n- 筛选脚本返回的大 JSON preview 成本偏高时，改用分页读取纯文本后再逐条读取，避免直接读截断的单行 JSON。\n- 二态判定口径：核心源码符号命中→valid；仅归档 JSON、打包产物、docs 命中、泛化偏好、会话流水账、测试垃圾→invalid。",
+                "after": "- 基于内容搜索会漏掉文件名不在正文中的文件；对不确定或边界候选项批量核对文件名是否存在。\n- 大批量审计使用一个有界核验脚本逐条检查候选的独特 token 或修复点，输出紧凑 UTF-8 证据供分阶段复核；避免宽泛慢速 glob。\n- 边界代码修复记忆必须在具体仓库中用声称的精确文件路径做定向核对，并检查当前文件内容，不能只依赖仓库级 token 扫描。\n- 控制台中文乱码但候选文件本身是有效 UTF-8（如 select.json）时，用 Python 提取紧凑的 uri/hash 索引和完整内容到可读文件，不直接读原始控制台输出。\n- 对只有截图推断、且项目没有本地仓库或代码证据的记忆，判定为无效，因为无法佐证。\n- 对剩余模糊候选项，用连续的多轮聚焦复核检查精确代码行、文件列表和 git 历史后再定稿。\n- 筛选脚本返回的大 JSON preview 成本偏高时，改用分页读取纯文本后再逐条读取，避免直接读截断的单行 JSON。\n- 二态判定口径：核心源码符号命中→valid；仅归档 JSON、打包产物、docs 命中、泛化偏好、会话流水账、测试垃圾→invalid。\n- When collecting evidence across a multi-project repository, basename matching can hit same-named files in the wrong project; use full-path suffix matching with project context and check distinctive claims against exact files."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

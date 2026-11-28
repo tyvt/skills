@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:28:50+08:00
+verdict_note: swiperComponent/pushClientId 命中苏住房C/szffluzm，图片push渲染组件存在，与undefined修复主体一致
+---
 # 小程序列表逐条push加:key=index致item undefined崩溃
 苏住房C小程序新房详情页因接口返回后逐条push图片且轮播用:key="index"，渲染时item变undefined报fileSite of undefined。
 

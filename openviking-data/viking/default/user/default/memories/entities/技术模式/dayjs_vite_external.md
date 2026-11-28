@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:20:22+08:00
+verdict_note: 产品2.0 vite.config.js L365 dayjs-dayjs 经 viteExternalsPlugin 外部化，与描述一致。
+---
 # dayjs 作为 Vite 中的外部全局变量
 
 在 `vite.config.js` 中，`dayjs` 被配置为外部全局变量（通过 CDN 注入），而不是 npm 依赖，导致导入错误。
@@ -14,7 +19,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：808e7d2a-9e33-4f47-ab47-d07c4fa04826
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,7 +1,7 @@
 ---
 audit_status: invalid
-last_checked: 2026-11-27T19:14:27+08:00
-verdict_note: 投资推送为量化策略记忆，本地无对应项目仓，output/phase7b/*.md 全仓 glob=0，引用文件不存在，无法用现状证明有效。
+last_checked: 2026-11-28T15:55:28+08:00
+verdict_note: factor_vol_half_year.md/beta_anchor_check.md 仅出现在记忆文本自身，仓库无对应 output/phase7b 产物，属自引用无证据。
 ---
 # Phase7B Alpha晋级预注册闸门
 在 H30269 Beta 锚点校验通过后，Alpha 变体晋级须通过预注册多闸门整体判定，点估计改善不足以保证晋级。

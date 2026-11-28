@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:18:06+08:00
+verdict_note: 苏住房G home/v2 CheckDataNav.vue 命中 cd__metric，间距计划涉及的组件类名存在
+---
 # 首页v2单位间距修订计划
 苏住房G首页v2提出间距修订计划，尚未改代码，等待确认执行。
 

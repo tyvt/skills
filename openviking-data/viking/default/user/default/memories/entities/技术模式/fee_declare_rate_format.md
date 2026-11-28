@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:46:20+08:00
+verdict_note: feeDeclare2/detail.vue 含 collectionRate/fundCollectionRate/areaCollectionRate(L256) 与 toFixed(2)(L370)，与收缴率保留两位小数描述一致。
+---
 # 收缴率展示保留两位小数（苏住房G）
 苏住房G 项目 feeDeclare2/detail.vue 调整三个收缴率展示逻辑，优先后端字段并保留两位小数。
 

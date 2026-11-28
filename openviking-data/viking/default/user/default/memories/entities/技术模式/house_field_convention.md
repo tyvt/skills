@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:09:59+08:00
+verdict_note: 惠山二期G 中 houseNum 字段广泛存在（autonomy 等模块），命名约定属实；点名 building/house 路径当前未命中该字段，核心事实成立。
+---
 # houseNum 字段命名与必填约定
 惠山二期G 后台楼栋房产相关表单 houseNum 字段与后端命名一致且未设必填，ESLint 无报错，风险提示须无障碍关联。
 

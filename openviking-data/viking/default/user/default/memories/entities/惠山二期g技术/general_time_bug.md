@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:12:17+08:00
+verdict_note: 惠山二期G autonomy/general/detail.vue 源码含 default-time 且已无 handleDecisionTimeChange，修复描述吻合
+---
 # 通用详情页时间变更覆盖选择Bug
 业主自治通用详情页因handleDecisionTimeChange强行改写时间致回显错误，已通过default-time修复。
 

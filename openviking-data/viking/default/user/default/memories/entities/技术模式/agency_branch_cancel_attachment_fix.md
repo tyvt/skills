@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:21:18+08:00
+verdict_note: 苏州V3 institution/agencyBranch/components/CancelDialog.vue 命中 cancelBusCode/agency_branch_cancel，附件业务编码与挂载时机修复属实。
+---
 # 主管部门分支机构注销附件业务编码修复
 苏州市房地产监测V3 中主管部门分支机构注销弹窗附件不显示，已修复 CancelDialog.vue 的业务编码与挂载时机问题。
 

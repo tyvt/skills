@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T13:06:38+08:00
+verdict_note: 无锡市区小程序嵌入H5 OverviewTab.vue 命中 regulatoryBankName 与 openbankName，银行字段修复属实
+---
 # OverviewTab监管银行与开户支行展示修复
 共享资金OverviewTab等页面监管银行与开户支行字段绑定错误已修复，监管银行使用regulatoryBankName，开户支行使用openbankName。
 
@@ -16,7 +20,6 @@
 - 涉及文件：src/pages_benefit/sharedFunds/components/OverviewTab.vue、src/pages_benefit/benefit/index.vue(DetailsTab.vue)、src/pages_benefit/balancePublicity/index.vue、src/pages_benefit/elevatorPubEngCons/index.vue、src/pages_owner/sharedFunds/components/OverviewTab.vue
 - 来源会话：2a3a71f6-93f5-424c-bbfe-dc2f0e4470fb（cherry-pick）、8f524774-dcb8-476a-93c6-dcf4a5936cd2（OverviewTab修正）
 - 所属项目：无锡市区小程序嵌入H5；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:53:16+08:00
+verdict_note: el-carousel__container(52)/news-content(1)命中真实代码，UnifiedLogin竖向轮播overflow-hidden裁切修复存在，描述一致。
+---
 # UnifiedLogin 竖向轮播公告裁切
 UnifiedLogin 新闻/公告区使用竖向 el-carousel（固定高度约 29px）时，需对容器设 overflow: hidden 避免叠字。
 

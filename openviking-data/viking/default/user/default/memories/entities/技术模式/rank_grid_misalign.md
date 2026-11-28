@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:18:18+08:00
+verdict_note: 园区物管2.0 mapOverview/index.vue 命中 --balance-rank-grid-cols 变量，表头/数据列宽对齐修复属实。
+---
 # 排名列表表头与数据行列宽不一致
 园区物管2.0 大屏自定义排名块中，表头与数据行各自 display:grid 且含 auto 列会导致列宽不一致、左缘对不齐。
 

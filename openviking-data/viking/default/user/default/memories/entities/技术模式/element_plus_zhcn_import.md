@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:16:43+08:00
+verdict_note: 产品2.0 utils/element.js 语言包 dist/locale/zh-cn.mjs 路径修正，归属明确
+---
 # Element Plus 2.x 中文语言包导入路径修正
 Element Plus 2.x 中文语言包勿用无扩展名 deep import，应改用 dist 产物路径。
 ## 问题描述

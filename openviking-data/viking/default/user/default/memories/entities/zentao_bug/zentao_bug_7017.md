@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:54:29+08:00
+verdict_note: 苏住房防汛C端 src/pages/project-check/form/index.vue 实存 onLevelChange 与 pc-cat-level，禅道7017改造代码在库。
+---
 # 禅道缺陷 7017
 苏住房防汛C端（zhi2-mobile-query-h5-c）管理APP检查填写页的评价等级交互改造缺陷，2026-11-26 经 hop1→hop3 完成代码改动、实机验证、提交推送、禅道回写与清理，链路终止。
 

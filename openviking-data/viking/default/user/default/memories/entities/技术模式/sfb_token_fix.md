@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:51:27+08:00
+verdict_note: 标称苏住房C，但 certify_token/loginWithSfbTicket/tokenjssdk 仅见于苏州市区苏服办等他仓，苏住房C App.vue 无相关代码，归属与现状不符
+---
 # 苏服办certify_token识别与登录修复
 在个人中心加入人脸识别测试入口时，修复苏服办小程序传入 token 未被正确识别的问题。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

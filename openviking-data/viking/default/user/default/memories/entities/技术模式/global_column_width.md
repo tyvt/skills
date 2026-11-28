@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:57:28+08:00
+verdict_note: 苏州V3 FeedbackTable.vue 的 width-180/width-100 已移除、permitSelectConstants.js 实存，列宽清理与描述一致。
+---
 # 列表列固定宽度全局清理
 苏州市房地产监测V3 项目全局排查并删除列表列固定宽度（除序号列外），约 40+ 处。
 

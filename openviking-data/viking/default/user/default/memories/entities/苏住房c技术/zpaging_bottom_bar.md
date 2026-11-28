@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:47:48+08:00
+verdict_note: 苏住房C 源码 pages/index/project.vue 无 tab-bar-placeholder/paging-style/safe-area-inset-bottom，ZsPaging.vue 亦无；描述的 paging-style.bottom-calc(106rpx…) 在源码不存在（仅编译产物有旧占位）。
+---
 # z-paging固定模式底部白条遮挡loading
 苏住房C自定义TabBar下z-paging的fixed模式因多重底部留白叠加，导致列表底部白条遮挡loading，看似不加载更多。
 

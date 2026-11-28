@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:24:26+08:00
+verdict_note: 物业手持B端 home/index.vue 仍用 homeLoading(124/190行)与 showDevelopingToast(345/374/397行)，全仓无 loadSerial；所述 loadSerial 替代与 issue 跳转未落地。
+---
 # 首页待办不刷新与点击未跳转修复
 物业手持B端首页待办在切换小区后数字不刷新，且点击卡片仅弹开发中提示而不跳转对应列表。
 

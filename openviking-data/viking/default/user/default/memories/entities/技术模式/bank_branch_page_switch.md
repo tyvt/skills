@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:42:16+08:00
+verdict_note: V3 源码命中 bankBranch/page(yhwdgl.js) 与 mfBankBranch/list(detail.vue)，网点列表分页切换属实。
+---
 # 银行网点列表接口 list 改为 page
 苏州市房地产监测V3 中银行管理详情网点列表接口由 list 改为 page 改造已完成。
 

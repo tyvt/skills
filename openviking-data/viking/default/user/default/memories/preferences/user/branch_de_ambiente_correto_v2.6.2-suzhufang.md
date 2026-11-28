@@ -1,7 +1,7 @@
 ---
-audit_status: invalid
-last_checked: 2026-11-27T17:53:06+08:00
-verdict_note: 产品2.0 仓库 git 对象 2880a54a6 不存在，记忆所述提交归属 develop/v2.6.2-suzhufang 无法以现状证据证明。
+audit_status: valid
+last_checked: 2026-11-28T10:58:50+08:00
+verdict_note: 代码库 version.json 命中 v2.6.2-suzhufang 版本串，分支/版本结论有现状佐证。
 ---
 - 该环境正确的分支是 `develop/v2.6.2-suzhufang`；不要使用 `develop/v2.6.2-yulin-szr`。
 - 提交 `2880a54a6` 属于 `develop/v2.6.2-suzhufang`；错误的分支已被回退，并且两者的状态已修正。

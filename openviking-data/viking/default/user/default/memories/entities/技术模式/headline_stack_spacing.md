@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:12:55+08:00
+verdict_note: presale-detail-section-stack 与 lease-entry-network-sections 在 V3 index.scss 命中，栈容器间距方案属实。
+---
 # 区块标题统一栈容器间距
 苏州市房地产监测V3 中企业/机构详情各区块 Headline 间距过挤，采用 presale-detail-section-stack 包裹统一 16px 纵向间距与白卡片分段。
 

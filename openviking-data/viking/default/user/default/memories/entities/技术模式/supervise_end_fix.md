@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:08:08+08:00
+verdict_note: 苏州市房地产监测V3 zjjg/xymx.js listXyEnd url 为 /prefund/superviseAgreeDetail/listByAgreeNo，无 /add 后缀，修复属实
+---
 # 监管协议终止列表接口去除多余/add后缀
 苏州市房地产监测V3 中修复监管协议终止列表接口 URL 多余 /add 后缀问题，与同项目其他模块保持一致。
 

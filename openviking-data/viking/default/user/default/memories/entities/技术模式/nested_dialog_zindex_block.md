@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:38:02+08:00
+verdict_note: 产品2.0 maintenanceFeeDtlDialog 18命中，嵌套弹窗记忆涉及组件存在
+---
 # 内层弹窗z-index低于父遮罩致点击失效
 Element 的 PopupManager 给嵌套父 zs-dialog 的内层 .el-dialog__wrapper 及 .v-modal 分配 z-index 不高于父级遮罩，事件被父级全屏遮罩拦截。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:08:42+08:00
+verdict_note: 苏住房G feeBindScopeTable.vue第27行prop='arrearsAmount'，与'oweAmountSum改为arrearsAmount'修复一致
+---
 # 欠费金额列取值根因定位与修复
 苏住房G费用申报模块定位到列表「欠费金额」列错误取 oweAmountSum 而非 arrearsAmount。
 

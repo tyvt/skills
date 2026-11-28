@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:14:18+08:00
+verdict_note: 无锡市区G 中 isBTerminalRedirectRoute、fetchBTerminalIframeSrc、BTerminalRedirectFrame、isIframePoolRoute 均在，保活方案属实。
+---
 # bTerminalRedirect 路由与保活
 无锡市区G（zhi2-web-admin）的 sso/bTerminalRedirect/index 组件，原先未纳入 InnerLink 的路由规范化导致配 HTTPS 菜单路径时 404，后实现 iframe 视图池保活。
 

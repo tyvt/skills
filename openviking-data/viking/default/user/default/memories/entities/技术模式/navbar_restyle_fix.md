@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:22:08+08:00
+verdict_note: Navbar.vue 含 font-size-21px(726)、min-width-96px(878)、width-100%，CSS 修复属实
+---
 # 导航栏标题字号与激活边框宽度修复
 苏住房G（zhi2-web-admin）Navbar 重构后系统名称字号与菜单激活边框宽度不一致，2026-11-16 改为对齐苏州市房地产监测V3 的实现。
 

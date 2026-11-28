@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:20:34+08:00
+verdict_note: 昆山市民 resolveLocalStaticUrl/resolveServerAssetUrl/pages_onlineService//statics 均在，静态资源路径规则属实。
+---
 # 昆山市民H5子目录静态资源路径规则
 uni-app H5 部署在子路径时，后端 `/statics` 资源与本地 `static` 目录不能共用同一套相对路径规则，本地资源须返回完整 URL 避免二次拼接。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:17:09+08:00
+verdict_note: dict-tag 组件存在 getTagType/colorMap 逻辑，DictDataTable 相关命中，空值传 undefined 修复与描述一致。
+---
 # DictTag 空/非法 type 传入 ElTag 导致校验告警
 产品2.0 中 DictTag 在 colorMap 模式或字典项无 listClass 时会把空字符串/非法值传给 Element Plus 的 ElTag，触发 prop 校验告警，已改为传 undefined。
 

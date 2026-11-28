@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:59:51+08:00
+verdict_note: 苏住房G/昆山G 源码实存 isLocalOrganization 与 localOrganizationFlow，三值判定与本地/非本地分流描述一致。
+---
 # 本地非本地二态流程的isLocalOrganization三值判定
 苏住房G项目中同一业务需同时服务本地机构与非本地机构（如市住建）两套流程，isLocalOrganization 必须是「是/否/未返回」三态，不能把 undefined 塌缩成布尔。
 
@@ -20,7 +25,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

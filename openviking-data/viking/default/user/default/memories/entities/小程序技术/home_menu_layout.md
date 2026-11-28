@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:45:07+08:00
+verdict_note: wygl home.vue 含 menuRows、margin-top--68rpx(L88)、sharedFunds/index，与两行三列菜单布局描述一致。
+---
 # 首页菜单固定两行三列布局
 wygl小程序首页功能菜单采用固定两行三列计算属性布局，并以负边距叠放小区卡片与白底菜单卡片。
 

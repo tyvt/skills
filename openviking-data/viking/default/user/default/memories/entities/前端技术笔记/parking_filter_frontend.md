@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:26:15+08:00
+verdict_note: operatingAssets/statisticsMap 命中园区公共收益/zhi2-web-admin，车位筛选前端化组件存在
+---
 # 车位类型服务端筛选不可靠改前端
 园区物管2.0 资产运营页原 parkingFilter 调用接口筛选因服务端不可靠失效，改为前端过滤。
 

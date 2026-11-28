@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T09:56:56+08:00
+verdict_note: 泰兴小程序 PageButton 仍以 -style 内联挂自定义标签，与记忆根因一致，属实
+---
 # PageButton颜色内联样式未透传致背景白
 `detail.vue:378` 中 `反馈进度` 的橙色 `#F39C12` 配置正确，但 `PageButton` 将颜色转为内联 `:style` 挂在 `<ZsButton>` 自定义组件标签上，在微信小程序里不会透传到组件内部真实 `<button>`，导致按钮背景显示为白色。
 ## 问题根因
@@ -13,7 +17,6 @@
 - 涉及文件：detail.vue、src/components/ZsButton/ZsButton.vue、src/staff/components/ZsButton/ZsButton.vue、src/staff/components/PageButton/PageButton.vue
 - 来源会话ID：a6595586-e4f7-4b47-9b7a-2844397b091d
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

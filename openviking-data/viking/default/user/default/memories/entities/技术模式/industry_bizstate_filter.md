@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:01:16+08:00
+verdict_note: 苏住房G creditDeclarationComponents/index.vue 含 biz_state 请求与 bizState-"2" 默认值，默认筛选属实
+---
 # 行业管理模块默认筛选「已备案」设置（苏住房G）
 苏住房G 行业管理多个功能模块已统一设置默认筛选「已备案」（`bizState = '2'`）。
 

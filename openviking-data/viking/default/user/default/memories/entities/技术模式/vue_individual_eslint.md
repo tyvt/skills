@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T09:15:49+08:00
+verdict_note: BuildingForm.vue 实存于 buildingTable/components/，与「非 buildinginfo/」一致；单独 eslint 流程属过程记录。
+---
 # 全仓lint有历史债致Vue变更单独eslint
 苏州市房地产监测V3 的 zhi2-web-admin 因仓库存在大量历史 lint 问题未跑全仓 lint，对涉及 Vue 文件单独执行 eslint。
 
@@ -22,7 +26,6 @@
 - 验证证据：src=苏州市房地产监测V3/256.md
 - 来源会话ID：eda148ea-5077-4e6e-a126-ed8b88e4742b
 - 所属项目：苏州市房地产监测V3；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

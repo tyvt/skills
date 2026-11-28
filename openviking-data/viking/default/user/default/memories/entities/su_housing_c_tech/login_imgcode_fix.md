@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:49:39+08:00
+verdict_note: ImgCode/index.vue 实存 .img-code 与 width-100% 撑满样式，shimin 仓内存在 display-contents 用法，描述属实。
+---
 # 登录页图形验证码未贴右侧修复
 苏住房C(zhi2-mobile-shimin)登录页图形验证码未贴右侧，已通过恢复样式与去除临时宽高修复。
 

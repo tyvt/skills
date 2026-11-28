@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:49:39+08:00
+verdict_note: 苏州V3 命中 administrativeAreaOptions/regionOptions/AgencyRecordChangeDetail，字典重命名修复属实
+---
 # 本地字典regionOptions重命名修复
 苏州市房地产监测V3 将本地字典数据从 `regionOptions` 重命名为 `administrativeAreaOptions`，避免与 `detailMixins` 的 `area` mixin 中 computed `regionOptions` 冲突。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:15:42+08:00
+verdict_note: 苏州市房地产监测V3 companyAdmin/detail.vue 含 exitChangeModeToRecordDetail，与回退分支方案一致。
+---
 # 管理员维护进详情应请求 /company/comp
 苏州市房地产监测V3 中 companyAdmin/detail.vue 在管理员维护进入详情时的回退分支与退出变更模式方法调整。
 

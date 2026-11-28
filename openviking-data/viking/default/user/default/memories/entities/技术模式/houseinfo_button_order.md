@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:17:57+08:00
+verdict_note: houseinfo/index.vue 第180行 return [this.viewButton, this.editButton]，按钮顺序修复属实。
+---
 # 户室管理操作列按钮顺序配置颠倒
 苏州市房地产监测V3 的户室管理列表操作列按钮误写为编辑→查看，与默认查看→编辑顺序不符，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:59:52+08:00
+verdict_note: 门户存在 portal-skeleton-bar、portal-banner-skeleton、portal-city-banner-box，属实
+---
 # 门户 banner 骨架高度差弹跳修复
 二级页顶部城市 banner 骨架若同时挂 `portal-skeleton-bar` 与 `portal-banner-skeleton`，后者先设 `position: absolute`，但全局 `.portal-skeleton-bar { position: relative; height: 22px }` 会覆盖绝对定位，骨架落入文档流（约 22px 块叠在 165px 图下 → 总高 187px），骨架消失后回到 165px，标题栏上移出现缝隙。
 

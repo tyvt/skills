@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:48:44+08:00
+verdict_note: 苏州市房地产监测V3/src/api 共 200 个 js 中仍有 /detail 127、/add 97 处命中，记忆所称『去掉误加 /detail 或 /add 共57处』的修复后现状无法证实，判无效。
+---
 # API四段路径误改批量修复
 苏州市房地产监测V3 修复 V3 规范批量调整时 57 处 API 四段路径末尾误加 /detail 或 /add 的问题。
 

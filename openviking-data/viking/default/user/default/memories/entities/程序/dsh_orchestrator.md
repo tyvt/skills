@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:53:16+08:00
+verdict_note: skills/dsh/langgraph-orchestrator/src/api.py-156/161/443 含 run_tool，编排器属性与用量回执描述有源码支撑。
+---
 # dsh-orchestrator
 DSH 的 LangGraph 编排器入口插件，symlinked 到 ~/.dsh/，零依赖。
 

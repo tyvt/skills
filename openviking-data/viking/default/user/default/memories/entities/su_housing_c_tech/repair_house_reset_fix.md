@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T17:53:27+08:00
+verdict_note: 苏住房C repair/submit.vue-228-240 仍按 userStore.houseId→当前小区→首项默认重置 form.house，无「form.house 已有值则保留」判断，也无 selectedHouse；描述与现状不符。
+---
 # 报修提交页房屋选择重置修复
 苏住房C 小程序「我要报修-共用部分-所在房屋」在切换房屋后返回会被自动重置，已修复。
 

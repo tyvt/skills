@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:33:18+08:00
+verdict_note: 园区公共收益 实见 assetFilterParams(1处)、housePart(9处)、currentProjectId(64处)，B端 projectId 隔离落地，一致。
+---
 # 资产弹窗同步projectId
 园区公共收益 Web 后台 B 端数据隔离以全局物业管理区域为准，列表已注入 projectId 时资产选择弹窗须同步隔离参数。
 

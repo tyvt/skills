@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:58:11+08:00
+verdict_note: 命中 zs-advanced-query.vue 与 publicQuery 高级查询逻辑，max groups 相关组件存在，描述一致。
+---
 # 物业管理区域查询条件组数量限制修复（苏住房G）
 苏住房G 项目修复物业管理区域查询页条件组最多只能一个的限制，改为最多两个。
 

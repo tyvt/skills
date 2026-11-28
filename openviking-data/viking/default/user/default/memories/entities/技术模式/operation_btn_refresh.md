@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:13:56+08:00
+verdict_note: 苏州市房地产监测V3 OperationBtnGroup/index.vue 源码命中 emitStateChange/refresh/after-submit，自动刷新描述属实
+---
 # OperationBtnGroup 提交后自动刷新修复
 苏州市房地产监测V3 中 `OperationBtnGroup` 组件统一在提交/审核成功后触发刷新，解决提交审核后页面不自动刷新的问题。
 

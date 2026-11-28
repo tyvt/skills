@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:23:51+08:00
+verdict_note: 苏州V3 companyCancel/index.vue 命中 clientPagination、list-card，zs-select-dialog-func.vue 命中 select-dialog-table-wrap
+---
 # 偏离的功能选择对话框样式
 在 Suzhou Real Estate Monitoring V3 项目中，`SelectDialog.open` 有多余的边框且布局偏离标准组件。
 

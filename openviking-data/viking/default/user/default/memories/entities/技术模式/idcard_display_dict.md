@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:01:57+08:00
+verdict_note: 命中 getDictLabel、transaction_idNumberType、leaserCard/addAgent，证件类型字典翻译修复属实。
+---
 # 证件类型已提交但列表卡片仍显示二代居民身份证
 新增承租方选「统一社会信用代码」保存成功，但列表/卡片仍显示「二代居民身份证」——展示层写死文案没走字典翻译，不是保存失败。
 

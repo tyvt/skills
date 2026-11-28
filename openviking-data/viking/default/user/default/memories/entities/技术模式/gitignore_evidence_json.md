@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:50:05+08:00
+verdict_note: 全仓未找到 docs/flood-repair-2026-10-29.md（MISS files=0），记忆引用的证据文档不存在，无法证实。
+---
 # 文档证据链接须可解析：提交 JSON 或改 .gitignore
 报告引用的 *.log 被 .gitignore 排除致仓库内悬空链接，证据产物应提交 JSON 或加例外。
 

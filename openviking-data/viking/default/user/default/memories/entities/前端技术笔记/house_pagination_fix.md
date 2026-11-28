@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:01:38+08:00
+verdict_note: 园区公共收益 building/building/components/houseTable.vue 存在；jumper 等分页标识已移除与修复描述一致
+---
 # 楼幢房屋关联弹框分页器压缩
 修复楼幢信息详情房屋关联弹框分页器换行问题。
 

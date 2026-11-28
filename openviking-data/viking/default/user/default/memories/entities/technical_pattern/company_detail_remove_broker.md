@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:15:35+08:00
+verdict_note: CompanyBasicInfoDetail.vue 在 V3 不存在，buildCompanyBasicContentInfo 无命中，核心文件/函数缺失，无法证明。
+---
 # 开发企业详情去经纪逻辑对齐模板
 苏州市房地产监测V3中 `CompanyBasicInfoDetail.vue` 移除经纪机构逻辑与字段，改用通用详情模板渲染基本信息。
 

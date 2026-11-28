@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:29:30+08:00
+verdict_note: RecursiveMenu.vue 中 $set=11、updateMenuState=5，仍大量使用 this.$set，与记忆所述“全局禁用$set”不符。
+---
 # Vue3 迁移全局禁用 this.$set
 产品2.0 升级 Vue 3 后选项式组件调用 `this.$set` 会报 `this.$set is not a function`。
 ## 问题根因

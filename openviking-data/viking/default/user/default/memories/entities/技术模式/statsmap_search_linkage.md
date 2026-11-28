@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:15:32+08:00
+verdict_note: 产品2.0 statisticsMap/index.vue 命中 handleSearchClear（12/620/626 行），搜索清空联动存在
+---
 # statisticsMap 搜索框联动接口
 statisticsMap/index.vue 已对接真实搜索接口，完成搜索框联动地图点位与中心定位。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:12:36+08:00
+verdict_note: 产品2.0 Navbar.vue 源码无 isHomeActive/syncActiveMenuFromRoute，computed 改造描述与现状不符
+---
 # Navbar isHomeActive 误用修复
 产品2.0 的 zhi2-web-admin 中修复顶部导航「首页」永远高亮、子菜单不高亮的问题。
 
@@ -24,7 +29,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 所属项目：产品2.0；来源会话：2128505f-8e3c-45e5-8ca0-aa7871402fb0、428cfc70-782c-4061-9b59-52d8ce8ccbd5；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

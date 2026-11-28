@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T14:08:00+08:00
+verdict_note: 门户UnifiedLogin.vue旋转光带实际在.guide-card用@property --guide-ring-angle(5.5s)实现，搜索框.header-search无此环；@property --border-angle/色阶/4.5s全仓不存在，描述与现状不符
+---
 # UnifiedLogin 顶部搜索框彩色光带边框
 门户 UnifiedLogin 顶部搜索框的彩色旋转光带边框样式在本页维护，不在 index-new.vue 横幅。
 

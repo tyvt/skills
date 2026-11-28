@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:20:19+08:00
+verdict_note: detail-grid.js 实存，命中 getDetailSpanSlotUnits/assignDetailGridColumn，与列 span 计算修复一致。
+---
 # DetailTemplate 列计算与独占一行修复
 苏州市房地产监测V3 的 DetailTemplate 已完成列 span 计算与独占一行（span 24）逻辑的修复。
 
@@ -13,7 +18,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

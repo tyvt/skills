@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:55:01+08:00
+verdict_note: index-new.vue 未找到 flow-steps/flow-grid/minmax(0,1fr)/359px（MISS files=1），列缝对齐改动无法证实。
+---
 # 首页列缝对齐与流程区宽度
 门户首页 index-new 业务中心流程区列缝错位、两行流程区宽度不一致的 pattern 与修复要点。
 

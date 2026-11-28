@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:18:01+08:00
+verdict_note: 苏州市房地产监测V3 companyApply.js 命中 getCompanyApplyCertificateInfo 与 companyApplyId，请求体对象化修复属实。
+---
 # companyApplyId请求体格式修复
 苏州市房地产监测V3 中改回使用 `companyApplyId` 并修正 API 请求体格式为对象形式。
 

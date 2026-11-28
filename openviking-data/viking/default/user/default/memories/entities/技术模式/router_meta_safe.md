@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:44:25+08:00
+verdict_note: 记忆称统一改为 router.currentRoute.value+可选链，但产品2.0 精确 currentRoute.value 0命中（currentRoute 仅旧式用法在 main.js），修复写法与现状不符
+---
 # Vue Router 4 currentRoute 为 Ref 须取 value 安全访问
 产品2.0 在 Vue3 迁移中，Vue Router 4 的 `router.currentRoute` 是 Ref 对象，直接访问其属性（`.query`、`.meta`、`.params` 等）会因 undefined 触发 TypeError，须先取 `.value` 再安全访问。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:22:34+08:00
+verdict_note: us_index_data.py、validate_data_baostock.py 命中 fund/ 仓(backtest_buy_signals.py/data_sources.py)，数据文件存在
+---
 # NDX Forward PE HOM与Barron口径差
 纳斯达克100 Forward PE 若以 historyofmarket.com 为主源，较 Barron's 约低 13%，属口径差而非抓数错误。
 

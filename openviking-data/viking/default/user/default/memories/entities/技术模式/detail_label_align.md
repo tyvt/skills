@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:50:02+08:00
+verdict_note: 园区物管2.0 detail-template.vue-24/.963 detail-label 为 text-align-left，与右对齐修复一致
+---
 # detail-label 标签右对齐修复
 园区物管2.0 详情模板中 .detail-label 因 text-align:right 叠加内部 span flex:1 导致标签名称右偏。
 

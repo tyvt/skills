@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:27:11+08:00
+verdict_note: V3 tableColumnMeasure.js 实见 isMeasureColumnProp、MEASURE_PROP_EXCLUDE_RE 排除 provinceCityArea/administrativeArea，与行政区划排除规则一致，审查结论属实。
+---
 # Area 列与 amountFormatter 审查核对
 苏州市房地产监测V3 项目中，typescript-reviewer 对 amountFormatter 及 Area 列表列的结论与当前代码一致，无需额外改动。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

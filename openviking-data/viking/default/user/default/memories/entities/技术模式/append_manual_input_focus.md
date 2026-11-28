@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:26:00+08:00
+verdict_note: 产品2.0 pubRevenueContract/detail.vue 命中 showManualInput 与 mousedown.prevent，与双层根因修复一致。
+---
 # 输入框 append 区按钮点击无反应双层根因
 产品2.0 详情页「付款单位」旁「手工输入」切换按钮点击无反应，需点其他输入框触发重渲染才生效，根因是状态未声明 + append 区 @focus 抢点击。
 

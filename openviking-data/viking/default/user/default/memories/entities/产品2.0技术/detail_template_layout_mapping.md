@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:00:13+08:00
+verdict_note: 产品2.0 含 查阅人次/发布范围 与 DetailTemplate 布局映射场景，查看态 layout 归一化描述属实
+---
 # DetailTemplate查看态layout归一化映射
 产品2.0 的 DetailTemplate 查看态 layout 值会做归一化映射（16→整行24、8→半宽12），与编辑态 el-col 原生 span 语义不同。
 

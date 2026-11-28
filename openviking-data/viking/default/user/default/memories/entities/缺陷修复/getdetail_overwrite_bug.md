@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:18:31+08:00
+verdict_note: 苏州市房地产监测V3 supervision/account 相关 detail.vue 确认 opensalesType 与 syncOpensalesTypeFromRoute，修复描述属实。
+---
 # getDetail 覆盖 form 并丢失账户类型
 在苏州市房地产监测V3中的一个 bug，其中 getDetail() 在 view 模式下覆盖表单并丢失开户账户类型。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:51:15+08:00
+verdict_note: DBX.md仍在zentao-analyzer但已改为指针，dbx_execute_query/connection_name/CONNECTION_NOT_FOUND等规则在references/dbx.md中核实存在
+---
 # DBX.md
 zentao-analyzer 技能下的 DBX 查询文档，位于 D:\repository\skills\zentao-analyzer\DBX.md。
 
@@ -11,7 +16,6 @@ zentao-analyzer 技能下的 DBX 查询文档，位于 D:\repository\skills\zent
 
 ## 关联
 - 属于 zentao-analyzer 技能，与 skills_repo 同仓库
-
 
 <!-- MEMORY_FIELDS
 {

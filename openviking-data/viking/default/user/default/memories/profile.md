@@ -1,13 +1,12 @@
 # default
-- The user's identity is default (DSH Web; peer identity is deepseek-harness-default-workspace). (as of 2026-11-11)
-- Works as a programmer and spends the day working in front of a computer screen. (as of 2026-11-25)
+- Current identity is default (DSH Web; peer identifier is deepseek-harness-default-workspace). (as of 2026-11-11)
+- Occupation is programmer. (as of 2026-11-25)
 - Birthday is March 15. (as of 2026-11-02)
-
 
 <!-- MEMORY_FIELDS
 {
-  "source_extraction_id": "d58b06c832474125b8f97dfc82fa1e9a",
-  "version": 15,
+  "source_extraction_id": "dbc66339e32b475ea0d0d5171309d4c4",
+  "version": 19,
   "memory_type": "profile"
 }
 -->

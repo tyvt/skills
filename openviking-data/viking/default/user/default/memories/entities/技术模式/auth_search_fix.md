@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:16:54+08:00
+verdict_note: operatorAuthRangeTable.vue（多项目）中 projectName、queryParams、name 查询参数修复在，属实。
+---
 # 用户授权详情按物业区域名称搜索修复
 苏住房G 行业管理-用户及授权模块中，用户授权详情按物业管理区域名称搜索不生效的问题已修复。
 

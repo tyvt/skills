@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T22:47:57+08:00
+verdict_note: 苏州市房地产监测V3 命中 _rowKey 及 DeliveryScopeSection/ServiceSchemePanel，多选列补 row-key 避免 ElTable 报错的修复属实。
+---
 # zs-table多选列未设row-key报警告
 苏州市房地产监测V3 中 zs-table 使用 zs-select-column 未配置 row-key，数据更新触发 ElTable 报错。
 
@@ -17,7 +21,6 @@
 - 验证证据：src=苏州市房地产监测V3-leftover/111.md；另 src=苏州市房地产监测V3/299.md
 - 涉及文件：ServiceSchemePanel.vue、zs-table.vue、EducationTable.vue、AgencyBranchDetail.vue、DeliveryScopeSection.vue、zs-select-column.vue、ProjectDeliveryDetail.vue
 - 所属项目：苏州市房地产监测V3；来源会话：25e4469c-7d8e-407b-89ca-9f7744f1f475；另 a11f72ad-6551-4d69-a2d0-e12bb33736a2；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

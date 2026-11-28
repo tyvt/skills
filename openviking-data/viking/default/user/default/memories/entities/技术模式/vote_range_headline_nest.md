@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:14:44+08:00
+verdict_note: VoteRangeDialog(128)/CandidateConfigTable(102)命中真实代码，惠山二期G线下表决双层Headline修复存在，描述与代码一致。
+---
 # VoteRangeDialog 双层 Headline 嵌套修复
 惠山二期G 业主自治线下表决 VoteRangeDialog 与 CandidateConfigTable 双层 Headline 导致「表决项+空框收起」的缺陷与修复约定。
 

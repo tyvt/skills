@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:59:19+08:00
+verdict_note: 命中 BuildingUnitLazyTree.vue、NoticeContractDialog、select-contract-dialog/select-notice-dialog 类，双重间距修复属实。
+---
 # 弹窗左侧间距双重间距修复
 苏州市房地产监测V3 中多处弹窗因全局 zs-dialog 样式与组件样式优先级打平，导致左面板与右侧出现双重间距，已统一修复。
 

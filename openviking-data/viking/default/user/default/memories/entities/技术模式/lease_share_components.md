@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:23:04+08:00
+verdict_note: 园区公共收益命中 assetLeaseApply 及 houseTable/subAdvertiseTable/subVenueTable、LEASE_TYPE、isRevenueContractFiling。
+---
 # 租赁申请与合同备案共用子表组件
 公共收益模块中资产/广告位/公共场地租赁申请与经营资产/经营资源合同备案复用同一套 `assetLeaseApply/components/` 子表，而非各写一套。
 

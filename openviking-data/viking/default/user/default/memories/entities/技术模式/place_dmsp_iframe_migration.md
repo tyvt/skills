@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:30:26+08:00
+verdict_note: V3 placeDmsp.js 实读 getConfigKey('land.domain') 后端配置，无 VITE_APP_Place_URL(全仓0处)；所述环境变量改造与当前代码不符。
+---
 # 地名(dmsp) iframe 页面迁入 V3 与环境变量改造
 已将旧仓库苏州市房地产监测/apps/chanpin中 VUE_APP_Place_URL 相关的地名 iframe 页面迁入 V3，并改为 Vite 环境变量 VITE_APP_Place_URL。
 ## 新增文件

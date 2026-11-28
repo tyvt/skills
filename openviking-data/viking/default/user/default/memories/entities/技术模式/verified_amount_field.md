@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:18:13+08:00
+verdict_note: 实机全库核对：涉及文件命中 4/4（VerificationReceiptDetailDialog.vue、bookDetailDialog.vue、index.vue、zs-table-column.vue），关键符号命中 9/11（hasVerifiedAmount、pickVerifiedAmount、pubRevenueContract、contractSelectColumns），代码现
+---
 # 核销金额列须弃旧字段取新字段
 园区物管2.0 核销金额列统一使用新字段 `hasVerifiedAmount`，不再兼容旧字段。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:01:54+08:00
+verdict_note: 苏州市房地产监测V3 variables.css 命中 --list-section-gap，CSS 变量统一间距属实
+---
 # 列表查询区与卡片间距由CSS变量全局统一
 苏州市房地产监测V3 通过 variables.css 新增 --list-section-gap: 12px，全局统一列表查询区与 list-card 间距。
 

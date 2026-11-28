@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:50:36+08:00
+verdict_note: RegionTreeLayout.vue含containerHeightTimers/listContainerEl/syncContainerHeightHandler，下划线前缀已去除，修复属实
+---
 # RegionTreeLayout 挂载告警修复（苏住房G）
 苏住房G 项目 zhi2-web-admin 修复 RegionTreeLayout.vue 因 Vue 2 属性代理限制导致的 `[Vue warn]: Error in mount` 告警。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

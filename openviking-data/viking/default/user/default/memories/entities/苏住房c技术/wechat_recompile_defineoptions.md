@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:06:00+08:00
+verdict_note: 苏住房C MenuImage.vue现为<script setup>+defineProps，无defineOptions，与'已移除defineOptions'一致；dist缓存需重导属工作流程说明
+---
 # 微信工具未重编译致defineOptions未定义
 苏住房C的dist构建后微信开发者工具未重导dist，旧vendor.js缓存致defineOptions is not defined报错。
 

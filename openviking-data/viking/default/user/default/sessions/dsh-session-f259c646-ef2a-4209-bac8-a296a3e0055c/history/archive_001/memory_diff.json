@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-f259c646-ef2a-4209-bac8-a296a3e0055c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-28T00:26:38.942270+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/writeback_prechecks_reporting.md",
+                "memory_type": "preferences",
+                "before": "- 回写前确认 apply 脚本路径：位于项目 scripts 目录，工作目录为 D:/repository/skills。\n- 回写前对所有候选正文做最终的隐私与敏感信息扫描；完成后清理临时校验脚本，仅保留 cache 中间产物。\n- 判定结果字段中 judgment 只用 valid/invalid，note 截断到 500 字符，回写前重读 sha 校验；正文任何改动都必须更新 sha，否则回读校验失败。\n- 回写全部完成后再运行 stats 获取准确覆盖率数字，简报中的覆盖率采用 stats 结果。\n- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条依据（按编号标注 ✅valid/❌invalid，并给出项目/关键符号与命中或未命中证据；至少覆盖 INVALID 项的编号、关键符号与不成立的证据），回写校验行（applied 数、verify=ok 全部通过、无并发改动跳过），以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。\n- 回写结果文件的 URI 不要手写（易出现拼写偏差），直接从 select.json 按 candidates 原顺序提取 uri/sha（与扁平化清单 flat.txt 顺序一致），只替换判定字段。\n- apply 通过 ov CLI 逐条写入并回读、输出只在末尾打印且循环无超时保护，中途无输出属正常；带 --wait 等 embedding 时很慢（约 12 秒/条，45 条约 9 分钟），不要干等，可通过审计日志 audit.jsonl 按时间和条数判断进度。\n- MSYS/Git Bash 中 `ps` 看不到 Windows 进程，不要用 ps 判断后台脚本是否存活；直接查审计日志已追加的行数即可判断推进进度。\n- URI 含空格的候选会被 OpenViking 规范化，导致回读校验失败而被 skipped；回写前需识别此类 URI 并单独处理。",
+                "after": "- 回写前确认 apply 脚本路径：位于项目 scripts 目录，工作目录为 D:/repository/skills。\n- 回写前对所有候选正文做最终的隐私与敏感信息扫描；完成后清理临时校验脚本，仅保留 cache 中间产物。\n- 判定结果字段中 judgment 只用 valid/invalid，note 截断到 500 字符，回写前重读 sha 校验；正文任何改动都必须更新 sha，否则回读校验失败。\n- 回写全部完成后再运行 stats 获取准确覆盖率数字，简报中的覆盖率采用 stats 结果。\n- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条依据（按编号标注 ✅valid/❌invalid，并给出项目/关键符号与命中或未命中证据；至少覆盖 INVALID 项的编号、关键符号与不成立的证据），回写校验行（applied 数、verify=ok 全部通过、无并发改动跳过），以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。\n- 回写结果文件的 URI 不要手写（易出现拼写偏差），直接从 select.json 按 candidates 原顺序提取 uri/sha（与扁平化清单 flat.txt 顺序一致），只替换判定字段。\n- apply 通过 ov CLI 逐条写入并回读、输出只在末尾打印且循环无超时保护，中途无输出属正常；带 --wait 等 embedding 时很慢（约 12 秒/条，45 条约 9 分钟），不要干等，可通过审计日志 audit.jsonl 按时间和条数判断进度。\n- MSYS/Git Bash 中 `ps` 看不到 Windows 进程，不要用 ps 判断后台脚本是否存活；直接查审计日志已追加的行数即可判断推进进度。\n- URI 含空格的候选会被 OpenViking 规范化，导致回读校验失败而被 skipped；回写前需识别此类 URI 并单独处理。\n- Before applying verdicts, confirm result.json was actually regenerated from the correct working directory; if a fallback apply already started under the wrong directory, kill it and rerun with correct paths so stale results are not written back.\n- Each ov CLI call carries a 120s timeout, so applying roughly 45 verdicts one by one can take a while; track progress through audit.jsonl instead of waiting idly or retrying the same operation."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/审计输出与大仓搜索处理.md",
+                "memory_type": "preferences",
+                "before": "- 候选很多、输出被截断或读取大型筛选结果时，先把大批量候选解析成紧凑清单和索引，再按有界批次检查缺失条目，不凭被截断的显示下结论。\n- glob 工具因模式必须是数组而报错时，纠正调用形状并补读缺失范围。\n- 核对大量候选时，初始化整读分组文件掌握全文是必要一步，但随后必须收敛：改用缩小到项目根、多 pattern、files_with_matches（仅输出命中路径）的组合，把输出压到极小以控制成本。\n- 逐段读取候选全文成本过高时，停止逐段读取，改用一次批量脚本：自动识别项目目录、提取代码标识符、在对应项目代码库中 grep 验证，并输出精简命中统计。\n- 脚本输出为空时先查 stderr；格式化占位符类型错误（如 `%d` 接到字符串）改为 `%s` 后再运行。\n- cost-meter 提示的高开销若来自筛选脚本 stdout 自带的大段候选预览（非可控），改用本地文件读取候选，避免重复输出导致成本膨胀。\n- 核对预算已高时停止逐条精确定位，做最后一次输出极简的精确批量取证（如 Python 全文搜索）覆盖全部存疑条目后收敛。",
+                "after": "- 候选很多、输出被截断或读取大型筛选结果时，先把大批量候选解析成紧凑清单和索引，再按有界批次检查缺失条目，不凭被截断的显示下结论。\n- glob 工具因模式必须是数组而报错时，纠正调用形状并补读缺失范围。\n- 核对大量候选时，初始化整读分组文件掌握全文是必要一步，但随后必须收敛：改用缩小到项目根、多 pattern、files_with_matches（仅输出命中路径）的组合，把输出压到极小以控制成本。\n- 逐段读取候选全文成本过高时，停止逐段读取，改用一次批量脚本：自动识别项目目录、提取代码标识符、在对应项目代码库中 grep 验证，并输出精简命中统计。\n- 脚本输出为空时先查 stderr；格式化占位符类型错误（如 `%d` 接到字符串）改为 `%s` 后再运行。\n- cost-meter 提示的高开销若来自筛选脚本 stdout 自带的大段候选预览（非可控），改用本地文件读取候选，避免重复输出导致成本膨胀。\n- 核对预算已高时停止逐条精确定位，做最后一次输出极简的精确批量取证（如 Python 全文搜索）覆盖全部存疑条目后收敛。\n- Mixed path separators (forward slash vs backslash) in the file matcher can produce false FILE_NOT_FOUND results; before judging INVALID, recheck disputed files with corrected matching instead of treating the separator mismatch as missing code.\n- Recursive globs are slow; when the evidence script is already running in the background, collect its results instead of repeatedly issuing deep recursive globs."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

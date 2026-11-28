@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:18:45+08:00
+verdict_note: 苏住房C 仓 ImageUploader/ZsUploader/pages_owner/zhi2-mobile-shimin 命中；上传 API 按平台修复描述属实。
+---
 # ImageUploader 微信小程序上传报错修复
 苏住房C `ImageUploader.vue` 直接调用 `uni.chooseFile` 在微信小程序端不支持，导致 `register` 页上传报错，已按平台选择 API 修复。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

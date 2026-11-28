@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:55:06+08:00
+verdict_note: 园区物管2.0 mapOverview/index.vue 中未见 1.22fr/1.12fr，描述的具体栅格比例在当前代码无法证实。
+---
 # 地图概览页底部栅格间距调整
 园区物管2.0 地图概览页底部一行用 CSS Grid 布局，原比例致右侧排名区域偏窄、间距偏大，已调整为更均衡的占比。
 

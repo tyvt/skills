@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:59:27+08:00
+verdict_note: 苏住房C houseCard.vue 实存 showTypePrefix，形态前缀条 prop/渲染/映射描述属实。
+---
 # 卡片图片底部形态前缀条showTypePrefix
 苏找房二手房卡片图片底部「二手 | 📍 区域名」前缀条由showTypePrefix控制，需同时落地prop、模板渲染、列表页数据映射三段。
 

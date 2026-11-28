@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:47:28+08:00
+verdict_note: 宿迁苏服办 src/pages/leaseContract/index.vue-35 恰为 v-else-if="curValue == 4 && contractShow"，-150 有 curValue==4 分支，与描述一致。
+---
 # 接口异常致租赁表单空白分析
 宿迁苏服办 leaseContract 模块在接口异常时部分步骤表单出现“空白”效果。
 

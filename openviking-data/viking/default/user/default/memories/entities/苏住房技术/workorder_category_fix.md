@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:50:01+08:00
+verdict_note: requestObjectsFormatter 在工单分类 index.vue 实存；禅道库确认 bug 6071 于 2026-11-03 11-25-33 由 tiany 解决，属实。
+---
 # 苏住房工单分类诉求对象渲染修复（Bug #6071）
 苏住房生产环境项目管理-马上办-工单分类页，报修分类列表的诉求对象曾与编辑弹窗不一致，已于 2026-11-03 修复闭环。
 ## 根因

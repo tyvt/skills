@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:18:18+08:00
+verdict_note: 苏住房防汛C端 仓库存在，src/pages/data/index.vue 含数智页面，项目实体描述属实。
+---
 # 苏住房防汛C端
 苏住房防汛C端移动查询H5项目，基于 uni-app Vue3 的 C 端移动网页，包含数智页面等模块。
 

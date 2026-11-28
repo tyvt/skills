@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:15:40+08:00
+verdict_note: 全仓 .vue 无 companyNames，也无 threeData[threeDataIndex]?.companyNames 可选链；project=bugfix、基线 none，无任何代码证据可证
+---
 # index.vue 访问未就绪 threeData 项致 companyNames 报错
 index.vue 模板直接访问 `threeData[threeDataIndex].companyNames`，在接口返回前 `threeData` 初始为空数组，项不存在时抛 `Cannot read properties of undefined (reading 'companyNames')`。
 

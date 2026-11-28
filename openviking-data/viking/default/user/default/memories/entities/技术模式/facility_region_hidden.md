@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:15:14+08:00
+verdict_note: facility/index.vue 有物业管理区域左侧label、B端自动带入注释，isGTerminalLike 在 getters.js/terminalUser.js，描述属实。
+---
 # 物业管理区域选择器受端别限制隐藏
 facility/index.vue 物业管理区域选择器受 isGTerminalLike 限制隐藏，物业企业管理员无法选择区域维护设备。
 ## 问题根因

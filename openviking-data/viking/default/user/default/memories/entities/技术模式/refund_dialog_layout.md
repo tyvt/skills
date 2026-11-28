@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:17:09+08:00
+verdict_note: 产品2.0 AccountRefundTable.vue 无 label-position=top、无 white-space-nowrap，el-col 为 12/12 非 7/17；所述弹窗布局修复未落地。
+---
 # 退款利息计算弹窗标签布局修复
 产品2.0 「退款利息计算」弹窗左侧标签竖排问题已修复，改为顶部对齐标签与左右分栏。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

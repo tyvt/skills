@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:43:05+08:00
+verdict_note: 苏住房C pages_guard/index/index.vue 精确命中，统计条对齐修复描述与文件一致。
+---
 # Cloud guard stat bar misaligned due to white-bg icon layout error
 In SuHousingC, `pages_guard/index/index.vue` stat bar right side misaligned because of white-bg icon layout error, fixed in cursor session 20dc5c80.
 

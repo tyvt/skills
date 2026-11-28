@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:55:07+08:00
+verdict_note: 无锡市区小程序嵌入H5 elevatorPubEngCons/detail.vue-111/113 从 vue 与 @dcloudio/uni-app 导入 nextTick/onLoad，一致
+---
 # onLoad与nextTick未导入报错修复
 在无锡市区小程序嵌入H5的elevatorPubEngCons页面中，<script setup>使用了onLoad和nextTick但未导入，导致报错。
 
@@ -14,7 +19,6 @@
 - 验证会话fc168ac2：elevatorPubEngCons页面onLoad未定义，补导入后修复
 - 涉及文件：zhi2-mobile-admin-h5-c-unlimited/src/pages_benefit/elevatorPubEngCons/detail.vue、src/pages_benefit/elevatorPubEngCons/index.vue
 - 所属项目：无锡市区小程序嵌入H5；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

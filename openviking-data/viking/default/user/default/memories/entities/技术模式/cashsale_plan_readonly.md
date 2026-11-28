@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:20:14+08:00
+verdict_note: CashsaleDetail.vue 含 CashsalePlanFillForm+openPlanPage，现售只读分离组件属实。
+---
 # 用于现售计划维护的分离组件区分编辑与只读
 在 Suzhou Real Estate Monitoring V3 项目中，`CashsaleDetail.vue` 使用 `openPlanPage(false)` 进行编辑，使用 `openPlanPage(true)` 进行只读，并采用专用组件 `CashsalePlanFillForm.vue`。
 

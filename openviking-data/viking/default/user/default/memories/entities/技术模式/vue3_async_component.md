@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:17:57+08:00
+verdict_note: 产品2.0 及全仓源码均无 defineAsyncComponent 业务用法（仅 vue.js 内嵌），Settings/index.vue 亦无；记忆所述修复不在现状中。
+---
 # Vue3 局部异步组件须用 defineAsyncComponent
 Vue3 在 `components` 选项里直接写 `() => import(...)` 会把 Promise 当组件渲染，须改用 `defineAsyncComponent` 包裹。
 
@@ -15,7 +20,6 @@ Vue3 在 `components` 选项里直接写 `() => import(...)` 会把 Promise 当�
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=2-0
-
 
 <!-- MEMORY_FIELDS
 {

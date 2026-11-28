@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:21:52+08:00
+verdict_note: 苏州市房地产监测V3 toB/agencyRecord/detail.vue 含 COMPANY_RECORD_CHANGE_SPECIAL_SUBMIT_API，与固定特提接口一致。
+---
 # 机构变更提交固定调用特提接口
 苏州市房地产监测V3 中机构变更提交因 `resolveSubmitApi` 读取菜单/流程配置覆盖回退值误打旧接口，改为固定调用特提接口。
 

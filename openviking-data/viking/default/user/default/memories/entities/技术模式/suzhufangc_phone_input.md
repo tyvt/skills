@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:42:36+08:00
+verdict_note: cancellationForm.vue 仍用 uni-easyinput disabled(L11)，无 form-plain-input、maskedPhone；form.scss 无 form-plain-input，formatter.js 仅有 blurPhone 无 securePhone。主要修复未落地。
+---
 # 苏住房C 手机号只读展示用原生 input 与脱敏分离
 苏住房C 市民端手机号只读展示须换原生 input + 全局 .form-plain-input，模板脱敏值与业务完整值分离。
 

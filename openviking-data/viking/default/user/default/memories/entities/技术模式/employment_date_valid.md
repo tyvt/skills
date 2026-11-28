@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:47:19+08:00
+verdict_note: propertyManager/detail.vue含入职日期不能为空校验文案与employmentDate字段，修复属实
+---
 # 物业管家入职日期校验文案修复（苏住房G）
 苏住房G 项目 propertyManager/detail.vue 中 employmentDate 校验文案与标签不一致已修复。
 ## 问题根因

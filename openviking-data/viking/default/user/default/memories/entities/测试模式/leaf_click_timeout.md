@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:41:18+08:00
+verdict_note: Playwright 侧栏点击超时经验：先展开父级+waitFor visible+scrollIntoViewIfNeeded 是稳定做法；属通用排障方法论，非幻觉非垃圾
+---
 # 侧栏叶子点击超时遮挡
 登录后批量点 sidebar-leaf-menu 时，Playwright 报 element not stable 或 subtree intercepts pointer events，用例超时。
 

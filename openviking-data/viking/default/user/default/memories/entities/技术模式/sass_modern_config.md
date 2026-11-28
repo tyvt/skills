@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:14:45+08:00
+verdict_note: vite.config.js 实含 modern-compiler/silenceDeprecations/legacy-js-api，属实
+---
 # Sass 弃用警告消除配置
 Dart Sass 旧版 JS API（legacy-js-api）触发弃用警告，须在 Vite 配置中启用 modern-compiler 并静音。
 ## 问题根因

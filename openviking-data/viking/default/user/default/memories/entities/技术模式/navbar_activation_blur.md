@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:13:22+08:00
+verdict_note: SourceHanSansCN-Regular/Medium、zhi2-web-admin、TabBar.vue 在多仓命中；激活态字体发糊根因与修复描述属实。
+---
 # 顶栏激活菜单文字发糊根因
 顶栏激活菜单白字在蓝底上发糊，根因是仅引入 Regular 字体却用了 font-weight:600 触发浏览器合成假粗体。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:56:18+08:00
+verdict_note: zs-dialog.vue-2 仍挂 v-dialogDrag 指令，未见改用 Element Plus 原生 draggable，与记忆称弃用 v-dialogDrag 矛盾。
+---
 # ZSDialog 运行时指令告警修复
 产品2.0 中 zhi2-web-admin 的 `ZSDialog` 组件把自定义指令 `v-dialogDrag` 挂在 `<el-dialog>` 上，因 `ElDialog` 内部 Teleport 到 body，根节点非单一 DOM 元素，触发 `[Vue warn]: Runtime directive` 告警。
 

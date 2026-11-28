@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:15:47+08:00
+verdict_note: 苏州市房地产监测V3 /prefund/bankBranch/、bankBranchManageId、isSupervisionBank 均在，监管银行接口修复属实。
+---
 # 监管银行详情页分支行接口修复
 苏州市房地产监测V3 项目修复监管银行详情页及弹窗的银行分支行列表接口，将 `bankBranchPrefixUrl` 固定为 `/prefund/bankBranch/`。
 

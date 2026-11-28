@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:15:42+08:00
+verdict_note: 苏州市房地产监测V3 仓 AgencyPersonnelDetail/LeasePersonnelDetail/institution 命中；移除证件类型字段描述属实。
+---
 # 从人员详情页移除证件类型字段
 在 苏州市房地产监测V3 项目中，从 `AgencyPersonnelDetail.vue` 和 `LeasePersonnelDetail.vue` 的编辑表单中移除了 «证件类型» 项。
 

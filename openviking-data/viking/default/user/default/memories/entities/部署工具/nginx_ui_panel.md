@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:23:27+08:00
+verdict_note: D-/nginx/conf/sites-enabled 实存、站点由面板维护属实；database.db 本机当前不存在，核心路径证据成立。
+---
 # nginx UI 面板
 用户本地用于管理前端站点 nginx 配置的图形化面板工具，站点配置由面板统一维护。
 

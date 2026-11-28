@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:48:19+08:00
+verdict_note: 淮安物管 SearchFormItem.vue-41 有 labelModel，formatters/index.js 有 regionName，zs-region-select 组件存在，编码+名称同步描述属实。
+---
 # 淮安物管列表区划筛选同步编码与名称
 列表筛选项改为 regionCode 后，因部分表按名称存区划，需同时传 regionCode 与 regionName 才能保证筛选准确。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:21:03+08:00
+verdict_note: propertyManager/detail.vue 有「物业服务人员姓名」label 与 isProjectManager 条件，标签修复属实。
+---
 # 物业服务人员姓名标签修复（苏住房G）
 苏住房G 项目 propertyManager/detail.vue 修复新增时字段标签误显示「姓名」问题。
 

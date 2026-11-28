@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:16:36+08:00
+verdict_note: zs-table-column/shareholder 命中，scheduleDistributeRemainingWidth 等符号在多仓存在；列宽闪动修复描述属实。
+---
 # zs-table列宽闪动修复
 苏州市房地产监测V3 中 zs-table-column 因两段异步改宽叠加导致列宽闪动的问题已修复。
 

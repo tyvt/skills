@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:20:55+08:00
+verdict_note: httpInstance/setTokenV1/v1Instance/tokenV1 命中苏住房C/zhi2-mobile-shimin/src/api，tokenV1集中预取与去拦截描述属实
+---
 # V1 Token策略调整
 苏住房C移除V1请求层拦截并集中管理tokenV1预取，修复实名认证状态判断异常。
 

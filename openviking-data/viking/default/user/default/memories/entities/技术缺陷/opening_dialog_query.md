@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T21:52:14+08:00
+verdict_note: 园区物管2.0 源码命中 OpeningBuildingDialog/OpenDetailTable.vue 与 originData，handleQuery 仅内存过滤修复上下文属实。
+---
 # 开户楼栋弹窗查询失效
 维保开户模块中 OpeningBuildingDialog.vue 的 handleQuery 仅对内存 originData 做 filter，不发 listUrl 请求，表现为点查询没反应。
 
@@ -18,7 +22,6 @@
 - 所属项目：园区物管2.0（项目2-0）
 - 验证证据：src=2-0/021.md
 - 来源会话：d1b2d0b3-aa25-42eb-93c8-7a169f622410
-
 
 <!-- MEMORY_FIELDS
 {

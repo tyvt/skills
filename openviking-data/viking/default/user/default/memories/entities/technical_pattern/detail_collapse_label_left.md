@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:44:13+08:00
+verdict_note: 苏州V3 命中 detail-form.scss 与 collapse-container，label-left 折叠区底部间距重置属实
+---
 # Collapse Label-Left Bottom Spacing Reset
 In Suzhou Real Estate Monitoring V3, the `label-position="left"` collapse area (enterprise network access / change filing) missed the bottom padding reset rule in `detail-form.scss`.
 ## Root Cause
@@ -14,7 +19,6 @@ In Suzhou Real Estate Monitoring V3, the `label-position="left"` collapse area (
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：22342137-7680-4a86-9ec8-e4647eb82f33
-
 
 <!-- MEMORY_FIELDS
 {

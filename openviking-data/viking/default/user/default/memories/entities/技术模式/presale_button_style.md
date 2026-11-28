@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:48:31+08:00
+verdict_note: PresaleBuildingTable.vue 存在且已无 el-icon-edit，与按钮文案统一、去编辑图标描述一致
+---
 # 预售域按钮样式统一
 苏州市房地产监测V3 的 zhi2-web-admin 按需求统一了预售域按钮文案与图标。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:43:03+08:00
+verdict_note: 惠山小程序pdfPreview.vue实际采用canvas渲染(pdf-canvas-host/getId)，web-view计数为0，记忆称用<web-view -src>加载PDF与现状不符。
+---
 # PDF预览基于web-view规避业务域名约束
 惠山小程序因业务域名约束不可引第三方，新增 pdfPreview.vue 以 web-view 加载解码后的 URL，并在 utils 中改用 encodeURIComponent 跳转；web-view 内根路径 PDF 须同源否则 404。
 

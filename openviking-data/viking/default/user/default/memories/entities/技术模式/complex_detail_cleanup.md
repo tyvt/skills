@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:45:22+08:00
+verdict_note: 产品2.0 publicQuery/complex/detail.vue 存在(627行)，PROPERTY_COMPLEX_TYPE/propertyServicesTable/area mixin 已从该文件移除，冗余清理属实。
+---
 # publicQuery 物业综合体详情页冗余代码清理
 产品2.0 的 zhi2-web-admin 中清理 `publicQuery/complex/detail.vue` 从物业详情页复制但未使用的代码。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 所属项目：产品2.0；来源会话：117b67e8-4e61-4da7-9503-e0038e998ea7；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

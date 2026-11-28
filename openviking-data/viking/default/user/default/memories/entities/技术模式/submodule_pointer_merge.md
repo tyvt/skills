@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:21:07+08:00
+verdict_note: 提交7e21c98实存于淮安物管仓，rangeTable.vue两文件在库，子模块指针远端合并描述属实
+---
 # 子模块指针冲突远端合并
 淮安物管 zhi2-web-admin 子模块指针冲突以远端版本合并解决并提交至 develop/v2.6.1。
 
@@ -17,7 +22,6 @@
 - 验证证据：extracted source=cursor project=淮安物管
 - 验证证据：src=淮安物管/015.md
 - 来源会话：7756c9bc-d9e8-42f7-84ab-da399d9a7ecd；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

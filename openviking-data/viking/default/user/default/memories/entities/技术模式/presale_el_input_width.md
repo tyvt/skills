@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:31:35+08:00
+verdict_note: V3 实见 narrative-block、PresalePlanFillForm(各2处)，el-input 宽度修复相关文件在，一致。
+---
 # 预售模板.el-input全宽撑满日期选择器
 苏州市房地产监测V3 预售模板中 `.narrative-block` 内 `.el-input` 设 `width: 100%` 导致日期选择器撑满整行。
 

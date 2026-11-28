@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:55:13+08:00
+verdict_note: 通用 Git 行为说明，gitlink 脏语义正确，涉及 zhi2-web-admin/.gitmodules 实存，无矛盾证据。
+---
 # 子模块切回分支后父仓 Gitlink 显脏为预期
 子模块切回其他分支后父仓库 gitlink 显示脏是 checkout 正常结果，但合并到共享集成分支须显式征询。
 

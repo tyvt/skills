@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:54:53+08:00
+verdict_note: 苏州市房地产监测V3 companyBasicInfoShared.js-15 含 buildCompanyRecordChangeSavePayload，变更页引用，administrativeArea 修复属实。
+---
 # 开发/经纪机构变更保存参数修复
 苏州市房地产监测V3 中修复 `companyRecordChange/add` 请求缺失 `administrativeArea` 的问题，统一使用 `companyBasicInfoShared.js` 的构建函数。
 

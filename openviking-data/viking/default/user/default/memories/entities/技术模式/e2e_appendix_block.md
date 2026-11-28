@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:07:06+08:00
+verdict_note: 苏州市房地产监测V3 checkRequiredAppendix与uploadRequiredAppendix均在代码/E2E命中，必传附件拦截根因与封装属实
+---
 # E2E保存超时因未传必传附件被前端拦截
 苏州市房地产监测V3 的经纪机构分支保存 E2E 测试中，因未上传必传附件导致前端拦截、保存请求未发出而超时。
 

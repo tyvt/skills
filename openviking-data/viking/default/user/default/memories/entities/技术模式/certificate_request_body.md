@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:47:12+08:00
+verdict_note: 苏州市房地产监测V3的api/jgyh/cbyh.js中certificateInfo/companyApplyId计数均为0，全仓无certificateInfo，请求体改对象描述与现状不符。
+---
 # 证书请求体作为对象
 在苏州市房地产监测V3项目的 zhi2-web-admin 中，证书接口的请求体应为对象 `{ companyApplyId }` 而非裸 ID。
 
@@ -18,7 +23,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：b13e0131-0391-4d9f-9e4c-9a23fc4f3322
-
 
 <!-- MEMORY_FIELDS
 {

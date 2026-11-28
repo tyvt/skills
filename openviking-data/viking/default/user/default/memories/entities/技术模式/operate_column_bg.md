@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T09:21:56+08:00
+verdict_note: zs-operate-column.vue 第127行注释及第131行仅对 body-wrapper 单元格设 background-color-#fff!important，表头不作用，修复属实。
+---
 # 操作列表头背景色缺失修复
 淮安物管 zhi2-web-admin 中 `zs-operate-column` 组件因非 scoped 样式将强制白底作用于表头，导致「操作」列背景色缺失的修复约定。
 
@@ -21,7 +25,6 @@
 - 验证证据：extracted source=cursor project=淮安物管
 - 验证证据：src=淮安物管 cursor 提取
 - 所属项目：淮安物管；来源会话：90849550-cbec-4e10-ad4a-35a4b2cf03ba；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

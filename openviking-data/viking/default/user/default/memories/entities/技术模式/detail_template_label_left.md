@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:21:50+08:00
+verdict_note: 苏州市房地产监测V3 detail-template.vue getLabelAlignClass/getLabelContentStyle 默认均为 left 与 flex-start，CSS flex-start 在，左对齐变更属实。
+---
 # detail-template 中标签的左对齐
 在 Suzhou Real Estate Monitoring V3 中，`detail-template.vue` 的标签默认对齐方式已更改为左对齐。
 
@@ -16,7 +21,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：0e6522ee-5877-4b0d-9156-b0f67a688a71
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T14:08:29+08:00
+verdict_note: 全仓无normalizeLegacyPageUrl、无route-map.js(EXIST=False)、src/utils/route-map.js不存在；记忆所述函数与文件均无实机证据
+---
 # 旧页面路径兼容修复
 苏住房C小程序消息中心点击公告详情时因后端返回旧路径导致navigateTo找不到页面，新增统一兼容函数修复。
 

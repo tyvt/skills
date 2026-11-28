@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:58:37+08:00
+verdict_note: 苏住房C src/utils/index.js 实存 resolveStaticUrl 并按文件名(filename)映射，构建产物含 pages_transaction，映射修复属实。
+---
 # resolveStaticUrl 按文件名映射分包
 苏住房C(zhi2-mobile-shimin)的 `resolveStaticUrl` 原按路由推断静态图分包，导致跨包加载失败，后改为按文件名映射。
 

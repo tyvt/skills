@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T11:32:23+08:00
+verdict_note: 技术模式决策记忆：产品2.0 version-check.js 与 wechatapph5 缓存要素可在代码查到，无反证；nginx 配置在部署侧不在仓内
+---
 # web-view 内 H5 缓存更新方案
 微信小程序 web-view 嵌入的 H5 在用户不清缓存时也能更新版本的技术方案与取舍。
 
@@ -24,7 +28,6 @@
 - token 不能替代时间戳：拼在 `#` 后不参与 HTTP 请求；拼在 `#` 前会重新引入会话固定漏洞且每次登录变导致重复下载。
 - 生产入口地址示例：`https://sipps.sipac.gov.cn/wechatapph5/?t={毫秒时间戳}#/`
 - 时间戳方案代价：每次打开都完整下载 HTML（无 304）、失去灰度控制、日志按 URL 聚合会碎；index.html 很小可忽略。
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:26:27+08:00
+verdict_note: resolveProvinceLevelRegion/resolveFullRegionName 命中苏州市房地产监测V3/src/formatters/index.js-153/165，地区格式化统一属实
+---
 # 行政区划格式化工具统一排查
 苏州市房地产监测V3 项目中，行政区划展示应以 `@/formatters/index.js` 公共能力为准，避免各页面重复拼接。
 

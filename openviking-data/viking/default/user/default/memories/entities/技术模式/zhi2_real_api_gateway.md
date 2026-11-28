@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:48:05+08:00
+verdict_note: 苏住房防汛C端 vite.config.ts-6 含真实网关 c.h5-zhishu...suzhufang，VITE_API_PROXY_TARGET/flood-token-v1 均在代码中，描述吻合。
+---
 # 苏住房防汛C端真实接口网关与代理配置
 苏住房防汛C端H5（zhi2-mobile-query-h5-c-unlimited，来源会话 2026-11-11）切到真实接口测试时探明的网关地址、代理坑与接口鉴权状态。
 

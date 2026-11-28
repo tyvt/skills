@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:41:42+08:00
+verdict_note: swiperComponent.vue 仍为 -key="index"(L7)、item.fileSite 无可选链；detail.vue 仍逐条 this.allImg.push(L421/426)。描述的可选链/稳定key/一次性赋值在源码均不存在。
+---
 # New house swiper null protection and unstable key crash
 SuZhuFang C new house carousel component lacked null protection and used index as key, causing item undefined error in WeChat mini program after video insertion.
 
@@ -20,7 +25,6 @@ SuZhuFang C new house carousel component lacked null protection and used index a
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：db12bfb7-5b5d-404f-93cd-258941957c3c
-
 
 <!-- MEMORY_FIELDS
 {

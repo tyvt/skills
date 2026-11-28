@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:18:31+08:00
+verdict_note: AgreementDetailsDialog 实含 DetailTemplate/dialogFormMode/DETAIL_COL_THREE/initRegulatorAmount，属实
+---
 # 监管弹窗视图态DetailTemplate改造
 苏州市房地产监测V3 中监管协议签署与监管项目详情弹窗的查看态已统一改为 DetailTemplate 展示。
 

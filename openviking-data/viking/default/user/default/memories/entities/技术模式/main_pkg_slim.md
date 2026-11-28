@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:46:42+08:00
+verdict_note: 苏住房C源码无mainStaticPaths.js，apply-empty.png/empty_house.png仅见记忆存档与他仓，描述的瘦身文件缺失
+---
 # 小程序主包瘦身与白名单同步
 苏住房C 小程序主包超 2048KB 上传限制，通过迁移分包专属资源并同步裁剪 mainStaticPaths 白名单解决。
 

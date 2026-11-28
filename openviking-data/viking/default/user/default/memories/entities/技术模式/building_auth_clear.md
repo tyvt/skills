@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:56:19+08:00
+verdict_note: 园区公共收益 存在 clearSelectionOnTreeChange 与跨宗地选择提示文案，属实
+---
 # 楼幢授权跨宗地选择限制（clearSelectionOnTreeChange）
 园区公共收益项目已实现楼幢授权仅保留宗地维度、切换宗地清空已选的逻辑。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:16:54+08:00
+verdict_note: property/complex/index.vue 含 tableColumnsKey，自定义列重排修复属实。
+---
 # 物业管理区域备案列表自定义排序保存后不生效修复
 园区公共收益项目修复 `property/complex/index.vue` 自定义排序保存后列表字段顺序界面未变化的问题。
 

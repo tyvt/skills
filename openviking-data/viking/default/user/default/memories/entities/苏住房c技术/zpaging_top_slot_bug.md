@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:13:29+08:00
+verdict_note: 苏住房C 源码命中 z-paging、ZsSearch 与 #top 具名插槽，z-paging 固定层须用 #top 放页头的模式属实。
+---
 # z-paging全屏固定层须用#top插槽放页头
 苏住房C小程序z-paging组件全屏固定定位会盖住外部搜索框，页头必须移入其#top具名插槽。
 ## 问题现象

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:20:45+08:00
+verdict_note: i淮安公版命中 userStore.houseId/options.houseId/currentHouse.houseId，与统一 houseId 来源修复一致。
+---
 # H5外链houseId来源修复
 i淮安公版 H5 外链或带参打开时，维修资金页因 currentHouse 为空一直走「请先选择房屋」，已统一 houseId 解析来源。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:57:24+08:00
+verdict_note: 代码库存在全局 zs-pagination 组件及多个 dialog 文件，弹窗分页全局注册修复与描述一致。
+---
 # 弹窗分页组件全局注册修复
 苏州市房地产监测V3 中 5 个弹窗的 `<pagination>` 已改为全局注册的 `<zs-pagination>`，消除 Vue 警告。
 

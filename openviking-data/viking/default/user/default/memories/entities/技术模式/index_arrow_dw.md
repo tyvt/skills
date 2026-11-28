@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:22:54+08:00
+verdict_note: 门户 index-new.vue 未找到 dw() 描边箭头、aria-hidden 或「公示公告」箭头相关代码（仅 box-sizing-border-box），设计稿箭头修复描述与现状不符。
+---
 # 首页装饰箭头改用dw描边
 门户首页 index-new 「公示公告」等列表右侧「更多」箭头原用字符 › 且固定16px，未走 dw() 缩放，改为纯CSS描边箭头对齐1024设计稿。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

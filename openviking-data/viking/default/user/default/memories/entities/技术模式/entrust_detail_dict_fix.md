@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:52:57+08:00
+verdict_note: 苏州V3 entrustSale 详情页、biz_state 字典键、dictLabel 预翻译均实存，字典回显修复属实。
+---
 # 委托代售详情页字典回显修复
 苏州市房地产监测V3 项目修复委托代售详情页字典回显，统一业务状态字典 key 与展示方式。
 

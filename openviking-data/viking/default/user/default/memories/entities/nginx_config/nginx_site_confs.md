@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:20:12+08:00
+verdict_note: nginx conf 命中 dev.zhi.com/test.zhi.com，部署网关配置方案存在
+---
 # Nginx Site Confs (deploy-env)
 Windows nginx site configuration pairs for the eight deploy-env projects, where each project's main conf serves the dev gateway on base+1 and its `-test.conf` serves the test gateway on base+2.
 

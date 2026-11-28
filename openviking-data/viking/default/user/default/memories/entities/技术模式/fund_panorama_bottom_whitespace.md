@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:43:23+08:00
+verdict_note: 园区物管2.0 fundPanorama/index.vue 命中 designMeasuredH 3 次且无 min-height-1080px、无 Math.max(1080)，去固定下限修复属实。
+---
 # 缩放舞台页底部大留白根因
 园区物管2.0 中 fundPanorama 数据大屏内容不足时纵向底部出现大片留白，根因是设计区被强行垫到至少 1080px。
 

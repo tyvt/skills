@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:23:08+08:00
+verdict_note: 苏住房C publicNotice.vue-74 实见 res.rows=res.data?[res.data]-[]、res.total 同步判空；ListContractIndex.vue 有 v-if=detailData、prop default ()=>({})，与描述一致。
+---
 # 无合同接口返回null未判空致列表渲染报错
 苏住房C移动端公告页接口无合同时返回data:null，未判空致列表含null渲染报错。
 

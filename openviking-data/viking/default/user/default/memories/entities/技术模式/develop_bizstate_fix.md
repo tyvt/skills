@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:45:55+08:00
+verdict_note: develop/index.vue 含 defaultBizState="2"，与开发企业列表默认已备案筛选描述一致。
+---
 # 开发企业列表默认已备案筛选修复
 苏住房G 开发企业列表页进入时会默认按「已备案」筛选，与物业服务企业页行为一致。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:48:55+08:00
+verdict_note: V3 styles/variables.css-42/55/57 含 --detail-section-gap-16px、--detail-block-gap 与 --detail-section-form-row-gap-var(--detail-block-gap)，间距统一属实。
+---
 # 详情页表单项与折叠面板间距全局统一
 苏州市房地产监测V3 中详情页间距变量语义化并全局统一纵向间距。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:26:36+08:00
+verdict_note: 苏州V3 contract/index.vue 命中 getContractMainInfo，与 add 模式去多余请求修复一致。
+---
 # 合同add模式带ID不补拉主信息避免重请求
 contract/index.vue 的 getDetail() 删除 add 模式带 contractId 补拉 getContractMainInfo 代码块，消除首次签订新增多余请求。
 

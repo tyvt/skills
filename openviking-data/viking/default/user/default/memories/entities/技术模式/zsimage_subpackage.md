@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:00:01+08:00
+verdict_note: 命中 ZsImage.vue、zs-image 组件与 publishHouse，图片分包改造属实。
+---
 # ZsImage subpackage 静默失败
 苏住房C 的 publishHouse/type.vue 问号图标因 ZsImage 的 subpackage 属性指错分包，资源路径解析失败而静默不显示。
 

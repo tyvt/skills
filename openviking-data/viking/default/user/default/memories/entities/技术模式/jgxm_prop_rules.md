@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:47:22+08:00
+verdict_note: 苏州V3 命中 detailLayout.js、detail.vue、-deep(.el-input)，与 jgxm 详情页 prop/rules 审查记录一致。
+---
 # 监管项目prop与rules不一致致校验失效
 审查 `jgxm/detail.vue` 发现 prop 与 rules 不一致导致 required 校验可能绑不上表单项。
 

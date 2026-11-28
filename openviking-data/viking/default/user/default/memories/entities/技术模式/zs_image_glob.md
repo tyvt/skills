@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:06:53+08:00
+verdict_note: 江阴H5 components/zs-image/zs-image.vue含staticUrlMap与import.meta.glob，glob映射替代字符串拼接已落地
+---
 # zs-image 弃用字符串拼接改用 glob 映射
 zs-image 原依赖运行时 /static/... 字符串拼接加载本地图易失效，改用 import.meta.glob 建立 staticUrlMap。
 

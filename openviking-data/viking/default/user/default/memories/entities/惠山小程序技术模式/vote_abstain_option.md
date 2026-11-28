@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:48:37+08:00
+verdict_note: 惠山小程序 命中 myOptionList/selectVote/participate.vue，弃权选项来源描述属实
+---
 # 一般表决弃权选项来源
 一般表决的「弃权」选项来自接口返回的 myOptionList，由 participate.vue 调用 selectVote 请求映射至 vote store。
 

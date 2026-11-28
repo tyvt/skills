@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:47:24+08:00
+verdict_note: 小程序 命中 refreshPortalProfile/mergeCtUserIdentityHouseIntoPortalUser/portal-user.js，门户房屋快照链路属实
+---
 # 物业门户 refreshPortalProfile 须串联 profile 后立刻拉房屋写快照
 门户用户刷新不能只依赖 devRefreshPortalHouseIfEmpty，须在 profile 成功后立即合并房屋并写快照，避免重复打房屋接口。
 

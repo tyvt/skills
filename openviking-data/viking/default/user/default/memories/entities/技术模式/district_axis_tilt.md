@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:16:02+08:00
+verdict_note: chartOptions.js 实含 buildDistrictManageOption/containLabel，区县轴倾斜属实
+---
 # 监管账户横坐标动态留白倾斜
 苏住房G监管账户(mapOverview)图表按区县数量动态调整x轴留白与标签倾斜，避免标签遮挡。
 

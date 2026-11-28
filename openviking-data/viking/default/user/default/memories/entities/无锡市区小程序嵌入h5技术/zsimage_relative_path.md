@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:45:56+08:00
+verdict_note: 无锡H5 命中 ZsImage.vue 与 fallBackSrc，H5 相对路径改造属实
+---
 # ZsImage组件H5相对路径改造
 ZsImage.vue已改为H5端图片使用相对路径，不再依赖IMAGE_BASE或VITE_*环境变量，兼容/sz/等二级路由。
 

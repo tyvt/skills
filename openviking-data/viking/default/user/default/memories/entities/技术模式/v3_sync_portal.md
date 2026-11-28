@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:49:08+08:00
+verdict_note: 门户 zhi2-web-admin/package.json 含 test-e2e-list-table-column-width 脚本，V3 组件同步至门户描述可被代码佐证。
+---
 # V3 公共组件同步至门户
 苏州市房地产监测V3 9月末公共组件与全局 UI 已同步到门户 zhi2-web-admin，npm run build 通过。
 
@@ -20,7 +25,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

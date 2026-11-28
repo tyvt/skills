@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:48:57+08:00
+verdict_note: 无锡市区G 命中 tencentDistrictBoundary 及 district/v1/search/getchildren，mapOverview 用 ECharts 行政区 GeoJSON 而非腾讯 GL 组件的描述属实。
+---
 # mapOverview ECharts GeoJSON Basemap
 In the zhi2-web-admin project's mapOverview page, the administrative division map basemap uses ECharts administrative GeoJSON instead of the Tencent GL component.
 
@@ -25,7 +30,6 @@ In the zhi2-web-admin project's mapOverview page, the administrative division ma
 - 所属项目：无锡市区G
 - 验证证据：extracted source=cursor project=无锡市区G
 - 来源会话：cddb6eee-4c9a-4c3f-9de6-1a21655f7967
-
 
 <!-- MEMORY_FIELDS
 {

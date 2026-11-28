@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:51:07+08:00
+verdict_note: 苏住房G index-wrapper.vue-6 含 useBLegacyHome、homeVariantReady，homeRoute.js 有 LEGACY_HOME_COMPONENTS，首页分流属实。
+---
 # B端首页恢复旧工作台分流
 苏住房G 后台首页通过 index-wrapper.vue 按 terminalType 分流，B 端渲染旧版 index-legacy.vue，其余走 index-v2.vue，cwzxt 走 index-bak.vue。
 

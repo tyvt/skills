@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:16:48+08:00
+verdict_note: 实机全库核对：涉及文件命中 7/8（AuthorizedFail.vue、FormLocal.vue、TypeChoose.vue、UnauthorizedPage.vue），代码现状与记忆描述一致。
+---
 # 实名认证跳过证件选择直达号码页
 苏住房C小程序实名认证入口经shouldSkipIdTypeChoose()始终返回true，直达姓名+证件号码输入页。
 

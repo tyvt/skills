@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:22:00+08:00
+verdict_note: 实机全库核对：涉及文件命中 4/4（cn_broad_signal.py、config.py、core.py、dividend_data.py），关键符号命中 2/3（spread_percentile、core），代码现状与记忆描述一致。
+---
 # spread_10y_percentile仅报告展示
 估值面板行字段 `spread_10y_percentile`（近 10 年利差分位）在投资推送项目中只用于报告展示，不参与任何买卖信号门控。
 ## 字段用途

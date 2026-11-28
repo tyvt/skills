@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:55:30+08:00
+verdict_note: 苏州市房地产监测V3 PermitInfoPanel.vue-24 含 batchNo、-26 含「系统自动生成」，批次号改只读后端生成描述属实。
+---
 # 预售批次号字段改为只读后端生成
 预售许可页 `PermitInfoPanel.vue` 与 `detail.vue` 将批次号改为禁用输入，由后端按申请次数自动生成。
 

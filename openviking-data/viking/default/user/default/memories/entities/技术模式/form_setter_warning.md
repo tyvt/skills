@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:14:01+08:00
+verdict_note: 苏州市房地产监测V3 registerFormContext.js 含 setRegisterForm，与 provide/inject+setter 方案一致。
+---
 # 未分配 Setter 的表单触发 Vue 警告
 在 Suzhou Real Estate Monitoring V3 项目中，`registerFormConsumerMixin` 将 `form` 定义为只读 computed；`CompanyRegisterSingleForm` 混合了 `detailMixins`，并在 `formMode:'add'` 时执行 `this.form = Object.assign(...)` 触发 Vue 警告；带有 `:http-request` 的 `ElUpload` 缺少 `action`。
 
@@ -18,7 +23,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：87dc18b1-c6cb-4944-ae78-7dd985b6bc0d
-
 
 <!-- MEMORY_FIELDS
 {

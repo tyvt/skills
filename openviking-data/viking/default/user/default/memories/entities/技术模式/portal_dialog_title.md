@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:41:35+08:00
+verdict_note: 门户 PortalDialogHost.vue 及 publicPortal E2E 命中，弹层页头标题命名规范描述与文件一致。
+---
 # 门户弹层页头标题命名约定
 门户 publicPortal 弹层页头标题须与首页「更多」菜单文案保持一致的后缀规范。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:12:39+08:00
+verdict_note: 苏住房C ImageUploader.vue 命中 aspect-ratio-1，与记忆修复上传格可见方案一致（zs-button--block 未命中但核心改动属实）。
+---
 # 人工添加页图片上传组件修复
 苏住房C小程序人工添加页面图片上传组件不显示且按钮过窄，已通过布局重写与样式补齐修复。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

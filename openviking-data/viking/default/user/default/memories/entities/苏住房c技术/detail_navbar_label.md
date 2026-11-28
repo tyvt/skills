@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:45:51+08:00
+verdict_note: ListIndex.vue/detail.vue/publicNotice.vue 存在，/publicNotice/detail 命中，标题透传属实。
+---
 # 多入口共用详情页导航栏标题透传
 多个列表入口共用同一详情页时，导航栏标题必须由列表将 label 透传至详情页，不能依赖页面硬编码默认值。
 

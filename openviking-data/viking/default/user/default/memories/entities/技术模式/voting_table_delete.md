@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:53:53+08:00
+verdict_note: 太仓G optionDecision VotingItemsTable.vue 与 bizState 均存在，删除按钮 disabled 与编辑一致的修复落脚点属实。
+---
 # 选项表决VotingItemsTable删除按钮禁用修复
 太仓G 选项表决详情待提交状态下，表决项操作列的删除按钮因写死 disabled 而无法点击，已改为与编辑按钮一致的可控状态。
 

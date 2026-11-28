@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:53:19+08:00
+verdict_note: 苏住房C src/pages/policy/fddydetail.vue 实存 sections 配置、contact 字段与贷款区块，与漏配贷款/联系方式修复描述一致。
+---
 # fddydetail.vue 漏配贷款区块与联系方式
 `fddydetail.vue` 的 `sections` 仅配三项遗漏贷款额度等5区块，且联系方式仅读 `contact` 致 `phone`/`mobile` 显示 `-`。
 

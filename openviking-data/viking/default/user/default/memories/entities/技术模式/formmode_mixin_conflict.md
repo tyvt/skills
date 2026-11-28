@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:17:20+08:00
+verdict_note: main.js 全局 mixin 注入 formMode computed 属实；PermitInfoPanel.vue 内无 formMode prop（仅 isView），同名冲突修复成立。
+---
 # 全局mixin与组件formMode同名冲突修复
 修复苏州市房地产监测V3中全局mixin注入的formMode computed与组件prop同名触发Vue警告的问题。
 ## 问题根因

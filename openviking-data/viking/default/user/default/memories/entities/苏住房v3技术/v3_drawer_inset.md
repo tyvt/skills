@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:54:46+08:00
+verdict_note: V3 存在 detailSideDrawerInset.js、detail-side-drawer-inset.scss、attachmentDraw，属实
+---
 # 详情页右侧无遮罩抽屉遮挡修复
 苏州市房地产监测V3 修复无遮罩右侧抽屉（modal=false）遮挡详情页第三列表单的问题，主表单整体左移。
 

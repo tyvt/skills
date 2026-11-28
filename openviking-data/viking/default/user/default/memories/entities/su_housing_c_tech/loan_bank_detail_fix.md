@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:16:23+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/4（ZsRichText.vue、bankDetail.vue、fddydetail.vue），关键符号命中 8/9（mobile、businessHours、contact、bankDetail），代码现状与记忆描述一致。
+---
 # 贷款银行详情页区块缺失修复
 苏住房C 小程序 `fddydetail.vue`（贷款银行详情页）缺失 5 个区块且联系方式显示异常，已修复。
 

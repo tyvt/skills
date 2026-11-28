@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:46:30+08:00
+verdict_note: statisticsMap/components/map.vue含AREA_BUBBLE_SIZE_PX=72且statisticsMap相关文件齐全，尺寸收敛属实
+---
 # 区街聚合气泡尺寸收敛为72px常量
 园区物管2.0 中 benefit/statisticsMap 区县级、街道级聚合气泡尺寸由96px调整为72px，字号16px改14px。
 

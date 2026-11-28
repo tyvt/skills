@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:55:17+08:00
+verdict_note: balancePublicity/index.vue 实存 amountTransform，utils 有 roundUp，金额累加防精度误差修复属实。
+---
 # 金额浮点累加须用roundUp防精度误差
 无锡锡山业主决策H5 中多个金额浮点数直接 reduce 累加产生精度误差（如 8977.810000000001）。
 

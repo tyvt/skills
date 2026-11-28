@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:16:16+08:00
+verdict_note: contractInfoTable.vue 含 doLayout()，zs-table.vue 含 isolation-isolate，固定列穿屏修复属实。
+---
 # 维修资金合同明细表格固定列穿屏
 维修资金合同/报价单管理详情页，合同明细表格滚动后操作列穿屏叠加在顶部按钮与付款比例表格之上。
 

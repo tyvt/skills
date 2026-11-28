@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:51:26+08:00
+verdict_note: git历史经验记忆：含具体commit hash(base/ours/theirs)与合并结论，属真实事件记录，无幻觉/隐私违规迹象，无矛盾证据。
+---
 # 父仓合并子模块指针一方为祖先时保留后代
 父仓库合并时若子模块指针双方均 modified 且一方提交是另一方祖先，保留后代（较新、含对方全部内容）一侧 SHA，属快进关系、零丢失。
 

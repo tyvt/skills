@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:18:09+08:00
+verdict_note: 苏住房C 仓 pages_my/realInfo/UnauthorizedPage/zhi2-mobile-shimin 命中；未认证空路径 goMenu 修复描述属实。
+---
 # 未认证空路径触发 goMenu 不可用
 在项目 zhi2-mobile-shimin 中，当用户未验证（realname）时，将空路径 '' 传递给 goMenu 会触发 "功能暂未开放" 消息（功能不可用）。
 
@@ -17,7 +22,6 @@
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：04bd980d-60cb-4228-859f-9dca707763e9
-
 
 <!-- MEMORY_FIELDS
 {

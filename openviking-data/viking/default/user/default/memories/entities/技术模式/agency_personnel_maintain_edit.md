@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:54:30+08:00
+verdict_note: 核心 computed isGTerminalPersonnelMaintainEdit/maintainOtherFieldsDisabled 在所称文件中不存在，仅 isPersonnelCancelled 命中，编辑逻辑无法证实
+---
 # 经纪机构人员G端维护编辑逻辑
 苏州市房地产监测V3 中 AgencyPersonnelDetail 在 G 端维护场景下通过一组 computed 控制字段可编辑性与保存校验。
 

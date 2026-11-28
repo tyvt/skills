@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:41:04+08:00
+verdict_note: AgencyPersonnelCertificateTable.vue与canEditSubTable在AgencyPersonnelDetail.vue均命中，组件重命名/编辑按钮属实。
+---
 # 机构人员资格证书子表编辑按钮修复
 苏州市房地产监测V3 中机构人员资格证书列表（`CertificateList.vue` 重命名为 `AgencyPersonnelCertificateTable.vue`）补全新增/删除按钮，原组件为纯只读子表。
 

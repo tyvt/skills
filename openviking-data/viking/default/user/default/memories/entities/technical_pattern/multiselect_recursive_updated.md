@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:14:49+08:00
+verdict_note: 产品2.0 MultiSelect.vue 命中 $attrs.value watcher 与受 ref 守卫的 resetInputHeight 调用，递归更新去强制调用修复属实。
+---
 # MultiSelect recursive update via resetInputHeight in updated()
 In zhi2-web-admin, MultiSelect.vue of zs-select unconditionally calls resetInputHeight in updated(), causing "Maximum recursive updates exceeded".
 
@@ -18,7 +23,6 @@ In zhi2-web-admin, MultiSelect.vue of zs-select unconditionally calls resetInput
 - 所属项目：2-0
 - 验证证据：extracted source=cursor project=2-0
 - 来源会话：533423a8-81bd-4094-9c97-d30615178fc1
-
 
 <!-- MEMORY_FIELDS
 {

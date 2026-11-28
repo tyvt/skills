@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:54:19+08:00
+verdict_note: 园区公共收益 zs-file-upload.vue 无 isAllowedFileType/MIME 双重校验，与上传校验修复描述矛盾
+---
 # 上传组件校验与prop大小写修复
 园区公共收益项目中，上传组件因文件类型校验未转小写且 prop 大小写错误导致 PDF 上传失败，已统一校验并修正 prop。
 

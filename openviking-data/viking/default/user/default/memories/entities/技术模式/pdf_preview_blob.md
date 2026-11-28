@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:23:20+08:00
+verdict_note: unified-login-visual 命中门户/package.json，createObjectURL/application/pdf 存在，PDF fetch+blob 属实
+---
 # 合同文本 PDF 预览改为 fetch+blob
 门户在 Vite 开发环境直接 window.open PDF 会回退到首页，已改为先 fetch 再用 blob URL 打开。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

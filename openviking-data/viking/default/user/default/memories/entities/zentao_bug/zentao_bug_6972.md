@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:52:46+08:00
+verdict_note: 支出合同 detail.vue 含「收款账户开户银行」必填项；禅道库确认 bug 6972 resolved/fixed 2026-11-25、zhoudongdong，属实。
+---
 # 禅道缺陷 6972
 禅道缺陷 6972「收款账户开户银行必填校验」于 2026-11-25 修复并验证惠山二期G zhi2-web-admin 支出合同备案详情新增页，经 P0 硬交接由下一跳当日完成双仓推送、带图回写与清理，全链路终止。
 

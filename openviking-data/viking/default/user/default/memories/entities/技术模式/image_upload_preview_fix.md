@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:16:55+08:00
+verdict_note: 园区物管2.0 ImageUpload/index.vue findIndex 命中，代码一致
+---
 # ImageUpload 多图预览匹配修复
 园区物管2.0 全局公共组件 ImageUpload 修复多图上传后预览索引错乱问题。
 

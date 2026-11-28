@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:31:06+08:00
+verdict_note: CHART_BLOCKS、PANORAMA_API_LOADERS、upsertChart、formatThousands、assetPanorama 均命中。
+---
 # 图表结构配置驱动与加载合并
 园区物管2.0 资产全景页将重复的环形/条形图结构合并为配置驱动，并统一数据加载与图表更新。
 

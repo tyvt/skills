@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:18:51+08:00
+verdict_note: 苏住房C newHouse/index.vue 的 z-paging 无 -fixed="false"（仅 class=new-paging），-fixed=false 出现在别的页面；记忆核心修复在该文件不存在
+---
 # 新房列表页布局筛选栏吸顶修复
 苏住房C 新房列表页(newHouse/index.vue)修复 z-paging 全屏 fixed 导致列表遮挡导航栏、筛选栏吸顶失效的问题。
 

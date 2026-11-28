@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:52:01+08:00
+verdict_note: 产品2.0 nodePanel/task.vue 无 deleteFlowableAttr/toRaw，全仓无该方法，与Vue3 Proxy修复描述矛盾
+---
 # Vue3 Proxy $attrs 报错与 toRaw 修复
 产品2.0（zhi2-web-admin）在 Vue3 中因 prop 为响应式 Proxy，直接删 $attrs 报错，改用 toRaw 拿原始对象后删除。
 

@@ -1,0 +1,42 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b4302d5e-b30b-4119-8a94-7bdec75cc8fb/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-27T19:51:30.265431+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/审计输出与大仓搜索处理.md",
+                "memory_type": "preferences",
+                "before": "- 候选很多、输出被截断或读取大型筛选结果时，先把大批量候选解析成紧凑清单和索引，再按有界批次检查缺失条目，不凭被截断的显示下结论。\n- 定向搜索可用 `ripgrep`，它比慢速全仓扫描更快。\n- 大仓 grep/glob 触发文件数限制或精确正则扫描过慢时，停止慢任务，改为扫描业务仓一次建立文件名索引，再用精确文件名快速核验。\n- 摘要脚本遇到 GBK stdout 编码问题时，改为写入 UTF-8 文件后读取该文件。\n- glob 工具因模式必须是数组而报错时，纠正调用形状并补读缺失范围。\n- 运行批量核验脚本前先修正空仓库映射，否则会退化为全盘扫描。\n- 核对大量候选时，初始化整读分组文件掌握全文是必要一步，但随后必须收敛：改用缩小到项目根、多 pattern、files_with_matches（仅输出命中路径）的组合，把输出压到极小以控制成本。\n- grep 结果被 dist/ 构建产物污染时，限定到 src/ 目录并用 content 模式，按项目批量取命中行，避免构建产物干扰判定。",
+                "after": "- 候选很多、输出被截断或读取大型筛选结果时，先把大批量候选解析成紧凑清单和索引，再按有界批次检查缺失条目，不凭被截断的显示下结论。\n- 定向搜索可用 `ripgrep`，它比慢速全仓扫描更快。\n- 大仓 grep/glob 触发文件数限制或精确正则扫描过慢时，停止慢任务，改为扫描业务仓一次建立文件名索引，再用精确文件名快速核验。\n- 摘要脚本遇到 GBK stdout 编码问题时，改为写入 UTF-8 文件后读取该文件。\n- glob 工具因模式必须是数组而报错时，纠正调用形状并补读缺失范围。\n- 运行批量核验脚本前先修正空仓库映射，否则会退化为全盘扫描。\n- 核对大量候选时，初始化整读分组文件掌握全文是必要一步，但随后必须收敛：改用缩小到项目根、多 pattern、files_with_matches（仅输出命中路径）的组合，把输出压到极小以控制成本。\n- grep 结果被 dist/ 构建产物污染时，限定到 src/ 目录并用 content 模式，按项目批量取命中行，避免构建产物干扰判定。\n- 记忆审计判定口径：真实源码命中=VALID；仅命中归档/会话数据或未命中=INVALID（无法证明即无效），通用经验无项目与代码锚点也判 INVALID。\n- 逐段读取候选全文成本过高时，停止逐段读取，改用一次批量脚本：自动识别项目目录、提取代码标识符、在对应项目代码库中 grep 验证，并输出精简命中统计。\n- 脚本输出为空时先查 stderr；格式化占位符类型错误（如 `%d` 接到字符串）改为 `%s` 后再运行。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/writeback_prechecks_reporting.md",
+                "memory_type": "preferences",
+                "before": "- Before writeback, confirm the apply script path: it is in the project scripts directory and the working directory is D:/repository/skills.\n- Before writeback, run a final privacy and sensitive-information scan on all candidate bodies; after completion, clean temporary validation scripts and keep only cache intermediates.\n- Judgment result fields use judgment only as valid/invalid, note truncated to 500 characters, and reread sha verification before writeback; any body change must update the sha or readback verification fails.\n- After audit writeback, run stats to obtain accurate coverage numbers; use the stats result for the coverage figure in the brief.\n- Long-running apply jobs may perform many sequential `ov write --wait` plus read-back calls and print only at the end, so silence is expected; monitor progress by checking the audit log (audit.jsonl) timestamp and counting this round's applied records instead of repeatedly issuing the same wait.\n- 批量回写时用脚本从 select.json 读取 uri/sha，结合逐条判定生成 result.json 后再执行 apply，避免手写几十条记录出错；长时 apply 可转入后台运行后再收集结果。\n- 当 apply 卡住超过十分钟无输出时，先窄读 apply 实现，判断是否有进度落盘、单次 ov 调用超时上限（120s）和逐条多调用的正常耗时，确认慢属正常后再继续等待，不盲目反复查后台状态。\n- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条列出 INVALID 项的编号、关键符号与不成立的证据，以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。\n- 回写时若记忆文件名含空格（如 `coluna esquerda com scroll limitado.md`），会导致 URI 漂移、back_status=null 而被 skip；此类条目本轮跳过即可，不强行修复，并在简报中如实说明 skipped 数量与原因。",
+                "after": "- Before writeback, confirm the apply script path: it is in the project scripts directory and the working directory is D:/repository/skills.\n- Before writeback, run a final privacy and sensitive-information scan on all candidate bodies; after completion, clean temporary validation scripts and keep only cache intermediates.\n- Judgment result fields use judgment only as valid/invalid, note truncated to 500 characters, and reread sha verification before writeback; any body change must update the sha or readback verification fails.\n- After audit writeback, run stats to obtain accurate coverage numbers; use the stats result for the coverage figure in the brief.\n- Long-running apply jobs may perform many sequential `ov write --wait` plus read-back calls and print only at the end, so silence is expected; monitor progress by checking the audit log (audit.jsonl) timestamp and counting this round's applied records instead of repeatedly issuing the same wait.\n- 后台 apply 的重定向输出为 0 字节可能是 Python 全缓冲，不据此判定卡死；结合审计日志推进以及实现里的单次调用数/耗时判断是否属正常慢速。\n- 批量回写时用脚本从 select.json 读取 uri/sha，结合逐条判定生成 result.json 后再执行 apply，避免手写几十条记录出错；长时 apply 可转入后台运行后再收集结果。\n- 当 apply 卡住超过十分钟无输出时，先窄读 apply 实现，判断是否有进度落盘、单次 ov 调用超时上限（120s）和逐条多调用的正常耗时，确认慢属正常后再继续等待，不盲目反复查后台状态。\n- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条依据（按编号标注 ✅valid/❌invalid，并给出项目/关键符号与命中或未命中证据；至少覆盖 INVALID 项的编号、关键符号与不成立的证据），以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。\n- 回写时若记忆文件名含空格（如 `coluna esquerda com scroll limitado.md`），会导致 URI 漂移、back_status=null 而被 skip；此类条目本轮跳过即可，不强行修复，并在简报中如实说明 skipped 数量与原因。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/审计结果生成与回写校验.md",
+                "memory_type": "preferences",
+                "before": "- 回写判定结果时用脚本从 select.json 读取原始 uri/sha、按序号映射判定并生成 result.json，避免中文 URI 编码错误和手工转录全部条目，再执行 apply 回写。\n- result.json 是数组；每条判定记录包含 uri、verdict、note、body_sha256_16 字段；apply 按这些字段映射并逐条回写。\n- 脚本用 1-based 位置索引判定 note 时，不要在字典中间补缺失键；这会让后续键错位，应调整读取下标（如 base[i+1]）并撤销插入。\n- 本地重算哈希与脚本输出不一致时，使用给定的 body_sha256_16，不要用自算约定替换。\n- apply 后必须回读校验；URI 含空格会被 OpenViking 规范化为下划线导致回读失败并被跳过，此时判定结论仍应保留；随后核实是否产生重复文件，ov ls 可能分页不列出，直接读原空格 URI 与规范化下划线 URI 判定实际落盘状态。\n- 全部回写完成后再统一读取 apply 结果与 stats 覆盖率，核对 skipped 数、哈希回读校验与有效/无效分布。\n- apply 汇总 JSON 可能混入 ERROR 行而无法直接解析，可从输出尾部的 applied/skipped/invalid 汇总确认结果；JSON 为多行缩进格式时用 raw_decode 从首个 `{` 开始解析；JSON 前若有 cmd 回显行，直接对输出 grep 目标文件名定位即可。",
+                "after": "- 回写判定结果时用脚本从 select.json 读取原始 uri/sha、按序号映射判定并生成 result.json，避免中文 URI 编码错误和手工转录全部条目，再执行 apply 回写。\n- result.json 是数组；每条判定记录包含 uri、verdict、note、body_sha256_16 字段；apply 按这些字段映射并逐条回写。\n- 脚本用 1-based 位置索引判定 note 时，不要在字典中间补缺失键；这会让后续键错位，应调整读取下标（如 base[i+1]）并撤销插入。\n- 本地重算哈希与脚本输出不一致时，使用给定的 body_sha256_16，不要用自算约定替换。\n- apply 后必须回读校验；URI 含空格会被 OpenViking 规范化为下划线导致回读失败并被跳过，此时判定结论仍应保留；随后核实是否产生重复文件，ov ls 可能分页不列出，直接读原空格 URI 与规范化下划线 URI 判定实际落盘状态。\n- 全部回写完成后再统一读取 apply 结果与 stats 覆盖率，核对 skipped 数、哈希回读校验与有效/无效分布。\n- apply 汇总 JSON 可能混入 ERROR 行而无法直接解析，可从输出尾部的 applied/skipped/invalid 汇总确认结果；JSON 为多行缩进格式时用 raw_decode 从首个 `{` 开始解析；JSON 前若有 cmd 回显行，直接对输出 grep 目标文件名定位即可。\n- 回写后若某条标记 write_failed_or_unverified 并被跳过，按本轮规则不重试；在简报中如实报告跳过条目的序号、判定与原因。"
+            },
+            {
+                "uri": "viking://user/default/memories/profile.md",
+                "memory_type": "profile",
+                "before": "- The user's identity is default (DSH Web; peer identity is deepseek-harness-default-workspace). (as of 2026-11-11)\r\n- Works as a programmer and spends the day working in front of a computer screen. (as of 2026-11-25)\r\n- Birthday is March 15. (as of 2026-11-02)",
+                "after": "# default\n- 当前身份为 default（DSH Web；对等标识为 deepseek-harness-default-workspace）。(as of 2026-11-11)\n- 职业为程序员，日常长时间在电脑屏幕前工作。(as of 2026-11-25)\n- 生日是 3 月 15 日。(as of 2026-11-02)"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 4,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

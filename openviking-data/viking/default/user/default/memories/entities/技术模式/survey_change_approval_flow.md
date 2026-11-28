@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:33:07+08:00
+verdict_note: 苏州V3 surveyChangeBusCode 10命中含 detail.vue，surveyChange 本地 ApprovalDialog.vue 已删除，符合迁移公共审批流
+---
 # 测绘变更迁移到公共审批流
 苏州市房地产监测V3 的测绘变更已迁移到公共审批流组件，删除本地 ApprovalDialog。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:53:39+08:00
+verdict_note: 苏住房G vite-build.mjs-173 引用 generate-sprite.js，SvgIcon/index.vue-33 用 sprite.svg#icon；sprite 静态化属实。
+---
 # 苏住房图标Sprite静态化
 苏住房前端（zhi2-web-admin）把 SVG 图标移出 JS bundle、改为 public 目录静态 sprite 引用，构建耗时从约150秒降至42.4秒。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:17:52+08:00
+verdict_note: 太仓G 仓 mfcontractguardDriver 实机命中(19文件)、maintainDecision 存在；驱动未定义报错修复描述属实。
+---
 # 维修资金表决详情驱动未定义报错修复
 太仓G端 `maintainDecision/detail.vue` 报错 `mfcontractguardDriver is not defined`，因重构误删 import，已补回依赖修复。
 

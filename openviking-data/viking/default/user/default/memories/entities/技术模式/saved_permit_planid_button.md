@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:19:21+08:00
+verdict_note: 苏州V3 存在 permitConstants.js 的 extractPlanId、PermitPlanPanel.vue、detail.vue、plan/detail.vue，查看按钮 planId 回退修复属实。
+---
 # 保存的申请因缺少 planId 导致查看按钮变灰
 
 在 Suzhou Real Estate Monitoring V3 项目中，已保存的许可申请的“查看”按钮处于禁用状态，因为详情并不总是返回 `planId`。

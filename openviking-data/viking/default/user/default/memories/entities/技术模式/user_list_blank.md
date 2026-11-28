@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:31:19+08:00
+verdict_note: system/user/index.vue、.list-container、calc(100vh - 120px)、region-tree-layout 均命中。
+---
 # 用户管理列表空白高度塌陷排查
 用户管理页右栏用户列表、搜索表单与操作按钮整体不可见，根因为全局 .list-container 高度被移除导致自定义两栏布局右侧塌陷。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:45:43+08:00
+verdict_note: pubRegulatoryAccount/detail.vue含proposedAccountName/updateProposedAccountName/changeType/showCompanyDialog，联动标记齐全
+---
 # 拟开户账户名称按主体类型生成
 苏住房G后台「监管账户详情」页按管理主体类型拼接生成拟开户账户名称，物管会类型可编辑、企业与业委会类型只读。
 

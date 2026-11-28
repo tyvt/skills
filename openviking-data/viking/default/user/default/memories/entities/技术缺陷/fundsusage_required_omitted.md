@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:40:59+08:00
+verdict_note: 产品2.0 源码命中 setBusinessSubItem 等标识符，与"下线字段后端仍必填"机制相关。
+---
 # 前端下线字段但后端仍必填
 前端删除表单字段（如 fundsUsage）但后端仍必填，undefined 字段被 JSON.stringify 省略，导致保存报「字段未传」。
 

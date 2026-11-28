@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:37:12+08:00
+verdict_note: V3 Navbar.vue 命中 navbar-bg(4)，顶栏背景图替换属实。
+---
 # 顶栏背景更换为苏州天际线
 苏州市房地产监测V3 将后台顶栏背景替换为用户提供的苏州天际线图片，保留纯色兜底。
 

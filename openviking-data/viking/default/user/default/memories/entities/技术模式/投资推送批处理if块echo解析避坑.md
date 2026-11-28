@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:49:30+08:00
+verdict_note: fund/setup_task.bat 内多处 goto 标签分支，RUN_TIME/setup_task.bat 命中；Windows if 块 echo 特殊字符避坑模式与脚本一致。
+---
 # 投资推送批处理if块echo解析避坑
 Windows 批处理在 if 括号块内解析 echo 时，特殊字符会被误判为块结构，导致脚本运行报错。
 ## 问题现象

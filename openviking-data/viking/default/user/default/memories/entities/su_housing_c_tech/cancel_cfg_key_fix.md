@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:57:42+08:00
+verdict_note: 苏住房C cancellationWarning.vue 含 szf.user.cancellation 配置键，修复描述属实
+---
 # 账户注销协议空白修复
 苏住房C 小程序「我的-设置-账号安全-账户注销」页协议区域空白，已修复。
 

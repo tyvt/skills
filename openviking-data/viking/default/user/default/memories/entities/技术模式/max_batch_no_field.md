@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:23:34+08:00
+verdict_note: 苏州市房地产监测V3 presale/permit/components/detail.vue-674-676 有 maxBatchNo + String(Number(...)+1) 逻辑及 /presale/permit/project/list，完全吻合
+---
 # 预售许可批次号字段取数
 苏州市房地产监测V3 中 `maxBatchNo` 为预售许可批次号字段，前端只读、系统自动生成。
 

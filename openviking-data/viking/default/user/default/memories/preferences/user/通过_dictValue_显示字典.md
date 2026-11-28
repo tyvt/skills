@@ -1,7 +1,7 @@
 ---
 audit_status: valid
-last_checked: 2026-11-26T14:40:43+08:00
-verdict_note: detail-template.vue 796行 optVal 优先取 o.dictValue 再回退 o.value，与「优先用 dictValue 避免显示代码」描述一致。
+last_checked: 2026-11-28T03:17:06+08:00
+verdict_note: 产品2.0 complexChange/detail.vue formatSelectOptionsDisplay 命中，代码一致
 ---
 - 优先使用 dictValue/dictLabel 而不是 value/label 来显示字典，以避免显示代码
 - 根本原因：formatSelectOptionsDisplay 和 detail-template 标签查找的是 value/label，但 getDicts 使用的是 dictValue/dictLabel，导致回退到代码

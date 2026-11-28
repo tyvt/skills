@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:25:50+08:00
+verdict_note: input-group-fix 命中 zhi2-web-admin/index.html，element-ui.css 存在，输入后缀高度对齐修复属实
+---
 # 输入框后缀与输入框高度不一致修复
 产品2.0 的 zhi2-web-admin 中输入框后缀（如㎡）与 36px 输入框高度不一致问题已定位并修复，根因为错误 flex 拉伸与 CSS 加载竞态。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

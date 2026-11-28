@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:20:00+08:00
+verdict_note: 实机全库核对：涉及文件命中 2/2（accountInfo.vue、detail.vue），代码现状与记忆描述一致。
+---
 # accountInfo.vue按环境变量隐藏机构按钮
 accountInfo.vue 根据环境变量 VITE_APP_PROJECT_ID 控制「获取机构信息」按钮的显示，实现按项目差异化隐藏。
 

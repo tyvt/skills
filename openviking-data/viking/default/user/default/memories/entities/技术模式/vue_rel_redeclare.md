@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:43:20+08:00
+verdict_note: 苏住房G 源码命中 zs-search-form、formLayout 及 platformConfig/detail.vue，详情表单重复声明报错修复上下文属实。
+---
 # Vue异步组件RELATION重复声明构建失败
 苏住房G新增「添加条件组」多条件查询后，Vue 异步组件报 Identifier 'RELATION' has already been declared，真实错误是构建期 SyntaxError 导致页面整个 chunk 加载失败。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:46:07+08:00
+verdict_note: AgencyBasicInfoDetail.vue resolvedShowChangeBtn(L278) 未对 isLeaseOrgan 返回 false，注释反称「租赁机构终审后同样允许发起变更」，与「租赁机构隐藏变更按钮」描述相反。
+---
 # 租赁机构基本信息页isLeaseOrgan隐变更
 苏州市房地产监测V3 中租赁机构（`isLeaseOrgan` 为真）基本信息页不需展示「变更」按钮。
 

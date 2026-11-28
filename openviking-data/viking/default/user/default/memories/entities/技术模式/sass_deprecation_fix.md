@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:39:47+08:00
+verdict_note: 产品2.0 共 9 个组件均以 @use './overviewEmpty.scss' as * 引入，弃用警告修复属实。
+---
 # overviewEmpty.scss 弃用警告修复
 产品2.0 的 zhi2-web-admin 中将 9 个组件的 Sass `@import` 改为 `@use`，消除编译弃用警告。
 

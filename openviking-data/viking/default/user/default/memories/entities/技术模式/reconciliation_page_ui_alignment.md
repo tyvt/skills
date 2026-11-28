@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:21:57+08:00
+verdict_note: 苏州V3 repairFunds/verifyRecord/index.vue 命中 RECONCILIATION_METHOD，对账页字典化与样式对齐描述属实。
+---
 # 账务对账页UI须对齐业务对账字典与样式
 苏州市房地产监测V3 中账务对账页 UI 须对齐业务对账页，统一交互与视觉规范。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:48:39+08:00
+verdict_note: 苏住房G 命中 companyListQuery.js、getDictsIncludeDisabled、defaultBizState，六个页面批量改造属实。
+---
 # 批量改造抽公共工具与分页total冲突
 苏住房G六个行业管理页面统一改造查询区与列表列，去掉默认已备案、加更新时间区间与是否本地机构筛选。
 

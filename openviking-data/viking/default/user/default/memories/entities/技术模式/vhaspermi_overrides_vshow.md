@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:20:49+08:00
+verdict_note: ownerDecision/detail.vue 第38行 v-if=isFormDisabled&&bizState==2&&showRevote&&checkPermission([...])，v-hasPermi 覆盖修复属实。
+---
 # v-hasPermi 覆盖 v-show 致按钮误显
 太仓G端按钮混用 `v-show` + `v-hasPermi`，指令直接设 `el.style.display` 覆盖 `v-show` 隐藏，致有权限时忽略业务判断而显示。
 

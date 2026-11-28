@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:49:38+08:00
+verdict_note: 苏州市房地产监测V3存在七个文件，Headline/index、AgencyBasicInfoForm、check-no-label-width 命中。
+---
 # label_top_fix
 苏住房G V3 详情页 label-top 导致表单项标签水平居中且 Headline 标题左缘错位，已通过改 align-items 与移除 margin-left 修复。
 ## 问题现象

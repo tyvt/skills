@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:09:10+08:00
+verdict_note: 园区物管2.0 env/.env 与 vite.config.js 均为 api/v2.0，README 标注固定 /api/v2.0 前缀，网关前缀事实属实
+---
 # v2 API 网关前缀与 nginx 代理
 项目 v2 接口统一使用 /api/v2.0 网关前缀并由 nginx 代理，合并修复分支时需同步相关配置与子模块指针。
 

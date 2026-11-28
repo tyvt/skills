@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:19:04+08:00
+verdict_note: 苏州市房地产监测V3 有 company-companyAdminChange-change 权限标识，companyAdmin/detail.vue-490 showChangeButton，与描述一致
+---
 # companyAdmin变更按钮因权限校验失败隐藏
 `companyAdmin/detail.vue` 的 `showChangeButton` 要求 `checkPermission` 通过权限标识 `company:companyAdminChange:change`；接口满足 `bizState:"2"` 及经纪机构时按钮不显示即前端权限校验未过。
 ## 问题根因

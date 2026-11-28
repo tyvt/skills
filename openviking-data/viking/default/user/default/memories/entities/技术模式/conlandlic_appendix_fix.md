@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:57:44+08:00
+verdict_note: 苏州市房地产监测V3 无 conLandLic 视图目录、无 AppendixPackageSection 组件源码（仅 e2e fixture/report 提及）；描述的两个修复文件不存在。
+---
 # 要件上传缺省图错误路径与未注册修复
 苏州市房地产监测V3 中 conLandLic 详情页误引不存在的 AppendixEmpty 路径且 AppendixPackageSection 未注册组件，导致 Vite 解析报错，已修复。
 

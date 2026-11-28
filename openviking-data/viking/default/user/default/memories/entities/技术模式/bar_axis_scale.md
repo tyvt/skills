@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:09:34+08:00
+verdict_note: 园区物管2.0：chartOptions.js命中computeBarValueAxisScale 5处，细刻度+1.1倍padding算法属实。
+---
 # 柱状图数值轴上限算法
 园区物管2.0 数据大屏柱状图 Y 轴上限算法收敛为细刻度集合 + 峰值 1.1 倍取整，避免留白过大。
 ## 问题背景

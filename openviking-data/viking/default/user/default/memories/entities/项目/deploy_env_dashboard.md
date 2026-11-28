@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:23:08+08:00
+verdict_note: CACHE_TTL 命中 deploy-env/dashboard/api.py-237，/api/state、registry.sqlite 均存在，看板运行形态属实
+---
 # 本地前端部署看板（deploy-env）
 
 deploy-env 仓库中的本地前端部署看板与收敛器，登记注册表、站点与代理地址并在单页集中展示。

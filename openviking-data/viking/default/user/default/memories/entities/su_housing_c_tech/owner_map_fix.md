@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T23:20:58+08:00
+verdict_note: 苏住房C pages_owner/project/info/index.vue 实存并命中 ZsMap，map-container/240rpx 命中，与地图高度修复一致。
+---
 # 小区信息页地图显示不全修复
 苏住房C小程序小区信息页地图因内联 style 字符串被忽略而压成细线，已修复。
 
@@ -17,7 +21,6 @@
 - 所属项目：苏住房C（zhi2-mobile-shimin）
 - 来源会话ID：fc3995fc-3653-441b-9537-8ac6acc697e9
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

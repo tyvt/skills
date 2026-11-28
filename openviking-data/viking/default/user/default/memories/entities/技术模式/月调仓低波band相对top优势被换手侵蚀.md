@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T11:34:53+08:00
+verdict_note: 所述 config/vectorbt/strategy_params.yaml、vbt/strategies/dividend_lowvol.py 全库0命中；回测数字无法用现状代码核对
+---
 # 月调仓低波Band相对Top优势被换手侵蚀
 红利低波策略月调仓并计入交易成本后，Band 的毛利优势被换手大幅侵蚀，常不如 Top + 缓冲。
 

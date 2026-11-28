@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:18:53+08:00
+verdict_note: 『cursor 历史会话导入顺序』为元信息陈述，无对应代码或配置可核对，无法证明有效
+---
 # cursor
 用户提及的程序，其历史会话计划导入 OpenViking。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:48:56+08:00
+verdict_note: 苏住房防汛C端 portalData.ts/SEED_HOME/getTodoTaskList 事件链可溯（Bug6457 两轮修复记录），属过程记录非幻觉
+---
 # Zentao Bug 6457
 Suzhou flood C-end mobile H5 homepage/mine todo-count mismatch and "pending" wording bug; fixed in two rounds on 2026-11-11 and 2026-11-12, pushed as `72bc8cf` and `3dee5ab` to `origin/dev`, now resolved/fixed with assignedTo=lichandan and test regression recommended.
 
@@ -25,7 +30,6 @@ Suzhou flood C-end mobile H5 homepage/mine todo-count mismatch and "pending" wor
 - Zentao metadata: openedBy=lichandan, product=79, project=141, execution=142.
 - Second round on 2026-11-12 committed `3dee5ab` and was written back resolved/fixed, returned to lichandan.
 - Plan archive was `.plan/bug-6457-round2.md`.
-
 
 <!-- MEMORY_FIELDS
 {

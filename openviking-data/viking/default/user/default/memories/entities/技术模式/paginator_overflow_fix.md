@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:21:28+08:00
+verdict_note: 园区公共收益 zs-pagination.vue 命中 pager-count 与 prev,pager,next,jumper 布局，分页溢出修复属实。
+---
 # paginator_overflow_fix
 房产对话框左侧的分页原本采用包含 sizes 和所有页面的布局，导致宽度溢出。
 
@@ -27,7 +32,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：f087205d-f215-464e-b55c-d86410257745
-
 
 <!-- MEMORY_FIELDS
 {

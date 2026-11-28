@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:09:40+08:00
+verdict_note: 苏州市房地产监测V3 ParcelDialog.vue含height='92vh'、top='4vh'、parcel-land-dialog与min(500px,42vh)，footer裁切修复落地
+---
 # 宗地变更信息详情弹窗底部关闭按钮裁切修复
 苏州市房地产监测V3 宗地变更信息详情弹窗底部「关闭」被裁切的问题已在 `ParcelDialog.vue` 修复。
 

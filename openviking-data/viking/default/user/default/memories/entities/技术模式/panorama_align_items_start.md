@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:19:07+08:00
+verdict_note: 园区物管2.0 fundPanorama/index.vue 含 align-items-stretch(L577/L609) 与 .panorama-top，与修复一致。
+---
 # 数据看板多列Grid子板块高度未撑满
 园区物管2.0 资金全景看板多列 CSS Grid 因父级 align-items:start 阻断默认 stretch，导致中/右列 section 只按内容高度顶对齐留白。
 

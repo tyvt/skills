@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T13:03:59+08:00
+verdict_note: 苏住房G 根 package.json 仅有 workspaces，无 "private"- true；全仓无 yarn.lock，锁文件冲突描述与现状不符
+---
 # 苏住房G根仓npm workspaces锁文件冲突
 苏州V3仓库根（zhi2-web-admin父仓）为npm workspaces容器，加private:true并新增yarn.lock后导致锁文件并存、install结果取决于包管理器。
 

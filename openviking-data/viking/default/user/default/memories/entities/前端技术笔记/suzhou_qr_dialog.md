@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:49:23+08:00
+verdict_note: SuzhouDaoQrLoginDialog(2)命中真实代码，门户扫码弹窗宽度审查涉及的组件存在，描述一致。
+---
 # 苏周到扫码弹窗宽度审查
 苏周到扫码弹窗（SuzhouDaoQrLoginDialog）宽度调整审查结论为通过，登录轮询与关闭逻辑未改。
 

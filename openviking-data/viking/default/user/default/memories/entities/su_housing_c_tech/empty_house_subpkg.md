@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:22:51+08:00
+verdict_note: 苏住房C 实测代码中 SUBPACKAGE_STATIC_IMAGES、inferImageSubpackage、subpackage 均为0，ZsImage/ZsEmpty 无分包解析，HouseList 仍用 url="images/empty_house.png"，与记忆所述统一分包修复不符。
+---
 # empty_house.png 分包迁移致主包路径失效修复
 苏住房C `empty_house.png` 从主包迁移到分包后主包路径失效触发 500 错误，已统一分包解析逻辑。
 

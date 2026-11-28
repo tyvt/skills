@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T19:14:05+08:00
+verdict_note: 监测V3 两处 staffManagement/certificatesDialog.vue 均存在且命中 zs-form 结构，与记忆表单规范一致。
+---
 # 从业人员证书弹窗表单结构规范
 苏州市房地产监测V3 中从业人员证书弹窗（certificatesDialog.vue）已统一表单结构并符合前端规范。
 
@@ -14,7 +18,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 所属项目：苏州市房地产监测V3；来源会话ID：ba8901ef-27cd-40ea-a120-41f51d8f7810；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

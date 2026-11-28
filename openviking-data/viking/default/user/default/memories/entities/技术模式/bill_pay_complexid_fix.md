@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:42:49+08:00
+verdict_note: spFeeBill组件与payDetail命中，收款校验改用id/接口取complexId修复属实。
+---
 # 账单列表页收款报错修复
 产品2.0 项目修复了账单列表页点击收款因缺少 `complexId` 报错的问题，改为从接口获取。
 

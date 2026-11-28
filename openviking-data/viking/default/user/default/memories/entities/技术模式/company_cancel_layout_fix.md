@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T15:49:01+08:00
+verdict_note: companyCancel/detail.vue 实存「注销信息」Headline 与 section-field--full 栅格；该文件无 THIRD_LAYOUT，符合已移除描述。
+---
 # 机构注销详情「注销信息」布局修复
 苏州市房地产监测V3 完成机构注销详情页 `detail.vue` 的布局修复。
 
@@ -14,7 +18,6 @@
 
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3；来源会话：e29a66b7-c226-49ac-b501-5a592c4091f8；验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

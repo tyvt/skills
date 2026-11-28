@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:49:21+08:00
+verdict_note: 江阴H5 zs-image.vue-14 存在 staticUrlMap，代码库普遍用 import.meta.glob 建静态映射，描述属实。
+---
 # H5 zs-image 用 import.meta.glob 静态映射本地图片
 H5 项目修改 zs-image.vue，不再依赖运行时 /static/... 字符串拼接加载本地图片，改用 import.meta.glob 构建静态映射表。
 

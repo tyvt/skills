@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:17:13+08:00
+verdict_note: personnelRecord.js-11 注释含 cyryba、cyrybg 命中，固定 busCode 描述属实。
+---
 # 从业人员备案审批要件固定busCode cyryba
 苏州市房地产监测V3 中此前主管端未传bus-code依赖路由meta，企业端要件走路由解析易不一致，调整后统一固定业务编码 `cyryba`。
 

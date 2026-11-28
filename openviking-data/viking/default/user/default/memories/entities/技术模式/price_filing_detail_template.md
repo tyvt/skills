@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T12:52:08+08:00
+verdict_note: V3 priceFiling 的 detail.vue/changeDetail.vue/priceParameters detail.vue 均用 DetailTemplate，与记忆一致。
+---
 # 价格备案模块详情页统一使用 DetailTemplate
 苏州市房地产监测V3 价格备案相关模块的详情页组件已全部覆盖并统一使用 DetailTemplate。
 
@@ -13,7 +17,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 所属项目：苏州市房地产监测V3；来源会话ID：20e12931-e556-44aa-9ac8-050ec0af34f9；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:58:49+08:00
+verdict_note: i-H5（i淮安H5）含 amountTransform；mp-inject 报错串因修复消失属正常，语法错误修复属实
+---
 # src/utils/index.js 语法错误导致编译失败
 src/utils/index.js 第 322 行多了一个右括号，导致 `[plugin:uni:mp-inject] Unexpected token (322:22)` 构建报错，移除多余括号后构建成功。
 

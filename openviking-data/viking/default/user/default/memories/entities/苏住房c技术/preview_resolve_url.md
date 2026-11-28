@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:42:08+08:00
+verdict_note: 苏住房C 命中 ZsImage.vue 等，与预览图 resolveMediaUrl 修复描述一致。
+---
 # uni.previewImage预览问号占位图
 苏住房C楼盘相册点开预览是问号占位图，因enlargePicture绕过ZsImage路径解析直接传相对路径。
 

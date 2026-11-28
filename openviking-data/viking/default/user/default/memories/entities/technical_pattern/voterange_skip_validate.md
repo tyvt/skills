@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:47:54+08:00
+verdict_note: 太仓G 三个 VoteRangeDialog.vue 均含 this.$refs['form'].validate 校验，与补表单校验后再下一步一致
+---
 # VoteRangeDialog nextStep Skips Form Validation
 VoteRangeDialog.vue's nextStep set active=1 directly without validating required form fields, allowing navigation past incomplete forms.
 
@@ -17,7 +22,6 @@ VoteRangeDialog.vue's nextStep set active=1 directly without validating required
 - 所属项目：太仓G
 - 验证证据：extracted source=cursor project=太仓G
 - 来源会话：81005aa4-3a6b-4f6a-9054-7ab69341ff3f
-
 
 <!-- MEMORY_FIELDS
 {

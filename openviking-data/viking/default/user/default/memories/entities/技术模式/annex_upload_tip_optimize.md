@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:25:12+08:00
+verdict_note: 惠山物管V1 TableBody.vue-18 实见新文案「请勿上传pdf，注意控制图片大小，问题照片、公示照片等直接上传照片，勿扫描或拍照上传」，.annex-upload-tip 色 #dc143c，一致。
+---
 # 附件上传提示语二次优化
 惠山物管V1（zhi1-web-admin）维修资金使用附件汇总页提示语文案二次优化的改动与验证记录。
 

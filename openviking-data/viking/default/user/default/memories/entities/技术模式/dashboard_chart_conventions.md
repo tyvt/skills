@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:47:55+08:00
+verdict_note: DaEchart/MarketOverview.vue/.da-page/ChartCard/KpiRow 在苏州市房地产监测V3 dataAnalysis 命中，图表约定属实。
+---
 # 看板图表四条硬约定
 数智分析看板新增/调整图表须遵守注册名、双 Y 轴、环形数据结构、去标签等约定，否则静默失败。
 

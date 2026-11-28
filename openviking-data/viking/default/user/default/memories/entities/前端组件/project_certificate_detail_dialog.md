@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:56:37+08:00
+verdict_note: 苏州市房地产监测V3 实存 ProjectCertificateDetailDialog.vue，弹窗组件描述与代码一致。
+---
 # ProjectCertificateDetailDialog
 弹窗组件用于项目备案申请页查看不动产权证书、规划、施工证书详情。
 
@@ -14,7 +19,6 @@
 ## 相关文件
 - 修改文件：ProjectCertificateDetailDialog.vue
 - 关联样式：detail-form.scss 全局规则、index.scss 中 .presale-detail-section-stack 宽度规则
-
 
 <!-- MEMORY_FIELDS
 {

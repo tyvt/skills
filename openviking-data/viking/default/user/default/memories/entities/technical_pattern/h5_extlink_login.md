@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:54:21+08:00
+verdict_note: security.ts-3-11 实存 LoginByUidData{token} 类型与 loginByUid，外链免密登录描述属实。
+---
 # 江阴H5外链登录取option解码调loginByUid
 江阴H5 通过带参数外链直接免密登录：从 URL 取 option 经 decodeURIComponent 解密后密文调用 loginByUid，将 res.data.token 写入 userStore 并跳转首页。
 

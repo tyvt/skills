@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:19:32+08:00
+verdict_note: 园区物管2.0 弹窗表格 border/before/dialog 样式在，去边框修复属实。
+---
 # 弹窗表格下边框去重
 园区物管2.0 的「选择物业管理区域」弹窗表格因未包在 list-card，出现多重下边框，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:29:55+08:00
+verdict_note: 门户 openNotice.js 命中（open/notice/list、noMessage、skipAuthDialog）；UnifiedLogin 中 loadPresaleNoticeList/cancelFlag 未找到，API 新增属实。
+---
 # 预售许可公告接口对接
 门户预售许可公告接口已按计划对接，涉及新增 API 与 UnifiedLogin 改造。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

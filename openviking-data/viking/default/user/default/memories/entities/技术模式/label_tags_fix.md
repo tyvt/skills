@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:51:48+08:00
+verdict_note: 苏住房G worktrees/screen-motion/src/components/LabelTags/index.vue-49 含 LabelTags、-20/31 含 label-tags__content，标签列+计数修复属实。
+---
 # 物业管理区域标签列遮挡修复
 苏住房G项目修复物业管理区域查询列表标签列被固定操作列遮挡及列宽不足截断问题。
 

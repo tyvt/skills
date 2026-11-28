@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:16:35+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/3（PropertyVerifyDialog.vue、lease-contract-helpers.js、lease-contract-real-api-flow.spec.js），关键符号命中 1/2（PropertyVerifyDialog），代码现状与记忆描述一致。
+---
 # 租赁合同备案问号提示改造
 苏州市房地产监测V3 中租赁合同备案的「产权证类型」「产权证书编号」两个问号提示，已对齐苏找房 verification 模块换成提示图片，已完成并提交 0bfec58dd。
 

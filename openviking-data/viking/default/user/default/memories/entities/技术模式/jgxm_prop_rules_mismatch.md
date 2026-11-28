@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:40:39+08:00
+verdict_note: jgxm/detail.vue命中regulatorProjectNameOriginal，prop与rules不一致字段存在，核对属实。
+---
 # 监管项目表单 prop 与 rules 不一致致校验失效
 苏州市房地产监测V3 监管项目 jgxm/detail.vue 中 prop 与 rules 名称不一致，导致 required 校验无法绑定表单项。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:19:56+08:00
+verdict_note: 苏住房G KeyDataNav.vue 命中 kd__icon 与 24px、height-50px，禅道6582 图标放大与等高属实
+---
 # 禅道 Bug 6582
 苏住房G（zhi2-web-admin）系统首页关键数据导航样式调整，2026-11-13 完成修复并禅道回写 resolved/fixed。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:03:28+08:00
+verdict_note: 苏州市房地产监测V3 formInput.vue 含 fitContent/clientWidth/inputWrap，宽度测量修复属实
+---
 # FormInput fitContent Bug
 FormInput misreads $el when fitContent is not true, causing Vue warning; fix measures width only when fitContent true.
 
@@ -17,7 +22,6 @@ FormInput misreads $el when fitContent is not true, causing Vue warning; fix mea
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：b7e96737-7bf9-4f61-9517-70baf4f0966c
-
 
 <!-- MEMORY_FIELDS
 {

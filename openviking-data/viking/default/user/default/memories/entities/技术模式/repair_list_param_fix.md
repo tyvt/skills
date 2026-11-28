@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:51:00+08:00
+verdict_note: 苏住房C repair/index.vue 核对：orderType/orderStatus/keyWord/startDate/endDate/work_order_status/source/facilityId 均在代码，参数对齐属实
+---
 # MP分支报修列表旧参数导致空数据修复
 MP分支报修列表因使用旧接口参数导致返回空数据，已对齐 suzhou-shiqu-suzhufang-main-v2.1 分支的参数与字段映射。
 

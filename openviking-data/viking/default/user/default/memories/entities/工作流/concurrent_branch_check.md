@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:16:28+08:00
+verdict_note: 流程经验类记忆；引用的 vite-build.mjs/install.mjs/ci-doctor.mjs 在多仓存在，无矛盾
+---
 # 批量操作多仓库时工作区并发切老分支的核对规范
 跨仓库批量修复期间，工作区可能被并发进程切到老分支，必须在批量前后逐仓库核对当前分支与落后提交数。
 

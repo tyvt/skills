@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:39:30+08:00
+verdict_note: 产品2.0 autonomy/change/property/detail.vue 精确命中，contentInfo/remark/layout 符号全部命中，记忆描述与代码一致。
+---
 # ContentInfo Remark Layout 24
 修复自主属性变更详情中的 contentInfo。
 
@@ -16,7 +21,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：667f57c4-46bf-4026-b4cf-866c7a9cab67
-
 
 <!-- MEMORY_FIELDS
 {

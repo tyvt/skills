@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:47:04+08:00
+verdict_note: 园区物管2.0/zhi2-web-admin/.../statisticsMap/leaseContract.vue 实存，含 revenueContractCode/expenditureContractCode 双字段及 pageNum-1 重置，描述属实。
+---
 # 租赁合同页圆角切换与12列双字段表格
 园区物管2.0 中 leaseContract.vue 实现租赁合同页，顶部圆角按钮切换收入/支出合同并重置列表至首页。
 

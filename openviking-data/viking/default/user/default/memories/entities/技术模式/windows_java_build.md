@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:00:38+08:00
+verdict_note: 多个 pom.xml 命中 aspose(-words) 商业依赖，符合记忆所述公司 Nexus 私有依赖构建坑，描述一致。
+---
 # Windows 本机首次构建 Java 后端拦路虎
 在从未本地构建过的 Windows 机器上跑 Maven 编译会连续撞上空的 .m2 与公司 Nexus 被镜像和 HTTP blocker 双重拦截两个环境坑。
 
@@ -18,7 +23,6 @@
 - 验证：会话 session-41beb375-55a3-4b4f-8f11-d8ecdaa2daa6（基线 6156653）最终结论确认两个拦路虎及修复后 BUILD SUCCESS
 - 涉及文件：pom.xml、settings.xml
 - 来源会话ID：session-41beb375-55a3-4b4f-8f11-d8ecdaa2daa6；代码基线：6156653
-
 
 <!-- MEMORY_FIELDS
 {

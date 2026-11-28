@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:21:18+08:00
+verdict_note: 园区公共收益 zs-select-dialog-func.vue-82/84/156 有 DEFAULT_TREE_CONFIG{treeMethod-'get'} 及默认合并，与 treeMethod 缺失修复一致
+---
 # zs-select-dialog-func的treeMethod缺失报错修复
 园区公共收益项目中zs-select-dialog-func.vue因tree配置缺失treeMethod导致this.$undefined报错，已提取默认配置修复。
 

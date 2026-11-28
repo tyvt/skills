@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:13:19+08:00
+verdict_note: zhi2-web-admin ImageUpload customRequest/file.raw 组件在多仓存在，属具体修复记录
+---
 # ImageUpload customRequest 文件流修复
 在 zhi2-web-admin 的 ImageUpload 组件 customRequest 中修复上传文件为空对象的问题，确保标准二进制流。
 ## 问题根因

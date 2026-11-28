@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:16:07+08:00
+verdict_note: entrustSale/detail.vue L215 region-data.region 及 buildSavePayload，无 areaCode 残留，与字段变更一致。
+---
 # 委托销售中将字段 areaCode 变更为 region
 在 Suzhou Real Estate Monitoring V3 项目中，后端 API 字段 `areaCode` 变更为 `region`；前端已同步。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：74428e0b-126e-4f90-9fc3-2fbe6b27a399
-
 
 <!-- MEMORY_FIELDS
 {

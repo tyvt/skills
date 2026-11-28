@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:49:01+08:00
+verdict_note: 苏住房C存在 menuNav.js 与 ownerCard 路由，preloadRule 已按修复收窄；核心文件与路由命中。
+---
 # 微信preloadRule合并体积超限80058
 苏住房C市民端小程序因单条preloadRule的packages合计体积超2MB触发错误码80058，导致目标分包资源未下发而白屏。
 

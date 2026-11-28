@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:33:57+08:00
+verdict_note: skills/scripts 下 run-openviking-snapshots.ps1 与 snapshot-memory-migration-archive.mjs 均存在
+---
 # OpenViking Snapshot Backup
 `run-openviking-snapshots.ps1` is the wrapper that snapshots and git-pushes the OpenViking memory data.
 

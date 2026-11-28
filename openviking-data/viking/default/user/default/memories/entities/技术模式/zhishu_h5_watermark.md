@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:19:47+08:00
+verdict_note: 水印 previewDataUrl/patchPickerThumbDom 在 苏住房C ZsUploader.vue 与 watermark.js 命中；独立 zhishu 目录虽不存在，代码产物与修复链一致。
+---
 # zhi2-mobile-shimin-h5-zhishu-c-unlimited Watermark Technical Pattern
 Technical root causes, fixes, and verification approach for the Zentao 2920 C-end H5 watermark migration (2026-11-26).
 

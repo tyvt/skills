@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:29:22+08:00
+verdict_note: downloadFileViaBrowser/isInMiniProgram/previewFileInH5 命中昆山市民/src/utils/index.js-69/64/89，下载桥接属实
+---
 # 鹿路通 web-view 内附件下载桥接
 昆物通嵌入鹿路通后，web-view 内 H5 不能直接下载，需调宿主小程序 navigateTo downloadFile action。
 

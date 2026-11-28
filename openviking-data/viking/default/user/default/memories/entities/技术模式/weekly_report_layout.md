@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:32:02+08:00
+verdict_note: 产品2.0 message/components/detail.vue-434-453 实见「发布范围」layout md/lg/xl=12、「查阅人次」=8，16→12 并排修复落地，一致。
+---
 # 服务周报详情页字段布局修复
 产品2.0 服务周报详情页查看模式下「发布范围」与「查阅人次」字段布局错位已修复。
 
@@ -14,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

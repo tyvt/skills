@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:46:55+08:00
+verdict_note: 产品2.0全库无Teleport/attachment-drawer-root（且为Vue2不支持Teleport），描述的抽屉隔离修复不存在
+---
 # Drawer 默认插槽须 Teleport 至 body
 `attachmentDraw` 默认 slot 若留于主内容区 DOM，会导致抽屉内容直接显示，需 Teleport 至 body 解决。
 

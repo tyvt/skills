@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:17:28+08:00
+verdict_note: iHomePC 全仓无 downloadInvoiceApi/printInvoiceApi/下载请求成功，Mock 接口不存在
+---
 # 发票管理页打印下载接入Mock接口
 iHomePC 个人中心发票管理页通过 personalCenter.js 新增 Mock 接口完成打印与下载前置调用。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:58:25+08:00
+verdict_note: V3 存在 qualificationRecordId、detailApiFull、Desensitize-Flag，属实
+---
 # 备案态详情未用裸ID则加载失败
 苏州市房地产监测V3 中资质管理详情页非变更分支误用 qualificationRecordId 包裹，导致备案详情加载失败。
 

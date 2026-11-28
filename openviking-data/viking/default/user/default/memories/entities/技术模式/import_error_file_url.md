@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:17:06+08:00
+verdict_note: request.js 两处 noReject 分支(224/237)回传 res.data，bulkImportDialog 的 excelImport URL、resolveServerAssetUrl、noMessage 均存在。
+---
 # 导入校验失败拿 data 错误文件地址（noReject 双分支 + /zhi2/ 路径拼法）
 苏住房G 后台物业费申报 excelImport 校验失败时，request.js 需在两分支支持 noReject 回传 res.data，且 /zhi2/ 直挂路径不能用 resolveServerAssetUrl 拼。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

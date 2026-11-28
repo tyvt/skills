@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:40:50+08:00
+verdict_note: 苏住房C的hooks/useAnnouncementPaging.js存在且含complete(false)；构建sourcesContent显示community/subdistrict/project三个公告页均用z-paging，描述属实。
+---
 # 慧物业公告页改用z-paging
 慧物业三个公告页(社区/街道/小区)此前在Android一直加载中，已全部改为z-paging并统一结构。
 

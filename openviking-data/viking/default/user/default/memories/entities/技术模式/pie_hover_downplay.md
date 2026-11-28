@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:21:28+08:00
+verdict_note: 园区物管2.0 pieLegendHover.js 含 downplay/mouseout/globalout/highlight，与移出取消高亮放大修复一致。
+---
 # 环形图鼠标移出取消高亮与放大
 园区物管2.0 资金全景页饼图在鼠标移出后未取消高亮与扇区放大，修复于共享模块 pieLegendHover.js。
 

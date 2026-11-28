@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:19:22+08:00
+verdict_note: 太仓G 仓 mainCardValue/DecisionRangeTable/getVoteResult 实机命中(maintainDecision/detail.vue)；明细区域隐藏修复描述属实。
+---
 # mainCardValue==0 致明细页决策明细区域隐藏
 mainCardValue == 0 条件仅在「基本信息」页显示，隐藏业主决策明细/投票信息页的明细区域。
 

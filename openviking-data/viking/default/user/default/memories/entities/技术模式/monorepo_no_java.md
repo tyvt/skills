@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:29:18+08:00
+verdict_note: zhi2-web-admin 无 .java 文件（0命中），saveLegalPersonInfo 仅在前端/E2E，符合描述。
+---
 # 前端Monorepo无Java后端代码
 仓库 苏州市房地产监测V3 是一个前端Monorepo；子模块 zhi2-web-admin 不包含Java后端代码。
 

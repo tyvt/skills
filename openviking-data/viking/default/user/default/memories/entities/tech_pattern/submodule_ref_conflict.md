@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:41:51+08:00
+verdict_note: git 核对 产品2.0 存在合并提交 1377d5f，子模块引用冲突合并属实。
+---
 # zhi2-web-admin submodule reference inconsistency merge conflict
 The parent repo's zhi2-web-admin submodule reference locally points to 000c168 while remote points to 60d75dc, causing a merge conflict; keep the integrated submodule and generate a merge commit.
 
@@ -19,7 +24,6 @@ The parent repo's zhi2-web-admin submodule reference locally points to 000c168 w
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：d1128cb7-0606-40a0-b1b8-83b92090485f
-
 
 <!-- MEMORY_FIELDS
 {

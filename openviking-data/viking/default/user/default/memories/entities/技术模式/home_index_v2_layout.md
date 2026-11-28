@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:14:38+08:00
+verdict_note: 苏住房G 仓 SegTabs/KeyDataNav/PublicBenefit/TodoPanel/StudyPanel/RepairPanel/index-v2.vue 大量命中；首页布局描述属实。
+---
 # 苏住房G 首页 index-v2 布局
 苏住房G 项目 zhi2-web-admin 门户首页 index-v2.vue 已按设计图重做，结构对齐设计稿。
 

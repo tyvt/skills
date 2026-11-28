@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T08:16:04+08:00
+verdict_note: realtime_quote.py 仅有 sh/sz 硬编码与 tencent_symbol_for_index，未见 H30269→csH30269 的 cs 前缀映射，无法证明有效。
+---
 # 腾讯实时行情中证定制指数cs前缀映射
 投资推送项目在 realtime_quote.py 映射腾讯行情时，中证定制指数代码须用 cs 前缀而非 sh/sz。
 

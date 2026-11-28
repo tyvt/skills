@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:46:06+08:00
+verdict_note: V3 源码命中 AppendixRequirementCard.vue 与 AnnexUpload，附件必填项补齐修复属实。
+---
 # 要件上传区块 16px 间距修复
 苏州市房地产监测V3 为「要件上传」相关区块补上 16px 间距，涉及预售许可等页面两处。
 

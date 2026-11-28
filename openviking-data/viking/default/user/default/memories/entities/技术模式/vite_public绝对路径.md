@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:30:07+08:00
+verdict_note: 产品2.0 无 UnifiedLogin.vue（该文件在门户），所述产品2.0 UnifiedLogin.vue 13处 public/assets 改造无法证实。
+---
 # vite_public绝对路径
 产品2.0 的 Vite 项目中 public 目录资源必须用 / 绝对路径引用，写 public/ 前缀会导致构建报模块解析错误。
 
@@ -23,7 +28,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

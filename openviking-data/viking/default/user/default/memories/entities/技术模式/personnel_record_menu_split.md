@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:33:05+08:00
+verdict_note: V3 实见 personnelCompanySelect(6处)、AgencyPersonnelList(5处)、organType(130处)，菜单拆分与先选机构落地，一致。
+---
 # 从业人员备案与申请菜单拆分G端先选机构
 苏州市房地产监测V3中仅「从业人员备案」菜单主管端可增删，先弹窗选企业/机构并将companyRecordId写入路由query。
 

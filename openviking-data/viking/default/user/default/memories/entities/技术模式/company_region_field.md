@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:47:37+08:00
+verdict_note: V3 仓实存 ECONOMIC_INSTITUTIONS_REGION 字典引用与 normalizeCompanyBasicForm，administrativeArea 字段适配属实。
+---
 # 经纪机构区域字段变更前端适配与字典展示
 getOwnCompany 经纪机构返回 administrativeArea（字典 ECONOMIC_INSTITUTIONS_REGION）替换 provinceCityArea，前端原消费旧字段未适配。
 

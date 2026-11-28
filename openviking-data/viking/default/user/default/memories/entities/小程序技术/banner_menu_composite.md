@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T08:24:00+08:00
+verdict_note: menuNav.js 无 parseMenuLink，仅 resolveMenuUrl/navigateMenuItem，richTextId 走 extra 参数；描述的复合串拆分函数不在现状。
+---
 # banner跳转地址复合串致小程序提示功能暂未开放
 苏住房C首页热门活动轮播图因后端下发「菜单码&参数」复合串，小程序/H5整串查菜单表失败兜底提示「功能暂未开放」，APP正常。
 

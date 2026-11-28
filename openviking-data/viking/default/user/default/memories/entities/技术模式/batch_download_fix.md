@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:44:24+08:00
+verdict_note: 苏住房G 源码命中 pubBankReceiptApply.js、detail.vue 与 voucherFileUrl，批量下载按钮去禁用与智能下载属实。
+---
 # 公共收益回单批量下载按钮禁用修复
 苏住房G项目公共收益回单详情页「批量下载凭证」按钮原需先勾选才能点击，已改为始终可点击并智能下载。
 

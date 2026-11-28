@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:52:31+08:00
+verdict_note: 苏住房C存在 register.vue/form2.scss，uni-forms-item 的 required 星号规则为框架事实，与实现一致。
+---
 # uni-forms 必填星号触发规则
 uni-app 的 uni-forms-item 只有自身 required 属性才渲染红色 *，rules 里的 required 只驱动校验不显标记。
 

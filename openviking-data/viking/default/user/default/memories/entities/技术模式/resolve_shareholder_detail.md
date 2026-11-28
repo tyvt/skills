@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:21:50+08:00
+verdict_note: 苏州市房地产监测V3 resolveShareholderListFromDetailPayload/shareholderList/companyRecordId/detailCallback 均在，股东列表解析属实。
+---
 # 解析 detail 的股东列表
 项目苏州市房地产监测V3的 zhi2-web-admin 在 companyBasicInfoShared.js 中添加了函数，用于从 companyRecord/detail 的响应中提取 shareholderList，并通过 getOwnCompany 进行回退。
 
@@ -18,7 +23,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：4d9d7fb3-9c0c-440d-b3de-166a2d7335a9
-
 
 <!-- MEMORY_FIELDS
 {

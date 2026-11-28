@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:22:40+08:00
+verdict_note: 苏州V3 supervision/agreement/jgxm/components/SupervisionTable.vue 命中 selectBuilding/buildingNo，监管楼栋接口与字段映射描述属实。
+---
 # 监管楼栋接口URL与字段映射新规范
 苏州市房地产监测V3 中废弃旧监管楼栋接口并按新规范映射 URL 与返回字段。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:14:50+08:00
+verdict_note: 产品2.0 RegionTreeLayout.vue 第15/16行绑定 -tree-url=treeUrl、-tree-params=treeParams，props 定义于72/76行，与描述一致。
+---
 # 具有可配置接口和参数传递的区域树
 组件 region-tree-layout 接收 treeUrl 和 treeParams，并将其传递给 regionTree.vue，为空时采用 fallback。
 
@@ -18,7 +23,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：ca01e574-0616-48a5-8f5a-4a6bbe304b4b
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:14:20+08:00
+verdict_note: AppendixPackageSection 组件存在，canOperateAppendix、appendixOperable 在多个详情源码命中，属实。
+---
 # 查看态误渲染AnnexUpload致附件越权编辑
 经纪机构从业人员查看态误渲染可操作附件组件，已改用只读附件区修复。
 

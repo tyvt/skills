@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:15:24+08:00
+verdict_note: 产品2.0 仓 spFeeBill/collectionDialog/PaymentDialog 命中；createFromBill 统一订单ID描述属实。
+---
 # 统一支付链中的订单ID
 整个支付链必须使用由 `createFromBill` 返回的订单ID，通过 `POST /property/spOrder/payInfo` 请求二维码，在对话框中展示，并对 `queryOrderStatus` 进行轮询，替换由 `payInfo` 返回的 `orderNo` 以避免ID不一致。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:21:01+08:00
+verdict_note: 无锡市区小程序嵌入H5 DetailsTab.vue 日期图标用 @tap（非 @tap.stop），与修复描述一致。
+---
 # 共有资金明细日期图标@tap.stop报错修复
 无锡市区小程序嵌入H5中，共有资金-明细页选日期区间时点击查询时间图标报错，已修复。
 

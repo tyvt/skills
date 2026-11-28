@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:15:00+08:00
+verdict_note: 产品2.0 solicitation maintenanceItemDialog isCacheData prop 命中，代码一致
+---
 # v-bind数字传入String类型prop致警告
 solicitation/index.vue 使用 :isCacheData="1" 传入数字，而组件 prop 声明 type: String，类型不匹配触发告警。
 

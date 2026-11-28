@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:17:36+08:00
+verdict_note: 小程序 home.vue 命中'切换小区'与 externalWebview，与记忆 @click.stop 拦截修复一致。
+---
 # 切换按钮无响应修复
 externalWebview.vue 与 home.vue 的「切换/切换小区」按钮因 @click.stop 拦截导致 picker 无法弹出。
 ## 问题根因

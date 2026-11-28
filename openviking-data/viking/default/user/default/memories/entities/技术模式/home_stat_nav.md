@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:49:47+08:00
+verdict_note: homeStatNav(4)/saveSearchParams(70)/navigateWithSearchParams(4)命中真实代码，苏住房G统计项跳转预置筛选方案存在，描述一致。
+---
 # 首页v2统计数字点击跳列表预置筛选
 苏住房G首页v2关键数据、公共收益等统计项改为可点击入口，跳转后目标列表按该指标业务口径预置筛选，靠独立 homeStatNav 映射表 + saveSearchParams 打通。
 

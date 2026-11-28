@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:10:10+08:00
+verdict_note: 门户：RentalDetailDialog.vue/PortalDialogHost.vue命中min-width分级规则，弹窗宽度修复属实。
+---
 # 门户详情弹窗宽度与字段行规则
 publicPortal 租赁/信用等详情弹窗按场景分级 min-width，字段行禁止换行撑宽。
 

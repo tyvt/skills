@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:45:19+08:00
+verdict_note: ZsButton.vue 无 virtualHost 选项（已去掉），ZsPopup.vue popup-footer 有 width-100%(L182)/display-flex，与局部底栏处理描述一致；项目另有全局 virtualHost mixin。
+---
 # ZsButton全局virtualHost致mini按钮撑满整行
 苏住房C小程序在ZsButton开virtualHost:true使全局窄按钮参与父级flex被撑满，须去掉并在弹窗底栏局部处理。
 

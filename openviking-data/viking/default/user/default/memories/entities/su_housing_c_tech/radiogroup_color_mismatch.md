@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:17:11+08:00
+verdict_note: 苏住房C 命中 RadioGroup、DecisionResult 及颜色值 rgba(123,190,19)/#e40a0a，与记忆颜色映射一致。
+---
 # RadioGroup按序绑色致选项颜色错位
 苏住房C 投票/决策页中 `RadioGroup` 按列表顺序（`item-1/2/3`）绑定颜色，接口返回顺序不固定时导致选项颜色错位。
 

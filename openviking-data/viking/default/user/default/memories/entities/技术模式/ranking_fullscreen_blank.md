@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:01:27+08:00
+verdict_note: 代码库含 rankingList/baseCard/ResizeObserver，全屏排名列表弹性布局与动态行数修复描述属实。
+---
 # 全屏排名列表区域空白修复
 淮安物管物业管理大屏全屏时「项目负责人技能等级排名」区域未填满，底部出现大片空白，已通过弹性布局与动态计算行数修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:18:55+08:00
+verdict_note: 小程序 wygl-wxxcx-dev-slh/home.vue 命中 requiresBoundHouseId 与 ownerDecisionVoteExternal，portal-h5-webview 门禁规则属实。
+---
 # 门户菜单门禁分叉规则
 wygl门户菜单维修资金要bound houseId，业主决策每次强制灵犀选屋，门禁与登录恢复不同。
 

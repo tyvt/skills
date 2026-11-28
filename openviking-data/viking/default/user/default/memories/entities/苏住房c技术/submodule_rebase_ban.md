@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:53:04+08:00
+verdict_note: 多子模块指针分支禁 rebase 属流程教训记忆，苏住房C .gitmodules 存在，与 repo-safety/submodule 处理原则一致，无反证。
+---
 # 多子模块指针分支禁止rebase
 苏住房C根仓库superproject的长期分支因大量子模块指针提交，rebase会反复冲突，应改用merge或保持现状。
 

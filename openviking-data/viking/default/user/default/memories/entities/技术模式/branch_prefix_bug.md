@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:14:30+08:00
+verdict_note: 监测V3 superviseBank/detail.vue 命中 bankBranchPrefixUrl，与记忆前缀分业态修复一致。
+---
 # 银行详情页支行列表接口前缀未分业态
 苏州市房地产监测V3 中银行名单详情页支行列表原误用 pageUnionBank 且未按业态区分前缀，导致接口路径错误。
 

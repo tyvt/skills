@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:40:18+08:00
+verdict_note: 苏住房防汛C端 utils/request.ts-97 命中 raw 信封返回逻辑，rescueId 存在；详情页信封解包根因可证
+---
 # 求援工单详情
 苏住房防汛C端 H5 的求援工单详情页，按 rescueId 查询并渲染工单与处置日志。
 

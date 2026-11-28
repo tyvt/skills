@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:42:46+08:00
+verdict_note: 命中 bulkImportDialog.vue/excelImport 与 feeMode，与批量导入必填收费模式拦截一致。
+---
 # 批量导入必填 feeMode 拦截模式
 苏住房G 项目批量导入场景需在 bulkImportDialog.vue 的 excelImport params 中显式包含必填 feeMode，未选收费模式时前端拦截提示且不发起导入请求。
 ## 问题背景

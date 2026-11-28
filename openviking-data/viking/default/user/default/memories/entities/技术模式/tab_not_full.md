@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:23:31+08:00
+verdict_note: 实机全库核对：涉及文件命中 3/4（index.vue、myContract.vue、tabLine.vue），关键符号命中 16/20（width、tabLine、deep、my-contract-box），代码现状与记忆描述一致。
+---
 # Tab 因居中且缺少宽度而未占据全部宽度
 `pages_main/my/myContract.vue` 的父容器具有 `align-items: center`，且 `tab-line` 缺少 `width: 100%`，导致 tab 未占据整个宽度。
 
@@ -18,7 +23,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：79b57ec7-807a-4bf3-a5c0-808a9f8fbf51
-
 
 <!-- MEMORY_FIELDS
 {

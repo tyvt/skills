@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:19:55+08:00
+verdict_note: 苏住房G worktree feeStandardStats/index.vue 实存，命中 rowLabel/dimensionValue/handleCellClick，与错传参修复一致。
+---
 # 下钻接口rowLabel错传dimensionValue
 下钻接口 `feeStandardStatsDrill` 因 `handleCellClick` 误传入参导致 `rowLabel` 缺失的 bug。
 

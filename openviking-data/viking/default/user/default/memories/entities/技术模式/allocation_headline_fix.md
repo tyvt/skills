@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:52:26+08:00
+verdict_note: 苏州市房地产监测V3 allocation/detail.vue-176 含「银行划拨记录」且引用 TransactionDetailTable，重复标题修复描述与代码一致。
+---
 # 监管账户资金调拨详情重复标题修复
 苏州市房地产监测V3「监管账户资金调拨」详情页「银行划拨记录」区块重复标题已修复。
 

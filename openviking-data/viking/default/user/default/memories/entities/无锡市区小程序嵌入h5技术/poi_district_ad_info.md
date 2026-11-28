@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:20:42+08:00
+verdict_note: 无锡市区嵌入H5 zhi2-mobile-admin-h5-c-unlimited/src/utils/index.js 命中 mapPlaceSearchRows/ad_info，district 取 ad_info 描述属实。
+---
 # 周边POI的district须取自ad_info
 无锡项目周边 POI 应展示接口返回的 ad_info.district，禁止在 UI 写死其它城市区县。
 

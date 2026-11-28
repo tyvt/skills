@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:12:31+08:00
+verdict_note: housingCloSeqInfo/housingCloSeq/mortgageSys/sequLim 在宿迁存量房、通州V0命中，deleteBatch/optBtns/seizeStatus 多仓存在；修复模式与代码现状一致。
+---
 # 子表删除按钮无反应修复模式
 房屋查封(housingCloSeq)编辑态子表删除按钮因未定义变量引用与静默异常导致点击无反应的修复模式。
 

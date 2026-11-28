@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:16:29+08:00
+verdict_note: 苏住房C 构建产物 szffluzm/assets 含 initSfbTokenFromPageUrl/ensureFaceCertifyToken/sfbToken，扫脸凭证修复属实。
+---
 # H5 苏服办 SDK 扫脸在 web-view 失败
 苏住房C 移动端 H5 包进苏服办小程序 web-view 后，微信/支付宝端人脸识别失败的三处根因。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:21:03+08:00
+verdict_note: 门户H5 package.json 为 menhu-h5，src/utils/portalAuth.ts 与 login-design 均存在，项目描述属实。
+---
 # 门户H5
 uni-app Vue3 移动端门户前端项目，当前工作项目（分支 master）。
 ## Description

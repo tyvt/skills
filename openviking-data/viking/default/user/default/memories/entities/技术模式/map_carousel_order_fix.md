@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:54:30+08:00
+verdict_note: 园区物管2.0 mapOverview/index.vue-233/245 含 mapCarouselSlides，constants.js 含 regionDistricts，轮播顺序对齐 mock 描述属实。
+---
 # 地图轮播顺序对齐 mock 数据
 园区物管2.0 地图概览页轮播幻灯片原按 GeoJSON 区县序排列，与 mock 数据顺序错位，改为依 regionDistricts 数组顺序构建。
 

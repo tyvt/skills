@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:17:14+08:00
+verdict_note: 园区物管2.0 仓 bottom-summary-items(17文件)/totalUnit(12文件)/summary-method 实机命中；小计与合计分离描述属实。
+---
 # zs-table 小计与合计分离
 园区物管2.0 的 zs-table 组件需区分当前页小计与接口全量合计。
 

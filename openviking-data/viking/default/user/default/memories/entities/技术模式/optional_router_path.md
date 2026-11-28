@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:44:44+08:00
+verdict_note: 园区公共收益ruoyi.js定义getRouterPathByFilePathOptional并返回null，选择对话框静默跳过逻辑属实。
+---
 # 选择对话框辅助链接的可选路由路径
 park-benefit (园区公共收益) 收益模块的选择对话框使用 getRouterPathByFilePathOptional 在用户缺少菜单权限时静默跳过辅助链接，避免重复的授权错误。
 
@@ -23,7 +28,6 @@ park-benefit (园区公共收益) 收益模块的选择对话框使用 getRouter
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：82837732-6269-4a38-bb56-614e39f5bbeb
-
 
 <!-- MEMORY_FIELDS
 {

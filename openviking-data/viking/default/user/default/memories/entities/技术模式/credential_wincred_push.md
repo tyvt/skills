@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:26:06+08:00
+verdict_note: 实机自测 git -c credential.helper=wincred config --get 返回 wincred(rc0)，技术有效；当前全局 helper=manager 亦符合记忆触发前提。
+---
 # git push 凭据助手回退到 wincred
 当 Git 配置 `credential.helper=manager` 因缺少 credential-manager 不可用时，用 `git -c credential.helper=wincred push` 在单条命令中覆盖凭据助手即可成功推送。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:19:07+08:00
+verdict_note: institutionRegister/detail.vue 含 detail-from-container，配套 e2e 大量存在，详情页滚动修复属实。
+---
 # 详情页底部白条与灰色遮挡修复
 苏州市房地产监测V3 修复详情页底部白条、机构入网审核滚动异常及灰色条遮挡内容的问题。
 

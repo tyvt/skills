@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T02:46:19+08:00
+verdict_note: 产品2.0的vite.config.js中rewrittenUrl与frontend-proxy header逻辑存在，bypass修复属实。
+---
 # vite.config.js bypass 请求头修复
 产品2.0 的 zhi2-web-admin 修复代理 `bypass` 未应用 `rewrite` 导致 header 显示前端路径而非实际转发地址的问题。
 
@@ -15,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

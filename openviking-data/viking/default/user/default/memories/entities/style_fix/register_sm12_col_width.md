@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:22:52+08:00
+verdict_note: InstitutionRegisterSingleForm/CompanyRegisterSingleForm/register-form 命中苏州市房地产监测V3/zhi2-web-admin
+---
 # Register sm-12 Column Width
 Single-page register form style only treats sm-12 as half column, causing sm-16 columns to be 1/3 width.
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:44:15+08:00
+verdict_note: 小程序命中portalPostAction与ownerDecisionVote(bdc.vue/home.vue)，回调参数区分逻辑属实。
+---
 - 通过回调参数 `portalPostAction=ownerDecisionVote` 区分「绑定房屋」与「进入业主决策」，选屋成功后自动走现有投票 H5 逻辑
 - 第三方选屋 `backUrl`（H5 `pages/index/home`）增加可选参数：`portalPostAction=ownerDecisionVote` 为业主决策选屋回调；不传则保持原绑定房屋逻辑
 - 链路：`bdc.vue` → `verify.vue` → `home.vue` 的 `queryParams.portalPostAction`
@@ -7,7 +12,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=小程序
-
 
 <!-- MEMORY_FIELDS
 {

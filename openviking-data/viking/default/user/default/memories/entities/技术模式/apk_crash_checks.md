@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:49:09+08:00
+verdict_note: D-/android-work/apk-static-report.md 真实存在，含 registerDefaultNetworkCallback/Gson/PdfLoaderActivity/isAdded 的 DEX 证据与 Top3 闪退分析，描述属实。
+---
 # APK 崩溃三查模式
 专家考评 APK 在无源码仅 DEX 场景下，闪退 Top3 均为缺失防护而非逻辑错误，可用 DEX 常量缺失作为证据。
 

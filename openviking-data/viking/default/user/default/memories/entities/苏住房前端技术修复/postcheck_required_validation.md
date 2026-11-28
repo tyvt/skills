@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:24:03+08:00
+verdict_note: validatePostExtraForm、beforeSubmit、submit-states、汛后检查文案均命中。
+---
 # 汛后检查整改复盘五项提交必填校验修复
 禅道 7008 要求 zhi2-web-admin 管理端 PC 的汛后检查详情在提交时校验整改与复盘五项必填，H5 已修、本仓 PC 端补齐。
 

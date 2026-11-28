@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T04:20:00+08:00
+verdict_note: 产品2.0 styles/index.scss-288 仍为 column-reverse，全文件无 order--1；记忆称已改为 column 并设 order--1，与现状冲突
+---
 # 详情页按钮组因 column-reverse 跑到表单下方
 多个模块详情页操作按钮组（.operation-btn-group）因全局样式 .detail-container 使用 flex-direction: column-reverse 被顶到表单下方，属全局副作用。
 

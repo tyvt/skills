@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:00:26+08:00
+verdict_note: 命中 resourcesLeaseContractFiling、pubRevenueContract 两页面，业务状态筛选来源描述有代码佐证。
+---
 # 租赁合同备案页业务状态筛选来源
 产品2.0 租赁合同备案页 `resourcesLeaseContractFiling/index.vue` 自创建起即包含「业务状态」筛选项，并非后续追加。
 

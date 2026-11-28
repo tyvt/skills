@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:30:44+08:00
+verdict_note: companyProjectStats、companyNumStatistics、handleQuery 均命中。
+---
 # 企业项目统计搜索不调接口修复（苏住房G）
 苏住房G 项目 publicQuery/companyProjectStats 页面点击搜索无接口请求的问题已修复。
 

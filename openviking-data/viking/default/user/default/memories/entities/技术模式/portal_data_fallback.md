@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:47:10+08:00
+verdict_note: portalData/portalSeed/zs-desensitize-flag 均未命中门户H5 真实源码（仅计划/会话/归档），无法证明。
+---
 # 门户数据服务静默回退
 苏住房C 门户H5（zhi2-mobile-query-h5-c）的 portalData.ts 在接口异常时静默回退到 portalSeed.ts 设计稿数据，不弹 toast，避免网关缺服务时白屏。
 

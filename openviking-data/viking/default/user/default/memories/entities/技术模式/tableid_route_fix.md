@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:00:55+08:00
+verdict_note: 苏州市房地产监测V3 permission.js 有 -tableld→-tableid 替换，ruoyi.js 有 buildDetailNavigation，路由修复属实
+---
 # 信息报送路由 tableid 拼写修复
 苏州市房地产监测V3 修复「信息报送备案 / 信息报送变更」详情菜单因路由动态段拼写错误导致查看页路由错位的问题。
 

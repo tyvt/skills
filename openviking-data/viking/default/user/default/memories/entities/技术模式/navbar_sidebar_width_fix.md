@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:48:58+08:00
+verdict_note: 产品2.0 Navbar.vue-12/17 含 top-nav-container 与 nav-items-scroll，与宽度计算修复涉及组件一致
+---
 # 导航栏左侧边栏宽度计算修复
 产品2.0 项目修复顶栏菜单项可见数量计算错误及半截菜单仍可点击的问题。
 

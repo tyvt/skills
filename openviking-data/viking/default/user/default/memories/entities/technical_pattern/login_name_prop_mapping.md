@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:56:42+08:00
+verdict_note: 产品2.0 logininfor/index.vue 实存，prop-'userName' 存在、prop-'loginName' 为 0，字段映射修复落地。
+---
 # Login Name Column Field Mapping Error
 The logininfor list column bound `prop` to `loginName` while the API returns `userName`, causing blank column.
 
@@ -16,7 +21,6 @@ The logininfor list column bound `prop` to `loginName` while the API returns `us
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：84875e01-4384-43b4-be86-efa80af55ef5
-
 
 <!-- MEMORY_FIELDS
 {

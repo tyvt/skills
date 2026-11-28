@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:01:59+08:00
+verdict_note: 产品2.0 注册组件含 getDicts/ShareholderDialog/company_qualification_level，改用真实字典属实
+---
 # 注册流程统一接入真实字典接口
 注册流程各步骤统一改为调用真实字典接口 getDicts()，去除前端硬编码字典。
 

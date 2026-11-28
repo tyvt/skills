@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:19:10+08:00
+verdict_note: 泰兴G print/index.vue table-container 修复，构建产物佐证
+---
 # 打印配置页缺包裹层致左侧树被挤隐藏
 打印配置页 list-card 直接置于 list-container 占满整行，挤压 200px 宽的 menu-tree 致其被隐藏。
 

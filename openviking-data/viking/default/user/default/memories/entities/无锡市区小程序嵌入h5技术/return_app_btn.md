@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:53:20+08:00
+verdict_note: 无锡市区小程序嵌入H5 源码核到 ReturnAppBtn.vue 与 utils/backToApp.js，业主决策页引入，三端回退链与描述一致。
+---
 # 嵌入宿主H5的ReturnAppBtn与backToApp回退链
 zhi2-mobile-admin-h5-c-unlimited 作为苏服办/微信小程序 web-view 内嵌 H5 时，提供 ReturnAppBtn 固定底栏并通过 backToApp.js 实现三端回退。
 

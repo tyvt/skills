@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:53:32+08:00
+verdict_note: 苏州市房地产监测V3 的 companyOrgan.js 实存 resolveOrganTypeFromFilePath，companyAdmin/index.vue 用 listOrganType，与描述一致。
+---
 # 管理员列表 organType 路由推断修复
 苏州市房地产监测V3 修复了管理员列表在「开发企业管理」下错误请求 organType: "agency" 的 bug。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:23:38+08:00
+verdict_note: 园区物管2.0 permission.js isInnerLinkComponent 同时接受 InnerLink 与 InnerLink/index，与“仅InnerLink可识别”矛盾
+---
 # 菜单外链含#致404
 园区物管2.0 中 hash 路由模式菜单外链含 `#` 被当作浏览器 hash 致路由未匹配跳 `/404`；组件路径 `InnerLink/index` 未被守卫识别放行。
 

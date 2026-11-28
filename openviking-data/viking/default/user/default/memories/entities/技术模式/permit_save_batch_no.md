@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:42:02+08:00
+verdict_note: 苏州V3 presale/permit/components/detail.vue 命中且 batchNo 存在，getForm 漏传批次号修复属实
+---
 # 预售许可保存漏传 batchNo 致批次缺失
 苏州市房地产监测V3 中 detail.vue 的 getForm() 组装保存参数未包含 batchNo，仅页面显示用，致批次号缺失。
 

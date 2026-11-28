@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:22:25+08:00
+verdict_note: i淮安H5 无 getWechatLoginCode/wechatLoginCode/code2Session（仅 wx.login），缓存修复无法证明
+---
 # verifyUser手机号授权code缓存致40029
 i淮安H5 的 verifyUser 页面因缓存过期的 wx.login code 调用 auth.code2Session 返回 40029 invalid code。
 

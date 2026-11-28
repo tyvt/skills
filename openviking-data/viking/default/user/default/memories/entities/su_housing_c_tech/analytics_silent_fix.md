@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:17:54+08:00
+verdict_note: 苏住房C appAnalytics.js 命中 eventData/add，401 静默修复所在文件与接口存在
+---
 # 埋点请求401静默失败修复
 苏住房C小程序埋点接口返回401时不再打断页面跳转与菜单点击等后续逻辑。
 

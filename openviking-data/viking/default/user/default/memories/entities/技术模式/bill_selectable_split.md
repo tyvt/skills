@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:01:52+08:00
+verdict_note: 产品2.0 spFeeBill/enums.js 实存 isBillValid/validateBillsForDiscount，勾选与执行判定拆分属实。
+---
 # 批量操作表格可勾选与执行判定拆分
 物业服务费账单列表需将「行是否可勾选」与「能否执行收款/优惠」拆成两层判定，否则已支付账单无法选中。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:18:13+08:00
+verdict_note: 门户命中 index-wrapper/index-bak/index-new 路由链与 cwzxt 财务分支判断，首页路由说明属实。
+---
 # 门户登录后首页 index-wrapper 路由
 路由 /index 的组件链为 index-wrapper.vue → index-new.vue（默认主工作台）→ index-bak.vue（localStorage.cwzxt 存在时渲染）。
 ## 组件说明

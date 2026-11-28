@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T12:35:55+08:00
+verdict_note: 全库真实源码无 zs-sign-canvas 组件/signCanvasRef（0 命中），仅 memory-migration-archive 自引用，无法证实新建该组件。
+---
 # zs-sign-canvas
 uni-app 手写签名 canvas 组件，路径 src/components/zs-sign-canvas/zs-sign-canvas.vue，由用户在项目0中新建。
 

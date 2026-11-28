@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:58:49+08:00
+verdict_note: 产品2.0 存在凭证预览、DetailTemplate、ImageUpload 组件承载方式，属实
+---
 # 文件凭证类字段承载方式
 表单里的凭证预览/附件图片字段，查看态走 DetailTemplate 的 type:'image'，编辑态用 ImageUpload，底部不再单挂缩略图。
 

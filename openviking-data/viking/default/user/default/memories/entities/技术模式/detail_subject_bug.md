@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:46:00+08:00
+verdict_note: src/store/vote.js-88现为subject-detail.decisionTitle，字段修复到位；昆山市民副本仍用themName属另一子项目，主项目一致。
+---
 # 决策主题因字段名映射错误未显示
 太仓一网通办H5 的 DetailTopCard 决策主题区域空白，因 vote.js 将接口 decisionTitle 误映射为 themName。
 

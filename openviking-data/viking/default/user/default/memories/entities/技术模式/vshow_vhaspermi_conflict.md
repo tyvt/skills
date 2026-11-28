@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:56:00+08:00
+verdict_note: 太仓G src/views/estate/ownerDecision/detail.vue 实存 v-hasPermi 与 decisionState，指令混用修复描述属实。
+---
 # 提前开始按钮混用v-show与v-hasPermi致状态变更后不隐藏
 太仓G端 ownerDecision/detail.vue 等页面按钮混用 v-show 与 v-hasPermi 指令，导致状态变更后按钮错误显示。
 

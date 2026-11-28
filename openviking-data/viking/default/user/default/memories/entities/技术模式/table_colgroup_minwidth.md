@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:04:53+08:00
+verdict_note: 苏住房G publicQuery/monthlyReportStat/detail.vue含stat-table、minWidth与colgroup，width→minWidth修复落地，描述与代码一致
+---
 # 原生 table + colgroup 统计表右侧留白
 苏房G 公共查询-物业管理信息月报统计详情页（原生 `<table class="stat-table">` + `<colgroup>`）调整列宽后右侧出现留白，根因是列宽写死 width 且样式兜底被覆盖。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:38:52+08:00
+verdict_note: 太仓G maintainDecision/detail.vue 中 mfcontractguardDriver、fundUsageKs 多处命中，import 补回可证
+---
 # Detail Driver Import
 `maintainDecision/detail.vue` 重构时删除 `mfcontractguardDriver` 的 import，但 `mounted` 仍调用 `driverStart` 启动引导，导致未定义。
 

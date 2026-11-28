@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:20:36+08:00
+verdict_note: 苏州市房地产监测V3 location-cascader.vue-16/21/39 有 region、defaultValue、syncSelectedPathFromProps，与非必填兼容描述一致
+---
 # 级联组件 region 非必填兼容默认值
 location-cascader.vue 移除 region 的 required: true 避免告警，新增 defaultValue 兼容逗号字符串或数组实现回显。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:03:32+08:00
+verdict_note: 江阴H5/无锡锡山H5 http.ts、interceptor.ts 含 httpFile/applyHttpRequestOptions，上传复用拦截器属实
+---
 # http_file_upload
 H5 项目接入 file 上传并和现有 http 行为对齐，uni.uploadFile 复用 request 拦截逻辑。
 

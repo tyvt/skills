@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:47:06+08:00
+verdict_note: WorkCardDialog/InfoCardDialog命中white-margin与work-card__qr-wrap，二维码边距修复属实。
+---
 # 电子信息卡弹窗二维码边距修复
 苏州市房地产监测V3 修复 `vue-qr` 默认 `margin=20` 导致电子信息卡/工作牌弹窗二维码留白过大问题。
 

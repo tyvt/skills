@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T12:52:20+08:00
+verdict_note: 泰兴小程序 personal-info.vue 用 -dataList，ZsPicker 命中 hasValue/displayText/String()比较，与修复描述一致。
+---
 # 性别选择器误用data-list致个人信息不显
 泰兴小程序 personal-info.vue 中性别选择器误用 :data-list 属性，项目其他 20+ 处 ZsPicker 均用 :dataList，导致小程序端性别字段显示空白。
 
@@ -16,7 +20,6 @@
 - 涉及文件：src/staff/pages/profile/personal-info.vue、src/components/ZsPicker/ZsPicker.vue、src/staff/store/user.js
 - 来源会话ID：f1d75e40-8380-4c8e-b5ee-a2b53b5dc865
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

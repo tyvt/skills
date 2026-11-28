@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:19:44+08:00
+verdict_note: 产品2.0 operation-btn-group/detail-container/direction 在，征信详情页头部位置修复属实。
+---
 # 申报变更记录详情页头位置修复
 信用管理申报变更记录详情页因 operation-btn-group 置于 detail-container 外，页头显示到了页面底部，已修复。
 
@@ -14,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

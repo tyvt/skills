@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:18:59+08:00
+verdict_note: nodePanel/task.vue 有 formData.dataType watcher(val,oldVal)，parseElement.js 处理 candidateGroups 首次赋值，回显修复属实。
+---
 # 流程节点面板候选组回显丢失
 园区物管2.0 流程设计器节点面板（task.vue）候选组回显为空，根因是 watch(formData.dataType) 缺 oldVal 首次判空。
 
@@ -21,7 +26,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

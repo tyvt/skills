@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:03:04+08:00
+verdict_note: 命中 pageScrollTo、createSelectorQuery、automaticRobot、setTab，跨端锚点滚动修复属实。
+---
 # Miniprogram window.scrollTo anchor failure
 Root cause: pages_transaction/newHouse/detail.vue setTab used H5-only window.scrollTo, missing in WeChat miniprogram.
 
@@ -18,7 +23,6 @@ Root cause: pages_transaction/newHouse/detail.vue setTab used H5-only window.scr
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：41a4e64f-0b65-4969-b0c2-d0d6514d2d0c
-
 
 <!-- MEMORY_FIELDS
 {

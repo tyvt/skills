@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:45:12+08:00
+verdict_note: 记忆核心 relocate-z-paging.mjs/validate-dist.mjs 全仓(排除归档)0命中，苏住房C 无此脚本，无法证明有效
+---
 # relocate-z-paging 复制后未更新依赖路径
 苏住房C(zhi2-mobile-shimin)的 relocate-z-paging.mjs 脚本复制 z-paging 到分包后未修正其 require 路径，导致指向分包内不存在的文件而报错。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:51:35+08:00
+verdict_note: 苏住房G存在三个文件，pageRequestContext/request 工具路径命中，ASCII 头处理属实。
+---
 # 苏住房G请求头中文导致保存报错
 在苏住房G项目(zhi2-web-admin)中，请求拦截器将含中文的landPlotCode写入zs-remark请求头，触发浏览器setRequestHeader非ISO-8859-1异常，仅保存链路报错。
 ## 根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:52:54+08:00
+verdict_note: 园区公共收益 flowApi.js 实存 buildBusinessApi/busCode/flowable/flowConfig/list，统一流程接口属实
+---
 # flowApi统一流程提交审批
 园区公共收益项目前端新增 `utils/flowApi.js` 统一收口流程提交与审批接口、节点校验的技术约定。
 

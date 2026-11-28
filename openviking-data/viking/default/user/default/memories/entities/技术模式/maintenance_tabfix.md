@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:50:54+08:00
+verdict_note: 昆山G initiation/detail.vue-378 含 getHomeownersassociaInfo、-419/734 含 homeownersassociaInfo，Tab 切换重拉信息修复属实。
+---
 # 维修项目立项页组织验收单位Tab切换丢失
 昆山G 维修项目立项页（estate/MaintenanceProject/initiation/detail.vue）因 Tab 切换重建表单从 sessionStorage 恢复时未重新请求业委会/物管会信息，导致「业委会」「物管会」选不中。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:22:49+08:00
+verdict_note: 实机全库核对：涉及文件命中 4/6（index.vue、map.vue、tencentDistrictBoundary.js、vite.config.js），关键符号命中 5/6（JSON、valid、Unexpected、meta），代码现状与记忆描述一致。
+---
 # Vite地图代理路径适配
 园区物管2.0 地图区划（腾讯行政区划）数据在 Vite 相对路径部署下的适配与最终方案。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:00:48+08:00
+verdict_note: 产品2.0 与园区物管2.0 的 layout/index.vue 实存 bProjectDialog 与 operableProjectList，terminalType 残留态修复在代码中。
+---
 # G端误弹B端项目选择弹窗：terminalType残留态
 园区物管2.0 中 G 端登录时误弹 B 端「物业管理区域选择」弹窗，根因是 terminalType 会话级状态残留。
 

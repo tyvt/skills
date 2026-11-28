@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:17:52+08:00
+verdict_note: 苏住房C 含 bigPackageSizeSupport/2115KB/object Object 体积排查要素，属实
+---
 # 微信分包体积超限排查方法
 苏住房C项目 pages_transaction 分包约2115KB 超限，需调整主包/分包体积上限并查看编译面板。
 

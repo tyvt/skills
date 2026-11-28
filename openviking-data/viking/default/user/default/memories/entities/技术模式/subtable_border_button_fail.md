@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:00:34+08:00
+verdict_note: 产品2.0 assetLeaseApply 下 subOtherTable/subVenueDialog/fullRowLayout 均存在，子表边框按钮修复属实
+---
 # 因子表边框和禁用表单导致的按钮失效
 具有 border 属性的子表显示垂直线条，并且当放置在禁用的 zs-form 中时，福利弹窗中的按钮失效。
 
@@ -28,7 +33,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：92e30909-1160-4e65-bfae-414e923ee760
-
 
 <!-- MEMORY_FIELDS
 {

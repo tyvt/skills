@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:15:49+08:00
+verdict_note: 苏住房C 分包跨包静态资源，relocate/validate-dist 脚本归属明确
+---
 # Subpackage Cross-Package Static Resource Error
 SuZhuFangC mini-program: a subpackage page cross-referencing static resources causes WeChat App.onError; such resources must be placed in the same or main package.
 
@@ -18,7 +23,6 @@ SuZhuFangC mini-program: a subpackage page cross-referencing static resources ca
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：283d2149-aad6-4b95-83d3-698be7a1f675
-
 
 <!-- MEMORY_FIELDS
 {

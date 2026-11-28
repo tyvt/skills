@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:18:11+08:00
+verdict_note: 产品2.0 spOrder/createFromBill 在 collectionDialog.vue 命中，代码一致
+---
 # 账单批量收款改走创建支付单
 列表页收款从单选升级多选，统一调 spOrder/createFromBill 按账单数组生成支付单。
 

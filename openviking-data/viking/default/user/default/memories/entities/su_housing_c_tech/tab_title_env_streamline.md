@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:27:50+08:00
+verdict_note: VITE_APP_SFB_APP_KEY 代码中已不存在，符合'移除'描述；dispatcher 转发逻辑见苏住房C产物与后端。
+---
 # 苏住房C Tab标题与环境变量精简
 苏住房C 将5个tab页标题改为“苏住房”，隐藏所有页面navbar，并按网关文档精简环境变量。
 

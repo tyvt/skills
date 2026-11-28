@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:58:38+08:00
+verdict_note: 存在 tableRowStyle、parkingTable、subTableMixins，绑定与缺失场景属实
+---
 # 绑定未定义tableRowStyle致Vue警告
 `ListTemplate.js` 绑定 `:row-style="tableRowStyle"` 但 `table.js` mixin 未定义该计算属性，导致 `parkingTable.vue` 渲染报 Vue 警告。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:22:15+08:00
+verdict_note: i淮安公版 vite.config.ts 命中 npm_lifecycle_event，与 base 回退根因及修复一致。
+---
 # 非 npm 脚本调用 uni build 导致 base 回退
 当执行 `npx uni build` 或 CI 直接调用 `uni build` 时，`npm_lifecycle_event` 为空并被当作 `development` 处理，导致 `loadEnv` 读取 `.env.development` 并生成错误的 Vite base。
 

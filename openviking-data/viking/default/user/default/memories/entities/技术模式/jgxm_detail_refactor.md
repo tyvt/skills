@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:59:29+08:00
+verdict_note: jgxm/detail.vue、SupervisionTable.vue 及 prefund/regProject/xmxx-jgxm 配置在真实代码均不存在，框架改造无法证实
+---
 # 产品2.0 jgxm/detail.vue 与 SupervisionTable.vue 改造
 产品2.0 中 zhi2-web-admin 的 `jgxm/detail.vue` 与 `SupervisionTable.vue` 已按新版框架改造。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:03:11+08:00
+verdict_note: 苏住房C pages.json第1464行已注册setting/userInfo路由，userInfo.vue引用/pages_my/setting/realInfo，说明路由补齐已落地
+---
 # pages_my subpackage route missing causes page not found
 The Vue file `pages_my/setting/userInfo` exists but was not registered in the `pages_my` subpackage of `pages.json`, causing the mini-program to report `page not found`.
 
@@ -19,7 +24,6 @@ The Vue file `pages_my/setting/userInfo` exists but was not registered in the `p
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：4cc33d41-1cbc-4887-bc8a-15d1fdcc8a0e
-
 
 <!-- MEMORY_FIELDS
 {

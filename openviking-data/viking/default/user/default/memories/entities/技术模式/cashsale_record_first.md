@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:03:24+08:00
+verdict_note: 苏州市房地产监测V3 命中 assertCashsaleBasicInfoRecordNoFirst 及 unshift，备案编号置顶去重属实
+---
 # 现售备案详情基本信息首位展示备案编号
 苏州市房地产监测V3现售备案详情将「现售备案编号」置为基本信息首项，并防止顶栏重复。
 

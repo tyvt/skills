@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:01:28+08:00
+verdict_note: skills 归档存在 cursor-evidence-patch-report、missingTitles、done-ov-cursor 等对应产物，属实
+---
 # OpenViking Cursor 历史导入进度（2026-11-07）
 
 ## 覆盖面

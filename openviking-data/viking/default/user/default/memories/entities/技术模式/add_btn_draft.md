@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:34:40+08:00
+verdict_note: 昆山G pubownerDecision/ownerDecision 的 DecisionRangeTable.vue 中 bizState == '0' 各2命中，新增按钮状态校验可证
+---
 # Add Btn Draft Only
 决策范围新增按钮原仅依赖 showAdd 控制，未校验业务状态，致备案态（bizState=='2'）残留显示。
 

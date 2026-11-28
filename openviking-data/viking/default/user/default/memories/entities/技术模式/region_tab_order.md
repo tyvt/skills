@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:27:02+08:00
+verdict_note: RegionTabs/DEFAULT_REGIONS/initRegion 命中 zhi2-web-admin，首页Tab顺序与接口顺序双校验属实
+---
 # 首页区域 Tab 顺序须兜底清单与接口结果排序双处落地
 苏住房G 首页区域 Tab 展示顺序需同时固定在 DEFAULT_REGIONS 兜底与 initRegion() 接口结果排序，否则跟随后端返回顺序。
 

@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T05:49:26+08:00
+verdict_note: 产品2.0 命中 categoryOptions/workOrderCategoryId//property/workOrder/category/list，分类下拉解析修复属实
+---
 # 工单分类下拉无数据修复
 产品2.0 的工单上报模块修复了因接口返回结构解析错误导致工单分类下拉为空的问题。
 
@@ -19,7 +23,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

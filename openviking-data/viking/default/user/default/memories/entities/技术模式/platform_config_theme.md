@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:44:32+08:00
+verdict_note: app.js/main.js命中changeThemeColor与buttonDefaultColor，平台配置下发主题色实现属实。
+---
 # 平台配置接口下发主题色
 园区物管2.0 中主题色由平台配置接口下发，通过 getPlatformConfig 后调 changeThemeColor 动态生成 CSS 变量，避免色值写死。
 

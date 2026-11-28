@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:28:35+08:00
+verdict_note: AppendixRequirementCard 有 requirement-header、40px、-title，但 -webkit-line-clamp 与 requirement-header-actions 全库代码0命中（仅记忆档案有），两处修复未见。
+---
 # 要件上传标题行高度不一致修复
 在 苏州市房地产监测V3 项目的公共组件 AppendixRequirementCard.vue 中完成修复，所有使用 requirement-grid 的页面一并生效。
 

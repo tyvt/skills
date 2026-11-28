@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:46:18+08:00
+verdict_note: 苏住房G 真实源码无 keyRegionCode/checkRegionCode 命中（仅迁移归档有），与拆分独立 state 的描述不符；index-v2.vue 已不存在于源码。
+---
 # 苏住房G首页多套区域导航拆独立state
 首页v2（index-v2.vue）有「关键数据」与「检查数据」两个区域Tab，须拆成独立state各自刷新，公共收益/报事报修/学习园地等区块不随区域切接口。
 

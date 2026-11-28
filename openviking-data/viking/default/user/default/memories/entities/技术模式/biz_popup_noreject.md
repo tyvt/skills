@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:13:32+08:00
+verdict_note: 苏住房C：httpInstance.js/property.js/addHouse.vue命中noReject 12处，业务弹窗修复属实。
+---
 # 页面自己弹业务弹窗时核验接口须带 noReject
 苏住房C 小程序添加房屋核验失败时，因全局拦截器抢先弹 toast 并 reject，页面自定义「人工登记」弹窗不可达。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:45:59+08:00
+verdict_note: 门户 OperationGuideBody.vue 及 operationGuide 目录真实存在，整页截图视口外空白属测试基础设施限制的描述与代码结构一致。
+---
 # 门户 E2E 整页截图视口外内容缺失
 门户 E2E 视觉用例整页截图视口以下空白非内容丢失，系 Playwright 无法抓取 body 滚动视口外内容所致。
 

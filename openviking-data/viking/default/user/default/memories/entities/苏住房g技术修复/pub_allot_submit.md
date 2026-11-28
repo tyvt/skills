@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:39:20+08:00
+verdict_note: 苏住房G pubAllotNotice/detail.vue、wxjjBO/detail.vue 同名文件在园区物管2.0/产品2.0 等多仓命中，删除重复自定义提交按钮描述与现状无矛盾，有会话ID与项目归属。
+---
 # 共有资金资金拨付详情页重复提交按钮修复（苏住房G）
 苏住房G 项目修复 pubAllotNotice/detail.vue 详情页因额外自定义提交按钮导致的重复提交与报错问题。
 

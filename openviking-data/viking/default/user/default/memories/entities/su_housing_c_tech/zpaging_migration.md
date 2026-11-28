@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:36:26+08:00
+verdict_note: 苏住房C z-paging 191、usePaging 175命中，分页迁移可证
+---
 # src/pages 列表分页迁移至 z-paging
 苏住房C(zhi2-mobile-shimin)将 `src/pages` 下 11 个 Vue 文件从 `useLoadMore`/`uni-load-more` 迁移到 `z-paging` + `usePaging`。
 

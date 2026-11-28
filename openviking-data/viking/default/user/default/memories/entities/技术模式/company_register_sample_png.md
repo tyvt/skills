@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:43:55+08:00
+verdict_note: 苏州市房地产监测V3 e2e 命中 sample.png 与 proceedStep3WithUpload/uploadAllAppendixItems，sample.png 为 E2E 测试文件而非默认图的描述属实。
+---
 # 开发企业注册sample.png非默认图说明
 苏州市房地产监测V3 开发企业注册页回显的 sample.png 实为 Playwright E2E 测试文件，并非写死的默认图。
 

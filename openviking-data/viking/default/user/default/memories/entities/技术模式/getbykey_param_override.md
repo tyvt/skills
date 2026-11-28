@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:41:49+08:00
+verdict_note: getByKey→configKey 修复声称在产品2.0，但产品2.0 utils 无 apiV3Normalize.js、ACTION_PARAM_KEY_OVERRIDES 0命中；该文件实为苏州V3，项目归属与现状不符
+---
 # apiV3Normalize getByKey 参数名覆盖修复
 产品2.0 中 `getByKey` 接口请求体参数名错误，原因是 `ByKey` 规则优先将其推断为 `key`，`ACTION_PATH_PARAM_KEYS` 里的 `getByKey: 'configKey'` 映射走不到。
 

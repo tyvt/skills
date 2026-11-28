@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:54:43+08:00
+verdict_note: 产品2.0 platformConfig/detail.vue、app.js、mapOverview 均含 agentLogo，配置化视觉素材描述属实
+---
 # 城市项目专属视觉素材抽离平台配置
 带地域语义的视觉素材（如智能体形象logo）不能写死进代码仓库，应抽成 platformConfig 配置项由后端下发、未配置则不渲染。
 

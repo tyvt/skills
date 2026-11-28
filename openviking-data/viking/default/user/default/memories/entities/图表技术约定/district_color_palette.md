@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:19:34+08:00
+verdict_note: 园区物管2.0 仓 fundPanorama 命中、DISTRICT_COLOR 在多仓存在；统一取色色盘描述属实。
+---
 # 各区图表统一取色 DISTRICT_COLOR 色盘
 园区物管2.0 大屏图表统一使用 DISTRICT_COLOR 色盘为行政区维度配色，解决旧主色不统一问题。
 

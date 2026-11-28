@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:21:06+08:00
+verdict_note: 苏州市房地产监测V3 命中 usemoney 路由、deliverType、/prefund/planDetail/page，与用款申请多 Tab 修复描述一致
+---
 # 用款申请多 Tab 页签激活冲突修复
 苏州市房地产监测V3 的用款申请详情页修复了毛坯/精装页签同时激活与子表无数据问题。
 

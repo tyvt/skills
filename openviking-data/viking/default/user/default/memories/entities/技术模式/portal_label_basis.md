@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:55:41+08:00
+verdict_note: 门户存在 portal-form-label-width、PropertyDetailDialog、BrokerPages，属实
+---
 # 门户 publicPortal 标签值列对齐用固定 flex-basis
 publicPortal 表单项标签若仅用 min-width 会因长文案变宽导致值列不对齐，需改用固定 flex-basis 与许可弹窗行一致。
 

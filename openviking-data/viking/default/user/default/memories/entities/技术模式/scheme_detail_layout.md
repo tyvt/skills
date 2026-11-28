@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:14:20+08:00
+verdict_note: 苏州V3 detailLayout.js/zs-form-col.vue 源码存在 FORM_COL_THREE/section-form 全局三列栅格机制，与描述一致
+---
 # 服务方案详情三列栅格与纯文本改造
 苏州市房地产监测V3 的 zhi2-web-admin 中 companyScheme/detail.vue 编辑态复用全局三列栅格、查看态用 FORM_COL 常量并将服务内容改为 textarea 规避 v-html 风险。
 

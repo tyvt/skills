@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:40:53+08:00
+verdict_note: listRouters/GenerateRoutes 仅见于记忆归档，苏住房G 真实源码未命中，动态路由描述无法证明。
+---
 # 苏住房G 后台动态路由事实
 苏住房G项目（zhi2-web-admin）后台路由不静态注册，由后端菜单动态下发。
 ## 路由机制

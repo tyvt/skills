@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:19:07+08:00
+verdict_note: 门户 unifiedlogin 页 formatNoticeDate/activeNewsItem/UnifiedLogin/publicPortal 均在，新闻裁剪修复属实。
+---
 # 首页登录页公告标题裁切修复
 门户首页 UnifiedLogin.vue 公告区因日期换行与 Element 竖向轮播导致标题糊成一条线，已改为单条定时轮换并固定行高。
 
@@ -18,7 +23,6 @@
 - 验证证据：extracted source=cursor project=门户
 - 在 http://localhost:8082/ 验证：行高 29px、日期 2022-06-06，标题可读
 - 验证证据：cursor 会话提取；所属项目：门户；来源会话：36c8f156-f9a2-4ed8-b85c-200e96ace5cc
-
 
 <!-- MEMORY_FIELDS
 {

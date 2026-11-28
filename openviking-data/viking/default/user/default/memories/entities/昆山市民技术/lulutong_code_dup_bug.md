@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:42:57+08:00
+verdict_note: loginWithWxCode/loginPromise 仅命中归档，昆山市民真实源码未命中，无法证明鹿路通去重修复。
+---
 # 鹿路通 code 重复调用修复
 昆山市民小程序鹿路通登录因多处调用 loginWithWxCode 且 URL code 每次被读取，导致 /llt/getInfoByCode 重复请求，已修复。
 
@@ -16,7 +21,6 @@
 - 代码基线：none
 - 验证证据：extracted source=cursor project=昆山市民
 - 涉及文件：App.vue、home.vue、wxLogin.js
-
 
 <!-- MEMORY_FIELDS
 {

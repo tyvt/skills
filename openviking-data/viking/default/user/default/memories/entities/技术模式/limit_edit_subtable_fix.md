@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:43:27+08:00
+verdict_note: limitFormMixin.js 有 hydrateSelectedHousesForEdit、fetchAllHouseLimitLines，与查看态切编辑态子表 hydrate 修复描述一致。
+---
 # 限制审核详情编辑子表消失修复
 苏州市房地产监测V3 修复了「限制审核详情」从查看态切到编辑态后子表显示「暂无数据」的问题。
 

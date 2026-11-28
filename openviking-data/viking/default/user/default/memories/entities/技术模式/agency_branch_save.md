@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:27:44+08:00
+verdict_note: handleSave 命中，validateAppendix 与 listAgencyBranchAppendix 均0命中（符合删除）；submit/approval props 仍在，属 OperationBtnGroup 通用配置。
+---
 # 代理机构分支保存不触发审批备案
 苏州市房地产监测V3 的 AgencyBranchDetail.vue 保存仅走表单校验后调保存接口，移除要件预检与审批提交流程，由主机构备案后后端自动置状态。
 

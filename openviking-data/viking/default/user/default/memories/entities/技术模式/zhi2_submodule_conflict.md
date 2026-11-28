@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:50:26+08:00
+verdict_note: 产品2.0 vite.config.js 存在并含 outDir/dist/build，子模块输出目录冲突处置属实。
+---
 # zhi2-web-admin 子模块指针冲突已解决
 在 zhi2-web-admin（产品 2.0）中，合并 develop/v2.6.2-yulin 时解决了子模块指针冲突。
 

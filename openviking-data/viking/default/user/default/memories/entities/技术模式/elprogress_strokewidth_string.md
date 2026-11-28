@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:29:12+08:00
+verdict_note: 产品2.0 componentRanking.vue-6 实见 -stroke-width=10 动态绑定，弹窗类型告警修复落地，一致。
+---
 # ElProgress stroke-width 字符串传参致类型告警
 模板写 `stroke-width="10"` 时 Vue 将其作为字符串 `"10"` 传入，而 `ElProgress` 的 `strokeWidth` 要求 Number，触发 `[Vue warn]: Invalid prop`。
 

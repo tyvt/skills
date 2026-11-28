@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:13:31+08:00
+verdict_note: 苏住房G regionBankAuth/index.vue、detail.vue 命中，代码一致
+---
 # Vue component reuse and async race cause column display chaos
 In regionBankAuth page, switching city/district/street levels shows wrong columns due to key collision and concurrent responses.
 
@@ -19,7 +24,6 @@ In regionBankAuth page, switching city/district/street levels shows wrong column
 - 所属项目：苏住房G
 - 验证证据：extracted source=cursor project=苏住房G
 - 来源会话：ecdea30a-99b2-441c-917e-7cbad52000ed
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:19:48+08:00
+verdict_note: 实机全库核对：涉及文件命中 2/2（import.vue、importUploadDialog.vue），代码现状与记忆描述一致。
+---
 # 单文件上传超限替换修复
 产品2.0 项目修复设为只能传单个文件后，再次选择文件未替换旧文件的问题。
 
@@ -14,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

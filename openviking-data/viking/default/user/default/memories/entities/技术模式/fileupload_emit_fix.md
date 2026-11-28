@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:25:48+08:00
+verdict_note: handleFileListChanged 在产品2.0/保障房G FileUpload/index.vue 命中，苏州V3同名文件存在，emit顺序修复成立。
+---
 # 修复 FileUpload 中 emit 和 v-model 的顺序
 在项目 苏州市房地产监测V3 中，`FileUpload/index.vue` 的 `handleUploadSuccess` 在同步 `v-model` 之前触发了 `getList`，导致 `validateField` 中出现空字段错误。
 

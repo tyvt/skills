@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:36:13+08:00
+verdict_note: 昆山市民 filePreview.vue-10/13 pdfPolyfill 与 pdfjs-dist/legacy 命中，兼容修复可证
+---
 # 物业合同PDF预览 Array.at 兼容问题
 微信等移动端 WebView 不支持 ES2022 的 `Array.prototype.at`，导致 pdfjs-dist 打开物业合同 PDF 报错。
 

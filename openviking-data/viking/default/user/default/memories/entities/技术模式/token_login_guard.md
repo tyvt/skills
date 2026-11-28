@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T03:12:01+08:00
+verdict_note: 苏住房G zhi2-web-admin 的 main.js 与 router/index.js 命中 getUrlQueryParam/handleExternalToken，代码一致
+---
 # 外链Token自动登录的路由守卫修复
 zhi2-web-admin 中携带 token 的外链打开后停留在登录页的问题，经两轮修复于 2026-11-12 解决。
 
@@ -16,7 +20,6 @@ zhi2-web-admin 中携带 token 的外链打开后停留在登录页的问题，�
 - `npm test`（test 模式 Vite 构建）exit 0；eslint 仅 pre-existing 历史行问题（element-ui 解析、循环依赖、无关 arrow-parens），新增代码合规。
 - 子模块提交 `f06ff0e2a`（第一轮）、`54829a6bb`（第二轮）均推送于分支 `develop/v2.6.2-suzhufang`；父仓 gitlink `afab49bd`（第一轮）、`87a67f2`（第二轮）已推送，两端 SHA 一致。
 - 真实浏览器联调未执行，需重新构建部署 dev 环境（当时线上仍为旧构建 `f06ff0e`）后由用户用原链接复测。
-
 
 <!-- MEMORY_FIELDS
 {

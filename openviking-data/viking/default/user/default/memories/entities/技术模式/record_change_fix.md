@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:54:43+08:00
+verdict_note: 苏州市房地产监测V3 存在 getLastChangeByLogin 与 companyRecordId 传参链路，与变更接口扩展一致
+---
 # 机构入网详情「变更」接口扩展
 苏州市房地产监测V3 项目 zhi2-web-admin 中机构入网详情「变更」接口已扩展，支持传入 companyRecordId。
 

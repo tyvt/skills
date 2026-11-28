@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:56:29+08:00
+verdict_note: 门户 BrokerPages.vue 含 --portal-form-label-width、nth-child、broker-field-full，窄屏标签宽修复实存。
+---
 # 门户双栏表单 nth-child 标签宽断点重置
 BrokerPages 等机构信息区用固定两列 grid 配合 nth-child 设置左右列不同标签宽，窄屏单列化时必须统一并覆盖 nth-child 规则。
 

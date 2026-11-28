@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:13:07+08:00
+verdict_note: 苏住房C resolveMediaUrl 在 ZsImage.vue/ZsUploader.vue 等多文件命中，代码一致
+---
 # 苏服办H5图片地址拼接修复
 苏住房C 修复上架苏服办无反向代理时网络图片不显示问题，新增统一 resolveMediaUrl。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:01:42+08:00
+verdict_note: 泰兴小程序 manifest.json 固定基础库 3.7.12，ZsPicker 存在，描述属实
+---
 # 小区搜索页报错修复与基础库固定
 泰兴小程序小区搜索页控制台报错已修复，并固定微信基础库版本。
 

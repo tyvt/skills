@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:50:38+08:00
+verdict_note: 主体pubRegulatoryAccount(大量)/withdraw(19)/销户成功命中真实业务代码，无锡锡山V2销户加确认与成功提示实现存在；辅助文件名pubAccPropMgmt未见但核心成立。
+---
 # 销户成功无提示致重复点击
 无锡锡山V2 的 zhi2-web-admin 中销户成功仅刷新数据无提示，用户易误判未生效而重复点击。
 

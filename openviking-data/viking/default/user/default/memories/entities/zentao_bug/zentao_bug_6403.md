@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:48:14+08:00
+verdict_note: 禅道库确认 bug 6403 closed/fixed，2026-11-10 14-04-27，tiany/zhunan，与记忆回写一致。
+---
 # 禅道 Bug 6403
 禅道缺陷 6403（具体现象未在本次会话中说明），已于 2026-11-10 回写为已解决。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:42:09+08:00
+verdict_note: InstitutionRegisterSingleForm.vue与missingRequiredNames命中，冗余附件守卫移除逻辑属实。
+---
 # 注册表单附件守卫误拦法人非必填提交
 苏州市房地产监测V3 中 InstitutionRegisterSingleForm.vue 冗余附件守卫强制必传，致法人全非必填要件时误报。
 

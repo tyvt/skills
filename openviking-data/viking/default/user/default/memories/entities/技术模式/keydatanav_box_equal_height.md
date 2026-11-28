@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:15:56+08:00
+verdict_note: 苏住房G KeyDataNav.vue 第409-410/442-443行 height-50px、min-height-50px，等高修复属实
+---
 # KeyDataNav 子数据框等高对齐
 
 首页 KeyDataNav 组件中左右卡片子数据框高度与垂直起始不一致，需统一固定高度以满足用户“红色圈出要一样高度”的要求。

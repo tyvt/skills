@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:12:56+08:00
+verdict_note: HouseSelectDialog 实含 tree/findHouseList/parseApiList/buildCode，解析修复属实
+---
 # House Select Dialog tree param missing and list parse heuristic bug
 In Suzhou Real Estate Monitoring V3, `HouseSelectDialog.vue` had an unfilled `tree` prop causing a prop warning, and `findHouseList`/`parseApiList` had parameter and heuristic parsing defects.
 
@@ -21,7 +26,6 @@ In Suzhou Real Estate Monitoring V3, `HouseSelectDialog.vue` had an unfilled `tr
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：b1e26906-7719-47ec-96f7-a8e3dc7a48fa
-
 
 <!-- MEMORY_FIELDS
 {

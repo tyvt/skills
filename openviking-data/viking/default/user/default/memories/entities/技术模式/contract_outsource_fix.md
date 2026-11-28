@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:14:09+08:00
+verdict_note: 苏住房G propertyContract/components/detail.vue 中确认 formatOutsourceStateForSubmit、handleOutsourceStateChange、outsourceState，修复描述属实。
+---
 # 物业合同基本业务外包情况无外包修复（苏住房G）
 苏住房G 项目 propertyContract/components/detail.vue 修复了「基本业务外包情况」选择无外包时类型不匹配的报错。
 

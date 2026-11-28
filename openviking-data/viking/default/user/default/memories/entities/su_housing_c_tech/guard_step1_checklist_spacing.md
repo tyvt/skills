@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:39:55+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin pages_guard/guardApply/components/step1.vue 精确命中，电梯选项间距修复与文件归属一致。
+---
 # guard申请页电梯选项间距修复
 苏住房C小程序 `pages_guard/guardApply/components/step1.vue` 为「是否有电梯」是/否选项增加间距。
 
@@ -15,7 +20,6 @@
 - 刷新小程序后可见选项间距
 - 涉及文件：`step1.vue`、`uni.scss`
 - 所属项目：苏住房C；来源会话ID：f19a79a2-7549-477c-9068-dfc6f1414d26；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

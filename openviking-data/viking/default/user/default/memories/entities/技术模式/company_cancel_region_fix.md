@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:03:37+08:00
+verdict_note: 苏州市房地产监测V3 companyCancel/index.vue 命中 resolveRegionCode 与 provinceCityArea，行政区划列修复属实
+---
 # 机构注销列表行政区划列修复
 苏州市房地产监测V3 项目修复了「入网注销 → 机构注销列表」行政区划列显示为 `-` 的问题。
 

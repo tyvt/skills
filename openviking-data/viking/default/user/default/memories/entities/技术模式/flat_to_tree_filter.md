@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:55:00+08:00
+verdict_note: 产品2.0 RegionTreeLayout.vue 含 syncListParentDeptFilter 与 handleTreeReady，筛选清理修复实存。
+---
 # 平铺切树状未清筛选字段致列表不同步
 切换树状展示时 `syncListParentDeptFilter` 未清除 `queryParams` 中平铺筛选字段，导致 `handleTreeReady` 调用 `getList()` 时旧行政区域筛选生效、列表不同步。
 

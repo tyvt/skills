@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:41:38+08:00
+verdict_note: 苏住房G 命中 resolveServerAssetUrl.js、creditCard.vue，与子模块合并取舍描述一致。
+---
 # 子模块版本合并逐文件取舍流程
 苏住房G的zhi2-web-admin子模块合并不同分支时，需逐文件保留双方语义而非整体ours/theirs，并分两步提交推送。
 

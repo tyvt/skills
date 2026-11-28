@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:12:01+08:00
+verdict_note: 门户：login.vue命中，forcePasswordLogin/白名单三档展示规则与代码一致。
+---
 # 门户登录页账号密码区块显示规则
 zhi2-web-admin 登录页账号密码区块按 dev、本地 build 部署、生产白名单三档展示，避免需求混淆。
 

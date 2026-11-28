@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:31:59+08:00
+verdict_note: i淮安公版 zhi2-mobile-admin-h5-c-unlimited/src/api/benefit.js：export function 14处、api.get 13处、http.get/options 0处，与"改为 api.get(params)"一致
+---
 # benefit.js 接口格式统一
 i淮安公版项目将 benefit.js 中4个接口统一为与其他接口一致的格式，消除冗余透传。
 

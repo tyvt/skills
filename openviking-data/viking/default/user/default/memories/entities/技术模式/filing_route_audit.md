@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:17:48+08:00
+verdict_note: 价格备案模块审计记录：detail.vue 命中，记忆本质为审计发现（路由引用缺失目录）的记录，代码库现状与该记录不冲突，非测试垃圾。
+---
 # 价格备案详情页路由与组件审计报告
 产品2.0 项目对苏州价格备案模块出具 UI/运行时审计报告，发现 P0 路由引用缺失文件问题。
 
@@ -14,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

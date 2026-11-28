@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:51:10+08:00
+verdict_note: wx-canvas.js-36/40 仅有 attachEvent/detachEvent，无 addEventListener/removeEventListener，与记忆称补空实现矛盾，现状不支持。
+---
 # ECharts 5.3+ 初始化报 el.addEventListener is not a function
 苏住房C 小程序用 echarts-uniapp 渲染图表时，因 WxCanvas 缺 DOM 事件接口导致 ZRender 初始化抛错、图表空白。
 

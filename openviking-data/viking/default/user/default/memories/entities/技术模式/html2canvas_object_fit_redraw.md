@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:50:19+08:00
+verdict_note: V3 WorkCardDialog.vue-73 导入 html2canvasObjectFit、-12 有 work-card__photo，onclone 重绘属实。
+---
 # html2canvas导出图片object-fit重绘
 html2canvas 默认不识别 object-fit 导致导出图片拉伸，需新增工具在 onclone 阶段重绘。
 
@@ -19,7 +24,6 @@ html2canvas 默认不识别 object-fit 导致导出图片拉伸，需新增工�
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：0b2661f5-bbe8-434f-86da-96244d6397a7
-
 
 <!-- MEMORY_FIELDS
 {

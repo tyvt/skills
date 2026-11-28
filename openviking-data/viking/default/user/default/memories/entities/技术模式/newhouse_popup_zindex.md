@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:52:38+08:00
+verdict_note: 苏住房C newHouse/detail.vue-989-990 存在 -deep(.uni-popup){z-index-10000!important}，与修复逐字一致
+---
 # 新房详情弹窗 z-index 低于底栏致遮挡
 `bottomBtn.vue` 购房咨询按钮 `z-index` 9999 高于 `detail.vue` 中 `uni-popup` 弹窗的 998，导致弹窗被遮挡。
 

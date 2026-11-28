@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:41:47+08:00
+verdict_note: skills 仓库存在 controller-bench/ 及 REPORT.md、ANALYSIS-20261114.md，含 grok-4.7 冠军与 4eae5751 提交标记，与描述一致。
+---
 # controller-bench 主控批量评测
 skills 仓库中的批量测试目录，用统一题库横向对比多模型的主控表现。
 

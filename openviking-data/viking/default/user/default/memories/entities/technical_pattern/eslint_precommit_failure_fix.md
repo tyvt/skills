@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:14:22+08:00
+verdict_note: .eslintrc.cjs-11 ecmaVersion 仍为 2021，import/no-unresolved 用 ignore 配置而非 disable 注释，与描述不符
+---
 # ESLint Pre-commit Failure Fix
 `request.js` ES2022 class fields and a virtual module import broke pre-commit ESLint checks in zhi2-web-admin.
 ## Root Cause
@@ -16,7 +21,6 @@
 - 所属项目：2-0
 - 验证证据：extracted source=cursor project=2-0
 - 来源会话：3db64a36-1496-41b9-ab85-8814face82c6
-
 
 <!-- MEMORY_FIELDS
 {

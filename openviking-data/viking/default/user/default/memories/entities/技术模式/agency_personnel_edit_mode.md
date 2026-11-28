@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:50:24+08:00
+verdict_note: AgencyPersonnelDetail.vue含canEditInHeader/isGTerminal/bizState，allow-edit-when-recorded已移除，收敛逻辑属实
+---
 # 经纪机构从业人员详情编辑按钮可见性
 已备案(bizState=2)经纪机构从业人员详情页不应显示编辑按钮，canEditInHeader 收敛为仅企业端(B)且 bizState === '0' 显示编辑。
 

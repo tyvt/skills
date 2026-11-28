@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:52:08+08:00
+verdict_note: 门户 e2e/register-helpers.js-1168 断言「企业账号注册（开发企业）」，InstitutionRegisterPage 实存，属实。
+---
 # 开发企业注册页标题与填写说明修复
 苏州市房地产监测V3 的 companyRegister.vue 补全了标题后缀与标题下填写说明，并与 E2E 文案对齐。
 

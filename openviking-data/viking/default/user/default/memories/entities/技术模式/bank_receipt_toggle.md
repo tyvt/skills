@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:18:31+08:00
+verdict_note: 园区公共收益 pubBankDetailDay 命中“暂无银行回单数据”空态与“手工核销”，双模式切换与空态提示属实。
+---
 # 银行回单双模式切换与空态
 园区公共收益银行对账页 pubBankDetailDay 在对账单与银行回单间切换时，需隐藏全局核销并展示空态提示。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:14:29+08:00
+verdict_note: 产品2.0 存在 pubUseMoneyApply.js、pubPaymentNotice.js 及对应 views 目录；用款申请/资金缴款路由与菜单名一致，文档对齐描述属实。
+---
 # 菜单路由文档对齐精简
 产品2.0 前端菜单文档已按路由数据核对并精简，未改动任何代码。
 

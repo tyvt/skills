@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:04:37+08:00
+verdict_note: 太仓G 命中 deposit-depositnotice-rev 权限字符与 v-hasPermi，按钮按权限隐藏属实
+---
 # Permission-Based Button Hiding Is Expected
 Normal users lacking a permission char see no button; this is intended behavior, not a code defect, so no fix is needed.
 
@@ -19,7 +24,6 @@ Normal users lacking a permission char see no button; this is intended behavior,
 - 所属项目：太仓G
 - 验证证据：extracted source=cursor project=太仓G
 - 来源会话：4c6ee833-9c90-4028-9924-d76a48a30e77
-
 
 <!-- MEMORY_FIELDS
 {

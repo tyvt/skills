@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:20:19+08:00
+verdict_note: zhi2-mobile-shimin 中 DecisionList/listDecisionView/getInfoAndReply/pages_owner/poll 全命中
+---
 # 苏住房C小程序
 苏住房C 是苏州住房相关的微信小程序前端项目，仓库路径 D:\repository\苏住房C\zhi2-mobile-shimin。
 

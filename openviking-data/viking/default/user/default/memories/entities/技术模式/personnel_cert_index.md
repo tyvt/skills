@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:38:14+08:00
+verdict_note: 苏州V3 personnelCertificate/index.vue 命中 tableIndex，序号列修复可证
+---
 # 专业资格证书列表序号列修复
 苏州市房地产监测V3 项目中修复专业资格证书管理列表（`personnelCertificate/index.vue`）序号列为空的问题，改为通用序号列。
 ## 问题原因

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:52:13+08:00
+verdict_note: 苏州市房地产监测V3 institutionRegister/detail.vue 有 detail-container/Headline 但无 gap/margin 规则，间距修复细节无法证实
+---
 # 详情页Headline间距因gap与margin叠加
 苏州市房地产监测V3 中 detail-container 挂 Headline 时 gap 与 margin 叠加、detail-from-container 内表单 row-gap 与子级 margin 叠加致间距偏大。
 

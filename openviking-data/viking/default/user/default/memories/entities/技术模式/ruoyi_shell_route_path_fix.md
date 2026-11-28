@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:44:42+08:00
+verdict_note: 苏住房G ruoyi.js 含 SHELL_MENU_COMPONENTS、getRouteFilePath、resolveTodoTaskNavigation，与壳路由路径修复描述一致。
+---
 # 壳路由组件路径为空修复
 苏住房G项目ruoyi.js修复了壳路由（Layout等）被误当作有效组件路径导致菜单跳转错误的问题。
 

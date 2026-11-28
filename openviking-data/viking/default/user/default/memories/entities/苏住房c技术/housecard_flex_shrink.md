@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:14:01+08:00
+verdict_note: 苏住房C houseCard 组件命中 flex-shrink 0 样式，代码一致
+---
 # 卡片地址栏图标无 flex-shrink
 在 Su Zhu Fang C 中，houseCard.vue 中的 `.orientation` 图标没有 `flex-shrink: 0`，在窄的两列卡片中被压缩为 0；已添加样式。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：61371a3a-6a5f-4dcd-a98f-26224110a6a9
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:08:24+08:00
+verdict_note: 苏住房G企业模块：table.js(mixin)、companyRecord.js、property/index.vue、main.js均在仓内且关键词命中23处，薄入口+共享组件描述属实。
+---
 # 苏住房G企业模块页面路由模式
 苏住房G 项目 zhi2-web-admin 的 company 模块页面采用后端菜单动态注册路由，并通过 mixin 拼装 REST 请求路径。
 

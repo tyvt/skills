@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:40:12+08:00
+verdict_note: 园区物管2.0 depositRegister/detail.vue 命中 computed rules()(L226) 与 Number(...)<=Number(...)(L249)，手续费比较修复属实。
+---
 # depositRegister 详情页 rules 改计算属性
 园区物管2.0（zhi2-web-admin）中 `src/views/maintenance/depositRegister/detail.vue` 将 `rules` 改为计算属性并修正手续费比较逻辑。
 

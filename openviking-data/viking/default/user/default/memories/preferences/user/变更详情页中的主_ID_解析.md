@@ -1,7 +1,7 @@
 ---
 audit_status: valid
-last_checked: 2026-11-28T01:49:31+08:00
-verdict_note: 命中 $route.params.tableid/$route.query.id/getId()/detailCallback/getDetail/companyRecord/detailMixins，变更详情主 ID 解析属实。
+last_checked: 2026-11-28T20:21:20+08:00
+verdict_note: tableid/getId()/detailCallback 命中苏州市房地产监测V3/zhi2-web-admin，多路由来源解析主键ID属实
 ---
 - 变更详情页应当从多个路由来源获取主键 ID，而不仅仅是 `$route.query.id`。
 - 添加计算属性，从 `$route.query.id`、`$route.params.tableid`、`getId()` 和 `form` 解析 ID，以便在 `getDetail` 中使用。

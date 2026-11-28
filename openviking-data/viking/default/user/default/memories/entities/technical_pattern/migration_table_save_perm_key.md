@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:02:51+08:00
+verdict_note: 命中 specialDetailId、AgreementDetailsTable、JymxTable、recordTable 等表格组件，保存权限键改造有代码佐证。
+---
 # Migration Table Save Perm Key
 Migration tables in zhi2-web-admin caused save errors and permission primary key misalignment in Suzhou real estate monitoring V3.
 
@@ -19,7 +24,6 @@ Migration tables in zhi2-web-admin caused save errors and permission primary key
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：b2a4d79d-3d96-4875-bf1f-63085405dffc
-
 
 <!-- MEMORY_FIELDS
 {

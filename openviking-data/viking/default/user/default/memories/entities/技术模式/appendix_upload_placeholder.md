@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:28:08+08:00
+verdict_note: V3 appendix.js 实见 flattenAppendixPackagesToUploadedList 与 enrichRegisterUploadedList，Step3Appendix.vue-128 调 flatten，usedConfigIds 已为0，占位符移除属实。
+---
 # 占位符将附件拆分为单张图片
 在项目 苏州市房地产监测V3 中，`appendix.js` 中的 `enrichRegisterUploadedList` 在缺少 `appendixConfigId` 时使用 `usedConfigIds` 作为占位符，将多文件附件拆分为单张图片。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：b5012ad6-36f9-46ad-a9b1-913b5fdf7d66
-
 
 <!-- MEMORY_FIELDS
 {

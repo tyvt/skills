@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:13:57+08:00
+verdict_note: 苏住房G：complexFieldConfig.js(6)/zs-advanced-query.vue(5)命中，物业类型操作符改造属实。
+---
 # 物业管理区域查询：物业类型查询条件改造（苏住房G）
 苏住房G 项目公共查询模块改造了高级查询中物业类型字段的操作符读取与可用操作符配置。
 

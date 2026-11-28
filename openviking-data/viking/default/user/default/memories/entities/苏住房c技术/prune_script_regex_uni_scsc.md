@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T22:49:35+08:00
+verdict_note: 苏住房C 仓全仓无 prune-component-wxss-leak.mjs 与 LEAK_END 命中，记忆核心脚本与正则不存在，构建裁剪致主包超限的描述无法证实。
+---
 # 构建裁剪脚本正则与 uni.scss 强耦合致主包超限
 zhi2-mobile-shimin 构建后 prune-component-wxss-leak.mjs 的 LEAK_END 正则匹配 uni.scss 全局类，uni.scss 改动后正则失效致组件 wxss 泄漏。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:11:49+08:00
+verdict_note: 苏住房C src/utils 仅命中 index.js/menuNav.js 的 resolveMediaUrl，无 route-map.js 与 normalizeLegacyPageUrl，核心符号缺失，描述与现状不符
+---
 # 业主房源「前往添加」相对路径跳转失败
 苏住房C小程序业主房源页「前往添加」按钮因相对路径写法导致 `navigateTo:fail page "TypeChoose?..." is not found`。
 
@@ -12,7 +17,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

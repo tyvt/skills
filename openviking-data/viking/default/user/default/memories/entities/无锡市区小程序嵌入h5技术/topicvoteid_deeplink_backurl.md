@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:17:15+08:00
+verdict_note: portal.js 实含 encodeBase64Utf8/buildPortalHomeBackUrl/buildOwnerDecisionVoteBackUrlParam/topicvoteid/backUrl，属实
+---
 # topicvoteid深链参数与backUrl回调实现
 无锡市区小程序嵌入H5已实现 backUrl 回调参数与 topicvoteid 深链参数支持，用于业主决策投票外链跳转。
 

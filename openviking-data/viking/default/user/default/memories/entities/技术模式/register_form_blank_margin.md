@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:27:05+08:00
+verdict_note: InstitutionRegisterSingleForm.vue 中 has-agreement、padding-bottom 均0命中，仅有 agreement-wrap，所述动态类修复未见。
+---
 # 租赁机构注册协议下空白因双下边距叠加
 苏州市房地产监测V3 的 zhi2-web-admin 中租赁机构注册页因全局与协议容器下边距叠加出现过大空白，通过动态类隔离边距修复。
 

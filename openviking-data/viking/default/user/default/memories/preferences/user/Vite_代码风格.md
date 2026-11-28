@@ -1,7 +1,7 @@
 ---
 audit_status: valid
-last_checked: 2026-11-27T18:21:22+08:00
-verdict_note: iHomePC vite.config.js 与多仓 VITE_APP_BASE_API/import.meta.env 命中，代码风格约定属实
+last_checked: 2026-11-29T00:47:54+08:00
+verdict_note: Vite客户端应使用import.meta.env而非process.env为通用正确约定，无与现状矛盾的事实断言
 ---
 - 在 Vite 中优先使用 `import.meta.env.VITE_APP_BASE_API` 而不是 `process.env`，因为 `process.env` 不受支持且会触发 Vue warn
 - 将遗留写法（例如：imgBlock.vue, contractTable.vue）从 `process.env` 迁移到 `import.meta.env`，以与 `api/index.js` 保持一致

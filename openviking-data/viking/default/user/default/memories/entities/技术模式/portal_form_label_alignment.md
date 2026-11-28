@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:16:25+08:00
+verdict_note: 门户 portal.scss 命中 text-align- left，InformationPages.vue 有 portal-summary-label，左对齐样式存在
+---
 # 公开门户二级页表单标签与值左对齐
 首页下所有公开门户二级页要求表单/摘要区标签列与值列均左对齐。
 ## 样式分工

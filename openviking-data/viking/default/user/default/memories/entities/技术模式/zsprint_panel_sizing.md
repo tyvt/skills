@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:07:55+08:00
+verdict_note: 苏住房G ZsPrint/index.vue-198 width-max-content，min-height-316px 已不存在，面板尺寸自适应属实
+---
 # 全局打印下拉框尺寸自适应
 苏住房G 全局打印组件 ZsPrint 因 min-height 定高+绝对定位按钮导致多模板选择面板留白失控，改流式+max-content 自适应。
 ## 问题根因

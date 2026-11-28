@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:54:49+08:00
+verdict_note: 苏住房C 源码未找到 zs-method 头与 VITE_APP_SFB_GET_VIA_POST（仅构建产物命中），请求头修复无法在源码证实。
+---
 # 苏服办请求头缺失修复
 苏住房C 苏服办相关请求因平台层404，经日志分析前端组装正确，已增加 `zs-method` 头与环境变量。
 

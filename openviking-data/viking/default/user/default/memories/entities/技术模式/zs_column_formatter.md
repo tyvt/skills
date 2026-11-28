@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:56:04+08:00
+verdict_note: zs-table-column.vue-3 实存字符串 formatter 经 formatters[attrs.formatter] 解析为函数，兼容与阻断透传行为属实。
+---
 # ZsTableColumn 字符串 formatter 兼容与阻断透传
 在 zs-table-column 封装层中，若列配置的 formatter 为字符串，需从 @/formatters/index.js 取同名函数后传给 ElTableColumn，且禁止经 v-bind="attrs" 透传字符串 formatter。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:05:32+08:00
+verdict_note: 苏州市房地产监测V3 contract/index.vue-847 引用 sz-contract.scss，suzhou2016 chapter1 组件存在，UI 改动结构属实
+---
 # 2016版合同UI参考设计图修改已知问题
 苏州市房地产监测V3 中参考设计图修改 2016 版合同 UI（买卖双方版式维持现状）时的两点注意事项。
 

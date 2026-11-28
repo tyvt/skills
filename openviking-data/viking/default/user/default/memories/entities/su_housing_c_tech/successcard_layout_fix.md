@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T19:50:38+08:00
+verdict_note: 苏住房C SuccessCard.vue 仍用 class=img 且保留 .card .img 规则，与记忆所述 img-wrap 容器/移除穿透规则不符
+---
 # SuccessCard布局修复
 苏住房C小程序中SuccessCard.vue图片未水平居中、按钮贴底问题已修复。
 

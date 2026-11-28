@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:47:40+08:00
+verdict_note: getExtendedByComplexId、bankBranchManageId、regAccountID 等字段在多项目代码中实存，共管协议编码修复属实。
+---
 # 阳光物业新增共管协议保存异常修复
 苏住房G(zhi2-web-admin) 阳光物业协议管理新增共管协议保存时提示异常，根因是请求体存在空 ID / 中文名称当编码问题，已修复。
 

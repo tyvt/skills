@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:22:56+08:00
+verdict_note: renderDistrictPie 命中产品2.0/zhi2-web-admin/fundPanorama/chartRenderers.js-471，饼图扇区图例金额占比属实
+---
 # 饼图扇区图例数值展示
 园区物管2.0 资金全景页区县饼图需在扇区标签与底部图例同时展示金额（万元）与占比，且扇区标签需防重叠。
 

@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: invalid
+last_checked: 2026-11-28T06:43:01+08:00
+verdict_note: 产品2.0 无 projectManagement/buildinginfo/detail.vue；building/building/detail.vue 用 <unitTable>(L99)小写，无 UnitTable.vue 大小写修复，提交 77670b3d 未见。原带 suspect 标记。
 ---
 # 构建失败：Windows与Linux文件名大小写差异
 产品2.0 的 zhi2-web-admin 在 GitLab Runner（Linux）构建失败，根因为 import 路径大小写与实际文件名不一致。

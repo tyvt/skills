@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:46:28+08:00
+verdict_note: RegionTreeLayout.vue/index.vue/user.js 在苏住房G存在，退出清参路由命中。
+---
 # 切换账号部门筛选残留修复
 苏住房G 项目中退出登录未清空缓存导致换账号后部门筛选残留的技术修复记录。
 

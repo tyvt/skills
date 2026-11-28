@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:45:56+08:00
+verdict_note: 苏住房C 命中 form2.scss、uni.scss，与权证号固定两行布局修复一致。
+---
 # flex-wrap致权证号折行改固定两行布局
 苏住房C小程序权证号输入框因flex-wrap致“号”字折行，改为固定两行布局解决。
 
@@ -21,7 +26,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

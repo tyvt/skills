@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:20:11+08:00
+verdict_note: 产品2.0 zs-input.vue 有 #suffix/#prefix slot 转发、AmountInput/index.vue-2 复用 zs-input 并 v-bind=$attrs，clearable=false 在仓内存在，结构吻合
+---
 # zs-input 插槽转发与清除图标规则
 `产品2.0` 中 `zs-input` 仅在父组件真正传入 suffix/prefix 时才转发 slot，`AmountInput` 通过 `:clearable="false"` 去除多余后缀样式。
 
@@ -14,7 +19,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

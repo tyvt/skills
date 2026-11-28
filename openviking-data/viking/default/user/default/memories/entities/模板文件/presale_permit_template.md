@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:48:52+08:00
+verdict_note: zhi3-presale 中 PresaleDocRenderEngine.java 与 resources/templates/presale-permit-template.docx 实存，模板归属属实。
+---
 # presale-permit-template.docx
 苏州市房地产预售许可证 Word 模板，位于 zhi3-presale 后端子仓 resources/templates 目录下。
 ## Description
@@ -11,7 +16,6 @@
 ## Relations
 - 属于 苏州市房地产检测V3后端仓库 的 zhi3-presale 子仓
 - 修复提交为 5db26c36，仅改动此文件
-
 
 <!-- MEMORY_FIELDS
 {

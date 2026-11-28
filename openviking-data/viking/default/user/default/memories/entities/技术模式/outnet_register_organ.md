@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T00:51:02+08:00
+verdict_note: 产品2.0的companyRegister/index.vue仅有organType动态选项，无'01'字面量与getQueryParams，registerValidate.js不在该产品，规则无法证实
+---
 # 外部开发企业注册要求 organType 01
 在外部开发企业注册中，`organType` 必须统一为 `01`（开发企业），与页面标题«企业账户注册（开发企业）»相符。
 

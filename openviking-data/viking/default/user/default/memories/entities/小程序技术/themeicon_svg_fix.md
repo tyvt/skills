@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:53:28+08:00
+verdict_note: 泰兴小程序 ThemeIcon.vue 与 facility/index.vue 引用实存，type_4、#0A3D62 在，mask-image 已移除，SVG 方案落地。
+---
 # 泰兴小程序图标完整修复方案
 泰兴小程序设施设备页图标样式异常，根因是 CSS mask-image 不可靠及双色图标分层错误，已通过还原 SVG 并新增 ThemeIcon 组件修复。
 

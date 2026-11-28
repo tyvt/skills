@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:42:10+08:00
+verdict_note: AccountRefundTable.vue 弹窗为 el-col -span=12 双向均分、zs-form label-width=140px，无 7/17 分栏、label-position="top"、nowrap。描述与现状不符。
+---
 # 退款弹窗窄列标签竖排修复
 AccountRefundTable.vue 弹窗左侧窄列使用默认左右标签布局，label-width:auto 宽度不足致中文逐字换行，已改为左右分栏并调整标签样式。
 

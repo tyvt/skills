@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:12:29+08:00
+verdict_note: 园区物管2.0：money.js命中3处，金额输入精度修复属实。
+---
 # 金额输入框失焦精度被静默改写
 金额输入框（AmountInput）对超大数值（整数部分接近 15-17 位双精度上限）失焦时执行 parseFloat().toFixed(2)，导致末位精度被静默改写且用户改不动。
 

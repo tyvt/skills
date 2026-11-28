@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:20:54+08:00
+verdict_note: 产品2.0 存在 propertyContractFeeStandardDialog.vue，contentInfo 含 label 备注 配置，补齐 remark 描述属实。
+---
 # ContentInfo Missing Remark Field
 In propertyContractFeeStandardDialog.vue, DetailTemplate renders contentInfo without the remark field that facilityDialog.vue includes.
 
@@ -20,7 +25,6 @@ In propertyContractFeeStandardDialog.vue, DetailTemplate renders contentInfo wit
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：36d9b40d-3d14-49fe-953c-f9ad9284a5ee
-
 
 <!-- MEMORY_FIELDS
 {

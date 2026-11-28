@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:43:34+08:00
+verdict_note: 苏住房G的feeBindScopeTable.vue绑定billAmountSum等汇总字段，修复格式化0.00的描述属实。
+---
 # feeBindScopeTable金额列字段对齐
 苏住房G中feeBindScopeTable.vue原绑定旧金额字段致格式化0.00，已对齐为接口返回的汇总字段。
 ## 问题根因

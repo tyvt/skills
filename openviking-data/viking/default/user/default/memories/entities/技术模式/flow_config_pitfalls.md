@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:04:08+08:00
+verdict_note: 苏住房G e2e/std-evaluation/tools/setup-flow-config.cjs存在，SYS_FLOW_CONFIG与getInfoByBusCode命中，流程配置坑位有代码依据
+---
 # 提交报「该业务未配置流程」的三个坑
 标准化评价提交接口返回未配置流程错误时，根因在环境缺配置与请求体少 deptId 字段。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:45:06+08:00
+verdict_note: 苏住房G 命中 zs-select-dialog-func.vue 与 selectTJgBankBranchList，未选银行拦截查询属实
+---
 # 未选左侧银行时网点查询未拦截
 苏住房G太仓区未授权银行时左侧列表为空，右侧搜索未带 workBankId 查出全部网点，已在通用弹窗组件拦截未选银行时的请求与搜索。
 

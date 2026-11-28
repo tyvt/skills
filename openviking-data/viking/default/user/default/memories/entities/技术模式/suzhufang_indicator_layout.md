@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:54:54+08:00
+verdict_note: indicator-config__name-cell(5)/slotWidth(22)/indicatorComponents(93)命中真实代码，苏住房G基础信息列表排布优化存在，描述一致。
+---
 # 苏住房G 基础信息列表表格排布优化
 苏住房G 项目完成基础信息列表（及良好/不良共用列表）表格排布优化并修复 `zs-table-column` 问题。
 ## 主要改动
@@ -9,7 +14,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

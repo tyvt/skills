@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:17:44+08:00
+verdict_note: externalWebview.vue 存在，portal-h5-webview.js 有 delete mergedParams.loginCode，实名后传 token 不传 loginCode 属实。
+---
 # externalWebview 向 H5 传 token 不传 loginCode
 门户 externalWebview 登录链路按实名状态分流壳页与 web-view，已实名才传 token 给 H5 且不传 loginCode。
 

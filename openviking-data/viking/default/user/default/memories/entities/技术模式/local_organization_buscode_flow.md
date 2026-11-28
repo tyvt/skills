@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:10:38+08:00
+verdict_note: 苏住房G 中 flowBusCode、isLocalOrganization、localOrganizationFlow 命中，approval.js 命中，传播链描述属实。
+---
 # 本地机构动态 busCode 传播链（苏住房G）
 苏住房G 项目前端本地机构动态 busCode 的处理逻辑与审查结论。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:49:10+08:00
+verdict_note: 太仓一网通办H5 HomePage.vue-56 使用 useRouter()，与改用useRouter解循环依赖一致
+---
 # 首页路由循环依赖致启动报错
 太仓一网通办H5 中 router/index.ts 静态引入 HomePage，HomePage.vue 又引入 router，循环依赖触发 Cannot access 'HomePage' before initialization。
 

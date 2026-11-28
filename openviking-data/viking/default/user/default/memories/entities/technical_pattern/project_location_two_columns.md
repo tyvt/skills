@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T02:20:18+08:00
+verdict_note: 苏州V3 命中 section-field--wide、section-field--full，三列栅格方案存在
+---
 # Project Location Two-Column Layout
 The "项目坐落" field occupies two columns in a three-column grid to avoid misalignment of "统一社会信用代码" with "行政区划".
 
@@ -19,7 +23,6 @@ The "项目坐落" field occupies two columns in a three-column grid to avoid mi
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：f7e32c84-3538-433f-bf02-d17f353e9e06
-
 
 <!-- MEMORY_FIELDS
 {

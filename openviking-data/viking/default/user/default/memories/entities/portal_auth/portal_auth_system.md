@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:16:47+08:00
+verdict_note: portalAuth.ts 含 portal/appLogin/captcha 与 fetchPortalApps，端点描述属实
+---
 # Portal App Auth System
 Portal web app (H5 zhishu) authentication flow: captcha → SMS → login → apps, served by a gateway backend.
 

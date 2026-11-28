@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-28T07:19:52+08:00
+verdict_note: 虽带 suspect frontmatter(confidence 0.3)，但苏住房G 仓 validateDetailRequiredParams 在 src/mixins/form.js、getOwnCompany 在 toB/companyRecord/detail.vue 实机命中，commit/根因描述与代码一致；按代码证据判有效。
 ---
 # 企业信息页空白且无操作按钮修复
 苏住房G 项目 B 端企业管理员进入企业信息页时字段空白且缺少变更按钮，根因是 form.js mixin 新增参数校验要求 id 而该页无需 id，已完成修复。

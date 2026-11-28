@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:47:34+08:00
+verdict_note: 苏州V3 命中 projectEmbeddedCertificateList.js、table.js、ProjectCertificateDetailDialog.vue，与 showListName 冲突修复一致。
+---
 # showListName 混入冲突修复
 修复苏州市房地产监测V3中 listMixins→table.js 已有 data.showListName，而 StateTable/PlanTable/LicTable 重复定义同名 computed.showListName 导致的 Vue2 警告。
 

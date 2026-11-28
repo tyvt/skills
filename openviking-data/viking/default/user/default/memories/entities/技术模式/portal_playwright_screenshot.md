@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:45:09+08:00
+verdict_note: 门户operation-guide-visual.spec.ts与README含fullPage、heightDelta，测试场景与视口空白结论一致
+---
 # 门户 Playwright 整页截图视口外空白误区
 全局 body 滚动时 Playwright 整页截图视口外空白不等于页面缺内容，应改用元素级截图。
 ## 问题根因

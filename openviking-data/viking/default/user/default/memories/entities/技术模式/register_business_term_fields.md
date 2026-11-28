@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:19:52+08:00
+verdict_note: 苏州市房地产监测V3 确认 RegisterBusinessTermFields.vue、createBusinessTermRangeRules（registerValidate.js）、mapQxtEntInfo，字段统一描述属实。
+---
 # 企业注册营业期限字段统一
 苏州市房地产监测V3 中开发企业、经纪机构、租赁企业三种注册入口统一改用共享营业期限字段组件与校验规则。
 

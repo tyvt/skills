@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:54:09+08:00
+verdict_note: statisticsMap/index.vue 实存 isSearchMode 状态与 loadAreaComplexLayer 回滚逻辑，搜索失败恢复描述属实。
+---
 # 搜索失败地图样式错乱修复
 园区物管2.0 地图搜索因过早设置 isSearchMode 导致失败时无结果样式错乱，已加失败回滚修复。
 
@@ -14,7 +19,6 @@
 - 验证证据：extracted source=cursor project=园区物管2.0
 - 涉及文件：zhi2-web-admin/src/views/benefit/statisticsMap/index.vue
 - 所属项目：园区物管2.0；来源会话：a3789a5a-09f2-4f9a-8236-5d37e21277d1；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

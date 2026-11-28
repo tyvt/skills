@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:45:31+08:00
+verdict_note: api/zjjg与benefit的xymx.js中listXyEnd使用superviseAgreeDetail/listByAgreeNo路径，URL后缀修复属实。
+---
 # 监管协议终止列表接口URL多拼后缀
 zhi2-web-admin 的 xymx.js 中 listXyEnd 的 URL 多拼 /add 导致请求路径错误，修正为与 benefit/xymx.js 一致的路径后监管范围表格正常加载。
 

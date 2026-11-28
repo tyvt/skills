@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:14:37+08:00
+verdict_note: leaseContract.vue/listPubRevenueContract 页面与接口记录，归属明确
+---
 # 租赁合同页实现收入支出切换
 leaseContract.vue 按照设计图实现租赁合同页，支持收入/支出合同圆角切换与12列表格展示。
 

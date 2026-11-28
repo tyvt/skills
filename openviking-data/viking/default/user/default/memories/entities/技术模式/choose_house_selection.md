@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:53:20+08:00
+verdict_note: chooseHouseDialog.vue 中 selectedOrigin 已初始化并在 onClose 重置，无残留 selection 数据字段，与修复核心一致（部分方法名后续演进）。
+---
 # chooseHouseDialog 未初始化选中数组致报错
 苏州市房地产监测V3 中 chooseHouseDialog.vue 因 data 声明字段与 methods 使用字段不一致，未初始化时 undefined 调用 forEach 报错。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:46:15+08:00
+verdict_note: externalWebview.vue 存在，authCode/redirectUrl/selectMyHouseByLingXi/startLoginFlow 命中，自动登录绑房链属实。
+---
 # externalWebview 解析 redirectUrl 含 authCode 时自动跑登录绑房链
 externalWebview 的 onLoad 解析 redirectUrl 得到含 authCode 的 query 时，会在 initializePage 内自动执行一次完整登录绑房链路并防重复触发。
 

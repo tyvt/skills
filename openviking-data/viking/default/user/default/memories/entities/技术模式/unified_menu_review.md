@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:17:37+08:00
+verdict_note: UnifiedLogin.vue-185 UnifiedLoginMenuMoreDialog、-242 previewCount 命中，审查对象与代码一致。
+---
 # UnifiedLogin 菜单弹窗合并前审查
 UnifiedLoginMenuMoreDialog.vue 与 UnifiedLogin.vue 的 ESLint 通过，但存在 3 项 HIGH 问题建议合并前处理（BLOCK）。
 

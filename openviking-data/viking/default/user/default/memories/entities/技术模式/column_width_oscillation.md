@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:50:25+08:00
+verdict_note: 苏州市房地产监测V3 zs-table-column.vue 含 zs-table-column--auto-width 智能列宽实现，与列宽抖动修复一致
+---
 # zs-table 列宽抖动修复
 苏州市房地产监测V3 修复 zs-table / zs-table-column 在大分辨率/高 DPI/系统缩放下列宽「一直跳」的问题。
 

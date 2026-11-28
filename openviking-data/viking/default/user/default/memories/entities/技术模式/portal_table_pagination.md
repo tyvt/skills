@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:07:17+08:00
+verdict_note: 门户 PortalTable.vue-75 displayedPages 返回 Array.from({length-this.pages})，无 Math.max(2,...)，多出一页修复属实
+---
 # PortalTable 分页页码多出一页问题
 PortalTable 组件 displayedPages 误用 Math.max 导致总页数为 1 时仍渲染两个页码。
 

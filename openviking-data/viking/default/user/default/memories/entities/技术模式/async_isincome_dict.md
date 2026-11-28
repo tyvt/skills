@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:24:14+08:00
+verdict_note: PUB_LEASE_CONTRACT_TYPE 命中产品2.0/VerificationReceiptDetailDialog.vue-355，异步字典载荷属实
+---
 # 子表字典因isIncome异步未加载
 因异步依赖未解析导致字典未加载，显示原始代码。
 
@@ -18,7 +23,6 @@
 - 所属项目：无锡市区G
 - 验证证据：extracted source=cursor project=无锡市区G
 - 来源会话：08b73ebd-1692-46da-8e18-00b4de13e612
-
 
 <!-- MEMORY_FIELDS
 {

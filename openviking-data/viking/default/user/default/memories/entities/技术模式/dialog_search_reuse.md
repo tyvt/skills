@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:07:29+08:00
+verdict_note: 苏州市房地产监测V3 zs-search-form 命中 borderless 与 resetFields，搜索栏复用属实
+---
 # 网点弹窗搜索栏复用 zs-search-form
 苏州市房地产监测V3 中弹窗搜索栏统一复用 zs-search-form 组件，支持弹窗场景。
 

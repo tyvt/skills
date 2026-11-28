@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:02:55+08:00
+verdict_note: 昆山市民 verifyUser/index.vue 含同页切换注释、reLaunch/editUserInfo，navigateTo 同路由失败修复属实
+---
 # 更改实名navigateTo同路由静默失败
 昆山市民小程序更改实名人脸成功后用uni.navigateTo跳转同路由致静默失败，已在当前页直接切换模式修复。
 

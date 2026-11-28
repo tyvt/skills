@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:41:17+08:00
+verdict_note: permsMixins.js命中extraPerms，默认空对象兜底修复存在，核对属实。
+---
 # permsMixin 缺 extraPerms 展开导致警告
 产品2.0 中 permsMixins.js 的 perms 计算属性展开 `...this.extraPerms`，部分列表页未实现该字段触发 Vue warn，已补默认空对象。
 

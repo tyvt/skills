@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:41:06+08:00
+verdict_note: 苏住房C 全仓无 security.js/weChatVerify//ctAuth/wechat/verify/startFacialRecognitionVerify，涉及文件 FormLocal.vue 虽在但实名接口实现不存在，记忆描述与现状不符
+---
 # 身份证微信实名认证迁移
 苏住房C 项目已迁移泰兴小程序的微信身份证实名认证能力，新增 API 并更新认证页。
 

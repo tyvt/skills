@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:15:28+08:00
+verdict_note: 无代码证据：全仓未找到 portalSeed.ts；属 8095 dev 网关环境观察，无法实机证实
+---
 # 苏住房C门户dev网关服务缺失
 苏住房C 门户H5 部署的 8095 反代 dev 网关上，文章/学习园地/新闻三个服务返回 404，其余接口为真实数据。
 

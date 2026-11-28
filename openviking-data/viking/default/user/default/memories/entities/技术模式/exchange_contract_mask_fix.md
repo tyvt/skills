@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:14:42+08:00
+verdict_note: 监测V3 formatters/index.js 命中 listNameFormatter、maskPersonName，与记忆脱敏修复一致。
+---
 # 合同换签列表买受人姓名脱敏修复
 苏州市房地产监测V3 的 exchangeContract/index.vue 补齐了原买受人/新买受人姓名脱敏实现。
 

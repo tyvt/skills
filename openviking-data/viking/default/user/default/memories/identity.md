@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:55:41+08:00
+verdict_note: viking-//user/default/memories/identity.md 为未填写的 Who Am I 模板（Vibe/Emoji/Avatar 空），与当前身份 default 不符，属占位/测试垃圾。
+---
 # identity.md - Who Am I?
 
 _Fill this in during your first conversation. Make it yours._

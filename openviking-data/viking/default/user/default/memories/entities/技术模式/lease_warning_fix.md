@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:50:44+08:00
+verdict_note: 苏住房G/src/mixins/leaseContractWarningMixin.js 实存且含 isWarningContract/handleIgnoreWarning，公共 mixin 属实。
+---
 # 租赁合同忽略预警勾选修复
 苏住房G项目通过新增公共 mixin 统一租赁合同列表页预警合同勾选与忽略逻辑。
 

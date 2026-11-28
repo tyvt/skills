@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:54:34+08:00
+verdict_note: V3 projectForm.vue-57/90 使用 formatDateOnly，日期仅保留 YYYY-MM-DD 属实（e2e 文件名与记忆略有差异，核心修复在）。
+---
 # 楼盘表日期误用datetime致显示时分秒
 `projectForm.vue` 中 `DetailTemplate` 对计划开工/竣工日期使用 `type: 'datetime'` 致显示 `2028-09-11 00:00:00`。
 

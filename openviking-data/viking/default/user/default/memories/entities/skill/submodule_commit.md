@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:21:31+08:00
+verdict_note: skills/README.md-13 列出 submodule-commit 技能，references/commit.md 引用，与技能描述一致
+---
 # submodule-commit
 DSH 技能，规范子模块提交与推送流程。
 
@@ -8,7 +13,6 @@ DSH 技能，规范子模块提交与推送流程。
 
 ## 来源
 - 2026-11-11 根据日志分析建议更新，避免旧 hash 构建与 push 往返。
-
 
 <!-- MEMORY_FIELDS
 {

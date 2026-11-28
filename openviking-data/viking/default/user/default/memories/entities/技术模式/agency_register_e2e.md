@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:07:32+08:00
+verdict_note: 苏州市房地产监测V3 institutionRegister与Step3Appendix在E2E与组件中命中，注册链路自动化描述有代码依据
+---
 # 经纪机构注册流程E2E自动化
 苏州市房地产监测V3 中经纪机构入网注册端到端自动化流程已重跑并修复多处与页面不一致的问题，整条链路跑通。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:12:27+08:00
+verdict_note: 园区公共收益两个 depositNotice/detail.vue 命中 hasSubAccountOptions，与记忆一致。
+---
 # 公共收益缴存子账户字典修复
 园区公共收益 zhi2-web-admin 修复「公共收益缴存/新增选择结算账户」中「是否启用子账户」列显示为空的问题。
 

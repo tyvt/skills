@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:32:39+08:00
+verdict_note: 产品2.0 实见 operatingAssets(8处)、is-compact(1处)、collapse-container(12处)，抽屉高度拉伸修复落地，一致。
+---
 # Statistics Map Drawer Height Stretch
 The statisticsMap drawer should only let detail blocks participate in height stretch to avoid over-stretching middle blocks like property rooms.
 
@@ -26,7 +31,6 @@ The statisticsMap drawer should only let detail blocks participate in height str
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：2431564f-227c-4069-96c8-0f3f02adf6c3
-
 
 <!-- MEMORY_FIELDS
 {

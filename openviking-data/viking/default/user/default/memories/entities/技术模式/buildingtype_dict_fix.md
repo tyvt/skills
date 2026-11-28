@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:21:43+08:00
+verdict_note: 产品2.0 未找到价格备案 priceFiling 路径及 AveragePriceTable/BuildRecordTable/historicalPrice，BUILDING_TYPE 仍在 benefit 弹窗使用；所述修复文件与现状不符，无法证明。
+---
 # 楼幢类型 buildType 字典配置修复
 楼幢类型列原先显示字典编码 4 而非中文名称，根因为字典不匹配，已改用 building_type 字典。
 

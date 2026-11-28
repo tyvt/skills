@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:37:36+08:00
+verdict_note: i淮安H5 ZsUploader/tempFiles 命中，多选上传修复核心要素可证
+---
 # ZsUploader多选仅传首张致图片仅显一张
 i淮安H5 的 `ZsUploader.vue` 的 `handleUpload` 仅处理 `tempFiles[0]`，导致多选图片仅上传并显示首张。
 

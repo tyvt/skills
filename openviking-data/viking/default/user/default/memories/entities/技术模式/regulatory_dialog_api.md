@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:44:34+08:00
+verdict_note: 苏州市房地产监测V3 命中 selectRegulatoryStandardList 与 RegulatoryDialog，监管标准弹窗接口调用链梳理与代码一致。
+---
 # 监管标准弹窗接口调用链路
 苏州市房地产监测V3 中监管协议 jgxm 模块的监管标准弹窗与接口调用关系已梳理。
 ## 相关文件

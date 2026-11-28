@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:46:53+08:00
+verdict_note: RegisterUploadItem.vue命中resolveServerAssetUrl/openPreview，预览下载重构属实。
+---
 # 企业注册上传重构对齐机构注册并添 E2E
 苏州市房地产监测V3 重构 RegisterUploadItem.vue 对齐 InstitutionUploadItem，并补充 E2E 测试覆盖预览下载。
 
@@ -14,7 +19,6 @@
 - 验证证据：src=苏州市房地产监测V3/153.md
 - 涉及文件：zhi2-web-admin/src/views/register/components/RegisterUploadItem.vue、institutionRegister/components/InstitutionUploadItem.vue、e2e/fixtures/register-helpers.js、e2e/register/company-register-branch.spec.js、register/components/Step3Appendix.vue、e2e/company/institution-register-real-api-flow.spec.js、e2e/register/company-register-visual.spec.js、package.json
 - 所属项目：苏州市房地产监测V3；来源会话：432660f8-cfe3-4a5d-b74b-1f972832c8df；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

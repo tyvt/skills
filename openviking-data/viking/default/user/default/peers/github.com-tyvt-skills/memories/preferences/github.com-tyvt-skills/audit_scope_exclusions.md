@@ -7,14 +7,19 @@
 - Writing audit or cache scripts is not a frontend code change; build-gate does not apply, so verification scripts can be run directly.
 - When only cache or helper files are written under `~/.dsh/cache/memory-audit/`, continue without establishing a project code baseline.
 - Exclude irrelevant loaded skills from task execution: when a loaded skill addresses a different topic, such as OpenViking troubleshooting during a memory-audit task, do not force-fit it; treat the task reminder prompt as self-contained.
+- When many candidates make verification costly, batch the checks into one pass that scans relevant projects for distinctive identifiers instead of running many separate checks.
+- Avoid basename-only matching in path checks because it yields false negatives; use precise full-path checks for uncertain items before judging a memory INVALID.
+- Do not exclude the entire `skills` repository when checking snapshot scripts that legitimately live under `skills/scripts`; exclude only memory-copy directories unless the decisive hits are archive or mirror hits.
+- 候选清单很大（约 70KB）时用脚本先生成紧凑摘要，不要整篇读入以免撑爆上下文；若摘要输出被输出预算截断，分段读取补全后再判定全部条目。
+- 校验脚本报错时先重跑一次干净紧凑的核对；按审计规则「无法证明有效即判 INVALID」，不确定项仍无法证实即判 INVALID。
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "user": "github.com-tyvt-skills",
   "topic": "audit_scope_exclusions",
-  "source_extraction_id": "3304d4eccd944b89bbd565c61fc394e6",
-  "version": 1,
+  "source_extraction_id": "5d5beebf78c24e34bcdd7b93a68d7afe",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 5,
   "memory_type": "preferences"
 }
 -->

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:13:51+08:00
+verdict_note: 所指 fundPanorama 目录及 CumulativePanel.vue 均无 nameLocation/nameRotate；fundPanorama/index.vue 用 span 显示单位万元，与记忆所述竖排轴名不符。
+---
 # ECharts 双轴图表轴名竖排中段
 园区物管2.0 Web 端 ECharts 线柱混合图左右双 Y 轴显示单位且与图例争位时，用 nameLocation:'middle' 竖排到轴中段避免遮挡。
 

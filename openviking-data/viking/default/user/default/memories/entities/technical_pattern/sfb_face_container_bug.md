@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:47:36+08:00
+verdict_note: 无锡H5 命中 sfbFaceAuth.js 与 h5Context.js，容器人脸上下文缺失定位属实
+---
 # 苏服办/支付宝H5扫脸拉不起：容器人脸上下文缺失
 无锡市区H5嵌在苏服办/支付宝WebView，生产未改代码也突然无法拉起人脸识别，相同token重登容器后可识别。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:21:18+08:00
+verdict_note: 园区公共收益 assetPositionSubTable.vue 部位名称列用 span.link @click=handleView，无 type=link/-function=handleView；所述修复方式与现状不符。
+---
 # 园区公共收益 表格链接列点击报错修复
 园区公共收益项目 zs-table-column 在 type="link" 时点击调用 attrs.function，assetPositionSubTable.vue 未传 :function 导致报错，已补 handleView。
 

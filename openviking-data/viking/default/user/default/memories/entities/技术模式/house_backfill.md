@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:17:20+08:00
+verdict_note: 惠山二期G houseChange/detail.vue 命中 backfillProjectInfo 与 openBuildingDialog，项目信息回填修复属实。
+---
 # 房屋变更页楼幢单元选择缺失项目信息修复
 修复房屋信息变更详情页因缺 `projectId` 导致点楼幢/单元弹“请先选择开发项目”的问题。
 

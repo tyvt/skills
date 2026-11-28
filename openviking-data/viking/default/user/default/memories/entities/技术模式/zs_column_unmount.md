@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T07:54:29+08:00
+verdict_note: _zsUnmounted 在排除skills/的真实业务代码0命中，仅见于skills/记忆归档自引用；zs-table-column卸载期异步回写防护实现无法证明有效。
+---
 # ZsTableColumn 卸载期异步回写防护
 在 zs-table-column.vue 增加 `_zsUnmounted` 标志并兼容 Vue2/Vue3 生命周期，避免卸载后异步回写触发 ElTableColumn 异常。
 

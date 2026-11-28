@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:18:05+08:00
+verdict_note: portalCategory.js 实含 buildPortalCategoryUrl/portalCategory/handleCommonJump/redirect 注入，属实
+---
 # 门户跳转管理端板块名不生效根因
 门户首页菜单跳转管理端时顶栏未出现板块名，根因是板块名加在后端SSO回调query上被location.replace丢弃，须注入redirect内嵌前端地址。
 

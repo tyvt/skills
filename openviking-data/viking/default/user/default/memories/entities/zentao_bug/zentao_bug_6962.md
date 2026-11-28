@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:16:14+08:00
+verdict_note: ApprovalProcessDialog/640px 仅命中 OpenViking docs css(无关)，无对应业务源码；内容为禅道交接流水账
+---
 # ZenTao Bug 6962
 ZenTao bug 6962 "development enterprise network confirmation approval dialog content truncated" closed on 2026-11-25: resolved/fixed with image, submodule and parent pushes, and cleanup; hop2/hop3 details follow.
 

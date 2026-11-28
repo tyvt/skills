@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:16:26+08:00
+verdict_note: OperationBtnGroup/index.vue 实含 formMode/getId/query.formMode 兜底，属实
+---
 # 详情页formMode缺兜底致查看模式未隐藏保存
 苏州市房地产监测V3 的 zhi2-web-admin 中 OperationBtnGroup 的 formMode 计算属性缺乏兜底，未正确识别有 ID 的 view 模式，导致查看模式仍显示保存按钮。
 

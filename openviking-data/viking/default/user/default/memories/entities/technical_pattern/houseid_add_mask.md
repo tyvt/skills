@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:49:52+08:00
+verdict_note: i淮安H5 源码 ViewOptionsList.vue 命中 mask-true，automaticAdd/submit 参照其加全屏遮罩属实。
+---
 # houseId添加业主全屏遮罩防重复
 i淮安H5 在存在 houseId 时调用添加业主接口并加全屏遮罩防重复提交。
 

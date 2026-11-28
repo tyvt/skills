@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:47:35+08:00
+verdict_note: zs-select-dialog-func.vue 含 DEFAULT_TREE_CONFIG、mergedTreeConfig、treeMethod，与 Object prop 默认值合并修复描述一致。
+---
 # zs-select-dialog-func 传 tree 对象整体替换默认值缺 treeMethod
 Vue2 中 Object 类型 prop 采用传入对象整体替换 default，宿主只写部分 tree 字段时 treeMethod 为 undefined，运行时报 this[treeConfig.treeMethod] is not a function。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:20:06+08:00
+verdict_note: applyPropertyProjectRow 在 detail.vue-538 命中，waitForAreaOptions 已移除（无命中），编码赋值方案属实。
+---
 # 街道社区字段统一赋编码
 园区物管2.0 表单页街道/社区字段须直接赋接口返回的编码，禁止经名称转换，并借此移除字典等待逻辑。
 

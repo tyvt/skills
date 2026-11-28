@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:50:32+08:00
+verdict_note: pubManualBookkeeping、pubPaymentNotice、showSummary 在代码中实存，四处样式修复描述属实。
+---
 # 资金缴款与人工记账页面样式修复
 产品2.0 项目按图片标注修复资金缴款与人工记账模块共 4 处样式与显示问题。
 

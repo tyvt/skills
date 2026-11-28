@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:45:10+08:00
+verdict_note: supervision/agreement/version/detail.vue 真实存在，命中 pageSize 9999 与 @/api/system/zone，片区下拉补分页与统一 API 引用修复属实。
+---
 # 监管标准详情片区下拉修复
 苏州市房地产监测V3 项目中修复监管标准详情「所属区域」片区下拉无值问题。
 

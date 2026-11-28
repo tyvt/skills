@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:40:03+08:00
+verdict_note: companyRecord.js导出LEASE_CHANGE_FLOW_BUS_CODE='zljgbgxq'，AgencyBasicInfoDetail.vue引用该常量，companyRecordChangeRoute.js存在，核对属实。
+---
 # 备案信息变更 busCode 对账
 苏州市房地产监测V3 核对三个「备案信息变更」流程的 busCode 与菜单配置一致性。
 

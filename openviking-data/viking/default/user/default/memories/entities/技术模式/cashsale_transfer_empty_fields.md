@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:52:45+08:00
+verdict_note: cashsaleConstants.js/CashsaleDetail.vue 含 mapProjectDisplayFields、patchEmptyDisplayFields，补空字段回显实现属实。
+---
 # 预售转现售取数补空字段实现幢户回显
 苏州市房地产监测V3 中预售转现售详情从 /presale/permit/detail 取数后 form 空字段未补，致总幢数/总户数不回显。
 

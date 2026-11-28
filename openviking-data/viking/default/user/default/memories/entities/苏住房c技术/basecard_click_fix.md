@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:20:25+08:00
+verdict_note: 实机全库核对：涉及文件命中 5/5（HalfCard.vue、ListContractIndex.vue、ListIndex.vue、bankList.vue），关键符号命中 12/12（emit、ListIndex、baseCard、bankList），代码现状与记忆描述一致。
+---
 # 自定义组件点击无响应修复
 苏住房C(zhi2-mobile-shimin)小程序中因微信小程序 `@click` 绑在自定义组件 `baseCard` 上不触发，导致列表项点击无响应，已修复。
 

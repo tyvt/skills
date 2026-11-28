@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:55:54+08:00
+verdict_note: V3 存在 personnelChange/detail、personalRecordChange 路由路径，属实（菜单ID不在前端代码）
+---
 # 从业人员变更路由 component 路径修正
 根据 listRouters 数据对照 views 下可作为路由入口的文件，修正 PersonalRecordChange 的路由配置以避免 permission 报错或加载错页。
 ## 必须修改项

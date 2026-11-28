@@ -1,7 +1,7 @@
 ---
 audit_status: invalid
-last_checked: 2026-11-27T12:36:04+08:00
-verdict_note: 提到的 waitForLeafPageReady、locator.count()、navbar-sidebar-accessibility.spec.js 全仓无命中，E2E 效率优化的具名产物不存在，无法证明有效。
+last_checked: 2026-11-29T01:52:19+08:00
+verdict_note: 所称 zhi2-web-admin/tests/e2e/navbar-sidebar-accessibility.spec.js 及 waitForLeafPageReady/APP_LAYOUT_VISIBLE_TIMEOUT 在所有项目仓均未找到，具体代码改动无法证实。
 ---
 - 菜单切换 E2E 测试偏好用 `locator.count()` 判断弹窗，替代 `isVisible({ timeout: 1000 })`，避免无弹窗场景下每次点击白等 1 秒
 - 偏好缩短关闭按钮相关等待时间，提升整体测试速度（原瓶颈：4 分钟仅点 20-30 个菜单）

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:53:09+08:00
+verdict_note: 苏住房G存在 platformRegionOrder.js、mapOverview/index.vue、mergeDistrictNameOrder，行政区划顺序改造属实。
+---
 # mapOverview公共行政区划顺序
 苏住房G受益地图mapOverview须采用公共行政区划顺序，新增platformRegionOrder.js从common.areas提取并合并GeoJSON独有区县。
 ## 解决方案

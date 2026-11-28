@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:12:42+08:00
+verdict_note: 园区公共收益：BankReceiptDetailDialog.vue命中3处，回单查看双跳转描述属实。
+---
 # 银行明细日对账回单查看分流
 园区公共收益项目中，公共收益银行明细日对账列表「查看」按钮的已对账判定与双跳转路径业务模式。
 

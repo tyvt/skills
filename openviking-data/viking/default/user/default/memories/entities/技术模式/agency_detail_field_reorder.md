@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:57:12+08:00
+verdict_note: 苏州市房地产监测V3 含 AgencyBasicInfoDetail.vue/agencyBasicInfoContent，企业名称等字段重排改名描述属实。
+---
 # 机构详情删前两字段重排改名去管理员前缀
 苏州市房地产监测V3中机构基本信息查看态与编辑态同步调整字段顺序、改名并去管理员前缀。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:54:06+08:00
+verdict_note: 门户 HomeLayoutSidebar.vue、HomeBizSection 组件实存， stretch 等高方案与描述一致。
+---
 # 首页业务板块等高拉伸布局
 门户首页 HomeBizSection 布局修复：避免商品房列被拉满挤掉存量房/住房租赁板块。
 

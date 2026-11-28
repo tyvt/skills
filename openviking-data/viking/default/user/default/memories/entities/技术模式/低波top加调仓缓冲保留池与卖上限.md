@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:19:59+08:00
+verdict_note: fund 仓库 signal_generators.py 命中 top_n=10 strict 波动率选股，config/vectorbt 与 compare_ablation_results.py 存在；部分配置文件名与记忆所列略有出入，核心机制属实。
+---
 # 低波Top加调仓缓冲保留池与卖上限
 vectorbt 红利低波实现约定：波动率 strict Top10、缓冲保留池、每期卖上限与买卖互斥。
 

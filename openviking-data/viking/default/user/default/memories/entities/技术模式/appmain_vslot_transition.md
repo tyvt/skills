@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:44:57+08:00
+verdict_note: AppMain.vue存在，Vue Router4用v-slot包transition属标准迁移；扫描未见与之矛盾的旧写法，无矛盾证据。
+---
 # AppMain 中 transition 包 router-view 须用 v-slot
 Vue Router 4 不允许在 `<router-view>` 上直接嵌套 `<transition>` 旧写法，需改用 v-slot 写法消除警告。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:21:33+08:00
+verdict_note: 无锡市区H5 h5Context.js 命中 URLSearchParams 与空格还原'+'，与Base64密文修复一致。
+---
 # 苏服办跳转URL中Base64密文"+"被解码为空格致解密失败
 无锡市区小程序嵌入H5中苏服办跳转URL的密文参数因URL编码规则被篡改，导致后端解密失败。
 

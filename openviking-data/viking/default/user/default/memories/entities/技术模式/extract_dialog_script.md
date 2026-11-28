@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:20:06+08:00
+verdict_note: PARSE_TEMPLATE_TIMEOUT_MS/maxAttrLoops 真实代码 n=0，仅见于 memory-migration-archive 归档文本；2-0 项目目录不存在，无法证明。
+---
 # 模板解析超时保护脚本
 extract-dialog-content.js 在 @maintenance 目录处理中增加了循环超时与上限保护，避免死循环卡死。
 
@@ -17,7 +22,6 @@ extract-dialog-content.js 在 @maintenance 目录处理中增加了循环超时�
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=2-0
-
 
 <!-- MEMORY_FIELDS
 {

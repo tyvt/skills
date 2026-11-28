@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:23:45+08:00
+verdict_note: 门户 portalPersonPhoto.js 与 PropertyDetailDialog 实存；brokers.js 未精确命中，核心公共模块存在。
+---
 # 公开门户二级页缺省人像与二维码
 公开门户各二级页需要统一缺省人像与二维码占位图时，应抽公共模块供列表卡与详情弹窗共用。
 ## 模块设计
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

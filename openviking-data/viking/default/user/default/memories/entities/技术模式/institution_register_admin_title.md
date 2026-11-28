@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:47:48+08:00
+verdict_note: 苏州市房地产监测V3的institutionRegister/index.vue无管理员信息/Step2AdminInfo内容，已重构为single-page表单，记忆所述移除步骤二标题的结构与现状不符。
+---
 # 经纪机构注册移除步骤二多余标题
 苏州市房地产监测V3 的 zhi2-web-admin 中移除了经纪机构注册第 2 步下方重复的「管理员信息」区块标题。
 

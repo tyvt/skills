@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T03:45:07+08:00
+verdict_note: 产品2.0 命中 isSelectable、validateBillsForCollect、spFeeBill 组件，与账单勾选逻辑修复一致。
+---
 # 物业服务费账单勾选逻辑修复
 产品2.0 的 spFeeBill 模块修改了账单勾选逻辑，使所有有效账单均可勾选，便于批量收款、优惠和作废。
 
@@ -27,7 +31,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

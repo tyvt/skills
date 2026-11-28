@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:41:15+08:00
+verdict_note: 记忆称assetLeaseApply/detail.vue已改用getRouterPathByFilePathOptional，但园区公共收益该文件中仍是getRouterPathByFilePath，无Optional调用，修复未落地，描述与现状不符。
+---
 # 资产租赁详情辅助链接报错修复
 资产租赁申请详情页辅助链接改用可选路由解析函数，修复无权限时弹错问题。
 

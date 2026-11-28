@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T23:40:27+08:00
+verdict_note: subdistrictFormatter/communityFormatter存在于formatters/index.js与mixins/area.js，区域字典格式化修复属实。
+---
 # Expenditure Contract Dialog Area Columns Lack Dictionary Formatter
 pubExpenditureContract/detail.vue property-management-area select dialog binds street/community columns to code fields without converting to names.
 
@@ -18,7 +22,6 @@ pubExpenditureContract/detail.vue property-management-area select dialog binds s
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：fad5a385-6cf5-49cb-86a0-1abe38b27af6
-
 
 <!-- MEMORY_FIELDS
 {

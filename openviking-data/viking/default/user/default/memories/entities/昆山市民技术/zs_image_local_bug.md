@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:12:42+08:00
+verdict_note: resolveAssetUrl 在 zs-image.vue-16、subpackage 在 manifest.json 命中，zs-image.vue 存在，属实。
+---
 # Zs-image本地默认图误作服务端解析
 昆山市民选举页因 zs-image 组件误将本地默认图当服务端解析导致图片丢失的 bug 根因与修复记录。
 

@@ -1,7 +1,7 @@
 ---
 audit_status: valid
-last_checked: 2026-11-27T20:12:01+08:00
-verdict_note: 苏州市房地产监测V3含validateDetailRequiredParams与getDetailParams，无ID详情参数验证修复属实。
+last_checked: 2026-11-28T21:51:51+08:00
+verdict_note: V3 源码 mixins/form.js 命中 validateDetailRequiredParams/getDetailRequiredParams，无 id 详情参数校验修复属实。
 ---
 - 原因: `zhi2-web-admin/src/mixins/form.js` 中的 `validateDetailRequiredParams()` 强制在 `getDetailRequiredParams()` 之外合并 `primaryKey` 和 `id`，导致 `platformConfig/detail.vue` (无 id) 因缺少参数而跳过请求。
 - 修正: `form.js` 改为仅验证页面声明的必需参数；`platformConfig/detail.vue` 添加 `getDetailParams()` 返回空对象以适应无 id 的约定；普通页面不变。

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:37:04+08:00
+verdict_note: 苏州V3 AppendixRequirementGrid 22、AccountStateDialog 7命中，key 修复落点可证
+---
 # AppendixRequirementGrid Vue2 key 修复
 修复了苏州市房地产监测V3中因 Vue2 不允许 template v-for 上写 key 导致的企业状态调整弹窗编译报错。
 

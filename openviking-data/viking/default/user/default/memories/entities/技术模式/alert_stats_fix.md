@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:48:19+08:00
+verdict_note: benefit/alert/index.vue含getStatisticsParams/fetchStatistics/getStatistics/warningAnalysis，统计随筛选刷新属实
+---
 # 预警管理统计筛选不同步修复
 苏住房G项目 zhi2-web-admin 中预警管理页面点击搜索时统计未跟随筛选条件更新，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:17:04+08:00
+verdict_note: flood.ts 含 inspectionRowToRecord/fetchHistoryRemote/countHistory/STAGE(pre2,mid3,post4)，映射属实
+---
 # zhi2-flood-history
 History query module in Suzhou Housing flood-control C-end H5 `src/stores/flood.ts`, handling remote inspection-record listing, counting, and detail.
 

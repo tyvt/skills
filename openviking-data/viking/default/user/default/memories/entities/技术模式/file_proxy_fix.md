@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:28:47+08:00
+verdict_note: VITE_APP_FILE_PROXY_ADDRESS、ProjectCertificateTabs.vue、58.210.252.230 均命中。
+---
 # 文件代理指错环境导致附件 404 修复（苏州市房地产监测V3）
 苏州市房地产监测V3 修复本地 8081 文件代理指错环境导致附件图片 404、页面仅显示蓝色文件名链接的问题。
 

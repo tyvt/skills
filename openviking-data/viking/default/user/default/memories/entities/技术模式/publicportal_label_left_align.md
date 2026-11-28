@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:47:18+08:00
+verdict_note: portal.scss 实存 .portal-search-field>span / .portal-contract-fields label>span 的 text-align-left 左对齐样式，与描述一致。
+---
 # 门户 publicPortal 表单标签左对齐审查结论
 门户 publicPortal 表单标签左对齐改动整体合理，但文档与 E2E 断言需同步更新。
 

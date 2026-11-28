@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T21:14:04+08:00
+verdict_note: D-/repository 无 leek-fund 仓；stockService.ts/hq.sinajs.cn/tencentStock 仅见于 skills/memory-migration-archive 归档，无源码可证。
+---
 # leek-fund
 
 用于获取股票和基金数据的软件项目，股票行情以新浪接口为核心数据源。

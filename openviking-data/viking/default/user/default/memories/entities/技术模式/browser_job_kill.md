@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:14:13+08:00
+verdict_note: agent-browser job_kill 工具经验，非项目代码，属有效经验记忆
+---
 # agent-browser 后台任务勿杀进程树
 在 zhi2-web-admin 实机验证使用 agent-browser CLI 时，job_kill 会连带杀掉其启动的 Chrome，导致会话页反复回到 about:blank。
 

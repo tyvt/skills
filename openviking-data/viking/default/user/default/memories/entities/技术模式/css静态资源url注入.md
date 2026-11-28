@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:13:56+08:00
+verdict_note: MAP_OVERVIEW_ASSET_URL(22)/resolveServerAssetUrl(大量)命中真实代码，园区物管2.0 mapOverview 注入CSS变量方案存在，描述与代码一致。
+---
 # CSS静态资源URL注入
 园区物管2.0 的 Vite 项目中，<style> 里 url() 无法执行 JS 解析子路径部署地址，通过 JS 注入 CSS 变量配合 resolveServerAssetUrl 解决。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

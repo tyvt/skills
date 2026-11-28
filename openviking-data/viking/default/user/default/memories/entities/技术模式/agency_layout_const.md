@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:48:57+08:00
+verdict_note: 苏州市房地产监测V3的agencyBasicInfoContent.js导出HALF_LAYOUT与FULL_LAYOUT常量，布局常量复用描述属实。
+---
 # 经纪机构详情页未复用布局常量致不统一
 苏州市房地产监测V3经纪机构管理菜单下详情页未统一一行两列布局，新增布局常量复用。
 

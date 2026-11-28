@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:16:38+08:00
+verdict_note: 苏住房G zs-advanced-query.vue 命中 placeholder=请选择 与 operatorList 分流，占位符规则属实
+---
 # zs_advanced_query
 苏房公共查询高级查询操作符下拉占位符与自动选中第一项规则需按启用/禁用与操作符数量分流。
 ## 问题现象

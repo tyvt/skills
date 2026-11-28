@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:20:50+08:00
+verdict_note: 苏州市房地产监测V3 permitExtend/permitCancel 命中 resolveExtend/CancelAppendixBusCode；硬编码 ysxkyx 已移除与记忆一致。
+---
 # 预售许可延展/注销附件 busCode 菜单解析
 苏州市房地产监测V3 中 permitExtend 与 permitCancel 模块移除硬编码 busCode，改为与 permit 模块一致的菜单解析方式。
 

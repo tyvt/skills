@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:18:53+08:00
+verdict_note: 产品2.0 maintenance/accountQuery/type.vue L232 存在 response.costMap || {} 兜底，与描述一致。
+---
 - 在 `zhi2-web-admin/src/views/maintenance/accountQuery/type.vue` 的 `listCallback` 中，当 `response.costMap` 为 `null/undefined` 时，赋值为空对象默认值 `{ totalAccount, totalInAmount, totalOutAmount, totalAccountBalance }`，以避免 `accountClassifySummary` 渲染错误。
 - 验证证据: src=bugfix/002.md; 文件: zhi2-web-admin/src/views/maintenance/accountQuery/type.vue; 会话: 7237df2f-31b9-4f24-abf3-253139b16a09
 - 在模板中，读取可能为 null 的对象属性时使用可选链和短路 fallback：对于 `threeData[threeDataIndex]` 为 undefined 的情况，使用 `v-if="threeData[threeDataIndex]?.companyNames?.length"` 和 `:dataList="threeData[threeDataIndex]?.companyNames || []"` 以避免 TypeError。
@@ -10,7 +15,6 @@
 - 所属项目：bugfix
 - 验证证据：extracted source=cursor project=bugfix
 - 来源会话：7237df2f-31b9-4f24-abf3-253139b16a09
-
 
 <!-- MEMORY_FIELDS
 {

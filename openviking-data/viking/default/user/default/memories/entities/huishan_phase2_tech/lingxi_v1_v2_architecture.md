@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:03:50+08:00
+verdict_note: 惠山二期H5 zhi2-mobile-admin-h5-c-unlimited 命中 src/utils/lingxi.js 与绑房逻辑，V1内联/V2抽离属实
+---
 # 灵锡V1绑房内联于App而V2抽为工具模块
 惠山V1小程序与V2 H5在灵锡登录绑房逻辑的组织方式不同，V1内联于App.vue，V2抽离到utils/lingxi.js。
 

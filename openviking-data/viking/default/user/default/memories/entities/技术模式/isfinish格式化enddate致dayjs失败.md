@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:49:18+08:00
+verdict_note: zs-button.vue/zs-image.vue 中未见 isFinish 传格式化 endDate 的 dayjs 解析代码，token 仅落在 echarts.min.js，具体修复无法证实。
+---
 # isFinish格式化endDate致dayjs失败
 zs-button.vue 与 zs-image.vue 中 isFinish 使用已格式化的 endDate 传入 dayjs 致解析失败，需全局检查 @src/page 组件写法避免重复解析。
 

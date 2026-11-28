@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:23:17+08:00
+verdict_note: resolveRouteMeta、pageRequestContext.js、zs-menu-name、getPageRequestHeaders 均在代码命中。
+---
 # 路由元信息缺标题致操作日志模块名为空
 园区公共收益项目中，路由元信息缺失 title 导致操作日志模块名缺失，已增强路由 meta 回溯逻辑。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:03:10+08:00
+verdict_note: 苏住房C 命中 f4f5f7 灰底与 margin-bottom 间距写法，两个白色区块10px间距方案属实
+---
 # 两个白色区块加10px间距的稳定做法
 移动端表单页提示语与表单间留10px且灰底铺满整屏，在苏住房C多个SFC因结构包裹层与高度未撑满而失效。
 

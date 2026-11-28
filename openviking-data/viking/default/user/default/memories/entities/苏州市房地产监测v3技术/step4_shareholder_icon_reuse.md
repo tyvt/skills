@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:14:09+08:00
+verdict_note: RegisterStepper 实含 step-scheme/el-icon-s-custom/shareholder，图标复用属实
+---
 # 企业注册股东信息复用经纪机构三态图标
 苏州市房地产监测V3 开发企业注册第 4 步「股东信息」复用经纪机构「服务方案录入」的 step-scheme-* 三态图标。
 
@@ -10,7 +15,6 @@
 - 验证证据：src=苏州市房地产监测V3-rest/074.md
 - 涉及文件：RegisterStepper/index.vue、companyRegister.vue、institutionRegister/index.vue、company-register-reset.spec.js、package.json、playwright.config.js
 - 所属项目：苏州市房地产监测V3；来源会话：03f0598b-1d17-4053-8f92-746ad230caef；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

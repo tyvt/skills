@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:55:22+08:00
+verdict_note: 昆山市民 src/components/zs-switch/zs-switch.vue 实存，left 定位、min-width、justify-content flex-start/flex-end 与描述一致，mid-switch 已删。
+---
 # 小区资产开关显示异常修复
 「小区资产」页面（物业服务项目资产公示 assetsPublicity）中 zs-switch 组件开关显示异常已修复。
 

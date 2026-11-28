@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:11:27+08:00
+verdict_note: 全仓搜 maxBatchNo/handleProjectChange 仅命中 skills/memory-migration-archive 归档json，presale/permit/detail.vue 源码不存在，无法证明有效
+---
 # 基于 maxBatchNo 生成预售 batchNo
 在 `zhi2-web-admin/src/views/presale/permit/components/detail.vue` 中，`handleProjectChange` 根据项目的 `maxBatchNo` 生成 `form.batchNo`。
 

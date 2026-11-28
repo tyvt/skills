@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:59:39+08:00
+verdict_note: 昆山市民 实存 wxJssdk.js 的 JumpMiniProgram 与 index.html 的 jweixin-1.6.0 引用，JSSDK 修复在代码中。
+---
 # 鹿路通H5未引JSSDK误设wx占位跳转失败
 昆山市民鹿路通小程序 web-view 未引入 JSSDK 致 `window.wx.miniProgram` 不存在，且 `main.js` 误设占位致跳转失败，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:43:01+08:00
+verdict_note: 声称的BuildingsTable.vue在『产品2.0』全仓(含worktrees)不存在，multiple/handleSelectionChange亦不在该组件，关键文件缺失，描述与现状不符。
+---
 # BuildingsTable 删除按钮禁用条件修复
 产品2.0 的 zhi2-web-admin 中修复楼栋子表删除按钮在未选中行时仍可点击的问题。
 
@@ -20,7 +25,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 所属项目：产品2.0；来源会话：a93d9024-80c0-483e-b0d2-40a3f424626b；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

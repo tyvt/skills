@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T09:15:25+08:00
+verdict_note: advertiseTable.vue 存在且传 complexId→projectId，但请求经 subTableMixins+apiSuffix「project-statistics-page」，无 /benefit/pubAdvertiseSpace/page 接口（仅 pubAdvertiseSpaceDetail/page）；端点与行号描述不符。
+---
 # 物业管理区域查询详情广告位列表接口
 苏住房G(zhi2-web-admin) 物业管理区域查询详情的广告位列表由子组件 `advertiseTable` 渲染，数据来自 `/benefit/pubAdvertiseSpace/page` 接口。
 ## 接口与参数

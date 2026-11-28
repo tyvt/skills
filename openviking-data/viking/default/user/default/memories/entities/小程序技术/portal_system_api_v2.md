@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T03:45:44+08:00
+verdict_note: getBannerList/banner_type 命中的是其它项目，小程序真实源码未命中 /system/banner/page 改造。
+---
 # 门户首页轮播与/system接口对齐我的页的v2.0前缀与Token
 webview/门户首页接轮播等 /system/* 能力时须拼文件服务域名、加 /v2.0 前缀并用门户 Token。
 

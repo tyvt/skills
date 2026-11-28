@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:20:36+08:00
+verdict_note: 小程序 wygl-wxxcx-dev-slh/pages/face/face.vue 命中 onReady+300ms、startFacialRecognitionVerify、webview not ready 重试，修复属实。
+---
 # Face verify needs webview ready
 face.vue must call startFacialRecognitionVerify only after web-view is ready, or it fails with "fail webview not ready".
 
@@ -19,7 +24,6 @@ face.vue must call startFacialRecognitionVerify only after web-view is ready, or
 - 所属项目：小程序
 - 验证证据：extracted source=cursor project=小程序
 - 来源会话：f3266edb-f8f0-4d5e-9fbf-b55ae9f2fdac
-
 
 <!-- MEMORY_FIELDS
 {

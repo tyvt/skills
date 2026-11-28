@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:16:24+08:00
+verdict_note: 产品2.0：zs-table.vue/styles/index.scss/pubHouseDialog命中17处，表格水平留白下沉公共层属实。
+---
 # zs-dialog 内 zs-table 水平留白规范
 zs-table 被放入 zs-dialog 的 form-box 后缺失左右 padding，须将水平留白下沉到 zs-table 公共容器规则而非逐弹窗补样式。
 

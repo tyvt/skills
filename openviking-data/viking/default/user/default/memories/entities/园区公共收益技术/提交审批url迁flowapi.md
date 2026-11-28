@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:03:47+08:00
+verdict_note: 园区公共收益 utils/flowApi.js 命中 getApprovalApi、busCode、/flowable/flowConfig/list，审批URL迁 flowApi 属实。
+---
 # 提交审批URL迁flowApi
 园区公共收益 2.0 提交/审批接口从 workflow 配置迁到 flowApi 按 moduleName+businessName 拼接并先查 flowConfig 的约定。
 

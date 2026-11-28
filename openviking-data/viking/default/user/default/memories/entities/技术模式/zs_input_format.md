@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:43:30+08:00
+verdict_note: 苏州市房地产监测V3 PermitInfoPanel.vue、permitConstants.js 命中，金额格式化修复描述与文件一致。
+---
 # zs-input 无金额格式化致预售面积精度异常
 `zs-input` 无金额格式化致预售面积浮点精度暴露，编辑态替换 `amount-input` 并格式化两位小数。
 

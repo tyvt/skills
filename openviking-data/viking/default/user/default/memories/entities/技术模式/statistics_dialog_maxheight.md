@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:51:44+08:00
+verdict_note: 产品2.0 StatisticsDialog.vue 含 88vh，zs-dialog 组件实存，视口限高方案落地。
+---
 # StatisticsDialog 限制视口高度
 在 zhi2-web-admin（产品 2.0）中，StatisticsDialog.vue 因 zs-dialog 缺少高度限制而撑爆视口。
 

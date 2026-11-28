@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:51:07+08:00
+verdict_note: 门户 element-ui.scss 含 th-not(.is-hidden)，zs-operate-column.vue 含 zs-operate-column-cell，竖线修复要点落地。
+---
 # 门户固定列表头左侧竖线缺陷
 门户首页表格「操作」固定列表头左侧仍出现竖线而数据行已去掉，根因是全局 element-ui scss 对固定列表头末列 th 的 border-left 规则误伤操作列。
 

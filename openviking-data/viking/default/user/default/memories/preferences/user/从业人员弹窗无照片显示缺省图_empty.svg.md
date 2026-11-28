@@ -1,7 +1,7 @@
 ---
 audit_status: valid
-last_checked: 2026-11-27T09:09:07+08:00
-verdict_note: 门户项目存在 zhi2-web-admin/.../publicPortal/components/RentalDetailDialog.vue 照片弹窗组件及 public-portal E2E spec，描述与代码结构一致
+last_checked: 2026-11-28T20:25:15+08:00
+verdict_note: empty.svg 命中门户/zhi2-web-admin，staffManagement/RentalDetailDialog 存在，人员头像缺省图属实
 ---
 - `RentalDetailDialog.vue` 增加 102×128 照片位，优先使用 `photo` 等字段；无 URL 或加载失败时显示 `/assets/images/empty.svg`，切换人员重置失败态。
 - E2E 测试 `public-portal-interactions.spec.ts` 断言照片 `src` 包含 `empty.svg`。

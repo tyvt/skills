@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:49:50+08:00
+verdict_note: 昆山市民 balancePublicity/index.vue 与 echarts-uniapp.vue 均存在，与图表修复涉及文件一致
+---
 # 经营性收支公示图表修复
 昆山市民小程序「经营性收支公示」柱状图因 encode 配置错乱与实例未销毁导致重影，已修复为标准横向柱状图。
 

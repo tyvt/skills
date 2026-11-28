@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:25:13+08:00
+verdict_note: bankBranch/page 接口模式在同源项目真实存在，苏州V3 YhwdTable.vue 同名文件存在，list改page描述成立。
+---
 # bankBranch网点列表接口list改page
 银行网点列表分页接口由 `list` 调整为 `page` 模式，部分路由与弹窗列表同步改造，管辖行树保留 `list`。
 

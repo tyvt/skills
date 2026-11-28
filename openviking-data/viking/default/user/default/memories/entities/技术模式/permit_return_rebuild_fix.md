@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:44:54+08:00
+verdict_note: 苏州V3 命中 restorePlanNav（permitConstants.js），与预售许可返回草稿恢复机制描述一致。
+---
 # 预售许可申请维护返回楼幢列表清空修复
 苏州市房地产监测V3 的 Bug 6298：预售许可申请点「预售方案-维护」返回后预售楼幢列表被清空，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:53:27+08:00
+verdict_note: 苏住房G propertyContract/components/index.vue-10 存在 v-if=isAddListPage 说明框，与共用组件归属一致
+---
 # 多菜单共用列表组件入口UI归属
 苏住房G「物业合同」与「前期物业合同」两菜单共用同一列表组件，测试环境有橙色说明框+默认已备案筛选，正式环境没有，实为环境差异与入口UI归属问题。
 

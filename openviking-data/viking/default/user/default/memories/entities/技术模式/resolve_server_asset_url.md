@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:16:56+08:00
+verdict_note: 产品2.0 resolveServerAssetUrl.js 第30行 new URL(relative, window.location.href).href，注释明确无需 VITE_APP_PUBLIC_PATH，与描述一致。
+---
 # 后端相对资源路径解析：new URL 相对 location.href
 产品2.0 前端通过 resolveServerAssetUrl 用 new URL(相对路径, window.location.href) 按当前页面地址解析后端返回的资源路径，自适应子路径部署。
 

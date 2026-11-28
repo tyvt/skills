@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:48:24+08:00
+verdict_note: Navbar.vue命中top-nav-container，css命中min-width-0，flex省略号方案属实。
+---
 # flex 长文本挤掉右侧元素解法
 园区物管2.0 顶栏标题很长时右侧昵称被推出屏幕外，因 flex 子项默认 min-width:auto 与 nowrap 组合撑死最小宽度。
 

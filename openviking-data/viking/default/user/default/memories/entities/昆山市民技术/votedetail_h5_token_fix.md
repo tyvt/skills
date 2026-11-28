@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:16:55+08:00
+verdict_note: 昆山市民 votedetail.vue 命中 loadVoteDetail，H5 有 decisionId 直连详情加载属实。
+---
 # 决策详情 H5 改为直连 loadVoteDetail
 昆山市民投票详情页 votedetail.vue 在 H5 端有 decisionId 时改为直接调 loadVoteDetail，不再走 loginWithWxCode。
 

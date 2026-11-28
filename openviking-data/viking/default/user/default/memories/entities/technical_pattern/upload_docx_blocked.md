@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:44:59+08:00
+verdict_note: 苏州市房地产监测V3 命中 templateUploadFileTypes 与 fileExtension，上传类型白名单与精确匹配修复 docx 误拦的描述属实。
+---
 # 上传组件包含校验误拦docx且旧类型未热更新
 苏州市房地产监测V3 中上传组件旧 `:fileType` 未热更新且扩展名模糊匹配，致配置 doc 时误拦 docx。
 

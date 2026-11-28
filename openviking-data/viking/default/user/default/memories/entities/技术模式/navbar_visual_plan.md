@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:17:55+08:00
+verdict_note: task-2468/navbar-visual-e2e 全仓 0 命中，内容为计划未实施的过程流水账，无法证明有效
+---
 # Navbar视觉对齐计划（task-2468）
 苏住房G 任务2468 的 Navbar 视觉对齐与 E2E 验证计划，审核通过后经用户确认实施。
 

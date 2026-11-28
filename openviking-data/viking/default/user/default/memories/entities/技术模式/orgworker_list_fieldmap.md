@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:39:59+08:00
+verdict_note: 园区公共收益 ownerCommitteeWorker/index.vue 存在且命中 accountType，字段映射修复与现状一致。
+---
 # 组织工作人员列表字段映射修复
 修复园区公共收益项目组织工作人员列表页字段绑定不一致问题。
 

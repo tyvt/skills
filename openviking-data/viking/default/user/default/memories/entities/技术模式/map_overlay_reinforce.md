@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:32:52+08:00
+verdict_note: 苏住房G 实见 _markerRedrawSeq、_overlayLayers、redrawMarkers(各3处)，叠层二次加固落地，一致。
+---
 # 共管小区地图蓝绿气泡叠层二次加固（苏住房G）
 苏住房G 共管小区地图（benefit/statisticsMap）蓝绿气泡叠层二次加固，test 构建通过。
 

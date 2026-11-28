@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:00:14+08:00
+verdict_note: 苏住房C FormManual.vue 实存 required 属性，必填项标识修复文件与描述一致。
+---
 # 人工添加页必填项标识缺失修复
 苏住房C 小程序「人工添加」页面（register.vue）修复必填项红色 `*` 标识缺失问题。
 

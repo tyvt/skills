@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:31:48+08:00
+verdict_note: 苏住房C appAnalytics.js 各埋点均带 noReject-true，httpInstance.js-80 对 noReject 请求提前 return 跳过 401 clear/appLogin，埋点静默效果属实（skipAuth 字样当前不存在，为本记忆细节出入）。
+---
 # 埋点401静默处理修复
 苏住房C小程序 `eventData/add` 返回 401 时不再阻塞跳转，已改为静默处理。
 
@@ -14,7 +19,6 @@
 ## 验证与归属
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

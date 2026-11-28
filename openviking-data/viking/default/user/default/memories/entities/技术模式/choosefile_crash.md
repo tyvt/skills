@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:00:34+08:00
+verdict_note: 苏住房C ImageUploader.vue 存在 chooseMedia/uni.chooseFile 平台分派，属实
+---
 # 小程序端 ImageUploader 调 uni.chooseFile 必崩
 小程序端 ImageUploader 直接调 uni.chooseFile 会报 chooseFile is not a function，需按平台分派 chooseFile/chooseMedia/chooseImage。
 

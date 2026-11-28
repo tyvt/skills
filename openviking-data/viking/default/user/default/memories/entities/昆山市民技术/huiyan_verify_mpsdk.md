@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:16:37+08:00
+verdict_note: wxcomponents/verify_mpsdk 目录与 useTencentFaceVerify.js 均不存在；现用 useEidVerify.js，描述与现状不符。
+---
 # 腾讯慧眼 verify_mpsdk 集成落点与去重
 昆山市民（昆物通）uni-app 小程序接入腾讯云慧眼实名核身的目录规范、封装方式与去重结论。
 

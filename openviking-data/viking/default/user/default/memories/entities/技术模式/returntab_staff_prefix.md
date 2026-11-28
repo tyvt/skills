@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:17:01+08:00
+verdict_note: 泰兴小程序 src/staff/pages/complex-select/index.vue-96/280-282 三处 returnTab 均为 /pages/staff/...（默认/organization/statistics），与描述一致
+---
 # returnTab路径未带staff前缀致跳转失败
 泰兴小程序 src/staff/pages/complex-select/index.vue 中 3 处 returnTab 路径原名 /pages/... 缺失 staff 分包前缀，致 switchTab 因页面未注册失败。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:54:56+08:00
+verdict_note: 产品2.0 实存 BankReconciliation.vue 与 pubBankDetailDay/detail.vue，双表与表单样式描述有代码支撑。
+---
 # 银行对账中的表单样式与双表
 针对业务对账中字段顺序错误和对话框样式的技术标准。
 ## 问题根因
@@ -15,7 +20,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：a42d5cdd-87c9-4207-ab15-4eaa0e897ab6
-
 
 <!-- MEMORY_FIELDS
 {

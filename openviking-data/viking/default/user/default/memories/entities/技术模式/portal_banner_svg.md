@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:47:01+08:00
+verdict_note: 门户public/assets/images/homeNew/portal_city_banner.svg存在，Banner改SVG描述属实。
+---
 # 首页二级页面顶部Banner改用SVG
 门户 publicPortal 二级页面顶部 banner 已从 portal_city_banner.jpg 替换为 portal_city_banner.svg（切图 173.svg，尺寸 1920×165，与原 banner 一致）。
 

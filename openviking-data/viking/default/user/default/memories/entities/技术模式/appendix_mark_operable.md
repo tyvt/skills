@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:19:57+08:00
+verdict_note: 苏州V3 AppendixRequirementCard.vue-180 showRequiredMark 命中，代码一致
+---
 # 要件上传必填星号由 operable 控制显隐
 `AppendixRequirementCard.vue` 未区分查看/编辑态误显必填星号，新增 `showRequiredMark` 计算属性按 `operable` 控制。
 

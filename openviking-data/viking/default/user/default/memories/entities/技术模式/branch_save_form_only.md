@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:16:23+08:00
+verdict_note: 苏州市房地产监测V3 仓 AgencyBranchDetail/agencyBranch/validateAppendix 命中；分支机构仅验证表单描述属实。
+---
 # 分支机构保存仅验证表单，无附件预校验
 在苏州市房地产监测V3中，代理分支机构的保存改为仅验证表单，移除了提交、审批和附件预校验的逻辑。
 

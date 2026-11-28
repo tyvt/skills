@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:39:53+08:00
+verdict_note: normalize-migrated-modules.mjs / fix-normalize-artifacts.mjs / dedup-detail-crud.mjs 三个脚本均存在于 zhi2-web-admin 体系
+---
 # 迁移模块规范化批量替换
 产品2.0 的 zhi2-web-admin 完成迁移模块规范化，`npm run build` 通过，旧写法清零。
 

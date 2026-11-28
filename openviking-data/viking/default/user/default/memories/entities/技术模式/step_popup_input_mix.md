@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:41:23+08:00
+verdict_note: 命中 input-placeholder(468)、泰兴小程序 CompleteDialog(6)，步骤弹窗渲染修复属实。
+---
 # 步骤弹窗原生input与组件混用致显隐异常
 步骤弹窗内「步骤名称」「标准工时」使用原生 input 与 placeholder-class，而「巡检说明」采用差异化组件，渲染机制不同导致显示异常。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:36:48+08:00
+verdict_note: committeeTable/managementOrgPanel/regulatoryAccountPanel 已无 showAction=false，detail.vue 经营资产区块亦无该属性，展开按钮修复属实。
+---
 # 区块展开按钮缺失修复（Headline showAction）
 产品2.0 的 zhi2-web-admin 中多个信息区块因 Headline 组件被设 :showAction="false" 而缺失展开/收起按钮，已统一移除该属性修复。
 

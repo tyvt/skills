@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:41:03+08:00
+verdict_note: 小程序wygl-wxxcx-dev-slh中portal-gate-modal.vue组件存在，home.vue与externalWebview.vue均引用该共用弹窗，描述与现状一致。
+---
 # 门禁弹窗文字截断共用样式修复
 登录与添加房屋两个 portal-gate-modal 弹窗文字换行截断，修改共用样式后一并修复。
 

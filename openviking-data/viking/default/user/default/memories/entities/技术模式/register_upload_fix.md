@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:19:54+08:00
+verdict_note: RegisterUploadItem.vue-66 与 register-btn-preview(32) 在 V3 源码命中，上传预览修复属实。
+---
 # 开发企业注册要件上传预览下载修复与E2E验收
 苏州市房地产监测V3中完成开发企业注册Step3要件上传预览/下载修复并通过E2E验收。
 ## 前端修复

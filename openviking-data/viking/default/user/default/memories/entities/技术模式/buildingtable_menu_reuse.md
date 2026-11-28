@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:48:18+08:00
+verdict_note: 苏州市房地产监测V3 存在 buildingTableQuery 路由与页面，与列表页新增菜单/详情页复用方案一致
+---
 # 楼盘表查询菜单不重复挂接
 同一能力不挂两条菜单：列表页新增菜单，详情页复用已有菜单，菜单 component 必须指向 views 下真实页面入口。
 

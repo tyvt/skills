@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:29:10+08:00
+verdict_note: default-avatar.png 命中苏住房C/szffluzm/assets，头像替换主体属实（部分命名源文件未在源码检出）
+---
 # 卡通女性头像替换与冗余文件清理
 苏住房C(zhi2-mobile-shimin)及安卓端中卡通女性头像（default-avatar.png）已统一替换为苏住房logo白底图并删除冗余副本。
 

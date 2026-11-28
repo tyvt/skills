@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:42:40+08:00
+verdict_note: 昆山市民命中 swiperMenuList 与 pageIndex，swiper-item key 修复属实
+---
 # swiper-item key误用未定义index
 昆山市民 swiper-item 的 v-for 使用 menu in swiperMenuList 但 :key 绑定未定义的 index 变量。
 

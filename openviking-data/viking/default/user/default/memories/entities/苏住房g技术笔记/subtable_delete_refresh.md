@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:44:56+08:00
+verdict_note: 苏住房G 命中 deleteSuccessCallback 与 billDetailSubTable，子表删行后 refresh 汇总归零修复属实
+---
 # [苏房] 删除子表行后本次核销金额不归零
 公共收益-回单核销等详情页删除子表行后，表头汇总「本次核销金额」未随子表刷新而归零，列表与表头不一致。
 

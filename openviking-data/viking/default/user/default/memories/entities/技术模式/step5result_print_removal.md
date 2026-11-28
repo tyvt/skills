@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:52:13+08:00
+verdict_note: Step5Result.vue 仅存 @confirm 去登录按钮，无 handlePrint/window.print/打印凭证，删除描述属实。
+---
 # Step5Result删除打印凭证按钮与调用
 苏州市房地产监测V3 中 `Step5Result.vue` 移除打印凭证功能，仅保留确认按钮返回登录页。
 

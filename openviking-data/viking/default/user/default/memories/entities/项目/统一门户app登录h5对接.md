@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:44:15+08:00
+verdict_note: 门户H5 有 portalAuth.ts 的 fetchAppLoginCaptcha、jumpToPortalApp、sso/jump 及 login-design/systems 页面，与五接口对接描述一致。
+---
 # 统一门户APP登录H5对接
 uni-app (Vue 3) H5 项目，按《统一门户 APP 端登录接口文档 v1.0.0》完成 APP 三重登录对接；应用列表页已做 demo/remote 双模式。
 

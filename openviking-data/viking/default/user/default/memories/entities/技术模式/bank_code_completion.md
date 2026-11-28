@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:12:24+08:00
+verdict_note: 无锡锡山V2 benefit/*/detail.vue 源码命中 payeeAccountBankCode/regulatoryBankCode，银行代码补全描述属实
+---
 # 在预认证时补全银行代码
 在 `pageIsAgreement` 的返回中缺失 `regulatoryBankCode`/`bankCode` 会在认证前导致虚假的未选择区域警告；解决方案通过带回退的链式查询来补全。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:15:38+08:00
+verdict_note: 项目名为『0』，zs-sign-canvas/myAgreementDetail 仅命中归档 bundle/0，属测试垃圾且无真实源码证据
+---
 # 协议签字须手写交互且弹窗可见后初始化
 协议签字区封装 canvas 手写签名组件，弹窗可见后初始化，变更与撤销改为按钮。
 

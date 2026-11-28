@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:21:47+08:00
+verdict_note: 苏住房G accountInfo.vue 命中 isCaptchaError、goNextStep，验证码错误分支改造存在
+---
 # 验证码失败提示分流策略
 机构注册页创建账号时，后端图形验证码失败有超时与输错两种语义，需按正向关键词二分分流提示。
 

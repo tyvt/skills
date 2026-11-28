@@ -1,0 +1,48 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-221069f8-286f-4a9e-bb16-0a3ff7e67aeb/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-28T06:26:55.247959+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/11/28/待办清单确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n接手者于2026-11-28确认第4节六项待办当时均未做，包括首页空白页阻塞、C端渲染加截图、B端渲染加截图、财务端渲染加截图、前端验证门（自检、present、内嵌图、ask确认），以及确认后提交推送、禅道回写附图和清理产物。\n# 2026-11-28 (Saturday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 交接文档主体已读，但第 4 节「未完成」清单在第 21 行后截断、第 5 节链式元信息也未完整显示。我先补齐这段再回报，避免漏报待办。\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 已读完整交接文档。先回报接到的目标与待办，再动手。\n\n**接到的目标（原始目标，逐字）**：禅道2981「参考惠山二期G项目迁移首页功能」，验收口径＝完整移植 v2 首页 + 三端分流（C端→index-v2 新版、B端→现有 index.vue 苏住房版、财务 cwzxt→旧版 index-bak），苏住房专属面板即使无后端数据也保留，空数据可接受。\n\n**链状态**：chain_id=禅道2981泰兴G首页迁移，文档 hop=3 → 本会话为**第4跳**，maxHops=10。第4节「未完成」6 项非空、hop<10 → **续接，不终止**（与 reminder「第4跳」一致，无冲突）。\n\n**待办（第4节6项，均未做）**：①【阻塞】首页空白页（token 注入后 router-view 空，疑 sign.js `secret/key` 404 致签名 XHR 挂起）；②C端渲染+截图；③B端渲染+截图；④财务端渲染+截图；⑤前端验证门（自检+present+内嵌图+ask 确认）；⑥确认后提交推送+禅道回写附图+清理产物。\n\n**明确不重跑**：build、禅道详情、计划审批、文件复制、dist shim、nginx/部署注册/连通性、privacy_upsert、验证码 OCR、AES key 试错——文档第3/8节已标记完成或禁做。\n\n**成本告警归因**：这次 26k 未命中来自「交接文档全文 + skill 正文」的必要读取（第9节首动作要求完整读文档），属一次性交接开销，非宽搜。下一步改窄操作：`glob` 定位 sign.js 精确路径 → `read offset/limit` 只读 294-344 行段。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/11/28/签名挂起假设否定.md",
+                "memory_type": "events",
+                "after": "# Summary\n接手者于2026-11-28读取 sign.js 相关代码后确认，secret/key 404 reject 时 XHR 包装器 catch 后仍 sendPlain()，fetch 包装器 catch 后仍 return originalFetch(...)，signKeyInflight 也会在 finally 中清零；交接文档关于404导致签名 XHR 挂起和 GenerateRoutes 未完成的推断与代码不符。\n# 2026-11-28 (Saturday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: sign.js 在父仓根 `D:/repository/泰兴G/dist/assets/js/sign.js`。窄读两段：404 抛错处（~210）与 send 包装器（294-344）。\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 关键代码事实已取得，且与文档第21行假设有出入，需说明：\n\n- XHR 包装器 `sign.js:299-306`：`ensureSignKey().then(sendWithSign).catch(err => { console.error; **sendPlain()** })` —— secret/key 404 reject 后走 catch 仍 `sendPlain()`，请求**会**发出。\n- fetch 包装器 `sign.js:331-342`：`await ensureSignKey()` 在 try 内，catch 后仍 `return originalFetch(...)`，请求也**会**发出。\n- `signKeyInflight` 在 `.finally`（223-225）清零，不会永久挂起后续请求。\n\n**结论**：文档「404 致签名 XHR 挂起、GenerateRoutes 未完成」的推断与代码不符——404 不会阻塞请求发送。listRouters pending 的真实原因需实地看网络响应，不能靠改 sign.js 解决。方向仍按文档「解空白页」，但不用文档列的 (a)(b)(c) 中的\"等 key/加 key stub\"假设先行。先查实。\n\n加载浏览器规范并盘点既有 Temp 脚本，避免重复造轮子。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/11/28/接口探测范围确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n接手者决定沿用 token.txt，用 Python 直接请求 listRouters 等接口，以区分后端拒绝和前端渲染问题；探测脚本只写在 `$env:TEMP` 下，截至2026-11-28 06:25未改动项目源码。\n# 2026-11-28 (Saturday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: `read_image` 只收图片——读脚本文本改用 `ops_inspect_local_file`。并行读上一跳的登录脚本与验证脚本。\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 理解既有工具链了。先做一次**轻量后端探测**：沿用 token.txt，用 Python 直接请求 listRouters 等接口（等价于浏览器里 sign.js 404 后\"无签名头\"发出的请求），看真实响应——这一步能区分\"后端拒绝→空白页\"还是\"前端渲染问题\"，避免盲改 sign.js。\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: build-gate 提示需说明：本会话**尚未改动任何项目源码**，刚写的只是 `$env:TEMP` 下的只读 API 探测脚本（非工作区文件）。交接文档第51行已记录 build 由 hop1 通过（dist 13:17:56）、第60行明确「禁止重做 build」——按「文档优先」约束不重跑。若后续确需改 sign.js 源码，再补基线 build。\n\n现在跑探测脚本，判定 listRouters 等接口的真实响应。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/11/28/后端签名强制否定.md",
+                "memory_type": "events",
+                "after": "# Summary\n接手者于2026-11-28完成轻量探测，确认不带签名头的 listRouters 返回200和353KB完整路由数据，getInfo 也返回200，因此后端不强制签名。\n# 2026-11-28 (Saturday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 理解既有工具链了。先做一次**轻量后端探测**：沿用 token.txt，用 Python 直接请求 listRouters 等接口（等价于浏览器里 sign.js 404 后\"无签名头\"发出的请求），看真实响应——这一步能区分\"后端拒绝→空白页\"还是\"前端渲染问题\"，避免盲改 sign.js。\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: build-gate 提示需说明：本会话**尚未改动任何项目源码**，刚写的只是 `$env:TEMP` 下的只读 API 探测脚本（非工作区文件）。交接文档第51行已记录 build 由 hop1 通过（dist 13:17:56）、第60行明确「禁止重做 build」——按「文档优先」约束不重跑。若后续确需改 sign.js 源码，再补基线 build。\n\n现在跑探测脚本，判定 listRouters 等接口的真实响应。\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: **根因反转（关键）**：不带签名头的 `listRouters` 直接 **200 / 353KB 完整路由数据**，`getInfo` 也 200。说明后端**不强制签名**——sign.js 404 后 catch→sendPlain 正好让请求无签名头发出，后端正常返回。所以空白页**既非后端拒绝、也非请求挂起**，而是前端拿到路由数据后的渲染/组件映射环节出错。省去 sign.js 修改。\n\n下一步实地看浏览器控制台错误与 DOM 状态。先确认 agent-browser 的 console 诊断命令。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/11/28/空白页渲染根因定位.md",
+                "memory_type": "events",
+                "after": "# Summary\n接手者于2026-11-28确认首页空白页既非后端拒绝，也非请求挂起，而是前端拿到路由数据后的渲染或组件映射环节出错，因此此前不需要先改 sign.js。\n# 2026-11-28 (Saturday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: build-gate 提示需说明：本会话**尚未改动任何项目源码**，刚写的只是 `$env:TEMP` 下的只读 API 探测脚本（非工作区文件）。交接文档第51行已记录 build 由 hop1 通过（dist 13:17:56）、第60行明确「禁止重做 build」——按「文档优先」约束不重跑。若后续确需改 sign.js 源码，再补基线 build。\n\n现在跑探测脚本，判定 listRouters 等接口的真实响应。\n**assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: **根因反转（关键）**：不带签名头的 `listRouters` 直接 **200 / 353KB 完整路由数据**，`getInfo` 也 200。说明后端**不强制签名**——sign.js 404 后 catch→sendPlain 正好让请求无签名头发出，后端正常返回。所以空白页**既非后端拒绝、也非请求挂起**，而是前端拿到路由数据后的渲染/组件映射环节出错。省去 sign.js 修改。\n\n下一步实地看浏览器控制台错误与 DOM 状态。先确认 agent-browser 的 console 诊断命令。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/禅道任务/禅道2981泰兴g首页迁移.md",
+                "memory_type": "entities",
+                "after": "# 禅道2981泰兴G首页迁移\n这是参考惠山二期G项目迁移泰兴G首页功能、于2026-11-28在第4跳继续处理的禅道任务。\n\n## 目标与验收\n- 原始目标：禅道2981「参考惠山二期G项目迁移首页功能」。\n- 验收口径：完整移植 v2 首页 + 三端分流（C端→index-v2 新版、B端→现有 index.vue 苏住房版、财务 cwzxt→旧版 index-bak）。\n- 苏住房专属面板即使无后端数据也保留，空数据可接受。\n\n## 链条与边界\n- chain_id=禅道2981泰兴G首页迁移；文档 hop=3，本会话为第4跳，maxHops=10。\n- 2026-11-28 交接时第4节6项未完成且 hop<10，因此判定续接不终止。\n- sign.js 路径为 `D:/repository/泰兴G/dist/assets/js/sign.js`。\n- build 由 hop1 通过（dist 13:17:56），文档第60行明确禁止重做 build；其余不重跑项包括禅道详情、计划审批、文件复制、dist shim、nginx/部署注册/连通性、privacy_upsert、验证码 OCR、AES key 试错。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 6,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

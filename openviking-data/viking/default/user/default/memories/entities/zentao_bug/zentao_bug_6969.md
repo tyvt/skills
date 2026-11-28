@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:43:30+08:00
+verdict_note: 防汛C端 history/index.vue 命中 refreshCounts 与 countsLoading，Bug6969 骨架屏计数修复属实；禅道回写/交接为事件记录
+---
 # 禅道 Bug 6969
 禅道缺陷 6969「历史页全部工单计数骨架长期不消失」：2026-11-25 在 zhi2-mobile-query-h5-c 完成根因定位、修复、构建与实机验证并获用户确认；同日禅道带图回写 resolved/fixed，但 git push 仍失败待凭据配置。chain_id=bug6969-suzhufang 第 3 跳。
 

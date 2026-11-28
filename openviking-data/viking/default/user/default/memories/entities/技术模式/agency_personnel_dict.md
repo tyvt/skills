@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:46:12+08:00
+verdict_note: AgencyPersonnelDetail.vue命中agency_personnel_type/role与personnelRoleOptions，字典与详情复用属实。
+---
 # 经纪人员类型与角色字典及详情复用
 经纪机构从业人员人员类型(personnelType)与人员角色(personnelRole)统一走指定字典，且备案/申请/变更三种详情共用同一组件实现。
 

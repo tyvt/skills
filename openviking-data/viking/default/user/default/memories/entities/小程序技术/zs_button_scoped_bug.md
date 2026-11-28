@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:01:29+08:00
+verdict_note: 命中 zs-button.scss、ZsButton、submit-button-wrapper 等全局按钮规则，scoped 样式修复属实。
+---
 # ZsButton scoped样式作用不到组件内部
 苏住房C小程序大量页面按钮宽度/padding不生效，根因为页面scoped样式无法作用到自定义组件ZsButton内部的真实button节点，最终收敛为全局zs-button.scss统一布局规则。
 

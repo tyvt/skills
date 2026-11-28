@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:17:47+08:00
+verdict_note: 无锡市区小程序嵌入H5 DetailsTab.vue 确认 uv-datetime-picker 与 minDate，日期选择器改造属实。
+---
 # DetailsTab日期选择器WebView越界修复
 DetailsTab.vue 原用原生 picker mode=date，H5/WebView 中 :start 限制失效致滚轮显 3 年前年份并静默校正。
 

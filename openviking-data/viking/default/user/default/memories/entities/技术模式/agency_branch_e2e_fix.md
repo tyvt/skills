@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:34:06+08:00
+verdict_note: V3 e2e 命中 uploadRequiredAppendix(64)、checkRequiredAppendix(33)、test-appendix.png(2) 于 institution-helpers.js，附件上传测试修复属实。
+---
 # 经纪机构分支保存 E2E 测试修复
 苏州市房地产监测V3 修复 `AgencyBranchDetail.handleSave` 的 E2E 测试因必传要件未上传被前端拦截导致超时的问题，并补充测试 fixtures 与 helpers。
 

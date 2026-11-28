@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:47:21+08:00
+verdict_note: RegionTabs.vue 有 embedInParentScroll，SectionCard.vue 有 sc__bd、RegionTabs 有 rt__list，与横滚分离描述一致。
+---
 # RegionTabs 整卡横滚与标签内横滚分离
 苏住房G 首页 v2 窄屏下「整卡横滚」与「只在标签行内滚」不能统一处理，需 RegionTabs embedInParentScroll 开关加父容器 min-width:0。
 

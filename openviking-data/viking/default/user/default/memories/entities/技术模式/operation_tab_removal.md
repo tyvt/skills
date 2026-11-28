@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:47:32+08:00
+verdict_note: 门户operationGuideMeta/Content命中，README确认tab=query下线且contract-query面板保留，处置属实。
+---
 # 下线操作指引 Tab 的完整处置
 住房租赁线取消「查询」Tab 时，需从配置、内容、路由守卫、e2e、视觉基准到 README 全链路处置，避免老链接白屏。
 

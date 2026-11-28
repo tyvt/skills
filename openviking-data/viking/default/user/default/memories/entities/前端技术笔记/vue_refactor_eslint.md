@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:17:41+08:00
+verdict_note: 属 ESLint 解析错误经验总结，无可核对的具体代码改动；accountQuery/index.vue 仅见 computed
+---
 # Vue批量重构ESLint解析错误模式
 批量重构数百个 .vue 文件后，pre-commit 的 ESLint 常因 SFC 结构破坏报 Parsing error，业务逻辑无误。
 

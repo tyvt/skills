@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:12:55+08:00
+verdict_note: 太仓一网通办H5 中 t_mf_decision_result 与 t_mf_maintain_result 字典、ResultStatisticsTab/OwnerDecisionResult/sessionStorage 均在，描述属实。
+---
 # C端一般表决误用决策结果字典致显示不一致
 太仓一网通办H5 的 C 端 ResultStatisticsTab.vue 在展示一般表决「表决结果」时误用字典，导致与 G 端显示不一致。
 

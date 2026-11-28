@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:26:13+08:00
+verdict_note: 产品2.0 vite.config.js 命中 options.rewrite 与 frontend-proxy，与 rewrite 前置修复一致。
+---
 # vite_bypass_rewrite
 在 zhi2-web-admin (产品2.0) 中，Vite 的 `bypass` 应在挂载代理 header 之前应用 `rewrite`。
 
@@ -15,7 +20,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

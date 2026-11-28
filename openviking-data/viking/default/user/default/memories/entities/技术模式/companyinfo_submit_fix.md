@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T08:23:10+08:00
+verdict_note: companyInfo.vue 根 zs-form 未含 @submit.native.prevent（第3行仅 model/ref/rules），描述的新增拦截代码不在现状。
+---
 # companyInfo.vue 原生表单提交拦截修复
 泰兴G（zhi2-web-admin）修复企业注册 companyInfo.vue 未拦截原生表单提交导致整页刷新的问题。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=G
-
 
 <!-- MEMORY_FIELDS
 {

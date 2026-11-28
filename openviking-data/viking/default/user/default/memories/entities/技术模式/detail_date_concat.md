@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:30:20+08:00
+verdict_note: handover/detail.vue、startDate、endDate、join(' - ') 均命中。
+---
 # detail_date_concat
 In the detail page view mode, the handover date range field only bound startDate without concatenating endDate, causing the end date to be missing; fixed by joining the start/end date array with " - ".
 
@@ -16,7 +21,6 @@ In the detail page view mode, the handover date range field only bound startDate
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：a6391fef-ca00-4f65-9b24-3652ab37afa9
-
 
 <!-- MEMORY_FIELDS
 {

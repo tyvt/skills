@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:27:13+08:00
+verdict_note: 产品2.0 vite.config.js 命中 __open-in-editor 与 --goto，与编辑器回退修复一致。
+---
 # Vite编辑器环境回退修复
 在 vite.config.js 中处理 VITE_EDITOR 环境变量被 trae 占用导致 Cursor 无法打开的问题，改为优先 cursor --goto 并回退。
 

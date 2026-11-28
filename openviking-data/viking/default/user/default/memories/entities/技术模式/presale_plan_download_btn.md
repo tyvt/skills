@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:52:42+08:00
+verdict_note: 苏州市房地产监测V3 PermitPlanPanel.vue 有 canDownloadPlan/planUrl/downloadPlanTestId，下载按钮描述属实
+---
 # 预售方案新增下载按钮及校验
 `PermitPlanPanel.vue` 新增「下载」按钮与可点击计算属性，补齐真实下载入口。
 

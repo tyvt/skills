@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:49:27+08:00
+verdict_note: 园区物管2.0 sign.js-81 SIGN_API_BASE='api/v2.0' 无前导斜杠，resolveSecretKeyUrl 返回相对路径，一致
+---
 # 签名密钥地址子路径相对化
 园区物管2.0 的 sign.js 中 resolveSecretKeyUrl 改用无前导斜杠的相对路径，适配子路径部署。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:42:21+08:00
+verdict_note: home/index.vue命中todoPanelFetchSeq，并发请求序号守卫修复属实。
+---
 # 产品2.0首页待办消息中心并发请求序号守卫
 产品2.0(zhi2-web-admin)首页 home/index.vue 中待办与消息中心面板共用同一 todos 数据源，并发请求时因响应乱序导致过期数据覆盖。
 

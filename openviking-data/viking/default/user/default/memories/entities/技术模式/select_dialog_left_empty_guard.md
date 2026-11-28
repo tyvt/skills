@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:26:48+08:00
+verdict_note: queryStartBank/workBankId 在后端与业务页命中，zs-select-dialog-func 组件实存，左空拦截描述成立。
+---
 # zs-select-dialog左右联动左空不得查右前置拦截
 苏住房G的 zs-select-dialog 树+表（左银行/右网点）联动弹窗，左侧未授权为空时右侧仍查全部网点，须组件层统一拦截。
 

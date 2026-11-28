@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:24:49+08:00
+verdict_note: 园区公共收益 detail-template.vue 命中 getPdfAttachmentIconUrl，与 PDF 卡片化修复一致。
+---
 # DetailTemplate图片混排PDF卡片化
 管理规约等使用 DetailTemplate 且字段 type:'image' 时，PNG 与 PDF 混排列表里 PDF 改为与图片一致的 100×100 卡片。
 

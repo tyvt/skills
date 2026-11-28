@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:23:25+08:00
+verdict_note: 苏住房C v1Instance.js 仍为 `${BASE_URL_V1}/api/v2.0`，全仓未见 /prod-api/v2.0，与前缀描述矛盾
+---
 # 双后端域名API前缀按域名分别配置
 苏住房C前端同时对接两套后端，szfcweb.cn必须用/prod-api，主接口用/api，不可全局替换。
 

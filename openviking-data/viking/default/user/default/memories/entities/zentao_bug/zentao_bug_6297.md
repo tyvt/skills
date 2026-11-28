@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:29:04+08:00
+verdict_note: PresaleProgressDialog.vue、snapshotFiles、downloadServerAssetFile、PRESALE_PROGRESS_FILE 均命中。
+---
 # 禅道 Bug 6297
 【苏州房产客测环境】预售许可-预售许可申请，已维护工程进度的看不到附件；2026-11-06 修复并回写禅道 resolved/fixed。
 

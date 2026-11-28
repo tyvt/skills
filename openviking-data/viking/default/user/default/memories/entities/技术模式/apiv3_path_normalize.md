@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T23:45:21+08:00
+verdict_note: 声称新增apiV3Normalize.js将末段参数迁至POST body，但产品2.0该文件与normalizeTrailingPathParams均不存在，listEffective仍以URL路径参数调用，描述与现状不符。
+---
 # V3接口路径末段参数规范化
 产品2.0 中 apiV3Normalize.js 按路径段数分级处理「路径末段当参数」问题，4 段以上全量迁移至 POST body，末段 /detail 跳过。
 

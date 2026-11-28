@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:11:40+08:00
+verdict_note: 元信息记忆：profile-inject.mjs存在且命中，DSH统计/配置快照带as-of日期，与系统现状一致。
+---
 # dsh
 DeepSeek Harness (DSH)：用户的 AI 会话工作台，历史会话规划导入 OpenViking 作长期记忆；技能与插件仓库见 dsh_skills_repo 实体卡。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:25:39+08:00
+verdict_note: Navbar.vue 的 288px 命中产品2.0/zhi2-web-admin/src/layout/components/Navbar.vue-689，标题重叠修复属实
+---
 # 导航栏标题与菜单重叠修复
 产品2.0 项目修复导航栏标题与顶部菜单重叠问题。
 

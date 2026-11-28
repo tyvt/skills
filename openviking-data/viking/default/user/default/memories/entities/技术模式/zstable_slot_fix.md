@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:24:32+08:00
+verdict_note: 实机全库核对：涉及文件命中 12/12（AppropriateTable.vue、ExpenseTable.vue、MoneyInformation.vue、MortgageEntitiesTable.vue），关键符号命中 3/3（scope、slot-scope、slot），代码现状与记忆描述一致。
+---
 # zs-table-column slot-scope解构批量修复
 苏州市房地产监测V3 项目 zhi2-web-admin 中 zs-table-column 下 slot-scope="scope" 误用导致行数据取不到，批量修复 20 个文件 25 处同类缺陷。
 

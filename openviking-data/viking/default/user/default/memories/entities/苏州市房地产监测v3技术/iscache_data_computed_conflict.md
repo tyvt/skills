@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:45:02+08:00
+verdict_note: detailMixins.js、AgencyBranchDetail.vue、AgencyPersonnelDetail.vue 存在，isCache 同名冲突修复描述与文件一致。
+---
 # data与computed同名属性冲突致Vue警告
 detailMixins 在 computed 定义 isCache，AgencyBranchDetail.vue 与 AgencyPersonnelDetail.vue 在 data 声明同名属性，违反 Vue 同名约束并产生警告。
 

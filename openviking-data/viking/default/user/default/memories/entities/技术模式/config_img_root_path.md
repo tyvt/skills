@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:19:25+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/src/utils/index.js 确认 MEDIA_PATH_PREFIXES 含 /zhi2-pro，同源根路径与 nginx 代理结论有代码支撑。
+---
 # 后台配置图同源根路径与 nginx 代理
 后台下发的配置图统一走同源根路径（`/zhi2-pro/...`），H5 挂子目录部署时必须在 nginx 站点根配 `/zhi2-pro` 代理。
 ## 现象

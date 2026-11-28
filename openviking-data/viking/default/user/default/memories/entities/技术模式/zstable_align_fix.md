@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:22:04+08:00
+verdict_note: 苏州市房地产监测V3 zs-table-column.vue 无 isTableMeasureColumn，含 isAmountColumn/auto-amount，与金额列收窄方案一致。
+---
 # zs-table-column 金额列对齐逻辑收窄
 苏州市房地产监测V3 中 `zs-table-column.vue` 去除了误伤文本列的对齐与格式化规则，仅显式金额列右对齐。
 

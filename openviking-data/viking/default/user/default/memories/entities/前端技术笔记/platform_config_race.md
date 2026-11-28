@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:43:44+08:00
+verdict_note: 园区物管2.0的app.js含获取行政区域配置失败/getPlatformConfig，router/index.js及zs-region-select等isCityLevel/platformConfig齐全
+---
 # 平台配置异步加载竞态误报
 园区物管2.0 中依赖 platformConfig 的组件在路由切换时因配置未就绪连发「获取行政区域配置失败」误报，需收敛副作用并根治竞态。
 ## 现象

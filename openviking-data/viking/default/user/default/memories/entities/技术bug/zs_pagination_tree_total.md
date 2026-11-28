@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T19:49:22+08:00
+verdict_note: 产品2.0 financialSubjectsTable.vue-204 存在 response.total ?? this.countTreeNodes(...) 兜底，逐字吻合
+---
 # zs-pagination 树形无 total 时统计条被隐藏
 产品2.0 标准账套详情页财务科目表格接 treeList 树形接口（无 total 字段），导致 zs-pagination「共 XX 条记录」整块被隐藏。
 
@@ -18,7 +22,6 @@
 ## 涉及与来源
 - 涉及文件：financialSubjectsTable.vue、zs-pagination.vue；所属项目：产品2.0
 - 来源会话：ef0140d8；代码基线：49a7aa3
-
 
 <!-- MEMORY_FIELDS
 {

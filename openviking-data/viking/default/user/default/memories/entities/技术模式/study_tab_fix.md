@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:45:09+08:00
+verdict_note: 苏住房G命中getStudyList与StudyPanel(index-v2.vue)，tab参数修复属实。
+---
 # 学习园地列表缺少 tab 参数修复
 苏住房G项目首页 `getStudyList` 因未传 `tab` 参数报错，已在 home.js、index-v2.vue、StudyPanel.vue 修复。
 

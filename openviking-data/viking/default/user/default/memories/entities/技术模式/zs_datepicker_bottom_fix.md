@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:13:44+08:00
+verdict_note: 泰兴小程序 ZsDatePicker.vue 实含 uni-popup/type=bottom/z-index-10001，属实
+---
 # ZsDatePicker 底部弹出定位修复
 泰兴小程序日期选择器底部弹出定位已统一修复，避免部分页面日期 Picker 显示异常。
 

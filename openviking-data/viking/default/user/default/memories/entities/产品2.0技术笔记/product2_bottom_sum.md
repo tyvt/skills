@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:43:37+08:00
+verdict_note: 产品2.0/src/views/benefit/pubParkingRate/index.vue 命中 should-render-bottom-summary，关闭表底合计条保留表内小计的描述属实。
+---
 # 产品2.0 zs-table底部合计条关闭
 产品2.0 的 zs-table 同时存在表内小计行与表底「合计」条两套汇总，需手动关闭避免重复。
 

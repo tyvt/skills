@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:20:09+08:00
+verdict_note: register/components/companyInfo.vue 中 el-col -lg="12" -xl="12" 在（入口页后续重构为单页表单），三列改两列布局核心修复属实。
+---
 # 企业注册表单布局与录屏修复
 苏州市房地产监测V3 的企业注册页已完成 Step1 三列问题修复及全流程录屏，均通过测试。
 

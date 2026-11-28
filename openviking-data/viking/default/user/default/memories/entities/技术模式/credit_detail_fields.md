@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:58:44+08:00
+verdict_note: 命中 scoringRatio、shortName 字段及 credit/assessment 详情，字段必填与数值校验描述一致。
+---
 # 考评部门明细页字段新增（苏住房G）
 苏住房G 项目 zhi2-web-admin 的 credit/assessment/detail.vue 已新增「简称」与「报告评分比例」两个字段并补充校验。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

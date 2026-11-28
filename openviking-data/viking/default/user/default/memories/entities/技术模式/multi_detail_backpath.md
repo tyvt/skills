@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:38:38+08:00
+verdict_note: 苏住房G getBackPathFromRoute/sidebarActivePath/isRegisteredRoutePath 均命中，返回路径权威兜底修复可证
+---
 # 多详情菜单共享列表的返回路径截断坑
 苏住房G整改通知书等详情页点「返回」报「页面未授权或不存在」，根因是同一列表按字典拆出多个详情菜单时截断路径落到未注册兄弟路径。
 

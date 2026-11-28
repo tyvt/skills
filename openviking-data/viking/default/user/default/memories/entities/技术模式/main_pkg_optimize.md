@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T06:16:37+08:00
+verdict_note: 苏住房C主包优化记忆称mainStaticPaths白名单、scripts/size-main-package.mjs，全仓均无命中，核心机制无法证明，判无效。
+---
 # 苏住房C主包体积优化
 小程序主包体积超限（微信报 2204KB），优化后主包压到 1842KB（低于 2048KB 限制）。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:19:13+08:00
+verdict_note: 苏州市房地产监测V3 superviseBank/detail.vue 确认 .supervise-bank-select 下 -deep(.el-input/__inner) height/line-height 38px，高度修复属实。
+---
 # 监管银行下拉框高度调整
 苏州市房地产监测V3 监管银行(管辖行)下拉框高度调整为 38px 的样式修复。
 

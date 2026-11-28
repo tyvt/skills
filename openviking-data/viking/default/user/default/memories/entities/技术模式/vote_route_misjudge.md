@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:51:48+08:00
+verdict_note: 太仓G decisionCommon/ownerDecision 含 decisionPolicy 与 generalDecision，与路由名误判修复一致
+---
 # 路由名误判致一般表决弹框显候选人选举
 VoteRangeDialog.vue 用路由名 pageType == 'owner' 判断一般表决，而一般表决路由为 generalDecision 不满足，误走候选人选举流程。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:21:22+08:00
+verdict_note: 泰兴小程序 complex-select/index.vue 命中 search-icon 与 ylzhwy.com CDN 地址，修复属实
+---
 # 本地缺失search-icon致小程序加载失败
 泰兴小程序 complex-select 页 search-icon 指向仓库不存在的本地图片，导致加载失败。
 ## 问题根因

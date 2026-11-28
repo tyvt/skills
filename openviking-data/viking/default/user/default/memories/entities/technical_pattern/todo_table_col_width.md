@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:53:16+08:00
+verdict_note: HomeTodoTable.vue 与 zs-table-column 中 COLUMN_PADDING=48 实存，列宽测量修复属实。
+---
 # Subject column width unset triggers content-based measurement
 The zs-table-column in HomeTodoTable.vue declares no width/min-width, triggering canvas measurement of the full subject text inside zs-table-column.vue.
 
@@ -22,7 +27,6 @@ The zs-table-column in HomeTodoTable.vue declares no width/min-width, triggering
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
 - 来源会话：01edc950-1251-43f8-9d66-1720c46869de
-
 
 <!-- MEMORY_FIELDS
 {

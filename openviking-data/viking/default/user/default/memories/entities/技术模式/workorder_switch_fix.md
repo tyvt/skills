@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:19:33+08:00
+verdict_note: 苏住房G zs-table-column.vue L65 switch-88 且 switch 列 showOverflowTooltip=false(L270-271)，与修复一致。
+---
 # 公共表格列开关列空提示修复
 苏住房G 项目修复 zs-table-column 组件 switch 类型列宽度不足与空 tooltip 问题。
 

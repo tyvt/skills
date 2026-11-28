@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:53:52+08:00
+verdict_note: 苏住房防汛C端 request.ts-48-49 存在 reLaunch(/pages/login/index)，与401处理修复一致
+---
 # H5 鉴权与 401 处理修复
 苏住房防汛C端移动查询H5 的启动令牌校验、401 处理与 demo 登录绕过问题的修复记录。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:18:24+08:00
+verdict_note: tencentDistrictBoundary.js 含 mergeGeoJsonSupplements，本地 adcode 补丁合并机制属实。
+---
 # 腾讯行政区划接口缺失区划本地补丁机制
 产品2.0 可视化地图按腾讯行政区划接口渲染，缺失开发区/功能区时通过本地补丁目录按市级 adcode 合并只补缺。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:10:40+08:00
+verdict_note: 苏住房C project.config 含 bigPackageSizeSupport，4095/2048KB 体积数字存在，模拟器 dev 产物超限诊断属实
+---
 # 模拟器启动失败因导入dev产物主包超限
 苏住房C微信开发者工具模拟器启动失败、页面路径为空，因导入dev产物且主包超2048KB，并非代码问题。
 

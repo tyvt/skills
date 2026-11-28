@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:45:43+08:00
+verdict_note: 苏住房C 源码无 gateway.js 与 dispatcher.js（sfbConfig 仅编译产物 szffluzm/assets），记忆称保留 src/api/gateway.js 无源码证据
+---
 # 双份网关实现清理：保留 gateway.js 删除 dispatcher.js
 苏住房C 市民端 src/api 下 gateway.js 与 dispatcher.js 重复实现苏服办网关配置（sfbConfig）、SM3 签名与 header 组装。
 
@@ -15,7 +20,6 @@
 - 验证：会话 b91754cb（基线 a444c05）用户要求「用实际用的，移除冗余的」；保留 gateway.js 链路，删除 dispatcher.js。
 - 涉及文件：src/api/gateway.js、src/api/dispatcher.js、src/api/index.js、src/api/httpInstance.js、src/api/v1Instance.js
 - 所属项目：苏住房C；来源会话ID：b91754cb-4f69-4526-932a-d2e80e20327e；代码基线：a444c05。
-
 
 <!-- MEMORY_FIELDS
 {

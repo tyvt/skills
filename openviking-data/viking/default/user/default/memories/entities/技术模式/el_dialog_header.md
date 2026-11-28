@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T10:26:04+08:00
+verdict_note: 产品2.0/园区物管2.0 的 zs-dialog 仍用 Vue2 <template slot="title">，#header/#title/Codegen 全库0命中，与记忆所述 Vue3 #header 改造不符。
+---
 # Element Plus el-dialog 标题插槽须用 #header
 Vue3 + Element Plus 迁移后 `el-dialog` 标题插槽名为 `#header`，须为直接子节点，不可嵌套或重复 `#title`。
 

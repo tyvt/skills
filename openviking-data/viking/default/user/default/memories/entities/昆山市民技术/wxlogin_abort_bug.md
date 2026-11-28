@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:49:14+08:00
+verdict_note: 昆山市民 命中 getInfoByCode 与 wxLogin.js，微信登录并发打断记录属实
+---
 # 微信登录并发互打断致请求中止
 昆山市民 `wxLogin.js` 的 `getInfoByCode` 接口偶报 `Request aborted`，根因多为并发登录请求互相打断。
 

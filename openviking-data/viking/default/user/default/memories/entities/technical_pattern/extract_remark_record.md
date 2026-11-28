@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:38:12+08:00
+verdict_note: 园区物管2.0 命中 BlockExpertTable(192)、ExpertResultTable(160)，备注置底与记录数显示属实。
+---
 # 抽取专家详情备注置底与记录数显示
 园区物管2.0 中 credit/extract/detail.vue 等页面使用 DetailTemplate 蓝框且备注置底，表格底部显示记录数。
 

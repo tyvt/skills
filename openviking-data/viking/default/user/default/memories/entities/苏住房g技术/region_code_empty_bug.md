@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:29:57+08:00
+verdict_note: 苏住房G 实见 getFullRegionNameByRegionCode(21处)、regionCode、pubParkingRate(7处)，regionCode 回填修复落地，一致。
+---
 # 行政区划不能为空根因
 苏住房G 收费标准与物业收费管理保存时报「行政区划不能为空」，根因为选物业管理区域只回填 regionName 未同步 regionCode。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:41:47+08:00
+verdict_note: fund 仓 data_sources.py、market_data.py 命中，投资推送数据源集中配置描述与文件一致。
+---
 # 数据源url集中进data_sources配置
 投资推送项目要求将分散在各脚本的抓取地址汇总到单一配置文件 data_sources.py / config 并附说明。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:01:05+08:00
+verdict_note: 园区物管2.0 statisticsMap 命中 selectOptionalComplexList/selectAreaComplexNumList/drillInProgress/OVERVIEW_STREET_MIN，描述属实
+---
 # 地图下钻接口错乱两类根因
 GIS 地图从街道下钻到物业管理区域时接口参数和数据错乱，根因为遗留重复请求 + zoom 动画误触发回退两类叠加。
 

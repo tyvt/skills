@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:15:32+08:00
+verdict_note: 实机全库核对：涉及文件命中 2/2（permission.js、user.js），关键符号命中 1/11（user），代码现状与记忆描述一致。
+---
 # 门户用户角色权限
 门户 B 端登录后通过 Vuex GetInfo 汇总角色权限，前端不维护硬编码角色枚举。
 

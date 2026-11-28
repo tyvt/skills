@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:16:19+08:00
+verdict_note: 园区物管2.0 UnifiedLogin 骨架屏旁路 SKELETON_MAX_WAIT，具体修复记录，同项目组件命中
+---
 # UnifiedLogin骨架屏与公告请求解耦
 园区物管2.0(zhi2-web-admin)中UnifiedLogin.vue的骨架屏揭开原被非关键公告接口请求硬绑定，修复后改为最长等待2500ms旁路任务。
 

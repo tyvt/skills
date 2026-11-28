@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T11:01:05+08:00
+verdict_note: 产品2.0 operatingAssets.vue 实存 assetcellstyle/is-orange，蓝色统一 #1677FF 修复文件与描述一致。
+---
 # 蓝色车位背景色统一至#1677FF
 园区物管2.0 中 operatingAssets.vue 的 `.is-orange` 背景与 `asset.color` 旧蓝色值未统一至 `#1677FF`。
 

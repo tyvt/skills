@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T10:54:57+08:00
+verdict_note: 苏住房C src/pages_owner/family/index.vue 实存 ZsImage 与 family-empty 引用，空状态图片/路径修复属实。
+---
 # 业主端家庭空状态图片与按钮样式修复
 苏住房C小程序family页面因图片缺失、路径错误及按钮宽度问题导致渲染层报错与样式异常，已从Git恢复资源并改用主包路径与固定宽度。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

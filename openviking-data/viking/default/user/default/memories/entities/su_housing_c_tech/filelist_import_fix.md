@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:15:25+08:00
+verdict_note: FileList/noticeId 仅命中 szffluzm 打包产物 js，源码 ListDetail.vue 不存在，无法证明有效
+---
 # 双晒公示附件不显示修复
 苏住房C 小程序双晒公示中物业服务计划、公共收益收支、维修资金使用三类详情页附件不显示，已修复。
 

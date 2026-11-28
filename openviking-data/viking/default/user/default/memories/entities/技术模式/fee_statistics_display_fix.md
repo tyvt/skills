@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:16:01+08:00
+verdict_note: 泰兴小程序 normalizeFeeStatistics、houseCollectionRate、receivableAmount 在，费用统计展示修复属实。
+---
 # 收费统计颜色与金额显示修复
 泰兴小程序收费统计页金额显示为0、收缴率无主题色的问题已修复，通过新增归一化工具统一接口结构。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:23:32+08:00
+verdict_note: detail-collapse-col-gap 命中苏州市房地产监测V3/zhi2-web-admin/src/styles/detail-form.scss-5，右缘对齐变量属实
+---
 # 监管项目名称UI对齐
 苏州市房地产监测V3 监管项目备案详情页已完成「监管项目名称」宽列与右缘对齐调整。
 

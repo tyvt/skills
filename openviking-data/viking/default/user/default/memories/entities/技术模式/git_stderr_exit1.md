@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:15:12+08:00
+verdict_note: skills 归档 b086/b107.json 载有同一「git push stderr 致 exit code 1 误判」结论，判定规则与现状一致。
+---
 # PowerShell 将 git stderr 误报为 exit code 1
 在 PowerShell/CI 中，git 写入 stderr 的进度/redirect 提示会被包装层计成非零退出码，导致成功推送被误报为失败。
 

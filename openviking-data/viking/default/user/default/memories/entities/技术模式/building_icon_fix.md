@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T15:15:05+08:00
+verdict_note: VITE_APP_BUILDING_TABLE_EXTENDED_STATES/cellStateList 全仓源码 0 命中，buildingTable 图例修复描述与现状不符
+---
 # 楼栋表图标排版修复
 苏州市房地产监测V3 中楼栋表因图标数量与宽度不当导致拥挤，已改为默认 short 图例并恢复 110px 宽度换行。
 

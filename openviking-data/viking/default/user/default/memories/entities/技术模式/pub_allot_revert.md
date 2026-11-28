@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T16:16:43+08:00
+verdict_note: 苏住房G zhi2-web-admin 当前 pubAllotNotice/detail.vue 仍大量存在「是否有合同」/contractFlag，记忆称已去掉该分支，与现状证据不符。
+---
 # 资金拨付无合同申请需求回滚
 苏住房G 项目 zhi2-web-admin 子模块回滚「资金拨付支持无合同申请」相关改动。
 

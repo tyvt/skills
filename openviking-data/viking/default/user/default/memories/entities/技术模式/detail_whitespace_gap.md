@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:43:39+08:00
+verdict_note: index.scss 存在 .detail-from-container > .zs-form(L327)、> .sub-container(L484)、collapse-content 白名单击穿规则，与补 sub-container/zs-form 留白描述一致。
+---
 # 表格和 zs-form 缺少 16px 空白间距
 在将 .collapse-content 的水平内边距移动到直接子元素白名单时，表格和 zs-form 丢失了 16px 的左右边距。
 
@@ -20,7 +25,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：e0841e83-95db-4936-a337-ee597853b74f
-
 
 <!-- MEMORY_FIELDS
 {

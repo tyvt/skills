@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:42:31+08:00
+verdict_note: 苏住房C/zhi2-mobile-shimin的ImgCode/index.vue中inputFocus/-focus/focus()计数均为0，全仓-focus仅见于ZsSearch.vue，记忆所述focus属性控制未在ImgCode实现。
+---
 # 账号密码登录输入框聚焦报错修复
 苏住房C小程序账号密码登录页因 uni-easyinput 误用 focus() 方法报错，已通过属性控制修复。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

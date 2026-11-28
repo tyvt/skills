@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:02:58+08:00
+verdict_note: i淮安公版decisionRangeId接口与decision/common|multiple/ResultStatistics路由存在，selectMaintainResult在太仓一网通办H5命中，导航传参属实
+---
 # 导航到 ResultStatistics 需要 rangeId
 当从 `decision/index.vue`、`elect/index.vue`、`ViewOptionsList.vue` 跳转到 `ResultStatistics` 时，拼接 `rangeId` (`decisionRangeId`)；组件补充参数的读取和传递。
 

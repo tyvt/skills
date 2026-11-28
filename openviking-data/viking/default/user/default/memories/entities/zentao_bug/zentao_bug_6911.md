@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:52:52+08:00
+verdict_note: StdEvalCheckRecordServiceImpl.java-1141-1142 实存 createPdfSignImageCell 调用、1310 定义与 downloadFileBytes，签名PDF属实。
+---
 # ZenTao Bug 6911: rectification task PDF signature images
 Bug 6911 was a resolved/fixed web/G-end variant of the same rectification-task PDF signature issue later reported as ZenTao bug 6964.
 
@@ -15,7 +20,6 @@ Bug 6911 was a resolved/fixed web/G-end variant of the same rectification-task P
 ## Verification and relation
 - The remote fix compiled successfully on 2026-11-25 with mvn -q -pl zhi2-evaluation/zhi2-evaluation-server -am -DskipTests compile, EXIT=0.
 - Bug 6964 was subsequently written back as resolved/fixed with a comment documenting the 6911 relation.
-
 
 <!-- MEMORY_FIELDS
 {

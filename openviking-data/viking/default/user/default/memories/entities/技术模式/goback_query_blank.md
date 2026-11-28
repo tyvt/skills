@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:56:24+08:00
+verdict_note: 产品2.0 实存 committeeTable 与 backUrl 传参，goBack 保留 query 的描述与代码一致。
+---
 # 因 goBack 覆盖 query 导致返回空白
 淮安物管 项目的登记详情页(备案)打开时为空白，因为返回丢失了 query 参数。
 
@@ -23,7 +28,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=淮安物管
 - 来源会话：e6ed7dbc-1d6e-459f-aec6-1548de9852da
-
 
 <!-- MEMORY_FIELDS
 {

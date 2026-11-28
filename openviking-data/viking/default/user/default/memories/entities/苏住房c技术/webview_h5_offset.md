@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:16:35+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/src/utils/index.js-675/686 存在 isMiniProgramWebView/getPageHeaderOffset，685-690 处理 uni-page-head，完全吻合
+---
 # 无导航栏且偏移40px的Web-view H5导致内容漏出
 当 SuzhaoFang H5 被嵌入第三方小程序的 web-view 中时，若无 `.uni-page-head`，原始的 `top:40px` 偏移会在 sticky tab 处留下缝隙。
 
@@ -17,7 +22,6 @@
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：7e811367-b5c4-4dfb-83e7-e8f29ef7909c
-
 
 <!-- MEMORY_FIELDS
 {

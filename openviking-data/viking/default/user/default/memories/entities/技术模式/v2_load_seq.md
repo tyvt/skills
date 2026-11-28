@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:13:43+08:00
+verdict_note: 苏住房G/zhi2-web-admin index-v2.vue 含 studyListFetchSeq/keyDataFetchSeq 及 const seq=++x; if(seq!==x)return 竞态保护，与描述一致。
+---
 # 首页V2多数据源并发加载序号保护
 苏住房G首页 V2（views/home/index-v2.vue）并发加载多面板，每个面板有 tab 切换，需每个加载函数独立持有请求序号防竞态。
 

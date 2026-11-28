@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:14:36+08:00
+verdict_note: 昆山市民 vite.config.js 命中 relativeBasePlugin，resolveAssetUrl.js 命中 wyzx，子目录 hash 部署模式属实。
+---
 # 昆山市民H5子目录部署模式（wyzx）
 昆山市民H5常部署在服务器子目录（如 /wyzx/），通过 hash 路由与 relativeBasePlugin 实现资源正确解析。
 

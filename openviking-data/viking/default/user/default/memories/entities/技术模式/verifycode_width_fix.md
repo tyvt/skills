@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T11:40:05+08:00
+verdict_note: 苏住房C pages_my/setting/phone.vue 中 ImgCode/VerifyCode 存在但 width-100% / width-100 均0命中；核心修复样式缺失
+---
 # 验证码组件缺少 width:100% 导致换绑手机页对齐异常
 在 zhi2-mobile-shimin 移动端项目（苏住房C）中，换绑手机页的 ImgCode 和 VerifyCode 组件缺少 width:100% 样式，导致图形验证码与「获取验证码」按钮右边缘未对齐。
 

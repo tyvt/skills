@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:46:40+08:00
+verdict_note: buildH5AbsoluteMediaUrl 位于苏住房C src/utils/index.js，VITE_APP_API_PROXY 命中；生产域名为产物值源码不含属正常，诊断法成立。
+---
 # 测试环境产物误用生产构建模式
 在 Vite 多环境构建中，部署到测试环境的产物却内嵌生产域名与配置，可通过搜值取证定性为打包命令用错模式。
 

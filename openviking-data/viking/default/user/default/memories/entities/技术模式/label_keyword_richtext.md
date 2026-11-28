@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:19:42+08:00
+verdict_note: detail-template.vue 含 richtext 类型处理，contentInfo2 在多详情源码命中，关键词 richtext 约定属实。
+---
 # label关键词项须为richtext
 contentInfo/contentInfo2 计算属性中 label 含特定关键词的项需统一置为 richtext 类型。
 

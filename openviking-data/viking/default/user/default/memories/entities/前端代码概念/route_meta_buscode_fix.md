@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:14:19+08:00
+verdict_note: 苏州市房地产监测V3 命中 resolvePersonnelAppendixBusCode 与回退码 jgcyryba（personnelRecord.js），busCode 统一解析修复属实。
+---
 # 路由meta缺busCode审核报错修复
 路由 meta 缺 busCode 导致审核流程未维护报错的修复方案。
 ## 问题说明

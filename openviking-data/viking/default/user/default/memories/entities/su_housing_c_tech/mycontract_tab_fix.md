@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T01:13:31+08:00
+verdict_note: 苏住房C pages_main/my/myContract.vue 含 .my-contract-box、tab-line、flex-1 样式，Tab 修复属实。
+---
 # 我的合同页顶部Tab撑满修复
 苏住房C「我的合同」页面顶部 tab 未撑满的问题已修复，根因为父容器与子元素宽度设置不当。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:20:23+08:00
+verdict_note: 园区物管2.0 statisticsMap/components/map.vue created() 以 this._tmapCtx={map-null} 非响应式挂载，ref=tmapRoot，MultiMarker 使用，与描述一致。
+---
 # 地图原生类实例禁入 data
 园区物管2.0 腾讯地图 GL 组件须把 TMap.Map 等原生类实例挂到非响应式字段，否则深度观测破坏 instanceof 校验。
 

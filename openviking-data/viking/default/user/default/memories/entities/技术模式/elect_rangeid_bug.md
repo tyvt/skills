@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:52:36+08:00
+verdict_note: 苏住房C 源码命中 rangeId 与 DecisionResult，选举重定向补 rangeId 加载详情修复属实。
+---
 # 选举重定向中缺少 rangeId 导致无法显示
 在项目 苏住房C (zhi2-mobile-shimin) 中，不带 rangeId 重定向到 “我的选举” 导致 API 查询为空。
 

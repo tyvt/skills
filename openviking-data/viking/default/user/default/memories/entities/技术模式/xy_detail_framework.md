@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:53:35+08:00
+verdict_note: 产品2.0 含 superviseAgree/regulatoryAgreementId/operation-btn-group，监管协议框架配置属实
+---
 # xy/detail.vue 框架模式对齐
 xy/detail.vue 对齐同目录 end/detail.vue 与 version/detail.vue 的框架模式。
 ## 顶部改造

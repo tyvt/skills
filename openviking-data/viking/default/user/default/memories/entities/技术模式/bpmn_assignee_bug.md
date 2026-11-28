@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:15:09+08:00
+verdict_note: task.vue 含 beforeDestroy、assignee、flowable，parseElement 存在，三层根因修复代码属实。
+---
 # BPMN 设计器点空白/保存清空「指定人员」的三层根因
 BPMN 流程设计器给用户任务选「指定人员」后，点画布空白或直接保存会清空人员并保存失败，有三层根因。
 

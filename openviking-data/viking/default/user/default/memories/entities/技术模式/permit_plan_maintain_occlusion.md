@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T04:58:29+08:00
+verdict_note: 苏州市房地产监测V3 实存 PermitPlanPanel.vue 的 showMaintainButton，空图像遮挡修复在代码中。
+---
 # PermitPlanPanel 用空图像隐藏维护按钮
 在 苏州市房地产监测V3 中，`PermitPlanPanel` 在未维护且不可操作时渲染空图像，覆盖了维护入口。
 

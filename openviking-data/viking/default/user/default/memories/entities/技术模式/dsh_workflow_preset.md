@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:44:31+08:00
+verdict_note: skills/dsh/profiles/web/cordis.patch.yml中tool-workflow预设及disabled-true存在，裁剪记录与现状一致。
+---
 # dsh tool-workflow 预设裁剪
 dsh web 配置（cordis.patch.yml 与 dsh-web-app 的 base 块）中 tool-workflow 插件的 5 处 preset 条目及其禁用状态。
 

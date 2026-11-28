@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:49:55+08:00
+verdict_note: 苏州市房地产监测V3 formatters/index.js-265 与 main.js-182 含 provinceFormatter，houseLimit 区域列转码描述属实。
+---
 # 房屋限制列表所属区域列需 provinceFormatter 转码
 苏州市房地产监测V3 的 houseLimit/index.vue 所属区域列未配置 formatter，导致显示原始编码（如 320506）而非区县中文名。
 
@@ -14,7 +19,6 @@
 - 验证证据：src=苏州市房地产监测V3-rest/109.md；src=苏州市房地产监测V3/152.md
 - 涉及文件：zhi2-web-admin/src/views/building/houseLimit/index.vue、building/project/index.vue、formatters/index.js、building/houseLimit/detail.vue、building/projectChange/index.vue、package.json、路由信息.json、.workbuddy/memory/2026-09-23.md
 - 所属项目：苏州市房地产监测V3；来源会话：101f7d04-3b50-49eb-8e8d-10bc2d789804；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

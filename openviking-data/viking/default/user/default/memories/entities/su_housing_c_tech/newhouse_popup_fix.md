@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:14:47+08:00
+verdict_note: newHouse/detail.vue 命中 z-index-10000 与 uni-popup，遮挡修复属实
+---
 # 新房详情购房咨询弹窗被底部栏遮挡修复
 苏住房C 小程序新房详情页「购房咨询」弹窗因 z-index 低于底部按钮被遮挡，已通过调整弹窗 z-index 修复。
 

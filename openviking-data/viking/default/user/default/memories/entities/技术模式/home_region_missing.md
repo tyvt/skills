@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:17:35+08:00
+verdict_note: 物业手持B端确认 src/pages/home/index.vue、complex-select/index.vue、ZsPicker.vue，调查梳理所列文件均存在。
+---
 # 首页切换小区后行政区域不显示调查
 物业手持B端首页切换小区后行政区域名与三级行政区域筛选不显示的调查结论与关键文件梳理。
 

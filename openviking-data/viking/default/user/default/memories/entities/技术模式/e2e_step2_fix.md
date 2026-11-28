@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:21:40+08:00
+verdict_note: 苏州市房地产监测V3 register-helpers.js 含 assertRegisterFormLabelRightAligned，与测试竞态修复一致。
+---
 # 企业注册 Step2 表单标签对齐测试竞态修复
 苏州市房地产监测V3 中 register 用例因 Step2 表单未挂载完成即断言 label 数量导致失败，已调整测试等待逻辑。
 

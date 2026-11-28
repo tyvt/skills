@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:18:37+08:00
+verdict_note: docs/flood/common-errors.md 存在（苏住房G/苏州市房地产监测V3），6899 台账记录产物在，工单链记录属实。
+---
 # ZenTao Bug 6899
 Zentao bug 6899: the 2026-11-25 revived fix made the flood-control big-screen "现场险情实时速报" hover detail card show all inspection items; ledger, npm test, real-device evidence, Zentao resolved/fixed with image, dual-repo push, and cleanup all finished and the chain terminated.
 
@@ -21,7 +26,6 @@ Zentao bug 6899: the 2026-11-25 revived fix made the flood-control big-screen "�
 ## Writeback And Cleanup
 - No-second-ask execution: uploaded screenshot for fileID, generated transaction sequence (attachment 24482.png inline in comment), and completed Zentao resolved/fixed (action 99931, fileID 24482).
 - Submodule changed only the two task files, did not touch other people's changes; dual-end commit/push completed with remote SHA checked; process artifacts and background sessions were cleaned.
-
 
 <!-- MEMORY_FIELDS
 {

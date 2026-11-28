@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:58:21+08:00
+verdict_note: zs-operate-column.vue 存在并命中 cellPaddingWidth、buttonWidth 计算，列宽自适应描述属实。
+---
 # zs-operate-column 按 label 测宽仍截断补偿
 园区物管2.0 中 zs-operate-column 按按钮文案自适应宽度时仍截断，需 Math.max 只增不减并计入单元格 padding。
 

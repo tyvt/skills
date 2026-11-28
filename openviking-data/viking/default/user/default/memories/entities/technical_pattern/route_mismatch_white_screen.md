@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:14:08+08:00
+verdict_note: pushMaintainDecisionDetail 在 config.js-174、parseMaintainVoteSession 在 -121 命中，属实。
+---
 # Route Name Mismatch and Empty route.name Cause White Screen
 Hardcoded route names failed to match refactored menus and `$route.name.split('/')` threw on unnamed routes, blanking the voting detail page.
 
@@ -18,7 +23,6 @@ Hardcoded route names failed to match refactored menus and `$route.name.split('/
 - 所属项目：太仓G
 - 验证证据：extracted source=cursor project=太仓G
 - 来源会话：5ba671bd-1b41-4095-aeb7-c9806fc7b5c2
-
 
 <!-- MEMORY_FIELDS
 {

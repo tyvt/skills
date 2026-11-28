@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:27:55+08:00
+verdict_note: personnelStatusOptions 命中苏州市房地产监测V3/staffManagement/components/detail.vue-183，人员业务状态筛选属实
+---
 # 从业人员业务状态字典改用 biz_state
 苏州市房地产监测V3 中开发企业-从业人员管理页业务状态字典由未配置的 `personnel_business_status` 改为 `biz_state`，修复列表显示原始值 0/1/2 的问题。
 

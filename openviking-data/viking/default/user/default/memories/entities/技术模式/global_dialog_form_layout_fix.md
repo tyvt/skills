@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:13:06+08:00
+verdict_note: 苏州V3：element-ui.scss/zs-dialog/SelectDialog命中20处，弹窗表单布局修复属实。
+---
 # 全局弹窗表单布局与组件替换修复
 苏州市房地产监测V3 项目调整全局弹窗表单布局并替换公共组件，未改 main.js。
 

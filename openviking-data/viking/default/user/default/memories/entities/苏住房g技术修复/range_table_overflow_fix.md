@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T18:54:42+08:00
+verdict_note: 苏住房G rangeTable.vue-6 含 fill-height（主仓与 worktree 均有），末行裁切修复描述与代码一致。
+---
 # 表格末行被裁切修复
 苏住房G(zhi2-web-admin) 分页表格最后一行被 overflow:hidden 裁掉半边，因表格高度手动计算与 flex 布局偏差，已改用 fill-height 修复。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

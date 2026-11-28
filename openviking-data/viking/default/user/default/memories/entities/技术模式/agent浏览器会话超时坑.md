@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:21:56+08:00
+verdict_note: 记忆所述截图格式自检五项与当前会话 AGENTS.md「前端任务验证门」逐字一致，工具用法属实。
+---
 # agent-browser会话超时坑
 agent-browser 的页面状态依赖同一 CLI 进程与会话环境，跨独立命令或不合适的 timeout 会导致空白页。
 
@@ -10,7 +15,6 @@ agent-browser 的页面状态依赖同一 CLI 进程与会话环境，跨独立�
 - `timeout` 包裹会在动作完成后强杀 agent-browser，导致 CDP 页面 tab 被关闭；随后 `get url` 返回 about:blank，截图约 3.5KB 且为空白。
 - 去掉 timeout、复用「export + %VAR%」成功组合后，禅道任务 2961 验证中 get url 返回 `http://localhost:8102/#/pages/login`，截图约 24KB、1256×625。
 - 截图有效还可通过格式自检五项确认：尖括号包裹、无反斜杠、.png、时间戳、位于 Temp 路径。
-
 
 <!-- MEMORY_FIELDS
 {

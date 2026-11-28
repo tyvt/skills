@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:53:17+08:00
+verdict_note: 实存 RegionTreeLayout.vue 引用与 index.scss/zs-table fill-height 布局，区域树溢出修复属实。
+---
 # 区域树列表页固定高度溢出致分页不可见
 园区物管2.0 带左侧区域树的列表页因固定视口高度 + overflow:hidden，将底部分页栏挤出可视区域。
 

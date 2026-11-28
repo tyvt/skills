@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T06:14:22+08:00
+verdict_note: 园区公共收益：CandidateDialog/BuildingTable命中disableCheck/exist 6处，已报名置灰属实。
+---
 # 筹备组征集选户室双视图已报名不可选
 candidateCollect 选户室弹窗中已报名户室在楼盘表与列表双视图统一不可选，避免双视图状态分叉。
 

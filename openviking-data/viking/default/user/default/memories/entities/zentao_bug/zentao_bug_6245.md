@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:18:05+08:00
+verdict_note: 禅道写回记录（product=42/zt_action 87983/6245）无代码或 DBX 实时证据，无法证明有效。
+---
 # ZenTao Bug 6245
 ZenTao defect 6245: user management page not displaying users; resolved via DBX write-back.
 

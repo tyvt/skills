@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:10:28+08:00
+verdict_note: table.js/VerificationReceiptDetailTable.vue 实含 handleDelete、deleteSuccessCallback、$emit(refresh)、getDetail，修复属实
+---
 # 删除凭证不更新父页面并保留旧值
 在 园区公共收益 (zhi2-web-admin) 项目中，`table.js` 的 `handleDelete` 仅更新子表且不通知父级；详情页在 «本次验证的值» 中保留旧值。
 

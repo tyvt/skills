@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:48:25+08:00
+verdict_note: 多项目 zs-table-column.vue 实存 `row?.column?.label ?? ''`（如园区物管2.0-390），可选链防护属实。
+---
 # zs-table-column未防护row.column.label致报错
 zs-table-column.vue 的 getHeader/computedWidth 直接访问 row.column.label，row.column 可能临时 undefined 致报错。
 

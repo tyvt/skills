@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T15:52:01+08:00
+verdict_note: V3 前端仓实存 companyApply 相关 API/mixin/index.vue，zhi2-web-admin 仅前端描述属实。
+---
 # zhi2-web-admin 仅含前端无后端
 苏州市房地产监测V3的 zhi2-web-admin 仓库仅含前端实现，后端接口需独立仓库修改。
 

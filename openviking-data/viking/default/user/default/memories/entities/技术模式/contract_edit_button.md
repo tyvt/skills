@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:18:12+08:00
+verdict_note: iHome小程序 contractDetail.vue 命中 leaseContractId，与记忆合同详情+修改入口一致（contractEdit 路由名未直接命中但核心属实）。
+---
 # 合同详情页新增修改按钮
 原 src/pages-iHome/my/contractDetail.vue 无编辑入口，信息不可编辑。
 

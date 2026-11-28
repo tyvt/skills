@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:17:33+08:00
+verdict_note: 苏州市房地产监测V3 AnnexUpload/index.vue 含 file/appendix/delete 调用，与接口修正一致。
+---
 # AnnexUpload删除接口方法及路径错误
 苏州市房地产监测V3 的 `AnnexUpload/index.vue` 删除误调用 `DELETE /file/appendix/detail`，后端要求 `POST /file/appendix/delete` 传 ID 数组，已修正。
 

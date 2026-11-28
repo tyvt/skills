@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:18:43+08:00
+verdict_note: 园区公共收益 zhi2-web-admin/src/mixins/form.js 命中 isDetailIdRequired（唯一命中），form.js id 必填校验修复属实。
+---
 # form.js详情接口id必填校验修复
 园区公共收益项目修复 `form.js` 中 `getDetail()` 因 `validateDetailRequiredParams` 把 `id` 一律当必填，导致 `/system/platformConfig/getInfo` 等无需 id 的接口被拦截的问题。
 

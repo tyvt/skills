@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T07:13:11+08:00
+verdict_note: skills 仓 zentao-analyzer skill 与 zentao-resolve.mjs 真实存在；写回流程描述属实。
+---
 # zentao-bug-writeback
 Agent process to resolve and write back a ZenTao bug, using the `zentao-analyzer` skill.
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:31:22+08:00
+verdict_note: 苏住房G e2e/std-evaluation 实见 std-eval-lib.cjs、flowViewer/approveResults/completed 及 /v2.0/flowable 于多用例，动态取 key 约定落地，一致。
+---
 # 审批key从flowViewer响应动态获取（std-evaluation）
 在标准化评价E2E审批中，ApprovalInfoDto的key必须是当前实例待办节点id，从flowViewer响应里取completed:false节点的id，禁止硬编码。
 

@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T22:50:23+08:00
+verdict_note: 淮安物管 TagsView/index.vue 命中 tags-view-container 与 more-btn-wrapper/dropdown-menu，标签栏 z-index 分层避免 border 浮于遮罩的修复属实。
+---
 # 标签栏左侧边框浮于弹窗遮罩修复
 淮安物管 zhi2-web-admin 中 TagsView 标签栏「更多」区域 z-index 过高，导致打开弹窗遮罩时左侧 border 浮于遮罩上的修复约定。
 
@@ -22,7 +26,6 @@
 - 验证证据：extracted source=cursor project=淮安物管
 - 验证证据：src=淮安物管 cursor 提取
 - 所属项目：淮安物管；来源会话：a7d237af-56e5-49f4-a9d3-51c02c04b0cb；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

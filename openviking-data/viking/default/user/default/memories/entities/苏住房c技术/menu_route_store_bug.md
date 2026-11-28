@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T23:47:19+08:00
+verdict_note: menuRouteMap.js命中buildMenuRouteContext、menu.js命中menus.fallback，路由store字段修复属实。
+---
 # 菜单路由读取错误store字段且fallback码误配
 苏住房C(zhi2-mobile-shimin)的 buildMenuRouteContext 读取不存在的 store 字段导致生成 URL 缺少 id，且 menus.fallback.json 路由码误配。
 

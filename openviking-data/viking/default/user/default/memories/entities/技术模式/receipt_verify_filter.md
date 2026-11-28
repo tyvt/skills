@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T02:22:26+08:00
+verdict_note: 园区物管2.0 VerificationReceiptDetailTable.vue 命中 receiptVerifyFilter、pubReceiptVerificationDetail
+---
 # 核销收据明细列表过滤条件
 园区物管2.0 的 zhi2-web-admin 在核销收据明细列表页 queryParams 增加 receiptVerifyFilter: 1，调用分页接口时自动带上该过滤参数。
 

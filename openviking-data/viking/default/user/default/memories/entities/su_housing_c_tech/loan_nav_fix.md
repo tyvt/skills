@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:13:16+08:00
+verdict_note: 苏住房C 命中 houseLoanGuide、webViewNav、fddydetail 外部H5跳转，与记忆一致。
+---
 # 房贷导引银行点击跳转修复
 苏住房C小程序「房贷导引」页面点击银行跳转本地未注册页面报错已修复。
 

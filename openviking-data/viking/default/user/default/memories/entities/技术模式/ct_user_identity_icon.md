@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T03:48:23+08:00
+verdict_note: 产品2.0 的 icons.js 命中"APP业主人工审核新"图标，与 sprite.svg 图标归属描述一致。
+---
 # App业主人工审核新仅存sprite.svg图标
 `App业主人工审核新` 名称未在前端业务代码出现，仅作为菜单图标存在于 `zhi2-web-admin/public/assets/images/sprite.svg`（`icon-APP业主人工审核新`）。
 

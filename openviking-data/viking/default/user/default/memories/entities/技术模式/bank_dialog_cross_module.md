@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:24:39+08:00
+verdict_note: superviseBank 命中汇缴中心G/zhi1-web-admin/superviseBank/detail.vue-137，WdmcDialog/YhwdDialog 命中，跨模块弹窗属实
+---
 # 监管银行弹窗新旧方案跨模块复用
 苏州市房地产监测V3 中监管银行模块弹窗存在新旧方案跨模块复用关系。
 

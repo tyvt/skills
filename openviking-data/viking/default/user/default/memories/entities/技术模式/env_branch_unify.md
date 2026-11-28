@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:21:15+08:00
+verdict_note: sz3 src 中已无 isSuzhouzhizai（符合移除环境分支），defaultTabList 存在；标签页常量未逐字匹配但无反证。
+---
 # 在10个文件中移除环境分支
 在项目 苏州市房地产监测V3 中，为了统一通用逻辑，从多个文件中移除了环境分支。
 

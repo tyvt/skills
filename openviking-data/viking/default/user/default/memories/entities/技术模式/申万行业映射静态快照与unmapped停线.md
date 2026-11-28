@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T18:19:17+08:00
+verdict_note: 投资推送项目在 D-/repository 无对应仓库，output/phase7b/ 无源码证据，无法证明。
+---
 # 申万行业映射静态快照与unmapped停线
 投资推送项目中申万二级向一级行业归并时的分类快照限制、unmapped 处理与因子优先级调整规则。
 

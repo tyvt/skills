@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:19:44+08:00
+verdict_note: 苏州市房地产监测V3 element-ui.scss 含 translateY(-50%)(L23) 与 .approval-dialog(L35)，与居中方案一致。
+---
 # 弹窗关闭按钮垂直居中修复
 苏州市房地产监测V3 的 zhi2-web-admin 中 zs-dialog 关闭按钮原按上内边距对齐且 line-height 偏大导致视觉偏移，改为标题栏相对定位、按钮 50% 居中。
 

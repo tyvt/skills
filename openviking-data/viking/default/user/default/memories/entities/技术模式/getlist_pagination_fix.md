@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:21:47+08:00
+verdict_note: 实机全库核对：涉及文件命中 7/7（TodoTable.vue、assetPositionSubTable.vue、leaseContract.vue、overviewContent.vue），代码现状与记忆描述一致。
+---
 # getList缺分页参数致分页失效
 园区物管2.0 多个列表页 getList 原仅拼接 projectId 未带分页字段，导致与 zs-pagination 绑定不一致。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:12:14+08:00
+verdict_note: 苏住房G index-v2.vue 命中 loadRegionOptions、regionOptionsFetchSeq、CITY_WIDE_TAB_OPTION，与记忆动态行政区划改动一致。
+---
 # 首页区域筛选动态行政区划（苏住房G）
 苏住房G 门户首页 index-v2.vue 的区域筛选从苏州区县硬编码改为动态拉取行政区划。
 

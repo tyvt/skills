@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T14:13:55+08:00
+verdict_note: 园区公共收益 zs-table.vue 命中 refreshColumnOrderKey/resyncTableLayout/flexColumnCount，feeShareTable.vue 存在，动态列小计重排修复属实。
+---
 # 动态列致zs-table小计合计行错位
 动态v-if列导致zs-table的fit切换与columnOrderKey变化时合计行footer未同步重排，致费用分摊小计错位。
 

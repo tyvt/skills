@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T05:24:20+08:00
+verdict_note: 实机全库核对：涉及文件命中 2/2（collectionDialog.vue、index.vue），代码现状与记忆描述一致。
+---
 # 收款弹窗待收金额计算错误修复
 产品2.0 的 spFeeBill 收款弹窗因 ?? 运算符误用导致金额显示 0.00 问题已修复。
 

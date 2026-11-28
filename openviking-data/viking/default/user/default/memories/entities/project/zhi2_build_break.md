@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T19:47:47+08:00
+verdict_note: 苏州市房地产监测V3 companyRecord.js-38 存在 LEASE_CHANGE_FLOW_BUS_CODE 导出，与缺失导出致构建失败并修复一致
+---
 # zhi2-web-admin Missing Export Build Break
 A missing `LEASE_CHANGE_FLOW_BUS_CODE` export in `companyRecord.js` broke the zhi2-web-admin portal build until it was fixed on 2026-11-11.
 
@@ -14,7 +18,6 @@ A missing `LEASE_CHANGE_FLOW_BUS_CODE` export in `companyRecord.js` broke the zh
 ## Significance
 - The fix unblocked bug 6464 build/deploy verification previously blocked by this unrelated missing export.
 - `zljgbgxq` is confirmed as the lease org change busCode by four independent sources (companyRecordFlowTarget.js:13, companyRecord.js:36, todoRouteRegistry.js, e2e spec).
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T12:35:15+08:00
+verdict_note: 苏住房G worktree 命中 cell.colspan(6) 于 monthlyReport.js/ReportItemsTable.vue/detail.vue，合并单元格修复属实。
+---
 # 月报统计填报单元格合并修复
 苏住房G月报模块修复了单元格合并错误，通过动态计算colspan移除占位空列。
 

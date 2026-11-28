@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T21:44:11+08:00
+verdict_note: 太仓G MaintainResultDialog.vue 命中 voteHouseNum/voteWeight/voteArea 占比计算，改正确字段防 NaN 属实。
+---
 # 选项表决结论弹窗误用字段致占比显示 NaN
 MaintainResultDialogLite.vue 占比计算误用 actualTotal 等字段，应为 ownerCalculationChart 返回的 voteHouseNum、voteWeight、voteArea 等同款字段，导致 NaN 且缺「参与权数占比」。
 

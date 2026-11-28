@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T16:14:26+08:00
+verdict_note: 无锡市区小程序嵌入H5 maintain/index.vue 含 maintenanceHouse/getHouseInfo 两步接口，与描述一致。
+---
 # 维修资金页房屋信息接口
 pages_owner/maintain/index.vue的维修资金房屋信息由两步外部接口获取，报错常发生在第二步getHouseInfo。
 

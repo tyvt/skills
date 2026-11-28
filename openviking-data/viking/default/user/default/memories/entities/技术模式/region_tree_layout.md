@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T13:09:15+08:00
+verdict_note: 园区物管2.0 命中 RegionTreeLayout、default-expand-level、cachedParentDeptId，区域树布局组件属实
+---
 # 区域树布局组件 RegionTreeLayout
 园区物管2.0 的 RegionTreeLayout.vue 内聚侧边栏布局逻辑，并需默认选中顶级、只展开两级，接入 listMixins 缓存体系。
 
@@ -25,7 +30,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

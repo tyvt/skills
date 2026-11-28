@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:48:44+08:00
+verdict_note: homeLayout.js含hasAllBizSectionPerms、homeDataMixin.js含isHomeSuperAdmin，三码判定标记齐全
+---
 # 门户首页超级管理员权限判定
 门户首页新增「拥有全部三大业务板块权限即视为超级管理员」的权限判定口径，统一三处逻辑。
 

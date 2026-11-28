@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T17:18:43+08:00
+verdict_note: optionDecision/detail.vue 实含 v-show/v-hasPermi/decisionState/bizState，混用问题属实
+---
 # 表决详情按钮禁止v-show与v-hasPermi混用
 太仓G端表决类详情页底部业务按钮混用 `v-show` 与 `v-hasPermi` 导致状态已变仍显示错误按钮，且状态比较须归一类型。
 

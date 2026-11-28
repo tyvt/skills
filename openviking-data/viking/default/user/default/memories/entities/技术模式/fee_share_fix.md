@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:17:24+08:00
+verdict_note: 园区公共收益 zs-table.vue 命中 resyncTableLayout、refreshColumnOrderKey，与记忆表格修复一致。
+---
 # 项目结算费用分摊小计错位修复
 园区公共收益项目结算费用分摊表格小计错位问题已修复，涉及 zs-table 布局重同步与费用分摊表格修正。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
-
 
 <!-- MEMORY_FIELDS
 {

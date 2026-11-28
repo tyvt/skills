@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T09:59:03+08:00
+verdict_note: 苏住房G 存在 regionBankAuth、agreementBizId；validateAgreementForSubmit 已移除，与修复一致
+---
 # 行政区域银行授权「协议」非必填（苏住房G）
 苏住房G 行政区域银行授权前端「协议」已改为非必填。
 

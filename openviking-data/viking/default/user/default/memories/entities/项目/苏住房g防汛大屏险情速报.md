@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T20:56:03+08:00
+verdict_note: 苏住房G flood/screen 含 liveReport/险情速报，防汛大屏速报代码与记录一致。
+---
 # 苏住房G防汛大屏险情速报
 
 苏住房G 管理端大屏「现场险情实时速报」面板的改造与实机验证，对应禅道任务 6899 的多跳任务链。

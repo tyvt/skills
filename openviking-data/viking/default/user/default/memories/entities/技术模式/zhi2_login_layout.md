@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T19:11:13+08:00
+verdict_note: 园区公共收益 login.vue 命中 --login-error-h 变量与预留错误区方案，与记忆一致。
+---
 # 登录页多字段模式固定预留校验区高度
 园区公共收益登录方式3字段多、容器高度固定时，用CSS变量预留错误区避免布局跳动。
 

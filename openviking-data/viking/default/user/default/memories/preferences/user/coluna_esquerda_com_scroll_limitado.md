@@ -1,7 +1,7 @@
 ---
-audit_status: valid
-last_checked: 2026-11-28T01:13:49+08:00
-verdict_note: 产品2.0 含 sort-left/sort-left-body/selectRangeDialog/deptTree，左列滚动约束样式属实。
+audit_status: invalid
+last_checked: 2026-11-28T06:41:58+08:00
+verdict_note: selectRangeDialog.vue .sort-left 为 max-height-none(L151)、min-height-0、overflow-y-auto；描述的核心 max-height-min(560px,calc(72vh-160px)) 全仓未出现，与现状不符。
 ---
 - 在弹性布局中，左侧列 `.sort-left` 应设置 `max-height: min(560px, calc(72vh - 160px))` 和 `min-height: 0`
 - 子元素 `.sort-left-body` 应具有 `min-height: 0`、`overflow-y: auto`、`overflow-x: hidden`，以便在超出时滚动

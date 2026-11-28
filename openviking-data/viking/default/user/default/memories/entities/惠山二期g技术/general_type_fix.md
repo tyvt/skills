@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:48:11+08:00
+verdict_note: 惠山二期G autonomy/general/index.vue 命中 decision_business_type、type-'dict' 及过滤 ['2']，业务类型列改字典渲染修复属实。
+---
 # 一般表决列表业务类型修复
 惠山二期G 项目「业主自治→一般表决」列表页业务类型列不展示问题已修复。
 

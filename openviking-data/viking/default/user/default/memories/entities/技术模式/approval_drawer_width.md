@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T00:50:11+08:00
+verdict_note: flowApi.js含computeApprovalDrawerWidth/480，ApprovalProcess与attachmentDraw含drawer-width-change，宽度自适应属实
+---
 # 预售许可流程信息抽屉宽度自适应
 苏州市房地产监测V3 的「流程信息」抽屉宽度已改为按节点数量与名称长度动态计算，避免步骤条被裁切。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

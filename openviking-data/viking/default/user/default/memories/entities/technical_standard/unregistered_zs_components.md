@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-28T14:44:43+08:00
+verdict_note: zs-button/index.vue、detailMixins.js、contract/index.vue 等大量文件命中，button-group 迁移描述与文件一致。
+---
 # Unregistered zs Components Cause Vue Warning
 Usage of unregistered `<zs-button-group>` and `<zs-attachment>` tags triggered unknown custom element warnings in Suzhou Real Estate Monitoring V3 (zhi2-web-admin).
 
@@ -25,7 +29,6 @@ Usage of unregistered `<zs-button-group>` and `<zs-attachment>` tags triggered u
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：da4d6410-f867-47a9-acf7-3468a014ca81
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T08:20:27+08:00
+verdict_note: monthlyReport.js 以 leafValueMap[itemKey]?.monthValue ?? null 解包合计列（内联形态），未命名 extractMonthValue，语义属实。
+---
 # 月报统计合计列 monthValue 取值修复（苏住房G）
 苏住房G 月报统计详情页「合计」列已修复，正确解包 monthValue 显示数字。
 

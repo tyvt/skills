@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-28T05:48:25+08:00
+verdict_note: 记忆涉及 iHome小程序 per.vue/perEdit.vue 扩展字段 receiveAddress/workUnit，但 iHome小程序 两字段均 0命中，无实机证据
+---
 # 个人资料双页字段同步模式
 个人资料展示页 per.vue 与编辑页 perEdit.vue 数据模型独立，扩展字段须双页同步声明否则数据断层。
 

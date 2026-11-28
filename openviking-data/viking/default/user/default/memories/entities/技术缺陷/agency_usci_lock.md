@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T02:46:38+08:00
+verdict_note: 苏州市房地产监测V3的agencyChangeCoreFields.js中jjjgbgxq/USCI/isCore等关键字计数均为0，全仓无jjjgbgxq，记忆所述核心字段审核与现状不符。
+---
 # 代理机构变更时的USCI锁定与核心字段审核
 苏州V3房地产监测系统（苏州市房地产监测V3）在变更代理机构时，既不锁定USCI，也不要求核心字段审核。
 
@@ -15,7 +20,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：6c91b23f-bba3-49fb-bd85-76e4879db720
-
 
 <!-- MEMORY_FIELDS
 {

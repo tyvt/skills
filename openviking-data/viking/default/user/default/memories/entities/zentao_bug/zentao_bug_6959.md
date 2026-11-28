@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-28T22:21:22+08:00
+verdict_note: portalData.ts-176/181 含 todoNum/todoText，home/index.vue 含 todo-head/todo-sub，bug6959 修复属实
+---
 # ZenTao Bug 6959
 ZenTao bug 6959 was closed on 2026-11-25 after fixing four home todo-card issues on the zhi2-mobile-query-h5-c management app, verifying them, and completing push/write-back.
 
