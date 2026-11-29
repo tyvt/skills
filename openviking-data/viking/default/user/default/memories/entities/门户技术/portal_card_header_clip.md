@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T17:16:03+08:00
+verdict_note: 门户 index-new.vue 无 card-header/overflow-visible/z-index-3 所述结构(已重构为 home-card-header 组件)，描述与现状不符
+---
 # 门户首页卡片丝带标题被裁半
 门户首页（index-new 类卡片）出现标题贴底只剩一半字，根因是 card-header 的 overflow:hidden 与白底 card-body 叠层。
 ## 问题现象

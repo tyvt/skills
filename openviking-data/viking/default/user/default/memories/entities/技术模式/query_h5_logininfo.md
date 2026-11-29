@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:03:26+08:00
+verdict_note: 苏住房防汛C端 src/utils/request.ts 命中 getLoginUser/LoginUserInfo，authInfo.ts 命中 LoginUserInfo，portalData/clearLoginUser 在册；含 ov_privacy 占位符属合规。
+---
 # 我的页用登录接口用户信息而非C端profile
 苏住房防汛C端移动查询H5 的「我的」页原先调用 C 端 profile 接口取用户信息，属跨端误用，已改为使用管理端登录接口返回的用户信息。
 
@@ -11,7 +16,7 @@
 - portalData.ts：fetchMine 改用 getLoginUser() 本地登录用户信息，删除 api.queryUser() 调用
 
 ## 验证与归属
-- 单测 34 passed（含新增 3 条）；uni build -m test 通过；nginx 8095 站点 Playwright 验证显示 管理员/zsbase 而非 seed 陈乔乔/300007
+- 单测 34 passed（含新增 3 条）；uni build -m test 通过；nginx 8095 站点 Playwright 验证显示 管理员/{{ov_privacy:ambiguous}} 而非 seed 陈乔乔/300007
 - 注意：dev 网关登录接口返回的 nickName 原始值为 "管理员%"（带尾随 %，后端数据问题，前端忠实展示）
 - 涉及文件：src/utils/request.ts、src/stores/flood.ts、src/utils/portalData.ts
 - 所属项目：苏住房防汛C端；来源会话：2026-11-09；分支 fix/login-userinfo-from-login 合入 dev(6a7ca98)

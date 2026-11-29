@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:59:50+08:00
+verdict_note: 园区物管2.0 dataSandbox/pieLegendHover.js 命中 globalout/mouseover，assetPanorama/fundPanorama 接入，与记忆一致。
+---
 # 饼图扇区hover联动图例高亮
 园区物管2.0 中 ECharts 饼图扇区 hover 时手动更新图例 data 实现高亮放大文字。
 

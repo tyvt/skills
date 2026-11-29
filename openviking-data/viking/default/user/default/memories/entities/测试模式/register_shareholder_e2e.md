@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:49:46+08:00
+verdict_note: navigation-shareholder.spec.js 在 D-/repository 全仓不存在，TEST_ID_NUMBER 等亦无命中，E2E 成果无法核实。
+---
 # 企业注册导航与股东E2E测试
 产品2.0 的 zhi2-web-admin 企业注册全流程 E2E 测试 navigation-shareholder.spec.js 已通过，覆盖步骤回退与股东增删改查。
 

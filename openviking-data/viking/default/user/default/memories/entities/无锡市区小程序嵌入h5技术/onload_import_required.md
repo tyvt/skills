@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:25:32+08:00
+verdict_note: elevatorPubEngCons/detail.vue显式import onLoad及@dcloudio/uni-app
+---
 # uni-app Vue3 script setup 需显式导入onLoad
 uni-app Vue3组合式API页面在script setup中使用onLoad等生命周期须从@dcloudio/uni-app显式导入，否则运行报未定义。
 

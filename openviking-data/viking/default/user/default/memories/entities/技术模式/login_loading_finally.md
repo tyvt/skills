@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:51:12+08:00
+verdict_note: login.vue 命中 lingxiLogin/queryUser/hideLoading/finally/getInitCode，finally关闭loading属实
+---
 # 登录多接口调用须finally关闭loading
 无锡锡山业主决策H5 中登录多接口链路异常时未统一关闭 loading，导致页面阻塞。
 

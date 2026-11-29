@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T05:22:16+08:00
+verdict_note: 苏州市房地产监测V3 中 maxlength="30"(33)、show-word-limit(224)、REGISTER_MAX_LENGTH_FIELDS(4) 命中，法人姓名长度限制属实。
+---
 # 企业注册法人姓名长度限制为30字符
 苏州市房地产监测V3 的 zhi2-web-admin 在企业注册页对法人姓名输入框增加长度限制，避免超长提交触发后端 400 错误。
 
@@ -22,7 +26,6 @@
 - 验证证据：src=苏州市房地产监测V3/255.md
 - 来源会话ID：e3d71734-ab93-48dc-b3f5-54b9eddd55be
 - 所属项目：苏州市房地产监测V3；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:46:49+08:00
+verdict_note: 太仓G decisionCommon/DecisionRangeTable.vue命中voteSource/vote_source/dictFormatter/voteSourceOptions，与记忆一致。
+---
 # 决策明细投票来源列须绑定字典
 太仓G端 decisionCommon 公共表组件未绑定 voteSource 与 vote_source 字典，导致决策明细单元格空白。
 

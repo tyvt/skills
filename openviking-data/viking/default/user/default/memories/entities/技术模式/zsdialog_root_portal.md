@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T03:31:17+08:00
+verdict_note: ZsDialog.vue含root-portal，与ZsBottomPopup真机方案一致
+---
 # ZsDialog真机弹窗内容缺失因未用root-portal
 模拟器弹窗内能看到巡检图片、真机看不到，根因是 `ZsDialog` 原地渲染 `uni-popup`，真机上受祖先层叠上下文/transform 影响，而真机验证过的 `ZsBottomPopup` 用了 `root-portal`。
 ## 排查结论
@@ -13,7 +17,6 @@
 - 涉及文件：src/components/ZsDialog/ZsDialog.vue、App.vue、src/staff/components/ZsUploader/ZsUploader.vue
 - 来源会话ID：1f1cffd7-ca4f-4638-a390-b56e691f9e57
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

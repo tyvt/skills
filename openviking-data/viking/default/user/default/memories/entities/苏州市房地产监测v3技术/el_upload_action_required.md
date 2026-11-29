@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:47:48+08:00
+verdict_note: 苏州市房地产监测V3 RegisterUploadItem.vue/InstitutionUploadItem.vue 命中 action="#"、el-upload、-http-request、handleUpload，描述属实。
+---
 # el-upload未设action必填项触发警告
 苏州市房地产监测V3 的 InstitutionUploadItem 仅用 :http-request 未传 action，触发 el-upload 必填校验警告，增加 action="#" 修复。
 

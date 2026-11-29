@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:34:25+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[getAssetResolveBase,redirectToAppRoot,redirectToLogin,getAppBasePath,companyLogin]命中15/15(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 苏住房登录重定向子路径修复
 苏住房前端测试环境登录后 window.location.replace('/') 硬编码根路径，导致部署在 /test 子路径时跳转到无 test 的另一项目。
 

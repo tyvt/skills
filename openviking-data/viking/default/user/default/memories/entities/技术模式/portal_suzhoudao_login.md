@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:17:40+08:00
+verdict_note: 门户命中 suzhouDao、/portal/login/external/suzhouDao、portalApiRewrite、PORTAL_BASE_URL，三接口迁移属实（环境变量名略有差异）。
+---
 # 苏周到扫码登录三接口迁移
 门户苏周到扫码登录 API 前缀由 `/security/ctAuth/suzhouDao/*` 迁至 `/portal/login/external/suzhouDao/*`。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:20:57+08:00
+verdict_note: C-/Users/Administrator 下 .cursor/.docker/.bun/.android 四个点开头目录均存在，属实
+---
 # 开发工具配置隔离于点开头目录
 当前项目的开发工具配置按名称独立隔离存放在各自以 `.` 开头的目录下。
 

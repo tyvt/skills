@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:00:27+08:00
+verdict_note: 苏住房C Project_Suzhufang.vue 命中 ProjectTabBar/tabChange，menu/ProjectTabBar.vue 在册，与记忆一致。
+---
 # uni-app自定义tab同时写v-model与@update致切tab不请求
 苏找房页面切换标签时高亮变化但列表不刷新，因对自定义tab组件同时写v-model与@update:model-value导致监听被覆盖，逻辑未执行。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:17:29+08:00
+verdict_note: V3中buildDetailNavigation(33)、sourceContractNo(9，store/modules/contract.js-8)、query.id均在，复制合同修复链路属实。
+---
 # 复制合同新增页失效修复
 苏州市房地产监测V3 中 copyContract 因残留 query.id 及手写路径导致新增页失效的修复。
 

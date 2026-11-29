@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T13:47:00+08:00
+verdict_note: 「lichandan 负责禅道 #5845」为人员指派断言，无任何代码或仓库现状证据可核，无法证明有效，按二态判 INVALID。
+---
 # lichandan
 宜兴公共收益项目相关开发人员。
 

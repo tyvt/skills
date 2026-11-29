@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:15:14+08:00
+verdict_note: 园区物管2.0 rangeTable.vue 命中 delSelectedIds，defaultSelectedRangeList/clearSelection/rangeTableRef 齐备。
+---
 # rangeTable 重置勾选不同步
 园区物管2.0 中外部清空 defaultSelectedRangeList 后，rangeTable.vue 内 el-table 仍残留勾选，出现内外不同步。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

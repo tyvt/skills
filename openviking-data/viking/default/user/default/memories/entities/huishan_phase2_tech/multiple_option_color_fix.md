@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:27:57+08:00
+verdict_note: 惠山二期H5 实机含 OPTION_NAME_COLOR 与 optionNameColorClass，多议题选项动态着色描述一致。
+---
 # 多议题表决选项着色修复
 惠山二期H5 多议题表决中多选议题选项名着色由原写死深灰改为按选项名动态映射。
 

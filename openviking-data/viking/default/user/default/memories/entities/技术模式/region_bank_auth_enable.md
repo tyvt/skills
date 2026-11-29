@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:16:45+08:00
+verdict_note: tableViewKey/regionBankAuth/listRequestId 仅见记忆归档，苏住房G 当前代码未找到，无法证明有效。
+---
 # 区域银行授权启用状态列显示错乱修复
 苏住房G 项目 regionBankAuth 模块中市级和区级「启用状态」列反复切换时显示错乱的技术修复记录。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:14:23+08:00
+verdict_note: H5 端 zs-popup.vue（昆山市民/惠山）有 show-Boolean 与 update-show emit，符合新增 show prop 兼容 v-model-show
+---
 # zs-popup缺失show参数致弹窗无法打开
 zs-popup 组件未实现 show 参数，仅支持默认 v-model，导致 decision/form.vue 中 v-model:show 赋值后弹窗未触发 open()。
 

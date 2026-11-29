@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:26:21+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[resolveServerAssetUrl,createSvgIconsPlugin,__dirname,gitignore,generate]命中16/17(94%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 图标静态 sprite 引用构建提速方案
 将前端图标从 vite-plugin-svg-icons 运行时内联改为构建期生成静态 sprite.svg，并由 SvgIcon 以 base 路径引用，使图标完全移出 JS bundle。
 

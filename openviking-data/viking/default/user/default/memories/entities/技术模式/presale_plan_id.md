@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:58:00+08:00
+verdict_note: 实机核对：符号「presale/permit/component」在 苏州市房地产监测V3 等真实代码命中(2处)，与记忆描述一致
+---
 # 因ID字段名导致保存/查看预售计划失败
 后端 `PresalePlanSaveVo` 返回 `presalePlanId` 而不是 `planId`；原始的 `plan/detail.vue` 使用 `resolveResponseId(res, 'planId')` 未能读取计划ID。
 

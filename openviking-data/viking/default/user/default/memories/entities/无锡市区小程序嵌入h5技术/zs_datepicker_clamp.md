@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:39:48+08:00
+verdict_note: ZsDatePicker/ZsDateRangePicker/minDate在无锡市区小程序嵌入H5 components命中，与描述一致
+---
 # ZsDatePicker日期下限静默回滚问题
 业务仅允许查询近 N 年明细时，日期组件若把早于下限的年份静默滚回边界年（如 2023），用户会误以为系统故障。
 

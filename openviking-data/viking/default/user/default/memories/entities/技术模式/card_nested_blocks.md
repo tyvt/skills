@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:49:37+08:00
+verdict_note: 产品2.0 property/feeDeclare2/detail.vue、feeBindScopeTable.vue 存在，四层嵌套 height-100% 布局属实。
+---
 # 统计卡片指标块嵌套布局
 苏住房G 详情页统计卡片用「卡片→子块行→子块→标签/数值」四层结构，子块须显式 height:100% 才能等高分栏。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:15:00+08:00
+verdict_note: 苏州房地产监测V3后端 PresalePermitCertModelBuilder(3)、PresaleDocRenderEngine(12)、presale-permit-template(1) 命中，PDF模板修复属实。
+---
 # 预售许可证PDF模板文本框截断修复
 苏州市房地产监测V3 后端生成的《商品房预售许可证》PDF 因 docx 模板文本框宽度不足，导致「预售单位」「开户行」值折行被裁或压住相邻标签（缺陷 bug6315）。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:28:15+08:00
+verdict_note: 泰兴小程序 organization/index.vue 实机含 header.png 与 ZsImage，横幅拉伸修复描述属实。
+---
 # 组织架构页横幅写死宽高导致图片拉伸
 远程横幅图 `header.png` 实际尺寸 1125×240，旧实现写死宽高导致比例失调拉伸。
 ## 问题根因

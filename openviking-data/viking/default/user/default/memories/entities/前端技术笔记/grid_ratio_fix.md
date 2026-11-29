@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:17:14+08:00
+verdict_note: 园区物管2.0 mapOverview/index.vue 中 grid-template-columns(142)、3fr(5)、center-bottom-row(8) 命中，栅格比例调整属实。
+---
 # mapOverview 底部栅格比例调整
 园区物管2.0 的 benefit/mapOverview/index.vue 按参考图比例修正了 `.center-bottom-row` 的栅格宽度。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:56:40+08:00
+verdict_note: V3 zs-table-column/PresaleHouseTable/PresaleBuildingTable 及多个 Panel 命中 slot-scope={scope}、scope.row，插槽解构修复属实。
+---
 # 自定义列插槽无法解构 row
 在 苏州市房地产监测V3 项目中，`zs-table-column` 传递的是 `{ scope }` 而不是 `{ row }`；诸如 `PresaleHouseTable.vue` 和 `PresaleBuildingTable.vue` 等组件使用了 `slot-scope='{ row }'`，导致 `row` 为 undefined。
 

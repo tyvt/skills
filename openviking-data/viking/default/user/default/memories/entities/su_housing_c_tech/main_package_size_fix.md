@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:19:03+08:00
+verdict_note: 苏住房C 中 prune-component-wxss-leak/LEAK_END/size-main-package 均 0 命中，记忆涉及脚本不存在，主包体积修复无法证实。
+---
 # 主包体积超限修复
 苏住房C小程序主包上传预估从2110.8KB降到1798.4KB（限制2048KB），已修复。
 

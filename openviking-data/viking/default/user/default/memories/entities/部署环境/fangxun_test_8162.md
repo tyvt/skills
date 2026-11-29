@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T04:21:53+08:00
+verdict_note: env-sites 目录仅有 防汛C端-local.conf，不存在记忆所述 防汛C端-test.conf（8162），现状与描述不符。
+---
 # 防汛C端公司测试环境（8162）
 deploy-env 管理的苏住房防汛C端公司测试环境，前端走本机 dist，接口走环境网关。
 

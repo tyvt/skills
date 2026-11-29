@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:54:01+08:00
+verdict_note: 苏住房防汛C端 zhi2-pro、szfweb.szzfcjj.cn 域名与富文本图片反代域名命中，图片路径修复证据属实。
+---
 # zhi2富文本图片不显示修复
 苏住房防汛C端移动查询H5（zhi2-mobile-query-h5-c）门户详情页富文本正文图片因缺少反代与相对路径错误而无法显示，已确认正确文件服务域名。
 

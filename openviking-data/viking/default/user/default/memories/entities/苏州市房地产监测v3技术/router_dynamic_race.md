@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:49:55+08:00
+verdict_note: 产品2.0 ruoyi.js 命中 router/index.js，164.md 命中路由相关修复，动态路由竞态修复描述属实。
+---
 # 动态路由注册竞态修复
 苏州市房地产监测V3 修复登录后先跳落地页再挂动态路由导致 404 未授权的问题。
 

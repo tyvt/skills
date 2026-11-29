@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:14:23+08:00
+verdict_note: 门户 UnifiedLoginMenuMoreDialog.vue-116 .el-dialog__wrapper.unified-login-menu-more-wrap 非 scoped 样式存在，与记忆居中修复一致。
+---
 # 对外首页「更多」弹窗居中修复
 门户对外首页商品房「更多」弹窗因全局 margin:auto!important 且无 flex 被顶到页面顶部的 bug 与修复要点。
 

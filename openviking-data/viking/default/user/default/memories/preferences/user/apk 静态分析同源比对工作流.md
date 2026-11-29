@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T20:23:13+08:00
+verdict_note: APK 同源比对方法学记录，无幻觉/测试垃圾/隐私违规，属工作流经验记忆。
+---
 - 拿到 APK 与同名仓库源码时，禁止默认「APK 就是该仓库产物」，必须先证伪是否为同一应用。
 - 四路交叉比对：包名 + versionName/versionCode、minSdk/targetSdk、Activity/Service/Receiver 数量、DEX 类名与接口串。
 - 用 git 反查：`git log --all -S <特征串>`（如 zsevaph/ExpertReview/Sudoku）在仓库全部提交中 0 命中即证明不同应用。
@@ -7,10 +12,6 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "user",
-  "topic": "APK 静态分析同源比对工作流",
-  "source_extraction_id": "324bcc3c77904f009d1e12d70ec4e463",
-  "version": 1,
-  "memory_type": "preferences"
+  "version": 1
 }
 -->

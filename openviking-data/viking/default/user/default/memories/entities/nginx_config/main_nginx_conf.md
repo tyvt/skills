@@ -1,4 +1,8 @@
-
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:48:52+08:00
+verdict_note: D-/www 目录不存在，记忆描述的生产 nginx.conf(D-/www/conf.d) 本地不可得，所有锚点0命中，无法证明。
+---
 # Main Nginx Conf Windows
 Main reverse-proxy nginx.conf for the production Windows Server (nginx-1.30.4).
 ## Description
@@ -13,7 +17,6 @@ Main reverse-proxy nginx.conf for the production Windows Server (nginx-1.30.4).
 ## Relations
 - Acts as the reverse-proxy layer; site configs live in D:/www/conf.d/*.conf.
 - 家园区一网通办H5 production is served via upstream be_10001 -> 172.24.96.6:10001.
-
 
 <!-- MEMORY_FIELDS
 {

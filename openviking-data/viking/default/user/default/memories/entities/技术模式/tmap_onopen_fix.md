@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:57:29+08:00
+verdict_note: 产品2.0 ZsTencentMap/index.vue 存在，onOpen 中 loadMap().then() 后 $nextTick init，Promise 复用修复属实。
+---
 # ZsTencentMap组件onOpen未等待地图加载修复
 产品2.0中ZsTencentMap组件因onOpen未等待loadMap完成导致TMap未定义报错，已通过Promise复用修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:48:22+08:00
+verdict_note: 归档命中 entrust-sale-helpers.js、entrust-sale-real-api-flow.spec.js、FileList.vue，委托出售表单实现与来源一致。
+---
 # 委托代售详情 zs-form 禁用致要件按钮不可点
 苏州市房地产监测V3预售委托代售详情页 zs-form 的 disabled 绑定级联禁用了要件区域按钮，已移除并简化为 bizState 判断。
 

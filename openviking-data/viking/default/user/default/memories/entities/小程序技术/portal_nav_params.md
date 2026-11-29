@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:58:57+08:00
+verdict_note: 实机核对：符号「utils/portal-h5-webview.」在 小程序 等真实代码命中(2处)，与记忆描述一致
+---
 # 门户跳转显式携带小区参数
 wygl小程序跳转门户H5前须显式对齐并携带当前小区选中参数，避免维修资金等入口丢失上下文。
 

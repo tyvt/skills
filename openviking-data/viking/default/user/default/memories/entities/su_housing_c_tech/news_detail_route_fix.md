@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T09:42:02+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin 中 Home_Suzhufang.vue、menuRouteMap.js 命中 /pages/news/detail 与 /pages_main 路由，新闻详情迁移修复属实。
+---
 # 新闻详情页路由错误修复
 苏住房C(zhi2-mobile-shimin)小程序首页点击新闻报错 page not found，因新闻详情已迁至 pages_main 分包但首页仍跳旧路径。
 
@@ -15,7 +19,6 @@
 - 所属项目：苏住房C；来源会话：29317b48-dcb1-481b-a230-4459674df2a0
 - 涉及文件：Home_Suzhufang.vue、route-map.js、menuRouteMap.js、pages.json
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

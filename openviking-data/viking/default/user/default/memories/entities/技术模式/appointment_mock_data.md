@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:16:50+08:00
+verdict_note: iHomePC myAppointment/index.vue 中 rentalHouseList(6)、roomTypeList(6) 命中，Mock数据填充属实。
+---
 # 我的预约页接入Mock数据
 iHomePC 个人中心我的预约页在接口无数据或异常时填充 Mock 数据，保证小区/房型 tab 可切换。
 

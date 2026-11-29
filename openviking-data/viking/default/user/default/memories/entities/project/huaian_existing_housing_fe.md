@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:56:42+08:00
+verdict_note: 淮安存量房 crypto.js 命中 buildUpdatePwdBody/confirmPassword/encrypt，逐字段加密注释在册；UPDATE_PWD_FIELD_SCHEME 未命中符合修复后移除。含 ov_privacy 占位符属合规。
+---
 # 淮安存量房前端
 淮安存量房（cunliangfang）前端项目，基于 zhi2-web-admin-h5-g-unlimited 父仓子模块，任务 2336 为修改密码加密。
 

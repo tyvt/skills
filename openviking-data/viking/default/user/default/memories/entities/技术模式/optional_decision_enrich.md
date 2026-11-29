@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:47:45+08:00
+verdict_note: 苏住房C optional/DecisionResult.vue 存在，decisionResponseId 在编译产物中出现，OPTION 详情补全条目属实。
+---
 # 选项表决列表详情补全缺失
 苏住房C 小程序选项表决（OPTION）分支未同步一般表决/选举的列表详情补全逻辑，导致「我的决策/决策记录」仅显示时间、决策人与选项名空白。
 

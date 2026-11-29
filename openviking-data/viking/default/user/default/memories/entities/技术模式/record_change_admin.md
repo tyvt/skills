@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:13:22+08:00
+verdict_note: 命中 addCompanyRecordChange、administrativeArea、ECONOMIC_INSTITUTIONS_REGION，机构变更字段改造属实。
+---
 # 机构入网信息变更 administrativeArea 改造
 苏州市房地产监测V3 完成机构入网信息变更列表与详情页 administrativeArea 字段改造。
 ## 改动内容

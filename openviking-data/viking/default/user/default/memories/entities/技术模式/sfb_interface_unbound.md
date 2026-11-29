@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:25:42+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[szfwzlbacqhyjkhttps,szfwzlbazlbalbhttps,szfwzlbasfb2https,addPersonInfo,leaseContract]命中10/11(91%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 苏服办报相关应用接口未绑定
 苏服办开放平台集成打包后报错「相关应用接口未绑定」，因 interface_id 须与平台给该应用绑定的接口一致，须以线上下载的生产包为基准反查。
 

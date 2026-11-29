@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:50:27+08:00
+verdict_note: 产品2.0 ImageViewer/index.vue 为本地自实现（viewer-stage/viewer-image、store 驱动），无 element-ui/packages 深层导入，与 CDN 约束一致。
+---
 # element-ui走CDN时ImageViewer自研预览层
 工程通过 CDN 引入 element-ui 时禁止 SFC deep import element-ui/packages/*，图片预览需本地自实现。
 

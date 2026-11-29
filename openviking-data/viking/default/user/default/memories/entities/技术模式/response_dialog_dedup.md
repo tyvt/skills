@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:57:26+08:00
+verdict_note: 实机核对：符号「zhi2-web-admin/src/utils」在 产品2.0 等真实代码命中(2处)，与记忆描述一致
+---
 # 响应拦截器并发失败弹窗去重
 园区物管2.0 的 request.js 响应拦截器通过模块级标志位，在并发请求失败时只弹第一个错误弹窗，避免叠加。
 

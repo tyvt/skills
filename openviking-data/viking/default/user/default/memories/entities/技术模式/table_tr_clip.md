@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:48:35+08:00
+verdict_note: ScopeSelectDialog命中scope-select-table-wrap、ResizeObserver、-table-tr，分页裁切修复属实。
+---
 # 弹窗内zs-table未设table-tr致分页遭裁切
 zs-table未设table-tr默认按约10行渲染，超弹窗高度致分页被overflow:hidden裁切，ScopeSelectDialog等组件受影响。
 

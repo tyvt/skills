@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:31:51+08:00
+verdict_note: 苏V3 实机含 isProjectDeliveryEditable、res.rows、res.records，响应体解析兼容修复描述一致。
+---
 # 选择交付楼幢弹窗无数据修复
 苏州市房地产监测V3 修复「选择交付楼幢」弹窗无数据问题，根因为响应体解析错误。
 

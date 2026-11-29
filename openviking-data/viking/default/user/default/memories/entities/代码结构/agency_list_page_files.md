@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:59:45+08:00
+verdict_note: 苏州市房地产监测V3 命中 institution-menu-config.js、AgencyPersonnelList.vue、agencyPersonnel 路径，与记忆一致。
+---
 # 经纪机构列表主文件包含筛选和分页
 在 Suzhou Real Estate Monitoring V3 项目中，经纪机构管理 (/jjjg) 模块的菜单位于 institution-menu-config.js 中，filePath 为 institution/agencyPersonnel/index。
 
@@ -13,7 +18,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：727ebb5f-f730-4f04-859a-246e4ec3b2a7
-
 
 <!-- MEMORY_FIELDS
 {

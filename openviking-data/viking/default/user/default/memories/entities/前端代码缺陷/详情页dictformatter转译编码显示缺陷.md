@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:51:33+08:00
+verdict_note: 园区物管2.0命中loadCommunityOptionsForDetail/formatCommunityDisplay/detailMixins，竞态修复属实。
+---
 # 详情页dictFormatter转译编码显示缺陷
 Web后台详情页经dictFormatter转译字段偶发显示编码而非名称的缺陷与修复。
 ## 缺陷原因
@@ -19,7 +24,6 @@ Web后台详情页经dictFormatter转译字段偶发显示编码而非名称的�
 ## 验证与归属
 - 所属项目：园区物管2.0
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

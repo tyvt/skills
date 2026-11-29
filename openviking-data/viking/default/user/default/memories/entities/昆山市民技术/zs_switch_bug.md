@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:52:55+08:00
+verdict_note: zs-switch.vue命中aspect-ratio/translateX，.mid-switch已删除，与修复一致。
+---
 # zs-switch 小程序滑块宽高位移及对齐异常
 昆山市民 `zs-switch` 组件在小程序下因 `aspect-ratio` 不生效等原因导致滑块尺寸、位移与文字对齐异常，已修复。
 

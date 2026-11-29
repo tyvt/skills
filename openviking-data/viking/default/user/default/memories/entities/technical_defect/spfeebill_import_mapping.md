@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:50:06+08:00
+verdict_note: spFeeBill/import.vue 命中 importId/_rowKey，导入字段映射属实
+---
 # spFeeBill 导入未对齐接口字段致数据丢失
 产品2.0 物业费账单(spFeeBill)导入前端解析未对齐 `/property/spFeeBill/import` 返回结构，须做字段映射与数据合并。
 

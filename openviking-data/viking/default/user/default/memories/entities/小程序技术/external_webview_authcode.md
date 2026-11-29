@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:46:38+08:00
+verdict_note: externalWebview/selectMyHouseByLingXi/lingXiQueried/authCode 在小程序 externalWebview.vue源码命中
+---
 # 外部网页 authCode 判断逻辑
 externalWebview.vue 根据 envVersion 与 authCode 决定是否调用 selectMyHouse 的流程。
 

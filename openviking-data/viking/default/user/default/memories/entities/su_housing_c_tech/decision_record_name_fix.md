@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:19:41+08:00
+verdict_note: 苏住房C 中 decisionPlayerName(20)、getDecisionRecordDetail(5)、zs-desensitize-flag(5) 命中，决策人姓名修复属实。
+---
 # 我的决策页面决策人姓名显示修复
 苏住房C(zhi2-mobile-shimin)业主端「我的决策→决策记录」因字段映射缺失导致决策人姓名不显示，已修复。
 

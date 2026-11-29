@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:18:54+08:00
+verdict_note: 苏住房C pages.json 见 intention/my（已扁平化、无嵌套 /list）与 求购信息，分包路径修复属实。
+---
 # 分包内二级目录页面安卓端报Component not found
 苏住房C小程序「求购信息」在安卓端整页空白并报页面路径找不到，根因为分包内再套子目录页面路径在安卓产物解析不到。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:56:54+08:00
+verdict_note: 惠山二期G houseChange/detail.vue 存在 floorStart/floorEnd/buildingProperty/plannedUse/deliveryType 字段与选项，required 仅 1 处，与移除六字段必填一致。
+---
 # 房屋详情页取消六字段前端必填校验
 惠山二期G 项目房屋详情页移除六个字段前端必填校验的修改模式。
 

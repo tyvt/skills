@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:22:31+08:00
+verdict_note: 苏州V3 CashsaleDetail.vue openPlanPage(false/true) 与 CashsalePlanFillForm.vue 现售填报组件均存在，属实。
+---
 # 现售方案维护页面 UI 修复
 苏州市房地产监测V3 现售方案维护页二次修复已完成，涉及保存按钮、新建填报组件与方案页引用。
 

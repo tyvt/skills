@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:45:10+08:00
+verdict_note: 苏住房C/zhi2-mobile-shimin/vite.config.ts 含 VITE_APP_API_PROXY，构建产物含 resolveMediaUrl 与 szfweb.szzfcjj.cn 地址拼接，与内网IP图片修复一致。
+---
 # 图片地址内网IP无法显示修复
 苏住房C(zhi2-mobile-shimin)小程序中因接口返回带内网IP的完整URL，原resolveMediaUrl原样返回导致苏服办H5无法访问图片。
 

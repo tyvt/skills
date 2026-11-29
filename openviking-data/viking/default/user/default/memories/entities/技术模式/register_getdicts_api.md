@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:16:28+08:00
+verdict_note: 产品2.0 中 document_type/company_qualification_level 真实字典及 register 目录存在，getDicts 改用真实字典与现状一致。
+---
 # 注册流程使用 getDicts 配合真实字典
 注册流程的组件曾使用不兼容的硬编码字段；已改为通过 `getDicts()` 调用真实的字典接口。
 

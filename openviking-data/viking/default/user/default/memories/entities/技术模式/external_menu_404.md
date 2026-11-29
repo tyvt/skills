@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:17:16+08:00
+verdict_note: 无锡市区G中bTerminalRedirect(11)、InnerLink(31)存在，外部菜单InnerLink标准化所涉路由/组件与现状一致。
+---
 # 未经 InnerLink 标准化的外部链接菜单导致 404
 外部菜单路由未遵循 InnerLink 规范，导致路由守卫拦截并报 404。
 
@@ -18,7 +23,6 @@
 - 所属项目：无锡市区G
 - 验证证据：extracted source=cursor project=无锡市区G
 - 来源会话：2c02c8f7-aee0-47dd-b23d-d8d8f94a007a
-
 
 <!-- MEMORY_FIELDS
 {

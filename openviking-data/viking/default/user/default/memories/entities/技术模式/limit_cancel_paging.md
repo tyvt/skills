@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:46:48+08:00
+verdict_note: houseLimitConstants.js 命中 pageLimitRemoval/normalizeHouseLimitRemovalLineRow，limitAdd.vue 命中 useHouseLimitPageForSubTable，分页接入属实。
+---
 # 解除限制详情页关联房屋子表分页接入
 苏州市房地产监测V3 中为解除限制详情页「关联房屋详情」子表接入服务端分页接口。
 

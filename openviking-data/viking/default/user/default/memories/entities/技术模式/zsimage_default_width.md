@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:25:57+08:00
+verdict_note: pages_guard/index/index.vue含icon_tip_bg、tip-text-box
+---
 # ZsImage默认满宽致装饰图不渲染
 苏住房C移动端 ZsImage 在 flex 布局默认 width:100%，父容器无固定宽度致 icon_tip_bg.png 未渲染、圆角过渡消失。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:44:42+08:00
+verdict_note: AGENTS.md 命中 mode=context/OpenViking/主动检索规则，偏好记忆与当前规则一致。
+---
 - 要求 agent 在排查问题、修复 bug、设计实现方案或给出建议之前，先主动执行 search（mode=context，purpose=coding，detail=abstract）以确认 OpenViking 是否处理过类似问题；默认仅返回标题与摘要，命中则 read 展开细节并优先沿用。
 - 仅当确认记忆里没有有用信息（或命中项只是无关摘要）时，才自行排查、思考方案，并将新结论写回记忆。
 - 判定"查到有用信息"的标准：搜索默认返回 abstract（标题+摘要），agent 需对潜在相关项 read 展开；read 后条目若为同项目/同文件/同报错语义高度相关且 detail 为 overview/full 才算查到；仅看标题级摘要（abstract）不足以判定，需 read 确认。

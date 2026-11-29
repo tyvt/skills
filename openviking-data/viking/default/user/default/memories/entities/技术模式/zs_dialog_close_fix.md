@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:22:02+08:00
+verdict_note: 苏州市房地产监测V3 中 --zs-dialog-padding-y(5)、translateY(-50%)(44)、approval-dialog(70) 命中，关闭按钮居中修复属实。
+---
 # zs-dialog关闭按钮垂直居中修复
 苏州市房地产监测V3 全局修复 `zs-dialog` / `el-dialog` 标题栏关闭按钮（×）未垂直居中的问题。
 

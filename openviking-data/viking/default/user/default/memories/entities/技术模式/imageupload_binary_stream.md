@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:50:35+08:00
+verdict_note: 园区物管2.0命中file.raw与customRequest，二进制流修复方向属实。
+---
 # ImageUpload未传二进制流致后端file为空
 园区物管2.0 公共组件 ImageUpload 因 customRequest 未传真实二进制流，导致后端收到的 file 为空对象（非 Nginx 问题）。
 

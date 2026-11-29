@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:26:08+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[registerFormConsumerMixin,QualificationFormSection,DeveloperBasicInfoForm,registerFormContext,companyManagement]命中12/12(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 子组件未配参混入详情脚本误调接口告警
 苏州市房地产监测V3 中 QualificationFormSection.vue 因混入 detailMixins 但未配置必要参数，误调 getDetail() 触发缺参告警。
 

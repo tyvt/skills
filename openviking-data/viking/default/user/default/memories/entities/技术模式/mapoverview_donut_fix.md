@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:43:01+08:00
+verdict_note: 园区物管2.0 benefit/mapOverview/chartOptions.js 实机含 label.show-false 与 filter 及 legend，符合关闭外侧标签/引导线、只渲染>0扇区。
+---
 # 资产全景环图标签与引导线处理
 园区物管2.0 的 benefit/mapOverview 资产全景环图在合并资金收入支出后，对外侧标签与引导线做了收敛处理。
 

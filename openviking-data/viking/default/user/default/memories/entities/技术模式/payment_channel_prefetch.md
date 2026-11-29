@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:21:22+08:00
+verdict_note: 产品2.0 property/spFeeBill/components/collectionDialog.vue 含 listPayablePaymentChannel/scanPayAmount，渠道查询误读修复与代码一致。
+---
 # 弹窗预拉渠道查询误读创单请求体
 产品2.0的zhi2-web-admin中，spFeeBill弹窗打开即预拉listPayablePaymentChannel，其报文被误认为创单createFromBill多了查询条件。
 

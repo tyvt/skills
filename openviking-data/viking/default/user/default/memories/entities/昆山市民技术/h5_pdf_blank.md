@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:46:40+08:00
+verdict_note: 昆山市民H5仓 src/pages_contract/detail.vue、src/pages/common/filePreview.vue 均存在，filePreview 按环境分流与记忆一致。
+---
 # H5调uni.openDocument致PDF空白
 昆山市民H5因直接调用小程序专用API致PDF预览空白的bug根因与修复记录。
 

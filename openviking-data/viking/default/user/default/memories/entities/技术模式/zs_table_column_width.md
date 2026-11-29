@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T13:24:34+08:00
+verdict_note: 门户 zs-table-column.vue 实机注释明确改用隐藏 span DOM 测宽'比 canvas 更贴近渲染结果'，且无 SHORT_COLUMN_FIX_THRESHOLD/COLUMN_PADDING=48；canvas 测宽与常量描述与现状不符。
+---
 # zs-table-column 测宽自适应列宽
 zs-table-column 按 canvas 测宽：<280px 输出固定 width，否则输出 min-width 作弹性列，页面层不写列宽。
 

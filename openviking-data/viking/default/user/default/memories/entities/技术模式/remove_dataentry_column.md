@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:28:34+08:00
+verdict_note: 江阴 dataEntryDetail/index.vue 实机含 COUNT_PROPS 且已无 enterpriseEntryCount，与'移除该列及合计逻辑'一致。
+---
 # 物业企业录入情况统计前端移除表格列
 江阴侧无法统计物业企业录入情况，前端移除 dataEntryDetail 表格列并清理合计逻辑。
 

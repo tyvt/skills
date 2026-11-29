@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:55:48+08:00
+verdict_note: 实机核对：符号「operationGuideContent.js」在 门户 等真实代码命中(2处)，与记忆描述一致
+---
 # 操作指引「我是开发商」页签九步流程卡片
 苏州市房地产监测V3 操作指引页新增「我是开发商」页签的九步流程卡片分支（.og-flow），原有 cards 分支与 buy 页签未改动。
 
@@ -17,7 +22,6 @@
 - 计划提交信息：`feat(operationGuide): 我是开发商页签改为九步流程卡片`，目标分支 develop/v2.6.2-portal，提交后需回写父仓 gitlink
 - `public/version.json` 属构建产物禁提交，未跟踪的 `_review.json` 为过程产物不提交
 - 证据图存放于 `C:\Users\Administrator\AppData\Local\Temp\portal-verify-20261124\`（developer-flow.png、buy-tab.png），用户已确认通过提交
-
 
 <!-- MEMORY_FIELDS
 {

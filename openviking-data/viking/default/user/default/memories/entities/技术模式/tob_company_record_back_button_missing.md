@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:32:33+08:00
+verdict_note: toB/companyRecord/detail.vue无showBackButton(仅RegisterPageHeader组件含该prop)，声称新增的返回逻辑不存在
+---
 # 企业端变更页返回按钮缺失
 苏州市房地产监测V3 项目中 toB/companyRecord/detail.vue 的企业端变更页缺少返回按钮逻辑缺陷。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:45:35+08:00
+verdict_note: main.js dictFormatter 空值判断仅排除 null/undefined/''(141行)，0 可继续匹配字典，零值误判已修。
+---
 # 全局dictFormatter零值误判空白
 园区公共收益项目(zhi2-web-admin)中，main.js 的全局 dictFormatter 用 `if (!cellValue) return ""` 会把合法字典值 0（如 status、布尔型）显示成空白。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:19:50+08:00
+verdict_note: 园区公共收益命中 cancelReasonDialog/cancel-reason-dialog/clearValidate，弹框提示裁切修复属实。
+---
 # 提前结束等弹框校验提示残缺显示修复
 园区公共收益项目选项表决详情页撤销/延期/提前结束弹框校验提示被裁切问题已修复，改动集中在 CancelReasonDialog.vue。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:28:18+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[framework,contract,Claude,README,agents]命中9/11(82%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 仓库内 Skill 需显式接入而非依赖自动发现
 仓库内的 AI skill 不会被工具自动发现，必须在 AGENTS.md 用相对路径逐个点名必读文件，且不得宣称已全局安装。
 

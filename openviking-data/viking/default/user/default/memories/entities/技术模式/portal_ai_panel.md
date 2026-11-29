@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:20:03+08:00
+verdict_note: 门户 HomeAiPanel.vue 命中 home-ai-panel__link 及两条胶囊文案，组件描述属实。
+---
 # 门户首页AI面板 HomeAiPanel
 门户 B 端首页 AI 面板组件，含两个快捷问法胶囊按钮。
 

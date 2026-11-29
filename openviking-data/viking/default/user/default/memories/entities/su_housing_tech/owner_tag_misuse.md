@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:44:48+08:00
+verdict_note: 苏住房C 命中 stockHouse/detail、agentDetail 页面且使用 image 标签，头像改用小程序原生标签修复属实。
+---
 # Contact owner area UI broken due to avatar tag misuse
 In the 苏住房C mobile end, the bottom "contact owner" area avatar used an HTML tag unsupported by the mini program, causing layout breakage.
 
@@ -17,7 +22,6 @@ In the 苏住房C mobile end, the bottom "contact owner" area avatar used an HTM
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：3c86796a-b65f-466f-a1d2-266feae580a5
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:56:32+08:00
+verdict_note: 苏州市房地产监测V3 命中 pageLimitRemoval 与 useHouseLimitPageForSubTable，位于 houseLimit/{houseLimitConstants.js,limitCancel.vue,limitFormMixin.js,limitAdd.vue}，与记忆一致。
+---
 # 从 Mixin 中排除的解除限制子表分页未集成
 在项目 苏州市房地产监测V3 中，解除限制子表被从 Mixin 中排除，在查看模式下使用了前端分页；已通过服务端分页修复。
 

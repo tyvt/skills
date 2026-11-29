@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:17:51+08:00
+verdict_note: fund/alphapurify_bridge/diagnostics/runner.py 含 _apply_direction(131行)、diagnose_factor(180行)且 oriented 值经方向翻转(359行)，分层与IC方向一致修复属实。
+---
 # AlphaPurify 分层收益与 IC 方向一致性约定
 AlphaPurify 因子诊断中，分层收益必须与 IC 共用方向翻转后的因子，否则会出现方向不一致。
 

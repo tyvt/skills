@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:47:28+08:00
+verdict_note: 园区物管2.0 实存 isBTerminal、terminalType、operableProjectList（layout/index.vue、user.js、Navbar.vue）；G 端误弹窗修复机制成立。
+---
 # G端登录误弹物业管理区域选择弹窗
 园区物管2.0 中 G 端登录时（一般部署后第一次登录）误弹「物业管理区域选择」弹窗，根因有两处，已在 user.js、layout/index.vue、Navbar.vue、login.vue/LoginForm.vue 修复。
 

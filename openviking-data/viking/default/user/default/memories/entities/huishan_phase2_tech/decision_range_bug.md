@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:57:20+08:00
+verdict_note: 惠山二期H5 utils/decisionRange.js 命中 pickRangeIdFromRow/resolveDecisionRangeId，DecisionResult.vue 各变体调用，与记忆一致。
+---
 # 决策范围ID路由缺失缺陷
 惠山二期H5业主决策列表中rangeId缺失，导致「我的决策」页请求无decisionRangeId而数据异常。
 

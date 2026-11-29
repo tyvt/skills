@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:14:20+08:00
+verdict_note: 苏住房C源码未找到 pages_owner_extra/ownerCard/index.vue 与 ZsPicker.vue；openHousePicker 命中其他项目(zhi2-mobile-shimin)，仅 dist 产物有 ownerCard，核心修复无源码证据。
+---
 # ZsPicker 复合按钮触发器不响应
 苏住房C 小程序中 ZsPicker 作为「图标+文字」复合按钮触发器时，仅内部文字区绑事件，外层容器无事件，导致整块点不动。
 

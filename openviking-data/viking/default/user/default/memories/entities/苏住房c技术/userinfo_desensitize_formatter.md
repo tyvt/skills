@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:00:04+08:00
+verdict_note: 实机核对：符号「detail.vue」在 兴化物管 等真实代码命中(2处)，与记忆描述一致
+---
 # 个人身份信息展示须走 formatter 脱敏
 苏住房C 新房核验申请页直接展示 userStore 姓名与身份证号原文，漏掉项目脱敏约定。
 

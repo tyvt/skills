@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:01:06+08:00
+verdict_note: 实机核对：符号「src/views/company/compan」在 产品2.0 等真实代码命中(2处)，与记忆描述一致
+---
 # 分支机构详情路径搜索结论
 苏州市房地产监测V3 代码库中无 `branch/detail` 路径，分支机构逻辑集中在 `companyManagement` 模块。
 

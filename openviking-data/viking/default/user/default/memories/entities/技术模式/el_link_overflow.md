@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:11:21+08:00
+verdict_note: 苏住房G e2e zentao-2192/probe-dist 编译产物含 file-name-text 节点与 .file-name-text[data-v] 样式，flex-shrink 布局；与记忆拆分节点+flex 方案一致（产物为已构建结果，佐证修复已落地）。
+---
 # el-link 文件名压住删除按钮修复
 上传文件列表长文件名把右侧删除按钮压住，通过图标与文件名拆节点 + flex 布局解决。
 

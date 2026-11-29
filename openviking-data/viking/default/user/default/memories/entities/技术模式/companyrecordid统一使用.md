@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:29:14+08:00
+verdict_note: 园区物管2.0 实机含 companyRecordId 且无 getCompanyRecordId 兼容方法，与'统一使用 companyRecordId'一致。
+---
 # 房屋质保协议统一使用 companyRecordId
 园区物管2.0 房屋质量保证相关页面统一只使用 `companyRecordId`，不再兼容 `companyId`。
 

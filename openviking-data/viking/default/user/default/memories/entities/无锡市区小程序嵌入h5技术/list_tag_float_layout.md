@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:14:00+08:00
+verdict_note: 无锡H5 src/pages/announcement/components/NoticeList.vue-124 float-left、-116 max-height-104rpx，与记忆前置标签浮动布局一致。
+---
 # 列表项前置标签浮动布局
 无锡市区小程序嵌入H5中列表项「前置标签+多行标题」用 float:left 标签让换行从整行左侧起而非与标签列对齐。
 

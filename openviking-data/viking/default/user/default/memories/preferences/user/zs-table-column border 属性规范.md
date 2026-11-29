@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:45:38+08:00
+verdict_note: 园区物管2.0 maintenance 下 660 个 zs-table-column 中带 -border 者 0 个，残留清零属实。
+---
 - 在 `maintenance` 目录下，所有 `<zs-table-column ...>` 上的 `:border="border"` 已全部移除，保留 `<zs-table ...>` 上的 `:border="border"`。
 - 复查结果：`<zs-table-column>` 上残留 `:border="border"` 数量为 0。
 - 额外跑了 lint，当前无新增报错。
@@ -15,5 +20,12 @@
   "source_extraction_id": "cc4acf3026944bc4a35a55640ad46ac4",
   "version": 1,
   "memory_type": "preferences"
+}
+-->
+
+
+<!-- MEMORY_FIELDS
+{
+  "version": 1
 }
 -->

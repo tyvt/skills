@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:44:01+08:00
+verdict_note: 苏州市房地产监测V3 styles/index.scss 与 variables.css 含 --detail-tab-stack-gap，collapse-content 上内边距12px修复属实。
+---
 # Headline标题栏与内容区内边距叠加重复
 苏州市房地产监测V3 的 Headline 标题栏与内容区内边距叠加导致间距约 28px 重复问题。
 

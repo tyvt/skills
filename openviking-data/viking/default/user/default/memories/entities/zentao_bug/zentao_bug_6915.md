@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:21:29+08:00
+verdict_note: 苏住房G 主检出 HeatMapPanel.vue 无 hoverItem/mouseover，含 regionFromParams 与 emphasis.focus-'none'，与二轮移除详情卡修复一致。
+---
 # 禅道 Bug 6915
 苏住房G（zhi2-web-admin）防汛应急指挥大屏热力图悬浮卡片显隐与图例排版缺陷；2026-11-24 完成首轮修复与子模块提交，2026-11-26 因物业管理区域悬浮卡片再现被 lichandan 重新激活，当日二轮彻底移除详情卡、实机验证通过并提交推送、禅道 resolve+附图结案。
 

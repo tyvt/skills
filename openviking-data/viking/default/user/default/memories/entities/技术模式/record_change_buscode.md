@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T19:49:10+08:00
+verdict_note: 苏住房G localOrganizationFlow.js-60/67 与 mixin-8 命中 COMPANY_RECORD_CHANGE_LOCAL_BUS_CODE/qybgxq/QYBGJLXQFBD/resolver，完全属实
+---
 # 企业备案变更busCode按本地非本地维度收敛
 苏住房G项目企业备案变更接口需按「机构类型×是否本地机构」确定busCode，通过localOrganizationFlow的resolver与mixin开关收敛。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:20:59+08:00
+verdict_note: 苏住房C wx-canvas.js 仅 attachEvent()，无 addEventListener/removeEventListener 空实现；记忆所述 ECharts 兼容修复在该仓不存在。
+---
 # ECharts小程序画布事件兼容修复
 苏住房C小程序中ECharts 5.3+初始化报`el.addEventListener is not a function`，已在WxCanvas补空实现修复。
 

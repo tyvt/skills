@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:45:10+08:00
+verdict_note: 无锡市区小程序嵌入H5 sharedFunds/index.vue 与 OverviewTab.vue 实存 scrollToBank/bank-section；scroll-into-view 滚动方案一致。
+---
 # 共有资金查询明细展开下方区域scroll-view滚动修复
 总览页点查询明细后银行流水与账户余额在下方展开，但外层scroll-view不滚动，用户误以为页面没变化，需用scroll-into-view带动画滚到bank-section。
 

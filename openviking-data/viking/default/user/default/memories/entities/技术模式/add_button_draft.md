@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:13:46+08:00
+verdict_note: 太仓G 命中 DecisionRangeTable、bizState == 0、showAdd，新增按钮仅草稿态显示属实。
+---
 # 新增按钮仅草稿态显示
 太仓G 一般表决、选项表决、业委会选举的「新增」按钮原与昆山逻辑不一致，已改为仅在业务状态为草稿（`bizState == '0'`）时显示，备案后隐藏。
 

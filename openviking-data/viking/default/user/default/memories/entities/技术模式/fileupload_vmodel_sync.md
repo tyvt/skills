@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:43:00+08:00
+verdict_note: FileUpload/index.vue 无 handleFileListChanged（0命中），记忆核心函数不存在；仅存 $emit('getList')，无法证明『先同步v-model』修复。
+---
 # 在 FileUpload 中发出 getList 之前同步 v-model
 在项目 苏州市房地产监测V3 中，`FileUpload` 在同步 `v-model` 之前发出了 `getList`，导致 `validateField` 因 `form.certificateFile` 为空而报错；已在 `handleUploadSuccess` 中修复。
 

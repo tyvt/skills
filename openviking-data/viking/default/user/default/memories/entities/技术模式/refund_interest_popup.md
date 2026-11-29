@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:42:58+08:00
+verdict_note: 产品2.0/惠山二期G AccountRefundTable.vue 命中 calAmountRefund、refundAmountInterest、position，退款利息弹窗计算与保存流程属实。
+---
 # 退款利息计算弹窗
 
 重构模式：将退款利息的计算和确认拆分为带有专用弹窗的独立步骤。

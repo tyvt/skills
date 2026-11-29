@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:17:59+08:00
+verdict_note: 代码实证：「不动产权第」UI 文本见 zhi2-mobile 系 addHouse.vue，flex-wrap 布局代码可查，与两行布局修复描述相符。
+---
 # 不动产权号UI错乱修复
 苏住房C小程序「不动产权第 X 号」布局错乱，已通过固定两行布局修复。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

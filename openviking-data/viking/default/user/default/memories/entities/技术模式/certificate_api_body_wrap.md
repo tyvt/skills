@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:48:27+08:00
+verdict_note: 苏州市房地产监测V3/zhi2-web-admin/src/api/company/companyApply.js-51 存在 getCompanyApplyCertificateInfo(companyApplyId, config)，与证书请求体改 {companyApplyId} 描述一致。
+---
 # 证书请求体涉及 companyApplyId
 项目 苏州市房地产监测V3 的 zhi2-web-admin 修改了证书 API 以发送对象 { companyApplyId } 而不是直接 ID。
 
@@ -20,7 +25,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：b13e0131-0391-4d9f-9e4c-9a23fc4f3322
-
 
 <!-- MEMORY_FIELDS
 {

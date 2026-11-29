@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:47:47+08:00
+verdict_note: 苏住房G/worktrees/.../src/api/benefit/pubAllotNotice.js-71 有 cancelPubAllotNotice，与作废接口 GET 改 POST 修复描述一致。
+---
 # 资金拨付作废接口GET改POST修复
 苏住房G 项目修复 pubAllotNotice 详情页「作废」因前端 GET 与后端 POST 不匹配报「HTTP请求方法不支持」的问题。
 

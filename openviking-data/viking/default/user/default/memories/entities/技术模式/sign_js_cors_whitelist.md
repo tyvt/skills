@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:14:53+08:00
+verdict_note: 园区物管2.0 public/assets/js/sign.js-84 shouldApplySign、-81 SIGN_API_BASE='api/v2.0'、-83/144 nonce 白名单逻辑存在，与记忆一致。
+---
 # sign.js 全局加签致外链 CORS 失败
 园区物管2.0 中 sign.js 全局改写 XHR/fetch 加签会把自定义头带到第三方外链，触发 CORS 预检失败，需加同源白名单。
 

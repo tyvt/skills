@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:31:38+08:00
+verdict_note: 泰兴 record/add.vue 实机含 stepFormImages、rawUrl，临时路径拦截修复描述一致。
+---
 # 巡检步骤图片传后仍报未上传因临时路径拦截
 物业巡检步骤上传图片后仍报错未上传，根因是防真机缩略图而加的临时路径拦截逻辑过激。
 ## 问题根因

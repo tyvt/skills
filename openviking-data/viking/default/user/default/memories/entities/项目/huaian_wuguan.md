@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:46:57+08:00
+verdict_note: 核验 i淮安H5 env/mp.js 及 estate-manage-v3 中 huaian/淮安/wuguan/物管 项目标识，项目归属描述属实。
+---
 # 淮安物管前端仓库
 淮安物管（淮安智慧物业服务平台）前端主仓库，使用 zhi2-web-admin 作为子模块，工作分支 develop/v2.6.1-huaian。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:11:41+08:00
+verdict_note: 苏州市房地产监测V3 命中 --detail-page-padding/--detail-section-gap/--detail-block-gap，16px token 体系描述属实。
+---
 # 详情页间距全局修复（16px token 体系）
 苏州市房地产监测V3 完成详情页间距全局修复，统一为 16px 间距体系并消除 Headline 与 DetailTemplate 叠加。
 

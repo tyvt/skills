@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:12:47+08:00
+verdict_note: 苏州市房地产监测V3 customerProject/changeDetail.vue-212/464 assignProjectFormFields 存在，investCountry/prjCountryFee 字段在 developerArchive 中使用，与记忆一致。
+---
 # 项目备案详情国有投资字段解析修复
 苏州市房地产监测V3 的 projectExtend 解析修复，解决国有投资金额/占比在详情页显示 `-` 的问题。
 
@@ -15,7 +20,6 @@
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 涉及文件：`customerProject/utils/projectExtend.js`、`detail.vue`、`changeDetail.vue`
 - 所属项目：苏州市房地产监测V3；来源会话ID：854b6afa-4257-43db-a5bb-19723cfbdf12；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

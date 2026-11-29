@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:16:17+08:00
+verdict_note: 苏住房G companyListQuery.js 命中 getUpdateTimeSelectableBounds/isUpdateTimeDayDisabled/validateUpdateTimeRange/_updateTimePickAnchor。
+---
 # 苏住房G 日期范围选择器锁死问题
 机构注册审核/企业管理/人员管理列表共用的「更新时间」日期范围选择器，先选结束日后再选开始日被锁死。
 

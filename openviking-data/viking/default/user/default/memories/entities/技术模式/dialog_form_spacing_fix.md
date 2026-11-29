@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:13:02+08:00
+verdict_note: dialog-form-item-gap 已定义(2)，zs-dialog(505) 引用，variables.css/YhwdDialog/NodeDetailsDialog 均在
+---
 # 弹窗表单输入框间距修复
 苏州市房地产监测V3 统一全局弹窗 `form-box` 表单项间距，新增 CSS 变量并调整多处弹窗结构。
 

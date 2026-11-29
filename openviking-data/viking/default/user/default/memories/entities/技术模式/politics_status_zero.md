@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:48:33+08:00
+verdict_note: CandidateDialog.vue 命中 showPartyCertificate/politicsStatus '0'/'01'，字典契约与附件联动属实
+---
 # politics_status_zero
 园区公共收益业主自治模块中政治面貌「党员」字典值必须为 '0' 而非 '01' 的契约与附件联动处理。
 ## 字典契约

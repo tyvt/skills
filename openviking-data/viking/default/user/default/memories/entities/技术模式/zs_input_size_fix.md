@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:46:55+08:00
+verdict_note: 产品2.0 zs-input.vue 仅 size-'medium' 默认值，无 medium→default/mini→small 归一化映射，所述 size 归一化修复不存在。
+---
 # ZsInput 入参 size 归一化修复
 产品2.0 中 `zhi2-web-admin/src/components/zs-input/zs-input.vue` 对传给 Element Plus `ElInput` 的 `size` 做归一化，避免非法值触发 Vue prop 警告。
 

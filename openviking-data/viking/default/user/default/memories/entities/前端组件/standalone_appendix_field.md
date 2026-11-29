@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:44:34+08:00
+verdict_note: StandaloneAppendixField/appendix-requirement-grid/appendix-labeled-field-form-item 在苏州V3源码命中
+---
 # StandaloneAppendixField 全局附件标签能力
 苏州市房地产监测V3 中 `StandaloneAppendixField` 底层组件支持传入 `label` 自动套用预售宫格外壳，实现附件标题统一展示。
 ## 功能说明

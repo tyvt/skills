@@ -1,17 +1,17 @@
-- 回写前确认 apply 脚本路径位于项目 scripts 目录，工作目录为 D:/repository/skills。
-- 回写前对所有候选正文做最终隐私与敏感信息扫描；完成后清理临时校验脚本，仅保留 cache 中间产物；审计中间文件统一放在 ~/.dsh/cache/memory-audit/，不写入项目目录。
-- 判定结果字段中 judgment 只用 valid/invalid，note 截断到 500 字符；回写前重读 sha 校验，正文任何改动都必须更新 sha，否则回读校验失败。
-- 回写全部完成后再运行 stats 获取准确覆盖率数字，简报中的覆盖率采用 stats 结果。
-- 应用判定前确认 result.json 已从正确工作目录重新生成；若错误目录下的兜底 apply 已启动，先终止并按正确路径重跑，避免写回旧结果。
-- 审计简报按固定结构给出：覆盖率行（总记忆数、已抽查数与百分比、剩余数、累计 valid/invalid）、本轮结果（抽查数→valid/invalid 计数）、逐条依据（按编号标注 ✅valid/❌invalid，并给出项目/关键符号与命中或未命中证据；至少覆盖无效项的编号、关键符号与不成立的证据）、回写校验行（applied 数、verify=ok 全部通过情况、skipped 数及原因；无跳过则如实声明），以及收尾范围声明（未改记忆正文语义、未删除记忆、未提交 git）。
+- Confirm that the apply script path is under the project scripts directory and that the working directory is `D:/repository/skills` before writeback.
+- Before writeback, run a final privacy and sensitive-information scan over all candidate bodies; remove temporary verification scripts afterward, keep only cache artifacts, place audit intermediates under `~/.dsh/cache/memory-audit/`, and leave no intermediate files in the project directory.
+- Use only `valid` or `invalid` in the verdict field, keep notes under 500 characters, and recheck the SHA before writeback; if a memory body changes, update its SHA or readback verification will fail.
+- After all writebacks, run stats to obtain accurate coverage figures and use those stats in the brief.
+- Before applying verdicts, confirm that `result.json` was regenerated from the correct working directory; if a fallback apply from the wrong directory has started, stop it and rerun from the correct path to avoid writing stale results.
+- 回写前检查目标 URI 是否含空格或特殊字符：CLI write 会把 URI 中的空格规范化为下划线并生成下划线副本，原 URI 回读校验失败而跳过（本轮 31 条因此 skipped）；MCP read/edit 同样规范化到下划线对象，无法原地更新带空格的记忆。遇到此类记忆须改用服务端能原地更新的写入方式，或先 forget 已生成的下划线副本再回写，不要重复同形态的失败调用。
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "writeback_prechecks_reporting",
-  "source_extraction_id": "5d5beebf78c24e34bcdd7b93a68d7afe",
+  "source_extraction_id": "9ec5face3d924153b511dd9083c7d4ae",
   "peer_id": "github.com-tyvt-skills",
-  "version": 21,
+  "version": 27,
   "memory_type": "preferences"
 }
 -->

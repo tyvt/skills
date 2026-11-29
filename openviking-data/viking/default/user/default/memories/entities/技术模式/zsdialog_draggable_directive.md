@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:19:49+08:00
+verdict_note: 核对 产品2.0 zs-dialog.vue：第2行仍为 v-dialogDrag="draggable"，未改 -draggable；记忆称去掉指令改用原生 draggable 与现状不符。
+---
 # ElDialog 挂运行时指令致 Teleport 失效告警
 产品2.0 中 Vue3 在 ElDialog 等根非单元素组件上用自定义运行时指令会报 Teleport 失效告警。
 

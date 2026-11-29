@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:32:54+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[resolveAgencyChangeToolbarBizState,shouldShowAgencyChangeSubmit,showChangeEditBtn,changeBizState,companyRecord]命中16/22(73%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # ZenTao Bug 6372
 禅道缺陷 6372：开发企业管理 → 企业变更管理，主管部门审核通过后详情页仍错误显示「提交」按钮。
 

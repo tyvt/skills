@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:49:31+08:00
+verdict_note: optional/DecisionResult.vue 签字仍用 CardCell 包裹且无 sign-picture-wrap/aspectFit，路径在 pages_owner 非 pages_vote，修复描述与现状不符
+---
 # 选项表决决策结果页（optional）布局修复
 苏住房C小程序修复 optional/DecisionResult.vue 的两个布局问题，对齐已修好的 common/DecisionResult.vue 实现。
 

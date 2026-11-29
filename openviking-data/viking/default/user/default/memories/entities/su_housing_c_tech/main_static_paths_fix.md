@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:24:25+08:00
+verdict_note: 苏住房C命中 mainStaticPaths/prune-main-static/SUBPACKAGE_STATIC_IMAGES/bg_szf.png，主包体积超限修复属实。
+---
 # 主包上传体积超限修复
 苏住房C小程序构建失败因主包上传预估体积超限，误加图片到主包白名单导致。
 

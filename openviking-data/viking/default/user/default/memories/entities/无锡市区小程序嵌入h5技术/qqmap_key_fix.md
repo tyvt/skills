@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:43:06+08:00
+verdict_note: qqMapKey.js 注入 __uniConfig.qqMapKey(72-73行)，ZsMap.vue 有 qqMapRenderKey(4/21行)强制重挂，修复在位。
+---
 # uni-app H5 地图 Key 配置修复
 无锡市区小程序嵌入 H5 中 uni-app H5 地图初始化报 `Map key not configured` 的根因与修复方式。
 

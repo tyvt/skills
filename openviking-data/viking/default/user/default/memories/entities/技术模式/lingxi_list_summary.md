@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:03:50+08:00
+verdict_note: 惠山二期G property/userStatistics/index.vue 命中 userStatistics，与记忆的列表加摘要页面一致。
+---
 # 基于列表和动态菜单的 LingXi 绑定页面
 页面 property/userStatistics/index.vue 使用 GET 列表和摘要，带有后端的动态菜单。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:14:15+08:00
+verdict_note: 太仓G optionDecision/detail.vue-262 实见 -show-icon="mainCardValue == 0 || mainCardValue == 1"，与修复描述一致
+---
 # 选项表决详情导出与线下投票按钮缺失修复
 太仓G 选项表决详情页「投票信息」标签页下「导出」与「线下投票录入」按钮因 show-icon 条件错误被隐藏，已修复为双标签页均显示。
 

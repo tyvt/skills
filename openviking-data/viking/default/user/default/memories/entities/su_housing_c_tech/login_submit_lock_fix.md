@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:50:06+08:00
+verdict_note: 苏住房C 全仓无 useSubmitLock，记忆所述重复 import 修复的符号不存在，无法核实。
+---
 # 登录按钮防抖重复import修复
 苏住房C 登录页因 `useSubmitLock` 被重复 import 导致连续点击无防抖，已修复。
 

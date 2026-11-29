@@ -5,14 +5,15 @@
 - If an MCP write also normalizes a spaced URI to an underscore URI, check both the underscore and original spaced URI directly, because frontmatter may land on a normalized duplicate while the original memory remains unmarked.
 - Note that `ov` CLI writes also normalize spaced URIs to underscore URI copies; a reported skip may still have landed frontmatter on the normalized copy while the original spaced URI body remains unchanged.
 - After a direct rewrite to normalized URIs, recheck final stats and explicitly report that stats may still count the original spaced memories as unselected; leave merge or deletion for later or human decision when the task forbids deleting memories.
+- Use `list_all_uris()` to discover the true stored URI forms before batch verification: some URIs keep their original spaces and were never normalized, so a blind space-to-underscore conversion can miss the real node; read each candidate URI form directly.
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "user": "github.com-tyvt-skills",
   "topic": "audit_skipped_uri_handling",
-  "source_extraction_id": "9ce121b2a5dc4ab9a0e617ec8a66685a",
-  "version": 1,
+  "source_extraction_id": "ceed5ef500544edf8e72cd9631fce70f",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
   "memory_type": "preferences"
 }
 -->

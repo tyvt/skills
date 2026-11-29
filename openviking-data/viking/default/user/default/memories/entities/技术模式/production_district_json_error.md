@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:17:36+08:00
+verdict_note: 园区物管2.0 tencentDistrictBoundary.js 命中 loadPlatformDistrictMapGeoJson 与 JSONP，统一 JSONP 属实。
+---
 # 生产包区划接口无代理落 SPA 致 JSON 报错
 园区物管2.0 生产包在 `index-BiYbvZRJ.js:1` 报 `Unexpected token '<', "<!DOCTYPE "... is not valid JSON`，链路为 `bootstrapMap` → `loadPlatformDistrictMapGeoJson`。根因是 tencentDistrictBoundary.js 仍走开发分支，fetch 落到 index.html 引发 res.json() 解析报错。
 

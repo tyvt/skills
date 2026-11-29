@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:48:20+08:00
+verdict_note: ListTemplate/dialogMixins/ParcelTable/CandidateDialog 等范式文件存在，四范式骨架属实
+---
 # 本后台页面四范式：可直接复制的页面骨架
 本 Vue2 生成式模板后台的新页面落地需遵循四套页面范式（列表/详情/子表/弹窗），而非每页自创结构。
 

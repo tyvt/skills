@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:20:56+08:00
+verdict_note: V3 ProjectStateLandLicPanel(3)、stateLandLic(177)、contentInfo(960)、不动产单元号(39)均在，三页面字段顺序调整属实。
+---
 # 不动产权证三页面字段顺序已按标注调整完成
 ProjectStateLandLicPanel.vue 等三页面查看态（contentInfo）与编辑/新增表单字段顺序已按图标注（01–14 编号）调整完成，两处保持一致。
 

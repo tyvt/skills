@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:51:20+08:00
+verdict_note: 小程序 home.vue 已无 goLogin/persistPortalUserSnapshot 等薄包装，直接调 writePortalSnapshot 并用 isPortalVerified，精简在位。
+---
 # 小程序门户代码最小化精简
 在不改动任何业务逻辑的前提下，对 home.vue 与 externalWebview.vue 等相关文件做了最小化代码精简，净减少约 25 行。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=小程序
-
 
 <!-- MEMORY_FIELDS
 {

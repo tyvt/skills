@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:48:03+08:00
+verdict_note: 苏州市房地产监测V3 staffManagement/components/detail.vue 实机含 contentInfo 区块与 HeadTitle，与查看态 3 列网格/人员编号移出描述一致。
+---
 # 从业人员详情网格字段按规格重排
 staffManagement/detail.vue 查看态 contentInfo 区块按规格重排为 3 列网格，人员编号移出网格由 HeadTitle 展示。
 

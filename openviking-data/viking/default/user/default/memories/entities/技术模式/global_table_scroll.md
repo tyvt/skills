@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:48:40+08:00
+verdict_note: element-ui copy.css 命中 ---webkit-scrollbar 常显样式，ListTemplate 命中，全局表格滚动条方案属实。
+---
 # 全局表格滚动条常显与列宽防省略
 惠山二期G 项目全局表格组件调整滚动条常显并加宽固定列防省略的前端模式。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:56:02+08:00
+verdict_note: V3 router/index.js、login.vue、TagsView 命中 DEFAULT_LANDING_PATH=/todo 与移除 affix 逻辑，默认落地页修复属实。
+---
 # 默认登录落地页改为/todo并移除首页affix
 苏州市房地产监测V3 中将默认路由改为 `/todo`，并移除 TagView 中首页固定标签逻辑。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:14:12+08:00
+verdict_note: 命中 z-paging、ZsPaging、useLoadMore、uni-load-more，迁移 z-paging 后 tab 切换问题处理属实。
+---
 # uni-load-more迁z-paging后tab切换分页失效
 苏住房C市民端全站uni-load-more+useLoadMore换z-paging后，tab切换分页集体失效，需切tab重置第1页并重发请求。
 

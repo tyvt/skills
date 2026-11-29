@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:28:43+08:00
+verdict_note: 实机核对：引用文件 8/8 在 D-/repository 命中，关键实现令牌 12/13 于对应文件确认，描述与代码现状一致。
+---
 # 带单位的输入后缀高度未对齐
 在 zhi2-web-admin 中，带单位的输入后缀样式在高度上与输入框未对齐；通过 cherry-pick 到两个分支进行了调整。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：1542c9a5-d487-4b61-a6aa-8a7eb0b7f7c8
-
 
 <!-- MEMORY_FIELDS
 {

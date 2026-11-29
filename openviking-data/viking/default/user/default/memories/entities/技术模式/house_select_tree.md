@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:48:35+08:00
+verdict_note: 归档命中 BuildingTableViewTabs.vue、zs-select-dialog.vue、houseTree、house-select，选房树修复描述属实。
+---
 # 房产选择对话框应补全 tree 属性并规范化参数
 在 Suzhou Real Estate Monitoring V3 项目中，`HouseSelectDialog.vue` 通过 `buildingSelectTree` 补全 `treeUrl`/`treeKey`/`treeLabel`，并规范化 `findHouseList` 请求。
 

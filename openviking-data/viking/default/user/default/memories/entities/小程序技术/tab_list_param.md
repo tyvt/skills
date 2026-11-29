@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:48:56+08:00
+verdict_note: 苏住房C 含 listRecommend、pageByKeyWord、houseInfoDisplayList、xcoordinate，列表接口扁平/嵌套传参差异属实。
+---
 # Tab组列表接口传参结构不统一导致条件丢失
 苏住房C找房Tab组内各列表接口method与参数形态不同，错误套用嵌套t会静默丢弃筛选条件。
 

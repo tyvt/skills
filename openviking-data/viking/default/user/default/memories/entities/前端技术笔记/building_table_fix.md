@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:19:41+08:00
+verdict_note: 园区公共收益 zhi2-web-admin 含 BuildingTable.vue 的 floor-label 与 RangeTable.vue 的 cell-width，楼盘表样式修复属实。
+---
 # 选择房屋弹窗楼盘表样式修复
 修复园区公共收益项目选择房屋弹窗中楼盘表被压扁、单元名竖排换行等问题。
 

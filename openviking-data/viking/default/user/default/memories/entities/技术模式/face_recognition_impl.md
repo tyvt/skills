@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:48:11+08:00
+verdict_note: 太仓一网通办H5 FaceStep.vue 命中 /election/form，人脸识别组件实现描述属实。
+---
 # 太仓一网通办H5人脸识别实现方式
 太仓一网通办H5 的人脸识别由微信小程序完成核验，H5 仅负责流程编排与结果展示。
 

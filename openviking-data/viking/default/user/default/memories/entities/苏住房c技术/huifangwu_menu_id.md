@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:04:02+08:00
+verdict_note: 苏住房C utils/menuRouteMap.js 命中 buildMenuRouteContext，与记忆一致。
+---
 # 慧物业菜单跳转丢小区ID
 慧物业Tab进入后续页面时URL主键id为空、页面数据全空，由两处独立错误叠加导致。
 

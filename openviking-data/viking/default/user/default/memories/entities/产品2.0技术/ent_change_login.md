@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T04:22:59+08:00
+verdict_note: getLastByLogin/activeChangeId 在 产品2.0 代码中无命中，所述 src/api/company/companyRecord.js 不存在，无可证实代码。
+---
 # 企业端变更须按登录态设计避免 403
 企业端「变更」功能若直接拼业务 ID 调通用 detail/update 会被权限码挡住 403，应只走 getLastByLogin 这类登录态接口。
 

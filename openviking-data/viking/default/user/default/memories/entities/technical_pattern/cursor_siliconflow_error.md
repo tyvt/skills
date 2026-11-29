@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:44:02+08:00
+verdict_note: Cursor SiliconFlow 配置为外部 IDE 设置，D-/repository 无对应 update-cursor-settings SKILL，无代码证据可核。
+---
 # Cursor Siliconflow Key Error
 Cursor reports `Model name is not valid` when the saved OpenAI API Key is not enabled and Base URL is not overridden for SiliconFlow.
 

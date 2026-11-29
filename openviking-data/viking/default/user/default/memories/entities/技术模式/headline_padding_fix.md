@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:49:50+08:00
+verdict_note: V3 styles 含 --detail-tab-stack-gap、collapse-content 上内边距12px，标题栏/内容区留白调整属实。
+---
 # Headline内容区上内边距调整
 苏州市房地产监测V3 全局调整 Headline 内容区上内边距为 12px，避免标题栏与内容区重复留白。
 

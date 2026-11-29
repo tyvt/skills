@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:18:02+08:00
+verdict_note: 园区公共收益 BatchApprovalDialog.vue 命中 batch-tip/batch-count/f6a240，样式修复属实。
+---
 # 待办任务批量审批弹窗样式修复
 修复批量审批弹窗提示与表单并排挤压换行问题。
 

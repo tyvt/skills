@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:15:00+08:00
+verdict_note: 苏州V3 SingleSelect.vue 中 applyPopperStyle 已删除（命中0）印证抖动根因修复；getMaxLayerZIndex 仍有残留（可能后续复用），核心删除修复属实。
+---
 # Bug6173 下拉抖动调查
 禅道 bug 6173：价格备案申请（recordPriceMngSuzhou）维护户室弹窗 PriceTableDialog.vue 中户型 zs-select 下拉打开时出现抖动，三次修复后最终解决。
 

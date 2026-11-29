@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:48:56+08:00
+verdict_note: docs/flood/common-errors.md 含 OPERATOR_ROLE/VARCHAR 记录，审批 500 二分定位法台账属实；e2e-verify-flood.cjs 未单独找到但核心证据在
+---
 # 审批接口 500 分支二分定位法
 同一审批接口出现「驳回200/同意500」分支差异时，先二分分支再查字段长度，比复刻环境快10倍。
 

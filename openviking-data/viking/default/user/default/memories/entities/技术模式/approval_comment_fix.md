@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:19:15+08:00
+verdict_note: V3 approveMessage/presale-cancel-helpers.js/ApprovalDialog.vue 均命中，字段统一属实
+---
 # 审批意见字段统一为approveMessage
 苏州市房地产监测V3 项目将预售撤销/延期审批接口的「意见说明」字段由 `comment` 统一改为 `approveMessage`。
 

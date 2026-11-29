@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:44:48+08:00
+verdict_note: 园区物管2.0 maintenance/query/components/sideBar.vue 含 .step-axis 与 align-items-center，居中修复属实
+---
 # 步骤轴圆点垂直居中对齐修复
 园区物管2.0 中 .step-axis 因 padding-top 与 align-items 冲突导致圆点偏上未对齐，需去除 padding 并改用中线对齐。
 

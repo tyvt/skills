@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:50:40+08:00
+verdict_note: 产品2.0/苏住房G 均未找到 guaranteeDeposit/components/index.vue，fetchAccountAndAgreement 无命中，串行查询修复无证据
+---
 # 自动默认账户须沿协议账户依赖链串行查询
 B端新增资金缴存时自动填充的缴存账户来自已终止协议对应账户，根因为查账户与查协议并行独立过滤各自状态。
 

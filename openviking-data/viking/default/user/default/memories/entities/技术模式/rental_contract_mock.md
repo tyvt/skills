@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T13:23:11+08:00
+verdict_note: 门户 RentalPages.vue 实机 contractResult 仍初始化为 null(line135)，仅 import rentalCredits，未导入 rentalContractFixture；与'默认展示 mock 结果'描述不符。
+---
 # 住房租赁备案查询页默认展示 mock 结果
 住房租赁合同备案查询页进入时底部直接展示 rentalContractFixture 的 mock 备案结果，无需先查询。
 

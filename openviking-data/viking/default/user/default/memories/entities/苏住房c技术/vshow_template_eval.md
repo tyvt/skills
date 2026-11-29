@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:11:34+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/src/pages/facility/index.vue-54 import facilityCategory；newHouse/detail 编译产物含 facilityCategory/activeCategory 与可选链，与记忆一致。
+---
 # v-show 不阻止模板求值致首屏渲染崩
 苏住房C 新房详情页因 v-show 隐藏下模板仍求值、空数组下标取属性，首屏直接 TypeError 打不开。
 

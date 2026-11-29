@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:17:07+08:00
+verdict_note: 苏住房C 仓库未找到 zhi2-mobile-shimin/src/pages_main/publicNotice/index.vue 源码；仅命中记忆归档副本与编译后 dist，无实机代码证据。
+---
 # 带有上内边距的分类卡片导致标题无法居中
 在 Su Housing C 项目中，仅设置了上内边距的“双曝光”分类卡片导致标题未居中。
 

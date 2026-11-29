@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:51:36+08:00
+verdict_note: project/detail.vue 与 projectChange/detail.vue 命中 landPlotName/landUseRightsHolder/contentInfo，字段顺序属实
+---
 # DetailTemplate 顺序和字段不一致
 building/project/detail.vue 和 projectChange/detail.vue 中的 DetailTemplate(contentInfo) 在顺序和字段上与截图不一致。
 
@@ -18,7 +23,6 @@ building/project/detail.vue 和 projectChange/detail.vue 中的 DetailTemplate(c
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：ff097cf6-67f8-45c1-8b04-753136cfda5d
-
 
 <!-- MEMORY_FIELDS
 {

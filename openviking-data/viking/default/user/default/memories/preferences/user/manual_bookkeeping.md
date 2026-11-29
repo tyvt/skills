@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:15:53+08:00
+verdict_note: canManualBookkeeping(2)、noticeApplicationNo(5)、noticeNumber(9) 命中，manualBookkeeping.js 在
+---
 - In `depositNotice/components/detail.vue` and `company/components/detail.vue`, the manual bookkeeping button `canManualBookkeeping` shows only when: view mode, `bizState == '2'`, `depApplicationState == '0'`, `isAdditionalRecord != '1'`, and at least one of `noticeNo`/`noticeNumber`/`noticeApplicationNo` exists.
 - In `manualBookkeeping.js`, when passing notice number param, add `noticeApplicationNo` as fallback.
 - Amount priority: prefer `payableTotalAmount`, then `depMoneySum`, etc.

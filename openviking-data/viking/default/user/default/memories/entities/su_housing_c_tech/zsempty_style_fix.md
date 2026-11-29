@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:17:33+08:00
+verdict_note: 苏住房C命中 ZsEmpty.vue、320rpx、pages_main 分包传参，空状态图塌缩修复属实。
+---
 # ZsEmpty空状态图塌缩修复
 苏住房C小程序 `ZsEmpty` 组件因尺寸循环依赖导致空状态图塌缩为0，已修复并影响所有使用页面。
 

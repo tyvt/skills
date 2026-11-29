@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:23:48+08:00
+verdict_note: fund 命中 duckdb_store.py-361 与 data_cache.py-99/172 的 astype("datetime64[ns]")，merge_asof 精度统一属实。
+---
 # DuckDB与CSV时间精度混用merge_asof键不兼容
 投资推送项目中 DuckDB 读出的 datetime64[us] 与 CSV 缓存的 datetime64[ns] 混用会导致 merge_asof 键不兼容报错。
 

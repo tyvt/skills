@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:17:24+08:00
+verdict_note: 苏州V3 Navbar.vue 命中 updateDesktopDropdownPosition 与 132px，min-width 修复属实。
+---
 # 修复固定菜单占用屏幕的 min-width 问题
 在带有 `position: fixed` 的用户菜单中，`min-width: max(100%, 132px)` 根据 viewport 宽度计算 `100%`，拉伸了下拉菜单并覆盖了侧边栏。
 
@@ -18,7 +23,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：eaeb4d6a-1209-47e7-a761-4c6b265f74bc
-
 
 <!-- MEMORY_FIELDS
 {

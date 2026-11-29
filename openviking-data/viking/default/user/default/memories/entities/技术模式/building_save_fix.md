@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:23:17+08:00
+verdict_note: 苏住房G worktree pageRequestContext.js 有 toAsciiHeaderValue 并对菜单头编码，getLandPlotCodeRequestHeaders 编码方案属实。
+---
 # 项目楼盘表保存请求头异常修复（苏住房G）
 苏住房G 项目修复保存「项目楼盘」时因宗地号含中文导致请求头报错的问题。
 

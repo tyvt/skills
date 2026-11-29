@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:31:45+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[DecisionRecord,DecisionResult,CellFulline,pages_vote,CardCell]命中6/6(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 决策中的意见颜色与选举中的插槽避免冲突
 决策列表关联意见颜色（绿色同意，红色不同意，橙色弃权）且选举页面使用插槽 `#label` 以避免 `label` 属性的冲突。
 
@@ -16,7 +21,6 @@
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：656e6a75-7f8b-4804-98e6-133f13d94700
-
 
 <!-- MEMORY_FIELDS
 {

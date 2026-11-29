@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:00:30+08:00
+verdict_note: 实机核对：符号「.spec.js」在 门户 等真实代码命中(2处)，与记忆描述一致
+---
 # Playwright 测试产物忽略规则新增
 产品2.0 的 zhi2-web-admin/.gitignore 已加入 Playwright 测试产物忽略规则，并清理误纳入版本控制的文件。
 ## 新增忽略项
@@ -9,7 +14,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

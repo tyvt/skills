@@ -1,7 +1,7 @@
 ---
-audit_status: invalid
-last_checked: 2026-11-28T03:40:29+08:00
-verdict_note: 本地无"投资推送"项目仓库，diagnosis_config.yaml/factor_registry.yaml 均未命中，无法实机证明。
+audit_status: valid
+last_checked: 2026-11-29T19:17:58+08:00
+verdict_note: fund/config/alphapurify/diagnosis_config.yaml含spearman与primary_horizon，factor_registry与run_factor_diagnosis亦吻合
 ---
 # 因子诊断默认 IC 口径为 Spearman Rank IC
 AlphaPurify 接入后默认 IC 从 Pearson 改为 Spearman Rank IC，配置与代码兜底默认值需一致。

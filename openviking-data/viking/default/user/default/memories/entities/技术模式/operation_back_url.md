@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:20:28+08:00
+verdict_note: 苏州V3 backUrl 与 houseLimitAudit 相关文件/夹具存在，返回 URL 修复与代码一致。
+---
 # 按钮组返回去URL末段致空白页
 苏州市房地产监测V3 中 OperationBtnGroup「返回」默认去除 URL 末段致 limitCancel/add 回退空白页。
 

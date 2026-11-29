@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:13:14+08:00
+verdict_note: 太仓G searchDecisionRange/DecisionRangeTable.vue/decisionId 均命中，楼幢下拉仅传 decisionId 描述属实
+---
 # 楼幢下拉接口传筛选条件致选项重复缺失
 太仓G端 DecisionRangeTable 的楼幢下拉误传筛选条件，返回楼幢重复或缺失。
 

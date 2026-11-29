@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:16:36+08:00
+verdict_note: 苏州V3 命中 FjDialog/checkRequiredAppendix/listAppendixPackage/AppendixPackageSection，要件配置链路属实。
+---
 # 要件配置驱动真相源
 页面「要件上传」格子的定义不在前端代码，而在附件配置中心按 busCode 配置，前端仅读取渲染。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:43:48+08:00
+verdict_note: detail-template.vue 命中 currencyFormatter，AmountInput/index.vue 命中 patterns.number，全局千分位入口属实。
+---
 # 数字千分位全局统一入口
 园区物管2.0 非表格场景（摘要文案组件、大屏统计文案）需给数字加千分位，值可能为非数字混排文案。
 

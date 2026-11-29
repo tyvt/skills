@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:42:15+08:00
+verdict_note: 苏州市房地产监测V3/zhi2-web-admin/src/styles/index.scss 与 components/detail-template/detail-template.vue 均含 .detail-template，组件有 --no-border 类，与去边框/留 margin-bottom 的外框控制描述一致。
+---
 # .detail-template设无边框误删外框
 苏州市房地产监测V3预售许可详情页在 index.scss 中将 Tab 内 .detail-template 设 border:none 误删默认外框，已改为仅保留 margin-bottom:0。
 

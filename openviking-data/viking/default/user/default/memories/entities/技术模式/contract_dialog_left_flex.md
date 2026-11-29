@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:17:50+08:00
+verdict_note: 苏州市房地产监测V3 中 dialog-left(137)、290px(29) 命中，Flex空白修复属实。
+---
 # 新合同对话框中错误的 Flex 导致空白
 在苏州市房地产监测V3项目中，向 `.dialog-left` 添加 `flex: 1` 会在宽度为80%的对话框中产生空白。
 

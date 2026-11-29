@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:20:15+08:00
+verdict_note: 产品2.0 zs-table.vue-118同时有isBorderEnabled与zs-table-container--border，el-table--border(36)，边框样式修复属实。
+---
 # zs-table 边框样式修复
 产品2.0 中 zs-table 的 border 属性传递与全局样式冲突导致列竖线显示异常，已修复。
 ## 问题根因

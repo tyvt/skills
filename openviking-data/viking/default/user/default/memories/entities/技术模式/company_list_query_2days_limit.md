@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:47:20+08:00
+verdict_note: companyListQuery.js 实为 MAX_UPDATE_TIME_SPAN_YEARS=2、提示"2年/过去两年"，与"2天/TWO_DAYS_MS"描述不符
+---
 # 更新时间跨度限制为2天
 苏住房G 项目共用工具 `companyListQuery.js` 将更新时间筛选跨度从 2 年改为 2 天。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

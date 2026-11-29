@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:50:53+08:00
+verdict_note: 园区公共收益 facility/index.vue、facilityChange/index.vue 与 user.js 的 B端 complexId 提示逻辑命中全部关键标识，属实。
+---
 # 公共设施设备维护B端区域缺失修复
 园区公共收益项目B端物业管理区域选择框隐藏后complexId未绑定当前项目，导致新增校验失败，已修复。
 

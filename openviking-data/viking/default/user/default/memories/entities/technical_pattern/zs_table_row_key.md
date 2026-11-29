@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:29:34+08:00
+verdict_note: 苏V3 DeliveryScopeSection.vue 实机含 getRowKey、row-key，多选列补 row-key 描述一致。
+---
 # zs-table多选列未设row-key致更新报错
 苏州市房地产监测V3 中 `DeliveryScopeSection` 内 `zs-table` 使用多选列未设 `row-key`，致数据更新报错。
 

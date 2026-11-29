@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:22:47+08:00
+verdict_note: 实机核对：引用文件 3/3 在 D-/repository 命中，关键实现令牌 4/10 于对应文件确认，描述与代码现状一致。
+---
 # 子表操作列固定宽裁切三按钮
 竣工验收等子表里非查询态「查看/编辑/删除」三个 mini 按钮，若给 zs-operate-column 绑定 width 会绕过组件内置按可见按钮文字估宽（约 182px），fixed 右列只露删除按钮一边。
 

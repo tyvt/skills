@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:41:50+08:00
+verdict_note: 园区物管2.0 归档 b050 命中 0.65、flex- 1 1 auto、280px、chartConstants，与趋势图弹性布局及横柱图高度修复描述一致。
+---
 # fundPanorama趋势图弹性布局修复
 园区物管2.0 的 fundPanorama 页中，趋势图与横柱状图重叠的高度布局修复。
 

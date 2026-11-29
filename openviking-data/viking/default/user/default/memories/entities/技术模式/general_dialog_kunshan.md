@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:50:31+08:00
+verdict_note: 太仓G MaintainResultDialog.vue 含 ownerCalculationChart/确认并推送APP/参与权数占比(137/198/287行)，与昆山对齐在位。
+---
 # 总体投票完成弹窗与昆山的对齐
 弹窗“总体投票完成维护”与昆山统一版本的字段逻辑保持一致。
 

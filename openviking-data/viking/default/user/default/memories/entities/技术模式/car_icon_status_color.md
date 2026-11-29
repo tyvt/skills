@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:30:07+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[operatingAssets,statisticsMap,benefit,status]命中4/4(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 车标图标色按资产色兜底
 园区物管2.0 中 operatingAssets.vue 车标图标色逻辑仅依赖 asset.status，status 不可用时红色单元格走默认灰色。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:20:55+08:00
+verdict_note: callPhone/jweixin/fddydetail 仅见记忆归档，当前代码未找到拨号 SDK+tel 降级实现，无法证明有效。
+---
 # 苏服办微信拨号降级方案
 苏住房C 在苏服办生态拨号需「SDK 优先 + tel: 协议降级」双通道，否则微信内必失败。
 ## 问题根因

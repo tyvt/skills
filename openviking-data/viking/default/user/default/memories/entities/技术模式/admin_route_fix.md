@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:31:32+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[sessionStorage,E2E_BASE_URL,companyAdmin,routers]命中4/4(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 企业管理菜单路由 path 拼接修复
 苏州市房地产监测V3 中菜单详情 path 被拼成 `companyAdmin:/tableid` 导致新增跳转匹配失败，规范路由注册与跳转解析。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:16:08+08:00
+verdict_note: 苏住房V3中detail-from-container(455处)、AgencyBasicInfoForm(12)、gap-24px(13)均存在，Headline间距双规则修复所涉组件/类与现状一致。
+---
 # V3 详情页 Headline 区块间距全局修复
 苏州市房地产监测V3 修复详情页 Headline 区块间距叠加问题，E2E 用例通过。
 

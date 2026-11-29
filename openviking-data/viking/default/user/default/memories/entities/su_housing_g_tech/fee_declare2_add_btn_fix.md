@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:49:16+08:00
+verdict_note: 苏住房G feeDeclare2 目录含“一键申报/批量导入申报”，但无 addButton、无 property-feeDeclare2-add，所述补回新增按钮修复未落地。
+---
 # 物业费简易申报新增按钮缺失修复
 苏住房G 项目物业费简易申报（feeDeclare2）列表页因自定义 operationButtons 未包含 mixin 默认新增按钮，导致「新增」按钮不显示，已修复。
 

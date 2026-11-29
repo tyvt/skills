@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:33:28+08:00
+verdict_note: 苏住房C含openHousePicker，ZsPicker含defineExpose/show；openHousePicker位于propose-new/create.vue(或改名)
+---
 # 电子业主卡切换按钮无响应修复
 苏住房C小程序「我的-电子业主卡」页面切换按钮无响应问题已修复，涉及ownerCard/index.vue与ZsPicker组件。
 ## 问题根因

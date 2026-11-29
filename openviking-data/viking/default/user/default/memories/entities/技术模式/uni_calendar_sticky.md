@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:48:04+08:00
+verdict_note: uni-calendar--fixed 与 content-mobile 双类 -deep 覆盖，ZsDatePicker.vue/repair/FilterPopup.vue 存在；node_modules 类为库内置符合描述。
+---
 # uni-app 日历吸顶双类同改
 业主端 H5 报事报修列表日期筛选面板吸顶后残留灰边，需同时修改定位与外观两处 uni-ui 类。
 ## 现象

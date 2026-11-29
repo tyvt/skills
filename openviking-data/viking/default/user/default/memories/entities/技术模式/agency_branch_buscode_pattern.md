@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:29:26+08:00
+verdict_note: 实机核对：引用文件 8/8 在 D-/repository 命中，关键实现令牌 20/24 于对应文件确认，描述与代码现状一致。
+---
 # 经纪分支备案fzjgba变更fzjgbg不取菜单
 苏州市房地产监测V3 中经纪分支备案详情用 `fzjgba`、变更详情用 `fzjgbg`，且不从菜单 `meta.busCode` 读取避免编码错误。
 

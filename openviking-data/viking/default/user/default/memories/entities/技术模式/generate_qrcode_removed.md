@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:56:06+08:00
+verdict_note: generateQrCode/showQrCode均已不在代码中，删除扫码上传UI属实。
+---
 # 移除 generateQrCode 接口和扫码上传 UI
 `AnnexUpload/index.vue` 移除了扫码上传弹窗和 `showQrCode()` 方法，并删除了 `/file/appendixConfig/generateQrCode` 的 mock。
 
@@ -26,7 +31,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：bee3c0ee-1c52-49fd-aba5-14405edf6707
-
 
 <!-- MEMORY_FIELDS
 {

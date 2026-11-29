@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:13:34+08:00
+verdict_note: 产品2.0/园区物管2.0业务代码中 defineAsyncComponent 仅见于 public/assets/js/vue.js 库文件(3处)，业务.vue 0使用；记忆声称全局替换20文件为 defineAsyncComponent 无法证实。
+---
 # Vue 组件内动态导入改用 defineAsyncComponent
 产品2.0前端将组件内的 `() => import(...)` 全局替换为 `defineAsyncComponent`，但路由与权限中的懒加载保持原样。
 

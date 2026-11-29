@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:15:26+08:00
+verdict_note: 苏住房G flood/rescue/detail.vue 实见 splitAttach(log.attachUrl) 与 已完结/处理中/救援处置中 状态映射，救援工单显示修复属实。
+---
 # ZenTao Bug 6967
 ZenTao defect 6967 "rescue work-order display issue" was closed on 2026-11-25 after status-text/detail-image fixes, build, real-device confirmation, push, ZenTao write-back, and cleanup.
 

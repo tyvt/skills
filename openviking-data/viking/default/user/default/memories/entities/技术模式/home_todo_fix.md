@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:29:43+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[showDevelopingToast,pages_facility,handlePending,loadHomeData,homeLoading]命中12/13(92%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 首页工作待办两个问题修复
 物业手持B端首页「工作待办」切换小区数字不变与点击报事/报修提示建设中的修复方案。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:45:24+08:00
+verdict_note: tencentDistrictBoundary.js 命中 apis.map.qq.com/ws/district 与 getchildren，腾讯行政区划API对应属实。
+---
 # 数据可视化页地图对应腾讯API
 无锡市区G项目zhi2-web-admin的mapOverview数据可视化页，底图使用ECharts行政区划GeoJSON，轮廓数据来自腾讯位置服务WebService行政区划API。
 
@@ -18,7 +23,6 @@
 - 所属项目：无锡市区G
 - 验证证据：extracted source=cursor project=无锡市区G
 - 来源会话：cddb6eee-4c9a-4c3f-9de6-1a21655f7967
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:42:21+08:00
+verdict_note: zhi2-web-admin 中 localOrganizationFlow 文件存在、busCode 命中文档，本地/非本地解析逻辑属实（commit hash 属 git 元数据非代码文件）。
+---
 # ToB 企业变更 busCode 本地/非本地解析修复
 苏住房G 中 ToB 企业变更 `busCode` 已按本地/非本地正确解析并推送，当前工作区干净无需再提交。
 

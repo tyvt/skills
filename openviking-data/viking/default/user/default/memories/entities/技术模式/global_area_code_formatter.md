@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:23:04+08:00
+verdict_note: 代码实证：zhi2-web-admin 含 areaFormatter/communityFormatter、zs-table-column、mixins/area.js，与编码转中文方案一致。
+---
 # 街道/社区编码全局转中文
 列表与选择弹窗里街道/社区显示编码时，应在基础设施层统一处理而非逐页手写 formatter。
 

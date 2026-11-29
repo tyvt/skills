@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:48:02+08:00
+verdict_note: 苏住房C 实存 publishBanner 引入与 pages_transaction/stockHouse；分包图片相对路径误解析的 import 修复成立。
+---
 # Subpackage Image Relative Path Mis-resolved to Main Package
 In WeChat mini-program subpackage pages, writing relative image paths in templates mistakenly resolves them to the main package, causing load failures.
 
@@ -27,7 +32,6 @@ In WeChat mini-program subpackage pages, writing relative image paths in templat
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：ea94d6f1-423c-4f81-89fd-77047f891ebe
-
 
 <!-- MEMORY_FIELDS
 {

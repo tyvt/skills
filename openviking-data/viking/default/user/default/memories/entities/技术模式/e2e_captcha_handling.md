@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:45:23+08:00
+verdict_note: 产品2.0 内 res.js 与 tesseract 均无命中，纯环境建议无代码证据，无法核实。
+---
 # 测试环境验证码处理方案
 产品2.0自动化测试不推荐用 OCR 识别验证码，应在测试环境弱化或绕过验证码。
 

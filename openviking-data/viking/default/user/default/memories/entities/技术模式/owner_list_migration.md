@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:47:59+08:00
+verdict_note: 苏住房C pages_owner 编译产物中 usePaging 与 z-paging 各 46 处，列表分页迁移属实。
+---
 # 市民端列表页批量迁移usePaging+z-paging套路
 苏住房C的pages_owner下26个列表页混用两套分页实现，需统一为usePaging+z-paging固定套路。
 

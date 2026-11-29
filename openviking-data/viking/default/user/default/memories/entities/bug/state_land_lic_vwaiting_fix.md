@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: invalid
+last_checked: 2026-11-29T05:46:05+08:00
+verdict_note: stateLandLic/detail.vue 已改 v-loading（符合），但 projectEmbeddedCertificateDetail.js 全仓未找到，embedProject/detailCallback 无命中，第二修复点无法证实
 ---
 # 不动产权证书详情弹窗按钮无响应与项目名为空修复
 苏州市房地产监测V3 不动产权证书详情因废弃指令与预填时机导致弹窗按钮无响应及项目名为空，已修复。

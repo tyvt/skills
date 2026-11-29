@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:17:55+08:00
+verdict_note: V3 src/utils/appendix.js-517有checkRequiredAppendix(33)，fileThumbnailSite(32)，ImageGrid/FileList必传附件校验修复属实。
+---
 # 分支机构页面图片预览与必传附件校验修复
 苏州市房地产监测V3 中分支机构页面修复了图片预览失效与保存时未校验必传附件两个问题。
 

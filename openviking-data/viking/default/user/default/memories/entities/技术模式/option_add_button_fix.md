@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:53:01+08:00
+verdict_note: 太仓G optionDecision/detail.vue 中 v-show、v-hasPermi、formMode、bizState 均命中，v-if 修复多余按钮与描述一致。
+---
 # 选项表决新增页底部多余按钮修复
 太仓G端选项表决详情页在新增模式下底部多出业务操作按钮，根因是 v-hasPermi 覆盖 v-show 隐藏效果，已改用 v-if 修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:54:37+08:00
+verdict_note: V3 e2e/register/company-register.spec.js 存在，Step4 工作流503失败的环境记录与涉及文件属实。
+---
 # 企业注册E2E Step4 503失败
 苏州市房地产监测V3 企业注册全流程E2E在Step4股东信息提交时因后端503工作流启动失败。
 
@@ -18,7 +23,6 @@
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

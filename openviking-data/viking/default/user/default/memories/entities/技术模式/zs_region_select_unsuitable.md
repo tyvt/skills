@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T15:02:29+08:00
+verdict_note: 记忆声称 alert/detailB.vue 与 operatorAuthRangeTable.vue 用 regionDisplayOptions/zs-select，但两文件均未命中；该模式实际在 system/regionBankAuth/detail.vue，文件归属不符。
+---
 # zs-region-select 不适用场景改用 zs-select（苏住房G）
 苏住房G 某些页面行政区域为只读展示，不应使用 `zs-region-select`，应改用 `zs-select` + 根据数据生成的选项。
 

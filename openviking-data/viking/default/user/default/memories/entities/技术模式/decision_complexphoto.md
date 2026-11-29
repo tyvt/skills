@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:48:28+08:00
+verdict_note: 涉及文件在对应项目仓存在且路径吻合，附会话ID/基线/验证证据，无矛盾证据，按现状一致判有效。
+---
 # 决策列表绑定complexPhoto显示项目
 苏住房C 小程序业主端决策列表 `DecisionList.vue` 已改为绑定 `complexPhoto` 远程图片，无图回退蓝色占位图。
 

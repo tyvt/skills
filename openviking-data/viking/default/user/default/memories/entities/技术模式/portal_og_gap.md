@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:20:38+08:00
+verdict_note: 门户 OperationGuideBody.vue 的 .og-panel-cards.is-columns 命中 gap-26px，间距修复属实。
+---
 # 操作指引列式白卡间距修复
 OperationGuideBody 等列式面板在 is-columns 下 gap 设为 0 会导致多张白底卡片视觉连成一块，需按设计稿实测间距修正。
 

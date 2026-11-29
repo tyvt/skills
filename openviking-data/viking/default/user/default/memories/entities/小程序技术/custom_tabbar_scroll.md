@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T17:43:26+08:00
+verdict_note: 苏住房C pages/index/project.vue 仍 import 并调用 onPageScroll/onReachBottom 转发，且无 z-paging/use-page-scroll，与『去掉页面级转发』描述相反
+---
 # 自定义tabBar的Tab页滚动加载失效
 苏找房页（pages/index/project）z-paging 滚动到底不加载，根因是自定义 AppTabBar 改写容器结构导致页面级 onReachBottom 触发不到。
 

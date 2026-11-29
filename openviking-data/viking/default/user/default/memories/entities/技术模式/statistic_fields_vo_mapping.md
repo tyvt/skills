@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:47:56+08:00
+verdict_note: complexSearch/detail.vue 与 pubAllotNotice/detail.vue 均无 totalHouseholds/collectionRate/queryOweFeeStatistic/oweHouseSum 字段，描述与现状不符
+---
 # 统计字段对齐后端 VO 字段（苏住房G）
 苏住房G 详情页统计字段已对齐后端 VO 字段名，覆盖物业费收缴相关统计。
 

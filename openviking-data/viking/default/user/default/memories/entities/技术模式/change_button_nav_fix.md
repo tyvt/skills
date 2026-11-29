@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:25:20+08:00
+verdict_note: companyRecord.js含resolveChangeId与findRouterByFilePath，navigateToChangeEdit存在(组件名为AgencyBasicInfoDetail略有出入)
+---
 # 「变更」按钮跳转编辑页修复
 苏州市房地产监测V3 修复变更按钮无法跳转编辑页的问题。
 

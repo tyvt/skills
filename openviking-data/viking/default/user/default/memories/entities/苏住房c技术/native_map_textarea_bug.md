@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:15:48+08:00
+verdict_note: 苏住房C addAlone.vue/ZsTextarea.vue 中 adjust-position(4)、ZsTextarea(36) 命中，原生组件层级修复属实。
+---
 # 加梯申请页地图遮挡textarea无法输入
 苏住房C市民端加梯申请页因原生map层级最高且v-show不销毁原生层，底部textarea点不进字。
 

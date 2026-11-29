@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T03:54:43+08:00
+verdict_note: 命中contentInfoChange/change-record-dialog/originalObj，变更记录弹窗接入属实。
+---
 # 淮安物管变更详情变更记录弹窗接入
 多个业务域变更详情页通过公共组件 change-record-dialog + 工具 contentInfoChange.js 增加「变更记录」按钮，展示 contentInfo 白名单内且有变化的字段前后值。
 
@@ -17,7 +21,6 @@
 - 会话 e54a78dd（2026-07-06，基线 3e560be）与 95b62123（2026-07-01，基线 22a1d9d）用户给出跨模块变更记录需求清单；实现组件并多页接入。
 - 范围：淮安物管一次性接入约 11+ 个变更详情页，合并分支 feature/company-change-record → develop/v2.6.1-huaian。
 - 涉及文件：change-record-dialog.vue、contentInfoChange.js、companyManagement/components/detail.vue、companyManagement/change/detail.vue 等；来源会话：e54a78dd-db5f-4130-8a53-38052902a30c, 95b62123-9914-4e98-aca3-4d7acff520aa；代码基线：22a1d9d。
-
 
 <!-- MEMORY_FIELDS
 {

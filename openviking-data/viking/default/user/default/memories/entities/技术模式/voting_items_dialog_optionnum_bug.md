@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:28:15+08:00
+verdict_note: 实机核对：引用文件 3/3 在 D-/repository 命中，关键实现令牌 10/17 于对应文件确认，描述与代码现状一致。
+---
 # 投票对话框中最大选项配置错误
 在 zhi2-web-admin (Huishan Fase 2G) 中，`VotingItemsDialog.vue` 在详情模式（`DetailTemplate` `contentInfo`）下仅配置了 `minOptionNum` 且错误标记为“选择项”，缺少 `mixOptionNum`，与编辑模式不一致。
 
@@ -22,7 +27,6 @@
 - 所属项目：惠山二期G
 - 验证证据：extracted source=cursor project=惠山二期G
 - 来源会话：5f4bd9ba-c920-4b33-ab4f-5d2525ca5150
-
 
 <!-- MEMORY_FIELDS
 {

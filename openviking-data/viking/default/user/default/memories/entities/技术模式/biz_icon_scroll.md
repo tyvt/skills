@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:04:41+08:00
+verdict_note: 门户 HomeBizSection.vue 与 portal-home-visual.spec.ts 命中 biz-icon-grid，与记忆一致。
+---
 # 门户首页业务图标网格滚动条压图标区
 门户首页 HomeBizSection 中 .biz-icon-grid 因 flex:0 0 auto 致滚动区仅包一行，滚动条横穿图标区，需外层占位并改 flex:1。
 

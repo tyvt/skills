@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:57:41+08:00
+verdict_note: 苏住房C publishHouse/index.vue 命中 tab-box/display flex、translateX(-50%)、justify-content space-around、tab-cell 等全部标识，Tab 栏布局修复属实。
+---
 # 发布房源 Tab 栏布局修复
 苏住房C `pages_transaction/publishHouse/index` 的 Tab 栏因缺少 flex 与下划线偏移导致布局异常，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:17:11+08:00
+verdict_note: 园区公共收益 publishLinkDialog.vue 命中 this.$router.resolve({path-'/solicitation',...}).href，修复属实。
+---
 # 维修方案征集详情对外发布链接显示错误修复
 园区公共收益项目维修方案征集详情对外发布链接显示成 https:sipps... 的根因与修复。
 

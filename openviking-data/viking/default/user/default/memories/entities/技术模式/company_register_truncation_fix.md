@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:28:42+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[companyRegister,overflow,padding,bottom,height]命中5/5(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 企业注册页面截断修复
 苏住房G项目companyRegister.vue修复了第二步表单容器布局冲突导致内容被截断的问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:49:56+08:00
+verdict_note: 产品2.0组件命中`@use './overviewEmpty.scss' as *;`，@import→@use迁移属实。
+---
 # 在 Sass 中将 @import 迁移到 @use
 在 Vue 组件中用 @use 替换 @import 可消除 Sass 的弃用警告。
 
@@ -15,7 +20,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：4f89ea4c-149b-4217-b962-c76fcfb5aaea
-
 
 <!-- MEMORY_FIELDS
 {

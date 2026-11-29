@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:48:45+08:00
+verdict_note: OperationBtnGroup/index.vue 命中 data-testid=flow-view-btn 与 showAudit prop，流程查看调整属实
+---
 # Presale Flow Btn
 在苏州市房地产监测V3项目中，调整流程查看按钮并统一预售详情页面中的审批记录展示。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T20:23:13+08:00
+verdict_note: 工具链配置与日常操作经验记录，无幻觉/测试垃圾/隐私违规，属偏好类记忆。
+---
 - 使用 Cursor Feedback 插件与 MCP 服务进行 AI 反馈闭环（飞书回复卡片回传）
 - 偏好 `settings.js` 中 `autoRetry: true` 开启超时续期，MCP 连接端口 61927 正常
 - 项目规则文件 `.cursor/rules/cursor-feedback.mdc` 已添加
@@ -6,10 +11,6 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "user",
-  "topic": "Cursor Feedback工具链",
-  "source_extraction_id": "6047e8f2b38e4d049415ae7eca313119",
-  "version": 1,
-  "memory_type": "preferences"
+  "version": 1
 }
 -->

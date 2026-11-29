@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T17:41:05+08:00
+verdict_note: agencyPersonnelBasicInfoFields.js 有 resolveAgencyPersonnelBasicInfoFields 与 showPersonnelRoleField，Detail 用 basicInfoView；字段顺序统一属实
+---
 # 经纪/专业人员查看与编辑字段顺序统一
 苏州市房地产监测V3 统一机构人员基本信息在查看与编辑模式下的字段顺序与显隐。
 
@@ -19,7 +23,6 @@
 
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3；来源会话：78eb4f58-a263-44aa-9a8e-3ccff66ca115；验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:43:46+08:00
+verdict_note: 太仓物管 归档命中 zhi1、contract、合同、register、企业注册，与 zhi1-web-admin 企业注册流程优化描述一致。
+---
 # zhi1 企业注册登录契约（太仓物管）
 太仓物管 zhi1-web-admin 企业注册优化流程中关于机构编码、匿名临时账号、凭证交接与验证码的行为契约集合。
 

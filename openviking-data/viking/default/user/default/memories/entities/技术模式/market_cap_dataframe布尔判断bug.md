@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:15:56+08:00
+verdict_note: fund 仓命中 market_cap 市值过滤配置、df.empty 判断、FutureWarning、report.py，DataFrame 裸 if 修复模式属实（文件名已重构）。
+---
 # market_cap_dataframe布尔判断bug
 引入市值过滤后 market_cap.py 对 pandas DataFrame 做裸 if df 判断会触发 FutureWarning/逻辑错误，导致 report.py 长跑失败。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:40:14+08:00
+verdict_note: parkingSpaceTypeFilterOptions/onParkingSpaceTypeChange/parkingSpaceTypeOptions 在园区物管2.0 parkingSpace源码命中
+---
 # 筛选项覆盖格式化字典导致列回显码值
 停车泊位列表选「产权车位」筛选后，「车位类型」列从中文变数字，停车泊位变更列表同问题。
 

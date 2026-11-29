@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:16:53+08:00
+verdict_note: menuRouteMap.js 仍为 '1_4_5'-'/pages/houseMap/houseMap?type=0'，pages_main=0，未迁新路径，与修复描述不符
+---
 # 菜单码跳转表menuRouteMap页面迁移漏改
 苏住房C小程序因houseMap迁入pages_main分包后，菜单码映射表menuRouteMap.js仍指向旧路径，导致点菜单报page not found。
 ## 问题现象

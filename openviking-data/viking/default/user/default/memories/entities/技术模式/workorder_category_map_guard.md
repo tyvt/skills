@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:17:13+08:00
+verdict_note: 产品2.0 workOrder/category 目录及 workOrderCategoryId/_categoryName 映射存在，category/list 解析约定与代码一致。
+---
 # 工单分类接口对象数据直接map致下拉空
 产品2.0(zhi2-web-admin)工单分类下拉因接口返回结构变化，原解析取到对象后 .map() 抛错被 catch 吞掉，导致 categoryOptions 为空。
 

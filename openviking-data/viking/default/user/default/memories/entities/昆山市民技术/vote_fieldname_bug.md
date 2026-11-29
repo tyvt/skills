@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:31:57+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[confirmElection,optionGroupList,pages_election,minOptionNum,mixOptionNum]命中13/13(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 表决页硬编码字段名不符致 undefined
 昆山市民表决页因写死字段名与接口返回不一致导致显示 undefined，已新增工具函数兼容多字段名。
 

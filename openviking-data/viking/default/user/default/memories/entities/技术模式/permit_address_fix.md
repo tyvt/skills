@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:45:34+08:00
+verdict_note: handleProjectChange 与 projectAddress 字段在多仓详情/表单中存在，与预售许可详情字段映射缺失致坐落为空的兼容修复场景一致。
+---
 # 预售许可详情字段映射缺失致坐落为空
 苏州市房地产监测V3 预售许可详情接口返回 `projectAddress` 但表单绑定 `form.address`，未映射致「项目坐落」为空，已兼容修复。
 

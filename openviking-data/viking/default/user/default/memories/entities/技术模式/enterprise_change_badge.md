@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:18:29+08:00
+verdict_note: 苏州市房地产监测V3 命中 changeObjectMixins、parseChangeObject、applyChangeObjectSnapshot、beforeForm，角标比对属实。
+---
 # 企业信息变更角标比对
 苏州市房地产监测V3 中新增企业信息变更列表与详情菜单（主管部门审批用），变更项角标比对已实现，lint 0 错误。
 

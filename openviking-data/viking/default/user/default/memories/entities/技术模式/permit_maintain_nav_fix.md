@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:44:38+08:00
+verdict_note: permitConstants.js 定义 buildPresalePlanPageNavigation(77行)，detail.vue 维护按钮已改用，修复在位。
+---
 # 预售许可申请页维护按钮跳转修复
 苏州市房地产监测V3 中预售许可申请详情页「维护」按钮改用 `buildPresalePlanPageNavigation`，解决隐藏菜单缺失时无法跳转的问题。
 

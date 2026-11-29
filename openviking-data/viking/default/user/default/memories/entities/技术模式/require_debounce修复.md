@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:44:57+08:00
+verdict_note: 苏州市房地产监测V3 src 目录已无 require('lodash/debounce')，仅迁移脚本 normalize-migrated-modules.mjs 内出现；改用全局 debounce 的修复成立。
+---
 # require_debounce修复
 苏州市房地产监测V3 迁移代码在 Vite ESM 环境中误用 CommonJS `require` 已修复。
 

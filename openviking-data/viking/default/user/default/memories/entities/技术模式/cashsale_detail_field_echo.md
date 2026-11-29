@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:32:40+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[mapProjectDisplayFields,patchEmptyDisplayFields,handleProjectChange,handlePermitSelect,CashsaleInfoPanel]命中17/17(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 预售转现售详情取数缺失总幢数户数致回显失败
 苏州市房地产监测V3 中 `/presale/permit/detail` 取数未返回总幢数/总户数等字段致表单回显缺失，已通过字段补全与统一映射修复。
 

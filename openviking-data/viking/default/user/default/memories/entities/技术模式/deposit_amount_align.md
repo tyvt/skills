@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T15:19:27+08:00
+verdict_note: 产品2.0命中 AccountDetailTable.vue、缴存金额列，金额右对齐修复属实。
+---
 # 缴存金额列对齐修复
 产品2.0 的 zhi2-web-admin 中缴存金额列因显式设置左对齐覆盖了默认右对齐，已改为右对齐。
 ## 问题原因
@@ -14,7 +18,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

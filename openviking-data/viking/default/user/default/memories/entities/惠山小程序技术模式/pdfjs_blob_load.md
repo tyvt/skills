@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:17:42+08:00
+verdict_note: 惠山小程序 pdfPreview.vue 以 ?raw 导入 pdf.worker.min.mjs 并设 GlobalWorkerOptions.workerSrc，属实
+---
 # pdfjs worker MIME错误改用Blob加载
 惠山小程序因 pdfjs-dist 构建为 .mjs 且服务器返回错误 MIME，改用 ?raw 导入源码包装 Blob 加载 worker。
 

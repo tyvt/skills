@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:47:06+08:00
+verdict_note: 产品2.0 zs-select-dialog.vue L196 buildingTableMode、L238 height=720px 命中；building/detail.vue、ScopeSelectDialog.vue 均存在。
+---
 # 楼盘表选择弹窗统一约定
 所有涉及楼盘表选择的弹窗（14处）Tab切换时高度跳动、内容撑破弹窗，需统一公共组件与弹窗属性固定尺寸。
 

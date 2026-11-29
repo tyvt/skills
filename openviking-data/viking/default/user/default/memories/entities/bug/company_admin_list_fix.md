@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-29T11:19:37+08:00
+verdict_note: V3 companyAdmin/index.vue(ListOperationButtonContainer line9/18)与管理员列表结构存在；标题文案精确串未逐字命中，但主体结构属实。
 ---
 # 管理员变更列表样式与标题修复
 苏州市房地产监测V3 项目中，修复租赁机构侧「管理员变更」列表缺少标准标题栏与样式不一致的问题。

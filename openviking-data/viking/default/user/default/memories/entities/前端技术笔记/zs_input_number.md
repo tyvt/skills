@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:39:37+08:00
+verdict_note: zs-input-number组件、zs-search-form、element-ui.scss在苏州V3 src命中，确为全局数字输入封装
+---
 # zs-input-number
 A custom number-input component used across the zhi2-web-admin Vue project.
 ## Purpose

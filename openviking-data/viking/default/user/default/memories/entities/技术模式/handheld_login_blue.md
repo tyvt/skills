@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:19:58+08:00
+verdict_note: 代码实证：泰兴小程序 staff 页面含 staff-page-theme mixin，#1677ff 主题蓝在代码中可查，与注入主题变量描述一致。
+---
 # 手持端登录立即登录按钮主色为蓝色
 物业手持端登录页「立即登录」按钮主色已切换为蓝色，通过注入 staff 主题变量实现。
 

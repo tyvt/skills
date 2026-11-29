@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-29T11:48:09+08:00
+verdict_note: 苏州市房地产监测V3/.../presale/contractMainInfo/components/chooseHouseDialog.vue-504 有 beginDialogAsyncLoad(this,'originListLoadSeq')，代码证实修复；原 suspect frontmatter 不改二态判定。
 ---
 # 预售选房弹窗已选房屋清空修复
 苏州市房地产监测V3 禅道 Bug #6337（lichandan 提交，截图 fileID 21960）：预售合同签订「新增合同」弹窗点左侧楼幢后已选房屋被清空，已修复闭环。

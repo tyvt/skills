@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T15:24:00+08:00
+verdict_note: 记忆称 fetchFinalCostDetail 改为真实接口 selectFinalFeeList 并移除 Mock；实机核对泰兴小程序 maintainProject.js-683 仍用 mockProjectList+getFinalCostDetailRows，selectFinalFeeList/mapFinalFeeVoToRow 仅存在于后端 Java，前端声明与现状不符。
+---
 # 维修项目决算费用明细接口对接
 泰兴小程序维修项目决算费用明细页原无接口，已新增 `selectFinalFeeList` 接口对接并移除 Mock。
 

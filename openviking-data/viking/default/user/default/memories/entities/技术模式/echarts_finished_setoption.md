@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:54:56+08:00
+verdict_note: 产品2.0 fundPanorama/chartRenderers.js L158 lastTrendUnitPos、L162 requestAnimationFrame、L189 缓存跳过、L226 replaceMerge-['graphic']、L394 finished 监听全命中，与记忆机制一致（逻辑由 index.vue 抽到工具文件）。
+---
 # ECharts finished 事件同步 setOption 告警防护
 园区物管2.0 Web 端 ECharts 在 finished 事件里同步 setOption 会报主流程告警，需用 rAF 推迟+位置缓存+replaceMerge 通用套路解决。
 

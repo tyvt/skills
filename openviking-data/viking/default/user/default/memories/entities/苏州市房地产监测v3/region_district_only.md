@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:51:47+08:00
+verdict_note: V3 formatters/index.js 含 formatAdministrativeRegion/fullRegionFormatter/formatListRegionCode 等全部标识，仅区级格式化属实。
+---
 # 行政区划格式化改为仅区级
 苏州市房地产监测V3 已将表单/详情与列表的行政区划统一为仅显示区级（如「吴江区」），不再显示三级路径。
 

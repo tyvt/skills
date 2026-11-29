@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:58:55+08:00
+verdict_note: 园区公共收益 mainFundUsePublicity/detail.vue 命中 publicityPeriodYear/parseInt/currentYear，与记忆一致。
+---
 # 公示年份字符串与数字严格相等致当前周期校验失效
 园区公共收益项目中 `mainFundUsePublicity/detail.vue` 的 `zs-date-picker` 配置 `value-format="yyyy"` 导致 `form.publicityPeriodYear` 为字符串，与数字 `currentYear` 严格相等比较恒为 false。
 

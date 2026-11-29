@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:47:14+08:00
+verdict_note: 惠山二期G 下无 zhi1-web-admin 目录，vite.config.js 无 devtools/openInEditor 配置，所述修复无法在代码证实。
+---
 # Vue DevTools 无法跳转源码修复
 惠山G 项目 zhi1-web-admin 中 Vue DevTools 无法跳转到组件源码，相关配置已修复并写入项目。
 

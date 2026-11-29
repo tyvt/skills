@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:46:36+08:00
+verdict_note: 实存 api/pricehouse/recordPriceHouse.js 的 /presale/priceBuilding/page 与 detail.vue 的 response.rows||... 防御；接口路径与空 rows 修复属实（代码落在监测V3）。
+---
 # 预售价格楼幢列表修复
 产品2.0 预售价格备案楼幢列表（`recordPriceMngSuzhou`）修复 API 路径与防御性处理问题。
 

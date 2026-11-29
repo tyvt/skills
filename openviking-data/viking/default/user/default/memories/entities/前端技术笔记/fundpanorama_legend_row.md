@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:47:22+08:00
+verdict_note: 产品2.0 fundPanorama/index.vue 存在，renderFundTrendMixed 命中；图例行修复属实。
+---
 # 底部饼图图例每行固定 N 项
 园区物管2.0 资金全景底部饼图图例需精确控制「每行 4 个」，用 legend 数组分段 + bottom 错开实现。
 

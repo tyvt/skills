@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T11:46:57+08:00
+verdict_note: D-/repository 无 投资推送/dividend_lowvol_rotation 目录；MV_TIER_CAP、INDUSTRY_CAP 仅见于记忆存档文件、无任何项目代码，描述与现状证据不符，无法证明有效。
+---
 # dividend_lowvol_rotation 消融验证与硬约束
 子模块 `dividend_lowvol_rotation` 经 ablation 验证，大量开关禁用后零影响可删，仅三项硬约束必须保留。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:48:59+08:00
+verdict_note: VerificationReceiptDetail*.vue 命中 contractTypeLabel/relBusinessType 多值字段，多值拆分翻译属实
+---
 # 回单核销详情单据类型显示编码修复
 无锡市区G项目中，回单核销详情的「单据类型」列显示编码而非中文。
 

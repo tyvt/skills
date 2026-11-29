@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:18:37+08:00
+verdict_note: 太仓一网通办H5 ZsPopup.vue 命中 decision-bg.png、OptionStepChoose.vue 命中 notice-content，样式修改属实。
+---
 # ZsPopup布局致字段错位及标题背景不符
 太仓一网通办H5 的 ZsPopup 因 flex 布局导致选项说明字段错位，且标题背景与 C 端决策页不符。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:19:50+08:00
+verdict_note: 门户 homeLayout.js 命中 normalizeStatsFromApi/MOCK_STATS，layoutVariant/homeDataMixin 齐备。
+---
 # 首页 fetchStats 竞态与 MOCK 回落语义
 门户首页 homeDataMixin.fetchStats 存在 layoutVariant 切换竞态，且空 stats 与 catch 回落 MOCK 语义不同。
 

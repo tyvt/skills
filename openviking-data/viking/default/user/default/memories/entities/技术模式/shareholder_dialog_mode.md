@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:33:30+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[ShareholderDialog,Step4Shareholders,companyManagement,shareholderTable,companyRegister]命中14/14(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 股东弹窗mode被详情混入覆盖视图失效
 苏州市房地产监测V3 中 ShareholderDialog.vue 的 prop mode 被 detailMixins 的 computed mode（源于路由 formMode）覆盖，父组件传入 view/edit 无效。
 

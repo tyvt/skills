@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:49:30+08:00
+verdict_note: 门户/zhi2-web-admin/tests/e2e/fixtures/public-portal-designs.ts-96 引用 scripts/portal-visual-reference.py，与设计稿 E2E 对齐描述一致。
+---
 # 门户公开页设计稿对齐 E2E 与分支约定
 zhi2-web-admin 公开门户（publicPortal）UI 与设计稿对齐时的回归测试与批量改动分支约定。
 

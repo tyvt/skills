@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:16:17+08:00
+verdict_note: 代码实证：泰兴小程序 pages_facility/record/add.vue 含 showStepFormPopup/stepFormImages/isEditStep，与恢复内嵌弹窗描述一致。
+---
 # 步骤表单抽离独立页致新开页及图片丢失
 commit `0a68e52` 将步骤表单弹窗抽离为独立页面，借 navigateTo 与存储回传，致新开页且巡检图片因生命周期脱节丢失，后恢复内嵌弹窗。
 ## 问题根因

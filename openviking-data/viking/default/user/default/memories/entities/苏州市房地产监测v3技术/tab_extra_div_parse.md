@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:33:54+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[PresalePlanFillForm,narrative,presale,permit]命中4/4(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # Tab 面板多余 div 致 zs-tabs 解析失败
 苏州市房地产监测V3 的 PresalePlanFillForm.vue 因 tab 面板多写 </div> 导致 <zs-tabs> 解析失败。
 

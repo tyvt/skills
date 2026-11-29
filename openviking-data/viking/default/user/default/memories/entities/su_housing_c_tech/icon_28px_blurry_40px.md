@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:18:39+08:00
+verdict_note: 苏住房C 中 icon_complex_11(2)、MenuCard(13) 命中，图标替换属实。
+---
 # 原图标28px于40px显示放大模糊
 阳光物业页面菜单图标原分辨率 28×28 在 40px 显示放大模糊。
 

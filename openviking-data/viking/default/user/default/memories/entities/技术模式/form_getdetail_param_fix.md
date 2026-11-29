@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:27:53+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[validateDetailRequiredParams,getDetailRequiredParams,getDetailParams,platformConfig,primaryKey]命中8/8(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # getDetail 必需参数校验修复
 苏州市房地产监测V3 修复 `[getDetail] 缺少接口必需参数，已跳过请求` 问题。
 

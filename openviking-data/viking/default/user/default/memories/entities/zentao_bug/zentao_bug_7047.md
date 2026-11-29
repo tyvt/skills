@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:48:45+08:00
+verdict_note: 惠山二期G ScopeSelectDialog.vue -23 zs-pagination、396-397 行 response.data?.rows/responseTotal 双回退，分页修复在位。
+---
 # 禅道缺陷 7047
 惠山二期G zhi2-web-admin-h5 业主账户开户详情「新增开户明细」页无分页缺陷，2026-11-27 已定因为既有提交修复、经前端验证门确认，并回写禅道 resolved/fixed 收口。
 
@@ -20,7 +25,6 @@
 - 事务回写（session → begin → UPDATE bug → INSERT action 含内嵌证据图 → 挂附件 → 复核 → commit → close）：`zt_bug` status=resolved、resolution=fixed、resolvedBy=tiany、resolvedDate 已落库、assignedTo=fuxiachao（创建人）；最新 action=tiany resolved；fileID=24779 已挂到 bug。
 - 无源码改动：子模块 git status 干净，修复由既有提交 b95646281 承载并部署，无需提交推送。
 - 清理：`zentao-7047` 过程产物目录已删（4 张截图 + comment 文件）、浏览器会话已关、`/tmp` 历史产物已不存在。
-
 
 <!-- MEMORY_FIELDS
 {

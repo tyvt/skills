@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:29:35+08:00
+verdict_note: 产品2.0 TagsView/index.vue的router-link仍保留custom属性，与"去掉custom恢复跳转"修复描述矛盾
+---
 # TagsView router-link 无法跳转修复
 TagsView 中 router-link 加了 custom 属性但未使用自定义导航插槽，Vue Router 4 下不会自动跳转，导致点击无反应、关闭图标不显示。
 ## 问题根因

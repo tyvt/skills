@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T20:23:13+08:00
+verdict_note: 所描述的 navbar-sidebar-accessibility.spec.js 与 waitForLeafPageReady 在 产品2.0/V3/门户 均未找到，关键代码不存在，无法证明有效。
+---
 - 菜单切换 E2E 测试偏好用 `locator.count()` 判断弹窗，替代 `isVisible({ timeout: 1000 })`，避免无弹窗场景下每次点击白等 1 秒
 - 偏好缩短关闭按钮相关等待时间，提升整体测试速度（原瓶颈：4 分钟仅点 20-30 个菜单）
 - 叶子菜单点击后偏好用「网络空闲 + 最短停留」(`waitForLeafPageReady`) 替代固定 `waitForTimeout(1000)`：先 `networkidle`（超时 2 秒，遇长轮询或 WebSocket 也继续），再补足最短停留 300ms
@@ -6,10 +11,6 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "user",
-  "topic": "Playwright E2E 测试效率优化",
-  "source_extraction_id": "636608558cbf489ab9e2d2bfcdb9b901",
-  "version": 1,
-  "memory_type": "preferences"
+  "version": 1
 }
 -->

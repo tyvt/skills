@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:51:43+08:00
+verdict_note: V3 含 uploadRequiredAppendix、test-appendix.png、clickSaveAndWaitForSubmit、checkRequiredAppendix，分支保存E2E修复属实。
+---
 # 分支保存E2E缺附件致前端拦截超时
 苏州市房地产监测V3 中 AgencyBranchDetail.handleSave 调用 checkRequiredAppendix 前端拦截未传必传要件致 waitForResponse 超时。
 

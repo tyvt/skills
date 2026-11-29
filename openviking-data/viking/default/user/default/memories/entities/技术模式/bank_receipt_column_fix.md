@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:15:44+08:00
+verdict_note: 园区公共收益 pubBankDetailDay/index.vue-82 show-summary=false、-377 doLayout、通知书号固定列均命中，静态列+doLayout 方案属实
+---
 # 银行回单表格列顺序错乱修复
 修复园区公共收益项目银行回单点击后右侧表格列顺序因动态宽度计算错乱的问题，并调整列配置。
 ## 修改说明

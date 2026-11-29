@@ -1,4 +1,8 @@
-
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:19:19+08:00
+verdict_note: 核对 苏住房C appAnalytics.js/httpInstance.js：仅 {noReject-true} 与 noReject 提前返回命中，silentPost/skipToken/skipAuth 均不存在，核心封装描述与现状不符。
+---
 # 埋点接口401不阻塞跳转
 苏住房C移动端埋点接口返回401时通过标记与拦截器排除避免阻塞页面跳转与清登录态。
 
@@ -24,7 +28,6 @@
 - 会话f8d2218a（2026-08-21，基线9832ba3）用户反馈「/appAnalytics/eventData/add 401异常不要影响后续逻辑」；最终appAnalytics.js统一silentPost，httpInstance.js让noReject提前返回、fail resolve(null)、新增skipToken；来源f8d2218a-2bef-4ce0-99ff-25ccbca24f30
 - 涉及文件：src/api/appAnalytics.js、src/api/httpInstance.js、src/api/index.js、src/pages/redirect/index.vue、src/utils/menuRouteMap.js、src/pages_tab/components/Home_Suzhufang.vue、src/utils/index.js、src/utils/app.js
 - 所属项目：苏住房C；基线：9832ba3
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:26:57+08:00
+verdict_note: 产品2.0 standardItemType 实机含 tableRenderKey 强制重挂载，与懒加载树删节点刷新方案一致。
+---
 # Element 懒加载树表删深层节点重挂载
 lazy+load 树表删三级子节点后仅调 getList() 不清 lazyTreeNodeMap 缓存，界面仍显示已删行，须 tableRenderKey++ 强制重挂载。
 

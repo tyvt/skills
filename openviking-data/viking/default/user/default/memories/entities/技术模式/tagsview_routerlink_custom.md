@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:55:43+08:00
+verdict_note: 声称去掉custom后恢复跳转；实机TagsView/index.vue的router-link仍带`custom`且无v-slot navigate，修复不在代码中。
+---
 # TagsView 标签无法跳转：router-link custom 未用插槽导航
 zhi2-web-admin 布局 TagsView 中 router-link 加 custom 后未接 v-slot navigate，导致点击无反应。
 

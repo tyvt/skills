@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:44:13+08:00
+verdict_note: 苏住房C src/components/ZsRadio/ZsRadio.vue 自研组件实存，guardApply 目录含 step1/2/3，换 ZsRadio 规避样式隔离与现状一致
+---
 # uni-data-checkbox样式隔离需换ZsRadio
 苏住房C市民端微信小程序中uni-data-checkbox因组件样式隔离，页面:deep无法改间距，须换自研ZsRadio。
 

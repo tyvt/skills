@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:49:18+08:00
+verdict_note: SuccessCard/ZsButton 命中 300rpx/width-inherit/btn-group，按钮组重叠修复属实
+---
 # ZsButton宽度继承致flex按钮组重叠
 苏住房C小程序中，SuccessCard按钮区flex+space-between与ZsButton内部width:inherit叠加，两个按钮各占100%宽度互相挤压，文字重叠变形。
 ## 根因

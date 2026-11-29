@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:21:09+08:00
+verdict_note: 苏住房G expenditureContract/detail.vue有fixedContractAmountType(4)、isFixedContractAmount(10)、property_contract_amountType(2)，金额类型修复属实。
+---
 # 支用合同金额类型默认值与判断条件双重不一致
 阳光物业支用合同新增时，合同金额类型下拉显示原始值0且切换后金额框不出现，根因是默认值硬编码与展示/校验比较口径不一致。
 

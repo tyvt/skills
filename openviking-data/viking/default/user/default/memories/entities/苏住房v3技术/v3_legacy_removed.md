@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:12:12+08:00
+verdict_note: V3 中 operation-btn-group(369)、zs-search-form(235) 大量在用，OperationContainer/SearchContainer/waiting 旧组件已无，符合移除描述
+---
 # V3 建湖G迁移遗留组件移除
 苏州市房地产监测V3 从建湖G迁移时带入的旧方案组件/指令已按 V3 惯例替换并删除。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:25:38+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[suzhufang,unlimited,suzhou]命中3/4(75%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 无限版管理端H5测试服务器
 苏住房前端（zhi2-web-admin）的管理端 H5 测试服务器，用户（Lead）用于查看线上效果的部署环境。
 

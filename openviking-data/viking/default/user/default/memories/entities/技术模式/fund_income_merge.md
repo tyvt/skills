@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:57:29+08:00
+verdict_note: 园区物管2.0 mapOverview/dataHelpers.js 命中 applyFundIncomeExpenditureTrendFromApi/getFundIncomeExpenditureTrend，与记忆一致。
+---
 # 资金收支接口合并单次请求适配
 
 根因：资金收支原分两个接口调用，现合并为 `getFundIncomeExpenditureTrend`。关键修复：`dataHelpers.js` 新增 `applyFundIncomeExpenditureTrendFromApi`，映射 `month` 为 X 轴、`incomeRecordAmount` 与 `expenditureRecordAmount` 为入账金额（万元）。

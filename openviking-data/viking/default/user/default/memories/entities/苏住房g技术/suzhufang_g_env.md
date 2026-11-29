@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:41:49+08:00
+verdict_note: 苏住房G utils/request.js-189 正是 config.headers['Authorization']='Bearer '+getToken()，端口/网关/验证码为环境事实且隐私以 ov_privacy 占位，描述一致
+---
 # 苏住房G 测试环境与登录
 苏住房G（zhi2-web-admin）前端由本机 nginx 8101 提供服务，浏览器实机验证需要先走带图形验证码的接口登录、再注入 token。
 
@@ -8,7 +13,7 @@
 - 8101 反代指向 dev 网关 `suzhou.dev.zhi.com`；测试库数据（如防汛大屏险情速报事件）在本地看不到，实机验证需临时把代理切到测试网关（备份→改→reload→验证→恢复）。
 
 ## 登录与鉴权
-- 测试登录用户 `zsbase`，密码存放在 `%TEMP%\e2e_pass.txt`，辅助脚本 `e2e-login-keys.cjs` 描述登录做法。
+- 测试登录用户 `{{ov_privacy:ambiguous}}`，密码存放在 `%TEMP%\e2e_pass.txt`，辅助脚本 `e2e-login-keys.cjs` 描述登录做法。
 - 8101 网关 `/v2.0/code` 返回 base64 验证码图片（在 `data`）与顶层 `uuid`，需 OCR；旧的 8080 网关直接返回验证码文本。
 - 8101 提交登录后会跳到测试网关自身的登录页 `https://180.101.184.99:8280/login`：账号与验证码已带过去但密码为空，需再填一次密码和本页验证码；网关登录接口为 `POST /api/v2.0/security/auth/userLogin`。
 - 登录相关 el-message 提示约 3 秒自动消失（4 秒后再查已查不到），应一次异步 eval 完成「填码→点登录→等约 1.5s→抓错误提示」。

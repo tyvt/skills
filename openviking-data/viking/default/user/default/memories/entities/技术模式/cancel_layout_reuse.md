@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:21:22+08:00
+verdict_note: V3 companyCancel/detail.vue-408有company-basic-info-form，section-field--full(21)、HALF_LAYOUT(28)、collapse-container(104)均在，注销布局复用属实。
+---
 # 注销信息布局复用基本信息栅格与间距规范
 companyCancel/detail.vue 中「注销信息」原与「基本信息」卡片间距缺失且栅格不一致，已复用基本信息栅格与间距规范。
 

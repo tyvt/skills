@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:50:12+08:00
+verdict_note: 门户 publicPortal/mock/notices.js 实机含 2026 日期，与 mock 日期统一到 2026 的描述一致。
+---
 - Portal/homepage display mock dates should be unified to the year 2026 (notices.js, rental.js, brokers.js, InformationPages.vue, PropertyDetailDialog.vue, etc.).
 - Pre-sale certificate expiry dates and regulatory template years remain unchanged.
 - On announcement API failure, fall back to `publicNotices`.
@@ -8,7 +13,6 @@
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
 - 来源会话：5a79e058-ab01-4651-a329-93cfa63f858d
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:23:11+08:00
+verdict_note: 实机核对：引用文件 3/3 在 D-/repository 命中，关键实现令牌 19/22 于对应文件确认，描述与代码现状一致。
+---
 # 提交与审批DTO主键字段差异及busCode来源（std-evaluation）
 提交接口用SubmitInfoDto.id、审批接口用ApprovalInfoDto.dataId，两者字段名不同且busCode/key仅在前端拼装，后端仓库无硬编码。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:11:30+08:00
+verdict_note: 核对 skills/dsh/orchestrator-gate：ctx.tools.guard、blockRootGrep、inject=["tools"]、selftest.mjs 均在，规则与部署描述属实。
+---
 # orchestrator-gate
 DSH Web gateway plugin (orchestrator gate) that intercepts tool calls before execution and forces heavy work through the orchestrator; code lives at D:\repository\skills\dsh\orchestrator-gate.
 

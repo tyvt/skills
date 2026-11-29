@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:49:36+08:00
+verdict_note: 门户 operationGuideBanners.js 命中 /assets/images/operationGuide，操作指引视觉回归配置描述属实。
+---
 # 门户操作指引页视觉回归独立 Playwright 配置
 操作指引多页按设计稿验收，使用独立 Playwright 配置、设计图 fixtures 与区域掩膜。
 ## 做法要点

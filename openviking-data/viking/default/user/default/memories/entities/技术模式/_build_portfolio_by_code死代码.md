@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:46:35+08:00
+verdict_note: 投资推送仓不在 D-/repository，config.py 缺失，_build_portfolio_by_code 死代码结论无法实机核对。
+---
 # _build_portfolio_by_code死代码
 投资推送项目回测 --portfolio 使用的分指数金额来自 config 静态表，config._build_portfolio_by_code() 为无调用链的死代码。
 

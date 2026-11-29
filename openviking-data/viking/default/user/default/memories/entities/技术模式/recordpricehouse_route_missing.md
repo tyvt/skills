@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:51:24+08:00
+verdict_note: 产品2.0 未找到 路由信息.json 及 recordPriceHouse 组件声明，缺失路由描述无法证实
+---
 # 路由 recordPriceHouse 没有对应的 Vue 组件
 在 路由信息.json（第 2761 和 2795 行）中声明的路由指向组件 salePlan/pricehouse/recordPriceHouse/index 和 detail，但 workspace 中不存在该目录，导致动态导入失败。
 
@@ -18,7 +23,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：ec4668d5-44ce-4441-ba60-8e9070976025
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:45:37+08:00
+verdict_note: table.js 命中 shouldDeferListForRegionTree，parentDeptId 命中业务页面，G端区域树平铺方案属实。
+---
 # G端区域树平铺与重置根节点
 园区公共收益项目 G 端 RegionTreeLayout 默认平铺，重置与切换模式均锚定根节点 parentDeptId，避免清空查全量。
 

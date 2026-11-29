@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:24:13+08:00
+verdict_note: 命中 zs-button、type="text"、rest.link，ElButton link 兼容改造属实。
+---
 # ElButton type="text" 弃用兼容
 Element Plus 3.0 将废弃 ElButton 的 type="text"，项目统一改为 link 按钮样式。
 

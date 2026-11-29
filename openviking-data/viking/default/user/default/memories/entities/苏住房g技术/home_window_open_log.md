@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:58:19+08:00
+verdict_note: 苏住房G CheckDataNav.vue 命中 progressPct、index-v2.vue 命中 msgUrl，与记忆描述的组件及日志残留位置一致。
+---
 # 附件window.open未校验URL且组件留日志
 首页附件跳转与消息链接缺少URL校验，且CheckDataNav残留console.log，需补校验并清日志。
 

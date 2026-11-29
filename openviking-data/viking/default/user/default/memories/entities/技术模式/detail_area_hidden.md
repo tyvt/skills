@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:47:57+08:00
+verdict_note: generalDecision/detail.vue 有 mainCardValue/DecisionRangeTableLite/决策明细(21/22/79行)，明细区域补回在位。
+---
 # 表决明细区域被条件遮挡
 太仓G 一般表决、业委会选举表决、选项表决的下方明细区域曾被 `mainCardValue == 0` 条件挡住，已在明细页补回决策明细区域。
 

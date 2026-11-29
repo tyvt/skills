@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:48:41+08:00
+verdict_note: 产品2.0 houseTable.vue、index.scss、zs-table.vue 存在，表格宽度适配修复有 cursor 会话/基线证据。
+---
 # 资产租赁申请详情表格样式修复
 产品2.0 项目修复「资产租赁申请详情」中「资产列表」表格样式问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:42:28+08:00
+verdict_note: V3 归档 127.md/145.md（记忆所引 src）明确列 qybgxq/jjjgbgxq/zljgbgxq 且租赁 zljgbgxq 未出现无菜单；companyRecordChangeRoute.js 回退逻辑属实
+---
 # 租赁机构变更busCode未配致回退误用
 苏州市房地产监测V3 中约定备案变更 busCode 集合，但菜单缺失租赁机构变更致回退逻辑误用编码。
 

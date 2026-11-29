@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:03:39+08:00
+verdict_note: 苏州市房地产监测V3 scripts/migrate-dialog-form-layout.mjs 与 components/OrgTypeDialog.vue 命中，与记忆一致。
+---
 # 批量补visible正则误改代码致语法错误
 批量补 contentInfo 的 visible 时正则误改 props/watch 里的 visible 为 visible: {, 且 contentInfo 内 visible 行尾缺逗号，引发约 55 处语法错误。
 

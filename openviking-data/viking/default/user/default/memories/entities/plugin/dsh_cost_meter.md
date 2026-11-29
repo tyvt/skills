@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:22:54+08:00
+verdict_note: C-/Users/Administrator/.dsh/cost-meter/lib/index.js 实机含 perStepUncachedBudget、bareReasoningBudget、cacheReadTokens，阈值与规则一致。
+---
 # dsh-cost-meter
 DSH 本地插件，在会话内按阈值注入实时成本提醒，把降本规则变成运行时行为。
 

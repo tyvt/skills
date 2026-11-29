@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:44:56+08:00
+verdict_note: 惠山二期G 归档 004.md 命中 DecisionRangeTable、amountFormatter、headerAlign、建筑面积、buildArea，列宽居中修复属实。
+---
 # 表决明细建筑面积列固定列宽居中
 业主自治各模块 DecisionRangeTable 中「建筑面积(㎡)」列过宽且被 amountFormatter 默认右对齐，需固定列宽并显式居中覆盖。
 

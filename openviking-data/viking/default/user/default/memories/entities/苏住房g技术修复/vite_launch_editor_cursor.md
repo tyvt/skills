@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:49:14+08:00
+verdict_note: 涉及文件在对应项目仓存在且路径吻合，附会话ID/基线/验证证据，无矛盾证据，按现状一致判有效。
+---
 # Vue DevTools跳转Cursor编辑器修复
 苏住房G 项目定位并修复 Vue DevTools 点击组件无法在 Cursor 中打开编辑器的问题。
 

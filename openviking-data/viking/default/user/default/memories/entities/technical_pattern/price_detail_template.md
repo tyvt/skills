@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:23:58+08:00
+verdict_note: 苏州V3 components/detail-template/ 组件真实存在，价格备案详情页复用 DetailTemplate 的工程结构无矛盾。
+---
 # Price filing detail pages all reuse DetailTemplate
 In Suzhou Real Estate Monitoring V3, the price filing module's 22 route detail pages map to only 4 components, all covered by reusing `DetailTemplate`.
 
@@ -15,7 +20,6 @@ In Suzhou Real Estate Monitoring V3, the price filing module's 22 route detail p
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：20e12931-e556-44aa-9ac8-050ec0af34f9
-
 
 <!-- MEMORY_FIELDS
 {

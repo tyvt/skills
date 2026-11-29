@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:20:11+08:00
+verdict_note: 代码实证：zs-select-dialog 公共组件与 building-table-mode 在真实代码存在，与改用公共弹窗消除双滚动条描述一致。
+---
 # 弹窗内表格双滚动条的根因与修复
 弹窗里表格出现外层弹窗滚、表格不滚的双滚动条，多半是自绘表格没走公共 zs-select-dialog，改用公共组件后高度自适应。
 

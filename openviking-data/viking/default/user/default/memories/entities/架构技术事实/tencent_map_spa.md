@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:41:47+08:00
+verdict_note: 园区物管2.0 实存 ZsTencentMap/mapLoader.js(map.qq.com)、tencentDistrictBoundary.js(ws/district)、VITE_APP_BASE_API；SPA 浏览器发起请求结论成立。
+---
 # 腾讯地图 SPA 请求发起方
 园区物管2.0 大屏/统计地图页用 ZsTencentMap 加载腾讯地图，所有网络请求均由用户浏览器发起。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

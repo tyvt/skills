@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:49:02+08:00
+verdict_note: 禅道回写规范为流程约定（resolved/fixed/trunk、六段式备注、zt_action 核对），与项目回写规则一致，未见矛盾。
+---
 # 禅道 Bug 闭环回写规范
 修完代码提交推送后须将禅道 bug/任务状态改掉并写备注，否则测试看到未解决且单子挂看板。
 

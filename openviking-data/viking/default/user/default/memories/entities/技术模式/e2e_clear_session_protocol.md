@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:28:54+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[CompanyBasicInfoDetail,canClearOnCurrentPage,clearBrowserSession,companyManagement,sessionStorage]命中19/19(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 清理 storage 前的 E2E 会话清理协议
 Playwright 跨端 clearBrowserSession 在 about:blank 访问 storage 时抛出 SecurityError；需要先进入真实 origin。
 
@@ -23,7 +28,6 @@ Playwright 跨端 clearBrowserSession 在 about:blank 访问 storage 时抛出 S
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：c24a0b77-252c-498f-8424-de964da60242
-
 
 <!-- MEMORY_FIELDS
 {

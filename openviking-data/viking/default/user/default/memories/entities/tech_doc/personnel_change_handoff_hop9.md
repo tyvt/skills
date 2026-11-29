@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:47:05+08:00
+verdict_note: PersonnelRecordChangeController.java 含 @RequiresPermissions("company-personnelRecordChange-query")，hop9 根因与代码一致；隐私以 ov_privacy 占位
+---
 # HANDOFF-CHAIN-zentao6891-personnel-change-ui-hop9
 Nine-section chain handoff document recording the hop9 diagnosis-only state of the Zentao 6891 personnel-change UI task in the 苏州市房地产监测V3 project, written 2026-11-24.
 
@@ -16,7 +21,7 @@ Nine-section chain handoff document recording the hop9 diagnosis-only state of t
 
 ## Next hop (hop10)
 - Scheduled as `schedule-0941aea1-8c66-4214-8969-8888226ea803`, delivered locally at 13:37:09 on 2026-11-24, same chain_id, hop=10, maxHops=10, prompt containing only four items.
-- Pending work: log in with the county account `6001039/ZS0001Aa!` to obtain a token carrying the query permission (captcha must be read with `read_image` from the upscaled image) → replay the detail request to reach ServiceImpl for hard evidence → branch handling → frontend verification gate / Zentao writeback → cleanup.
+- Pending work: log in with the county account `6001039/{{ov_privacy:ambiguous}}` to obtain a token carrying the query permission (captcha must be read with `read_image` from the upscaled image) → replay the detail request to reach ServiceImpl for hard evidence → branch handling → frontend verification gate / Zentao writeback → cleanup.
 
 <!-- MEMORY_FIELDS
 {

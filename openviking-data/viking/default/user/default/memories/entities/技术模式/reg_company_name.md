@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:21:59+08:00
+verdict_note: 园区公共收益 pubRegulatoryAgreement/detail.vue 命中 resolveRegCompanyName/changeRegOrgType/subdistrictFormatter。
+---
 # 公共收益协议共管单位名称显示编码修复
 园区公共收益项目中，公共收益协议详情选择共管单位后单位名称显示编码而非名称。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
-
 
 <!-- MEMORY_FIELDS
 {

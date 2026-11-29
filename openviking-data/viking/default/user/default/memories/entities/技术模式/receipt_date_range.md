@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:30:37+08:00
+verdict_note: 宜兴 pubBankReceiptApply/detail.vue 实机含 endDate，起止日期拼接描述一致。
+---
 # 回单详情起止日期需拼接endDate
 `pubBankReceiptApply/detail.vue`查看模式「起止日期」仅绑定`startDate`未拼`endDate`显示不全，须参考`bankReceiptApply/detail.vue`格式化为完整区间。
 

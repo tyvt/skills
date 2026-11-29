@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:47:03+08:00
+verdict_note: 淮安物管 zs-operate-column.vue 实存 .el-table__body-wrapper .zs-operate-column-cell 收窄选择器；表头白底误命中修复一致。
+---
 # zs-operate-column 表头白底误命中修复
 淮安物管 zs-operate-column 组件非 scoped 白底规则误命中表头 th 导致表头背景缺失的修复约定。
 

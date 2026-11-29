@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:48:40+08:00
+verdict_note: 太仓G/zhi1-web-admin/src/api/estate/ownerDecision.js 中 getVoteResult 与 ownerCalculationChart 并存，与业主表决详情空值覆盖根因描述一致。
+---
 # 业主表决详情面积权数未显示修复
 太仓G端业主表决详情页总权数、总户数、总面积显示为空，根因是 `getVoteResult` 空值覆盖了正确数据，已去除覆盖逻辑修复。
 

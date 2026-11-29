@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:18:54+08:00
+verdict_note: canonicalizeHomePath(8)、isHomeMenuRoute(6)、stripDuplicateHomeRoutes(2) 命中，homeRoute.js/RecursiveMenu.vue 在
+---
 # 侧栏首页路径归一与精确匹配
 苏住房G项目侧栏「首页」报错未授权及高亮错乱，需统一首页路径为 /index 且菜单仅精确匹配。
 

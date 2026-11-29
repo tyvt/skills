@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:17:54+08:00
+verdict_note: task.vue 有 'formData.dataType' watch 且带 isInitial/oldVal 判定，注释明示初次挂载不清空，与描述吻合
+---
 # 任务节点候选组回显清空修复
 产品2.0 流程配置 task.vue 中 formData.dataType 监听器在初次赋值时误删候选组，导致详情回显为空。
 

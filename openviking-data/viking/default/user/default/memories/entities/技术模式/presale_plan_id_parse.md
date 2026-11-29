@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:33:41+08:00
+verdict_note: permit/plan/detail.vue含extractPlanId，helpers含extractPlanIdFromSaveResponse
+---
 # 预售计划 ID 解析 Bug
 预售计划的视图因为没有从返回值 `presalePlanId` 中解析出 ID 而显示为空。
 

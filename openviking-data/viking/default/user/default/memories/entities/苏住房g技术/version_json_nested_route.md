@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:21:04+08:00
+verdict_note: 苏住房G 中 writeVersionJson(6)、version-check(6)、version.json(22) 命中，嵌套路由 version.json 修复属实。
+---
 # 嵌套路由致version.json错且dev未生效
 嵌套路由将 version.json 请求解析为错误路径，且 dev 热重启后 public 静态文件未生效。
 

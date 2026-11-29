@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:15:37+08:00
+verdict_note: 代码实证：泰兴小程序 src/staff/pages/complex-select/index.vue 含 getDeptNodeId/getRegionNodes/toPickerItems/deptCode，与描述一致。
+---
 # 小区搜索页行政区域筛选修复
 泰兴小程序小区搜索页行政区域/街道/社区三级筛选不显示问题已完成修复。
 

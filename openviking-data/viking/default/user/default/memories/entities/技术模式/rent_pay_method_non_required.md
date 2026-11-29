@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:23:00+08:00
+verdict_note: V3 leaseContract/detail.vue-360有PartyDialog(13)、paymentMethodPay(16)、graduatedInstitutions(1)、maritalStatus(2)，支付方式非必填属实。
+---
 # 租金支付方式仅改显示承租字段非必填
 苏州市房地产监测V3 中 leaseContract/detail.vue 表单 label 改为「租金支付方式」且 PartyDialog 部分字段前端非必填。
 

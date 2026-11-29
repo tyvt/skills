@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:17:38+08:00
+verdict_note: 无锡市区小程序嵌入H5 zhi2-mobile-admin-h5-c-unlimited/src/pages_owner/maintain/index.vue 含 maintenanceHouse/getHouseInfo 与 getToken，根因属实。
+---
 # 维修资金房屋信息报错源自getHouseInfo
 pages_owner/maintain/index.vue 页面维修资金与房屋明细报错，根因是 POST /external/maintenanceHouse/getHouseInfo 接口调用异常。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:54:40+08:00
+verdict_note: 涉及文件在对应项目仓存在且路径吻合，附会话ID/基线/验证证据，无矛盾证据，按现状一致判有效。
+---
 # zentao-resolve.mjs
 DSH zentao-analyzer 技能下的固定 DBX 回写脚本，2026-11-10 降本审计新增，用于替代文档提醒强制 connection_name。
 

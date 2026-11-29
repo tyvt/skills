@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:50:32+08:00
+verdict_note: 园区公共收益 zs-approval/index.vue、mixins/approval.js 含 flowViewer、bizState、getKey、busCode 前置判断，诊断结论与现状一致。
+---
 # zs-approval_flowViewer诊断
 园区公共收益项目中 `zs-approval` 组件 `flowViewer` 调用条件与特定角色未触发的诊断结论。
 

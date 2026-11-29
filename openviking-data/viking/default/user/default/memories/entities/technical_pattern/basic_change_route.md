@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:20:15+08:00
+verdict_note: 苏州V3 companyChangeManage/index.vue 命中 BASIC_CHANGE_TARGET_BY_ORGAN_TYPE/navigateToChangeDetail/jbxxbg。
+---
 # Basic Info Change Route By Organ Type
 In Suzhou Real Estate Monitoring V3, basic-info change (busCode `jbxxbg`) hardcoded a jump to dev-enterprise detail, causing agencies to land on the wrong page; fixed by routing on `organType`.
 

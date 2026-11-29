@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:45:47+08:00
+verdict_note: PresalePlanFillForm.vue 有 normalizeSaleMode/getDicts/consentDate/saleMode，permitConstants 有 LAND_MORTGAGE_STATE，动态加载在位。
+---
 # 预售表单中字典动态加载的修复
 在 苏州市房地产监测V3 项目中，PresalePlanFillForm 表单已修复以动态加载字典并调整日期字段和销售模式。
 
@@ -20,7 +25,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：44a56ca5-f11d-40ff-a9f2-cd4a229a1f75
-
 
 <!-- MEMORY_FIELDS
 {

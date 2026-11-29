@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:21:57+08:00
+verdict_note: 代码实证：苏州V3 含 AgencyEntryNetworkSections/AdminDetail、agencyBasicInfoContent、zs-textarea，改为 DetailTemplate 描述一致。
+---
 # 经纪机构经营范围查看态改用DetailTemplate
 苏州市房地产监测V3 中经纪/租赁机构详情页经营范围改为 DetailTemplate 纯文本展示，不再单独渲染 textarea 组件。
 

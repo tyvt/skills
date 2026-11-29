@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:50:47+08:00
+verdict_note: git 操作模式类记忆，git tag -f <tag> <commit> 强制同步后再 pull --tags 的命令语义正确，无矛盾证据。
+---
 # Git标签冲突强制同步
 本地标签与远程提交不一致导致 git pull --tags 报 would clobber existing tag 时，强制同步本地标签后再拉取。
 

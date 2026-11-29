@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:18:26+08:00
+verdict_note: 园区物管命中 HouseAssetDialog.vue 与 displayValueWithUnit，单位拼接于值后属实。
+---
 # HouseAssetDialog单位拼接于值后
 园区物管 HouseAssetDialog.vue 中单位需拼接于值后而非 label 后。
 

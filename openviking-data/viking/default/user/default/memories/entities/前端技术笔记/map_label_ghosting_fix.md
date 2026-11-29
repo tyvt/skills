@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:26:35+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[area_label_style,statisticsMap,ZsTencentMap,doMapPolygon,MultiLabel]命中13/13(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 地图行政区文字重影修复
 园区物管2.0 修复统计地图中苏州市等行政区文字重影问题。
 

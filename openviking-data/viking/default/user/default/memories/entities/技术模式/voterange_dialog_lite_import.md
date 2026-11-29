@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:23:30+08:00
+verdict_note: 代码实证：VoteRangeDialogLite.vue/CandidateConfigTable/optionDecision 在真实代码可查，与修正 import 路径描述一致。
+---
 # VoteRangeDialogLite 引用错误路径的 CandidateConfigTable
 太仓G端 `VoteRangeDialogLite.vue` 误引用同目录下不存在的 `./CandidateConfigTable`，实际组件位于 `optionDecision` 模块，导致构建报错。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:54:44+08:00
+verdict_note: 记忆称加梯申请页已改系统默认导航栏、删除 goBack/onBackPress/statusBarHeight/ZsImage 返回按钮；实机核对苏住房C zhi2-mobile-shimin elevator/index.vue L5/79/134/175/179 上述代码全在，pages.json L1257 仍为 navigationStyle-custom，描述与现状矛盾。
+---
 # 加梯申请页系统导航栏修复
 苏住房C「加梯申请」页面已改为使用系统默认导航栏，左上角返回按钮可正常后退。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

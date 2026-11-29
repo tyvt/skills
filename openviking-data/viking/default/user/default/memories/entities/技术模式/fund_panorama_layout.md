@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:19:36+08:00
+verdict_note: fundPanorama/index.vue 为 flex-'0 0 auto'，min-height-400px/flex-1.5 已消失，符合布局收紧描述
+---
 # 账户统计布局收紧
 园区物管2.0 账户统计块布局调整，避免无效留白。
 

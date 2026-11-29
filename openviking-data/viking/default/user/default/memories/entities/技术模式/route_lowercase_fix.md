@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T13:30:14+08:00
+verdict_note: 产品2.0 main.js currentRoute=router.currentRoute.name.split('/')[0] 无 toLowerCase，permission.js 亦无小写规范化；与记忆描述不符。
+---
 # currentRoute 的小写规范化
 在 zhi2-web-admin (产品 2.0) 中，currentRoute 未被转换为小写，导致路由逻辑失败。
 ## 问题根因

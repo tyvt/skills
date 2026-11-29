@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:19:37+08:00
+verdict_note: 园区公共收益与产品2.0 property/complex/detail.vue 的 isDisabled 计算属性存在且新建/编辑返回 false，字段可输入属实。
+---
 # 开发企业物业管理区域字段可输入修复
 修复园区公共收益项目开发企业账户在新建/编辑物业管理区域时字段被禁用的问题。
 

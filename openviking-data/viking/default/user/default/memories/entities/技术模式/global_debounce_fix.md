@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:15:25+08:00
+verdict_note: 代码实证：fix-detail-chunk-load.mjs 脚本存在，getRouterPathByFilePath、listMixins/handleAdd、vite define 均可查，符合批量debounce修复描述。
+---
 # 全局 debounce 问题与详情页刷新修复
 苏州市房地产监测V3 项目批量修复 334 处 debounce 问题，并统一列表新增跳转逻辑，解决从列表点新增打开详情页面直接刷新。
 

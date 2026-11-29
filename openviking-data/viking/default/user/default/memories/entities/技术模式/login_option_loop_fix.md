@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:45:46+08:00
+verdict_note: 江阴H5/src/http/http.ts-25 存在 redirectingLogin 防重入标志，与 401 重定向改 /pages/login/index 并防重入的死循环修复描述一致。
+---
 # 中转页写死option致401死循环修复
 江阴H5 中转登录页 login.vue 写死失效的 TEST_LOGIN_OPTION，且 http.ts 将 401 重定向到中转页自身，形成无限循环。
 
@@ -15,7 +20,8 @@
 ## 验证与归属
 - 验证：构建 DONE Build complete；本地 nginx 站点「江阴智慧物业H5」(8102) reload 后实测 200，新 chunk 下发
 - 涉及文件：src/pages/login.vue、src/http/http.ts、src/utils/url.ts
-- Git：worktree D:epository\江阴H5-wt-login-fix，分支 fix/login-option-loop，提交 fed0fe5；--no-ff 合并 main（43dacd3）；推送 origin/main（00a1826..43dacd3）
+- Git：worktree D:
+epository\江阴H5-wt-login-fix，分支 fix/login-option-loop，提交 fed0fe5；--no-ff 合并 main（43dacd3）；推送 origin/main（00a1826..43dacd3）
 - 所属项目：江阴H5；来源会话：2026-11-05；代码基线：none
 
 <!-- MEMORY_FIELDS

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:24:26+08:00
+verdict_note: 实机核对：引用文件 4/4 在 D-/repository 命中，关键实现令牌 17/24 于对应文件确认，描述与代码现状一致。
+---
 # 预售流程查看按钮错位及冗余审批记录
 在苏州V3房地产监测系统的预售中，«流程查看»按钮错位且审批记录块冗余。
 
@@ -18,7 +23,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：3042833a-7ef3-4a0c-a806-d3d5885f5ff1
-
 
 <!-- MEMORY_FIELDS
 {

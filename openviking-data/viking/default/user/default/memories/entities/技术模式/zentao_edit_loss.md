@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:26:48+08:00
+verdict_note: 禅道f=edit表单渲染语义/DB精准UPDATE的操作经验，不涉及项目代码；与现行禅道回写规则一致，无矛盾代码证据，会话session-4208fc64有RCA归属。判有效。
+---
 # 禅道 biz 版 task edit 表单丢失式渲染
 禅道 biz 版 task 的 pri/deadline/status 不在 f=edit 表单里，用 edit 补字段会把它们冲成空/0/NULL。
 

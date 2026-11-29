@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:19:39+08:00
+verdict_note: 产品2.0命中 benefit/alert、返回顶部、统计卡片，告警折叠卡片实现属实。
+---
 # 告警详情：可折叠块与统计卡片
 实现告警详情页，带返回顶部、三个可展开块、五个统计卡片和详情表格。
 
@@ -22,7 +27,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：73c71c1b-5198-4b26-a346-52710620b322
-
 
 <!-- MEMORY_FIELDS
 {

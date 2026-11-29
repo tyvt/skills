@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:47:50+08:00
+verdict_note: 记忆描述的是未校验风险；index-v2.vue仍有msgUrl且无isSafeInternalPath，现状与诊断一致。
+---
 # 接口跳转地址未做站内白名单校验
 苏住房G 首页消息列表点击将后端返回的 row.msgUrl 直接作为路由 path，存在开放重定向风险。
 ## 问题根因

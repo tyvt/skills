@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:48:52+08:00
+verdict_note: 产品2.0/zhi2-web-admin/src/views/dataProperty/recordProcess/enums.js-14 存在 RECORD_ORG_COLUMN_LABEL，与三入口复用记录页按类型显示列名描述一致。
+---
 # 记录流程页被维保/巡检/年检三入口复用
 在产品2.0的zhi2-web-admin中，dataProperty/recordProcess下的components/index.vue是巡检、维保、年检三个入口共用的记录列表内核。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:02:15+08:00
+verdict_note: 关键字段 detailInfo.projectManager/managerPhone 全仓命中0，contracts.vue 仅在无关仓命中；描述与代码不符
+---
 # contracts.vue 合同详情字段绑定错误
 contracts.vue 通过 getLastContractDetail 获取合同详情，但模板错误地绑定了不存在的字段，导致信息缺失。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:51:38+08:00
+verdict_note: PresaleProgressDialog.vue附件查询已用this.$post(listAppendixSimplifiedByBusIdAndBusCode)，GET→POST方向属实，端点名与记忆略有差异。
+---
 # 预售楼幢附件查询 GET 改 POST 修复
 苏州市房地产监测V3 的 zhi2-web-admin 修复了预售楼幢操作按钮附件查询报 405 的问题。
 

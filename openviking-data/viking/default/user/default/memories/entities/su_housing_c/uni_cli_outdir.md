@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:47:09+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/package.json 实机同时含 'uni -p mp-weixin' 与 '--outDir'，符合 dev 去参、build 保留的结论。
+---
 # Uni CLI --outDir only valid for build
 `uni` CLI `--outDir` only works with `uni build`; dev raises Unknown option error.
 
@@ -15,7 +20,6 @@
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：3541fbbe-c057-47a6-9bce-5cea5500bd20
-
 
 <!-- MEMORY_FIELDS
 {

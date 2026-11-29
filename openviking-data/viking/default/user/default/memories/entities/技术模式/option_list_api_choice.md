@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:14:34+08:00
+verdict_note: 产品2.0 workOrder 目录含 workOrderCategoryId/_categoryName 映射及 /category/list 接口，选项接口选型约定与代码一致。
+---
 # 选项列表接口选型纠偏
 下拉/选项数据为空时，确认 list 接口存在后不要顺手换成 /page 或加本地状态过滤，应固定用 /list 拿全量选项并显式映射字段。
 

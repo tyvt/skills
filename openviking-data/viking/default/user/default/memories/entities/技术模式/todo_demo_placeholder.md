@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T11:22:23+08:00
+verdict_note: 苏住房G TodoPanel/StudyPanel现用HomeValueSkeleton+td__empty/sp__empty空态，DEMO_ROW=0、is-placeholder=0；记忆所述"用DEMO_ROW补满4行"与现状不符。
+---
 # 待办面板演示数据未区分占位
 苏住房G 首页V2待办面板在条数不足时用DEMO_ROW补满且无可区分样式，导致用户误读为真实业务数据。
 ## 问题根因

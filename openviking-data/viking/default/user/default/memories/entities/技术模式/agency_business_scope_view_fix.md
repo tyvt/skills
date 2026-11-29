@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:23:44+08:00
+verdict_note: AgencyEntryNetworkSections.vue含businessScope与zs-textarea查看态；omitBusinessScopeDetailItems辅助函数未检出(或改名)
+---
 # 企业入网认证经营范围查看态展示调整
 苏州市房地产监测V3 调整企业入网认证（`AgencyEntryNetworkSections.vue`）「经营范围」查看态展示。
 
@@ -14,7 +19,6 @@
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 涉及文件：`AgencyEntryNetworkSections.vue`、`agencyBasicInfoContent.js`
 - 所属项目：苏州市房地产监测V3；来源会话ID：615d361b-0113-4fce-8ba9-aa682f572ce3；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

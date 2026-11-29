@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:51:11+08:00
+verdict_note: 声称复制资源到pages_owner_extra分包并把subpackage改为pages_owner_extra；实机仅存在pages_owner分包（含ownerCard构建产物），无pages_owner_extra，修复不在代码中。
+---
 # 电子业主卡图标不显示分包限制修复
 苏住房C「我的→电子业主卡」页面图标不显示，根因为微信小程序分包不能引用其他分包静态资源，已通过将资源复制至当前分包修复。
 

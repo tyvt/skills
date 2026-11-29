@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T14:17:04+08:00
+verdict_note: 苏住房C security.js-15 getRepeatByIdTypeAndIdNumber、pages.json verification/FormLocal/FormNonLocal 路由存在；wechat/verify 调用链在 i淮安同源仓 security.js-74 佐证，模拟器不核身结论属实。
+---
 # 微信人脸核身后 wechat/verify 调用说明
 苏住房C(zhi2-mobile-shimin)认证流程中 wechat/verify 仅在微信人脸核身成功后才会被调用，模拟器无法完成核身故不会发请求。
 
@@ -19,7 +23,6 @@
 - 所属项目：苏住房C；来源会话：13ed1683-e44e-4216-95c3-4499d21022e8
 - 涉及文件：src/api/security.js、src/pages_my/verification/FormLocal.vue、src/pages_my/verification/FormNonLocal.vue
 - 代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

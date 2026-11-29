@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:11:46+08:00
+verdict_note: ZsButton.vue 仍用 -type="type" 与 .zs-button[type="primary"][plain]，无 is-disabled/zs-button--primary/--primary-color-disabled/hover-class，描述与现状不符
+---
 # ZsButton禁用态绿底全局修复
 苏住房C（zhi2-mobile-shimin）已完成全局排查与修复，按钮禁用态背景色不再回退为微信默认绿色（#07c160）。
 

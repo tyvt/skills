@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:19:49+08:00
+verdict_note: 园区物管2.0 Navbar.vue-46 .more-menu-item 且 -897 padding-10px 15px，下拉项居中修复属实。
+---
 # Navbar 下拉项不居中修复
 园区物管2.0 中 Navbar.vue 的 .more-menu-item 下拉项因 align-items: flex-start 与不对称内边距导致不居中。
 

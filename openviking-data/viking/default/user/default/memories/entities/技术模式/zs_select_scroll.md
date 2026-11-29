@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:27:01+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[tableTrCount,container,doLayout,pageSize,Element]命中7/8(88%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 选择弹窗 125% 缩放下末行滚不到
 zs-select-dialog（及 func 版）在浏览器缩放 125% 时 pageSize=10 的数据最后一条滚动不到，根因为 tableTrCount 写死与行高偏差。
 

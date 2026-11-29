@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:19:23+08:00
+verdict_note: 『小区周边』(1)、qq.map.key(2)、miniProgram.getEnv(3) 命中，project/info/index.vue 与 utils 在
+---
 # 小区信息页周边配套调试日志
 pages_owner/project/info/index.vue 的周边配套无数据时，已加 [小区周边]/[小区周边/QQMap] 日志帮助定位宿主、Key、坐标与接口链路问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:53:31+08:00
+verdict_note: 命中multiLineRowAlign/multiLineButtonMarginTop/-40px，按钮对齐修复属实。
+---
 # 多行搜索栏按钮对齐修复
 多行搜索栏因el-row对齐与margin导致两行时按钮不居中，新增对齐与margin控制属性修复。
 

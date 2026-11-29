@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:17:24+08:00
+verdict_note: 物业手持B端 cashier/result.vue payment-bar 由 v-if 控制隐藏、复用 popup-total/collect-popup-total，弹窗叠层修复结构属实。
+---
 # 收款明细弹窗未隐底栏遮罩透明致叠层
 物业手持B端收款明细弹窗因未隐藏 fixed 底栏且遮罩透明导致双底栏与穿透。
 

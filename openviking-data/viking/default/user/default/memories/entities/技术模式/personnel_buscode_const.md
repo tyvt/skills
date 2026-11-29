@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:33:08+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[resolvePersonnelAppendixBusCode,personnelRecordMenuConstants,AgencyPersonnelDetail,agencyPersonnelApply,listAppendixPackage]命中11/11(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一
+---
 # 经纪机构从业人员附件业务码固定为 jgcyryba
 经纪机构从业人员附件的 `busCode` 原依赖路由配置，易出错或缺失；已固定为常量 'jgcyryba'。
 ## 问题根因

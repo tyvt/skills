@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:13:59+08:00
+verdict_note: 门户命中 portal-auth-forward/portal-auth-back、UnifiedLogin、transition，路由级过渡动画描述属实。
+---
 # 门户路由级过渡动画
 门户在指定路径对之间启用切换过渡动画，由路由层打方向标记、App.vue 按标记切换 transition，其余路由不受影响。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:15:36+08:00
+verdict_note: skill agent-cost-hygiene/SKILL.md 及 commit bcab4712(47) 命中，vite build 卡死止损复盘属实。
+---
 # vite build 本机卡死引发成本溢出
 本机 vite-build 在 version.json 后卡死，配合缓冲管道与长轮询触发多次 compaction，导致等效成本激增至约 1.03M。
 

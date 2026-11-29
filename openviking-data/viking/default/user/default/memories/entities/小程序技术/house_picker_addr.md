@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:50:44+08:00
+verdict_note: portal-user.js 的 formatPortalHousePickerLabel/getPortalHousePickerLabels 用 address(729/730/734行)，中文取址在位。
+---
 # housePickerLabels 中文使用 address 字段
 formatPortalHousePickerLabel 生成的 housePickerLabels 中文直接使用房屋的 address 字段。
 

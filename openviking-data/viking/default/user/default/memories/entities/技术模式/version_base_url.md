@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:52:04+08:00
+verdict_note: 园区物管2.0 version-check.js 使用 import.meta.env.BASE_URL 相对路径，与子路径部署修复描述一致。
+---
 # 子路径版本检查BASE_URL相对路径
 园区物管2.0 在子路径部署下，前端版本检查必须改用 BASE_URL 相对路径而非绝对 /version.json。
 ## 问题背景

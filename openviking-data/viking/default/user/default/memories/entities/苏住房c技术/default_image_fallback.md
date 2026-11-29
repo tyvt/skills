@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:52:52+08:00
+verdict_note: pages.json 无 preloadRule，utils/index.js 无 PAGES_OWNER_SZF_FILES，默认图分包/预加载修复点无证据
+---
 # 苏住房C默认图回退双重失效
 苏住房C苏找房Tab房源卡片图片无法访问时ZsImage兜底图也不出图，根因为默认图分包未加载与未预加载叠加。
 

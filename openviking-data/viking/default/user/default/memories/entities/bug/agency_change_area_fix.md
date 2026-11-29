@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-29T04:57:10+08:00
+verdict_note: V3 companyBasicInfoShared.js 的 normalizeCompanyBasicForm 保留 provinceCityArea、createCompanyBasicFormDefaults 补默认值，companyRecordAgency/change/detail.vue 回填逻辑属实。
 ---
 # 机构变更行政区域字段保留修复
 苏州市房地产监测V3 项目修复机构变更保存时未保留原 `provinceCityArea`（行政区域）字段值的问题。

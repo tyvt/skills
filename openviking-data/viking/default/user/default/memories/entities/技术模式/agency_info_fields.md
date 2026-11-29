@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:42:07+08:00
+verdict_note: AgencyBasicInfoDetail.vue 命中『机构备案状态』，agencyApplyOverview.js 命中 shouldShowApplyConditionMet，字段调整属实。
+---
 # 经纪机构基本信息字段调整
 苏州市房地产监测V3 中经纪机构基本信息（查看态+编辑态）按设计图完成字段删减、重排与改名。
 

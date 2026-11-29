@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:20:04+08:00
+verdict_note: 门户 HomeBizSection.vue 与 step-grid、portal-home-visual.spec.ts 存在，菜单 padding 统一修复与代码一致。
+---
 # 首页板块菜单项分支padding漂移
 门户首页 HomeBizSection 组件因 step-grid 分支与默认分支菜单项 padding 不一致，导致跨板块菜单高度差约8px。
 

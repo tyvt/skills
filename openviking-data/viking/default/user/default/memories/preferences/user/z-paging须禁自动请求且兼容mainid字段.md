@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:45:27+08:00
+verdict_note: 无锡市区小程序嵌入H5 归档命中 z-paging、auto、mainId、maintenanceId、reload、complete，禁自动请求与字段兼容描述属实。
+---
 - `detail.vue` 中 `z-paging` 设 `:auto="false"`，在 `onLoad` 的 `nextTick` 后调用 `reload()`
 - `queryList` 缺失 `mainId` 时调用 `complete([])` 避免无效请求
 - `index.vue` 跳转取 `row.mainId || row.maintenanceId` 兼容接口字段差异
@@ -7,7 +12,6 @@
 ## 验证与归属
 - 所属项目：无锡市区小程序嵌入H5
 - 验证证据：extracted source=cursor project=无锡市区小程序嵌入H5
-
 
 <!-- MEMORY_FIELDS
 {

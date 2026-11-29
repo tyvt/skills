@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:16:58+08:00
+verdict_note: 代码实证：苏州市房地产监测V3 table.js 含 listTableRowAugment，staffManagement/detail.vue 含 personnelStatusOptions，biz_state 字典可查。
+---
 # 从业人员状态字典缺失修复
 苏州市房地产监测V3 中从业人员管理页业务状态原取 `personnel_business_status` 字典，后台未配置致 tag 空白、列表直显 0/1/2。
 

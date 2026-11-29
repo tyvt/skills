@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:16:31+08:00
+verdict_note: deleteSuccessCallback/VerificationReceiptDetailTable 仅见记忆归档，当前项目源码未找到对应组件与回调，无法证明有效。
+---
 # 回单核销删除单据后金额刷新修复
 苏住房G项目（含园区公共收益）公共收益回单核销删除单据后基本信息「本次核销金额」未同步，已修复并合入多分支。
 
@@ -23,7 +28,6 @@
 - 所属项目：苏住房G（公共收益模块）
 - 来源会话：dca7c647-3133-4108-a280-c82a7ee0abb4；11db51e0-6454-4757-a4be-35e87ddb74de；5bdbdabe-84ea-4974-b2f7-6db72c21377d
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

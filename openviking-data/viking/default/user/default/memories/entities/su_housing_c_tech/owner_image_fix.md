@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T04:15:24+08:00
+verdict_note: ownerCard/index.vue 的 nav-icon ZsImage 仍为 <ZsImage class="nav-icon" -src="item.icon" />，未含所述 subpackage="pages_owner"，现状与记忆不符。
+---
 # 电子业主卡图片加载失败修复
 苏住房C电子业主卡页因ZsImage按当前页面路由推断分包导致图片500错误，已通过指定subpackage修复。
 ## 问题根因

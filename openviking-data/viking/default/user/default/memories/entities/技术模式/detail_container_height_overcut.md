@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:16:41+08:00
+verdict_note: 核对 苏州市房地产监测V3 styles/index.scss：无 calc(100vh - 120px)（该写法在产品2.0/园区物管2.0），AGENTS.md 显示已改用 -has() 规则，硬编码高度描述与现状不符。
+---
 # 详情页容器高度多扣致底部留白与标题截断
 苏州市房地产监测V3 中 `src/styles/index.scss` 的 `.detail-container` 写死 `height: calc(100vh - 120px)`，比真实可用高度多扣 16px，导致底部 40px 灰白带且"变更信息"标题被截断。
 

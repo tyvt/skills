@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:18:05+08:00
+verdict_note: 苏住房G 命中 index-wrapper.vue、name 首页、noCache、affix-true，首页路由结构描述属实。
+---
 # 苏住房G 首页入口与页面结构
 苏住房G 项目 zhi2-web-admin 首页路由入口与版本分流结构的技术笔记。
 

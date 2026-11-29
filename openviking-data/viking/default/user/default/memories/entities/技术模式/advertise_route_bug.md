@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:43:13+08:00
+verdict_note: 产品2.0 report.html 命中 pubAdvertiseSpaceDetail 与 pubAdvertiseSpace/detail 两路由及 advertiseTable，跳转路由修复属实。
+---
 # 广告位查看跳转路由错误
 advertiseTable.vue 的 handleView 跳转路径误写，导致 getRouterPathByFilePath 误报无权限。
 ## 问题描述

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:58:06+08:00
+verdict_note: 苏州市房地产监测V3 suzhou2016/validation.js 命中 CHAPTER_REQUIRED，szForm.js/fieldAnchor 在册，与记忆一致。
+---
 # 合同未填项双通道定位
 苏州市房地产监测V3 中 2016 版合同保存时按「跟以前一样」实现未填项精确定位，采用前端校验 + 后端兜底双通道。
 

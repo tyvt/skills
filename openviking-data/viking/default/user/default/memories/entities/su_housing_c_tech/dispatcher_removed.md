@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:19:15+08:00
+verdict_note: 苏住房C 中 dispatcher 相关内容 0 命中(符合已删除)，sfbConfig(1)、SM3(6) 命中支持保留 gateway 链路；删除类负向断言无反证。
+---
 # 删除未使用的 dispatcher.js 网络层
 苏住房C(zhi2-mobile-shimin)删除了未接入的 `dispatcher.js`，仅保留 `gateway.js` 作为苏服办网关封装链路。
 

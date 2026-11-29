@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:22:27+08:00
+verdict_note: 园区公共收益仓库实机命中 subdistrictFormatter、createProjectTypeRules、resolveServerAssetUrl 等多个记忆要点，汇总有据。
+---
 # 园区公共收益技术模式汇总
 园区公共收益项目前端技术模式与修复点集合。
 

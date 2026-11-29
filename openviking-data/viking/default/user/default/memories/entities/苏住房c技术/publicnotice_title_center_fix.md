@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:43:49+08:00
+verdict_note: 苏住房C publicNotice/index.vue 仍是 padding-32rpx 0 0 32rpx 原始不对称内边距，全仓无128rpx，所述 flex+对称内边距+128rpx左侧区修复未落地，描述与现状不符。
+---
 # 双晒类别列表标题垂直居中修复
 苏住房C(zhi2-mobile-shimin)小程序中双晒公示页类别卡片标题垂直居中问题已修复。
 

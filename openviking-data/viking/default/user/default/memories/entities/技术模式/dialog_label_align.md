@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:21:15+08:00
+verdict_note: 苏州市房地产监测V3 中 label-position(41)、zs-form(2095)、formLayout(23)、el-form--label-top(13) 命中，弹窗标签右对齐属实。
+---
 # 弹窗表单标签右对齐且排除上下布局
 苏州市房地产监测V3 中弹窗表单标签统一右对齐，上下布局弹窗除外。
 

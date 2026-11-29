@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-29T14:58:43+08:00
+verdict_note: 榆林G guaranteeDepositAgreement/detail.vue 命中 propertyContactPhone/contactPhone，patterns/index.js 命中正则；suspect 仅为 gov 预标记，代码证据充分。
 ---
 # 房屋质量保证金协议-联系电话格式校验修复
 榆林G 项目 zhi2-web-admin 中房屋质量保证金协议新增页，开发企业和物业服务企业联系电话字段缺少手机号格式校验，已修复。

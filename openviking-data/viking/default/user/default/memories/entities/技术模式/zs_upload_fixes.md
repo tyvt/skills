@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:46:20+08:00
+verdict_note: 苏住房防汛C端/src/pages/project-check/rectify/index.vue-124 为 file.size <= 5 * 1024 * 1024，印证 5MB 边界用 <= 的修复，与描述一致。
+---
 # 上传组件四类边界缺陷修复
 zs-upload 需修正 5MB 边界、单对象回显、扩展名大小写、在途计数收敛四处异常路径问题。
 

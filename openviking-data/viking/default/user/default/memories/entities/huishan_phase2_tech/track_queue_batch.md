@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T18:50:50+08:00
+verdict_note: 惠山二期H5 src/utils/track 存在，analytics.js-4 配置 /appAnalytics/track/events/batch，埋点队列上报属实。
+---
 # C端埋点经src/utils/track队列批量上报
 惠山二期H5 的 C 端埋点通过 `src/utils/track` 队列防抖批量上报，避免频繁请求。
 
@@ -23,7 +27,6 @@
 - 验证证据：extracted source=cursor project=惠山二期H5
 - 验证证据：src=惠山二期H5/001.md
 - 来源会话ID：d17cb678-ebbf-4f71-be88-1e5cc9646c10；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:45:38+08:00
+verdict_note: 苏住房C 含 getDecisionRecordDetail、decisionPlayerName、zs-desensitize-flag-0、decisionOptionResponseAllList，详情补名与免脱敏属实。
+---
 # Decision Option Records Lack Player Name Needs Detail API
 In Su Housing C project, getMaintainResult returns decisionOptionResponseAllList without decisionPlayerName; name exists in detail interface.
 
@@ -28,7 +33,6 @@ In Su Housing C project, getMaintainResult returns decisionOptionResponseAllList
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：6e6436fe-112d-4645-b690-9d9bb72bae0c
-
 
 <!-- MEMORY_FIELDS
 {

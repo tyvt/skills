@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:16:34+08:00
+verdict_note: 无锡H5命中 webViewUrl.js、VITE_WEBVIEW_ALLOW_HOSTS、frame-ancestors，CSP拦截诊断与代码一致。
+---
 # 苏服办内嵌灵犀H5Vote CSP拦截缺陷
 苏服办轻应用WebView直接打开wxzj.wxwgzx.com/lxapptp/H5Vote失败，控制台net::ERR_BLOCKED_BY_RESPONSE。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:18:42+08:00
+verdict_note: 产品2.0 有 isBTerminalPractitioner/terminalUser.js，园区公共收益 RegionTreeLayout.vue 仍 terminalType!='B'，版本回归描述一致
+---
 # B/G 部门树回归
 
 在 2.6.1 中，逻辑为 `terminalType != 'B'`，在 B 端隐藏部门树。在 2.6.2 (task490) 中改为 `isGTerminalLike`/`isBTerminalPractitioner`，导致 B 端企业管理员仍然看到空的部门树 —— 回归。

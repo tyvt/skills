@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:49:42+08:00
+verdict_note: 产品2.0 归档命中 modelValue、attachmentDraw、OperationBtnGroup、Navbar，弹窗 v-model 统一改动描述属实。
+---
 # 产品2.0弹窗v-model与modelValue显隐统一
 产品2.0业务弹窗统一父组件写法，使用v-model替代v-model:visible。
 ## 解决方案

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:46:57+08:00
+verdict_note: refundDetailTable.vue 命中 currentMaintenanceObjectId 作为 prop 传递，非模态弹窗刷新逻辑属实
+---
 # Non-modal Dialog Keeps Stale Data When Switching Rows
 `zs-dialog` with `modal="false"` does not block the table; switching rows keeps `visible` true so `@open` never fires and `onOpen` reads the old ID.
 ## Root Cause

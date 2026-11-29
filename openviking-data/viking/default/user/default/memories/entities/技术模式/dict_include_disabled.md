@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:19:06+08:00
+verdict_note: 苏住房G dict.js 改用 /system/dictData/listByType/${dictType} 并传 isAll，与全量字典改造一致
+---
 # 全量字典接口改 listByType
 getDictsIncludeDisabled 由 /system/dictData/list 分页改为 /system/dictData/listByType/{type}?isAll=1，响应取值由 res.rows 变 res.data。
 

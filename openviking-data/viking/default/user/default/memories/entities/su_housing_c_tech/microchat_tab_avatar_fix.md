@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:00:54+08:00
+verdict_note: 苏住房C pages_my/robot/chitchat.vue 命中 message-nav/auto-robot 相关标记，message.vue 有 ZsImage/robot 元素，与记忆的头像与 Tab 修复一致。
+---
 # 微聊顶部Tab居中及机器人头像显示修复
 苏住房C(zhi2-mobile-shimin)消息/微聊页顶部Tab未居中且机器人头像不显示，已通过样式与标签修复。
 

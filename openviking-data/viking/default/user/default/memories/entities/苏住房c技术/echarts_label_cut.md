@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:14:46+08:00
+verdict_note: 苏住房C balancePublicity/index.vue 中 getChartRightPadding(2)、getChartAmountLabel(3) 命中，图表标签防裁切修复属实。
+---
 # 小程序柱状图数值标签右侧裁断
 苏住房C 小程序横向条形图金额标签被 canvas 裁断，根因为 grid.right 写死值不随最长标签动态留白。
 

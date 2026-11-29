@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:50:40+08:00
+verdict_note: V3 AgencyPersonnelDetail 无 photo-tip（已移除），ImageUpload/index.vue 保留 el-upload__tip 提示，符合记忆描述。
+---
 # 移除人员详情中的冗余照片提示
 在项目 zhi2-web-admin 中，移除了 AgencyPersonnelDetail.vue 中手动添加的照片提示段落。
 
@@ -21,7 +26,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：a49c2c35-e07c-4746-8286-a944b2d7a666
-
 
 <!-- MEMORY_FIELDS
 {

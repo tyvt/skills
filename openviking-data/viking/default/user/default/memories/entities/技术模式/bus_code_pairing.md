@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:09:58+08:00
+verdict_note: 苏州市房地产监测V3 e2e company-record-change.spec.js-58 DEVELOPER_CHANGE_APPENDIX_BUS_CODE='qybgxq'、companyRecord.js-186 resolveLicenseAppendixBusId、DeveloperBasicInfoDetail.vue displayAppendixBusCode，与记忆一致。
+---
 # Appendix Bus Code Pairing
 Attachment queries in `DeveloperBasicInfoDetail.vue` pair a busId with a busCode; a mismatched pair returns no attachment.
 

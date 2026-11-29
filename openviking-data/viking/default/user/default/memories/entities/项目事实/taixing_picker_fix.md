@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:49:11+08:00
+verdict_note: ZsBottomPopup.vue 命中 root-portal/teleport/z-index 10001，贴底组件属实
+---
 # 泰兴小程序 Picker 全局贴底修复
 泰兴小程序新建 `ZsBottomPopup` 组件统一 Picker 弹层贴底，构建通过。
 

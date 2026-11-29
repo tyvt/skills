@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:56:23+08:00
+verdict_note: 命中foundingDate/成立日期不能为空/editAndSubmit，必填校验属实。
+---
 # Step1成立日期必填校验
 苏州市房地产监测V3 注册流程 Step1CompanyInfo.vue 的 foundingDate 增加必填校验以阻断未填进入下一步。
 

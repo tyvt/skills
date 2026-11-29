@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:25:44+08:00
+verdict_note: tencentMapKey.js含fetchTencentMapKey/qq.map.key，mapLoader.js调用fetchTencentMapKey
+---
 # 腾讯地图 Key 禁止硬编码（园区物管2.0）
 园区物管2.0 后台所有腾讯地图 Key 统一经 /system/config/getByKey/qq.map.key 接口获取，禁止硬编码。
 

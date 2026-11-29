@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:18:02+08:00
+verdict_note: 记忆声称 ZsPopup 新增 showMask 属性并在多页用 -showMask=false，但苏住房C 业务代码 showMask 0 命中；核心属性不存在，无法证实。
+---
 # 决策与投票页 UI 修复
 苏住房C 项目 zhi2-mobile-shimin 完成投票决策相关页面的弹窗遮罩、选项样式与决策记录渲染修复。
 

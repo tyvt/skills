@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:33:05+08:00
+verdict_note: 苏V3 houseLimitConstants.js 实机含 resolveHouseSaleStatus，销售状态归一描述一致。
+---
 # 选房弹窗销售状态归一修复
 苏州市房地产监测V3 项目中，houseLimitConstants.js 与 HouseSelectDialog.vue 已按 Vue 审查完成销售状态（saleStatus）字段归一与展示对齐。
 

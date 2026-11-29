@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:20:24+08:00
+verdict_note: 文档类记忆：common-errors.md/delivery-2026-10-29 仅见记忆归档，当前代码库无对应文档，无法证明有效。
+---
 # 防汛交付双文档收口规范
 防汛模块联调踩坑用 common-errors.md 台账编号记坑，delivery 报告显式列未验证遗留项，两者职责不同。
 

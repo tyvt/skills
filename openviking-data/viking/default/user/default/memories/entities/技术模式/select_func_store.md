@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:27:49+08:00
+verdict_note: main.js含__VUE_APP_STORE__，mixins/table.js含tableConfig getter，与注入store修复一致
+---
 # 函数式挂载选择弹窗需注入上下文
 园区物管2.0 中通过 SelectDialog.open() 动态创建 zs-select-dialog-func 实例时，必须注入 parent/store/router，否则混入 table 的 tableConfig getter 崩溃。
 

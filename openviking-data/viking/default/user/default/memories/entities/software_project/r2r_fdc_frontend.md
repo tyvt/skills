@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:43:31+08:00
+verdict_note: 外部路径 c-/Users/Administrator/Downloads/fdc-web 已不存在，D-/repository 无该代码，技术栈无法实机核对。
+---
 # R2R/FDC Frontend
 Semi-Tech semiconductor R2R/FDC frontend is a Vue3.5+TS+Vite8beta web project located in fdc-web directory.
 
@@ -29,7 +34,6 @@ Semi-Tech semiconductor R2R/FDC frontend is a Vue3.5+TS+Vite8beta web project lo
 - 所属项目：fdc-web
 - 验证证据：extracted source=cursor project=fdc-web
 - 来源会话：9cd55d53-75e0-48d1-8f31-fb34c160a130
-
 
 <!-- MEMORY_FIELDS
 {

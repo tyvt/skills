@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:44:22+08:00
+verdict_note: loadEnv在苏州V3 vite.config.js命中，envDir配置/文档命中，Vite环境变量优先级属实
+---
 # Vite 环境变量加载优先级（代理修改不生效根因）
 苏州市房地产监测V3 本地 `npm run dev` 代理修改不生效的根因已定位为 Vite 环境变量优先级。
 

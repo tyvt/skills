@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:49:41+08:00
+verdict_note: 惠山二期H5 含 skip401、noReject 与 /appAnalytics/track/events/batch，埋点401不跳转修复属实。
+---
 # Analytics接口401不跳转登录态
 惠山二期H5中批量埋点接口返回401时不登出、不跳转，由flushTrack静默失败重入队列。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:56:01+08:00
+verdict_note: 实机核对：符号「presale-permit-real-api-」在 苏州市房地产监测V3 等真实代码命中(2处)，与记忆描述一致
+---
 # 踏勘表 busCode 变更
 苏州市房地产监测V3 中将踏勘表 busCode 变更为 'ysxkcs' 并完成相关常量与组件同步。
 

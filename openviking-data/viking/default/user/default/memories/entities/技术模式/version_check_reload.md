@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T18:18:51+08:00
+verdict_note: 产品2.0 autoRefresh.js/reloadWithOverlay/TagsView sessionStorage 在源码 0 命中，记忆所述落地（分支/提交/回写）无当前代码证据，无法证明有效
+---
 # 发版整页刷新非破坏性改造
 zhi2-web-admin 发版后整页 location.reload() 会清空页签，bug 6285 修复为保留自动刷新但加遮罩并存回页签。
 

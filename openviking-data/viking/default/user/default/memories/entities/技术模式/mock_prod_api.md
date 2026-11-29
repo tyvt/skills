@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:16:14+08:00
+verdict_note: 太仓一网通办H5 三个 .env 中 VITE_APP_API_BASE_URL=/tcwxjj/prod-api 命中，VITE_APP_MOCK 已移除，与记忆一致。
+---
 # 移除mock配置请求统一走prod-api真实接口
 太仓一网通办H5 移除多环境 mock 配置，请求统一走 prod-api 真实后端接口。
 

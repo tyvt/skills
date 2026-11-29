@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:45:51+08:00
+verdict_note: 园区公共收益含 ComplexPhotoUpload/index.vue、complexPhoto.js 与 empty.svg 过滤逻辑，组件迁移与占位图处理属实。
+---
 # ComplexPhotoUpload 多图上传组件
 园区公共收益项目从苏住房分支迁移的图片上传组件，用于物业管理区域的新增/编辑页。
 

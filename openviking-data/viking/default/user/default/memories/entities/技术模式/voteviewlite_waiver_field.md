@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:22:04+08:00
+verdict_note: VoteViewLite/VoteResultLite组件、waiver/waiverArea字段、ownerCalculationChart接口均在太仓G代码中存在，描述一致
+---
 # 选项表决 VoteViewLite 投票表只展示配置表决项，弃权在顶层 waiver 字段
 太仓G端选项表决详情「投票信息」中 VoteViewLite 表格仅展示配置的表决项，弃权统计位于接口顶层 waiver 字段而非表决项列表。
 

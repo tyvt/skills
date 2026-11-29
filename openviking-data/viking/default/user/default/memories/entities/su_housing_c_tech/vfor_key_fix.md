@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:30:43+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[packagingService,publicNotice,pages_guard,pages_main,richTextId]命中10/10(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 全局 v-for 缺失 key 排查补全
 苏住房C 对 `zhi2-mobile-shimin/src` 下全部 `.vue` 模板扫描，发现并修复 8 处缺少 `:key` 的 `v-for`。
 

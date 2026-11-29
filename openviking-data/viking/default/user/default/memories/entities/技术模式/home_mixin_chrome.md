@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:15:36+08:00
+verdict_note: 门户命中 hideLayoutChrome/syncHideLayoutChrome/homeDataMixin/portalLayout，与描述一致。
+---
 # 在 homeDataMixin 中重置标志导致顶部菜单重新出现
 homeDataMixin 在 created 中设置 hideLayoutChrome=true，并在 beforeDestroy 中将其恢复为 false，导致离开 home 时顶部水平菜单重新出现。
 

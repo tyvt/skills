@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:14:33+08:00
+verdict_note: 产品2.0 KnowledgePreviewDialog 中 KnowledgePreviewDialog(10)、knowledgeData(4)、handleQuote(13) 命中，对象prop null归一化修复属实。
+---
 # 对象 prop 传 null 不触发 default 致常驻弹窗崩溃
 常驻挂载的预览/详情弹窗组件，对象型 prop 显式传 null 会绕过 Vue 的 default 机制，渲染期读取属性崩溃。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:21:41+08:00
+verdict_note: 门户 UnifiedLogin.vue/menuList/经纪机构 命中，文案补全属实。
+---
 # 门户快速查询入口文案显示不全修复
 门户项目 UnifiedLogin.vue 中 menuList 文案过短导致快速查询入口显示不全，已按设计稿补全。
 

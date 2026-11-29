@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:32:34+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[easyinput__placeholder,pages_transaction,publishHouse,verification,pages_owner]命中13/14(93%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # addHouse 中的帮助图标在跳包时失败且占位符不一致
 在项目 Su Housing C 中，addHouse.vue 中的 '?' 图标在子包间导航时失败，且证书字段存在不一致的占位符。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:21:28+08:00
+verdict_note: 门户 publicPortal 下 RentalPages/PropertyPages/rentalContractFixture/buildingNumber 命中，mock 同源属实。
+---
 # 门户可售房屋 mock 须与详情/项目字段同源生成
 publicPortal 模块用 mock/properties.js 驱动可售列表与 PropertyDetailDialog 时，需保证坐落、幢号、楼层与 projectName/所选幢行同源生成，避免演示穿帮。
 

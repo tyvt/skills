@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:48:20+08:00
+verdict_note: 小程序 externalWebview/home.vue 无 appid 配置代码，与记忆“appid missing 属工具内AppID未配置、非页面代码问题”结论一致。
+---
 # 微信开发者工具 appid missing 排查
 微信开发者工具报 appid missing 多数情况是工具内小程序AppID未配置，而非页面代码问题。
 

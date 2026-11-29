@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:22:40+08:00
+verdict_note: 代码实证：苏州V3 leaseContract 目录含 SelectEntryDialog/leaseContractConstants/selectableEntryPage/LeaseContractAddAppendix，菜单拆分描述一致。
+---
 # 租赁合同录入与备案菜单拆分
 苏州市房地产监测V3 按接口文档将租赁合同备案前置菜单拆分为“录入”与“备案”两个独立菜单的前端实现要点。
 

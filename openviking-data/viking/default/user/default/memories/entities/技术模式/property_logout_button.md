@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:44:01+08:00
+verdict_note: 记忆项目归属为『repository』占位；userStore.logout 仅命中记忆归档，ctAuth/logout 命中 i淮安H5 与记忆 property.vue 不自洽，证据不足。
+---
 # property.vue 右上角退出登录
 property.vue 顶部头图右上角已加「退出登录」功能。
 

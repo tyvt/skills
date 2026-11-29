@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:14:38+08:00
+verdict_note: 门户命中 PortalTable、cell-sequence、pageSize、CSV，分页与导出序号分工属实。
+---
 # 门户 PortalTable 分页与导出序号分工
 PortalTable 的分页序号列与 CSV 导出序号采用不同计算方式，保证翻页连续且导出全表下标独立。
 

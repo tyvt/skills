@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:48:48+08:00
+verdict_note: 苏住房G index-v2.vue/home.js命中getTaskCount、loadTodoPanel，文件与接口均存在，未见矛盾。
+---
 # 关键数据区域切换不触发待办接口请求
 待办数据按用户维度独立于区域筛选，区域切换时不再请求待办接口。
 

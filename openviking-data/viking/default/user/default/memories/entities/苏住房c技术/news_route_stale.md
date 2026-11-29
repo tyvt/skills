@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:46:35+08:00
+verdict_note: 声称goNewsDetail改用PAGES.news.detail()、menuRouteMap改/pages_main/news；实机Home_Suzhufang.vue仍硬编码`/pages/news/detail?id=`，menuRouteMap 3_1_10/3_1_16仍为旧/pages路径，修复不在代码中。
+---
 # 新闻详情页迁pages_main后旧路径残留致page not found
 苏住房C小程序首页点「新闻资讯」报 navigateTo:fail page "pages/news/detail?id=..." is not found，因新闻详情页已迁 pages_main 分包但跳转仍用旧 /pages 路径。
 

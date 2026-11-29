@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:43:13+08:00
+verdict_note: 苏住房C(zhi2-mobile-shimin) 下无 src/api/gateway.js；httpInstance.js 无 sub_msg 兼容代码。所述 data==="null" 分支与行号无法在代码证实。
+---
 # 苏服办网关data:"null"误报网络错误
 苏住房C移动端走苏服办JPAAS网关的接口在后端返回data:"null"时，前端误报「网络错误」而掩盖真实业务错误。
 

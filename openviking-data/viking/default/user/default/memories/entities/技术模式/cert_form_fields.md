@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:53:07+08:00
+verdict_note: 命中certificateCode/sys_user_sex/idNumber，14字段表单与性别字典属实。
+---
 # 专业资格证书表单字段完善
 苏州市房地产监测V3 专业资格证书管理详情表单按设计稿调整为14字段3列栅格并新增性别等字段。
 

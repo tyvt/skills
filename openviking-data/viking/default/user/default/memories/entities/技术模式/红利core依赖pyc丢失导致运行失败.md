@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:17:45+08:00
+verdict_note: fund 命中 dividend_data.py(calibrate_dividend_ratio)并被 cn_broad_data.py 引用，红利数据层迁移属实。
+---
 # 红利core依赖pyc丢失导致运行失败
 投资推送项目中原先 core.py 依赖 __pycache__/core.cpython-310.pyc，该文件丢失后本地报告与推送无法跑通，已通过将红利数据层迁移到 dividend_data.py 解决。
 

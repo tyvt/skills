@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:47:33+08:00
+verdict_note: cashsaleConstants.js 有 buildPlanPageResult/extractPlanId/cashsalePlanId(227/231/233行)，查看按钮禁用修复在位。
+---
 # 现售方案查看按钮禁用修复
 苏州市房地产监测V3 修复现售方案维护后返回申请页查看按钮禁用问题。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

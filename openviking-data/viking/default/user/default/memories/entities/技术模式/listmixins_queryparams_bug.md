@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:26:09+08:00
+verdict_note: listMixins.js含cachedSearchParams/queryParams setter，refundDetailTable含queryParams
+---
 # listMixins queryParams 未定义致 TypeError 修复
 惠山G 项目 zhi1-web-admin 中 listMixins.js 的 created 钩子因 refundDetailTable.vue 未定义 queryParams 触发 `Cannot convert undefined` 报错，需补充定义。
 

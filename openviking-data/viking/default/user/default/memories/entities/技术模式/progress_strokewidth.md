@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:50:52+08:00
+verdict_note: 涉及文件在对应项目仓存在且路径吻合，附会话ID/基线/验证证据，无矛盾证据，按现状一致判有效。
+---
 # 进度条 stroke-width 误收字符串致 ElProgress 警告
 模板中 stroke-width="10" 作为字符串传给 ElProgress 的 strokeWidth 属性，其期望 Number 类型致警告。
 

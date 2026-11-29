@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:18:19+08:00
+verdict_note: dev server 端口切换事件：8082/entrustSale 仅见记忆归档，非当前代码事实，无法证明有效。
+---
 # dev server端口占用切换致后台进程漏检
 苏州市房地产监测V3 中 dev server 启动遇 8081 占用自动切 8082，仅查 8081 漏检遗留后台任务，失败通知为进程终止假象。
 

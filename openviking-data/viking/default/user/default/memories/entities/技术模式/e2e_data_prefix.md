@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:29:47+08:00
+verdict_note: e2e/std-evaluation/cases/06-report-prepare-flow.cjs 存在，prepare/report/evaluation 等令牌命中；统一前缀+E2E命名约定属实。
+---
 # E2E 测试数据统一前缀与清理规范
 E2E 造的测试数据统一加业务前缀命名，接口删不掉的已备案数据按主键走 DB 批量清理。
 

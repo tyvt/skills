@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T11:23:24+08:00
+verdict_note: 苏住房C SuccessCard.vue(zhi2-mobile-shimin/src/pages/components/)存在，flex-0 0 300与zs-button命中，成功页布局修复属实。
+---
 # 业主成功页布局紊乱修复
 苏住房C小程序 pages_owner/house/owner/success 页面布局紊乱（按钮文字重叠变形）已修复。
 
@@ -14,7 +18,6 @@
 - 验证证据：extracted source=cursor project=苏住房C
 - 涉及文件：SuccessCard.vue、success.vue、authentication/owner/success.vue
 - 所属项目：苏住房C（zhi2-mobile-shimin）；来源会话ID：500973f3-9d75-48cf-8744-7385f4f59190；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:47:21+08:00
+verdict_note: 苏州市房地产监测V3 companyOrgan.js 命中 /developer、/companyAdmin/index、/agency，机构类型解析描述属实。
+---
 # 经纪机构管理员列表入参 organType 修复
 苏州市房地产监测V3 项目中，经纪机构下的管理员管理列表接口误传 organType 为 agency，已修复为按路由与菜单正确推断。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

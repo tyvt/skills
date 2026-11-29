@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:18:56+08:00
+verdict_note: 代码实证：苏州V3 institutionRegister/detail.vue 含 schemeQueryParams/companySchemeList，api 含 pageCompanySchemes，e2e 可查。
+---
 # 机构入网审核详情服务方案不显示修复
 苏州市房地产监测V3 修复机构入网审核详情页服务方案「暂无数据」问题。
 

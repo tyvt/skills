@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:45:11+08:00
+verdict_note: 仅归档 bundle 提到 organ_type_all/relatedUnitRecord，仓库内无对应路由文档可核对，19处改动无法证明。
+---
 # 苏住房G路由文档精简
 苏住房G 前端路由文档已按全量路由 JSON 与本地静态路由核对并精简，未改动代码。
 

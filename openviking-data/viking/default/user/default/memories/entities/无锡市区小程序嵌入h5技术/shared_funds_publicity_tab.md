@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:55:26+08:00
+verdict_note: 命中publicity/PublicityTab/sharedFunds，公示页签注释隐藏属实。
+---
 # 共有资金公示表页签隐藏
 「公共收益」缺少「公示表」页签，根因是 sharedFunds/index.vue 的 tabs 配置在 2026-08-11 提交 0fa7b58 将 publicity 行注释隐藏，并非页面缺失。
 

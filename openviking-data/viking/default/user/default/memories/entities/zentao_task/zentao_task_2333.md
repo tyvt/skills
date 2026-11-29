@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:44:13+08:00
+verdict_note: worktree 路径 D-\repository\太仓物管后端-task2333 不存在（记忆自述2026-11-15即不存在），系任务过程状态死链，无法核对。
+---
 # 禅道任务 2333
 太仓物管后端相关的禅道任务，对应独立的后端 worktree 与数据库核对工作。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:16:41+08:00
+verdict_note: 园区物管2.0 fundPanorama/assetPanorama 视图目录存在，sidebar.opened 与 handleResize 在多组件使用，延时重绘写法与描述一致。
+---
 # 侧边栏开合 ECharts 延时重绘
 园区物管2.0 带侧边栏的大屏 ECharts 页面需在 watch sidebar.opened 后延时 chart.resize()，因为侧栏开合不触发 window.resize。
 

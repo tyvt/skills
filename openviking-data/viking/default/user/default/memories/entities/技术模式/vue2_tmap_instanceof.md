@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:44:05+08:00
+verdict_note: 园区物管2.0 ZsTencentMap/mapLoader.js 实存 if(window.TMap) resolve 单例加载，避免重复脚本替换致 instanceof 失败，与记忆一致。
+---
 # Vue2代理或重复加载致TMap.Map校验失败
 园区物管2.0 地图模块因 Vue2 响应式代理破坏 TMap.Map 原型链或重复加载脚本替换 window.TMap，致 instanceof 校验失败。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:17:19+08:00
+verdict_note: 命中 VITE_APP_PROXY_ADDRESS/contractGuard/MtplContractGuard，仓库仅前端、2.0接口独立后端属实。
+---
 # 园区公共收益仓库仅含前端与2.0接口对照
 园区公共收益仓库 d:\repository\园区公共收益 仅含 zhi2-web-admin 前端，contractGuard 等 2.0 接口需查独立 BE 或 V0 对照。
 

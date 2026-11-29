@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:21:01+08:00
+verdict_note: 产品2.0 element-ui.scss 命中 .single-choice .el-table .el-checkbox__inner，作用域收窄属实。
+---
 # 树+筛选+单选表组合弹窗样式约定
 园区物管2.0 的「左侧筛选多选 + 右侧表格单选」组合弹窗，single-choice 圆形样式须限定 .el-table 内避免污染左侧多选。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:26:50+08:00
+verdict_note: 实机核对：引用文件 4/4 在 D-/repository 命中，关键实现令牌 12/16 于对应文件确认，描述与代码现状一致。
+---
 # 苏住房G 月报统计单位列优化
 苏住房G 项目在物业管理信息月报统计详情页新增「单位」列。
 ## 主要改动
@@ -9,7 +14,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

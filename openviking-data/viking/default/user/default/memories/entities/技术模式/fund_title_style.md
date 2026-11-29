@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:51:06+08:00
+verdict_note: 园区物管2.0 fundPanorama/assetPanorama 命中 panorama-block__title 等全部标识，标题左对齐加蓝竖条样式与描述一致。
+---
 # 资金全景页标题左对齐加蓝色竖条
 园区物管2.0 资金全景页（fundPanorama）区块与图表标题统一改为左对齐并加蓝色竖条样式。
 

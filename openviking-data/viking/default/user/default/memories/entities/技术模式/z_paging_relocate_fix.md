@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:25:02+08:00
+verdict_note: 苏住房C scripts目录无restore-main-vendor-deps.mjs及relocate-z-paging/relocate-datetime-picker，声称新增的脚本不存在
+---
 # 主包z-paging依赖保留修复
 修复 main-v2.1 分支构建后微信开发者工具报 z-paging/uni-datetime-picker 文件找不到（ENOENT）及 __route__ is not defined 的问题。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

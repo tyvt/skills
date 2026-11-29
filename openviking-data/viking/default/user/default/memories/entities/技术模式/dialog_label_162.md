@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:20:03+08:00
+verdict_note: 门户中PortalDialogHost/PropertyDetailDialog/RentalDetailDialog均存在，162px在门户模块命中(InformationPages.vue-353)，对话框标签规范基本属实。
+---
 # 基础对话框字段标签宽度固定为162px且值左对齐
 在门户的基础信息对话框中，字段标签宽度固定为162px，值左对齐，保持首页对话框的规范。
 

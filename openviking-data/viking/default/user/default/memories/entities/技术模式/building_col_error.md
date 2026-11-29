@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:32:16+08:00
+verdict_note: 产品2.0 zs-table-column.vue 实机含 $attrs.type，字典列判断修复描述一致。
+---
 # 建筑弹窗因列错误不显示类型/位置
 接口返回的字段是 `position` 但 `buildingTable.vue` 使用了 `address`；在 `SelectDialog` 的渲染中，`zs-table-column.vue` 使用了 `scope.column.type`，与 `$attrs.type` 不一致，导致字典列失效。
 

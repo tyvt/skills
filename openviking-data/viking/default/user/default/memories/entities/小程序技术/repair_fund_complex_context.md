@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:47:01+08:00
+verdict_note: home.vue 命中 preparePortalNavigateContext，portal-h5-webview.js 命中 buildPortalH5FlatQuery，切换小区参数一致性属实。
+---
 # 切换小区后维修资金参数一致性
 wygl小程序切换小区后点击「维修资金」会带上与当前选中小区一致的参数。
 

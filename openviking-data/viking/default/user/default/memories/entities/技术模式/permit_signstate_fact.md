@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:23:23+08:00
+verdict_note: 苏州V3 命中 buildPermitBasicInfoView/signState/PermitInfoPanel/presaleArea，状态事实属实。
+---
 # 电子签状态移出基本信息区按钮依赖signState
 苏州市房地产监测V3 中预售许可证基本信息区移除「电子签状态」，但 `detail.vue` 仍用 `signState` 控制按钮。
 

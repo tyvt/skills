@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:45:00+08:00
+verdict_note: 所记交接文档 D-/plan/惠山二期G/HANDOFF-CHAIN-bug6950-...hop1-20261124-1729.md 实存，隐私以 ov_privacy 占位，属过程记录
+---
 # HANDOFF-CHAIN-bug6950-cancel-get-to-post-hop1
 记录惠山二期G 禅道 6950（资金拨付作废请求方式）hop1 状态的九段式链式交接文档，写于 2026-11-24。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:31:13+08:00
+verdict_note: 苏V3 ConsLicBuildTable.vue 实机含 submitDataKey，listName 冲突重命名字段属实。
+---
 # listName 在 props 和 data 中同时声明会生成 Vue 警告
 在 Suzhou Real Estate Monitoring V3 (zhi2-web-admin) 项目中，mixin `table.js` 在 `data()` 中定义了 `listName`，而诸如 `PlanLicRelatedBuildingTable.vue` 等组件将其声明为 prop，违反了 Vue 禁止同一属性共存的规则。
 
@@ -18,7 +23,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：55d7d7d9-e5d7-412b-9318-c88e962e77f3
-
 
 <!-- MEMORY_FIELDS
 {

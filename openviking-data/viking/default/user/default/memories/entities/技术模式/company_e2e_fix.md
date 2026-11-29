@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:48:08+08:00
+verdict_note: V3 company-record-change.spec.js 含 fetchOwnCompanyPendingInfo、getOwnCompany、qualificationRecordChangeList，E2E 修复属实。
+---
 # 企业信息变更E2E测试修复
 苏州市房地产监测V3 项目修改企业信息变更 E2E 测试脚本 company-record-change.spec.js，5/5 用例通过。
 

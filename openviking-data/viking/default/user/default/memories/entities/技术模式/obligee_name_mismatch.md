@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:47:20+08:00
+verdict_note: 太仓G 多个 DecisionRangeDialog.vue 使用 obligeeName，字段名不一致修复在位。
+---
 # 弹窗字段obligee误用致权利人拼接显示为空
 列表接口返回 obligeeName，但决策范围详情弹窗绑定 form.obligee 字段不一致，致「权利人拼接」显示为空。
 

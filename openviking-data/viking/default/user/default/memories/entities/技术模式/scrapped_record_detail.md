@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:44:30+08:00
+verdict_note: 产品2.0 归档 008.md 命中 scrappedRecord、excludeScrapped、FacilitySelectDialog、bizState，报废记录详情页实现描述属实。
+---
 # 报废记录详情页实现
 参考 procedure/detail.vue 在 scrappedRecord/detail.vue 实现报废记录详情页，并对接真实接口与字段。
 

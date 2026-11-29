@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:32:02+08:00
+verdict_note: 太仓G 实机含 proyprojectRange、show-button，备案组件按钮截断问题描述一致。
+---
 # 物业小区基本信息变更模块无楼幢范围新增接口，备案组件被 show-button=false 截断
 太仓G端物业小区基本信息变更模块缺少楼幢范围新增接口，备案组件因写死 show-button=false 导致关联楼栋链路被截断。
 

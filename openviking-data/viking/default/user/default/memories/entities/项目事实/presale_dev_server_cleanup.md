@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:49:35+08:00
+verdict_note: V3 配置与文档含 8081、8082、playwright.config，dev server 端口清理事实上下文属实。
+---
 # 预售许可管理后台服务清理
 苏州市房地产监测V3项目中更早遗留的dev server后台任务已终止，端口清理完毕。
 

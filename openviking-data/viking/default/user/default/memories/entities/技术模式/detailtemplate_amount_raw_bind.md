@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:47:43+08:00
+verdict_note: vote/detail.vue 等 type-'amount' 命中，amountFormatter 预格式化已清零，原始绑定规范属实
+---
 # DetailTemplate 金额字段原始绑定规范
 产品2.0 中 DetailTemplate 的 type:'amount' 展示项须直接绑定 form 原始数字字段，禁止 amountFormatter 预格式化。
 

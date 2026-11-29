@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:02:44+08:00
+verdict_note: 实机核对：符号「zhi2-web-admin/package.j」在 苏住房G 等真实代码命中(2处)，与记忆描述一致
+---
 # Vite5升Vite8硬阻塞与首屏优化
 迁移Vite 5.4.11→8.3.5、unocss 66.5.10→66.12.0时，@vitejs/plugin-vue2不再支持、require()引用静态图成构建硬阻塞。
 ## 根因

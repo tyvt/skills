@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:17:49+08:00
+verdict_note: PermitHistoryPanel.vue 实见 _rowKey/normalizeHistoryRows/doLayout，与修复一致
+---
 # 表格行键空值重复致tbody不渲染高度异常
 苏州市房地产监测V3 中预售历史表格 row-key 依赖 presalePermitId 空值或重复致 tbody 不渲染，Tab 懒加载高度计算异常。
 

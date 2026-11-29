@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:43:51+08:00
+verdict_note: 园区公共收益 decisionPublicity.js 实存 DECISION_RESULT_PUBLICITY_TYPE、checkAllTopicsHaveResult；公示类型 16 与多议题校验模式成立。
+---
 # 表决详情发起公示统一公示类型16
 园区 zhi2-web-admin 四种表决详情维护结果后接公示，统一抽 decisionPublicity.js 处理公示类型 16 与多议题结果校验。
 

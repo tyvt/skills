@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:22:01+08:00
+verdict_note: 实机核对：引用文件 2/2 在 D-/repository 命中，关键实现令牌 4/9 于对应文件确认，描述与代码现状一致。
+---
 # ZsImage尺寸须外层定尺寸盒子
 ZsImage组件内部写死width/height:100%，页面直接挂固定尺寸class会被撑满父容器，必须外层包定尺寸盒子。
 ## 问题现象
