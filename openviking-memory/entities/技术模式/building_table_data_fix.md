@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:20:50+08:00
+verdict_note: 惠山二期G getBuildHouse/BuildingStateTable 命中，buildingFloorGroup.js 已删除，与描述一致。
+---
 # 楼盘表展示数据不全修复
 惠山二期G 项目中，楼盘表因前端兜底分组逻辑裁切数据，改为直接展示接口返回并修复布局的修复套路。
 

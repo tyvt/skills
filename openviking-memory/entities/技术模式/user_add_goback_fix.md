@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:47:31+08:00
+verdict_note: OperationBtnGroup/index.vue 命中 goBack，已无 $router.go(-1)，返回逻辑属实
+---
 # 用户管理新增保存后返回逻辑修复
 产品2.0 用户管理新增保存后点返回退到新增页而非列表页，因返回逻辑使用 history.go(-1)。
 

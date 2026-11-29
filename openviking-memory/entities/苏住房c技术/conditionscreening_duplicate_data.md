@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:18:06+08:00
+verdict_note: 代码实证：苏住房C 构建产物含 conditionScreening，resetIcon/ZsImage 在真实代码可查，与去重 data 修复描述相符。
+---
 # 筛选弹窗中重复的 Data() 导致图标丢失
 在 Su Zhu Fang C，conditionScreening.vue 存在重复的 `data()` 覆盖了 `resetIcon` 并导致其丢失；已移除重复的 data 并使用 ZsImage 加载 svg。
 
@@ -18,7 +23,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：efe288e0-e72c-42af-848b-9bb1cbfc98d8
-
 
 <!-- MEMORY_FIELDS
 {

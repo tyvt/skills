@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:41:20+08:00
+verdict_note: 泰兴小程序 src/staff/pages_facility/issue/detail.vue 命中，tab-box搜索区样式类命中，描述属实
+---
 # 设施issue页搜索区白底与24rpx对齐修复
 泰兴小程序物业手持端设施 issue 页搜索区 UI 不一致，已修复样式。
 ## 问题根因

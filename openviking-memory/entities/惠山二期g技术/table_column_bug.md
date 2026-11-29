@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:55:00+08:00
+verdict_note: 惠山二期G zs-table-column.vue、ListTemplate.js 命中，开关列固定宽度改动态计算的表头截断修复属实。
+---
 # 表格开关列固定宽度截断Bug
 zs-table-column对开关列写死60px宽致长表头被ellipsis截断，已通过计算较大列宽修复。
 

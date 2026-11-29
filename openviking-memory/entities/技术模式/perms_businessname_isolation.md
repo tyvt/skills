@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T17:42:15+08:00
+verdict_note: 全部 21 个 permsMixins.js 无 businessNameForPerms，permitCancel/index.vue 无 permission-business-name；隔离修复在代码中不存在
+---
 # 接口路径与权限字符分离修复
 修复苏州市房地产监测V3中 permitCancel/permitExtend 权限字符与接口路径拼接不一致问题。
 

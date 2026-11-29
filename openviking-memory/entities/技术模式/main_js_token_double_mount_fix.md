@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T06:49:03+08:00
+verdict_note: 产品2.0 main.js 用 tokenFromUrl(221行)、if(instance)return(207行)、URLSearchParams，重复挂载防护在位。
+---
 # main.js Token 重复挂载修复
 产品2.0 的 zhi2-web-admin 修复 URL 带 token 且非 iframe 时 `createInstance` 重复调用导致双根实例的问题。
 
@@ -18,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

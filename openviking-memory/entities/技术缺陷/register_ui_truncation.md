@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:16:38+08:00
+verdict_note: 苏住房G companyRegister.vue 中 content-wrap(148)、form-wrap1(9)、padding-bottom-100px(3) 命中，UI截断修复属实。
+---
 # 机构注册第二步页面UI截断：定高+内层滚动双重锁死
 苏住房G 机构注册第 2 步「完善机构信息」在「法定代表人/负责人」附近被裁切，下方按钮区留大片空白，根因是 .content-wrap 固定高度与 .form-wrap1 内层 overflow-y:auto 叠加。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
-
 
 <!-- MEMORY_FIELDS
 {

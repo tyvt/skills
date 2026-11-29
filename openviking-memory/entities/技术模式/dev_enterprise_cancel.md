@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:17:26+08:00
+verdict_note: 苏州市房地产监测V3 中 busCode kfqyzxba(1) 命中，开发企业注销配置属实。
+---
 # 开发企业注销功能交付
 复用经纪机构注销逻辑为开发企业增加注销功能，已交付。
 

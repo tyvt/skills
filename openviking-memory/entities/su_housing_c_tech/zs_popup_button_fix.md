@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:51:24+08:00
+verdict_note: 苏住房C ZsPopup.vue 含 280px、48rpx、22px→40rpx、220rpx、24rpx 等数值，按钮布局修复与描述一致。
+---
 # ZsPopup 底部按钮区布局修复
 苏住房C小程序全局弹窗组件 `ZsPopup.vue` 底部按钮贴边问题已修复。
 

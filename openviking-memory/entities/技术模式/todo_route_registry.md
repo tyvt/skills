@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:47:34+08:00
+verdict_note: 苏州市房地产监测V3 todoRouteRegistry.js、AgencyBranchDetail.vue 命中 /agencyBranchChange，待办路由注册修复属实。
+---
 # 待办跳转前端常量注册表
 提交与审批菜单分离时，待办跳转用前端常量注册表 todoRouteRegistry.js 按 busCode 映射路由，不依赖后端菜单数据。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:32:29+08:00
+verdict_note: 昆山市民 home.vue 实机含 item-icon-wrap，角标被 swiper overflow 裁切修复描述一致。
+---
 # 首页菜单数量角标被遮挡修复
 昆山市民小程序首页「业主表决」等菜单项数量角标因 swiper 父容器 overflow:hidden 被裁切，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:34:05+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[WdmcDialog,dropdown,bundler,operate,runtime]命中5/5(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 产品2.0插槽语法迁移：Vue2 slot 改为 Vue3 #
 产品2.0前端全局将旧插槽语法改为 Vue3 新写法。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:44:51+08:00
+verdict_note: 防汛C端 api/portal.ts 有 taskCount、portalData.ts 用 todoNum 并标注 bug6959，真实计数+兜底实现在位。
+---
 # Home Todo Count API and Bug 6959 Fix
 The real taskCount API, account-dependent count semantics, and the code fix pattern for the 防汛C端 mobile H5 home page todo card (ZenTao bug 6959).
 
@@ -16,7 +21,6 @@ The real taskCount API, account-dependent count semantics, and the code fix patt
 - Pre-edit baseline build passed (exit 0); post-edit `npm test` all green (portal 11/11) and build passed
 - Frontend verification gate blocked: external test domain hit Chrome `ERR_BLOCKED_BY_CLIENT`; next hop to use nginx panel localhost:8161; not committed and not written back to ZenTao
 - Handoff HANDOFF-CHAIN-bug6959-home-todo-hop2-20261125-1215.md; hop2 scheduled 2026-11-25 12:15:27; chain ends only when section 4 todos are cleared, not by the "max 10" hop limit
-
 
 <!-- MEMORY_FIELDS
 {

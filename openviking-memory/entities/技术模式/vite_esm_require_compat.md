@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:14:27+08:00
+verdict_note: debounce.js 定义 window.debounce 且 index.html 以 script 引入，detail.vue 用全局 debounce()，无 require，属实
+---
 # Vite ESM环境下require兼容缺陷
 迁移代码使用 CommonJS `require` 与 Vite ESM 环境不兼容致 ReferenceError，改为全局 `debounce` 提供能力。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:43:45+08:00
+verdict_note: ZsEmpty 组件及 .empty-pic 包裹 ZsImage 的结构在多仓存在（i淮安H5/i淮安公版 ZsEmpty.vue-3），与空状态配图塌缩根因描述一致。
+---
 # ZsEmpty 空状态图塌缩为0
 苏住房C 小程序「我的合同」等页 ZsEmpty 空状态配图整块不显示，根因是 .empty-pic 用 fit-content 与内部 ZsImage 100% 形成循环依赖塌缩为 0×0。
 

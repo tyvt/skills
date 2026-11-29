@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T19:17:35+08:00
+verdict_note: ShareholderPlainTable.vue无width/min-width（仅slot-width），移除列宽与现状一致，FIXED_TYPE_WIDTH在zs-table-column.vue存在
+---
 # ShareholderPlainTable 列宽自适应清理
 苏州市房地产监测V3 的 ShareholderPlainTable.vue 移除 10 列 zs-table-column 的 width/min-width，改由组件自动测算列宽。
 

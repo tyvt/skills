@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:21:08+08:00
+verdict_note: 代码实证：苏州V3 main.js 含 resolveResponseId，e2e 含 customerProjectChange，projectChangeId 可查，与ID解析修复一致。
+---
 # 项目备案变更ID解析修复
 苏州市房地产监测V3 修复项目备案详情点「变更」后详情误用备案主键问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:19:12+08:00
+verdict_note: 园区物管2.0 zhi2-web-admin 未找到 src/views/system/yhlhhgl/index.vue，yhlhhgl 仅在兴化物管 API；边框修复无代码证据。
+---
 # 整体边框样式须设置于容器
 边框需作用于容器而非表格区域，使左侧银行列表与右侧表格作为整体显示外边框。
 

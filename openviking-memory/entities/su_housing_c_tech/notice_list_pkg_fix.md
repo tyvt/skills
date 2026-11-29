@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T11:21:35+08:00
+verdict_note: 苏住房C全库无componentPlaceholder/Home_Jiayuanqu/pages_tab命中，NoticeList仍位于分包src/pages/...components/，未移至主包src/components/NoticeList/，修复未被证实。
+---
 # 分包组件跨包引用限制修复（NoticeList）
 苏住房C 小程序因分包组件跨包引用限制导致 NoticeList 组件找不到，已将组件移至主包公共目录。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:14:10+08:00
+verdict_note: 苏住房防汛C端 flood.ts 中 fetchHistoryRemote(4)、inspectionStage(31)、hasMore(23) 命中，阶段分页修复属实。
+---
 # 防汛历史记录页有数据不显示
 防汛C端历史记录页因 fetchHistoryRemote 未带阶段参数致客户端过滤清空列表的分页 Bug。
 

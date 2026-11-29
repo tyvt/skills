@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:12:49+08:00
+verdict_note: personnelCertificate/detail.vue 无 label-position="top"、无 section-form--label-top，参照页 brand/detail.vue 亦无，与描述不符
+---
 # 专业资格证书有效期列宽对齐修复
 苏州市房地产监测V3 项目修复了 `personnelCertificate/detail.vue` 中「证书有效期」字段因 Element 默认最小宽度导致的列宽未对齐问题。
 

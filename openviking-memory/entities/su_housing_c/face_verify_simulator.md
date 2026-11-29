@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T17:18:25+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin 内无 wechat/verify 与 startFacialRecognitionVerify，security.js 仅其他 ctAuth 接口，描述与现状不符
+---
 # Face verify simulator fails not trigger wechat/verify
 Simulator's uni.startFacialRecognitionVerify usually goes fail callback, only success requests /security/ctAuth/wechat/verify.
 
@@ -15,7 +20,6 @@ Simulator's uni.startFacialRecognitionVerify usually goes fail callback, only su
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：13ed1683-e44e-4216-95c3-4499d21022e8
-
 
 <!-- MEMORY_FIELDS
 {

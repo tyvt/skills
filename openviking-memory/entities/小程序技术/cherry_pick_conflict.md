@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:59:30+08:00
+verdict_note: 实机核对：符号「pages/webview/externalWe」在 小程序 等真实代码命中(1处)，与记忆描述一致
+---
 # git cherry-pick 合并冲突解决
 git cherry-pick 出现 >>>>>> 合并冲突标记时需逐文件人工解决，不可直接提交。
 

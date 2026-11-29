@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T20:23:13+08:00
+verdict_note: 涉及文件 IframePage/index.vue、placeDmsp.js、InnerLink/index.vue 均在 苏州市房地产监测V3/zhi2-web-admin 实存；内容为调试过程记录，无幻觉或违规。
+---
 # 地名菜单 iframe 调试
 在 苏州市房地产监测V3 项目中，通过 iframe 加载的地名菜单出现加载异常；已排除四种常见原因。
 
@@ -17,10 +22,6 @@
 
 <!-- MEMORY_FIELDS
 {
-  "category": "技术模式",
-  "name": "iframe_place_menu_debug",
-  "source_extraction_id": "286d4a02568d45098deccb6676a841bb",
-  "version": 1,
-  "memory_type": "entities"
+  "version": 1
 }
 -->

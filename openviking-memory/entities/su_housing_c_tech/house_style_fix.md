@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:32:53+08:00
+verdict_note: 苏住房C house/index.vue 实机用 Bg-szf.png、TypeChoose_Suzhufang.vue 用 Bg.svg 作背景，样式恢复描述属实（PageBg 为封装名，未单独命中）。
+---
 # 我的房屋样式修复
 苏住房C小程序修复「我的房屋」相关页面因重构导致的样式失效问题。
 

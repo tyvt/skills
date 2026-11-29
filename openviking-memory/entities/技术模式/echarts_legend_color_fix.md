@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:41:42+08:00
+verdict_note: statistics/index.vue 命中 radius 38%/58%、itemStyle、legend、设施设备统计，与全局修复描述一致。
+---
 # ECharts穿屏与图例缺色全局修复
 泰兴小程序统计概览与多页 ECharts 图表存在穿屏、图例缺色问题，已按计划全局修复。
 ## 问题根因

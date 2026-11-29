@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:02:27+08:00
+verdict_note: 实机核对：符号「zhi2-web-admin/src/compo」在 产品2.0 等真实代码命中(2处)，与记忆描述一致
+---
 # Select Dialog dictUrl Passthrough Fix
 Fix for `zs-select-dialog-func.vue` not passing `dictUrl` to child causing dictionary load failure in detail pages.
 
@@ -21,7 +26,6 @@ Fix for `zs-select-dialog-func.vue` not passing `dictUrl` to child causing dicti
 - 所属项目：淮安物管
 - 验证证据：extracted source=cursor project=淮安物管
 - 来源会话：4487481b-f10d-43d1-9a48-5bdf07280a3d
-
 
 <!-- MEMORY_FIELDS
 {

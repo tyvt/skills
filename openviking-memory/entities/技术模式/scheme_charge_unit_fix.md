@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:47:21+08:00
+verdict_note: 苏州市房地产监测V3/.../companyScheme/schemeDetailTemplate.js-10 存在 chargeUnitFromFeeTypeLabel 导出，与收费标准单位修复描述一致。
+---
 # 入网审核服务方案收费标准单位修复
 苏州市房地产监测V3 机构入网审核与备案详情的服务方案「收费标准」单位显示已修复。
 

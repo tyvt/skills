@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:49:00+08:00
+verdict_note: 门户 归档命中 PLAYWRIGHT_BASE_URL、8082、baseURL、public-portal-visual、登录页，端口冲突改显式 baseURL 属实。
+---
 # 门户E2E端口冲突跳登录页
 跑 public-portal E2E 时若默认 baseURL 指向被占用的 8082 端口会被路由守卫跳登录页，须用 `PLAYWRIGHT_BASE_URL` 显式指向本项目服务。
 

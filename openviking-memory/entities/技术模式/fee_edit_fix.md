@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:16:43+08:00
+verdict_note: 苏住房G feeDeclare2/detail.vue 用 operation-btn-group、-readOnly=bizState!=0、showSave/showSubmit 按 formMode，无 -showEdit=false，属实
+---
 # 物业费申报详情页编辑按钮补充
 苏住房G 项目 feeDeclare2/detail.vue 恢复草稿状态顶部「编辑」按钮并调整申报明细表格只读逻辑。
 

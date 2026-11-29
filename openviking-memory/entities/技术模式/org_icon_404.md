@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:42:47+08:00
+verdict_note: organization/index.vue 命中修正后地址 static-h5/organization/search.png，图标404修复属实。
+---
 # 组织架构搜索图标404缺失修复
 组织架构搜索框与 complex-select 搜索框因 search-icon 引用失效地址导致图标缺失，已修复。
 ## 问题根因

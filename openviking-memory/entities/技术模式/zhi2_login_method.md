@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:13:33+08:00
+verdict_note: loginMethod(3)、loginWithCode(1)、login_method(1) 命中，platformConfig/login.vue/api 齐全
+---
 # 平台配置loginMethod驱动登录页三种形态
 园区公共收益项目将布尔开关改为字符串`loginMethod`(字典`login_method`)，动态展示登录字段与校验。
 

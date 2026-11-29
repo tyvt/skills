@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T04:52:40+08:00
+verdict_note: 惠山 zhi1-web-admin 的 refundDetailDialog.vue 当前仅 syncForm/onOpen，无 getQuery 重复调用、无 maintenanceObjectId watch，与记忆所述 loadDialogData→getQuery 重复调用修复现状不符。
+---
 # 弹窗打开时接口重复调用修复
 惠山G 项目 zhi1-web-admin 中 refundDetailDialog 打开弹窗时接口重复调用，已修复为每次打开仅请求一次。
 

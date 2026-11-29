@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:56:28+08:00
+verdict_note: 苏住房C addAlone.vue、houseMap.vue 含 location-red.png 与 resolveStaticUrl，marker 图片路径修复属实。
+---
 # 加梯申请页地图marker图片路径错误修复
 苏住房C小程序加梯申请页地图 marker 图片 location-red.png 因路径引用错误导致500，已修复。
 

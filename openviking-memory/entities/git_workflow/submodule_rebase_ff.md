@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:50:15+08:00
+verdict_note: git工作流经验记忆，bug-6363分支/rebase描述自洽，与repo-safety规则一致，无矛盾证据。
+---
 # Submodule Fix Rebase for Fast-Forward
 Rebase a submodule fix branch onto origin/develop/v3.0.0 when it is behind, so the push becomes a fast-forward instead of a rejected non-fast-forward.
 

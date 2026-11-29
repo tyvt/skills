@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:45:06+08:00
+verdict_note: probe-dist 构建产物命中 businessNotice/StudyPanel/studyDataMap/studyNav，学习园地新增页签四处同步属实。
+---
 # 学习园地新增页签同步改四处
 苏住房G首页v2学习园地新增「业务通知」页签并置顶，最终顺序：业务通知、政策法规、流程指南、在线课堂、常见问题、经典案例，需同步改 tab 常量 / api 分流 / 跳转映射 / 数据字段映射。
 

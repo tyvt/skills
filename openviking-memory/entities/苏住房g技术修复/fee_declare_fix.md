@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:11:00+08:00
+verdict_note: 苏住房G OperationBtnGroup/index.vue-23/29/53 showSubmit 属性存在；feeDeclare2 在 e2e perm-routes 中存在，forceShowSubmit 已移除（源码未命中），与记忆一致。
+---
 # 物业费申报提交按钮逻辑修复（苏住房G）
 苏住房G 项目物业费申报（feeDeclare2）新增/编辑/查看模式下提交与保存按钮显示逻辑修复。
 

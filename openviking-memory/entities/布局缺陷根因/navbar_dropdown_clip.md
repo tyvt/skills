@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:40:27+08:00
+verdict_note: top-nav-container/nav-items-scroll 在园区物管2.0 Navbar.vue命中，overflow/scroll容器修复属实
+---
 # 顶栏下拉被裁切根因
 园区物管2.0 顶导航栏「更多功能」下拉菜单（position:absolute; top:100%）曾整块被裁掉不显示。
 
@@ -21,7 +26,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

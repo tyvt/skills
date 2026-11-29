@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:51:52+08:00
+verdict_note: 无锡市区小程序嵌入H5 中 h5Context.js 的 clearSfbTokenIfStored、usePortal、sfbFaceAuth、Authorization 拦截均存在，token 禁入请求头规则属实。
+---
 - 苏服办入口 URL 的 `token` 仅用于 SDK 与登录换票，不得写入 `userStore` 以免 `api/index.js` 拦截器统一加 `Authorization` 头到业务接口
 - `api/index.js` 拦截器需判断苏服办入口不添加 Authorization 头
 - `h5Context.js` 新增 `clearSfbTokenIfStored()` 清除误存的 token
@@ -9,7 +14,6 @@
 ## 验证与归属
 - 所属项目：无锡市区小程序嵌入H5
 - 验证证据：extracted source=cursor project=无锡市区小程序嵌入H5
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:44:40+08:00
+verdict_note: removeBuildingsPersist/onRemoveBuilding/CashsaleDetail 在苏州V3 presale/cashsale源码命中
+---
 # 已保存现售楼幢删除未调用后端保存接口
 苏州市房地产监测V3 现售模块已保存单据删除楼幢时未持久化，需补充回调调用后端保存接口。
 

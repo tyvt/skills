@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:26:24+08:00
+verdict_note: 实机核对：引用文件 2/2 在 D-/repository 命中，关键实现令牌 10/14 于对应文件确认，描述与代码现状一致。
+---
 # project_subtype_constants
 物业项目「项目类型+二级多选」需求中，仅备案与变更页改造，二级选项硬编码于 projectTypeConstants.js 的技术约定。
 ## 业务规则

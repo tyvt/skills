@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:55:09+08:00
+verdict_note: 苏州市房地产监测V3 cashsaleConstants.js L227 extractPlanId、L255 buildPlanPageResult、cashsalePlanId 全命中，plan/detail.vue 存在，与记忆一致。
+---
 # cashsalePlanId 解析错误
 保存 API 返回 cashsalePlanId，但计划页面使用了 resolveResponseId(res,'planId')，导致 planId 为空并禁用了查看按钮。
 ## 原因
@@ -14,7 +19,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：5c4d5204-0c97-4a4d-bcb7-2b81ff546339
-
 
 <!-- MEMORY_FIELDS
 {

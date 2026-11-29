@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:18:13+08:00
+verdict_note: personnelRecord.js 有 jgcyrybg/resolvePersonnelAppendixBusCode，menuConstants 引用，与 organType 映射修复一致
+---
 # Institution-side change attachment busCode mapped by institution type
 In Suzhou Real Estate Monitoring V3, `personnelRecord.js` removed menu-fallback and forced-revert logic, switching to organType-priority mapping to ensure correct busCode for institution-side changes.
 

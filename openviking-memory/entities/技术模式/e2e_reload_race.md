@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:48:33+08:00
+verdict_note: company-record-change.spec.js 有 gotoCompanyInfoView/fetchOwnCompanyPendingInfo(21/209行)，reload 竞态修复在位。
+---
 # 企业E2E查看页reload致数据竞态
 苏州市房地产监测V3 的 company-record-change.spec.js 中查看页 reload 与 getOwnCompany 产生竞态。
 

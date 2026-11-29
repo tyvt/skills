@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:49:10+08:00
+verdict_note: 苏住房G propertyContract/components/index.vue 实存 colorMap/hasFilingForm，normalizeHasFilingForm 已删除；字典 1/0 对齐修复成立。
+---
 # 物业合同是否上传备案表字典值未对齐（苏住房G）
 苏住房G 物业合同（`property/propertyContract/components/index.vue`）将「是否上传备案表」从 `sys_yes_no`（`Y`/`N`）改为本地选项 `1`/`0` 后引发的标签与筛选不一致风险。
 

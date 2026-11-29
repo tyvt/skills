@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:14:03+08:00
+verdict_note: 园区公共收益 deadlineReminder.js 明确 NORMAL/OPTION/SORT→general/option/sort+decisionId，MULTIPLE_ISSUES→multiply+decisionManageId，与记忆一致
+---
 # 业主表决情况表详情跳转主键分流
 只读列表 decisionSituation 点查看按 decisionType 分流到不同表决详情路由，MULTIPLE_ISSUES 用 decisionManageId。
 

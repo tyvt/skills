@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:43:26+08:00
+verdict_note: 全仓 contracts.vue 均无 resolveMediaUrl/transferUrl/filePreview 痕迹，所述用 resolveMediaUrl 替换协议头修复无法证实。
+---
 # 文件预览微信小程序invalid url修复
 苏住房C小程序 contracts.vue 调用 filePreview 因错误替换协议头导致 downloadFile 报 invalid url，已修复。
 

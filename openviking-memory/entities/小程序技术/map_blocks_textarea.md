@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:19:50+08:00
+verdict_note: 苏住房C addAlone.vue-122有inputHidden(3)、word-limit(4)、pointer-events(20)、addAlone(7)，原生map遮挡textarea修复属实。
+---
 # 小程序原生map组件遮挡textarea导致无法输入
 微信小程序原生 map 组件层级最高，紧贴 textarea 时会吞掉点击/聚焦事件导致无法输入，需移开地图或聚焦时隐藏。
 

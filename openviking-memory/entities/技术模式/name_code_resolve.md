@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:24:24+08:00
+verdict_note: 园区公共收益 pubRegulatoryAgreement/detail.vue-641有resolveRegCompanyName(6)、changeRegOrgType(-98)、subdistrict/communityFormatter(96)，编码转名称修复属实。
+---
 # 共管单位名称误赋编码未转名称修复
 园区公共收益项目在监管协议详情中误将街道/社区编码直接赋给单位名称字段。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:18:51+08:00
+verdict_note: 记忆声称移除 onFlowChange 改用 -label.sync，但 ConfigDialog.vue 仍保留 @change=onFlowChange(第17行) 与 onFlowChange 方法(第151行)；描述与现状矛盾。
+---
 # 流程名 find 因字典映射报错改 label.sync
 ConfigDialog.vue 的 flowOptions 映射为 {dictLabel,dictValue} 字典，onFlowChange 用 e.id 查找返回 undefined 致报错。
 

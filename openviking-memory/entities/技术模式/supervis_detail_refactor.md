@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T11:16:39+08:00
+verdict_note: 产品2.0 supervis目录无notice/detail.vue；paymentNotice=0、adjustment-Accounts=0，perfs映射描述与现状不符，无法证明有效。
+---
 # 产品2.0 zhi2-web-admin supervis 六个 detail.vue 改造
 产品2.0 中 zhi2-web-admin 的 6 个 `detail.vue` 已按新版框架改造，子表组件权限同步更新。
 

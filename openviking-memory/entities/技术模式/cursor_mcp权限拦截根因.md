@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:47:50+08:00
+verdict_note: shouldBlockMcp/tdai_recall 仅命中记忆归档自引用，记忆声称的 Cursor 日志/main.js 证据本地不可核对，无独立代码证据。
+---
 # Cursor MCP 权限层拦截 tdai_recall 根因
 `Blocked by permissions configuration` 并非 MCP 服务器连不上，而是 Cursor 的 InteractivePermissionsService.shouldBlockMcp 在权限层直接拦截了工具调用。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=d-repository-V3
-
 
 <!-- MEMORY_FIELDS
 {

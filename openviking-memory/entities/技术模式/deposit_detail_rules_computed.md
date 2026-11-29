@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:44:13+08:00
+verdict_note: depositRegister/detail.vue 校验规则已移入 computed(225行)，手续费比较为 Number(transactionAmount)<=Number(serviceCharge)(249行)，bug 已修。
+---
 # 押金登记详情校验规则移至computed
 `zhi2-web-admin/src/views/maintenance/depositRegister/detail.vue` 将校验规则从 data 重构至 computed，并修复了手续费比较的 bug。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 所属项目：2-0
 - 验证证据：extracted source=cursor project=2-0
-
 
 <!-- MEMORY_FIELDS
 {

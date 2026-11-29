@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:53:11+08:00
+verdict_note: ZsTencentMap/index.vue+mapLoader.js 命中 loadMap/TMap/msgError/then，await loadMap修复属实
+---
 # ZsTencentMap弹窗TMap未定义需await loadMap
 ZsTencentMap地图弹窗因SDK异步加载未等待导致TMap is not defined的缺陷与修复方案。
 

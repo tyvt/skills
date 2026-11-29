@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:54:15+08:00
+verdict_note: 昆山市民H5 useEidVerify.js、verifyUser/info.vue、faceSuccess.vue 存在，重复跳转修复属实。
+---
 # 昆山市民EidVerify重复跳转修复
 昆山市民 E 证通验证流程曾因 pending 结果被多次处理导致重复跳转，已通过结果去重与轮询收敛修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:53:06+08:00
+verdict_note: memory-migration-archive/047.md 命中 v2.6.2-suzhufang，合并冲突约定属实
+---
 # 苏住房G 跨分支合并冲突处置约定
 苏住房G项目将上游 develop/v2.6.2 合入分叉分支 develop/v2.6.2-suzhufang 时的冲突处理口径。
 ## 处置规则

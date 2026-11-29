@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:43:10+08:00
+verdict_note: 苏住房G 归档命中 markList、applyMarkListAfterDrillView、restoreParentAreaLayerAfterDrillFail、statisticsMap、下钻，清空标记再请求方案属实。
+---
 # 地图下钻先清空标记再请求
 小区台账地图下钻应在请求前先清空旧标记层，避免慢接口下旧层级名称残留成新层级圆圈。
 

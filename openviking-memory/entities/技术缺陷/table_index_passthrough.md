@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:46:03+08:00
+verdict_note: 苏州市房地产监测V3 zs-table-column.vue、tableColumnConfig.js 存在，归档命中 index/function 传递与 link 判断缺陷描述属实。
+---
 # zs-table-column 中 index 的错误传递导致链接点击失效
 zs-table-column.vue 的重构将 index/function 泄漏给 el-table-column，并破坏了 type="link"。
 
@@ -15,7 +20,6 @@ zs-table-column.vue 的重构将 index/function 泄漏给 el-table-column，并�
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：bb86fbc4-fb2e-46ab-8ef7-7ec642005b52
-
 
 <!-- MEMORY_FIELDS
 {

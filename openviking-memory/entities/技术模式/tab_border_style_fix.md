@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:51:59+08:00
+verdict_note: index.scss命中collapse-container/operation-button-container/border-only，去边框对齐工具栏属实。
+---
 # 移除选项卡边框并对齐工具栏
 在苏州市房地产监测V3中，全局样式移除选项卡边框并将标题与工具栏对齐。
 
@@ -14,7 +19,6 @@
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：347d795c-a17e-454d-9b6d-e10334fa6635
-
 
 <!-- MEMORY_FIELDS
 {

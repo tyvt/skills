@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:22:00+08:00
+verdict_note: 产品2.0 spFeeBill/components/detail.vue-76有discountTable(3)，formMode/readOnly均在，折扣查看态直取接口字段属实。
+---
 # 折扣明细查看态金额直接取接口字段
 账单详情中折扣明细查看面板应直接展示主表应收金额，避免前端二次扣减优惠。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:18:38+08:00
+verdict_note: 苏住房C命中 ZsImage/ImageUploader/publicNotice，标签混写修复属实。
+---
 # img与ZsImage标签混写导致无效结束标签
 在苏住房C小程序批量替换图片组件时，将`<img />`与`</ZsImage>`/`</ImageUploader>`混写，导致开始/结束标签不匹配。
 

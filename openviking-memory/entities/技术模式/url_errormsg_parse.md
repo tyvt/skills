@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:13:11+08:00
+verdict_note: 产品2.0 src/main.js-198 pickErrorMsgFromUrl、-199 window.location.search、-200 $route.query.errorMsg、-206 createInstance 均存在，与记忆完全一致。
+---
 # 跨系统跳转携带 errorMsg 的解析套路（产品2.0）
 产品2.0 hash 路由下外部系统通过 URL 带回错误文案，需在根实例挂载后用 location.search 优先 + $route.query 兜底解析并弹出。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:44:54+08:00
+verdict_note: zsImport/index.vue 命中 zs-import-error-dialog，导入弹窗改用 mini+自定义class 修复属实。
+---
 # zsDialog No Small Size Fix
 zsDialog only supports mini(616px x 60vh) and medium, with no small size; misusing zs-size="small" removes size limit and stretches the import dialog, so fix with mini and custom height styles.
 

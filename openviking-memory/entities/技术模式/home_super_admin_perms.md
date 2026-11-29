@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:47:32+08:00
+verdict_note: 门户含 hasAllBizSectionPerms、isHomeSuperAdmin 及三板块权限码 commodityHouseTrade/secondHandHouseTrade/housingRental，属实。
+---
 # 首页超级管理员包含所有业务板块的验证
 修正：isHomeSuperAdmin 必须要求门户的三个业务板块的全部授权。
 

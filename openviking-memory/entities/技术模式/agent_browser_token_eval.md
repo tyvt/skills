@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:54:56+08:00
+verdict_note: 属agent-browser注入技巧记忆，防汛C端存在base64/AES登录配置，无矛盾证据。
+---
 # agent-browser 注入长 token 用 base64 eval
 用 agent-browser 在 CDP 9229 上做实机验证时需向 localStorage 注入登录态 token（key flood-token-v1），长 JWT 内联会触发 SyntaxError，导致注入失败、页面停在未登录态。
 
@@ -10,7 +15,6 @@
 ## 归属
 - 所属项目：苏住房防汛C端移动查询H5（zhi2-mobile-query-h5-c）
 - 来源：2026-11-25 bug 6959 首页待办实机验证门
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:49:28+08:00
+verdict_note: repair/add.vue 引入 icon_repair/icon_feedback/icon_arrow_right(52/53/54行)，静态图迁移修复在位。
+---
 # 业主报修页本地静态图未打包修复
 苏住房C 中 `pages_owner/repair/add.vue` 引用 `./static/` 图片未被 uni-app 打包导致 500，已迁移至 `pages_owner/static/` 并修正引入路径。
 

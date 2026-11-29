@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:21:21+08:00
+verdict_note: 代码实证：assetsPublicity/index.vue 含 paymentMethodOptions/paymentMethod、dictValue/dictLabel，与字符串严格比较兜底描述相符。
+---
 # 字典缺失或类型不一导致find读属性报错修复
 惠山小程序在 index.vue 中因字典项缺失、类型不一致或异步竞态致 find 返回 undefined 读取报错，改用字符串严格比较与安全兜底。
 

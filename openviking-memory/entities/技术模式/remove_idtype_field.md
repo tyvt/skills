@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:14:41+08:00
+verdict_note: AgencyPersonnelDetail.vue：document_type=0、basicInfoView 在、保存仍 idType-'01'，符合移除展示/字典但保留兼容字段
+---
 # 在人员详情页面中移除 idType 字段
 已移除编辑项「证件类型」、展示 `basicInfoView` 和必填验证 `idType`，涉及 `AgencyPersonnelDetail.vue` 和 `LeasePersonnelDetail.vue`；停止加载字典 `document_type`。
 

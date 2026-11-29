@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:50:14+08:00
+verdict_note: V3 含 personnelCompanySelect.js、personnelListManageMixin.js、organType、companyRecordId，菜单拆分与先选机构属实。
+---
 # 从业人员备案与申请菜单拆分
 苏州市房地产监测V3 项目中主管部门与企业端从业人员备案菜单的增删权限及新增前选机构的交互模式。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

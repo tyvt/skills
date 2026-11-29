@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:20:26+08:00
+verdict_note: propertyContract(45)、complexId(316)、terminalType(10)、apiSuffix(166) 命中，列表/详情文件齐全
+---
 # 物业合同列表接口路径与参数修复
 产品2.0 项目修正物业合同列表接口实际路径并注入 B 端当前项目 complexId。
 

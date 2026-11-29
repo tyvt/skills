@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:40:50+08:00
+verdict_note: 园区公共收益 assetsLeaseContractFiling/detail.vue 命中『扣除管理费后归公共收益』×3，管理费/公共收益金额块在真实源码，与记忆一致。
+---
 # 租赁合同详情管理费与公共收益金额块
 园区公共收益项目(zhi2-web-admin)中，assetsLeaseContractFiling 与 resourcesLeaseContractFiling 为同类详情页，字段块易漂移，需对齐管理费与公共收益金额展示与计算。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
-
 
 <!-- MEMORY_FIELDS
 {

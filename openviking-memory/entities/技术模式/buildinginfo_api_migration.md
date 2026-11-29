@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:53:19+08:00
+verdict_note: 命中/building/building/listNofenye与buildinginfo，API路径迁移属实。
+---
 # 楼盘表 API 路径迁移
 苏州市房地产监测V3 中将全部 /building/buildinginfo 基础路径统一替换为 /building/building，共修改 17 个文件 25 处引用。
 

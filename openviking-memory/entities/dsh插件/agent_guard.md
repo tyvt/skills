@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:21:06+08:00
+verdict_note: ~/.dsh/agent-guard/lib 下 scope.js/rules.js/index.js/ask-guard.js 均存在，插件实现描述与现状一致。
+---
 # agent-guard
 DSH 本地插件（符号链接到 ~/.dsh/，零依赖），运行时注入时机性提醒并对 agent 的文件与命令调用加守卫规则，实现分散在 lib/scope.js、lib/rules.js 与 lib/index.js。
 

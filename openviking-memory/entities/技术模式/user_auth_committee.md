@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:22:48+08:00
+verdict_note: 园区物管2.0命中 committeeName/userAuth，组织名称字段集成属实。
+---
 # 组织名称字段集成到用户授权列表查询
 根本原因：后端的组织名称字段 `committeeName` 未连接到前端。关键修复：`autonomy/userAuth/index.vue` 的 `queryParams` 和 `formItems` 增加了对 `committeeName` 的支持以进行模糊搜索，且 `columns` 新增了映射该字段的“组织名称”列。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

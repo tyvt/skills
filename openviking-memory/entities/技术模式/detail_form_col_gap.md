@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:17:42+08:00
+verdict_note: V3 detail-form.scss-5/29有--detail-collapse-col-gap(31)、section-field--wide(15)、column-gap(15)，列间距栅格修复属实。
+---
 # 监管终止详情表单右缘对齐依赖列间距栅格
 苏州市房地产监测V3 中详情表单右缘对齐通过 --detail-collapse-col-gap 变量与 section-form column-gap 实现。
 

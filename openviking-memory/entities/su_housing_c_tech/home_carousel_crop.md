@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:41:55+08:00
+verdict_note: Home_Suzhufang.vue 的 banner-img 仍为 aspectFill(L52,L58)，未改 aspectFit；690-240 容器公式未命中，与记忆矛盾。
+---
 # 首页热门活动轮播图裁切修复
 苏住房C 首页「热门活动」轮播图因 `aspectFill` 导致宽图左右被裁切，已改为 `aspectFit` 并自适应容器比例。
 

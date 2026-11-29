@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:21:15+08:00
+verdict_note: 产品2.0 list-card 包裹层与 getQueryParams 广泛存在，list-card 边框约定属实。
+---
 # 列表边框 list-card 合并丢失
 产品2.0 中物业管理区域备案列表「没有框」反复出现，根源是定制分支合并时 list-card 包裹层被静默删掉。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:16:21+08:00
+verdict_note: 苏住房C实机命中 mainStaticPaths.js/resolveStaticUrl/soldOut-shadow(34处)，主包图片优先加载修复属实。
+---
 # 主包图片误解析到分包路径修复
 苏住房C 小程序主包静态图片因 resolveStaticUrl 按分包推断路径导致 500 错误，已通过主包清单优先加载修复。
 

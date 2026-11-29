@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:47:46+08:00
+verdict_note: 苏住房G flood/screen/components/HeatMapPanel.vue L274-318 clip-path/convertToPixel/zlevel=2 裁剪与 bug7043 注释均在，与记忆一致（记忆写303-317）。
+---
 # Zentao Bug 7043
 Suzhou housing flood big-screen heatmap bug: selecting "Gusu District (whole district)" caused the red heat center to be offset and spill into Huqiu, Xiangcheng, and Wuzhong; the corrected fix was verified and delivered on 2026-11-27.
 
@@ -28,7 +33,6 @@ Suzhou housing flood big-screen heatmap bug: selecting "Gusu District (whole dis
 - Commit checks found ahead=0/behind=0; after checkout alignment, parent gitlink pointed to `e6d52ed2`, and remote parent was `f01df272`.
 - Temporary screenshots, `.task-state/`, and the browser session were cleaned after images were present in both the session and Zentao.
 - The chain was terminated with no pending items and no next hop.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:21:28+08:00
+verdict_note: batch-tip/BatchApprovalDialog 仅见记忆归档，当前代码未找到对应组件，无法证明有效。
+---
 # 弹窗批量提示与表单并排换行修复
 园区公共收益项目中，zs-dialog 横排 flex 下 batch-tip 与 form-box 并排挤压导致文案折行的修复模式。
 

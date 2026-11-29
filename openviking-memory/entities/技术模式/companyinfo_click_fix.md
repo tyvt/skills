@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:32:41+08:00
+verdict_note: 苏住房G companyInfo.vue 实机存在且含 disabled，栅格结构导致点击无反应修复描述属实。
+---
 # 机构注册完善企业信息页点击无反应修复
 苏住房G 项目 companyInfo.vue 因 Element UI 栅格结构错误导致完善企业信息页输入字段点击无反应，已修复。
 

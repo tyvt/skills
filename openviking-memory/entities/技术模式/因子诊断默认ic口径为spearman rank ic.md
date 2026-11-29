@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T18:50:38+08:00
+verdict_note: 投资推送仓库本地不存在，diagnosis_config.yaml/spearman 无任何证据，无法证明有效。
+---
 # 因子诊断默认 IC 口径为 Spearman Rank IC
 AlphaPurify 接入后默认 IC 从 Pearson 改为 Spearman Rank IC，配置与代码兜底默认值需一致。
 
@@ -20,5 +25,11 @@ AlphaPurify 接入后默认 IC 从 Pearson 改为 Spearman Rank IC，配置与�
   "source_extraction_id": "e07fdff587e743c5a851f45f35658558",
   "version": 1,
   "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "version": 1
 }
 -->

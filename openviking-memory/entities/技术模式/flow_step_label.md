@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T15:00:03+08:00
+verdict_note: 门户 index-new.vue 无 flow-step-cell/flow-step-label/min-content/flex-shrink，全仓 flow-step-cell 0 命中；记忆仅为审查建议，无落地代码证据。
+---
 # 业务中心流程条标签防挤入相邻格
 门户首页 index-new 业务中心横向步骤条标签与下一格图标重叠时，用 min-width: max(..., min-content) 配合 flex-shrink: 0 让文字在本格撑开。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

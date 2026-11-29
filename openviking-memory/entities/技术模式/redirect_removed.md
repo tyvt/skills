@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T11:15:54+08:00
+verdict_note: 实机核对泰兴G zhi2-web-admin/src/router/index.js-22/27/78/93仍存在path-/redirect、redirect-index、login?redirect回跳，与"全量移除redirect"描述直接矛盾。
+---
 # 全站重定向逻辑移除改为直跳
 在泰兴G项目 zhi2-web-admin 中，已全量移除重定向逻辑，代码不再含 redirect 关键字与 /redirect 路由用法，统一改为直接路由跳转。
 

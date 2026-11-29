@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:03:10+08:00
+verdict_note: 实机核对：符号「ZsDatePicker」在 城建馆G端 等真实代码命中(2处)，与记忆描述一致
+---
 # 弹层日期选择器无响应因自定义遮罩拦截且组件未引入
 苏住房C小程序/H5明细页日期区间选择点按无响应，根因是自定义period-overlay遮罩z-index:996在H5下盖住弹层，且误用未引入的uv-datetime-picker，改用uni-popup+ZsDatePicker解决。
 

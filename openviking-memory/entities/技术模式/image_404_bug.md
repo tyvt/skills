@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:54:25+08:00
+verdict_note: 苏住房C PAGES_OWNER_SZF_FILES 白名单、resolveStaticUrl、pages_owner 分包图片证据命中，分包404修复属实。
+---
 # 市民端分包页面图片真机不显示
 苏住房C(zhi2-mobile-shimin)「我的房屋」与「添加房屋」页在pages_owner分包，背景图等全部真机404，开发者工具正常。
 

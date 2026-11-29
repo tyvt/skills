@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:27:10+08:00
+verdict_note: pages_guard/index/index.vue含header-img与default-avatar-gary.png
+---
 # 门禁首页头像不显示修复
 苏住房C 门禁首页（pages_guard）头像不显示，根因为 ZsImage 样式隔离与资源路径错误，已通过包裹尺寸层与复制资源修复。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

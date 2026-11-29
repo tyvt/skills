@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:43:10+08:00
+verdict_note: isBTerminal/terminalType/bProjectDialog在园区物管2.0 store/user.js、layout/index.vue命中
+---
 # terminalType 未重置致 G 端误弹物业弹窗
 园区物管2.0 中 terminalType 状态管理不全，GetInfo 仅 B 端写入且登出未清，残留值误触 bProjectDialog 弹窗。
 

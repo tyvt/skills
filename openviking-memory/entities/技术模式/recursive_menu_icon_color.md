@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:50:47+08:00
+verdict_note: RecursiveMenu.vue命中active-menu/menu-title--icon/--primary-color，激活态图标配色修复属实。
+---
 # RecursiveMenu 激活态图标颜色未随主题色
 zhi2-web-admin 侧边栏 RecursiveMenu 激活态图标未应用主题色，需补样式覆盖使其与文字同色。
 

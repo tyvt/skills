@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:46:56+08:00
+verdict_note: 实际 ParcelTable.vue 用 bizState=='0' 控制提取/新增/删除/编辑按钮并有 editable 计算属性，与判定下沉到子表组件的描述一致。
+---
 # 子表增删入口可操作性判定下沉
 子表新增/删除/提取按钮显隐统一由子表组件内 editable 计算属性按 bizState 判定，父层不再传 :readonly。
 

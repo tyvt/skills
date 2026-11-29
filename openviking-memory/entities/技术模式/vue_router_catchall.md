@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T11:16:26+08:00
+verdict_note: 产品2.0 router/index.js的constantRoutes仅有/404，无pathMatch catch-all(全仓-pathMatch(.*)*=0)，"新增catch-all兜底"未被代码证实。
+---
 # 动态路由首跳 catch-all 兜底
 在 constantRoutes 增加 catch-all 路由消除首帧 No match 警告，动态路由仍按原守卫 replace。
 

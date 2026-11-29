@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:23:29+08:00
+verdict_note: 苏住房C ZsButton.vue 仍用 -type 传值与 .zs-button[type=primary]/[disabled] 选择器，未改 class 承担与 --primary-color-disabled，描述与现状不符。
+---
 # 苏住房C按钮禁用态变绿
 苏住房C 按钮 disabled 时背景变微信绿而非主题色，根因为 ZsButton 传 type=primary 且禁用色用了小程序不支持的 rgba(var(...)) 或变量在禁用分支失效。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:24:18+08:00
+verdict_note: complexChange/detail.vue含basic-info-overview，complex/detail.vue含area-overview-wrapper
+---
 # 缺少 flex 链导致面板间高度不一致
 在查看模式下，缺少完整的 flex 样式链导致区域概览卡片无法跟随左侧表格的高度。
 
@@ -18,7 +23,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：1e61e3a9-dc70-4426-b664-29e85e61ae8d
-
 
 <!-- MEMORY_FIELDS
 {

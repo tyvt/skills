@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:23:47+08:00
+verdict_note: 代码实证：苏州V3 ConsLicBuildTable.vue 含 submitDataKey，listName/consLic/planLic 可查，与 prop 改名消除冲突描述一致。
+---
 # prop与data重名listName致Vue警告
 苏州市房地产监测V3 的 zhi2-web-admin 中 table.js mixin 的 data() 与组件 prop 同名 listName 冲突，触发 Vue 警告。
 

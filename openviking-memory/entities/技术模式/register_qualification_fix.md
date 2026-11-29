@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:33:29+08:00
+verdict_note: 苏V3 registerQualification.js 实机含 isRowFilled、buildQualificationListPayload，资质选填校验对齐描述一致。
+---
 # 开发企业注册资质信息选填与提交校验对齐
 苏州市房地产监测V3 开发企业注册流程已完成资质选填与提交校验对齐改造。
 

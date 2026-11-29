@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:27:20+08:00
+verdict_note: 实机核对：引用文件 2/2 在 D-/repository 命中，关键实现令牌 17/20 于对应文件确认，描述与代码现状一致。
+---
 # 服务方案详情三列布局调整
 苏州市房地产监测V3 在 `companyScheme/detail.vue` 完成服务方案基本信息三列布局实现。
 

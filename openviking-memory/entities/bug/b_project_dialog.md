@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-29T16:47:49+08:00
+verdict_note: 榆林G src/utils/projectContext.js 实机含 ENABLE_B_TERMINAL_PROJECT_DIALOG_ON_LOGIN 开关，与功能开关控制弹窗的描述一致（frontmatter suspect 不影响代码判定）。
 ---
 # 企业端登录后项目选择弹窗缺失
 企业用户登录后「物业管理区域/项目选择」弹窗由开关控制，曾因配置关闭而缺失，后在 develop/v2.6.2 修复。

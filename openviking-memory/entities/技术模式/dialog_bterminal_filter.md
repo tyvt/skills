@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:12:36+08:00
+verdict_note: isBTerminal(28)、terminalType(90)、filterParams(223) 与 zs-select-dialog-func.vue 均在，逐页注入端别条件属实
+---
 # 公共选择弹窗端别过滤逐页注入
 园区物管2.0 中公共函数式选择弹窗 zs-select-dialog-func 不塞端别业务逻辑，B 端 projectId 由调用页注入 filterParams 的约定。
 

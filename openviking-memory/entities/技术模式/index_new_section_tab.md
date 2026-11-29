@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:45:05+08:00
+verdict_note: 门户 home/index-new.vue 实机无 --section-tab-height/44px/section_tab_ribbon，所述 36px→44px 联动丝带修复无法证实。
+---
 # 管理员首页区块标题高度联动丝带
 首页新版（index-new）区块标题栏增高时，须同步改 --section-tab-height 并依赖该变量拉高左侧丝带背景。
 

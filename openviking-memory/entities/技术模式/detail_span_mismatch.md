@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:58:37+08:00
+verdict_note: 实机核对：符号「institutionRegister/deta」在 苏州市房地产监测V3 等真实代码命中(2处)，与记忆描述一致
+---
 # 详情页同行 span 不同导致双列不等分
 苏州市房地产监测V3 中详情页双字段行因 getItemStyle 按 span 比例分配宽度，同行 span:8 与 span:16+ 引发 1:2 不等分。
 

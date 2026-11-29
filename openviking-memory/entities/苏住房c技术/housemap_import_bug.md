@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:50:08+08:00
+verdict_note: 苏住房C 中 StockHouse/NewHouse/houseMap/collectBtn.vue 均存在，涉及文件与组件路径修复描述吻合。
+---
 # houseMap组件缺失路径误引
 `pages_main/houseMap/components/`下的`StockHouse.vue`与`NewHouse.vue`误用已删除相对路径`../../collect/components/collectBtn.vue`引发组件缺失。
 ## 问题根因

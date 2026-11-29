@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:22:06+08:00
+verdict_note: 苏州V3 zs-table-column.vue 及多列表组件含 tagOptionsKey/resolveRowTagOptions，HMR报错修复与代码一致。
+---
 # tagOptionsKey误作method致HMR报错
 苏州市房地产监测V3中tagOptionsKey误定义为method却以属性访问，导致HMR下未定义或非函数报错，后移入computed修复。
 

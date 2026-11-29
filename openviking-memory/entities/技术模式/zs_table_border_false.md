@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:56:14+08:00
+verdict_note: 产品2.0 styles/index.scss 与 zs-table.vue 命中 isBorderEnabled、zs-table-container--border，列竖线收窄到 el-table--border 属实。
+---
 # zs-table border=false 列竖线规范
 zs-table 设 :border=false 仍显示列竖线，因全局样式无条件给单元格加 border-right，须收窄到 el-table--border 作用域。
 

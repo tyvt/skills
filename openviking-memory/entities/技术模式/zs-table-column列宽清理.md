@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:22:10+08:00
+verdict_note: 园区物管2.0 zs-table-column.vue-139有slot-width(5)、assessmentPlan(52)、BankTransDetailDialog(8)、feeCustomTypeDialog(3)，列宽清理属实。
+---
 # zs-table-column列宽清理
 园区物管2.0 要求 zs-table-column 不再写死 width/min-width，列宽由组件内部按表头+内容自动计算，全局清理时需注意的漏网写法。
 ## 易漏写法

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T17:46:16+08:00
+verdict_note: 苏住房C 无 src/components/article 目录，ListIndex/ListDetail 未抽到所述主包公共目录，迁移后路径与描述不符
+---
 # 文章组件分包引用修复
 苏住房C小程序因分包组件引用限制报错，已将文章组件抽到主包公共目录。
 

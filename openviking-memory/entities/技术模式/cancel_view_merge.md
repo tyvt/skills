@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:50:41+08:00
+verdict_note: V3 companyCancel/detail.vue 使用 cancelInfoView，cancelAttachmentView 已删除（与记忆"已合并删除"一致），告警为误报的判断属实。
+---
 # 企业注销详情视图合并与告警澄清
 苏州市房地产监测V3 的 zhi2-web-admin 澄清了 companyCancel/detail.vue 的 `[Vue warn]` 告警为热更新残留，代码已处于正确状态。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:45:35+08:00
+verdict_note: 惠山二期G autonomy/general/index.vue 实存 type-'dict'、dictUrl decision_business_type 与 initDict 过滤 !['2'].includes；字典排除修复一致。
+---
 # 一般表决列表业务类型字典过滤修复
 惠山二期G 后台一般表决列表因 initDict 排除 '0' 致业务类型显示为空，改为仅排除 ['2'] 走完整字典。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:47:37+08:00
+verdict_note: Home_Suzhufang.vue 命中 owner-card.png 本地图，Community_Suzhufang.vue 命中 MenuSection，本地静态图修复属实。
+---
 # 电子业主卡右侧图片显示修复
 苏住房C小程序电子业主卡右侧图片因Android写死与H5远程加载失败而不显示，已改用本地静态图修复。
 

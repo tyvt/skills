@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:43:37+08:00
+verdict_note: portal-user.js 含 mergeCtUserIdentityHouseIntoPortalUser(1010行)、houseBoundViaAuth、trial/release 环境判断，体验版免authCode直拉房屋属实；具体helper名与记忆略有出入。
+---
 # 体验版无需 authCode 直拉绑定房屋
 体验版已登录时直接调 ctUserIdentity 房屋接口展示全部绑定房屋，不依赖 query 的 authCode。
 

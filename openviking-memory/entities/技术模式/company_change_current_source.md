@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:22:19+08:00
+verdict_note: companyRecordChange/detail接口与toB/companyRecord/detail.vue的getDetail均存在
+---
 # 变更页面上当前值的主要来源是变更详情
 在苏州市房地产监测V3项目中，变更页面“当前值”中的企业基本信息主数据来自变更详情接口。
 

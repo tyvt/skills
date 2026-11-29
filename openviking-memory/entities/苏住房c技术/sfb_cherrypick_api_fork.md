@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:23:29+08:00
+verdict_note: addHouse.vue/property.js含handleHouseOwner，dist含verifyAndSubmitOwnerByToken，接口分叉描述属实
+---
 # sfb分支cherry-pick接口分叉处理
 苏服办(sfb)分支与主分支在房屋核验失败逻辑上因API调用族不同而产生cherry-pick冲突，需保留目标分支API仅搬交互。
 

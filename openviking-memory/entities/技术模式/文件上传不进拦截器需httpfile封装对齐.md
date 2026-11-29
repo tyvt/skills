@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:41:34+08:00
+verdict_note: 江阴H5 实存 src/http/http.ts 的 httpFile 与 interceptor.ts 的 applyHttpRequestOptions，含 showLoading/401 对齐；uploadFile 绕拦截器根因与封装一致。
+---
 # 文件上传不进拦截器需httpFile封装对齐
 uni.uploadFile 默认不走全局 request 拦截器，导致 query 拼 URL、H5 代理前缀、Authorization 等缺失。
 

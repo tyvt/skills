@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:52:13+08:00
+verdict_note: change/property/detail.vue 命中 goToComplexDetail/openSelectDialog/disabled/任职起止，置灰逻辑属实
+---
 # 置灰逻辑按字段粒度判定
 业主自治-物管会变更页需按字段逐个控制可编辑性，且置灰字段仍保留只读导航能力，不能一刀切或删跳转入口。
 

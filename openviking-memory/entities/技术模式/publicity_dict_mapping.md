@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:22:54+08:00
+verdict_note: maintainProject.js含MF_PUBLICITY_TYPE/CONCLUSION、mapPublicityDetail，与字典映射一致
+---
 # 公示类型与结论字典映射接入
 泰兴小程序维修项目已接入 `t_mf_publicityType` 与 `t_mf_publicityConclusion` 字典映射做值转文案。
 

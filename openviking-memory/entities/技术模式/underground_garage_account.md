@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:19:38+08:00
+verdict_note: 园区V0 empj_EstateDetail/changeBuild/地下车库/no.png 命中，未开户判断属实。
+---
 # 地下车库在未开户状态不检查 account 字段
 在 empj_EstateDetail.js 中，地下车库的逻辑未检查 account，与地上逻辑不一致。
 
@@ -13,7 +18,6 @@
 - 所属项目：园区物管V0
 - 验证证据：extracted source=cursor project=园区物管V0
 - 来源会话：47a15a5b-96fc-44bf-a48d-4d88ec7e305c
-
 
 <!-- MEMORY_FIELDS
 {

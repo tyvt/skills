@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:12:11+08:00
+verdict_note: 物业手持B端 src/pages_facility/record/detailScrap.vue-119 存在、pages.json-227 路由存在；detail-page 布局类在其他详情页使用，与记忆修复一致。
+---
 # 报废记录详情页分块背景缺失修复
 物业手持B端报废记录详情页因根节点样式问题导致灰色页面底与白色分块卡片背景缺失。
 

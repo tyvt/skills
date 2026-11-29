@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:19:33+08:00
+verdict_note: 代码实证：request.js 系列含 Network Error/timeout 响应拦截与文案映射，axios 兜底文案描述与现状一致。
+---
 # 后端接口连接异常为网络层失败
 昆山市民小程序中「后端接口连接异常」提示来自 axios 响应拦截器对 Network Error 的兜底文案，非业务错误码。
 

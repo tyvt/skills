@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:17:49+08:00
+verdict_note: 太仓G zhi1-web-admin 命中 isMaintainVote/VoteRangeDialog/DecisionRangeTable，联动修复属实。
+---
 # 表决详情主Tab切换handleChange误改cardValue
 太仓G端业委会选举等详情页在基本信息主Tab走handleChange时误设子Tab的cardValue致文案与表格不一致。
 

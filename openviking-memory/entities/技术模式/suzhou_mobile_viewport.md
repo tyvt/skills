@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:48:22+08:00
+verdict_note: 门户repo命中app-mobile-viewport、992px、suzhou-dao，移动视口修复属实。
+---
 # 全局PC最小宽度致苏周到移动端布局失效
 门户 zhi2-web-admin 因全局 min-width:992px 导致苏周到 WebView 移动端页按 PC 视口渲染，需切移动视口类解除最小宽度。
 

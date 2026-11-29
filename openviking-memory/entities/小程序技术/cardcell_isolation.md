@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:15:17+08:00
+verdict_note: 苏住房C源码无 pages_vote/decision 目录；DetailTopCard/styleIsolation 仅见 dist chunk，记忆所述 src/pages_vote/decision/detail.vue 修复无源码证据。
+---
 # 分包页CardCell标签因样式隔离不渲染须改页面内DOM
 苏住房C pages_vote/decision/detail.vue等页因CardCell在分包样式隔离下标签不可见，只剩值与大段空白，须去掉CardCell改页面内DOM并styleIsolation:shared。
 

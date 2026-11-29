@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:50:27+08:00
+verdict_note: 园区公共收益命中jsencrypt/privateKey/ResponseEncryptAdvice，密钥不匹配诊断属实；仅含截断密钥片段作诊断标识。
+---
 # 前后端RSA密钥不匹配诊断
 园区公共收益项目前端解密失败的根因诊断：服务端公钥与前端私钥不是同一 RSA 密钥对。
 

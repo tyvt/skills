@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:12:29+08:00
+verdict_note: 命中 normalizeCompanyBasicForm、provinceCityArea、administrativeArea，保留原始省市区描述属实。
+---
 # 机构变更应保持原始 provinceCityArea
 `companyBasicInfoContent.js` 在苏州市房地产监测V3项目中合并 `administrativeArea` 的显示值并保留原始 `provinceCityArea`。
 
@@ -27,7 +32,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：b9e75113-bcab-4880-a9ad-aff2106e5082
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:27:32+08:00
+verdict_note: 核对到硬编码 Key 3SQBZ-QJL66 存在于 iHome小程序 manifest/routeMap，ZsMap.vue 含 localSearch；地图鉴权属 Key 配置问题，描述有代码依据。
+---
 # ZsMap 腾讯位置服务 Key 鉴权失败属平台配置
 苏住房C 市民端 ZsMap 报错「鉴权失败：当前产品鉴权失败」「海外图鉴权失败」与静态图片 500 无关，属腾讯位置服务 Key 未绑定。
 

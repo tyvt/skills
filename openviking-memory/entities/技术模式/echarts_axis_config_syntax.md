@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:48:48+08:00
+verdict_note: 园区物管2.0 归档 043.md 命中 mapOverview/index.vue、chartOptions.js，yAxis/xAxis 语法修复描述属实。
+---
 # ECharts yAxis 配置误混入 xAxis 致语法错误
 园区物管2.0 地图概览页 chartOptions.js 误将 yAxis 配置混入 xAxis 且缺少逗号，引发语法错误致路由无法加载。
 

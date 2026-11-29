@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:48:10+08:00
+verdict_note: 声称移除机构类型与bankTable；实机companyRegister/detail.vue仍有机构类型表单项与<bankTable>，修复不在代码中。
+---
 # Detail Vue 字段重组
 `companyRegister/detail.vue` 已按照注册流程重新组织为四个部分。
 

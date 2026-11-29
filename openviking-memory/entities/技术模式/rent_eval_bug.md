@@ -1,4 +1,8 @@
-
+---
+audit_status: invalid
+last_checked: 2026-11-29T13:41:52+08:00
+verdict_note: myEvaluate.vue 存在于 iHome小程序，但记忆所述 noEvaluationContent/noEvaluateList/inactive-color/「暂无评价」全仓均未出现；项目标注为 0，空数据态描述与现状不符。
+---
 # 租赁评价移动端样式与空数据态未适配
 原页面未适配移动端样式且空数据无展示，已修复移动端样式与空数据态。
 
@@ -15,7 +19,6 @@
 ## 验证与归属
 - 所属项目：0
 - 验证证据：extracted source=cursor project=0
-
 
 <!-- MEMORY_FIELDS
 {

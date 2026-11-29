@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:45:09+08:00
+verdict_note: 命中 userLogin、ImgCode、get-code 及密文串；记录含测试账号与加密串（非明文口令），属排障实录，网关不匹配结论有据。
+---
 # uni-app H5 登录自动化技术要点
 源自 zhi2-mobile-shimin-h5-b-unlimited 登录验证会话，记录 agent-browser 自动化验证 uni-app H5 登录时的事件触发、验证码提取与命令行为要点。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:19:27+08:00
+verdict_note: 苏住房C 中 eventDataAdd(34)、houseLoanGuide(8) 命中，埋点+跳转分离修复属实。
+---
 # uni-list-item 跳转与埋点冲突
 苏住房C 的 houseLoanGuide 页在 uni-list-item 上同时用内置跳转与自定义埋点 click，埋点报错会中断跳转。
 

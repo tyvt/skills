@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T08:56:20+08:00
+verdict_note: 全仓(排除skills)无 Eruda 登录缓存/补打 相关实现；关键符号命中0，无法证明该前端改动属实
+---
 # 市民H5登录日志Eruda缓存补打
 市民H5项目将登录接口入参与响应先存入内存缓存，待Eruda接管控制台后再补打，避免Eruda加载慢导致日志丢失。
 

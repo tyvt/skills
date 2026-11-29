@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T15:41:33+08:00
+verdict_note: 记忆称router/index.js用needsDynamicRoutes()/loadDynamicRoutes单例Promise做竞态修复；全仓真实源码两函数0命中(仅记忆归档有)，DEFAULT_LANDING_PATH虽在但核心描述与现状不符
+---
 # 首页待办落地页竞态修复
 苏州市房地产监测V3 项目修复部分账号登录后提示「页面未授权或不存在」的问题。
 

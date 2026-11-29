@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:16:01+08:00
+verdict_note: 记忆声称 manifest.json 设 libVersion=3.7.12，但苏住房C zhi2-mobile-shimin/src/manifest.json 实测 libVersion=latest，核心断言与现状不符。
+---
 # 登录页clickCheckTask报错因基础库与旧编译器冲突
 苏住房C市民端登录页在微信基础库3.8.6+与2023版uni-app编译器组合下报clickCheckTask err，多为控制台噪音不影响功能。
 

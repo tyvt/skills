@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:18:51+08:00
+verdict_note: 园区公共收益命中 pubHouse/bizState/listMixins，业务状态筛选修复属实。
+---
 # 经营用房列表查询缺业务状态筛选
 园区公共收益(zhi2-web-admin)经营用房列表缺失业务状态过滤条件。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:49:33+08:00
+verdict_note: 无锡市区小程序嵌入H5 .env.production 实存 VITE_WEBVIEW_ALLOW_HOSTS=wxzj.wxwgzx.com；三方灵犀投票页被外部响应头拦截的结论与白名单无关，成立。
+---
 # 苏服办内业主自治三方页面打不开
 无锡市区小程序嵌入 H5 在苏服办轻应用 WebView 打开灵犀投票三方页失败的根因分析。
 

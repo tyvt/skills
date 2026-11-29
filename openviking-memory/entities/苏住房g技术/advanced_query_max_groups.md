@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:03:23+08:00
+verdict_note: 实机核对：符号「zhi2-web-admin/src/compo」在 榆林G 等真实代码命中(2处)，与记忆描述一致
+---
 # 高级查询条件组数量上限修复
 苏住房G 物业公共查询中 zs-advanced-query 组件因 max-groups 设为 1 导致无法添加第二组条件，调整为 2 后支持默认1个、最多2个条件组。
 

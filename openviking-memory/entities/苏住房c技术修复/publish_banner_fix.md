@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:52:53+08:00
+verdict_note: 苏住房C publishBanner.png、ZsImage.vue、intention/my.vue 存在，import 引入横幅图片的修复与描述一致。
+---
 # 发布横幅图片空白修复
 苏住房C小程序交易分包页面发布横幅 publishBanner.png 因主包路径误解析空白，已改 import 引入修复。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

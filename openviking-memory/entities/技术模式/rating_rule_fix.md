@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:30:49+08:00
+verdict_note: 园区物管2.0 ratingRule/table.vue 实机含 isSelectable，复选框显示修复描述一致。
+---
 # 企业信用评级规则详情页修复
 园区物管2.0 的企业信用评级规则详情页修复了复选框缺失、查看样式与弹窗优化等问题。
 

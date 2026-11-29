@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:28:15+08:00
+verdict_note: AppendixRequirementCard.vue含requirement-column同列排版类名
+---
 # 上传区按标题栏左内边距对齐
 苏州市房地产监测V3 的 zhi2-web-admin 中标题栏含 padding-left:12px 而上载区原贴左，新增 requirement-column 同列排版并将上传区设 margin-left:12px 对齐。
 

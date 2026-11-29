@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:29:19+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[getDeptNodeLabel,getDeptNodeId,useAreaDict,ZsPicker,deptName]命中7/7(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 部门树字段未归一化致区域不显示
 物业手持B端因接口返回字段与组件消费字段不一致导致行政区域不显示的已知问题及修复方案。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:44:11+08:00
+verdict_note: 苏州市房地产监测V3 houseLimitConstants.js、limitCancel.vue 命中，归档命中 resolveUnifiedHouseCode，统一房屋编码误取修复描述属实。
+---
 # 统一房屋编码误取房屋编号致显示异常
 苏州市房地产监测V3 房屋限制模块 houseLimitConstants.js 误取 houseCode 作统一房屋编码，导致房屋编号优先级高显异常。
 

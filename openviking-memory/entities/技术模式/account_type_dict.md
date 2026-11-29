@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:18:29+08:00
+verdict_note: 园区公共收益中ACCOUNT_TYPE(18)、acctypeVal(45)、acctypeId(101)、OpenDetailDialog(accountOpen/components/OpenDetailDialog.vue-93)均在，字典对齐修复属实。
+---
 # 业主开户账户类型显示数字修复（dictValue未对齐表单存值）
 业主开户详情查看账户类型显示50等数字，因表单存acctypeVal而字典选项dictValue用acctypeId导致不匹配。
 

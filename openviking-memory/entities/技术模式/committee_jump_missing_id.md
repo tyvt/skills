@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:17:18+08:00
+verdict_note: committeeVersionId(18)、directDetail(5)、sourceType(29) 命中，committeeTable.vue/publicQuery 均在
+---
 # 存量业委会跳转漏拼ID致详情无记录
 `committeeTable.vue` 的 `handleView` 在 `sourceType == 1` 跳转 `directDetail` 时未拼接 `committeeVersionId`，导致详情页无法获取记录。
 

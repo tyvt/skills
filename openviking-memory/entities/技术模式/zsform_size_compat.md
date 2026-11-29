@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:22:24+08:00
+verdict_note: 实机核对：引用文件 1/1 在 D-/repository 命中，关键实现令牌 5/8 于对应文件确认，描述与代码现状一致。
+---
 # ZsForm size 非法值兜底与旧值映射
 父组件透传非法 size 致 Object.assign 覆盖默认 'default' 传 ElForm 触发自定义校验失败，需在 zs-form 封装层兜底映射。
 ## 问题根因

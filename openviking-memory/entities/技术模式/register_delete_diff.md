@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T13:46:00+08:00
+verdict_note: 记忆称「全仓库未发现 deleteAnonymous」，但苏州市房地产监测V3 实存 appendixAnonymous.js 的 deleteAnonymousAppendix 及 /file/appendix/deleteAnonymous，结论被现状推翻。
+---
 # 三种注册流程删除API不一致探索
 苏州市房地产监测V3 三种注册流程在 Step3 要件上传阶段均有上传/删除 UI，但删除 API 实现不一致。
 

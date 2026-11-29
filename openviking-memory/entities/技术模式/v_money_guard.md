@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:28:50+08:00
+verdict_note: 实机核对：引用文件 3/3 在 D-/repository 命中，关键实现令牌 16/18 于对应文件确认，描述与代码现状一致。
+---
 # v-money 指令空值守卫
 太仓G 项目大量 `v-money:2` 未传对象绑定，指令 inserted 时 binding.value 为 undefined，直接解构会抛 TypeError。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:40:00+08:00
+verdict_note: 苏住房C .env.production/.env.test 命中 VITE_APP_API_BASE_URL=./api/v2.0，v1Instance源码命中
+---
 # 苏住房C H5子路径部署接口必须用相对路径
 苏住房C 的 H5 部署在子目录（如 /testh5/）时，.env 的接口前缀必须用 ./ 相对路径而非 /api，否则请求打到域名根全部 404。
 

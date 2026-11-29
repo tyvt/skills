@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:20:40+08:00
+verdict_note: 苏州V3 ProjectCertificateTabs.vue 与 form-content-col 存在，证书筛选条布局修复与代码一致。
+---
 # 证书管理筛选条UI修复
 苏州市房地产监测V3 证书管理 UI 筛选条已按 CSS 分析修复，待本地验证。
 

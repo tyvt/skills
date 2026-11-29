@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:46:13+08:00
+verdict_note: openH5/system-hero.svg/95e53d5 仅命中记忆归档自引用，zhi2-mobile-admin-h5-b 项目源码不在本地，无真实代码证据。
+---
 # zhi2-mobile-admin-h5-b-unlimited
 苏州住房 B 端管理后台 H5 项目（GitLab `zhi2-mobile-admin-h5-b-unlimited`），uni-app + Vue3，包管理器 npm，构建命令 `npm run build:h5`，主分支 main。
 

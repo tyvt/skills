@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:59:20+08:00
+verdict_note: 园区物管2.0 fundPanorama/chartConstants.js 命中 apply.svg/fill/replace/color，apply.svg 实际存在于 assets/images/mapOverview/，与记忆一致。
+---
 # SVG 图标换色只替换 path fill
 大屏页按色值替换 SVG 图标颜色时，正则只替换第一个 fill 会误改根节点 fill="none"，必须只替换 path 上的十六进制色值。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

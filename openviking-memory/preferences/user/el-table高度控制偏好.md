@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:48:51+08:00
+verdict_note: 实存 -max-height="tableHeight" 用法（tool/gen/detail.vue、editTable.vue 等）；抽屉/Tab 弃用固定 height 的偏好有代码佐证。
+---
 - 在抽屉/Tab 场景下，el-table 弃用固定 `height`，改用 `:max-height="tableHeight"`（例如 498px）配合 `min-height` 控制滚动与视觉高度
 - 固定 `height` 模式在抽屉/Tab 场景偶发失效，会使 `el-table__body-wrapper` 算为 60px 仅显示 1 行
 - 涉及文件：src/components/zsTable/index.vue

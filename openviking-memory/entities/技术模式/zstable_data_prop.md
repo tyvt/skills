@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:52:00+08:00
+verdict_note: zs-table.vue 命中 $attrs.data/calculateTableHeight/tableData/observeTableResize，prop化高度修复属实
+---
 # zs-table数据prop化高度计算
 园区物管2.0 的 zs-table 把 data 从 $attrs 改成显式 prop 后，$attrs.data 恒为 undefined 导致表格高度只算 1 行。
 ## 问题背景

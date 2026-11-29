@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:44:42+08:00
+verdict_note: 园区物管2.0 归档 008.md 命中 assetPanorama、grid.bottom、scale-clip、effectiveDesignH、chart-block__canvas，视口裁切修复属实。
+---
 # 数据大屏固定视口布局裁切与滚动三坑
 数据沙箱类大屏页采用固定视口+transform 缩放时，stage 锁高与 overflow:hidden 会裁掉坐标轴并导致留白横跳。
 
@@ -20,7 +25,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

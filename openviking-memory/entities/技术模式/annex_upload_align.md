@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:55:25+08:00
+verdict_note: 实机核对：符号「AppendixRequirementCard」在 苏州市房地产监测V3 等真实代码命中(2处)，与记忆描述一致
+---
 # 要件上传组件与标题栏左对齐修复
 苏州市房地产监测V3 修复上传图片组件虚线框比标题文字更靠左的对齐问题。
 

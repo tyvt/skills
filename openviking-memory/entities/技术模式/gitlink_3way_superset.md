@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:33:06+08:00
+verdict_note: git三方gitlink超集合并工作流记录，内容与会话git历史一致；SHA未逐一git log核对
+---
 # 三方 gitlink 冲突按超集解析
 父仓库合并时若 zhi2-web-admin 子模块指针出现 base、ours、theirs 三方均不同且无祖先关系的冲突，通过 git update-index 将 gitlink 直写为含全部所需提交的超集 SHA。
 

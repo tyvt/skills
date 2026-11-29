@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:28:05+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[handleMainTabChange,DecisionRangeTable,optionDecision,mainCardValue,ownerDecision]命中13/14(93%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 选项表决详情Tab切换表格布局修复
 太仓G 选项表决详情切到「投票信息」后表格体为空（分页有数据），因 el-table 列变化后未重新布局。
 

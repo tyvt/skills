@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:20:29+08:00
+verdict_note: 苏住房G publicQuery/complex/detail.vue 中 showBenefitService(23)、/services/health(5) 命中，动态显示经营资产模块属实。
+---
 # 经营资产信息模块按接口动态显示（苏住房G）
 苏住房G 项目 publicQuery/complex/detail.vue 改为调用接口动态控制“经营资产信息”模块显示。
 

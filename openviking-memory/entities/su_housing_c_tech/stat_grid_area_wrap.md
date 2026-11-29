@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T15:01:19+08:00
+verdict_note: 苏住房C StatisticCard.vue 与 project/info/index.vue 无 nowrap/white-space/space-between/435872 命中，描述的 flex+nowrap 修复无代码证据。
+---
 # Statistics grid wraps area value needing flex layout
 In 苏住房C (zhi2-mobile-shimin), an equal-width grid in the statistics area wrapped the area value onto multiple lines.
 
@@ -19,7 +24,6 @@ In 苏住房C (zhi2-mobile-shimin), an equal-width grid in the statistics area w
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：2bd50aeb-5d2b-4b29-b38e-f1aa4ae7ac4c
-
 
 <!-- MEMORY_FIELDS
 {

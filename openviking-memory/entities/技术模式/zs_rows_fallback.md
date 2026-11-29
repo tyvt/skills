@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:22:19+08:00
+verdict_note: 苏州V3 zs-select-dialog.vue 与 -func.vue 含 extractListData/listKey，rows 回退 data 修复与代码一致。
+---
 # 监管弹窗默认rows取数致data列表空
 zs-select-dialog.vue 的 getList 写死 listKey='rows'，接口返回 data 数组时 tableData 非数组显示暂无数据，已修复为回退至 data。
 

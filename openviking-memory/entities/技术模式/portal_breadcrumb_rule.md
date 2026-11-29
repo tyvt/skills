@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:52:42+08:00
+verdict_note: 门户命中PortalBreadcrumb与public-portal前缀，共享面包屑组件属实。
+---
 # 门户对外页面面包屑规则
 门户对外门户（/#/UnifiedLogin）从首页进入、有层级关系的页面补充面包屑，无层级页面不显示。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:55:39+08:00
+verdict_note: 报告清单命中dsh-tool-workflow/workflow，插件注册属实；与当前workflow已禁用现状一致。
+---
 # workflow 工具插件
 DSH 的 workflow 工具插件 dsh-tool-workflow，注册工具名为 workflow。
 

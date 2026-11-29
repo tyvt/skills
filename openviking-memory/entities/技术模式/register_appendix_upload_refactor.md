@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:29:15+08:00
+verdict_note: companyRegister.js含uploadAnonymous与uploadAppendixFile
+---
 # 产品2.0 企业注册附件上传接口改造
 产品2.0 企业注册流程中的附件上传接口已统一替换为 `/file/appendix/uploadAnonymous`。
 

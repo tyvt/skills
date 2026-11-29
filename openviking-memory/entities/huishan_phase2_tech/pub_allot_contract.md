@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:15:05+08:00
+verdict_note: filterZeroRemain、remainApplyAmount、contractReservedAmount、haveWithdrawAmount 均命中，pubAllotNotice 等文件齐全
+---
 # Fund Allotment No-Contract Frontend
 Huishan Phase 2G zhi2-web-admin Zentao task 2393 implemented no-contract fund allotment applications and multiple withdrawals against one contract.
 
@@ -23,7 +28,6 @@ Huishan Phase 2G zhi2-web-admin Zentao task 2393 implemented no-contract fund al
 - On 2026-11-13, a database check confirmed the Huishan Dameng `T_JG_ALLOT_NOTICE` table lacked `HAVE_WITHDRAW_AMOUNT` and `CONTRACT_FLAG` columns, while the Suzhufang test database had them, proving task 2393 server-side work was not implemented; integration was therefore impossible (see Bug 6559).
 - On 2026-11-13, Bug 6559 frontend work was fixed and committed: Huishan `6fc3bb94d` (`develop/v2.6.2-huishan`) and Suzhufang `4a32dc38f` (`develop/v2.6.2-suzhufang`), both changing only detail.vue (adding noticeAmount and getDetail fallback); Zentao 6559 was set resolved/fixed (zt_action 92984) and reassigned to fuxiachao; visual page verification was not stable because of a login captcha race, so the note recommended joint verification before closing.
 - Source session: 2026-11-12; code baseline: `develop/v2.6.2-huishan`.
-
 
 <!-- MEMORY_FIELDS
 {

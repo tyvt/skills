@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:51:00+08:00
+verdict_note: 苏住房G命中managementSubjectName/chargeMethodOptions/benefit_management_subject，新增列属实。
+---
 # 物业管理区域查询：管理主体与收费方式（苏住房G）
 苏住房G 物业管理区域查询页（publicQuery/complex/index.vue）已新增「管理主体」「收费方式」列与筛选。
 

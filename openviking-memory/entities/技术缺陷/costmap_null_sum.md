@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:09:38+08:00
+verdict_note: 园区物管2.0 accountOpen/components/index.vue-174 defaultSum、-176 {...defaultSum,...sumFromApi} 合并；CandidateConfigTable 用 response.costMap?.waiver，与记忆一致。
+---
 # costMap空值未防护致sum读取报错
 维保开户模块中 response.costMap 为 null/undefined 时直接读取 sum 会报错，需可选链与默认合并兜底。
 

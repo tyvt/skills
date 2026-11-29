@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:16:29+08:00
+verdict_note: getPubQuarterlyDeclaration(2)、syncProjectInfoFromHouseList(4)、refresh(16) 命中，昆山市民 benefit 相关文件齐全
+---
 # 公共收益页面接口调用缺陷
 昆山市民小程序公共收益页面（benefit）从开发至今逐步叠加多类接口调用设计缺陷，导致列表数据无法正常加载。
 
@@ -26,7 +31,6 @@
 - 来源会话ID：2c38c33c-ca79-4a52-aad9-5b1eb44802bd
 - 代码基线：none
 - 验证证据：cursor session 提取（extracted source=cursor project=昆山市民）
-
 
 <!-- MEMORY_FIELDS
 {

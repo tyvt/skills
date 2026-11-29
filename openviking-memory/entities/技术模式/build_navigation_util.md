@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:56:07+08:00
+verdict_note: 实机核对：符号「presale/permit/component」在 苏州市房地产监测V3 等真实代码命中(2处)，与记忆描述一致
+---
 # 公共路由解析工具 buildNavigationByFilePath 修复
 苏州市房地产监测V3 中 `ruoyi.js` 的路由按文件路径查找工具已修复并新增 `buildNavigationByFilePath`。
 

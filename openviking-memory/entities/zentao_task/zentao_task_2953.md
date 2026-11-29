@@ -1,40 +1,37 @@
 ---
 audit_status: valid
-last_checked: 2026-11-28T13:29:37+08:00
-verdict_note: 物业手持B端 实见 h5RouteMap、openH5、workbench(4处)，2953 工作台入口/跳转代码锚点存在，进行中任务记忆与现状一致。
+last_checked: 2026-11-29T10:17:53+08:00
+verdict_note: 命中 h5RouteMap、openH5、workbench、from=handheld，禅道2953 工作台入口与跳转描述属实。
 ---
-# ZenTao Task 2953
-ZenTao task 2953 / story 1548 "workbench new entries and redirects" entered implementation on 2026-11-26; two-repo code changes were done and equivalent-cost cap triggered handoff.
+# 禅道任务2953工作台新增入口及跳转
+禅道任务2953/story1548要求在工作台与H5端落地四项入口、筛选和跳转改动，相关代码与验证已完成但提交回写仍待处理。
 
-## Requirements
-- Workbench "常用功能" adds 5 entries (巡检记录/巡查填报/隐患上报/物业自查/汛中巡检) and 3 groups (电动车巡检/项目检查/防台防汛); common shortcuts and group entries must point to the same H5 link.
-- Property self-check start must default the management area to the area selected at the page top.
-- Four checks (property self-check/street/district/city) remove the first "更多筛选" item "行政区划".
-- Street/district/city checks remove the "发起检查" button.
+## 需求与完成标准
+- Workbench“常用功能”新增5个入口（巡检记录/巡查填报/隐患上报/物业自查/汛中巡检）和3个分组（电动车巡检/项目检查/防台防汛）；常用快捷方式与分组入口必须指向同一H5链接。
+- 物业自查发起页必须将管理区默认设为页面顶部当前选中区域。
+- 四类检查（物业自查/街镇/区县/市级）在“更多筛选”中移除首项“行政区划”；街镇/区县/市级检查移除“发起检查”按钮。
+- 完成标准：四项要求落地、用户确认验证图、两仓提交推送、禅道2953附图回写。
 
-## Repo decisions
-- `物业手持B端` is a uni-app project with only src/pages/workbench/index.vue and no "项目检查" page; git had only untracked bun.lock.
-- Requirements 2–4 project-check pages are in sibling repos `苏住房防汛C端` / `苏住房G`.
-- Requirement doc gave no new H5 URLs and repo had no link config; user confirmed both repos must be changed and sibling routes reused.
+## 代码与环境决策
+- 物业手持B端是uni-app项目，仅有src/pages/workbench/index.vue且无“项目检查”页；git起初只有未跟踪bun.lock。
+- 需求2–4的project-check页在兄弟仓苏住房防汛C端/苏住房G；需求文档未给新H5 URL且仓库无链接配置，用户确认两仓都要改并复用兄弟路由。
+- 权威规格：常用快捷方式与分组入口共用同一H5链接；仅项目检查和防台防汛有专门兄弟路由，巡查填报和隐患上报复用最接近的兄弟路由。
+- 顶部选中区识别为userStore.projectId/projectName并经from=handheld带入H5起始页；openH5追加H5 base和from=handheld，H5中用window.open、小程序中用webview导航。
+- audit_status=valid；last_checked=2026-11-28T13:29:37+08:00；verdict_note：物业手持B端实见h5RouteMap、openH5、workbench(4处)，代码锚点与现状一致。
 
-## Progress and browser validation
-- Plan review 84/100, 3 gray areas confirmed/locked, approved_sha256=02e249cc8b…; B-end completed two changes: workbench sections expanded to 6 groups (common functions +5 entries and 3 new groups), pages.json registered webview route. Cost 1.01M crossed 1.00M → P0 handoff; wrote 9-section D:/plan/物业手持B端/HANDOFF-CHAIN-禅道2953工作台新增入口及跳转-hop1-20261126-160042.md; hop1 schedule-2c7e02eb… 16:01:28 target=new_once. 2026-11-26 hop2 read §5 chain_id=禅道2953工作台新增入口及跳转/hop=2, §4 nonempty → continue; §8 completed items forbidden: two-repo code + npm run build EXIT=0, authoritative spec review, hop1 evidence.
-- Frontend gate blocked by B-end localhost:8180 credentials (account+password+captcha; panel login_user=null, privacy DB no account); clarify-first obtained credentials. Doc §8 H5_BASE=...h5-zhishu.shimin...zhi.com from sibling vite.config.ts:6 differed from user gateway ...h5.query....zhishusz.com; doc won, H5_BASE unchanged, gateway only local verification proxy target. Credentials registered/verified in deployment panel: password in privacy DB (no plaintext), property/admin roles and H5 gateway included; fixed `secret_ref` mismatch where login_user=601117997 property role was overwritten by admin ref. Cost 158k>150k → handoff doc + hop4 schedule 16:19:09 target=new clean session with four prompts.
-- hop7 (08:37–08:44): chain doc §5 hop=6, schedule hop=7, cap → hop8; continue §4; do not redo two-repo code/build(EXIT=0), credentials, login-page tagging, captcha command fix. Browser notes: MSYS timeout returns 126 so unused; hanging command moved to background with output returned; never kill hanging job because previous kill broke browser CLI bridge; after reopen three inputs lacked DOM ids (hop6 tagging lost), stable order account/password/captcha, retagged; CLI supported `network requests`/`network console`; captcha was valid JPEG (2892B), expression `8-2=?`; login root cause: POST /api/v2.0/security/auth/userLogin returned 400 and toast "用户名或密码错误" twice, captcha passed, likely uni-app DOM value changed but Vue data unsynced, next hop use HAR to confirm body.
-- hop7 cost 157k handoff: wrote D:/plan/物业手持B端/HANDOFF-CHAIN-禅道2953工作台新增入口及跳转-hop7-20261126-1643.md; hop8 schedule-19d21b39-f730-40a4-9409-4da34101c82c (session-a5106a55…, 16:44:08, new_once); did not kill browser job, preserving bridge. hop13 (chain_id unchanged, no maxHops, no "last hop" labels, finish only when §4 clear): gateway conf fixed/reloaded and failure root excluded; refreshed page then patched XHR `__netlog` (invalid after refresh); vision solved `3+5=?`→8; account 601117997/password from privacy DB, single-quote fill readback correct; Windows temp path used because MSYS /tmp and Windows python do not interoperate.
-- hop13 login succeeded via eval click on single `uni-button` (not click @e5), URL→`/#/pages/home/index`, user/permission/msg 200, token in localStorage (42259 chars). Current area=嘉樾时代花园 (projectId=667585159348728), workbench `/#/pages/workbench/index` loaded 6 groups, checked h5RouteMap/openH5/handleMenu anchors src/pages/workbench/index.vue:197-256. Cost 152k handoff: wrote 9-section D:/plan/物业手持B端/HANDOFF-CHAIN-禅道2953工作台新增入口及跳转-hop13-20261126-1706.md; hop14 schedule at 17:06:46, active, schedule_list first, P0 top confirmed; did not rerun build/credentials/conf/captcha recognition.
-
-## Pending work
-- agent-browser real verification: 6 group redirects + new entry redirects + req2/start carries selected area, req3/more filter hides 行政区划, req4/checkType 2/3/4 hides 发起检查.
-- Screenshot self-check + present + inline (`screenshot --full` → `$env:TEMP/zentao-2953/`), ask_user_question confirmation; after confirmation commit/push both repos + ZenTao 2953 writeback with image.
-- Clean temporary artifacts and jobs; if cap is hit again follow handoff chain, chain_id unchanged and no maxHops.
+## 已完成进度
+- plan review 84/100，3处灰区确认并锁定，approved_sha256=02e249cc8b…；B端工作台扩为6组，pages.json注册webview路由；H5改动完成；两仓npm run build EXIT=0。
+- 更早完成的工作包括禅道证据、两仓定位、批准计划回填approved_sha256、常用功能从3项扩为8项并新增3组。
+- B端localhost:8180登录凭证一度不可用；凭证已在部署面板注册验证（密码存privacy DB无明文，账号601117997/密码来自privacy DB且单引号填充回读正确，含property/admin角色和H5网关；修正secret_ref不匹配，login_user=601117997的property角色曾被admin ref覆盖）。
+- 登录根因/解决：POST /api/v2.0/security/auth/userLogin曾返回400和“用户名或密码错误”但验证码通过；hop13用eval点击单个uni-button后URL→/#/pages/home/index，user/permission/msg 200，token在localStorage（42259字符），当前区域嘉樾时代花园（projectId=667585159348728），工作台加载6组，锚点src/pages/workbench/index.vue:197-256。
+- 提交状态：用户确认验证并授权免二次问提交推送与禅道回写；提交回写仍待处理，费用阈值交接细节见交接链实体。
 
 <!-- MEMORY_FIELDS
 {
   "category": "zentao_task",
   "name": "zentao_task_2953",
-  "source_extraction_id": "e8d8784aa3c948b1924f4af1cfee6f85",
-  "version": 6,
+  "source_extraction_id": "2db5786b906544c9bb99a7978db98aba",
+  "version": 8,
   "memory_type": "entities"
 }
 -->

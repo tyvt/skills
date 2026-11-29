@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T18:48:34+08:00
+verdict_note: 全仓无 autoRetry、cursor-feedback.mdc 等配置产物，MCP 反馈配置项无法举证，疑为过时环境配置。
+---
 - 在 `settings.json` 中设置 `autoRetry: true` 以同步 MCP
 - 创建规则文件 `.cursor/rules/cursor-feedback.mdc` 以定义交互
 - 卸载占用端口 61928 的守护进程以释放端口
@@ -19,5 +24,12 @@
   "source_extraction_id": "658e5df35c0a45f2b7e6422f9dd57d90",
   "version": 2,
   "memory_type": "preferences"
+}
+-->
+
+
+<!-- MEMORY_FIELDS
+{
+  "version": 1
 }
 -->

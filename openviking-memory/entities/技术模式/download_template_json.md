@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:15:49+08:00
+verdict_note: 产品2.0 utils/index.js 命中 downloadBlobFileWithCheck，importTemplate/responseType/spFeeBill 齐备。
+---
 # 下载模板接口JSON报错兼容修复
 产品2.0 下载账单模板接口报错时返回 JSON 被当作 Blob 处理，需兼容 JSON 错误响应。
 

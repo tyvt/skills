@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T03:30:25+08:00
+verdict_note: 产品2.0代码getInstanceByDom为0，仅echarts.init(48)，所述实例复用修复不存在
+---
 # 同 DOM 重复 init 致 ECharts 实例已存在告警
 组件在 mounted 及 watch 中直接 echarts.init 同一 DOM 且绑定匿名 resize 监听，导致实例已存在告警与监听泄漏。
 

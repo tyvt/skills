@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:31:30+08:00
+verdict_note: vite.config.js含getFileProxyTarget返回VITE_APP_PROXY_ADDRESS
+---
 # getFileProxyTarget返回接口代理地址
 苏州市房地产监测V3 的 vite.config.js 中 getFileProxyTarget 改为直接返回 VITE_APP_PROXY_ADDRESS，使文件代理与接口代理同目标。
 

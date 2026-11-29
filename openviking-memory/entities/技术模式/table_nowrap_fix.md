@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:48:56+08:00
+verdict_note: 淮安物管命中white-space-nowrap与break-all，辖区列修复方向属实。
+---
 # 平台数据录入明细表换行修复
 淮安物管明细表修复数据行换行问题，保持表头可换行、辖区列单行显示。
 

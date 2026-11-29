@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:23:36+08:00
+verdict_note: V3 CompanySchemeDialog.vue-141有isChargeTypeProportion(5)、chargeType(50)、companyScheme(104)，比例收费校验属实。
+---
 # 服务方案按比例收费须校验0-100两位小数
 苏州市房地产监测V3 中服务方案收费类型为按比例时须校验 0-100 且最多两位小数。
 

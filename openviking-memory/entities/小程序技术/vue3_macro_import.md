@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:14:10+08:00
+verdict_note: CompanyItem.vue、PropertyItem.vue 仍保留 import { defineProps, defineEmits }，5 文件全清的描述与现状不符
+---
 # Vue3 script setup 误 import 编译器宏警告
 苏住房C 小程序多个 SFC 在 <script setup> 里误 import defineProps/defineEmits，编译时持续刷 compiler macro 警告。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:46:17+08:00
+verdict_note: 苏住房G SelectRecordProcedureDialog.vue 含 procedureCode 且无 width="160"，与去固定宽度改自适应（已同步多分支）描述一致。
+---
 # zs-table-column 列宽修复（苏住房G）
 苏住房G 项目中 zs-table-column 去除固定宽度改自适应的修复记录。
 

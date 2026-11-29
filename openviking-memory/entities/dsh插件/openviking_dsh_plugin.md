@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:44:46+08:00
+verdict_note: OpenViking 仓库文档实证 @openviking/dsh-memory-plugin 存在及 DSH 会话镜像链路；插件实体与机制属实，历史数值为带时点观察且未被现状推翻。
+---
 # @openviking/dsh-memory-plugin
 OpenViking 官方 DSH 插件（非社区版 @yadsh），把 DSH 会话实时镜像到 OpenViking，直连 127.0.0.1:1933。
 

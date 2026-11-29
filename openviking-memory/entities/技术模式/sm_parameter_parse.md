@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:18:18+08:00
+verdict_note: SmParameterList/depositDetailApplyProjectNames/shouldShowDetailBtn 全仓 maintain.vue 无任何命中，无法证实
+---
 # 申请查看明细项目名解析
 从 SmParameterList 接口返回的首条数据解析 projectName 列表，控制「申请查看明细」按钮显示。
 

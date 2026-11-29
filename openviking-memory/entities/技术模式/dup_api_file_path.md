@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:13:57+08:00
+verdict_note: pricehouse/ 与 presale/ 两份 recordPriceHouse.js 均在，presale 版已标 @deprecated 转出到 pricehouse，两份同名分叉属实
+---
 # 同模块两份同名api文件致接口路径分叉
 苏州V3价格备案详情页楼幢Tab打开不发请求且报undefined.length渲染错误，根因为同名api文件多副本仅改一份。
 

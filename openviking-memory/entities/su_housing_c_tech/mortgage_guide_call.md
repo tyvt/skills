@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:46:00+08:00
+verdict_note: 苏住房C/zhi2-mobile-shimin/src/utils/index.js 有 export function callPhone，构建产物含 extractPhoneNumber，与房贷导引电话拨打功能描述一致。
+---
 # 房贷导引电话号码点击拨打功能
 苏住房C 房贷导引各银行详情页联系方式已支持点击唤起拨号，并新建本地详情页替代原外部 webView。
 

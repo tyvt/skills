@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:31:01+08:00
+verdict_note: 苏住房G publicQuery/complex/index.vue 实机含 sort-right-body 滚动容器(line30/585)，滚动修复描述一致。
+---
 # 物业管理区域查询页面滚动修复
 苏住房G 项目公共查询模块修复了物业管理区域查询页面右侧内容超出时无法滚动的问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:45:00+08:00
+verdict_note: utils/index.js/env/mp.js/vite.config.ts 命中 MEDIA_PATH_PREFIXES/isV1MediaPath/IMAGE_BASE_V1/szfang.szfcweb.cn，V1/V2分流属实
+---
 # 图片地址两套CDN前缀分流：V1走szfang.szfcweb.cn其余走V2
 苏住房C小程序zhi2-mobile-shimin接口返回媒体路径有两种世代前缀，须靠路径前缀判别落哪套base。
 

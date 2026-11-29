@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:14:36+08:00
+verdict_note: 合同正文条款差异无本地源码，记忆自述按行业示范文本推断，非可核查代码事实
+---
 # 商品房网签预售与现售合同签订
 苏州市房地产监测V3 中「预售合同签订 / 现售合同签订」是商品房网签里两种合同类型的入口，前端页面主要在 commercialHousingSales/presale/contractView 等路由引用。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

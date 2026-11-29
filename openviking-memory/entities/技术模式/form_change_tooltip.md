@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:49:29+08:00
+verdict_note: 苏州市房地产监测V3 存在 utils/formChangeTooltip.js，含 resolveFormChangeTooltip/pickRegionFieldValue 及 108.89 与"108.89"同值注释，修复属实。
+---
 # 变更前后值未统一格式化致原值角标误显
 苏州市房地产监测V3 的 zhi2-web-admin 中变更编辑页缺乏统一格式化比较，语义相同值仍显示红色「原值」角标。
 

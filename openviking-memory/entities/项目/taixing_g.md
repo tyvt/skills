@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:49:21+08:00
+verdict_note: 泰兴G 子模块当前正处 develop/v2.6.2-taixing，父仓 develop/v2.6.2，8107 端口有据；仓库归属与分支结论成立。
+---
 # 泰兴G前端仓库
 泰兴物管（泰兴G）前端仓库，使用 zhi2-web-admin 作为子模块，从苏住房G派生，用于泰兴物业管理端H5。
 
@@ -15,7 +20,6 @@
 - 构建使用 bun，依赖偶有缺失（lodash.debounce、zrender 等），属既有环境缺陷
 - 本地 nginx 站点端口 8107，root 指向 D:/repository/泰兴G/dist，用于验证大屏
 - 提交：子模块 1dcbf404e（推至 -taixing），父仓库 64e7b6a（推至 develop/v2.6.2）
-
 
 <!-- MEMORY_FIELDS
 {

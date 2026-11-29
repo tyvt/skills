@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:55:08+08:00
+verdict_note: 实机核对：符号「Ref8443Inspection.vue」在 苏住房防汛C端 等真实代码命中(2处)，与记忆描述一致
+---
 # 苏住房防汛C端
 Suzhou Housing flood-control C-end H5 project (uni-app Vue3), covering backend services, frontend state, deployment, and ongoing fixes.
 

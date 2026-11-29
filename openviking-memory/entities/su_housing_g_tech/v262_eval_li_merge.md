@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:59:09+08:00
+verdict_note: 实机核对：符号「Verification」在 城建馆G端 等真实代码命中(2处)，与记忆描述一致
+---
 # Submodule zhi2-web-admin v2.6.2-suzhufang evaluation→li Merge
 Suzhou Housing G parent-child repos: develop/v2.6.2-suzhufang-evaluation merged into develop/v2.6.2-suzhufang-li and pushed.
 
@@ -13,7 +18,6 @@ Suzhou Housing G parent-child repos: develop/v2.6.2-suzhufang-evaluation merged 
 ## Verification
 - Parent -li contains eval tip a9a5c55 ancestor; submodule -li contains submodule eval tip ancestor; parent gitlink = submodule remote -li = e964dce88.
 - Project: 苏住房G; source session: 2026-11-09 evaluation→li merge task.
-
 
 <!-- MEMORY_FIELDS
 {

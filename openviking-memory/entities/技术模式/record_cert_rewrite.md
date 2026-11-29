@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:50:18+08:00
+verdict_note: RecordCertificateDialog.vue 存在并含 recordTermEnd/recordTime(84/88/275行) 字段映射重写在位。
+---
 # 带背景图的登记证书对话框重写
 在 苏州市房地产监测V3 项目中，`RecordCertificateDialog.vue` 已根据设计重写，移除了旧表格并使用了横向A4背景图的证书样式。
 

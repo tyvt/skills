@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:16:59+08:00
+verdict_note: 无锡嵌入H5 usePortal.js/portal.js 命中 runLingXiSelectMyHouse/selectMyHouse/authCode。
+---
 # 业主绑定房屋接口链路
 无锡市区小程序嵌入H5中「业主绑定房屋」分门户灵犀绑房与H5内自助添加两条主链路，查询已绑定房屋为只读接口。
 
@@ -13,7 +18,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=无锡市区小程序嵌入H5
-
 
 <!-- MEMORY_FIELDS
 {

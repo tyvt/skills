@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:44:43+08:00
+verdict_note: 产品2.0 src/utils/passwordEncrypt.js 实机存在，含 A-16-Byte-keyValA-16-Byte-keyVal 与 CBC，与 AES-CBC 加密恢复描述一致。
+---
 # 登录密码加密恢复
 产品2.0 的 zhi2-web-admin 已恢复登录密码 AES-CBC 加密传输，用户登录与机构登录均使用密文。
 
@@ -13,7 +18,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

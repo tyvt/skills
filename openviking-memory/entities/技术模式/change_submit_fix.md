@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:46:45+08:00
+verdict_note: toB/companyRecord/detail.vue 与 agencyRecord/detail.vue 含 changeDetailPersisted，产品2.0 有 company-record-change.spec.js，与按钮显隐修复描述一致。
+---
 # 企业档案变更提交按钮显隐修复
 产品2.0 的 zhi2-web-admin 修复企业档案变更页「保存」「提交」按钮同时出现的问题，并补充 E2E 断言。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

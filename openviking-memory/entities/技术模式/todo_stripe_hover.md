@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:49:15+08:00
+verdict_note: HomeTodoTable.vue 无 #fafafa !important 斑马纹声明（#fafafa 仅用于表头 th），记忆描述的问题态不存在。
+---
 # HomeTodoTable 斑马纹 !important 冲突 el-table 悬停
 首页待办表对斑马纹行写 `#fafafa !important` 会压过 element-ui 与操作列组件的 hover 规则，致悬停无背景。
 

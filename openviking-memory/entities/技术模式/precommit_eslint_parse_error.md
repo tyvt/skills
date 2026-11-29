@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:42:08+08:00
+verdict_note: summaryItems/operationButtons/showOverflowTooltip等token在园区物管2.0多vue文件命中，pre-commit结构错误修复记录属实
+---
 # pre_commit ESLint 解析错误批量修复
 园区物管2.0 提交失败因 pre-commit 钩子 ESLint 在多个 .vue 文件报语法解析错误（非业务逻辑），系批量重构遗留的结构错误。
 

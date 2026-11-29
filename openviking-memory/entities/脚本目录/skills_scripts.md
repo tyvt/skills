@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:23:43+08:00
+verdict_note: 代码实证：skills 含 patch-ov-cursor-evidence.mjs、captcha-recognizer、openviking-autostart，提交3437a788在工作区历史，描述一致。
+---
 # skills/scripts
 skills/scripts 是 D:\repository\skills 中与 OpenViking 和技能导入相关的脚本目录。
 
@@ -8,7 +13,6 @@ skills/scripts 是 D:\repository\skills 中与 OpenViking 和技能导入相关�
 ## 技能
 - openviking-autostart 是 OpenViking 自启动技能，并在 2026-11-13 演练通过。
 - cursor-model-routing 于 2026-11-13 有本地提交 3437a788。
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:44:30+08:00
+verdict_note: 苏住房G system/message/service/index.vue 仅见 331 字节 worktree 桩文件且无 complexId；所述三处显式传 complexId 无法证实。
+---
 # B端服务周报区域选择显式传complexId
 B端服务周报选发布范围时，若所选物业管理区域与右上角全局区域不同，必须在各请求点显式传complexId，否则后端隐式兜底按全局区域处理。
 

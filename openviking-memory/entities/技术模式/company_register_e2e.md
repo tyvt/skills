@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:45:40+08:00
+verdict_note: zhi2-web-admin/e2e 下 company-register-admin-helpers.js 及多份 spec 存在且含 companyRegisterId，全流程e2e属实
+---
 # 企业注册全流程主管审核 e2e 用例
 苏州市房地产监测V3 将企业注册全流程纳入主管部门审核，新增 e2e 辅助与扩展 spec 覆盖全流程用例。
 

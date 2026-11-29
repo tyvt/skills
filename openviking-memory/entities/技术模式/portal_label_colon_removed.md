@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:45:31+08:00
+verdict_note: 门户 PropertyPages.vue 字段标签（项目名称/公司名称等）无尾随全角冒号，公文/查询冒号按例外保留，与描述一致
+---
 # 门户二级页弹窗字段标签去除全角冒号
 门户 publicPortal 二级页与弹窗字段标签后的全角冒号统一去除，公文格式与查询文案冒号保留。
 

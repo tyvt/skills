@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:42:41+08:00
+verdict_note: ZsUploader.vue 的 handleUpload 用 tempFiles+Promise.all 并行上传(137行)，并有 limit 与 1024*1024*max 单张大小校验；与描述一致。
+---
 # ZsUploader多选图片只显示一张修复
 i淮安H5 的 ZsUploader 组件原只上传 tempFiles[0]，修复后遍历全部图片并行上传。
 

@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T09:42:15+08:00
+verdict_note: 苏住房C 归档 013.md 命中 ZsPicker、width- 97、space-between、zs-daterange-picker，编译产物 ZsPicker-dacf8218.css 含 width-97，改动描述属实。
+---
 # ZsPicker宽度不足全局修复
 苏住房C 表单 picker 因 `ZsPicker` 组件 `width: 97%` 导致右侧留白，已全局修复。
 
@@ -22,7 +26,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
 - 所属项目：苏住房C（zhi2-mobile-shimin）；来源会话ID：f0787ce5-27a4-4cf2-8c49-60dade6711ac；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:16:05+08:00
+verdict_note: saveForProgress、openProgressDialog、presalePermitBuildingId、refreshDetailSnapshot 均命中，相关文件齐全
+---
 # 楼幢进度维护前补保存无ID楼幢并保持编辑态
 未保存楼幢缺少 presalePermitBuildingId 致进度数据异常，进度维护前需补保存无 ID 楼幢并保持编辑态。
 

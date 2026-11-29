@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:21:31+08:00
+verdict_note: 苏住房G zs-advanced-query.vue-370 getNumberDot 白名单恰为四个计数字段，creditScore 已移除，属实
+---
 # 高级筛选数值字段被getNumberDot四舍五入
 zs-advanced-query 的 getNumberDot 整数字段白名单是唯一精度开关，误将计分字段列入会吞掉小数与区间取值。
 

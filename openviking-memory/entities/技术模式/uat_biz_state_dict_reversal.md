@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:20:13+08:00
+verdict_note: 苏住房G worktree pubRegulatoryAccount/index.vue-48 注释明确用 biz_state 勿用 BIZ_STATE(1/2 文案颠倒)，与记忆完全一致。
+---
 # UAT环境BIZ_STATE字典1/2文案与编码对调
 苏住房G的zhi2-web-admin列表页因UAT字典配置反了导致业务状态筛选结果颠倒，统一改用biz_state字典修复。
 

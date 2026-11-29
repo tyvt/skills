@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T19:20:27+08:00
+verdict_note: fundPublicity/detail.vue与bookkeepingDate字段在苏住房C真实产物中确认，bug锚点属实
+---
 # 明细字段按错日期字段取值致整块无数据
 苏住房C小程序pages_benefit/fundPublicity/detail.vue（物业服务企业账户明细）真实接口有返回数据但页面整块不显示。
 

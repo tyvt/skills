@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:30:00+08:00
+verdict_note: ViewOptionsList含onMounted/decisionInfoList，OptionCardList含redirectTo
+---
 # 决策项选择后不显示且提交无数据修复
 泰兴小程序决策页选完决策项后「我的选择」为空、提交无数据，根因是子组件生命周期与路由跳转方式错误，已修复。
 

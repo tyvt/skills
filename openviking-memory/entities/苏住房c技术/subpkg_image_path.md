@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:31:20+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[resolveStaticUrl,pages_main,ZsImage,message]命中4/4(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 分包静态图不能手写相对路径
 苏住房C小程序分包内手写原生image相对路径会被解析到主包而404，须统一走ZsImage组件。
 

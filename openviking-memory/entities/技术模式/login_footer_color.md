@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:19:07+08:00
+verdict_note: 园区物管2.0 命中 loginBottomTextColor、platformConfig、el-color-picker、.el-login-footer，底部文字色描述属实。
+---
 # 登录底部文字色取平台配置并回退#333
 园区物管2.0 登录页底部文字颜色从平台配置读取，缺失时回退 #333。
 

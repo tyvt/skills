@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:47:20+08:00
+verdict_note: 苏州市房地产监测V3 含 dialog-box、gap-16px（35处），新增合同弹窗间距收紧属实。
+---
 # 新增合同弹窗左右栏间距收紧
 苏州市房地产监测V3 的 zhi2-web-admin 调整「新增合同」弹窗左右栏空白样式。
 ## 改动内容
@@ -10,7 +15,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

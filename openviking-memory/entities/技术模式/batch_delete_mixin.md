@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:32:45+08:00
+verdict_note: personnelRecord与staffManagement的components/index.vue均含multiDeleteButton复用
+---
 # 列表批量删除复用mixin回退this.ids
 苏州市房地产监测V3中personnelRecord与staffManagement的列表批量删除改为复用mixin的multiDeleteButton，并回退this.ids避免读取错误。
 

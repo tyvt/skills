@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:49:58+08:00
+verdict_note: 园区公共收益 pubBankDetailDay/index.vue 实存 validateBankReceiptQueryParams 与 shouldUseBankReceiptMode；银行回单查询限制修复一致。
+---
 # 银行回单模式验证阻止了已对账查询
 在 Park Public Benefit (zhi2-web-admin) 项目中，pubBankDetailDay/index.vue 中的 validateBankReceiptQueryParams 和 shouldUseBankReceiptMode 函数错误地将对账状态限制为“未对账”，阻止了已对账回单的查询。
 

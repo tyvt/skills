@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:16:14+08:00
+verdict_note: V3中SelectDialog(777)/selectDialog(139)、openRegulatoryAccountSelect(17)、selectRegulatoryAccountListByAdjust(1，allocation/detail.vue-566)均在，函数化迁移属实。
+---
 # 监管模块选择弹窗函数化迁移
 苏州市房地产监测V3 已完成监管模块选择弹窗迁移，统一为 src/views/supervision/utils/selectDialog/ 下的函数式 SelectDialog.open。
 

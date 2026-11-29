@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:54:55+08:00
+verdict_note: 实机核对：符号「uno.config.ts」在 园区公共收益 等真实代码命中(2处)，与记忆描述一致
+---
 # UnoCSS 类名需加 display- 前缀
 项目 UnoCSS 经 uno.config.ts 生成 display-inline-block 而非 inline-block，标签类名需改为 display-inline-block 以自适应宽度。
 

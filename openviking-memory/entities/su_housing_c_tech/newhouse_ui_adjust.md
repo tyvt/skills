@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:15:40+08:00
+verdict_note: conditionScreening.vue 仍用 images/szf/reset.png，全仓 reset.svg=0，与新建 reset.svg/移除 reset.png 描述不符
+---
 # 新房与筛选弹窗UI调整
 苏住房C小程序完成了新房间距、筛选重置图标及两智一全页面的多处UI调整与修复。
 
@@ -13,7 +18,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

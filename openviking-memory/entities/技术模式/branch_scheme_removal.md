@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:51:00+08:00
+verdict_note: AgencyBranchDetail.vue 命中 buildSavePayload，schemeList/ServiceSchemePanel 已移除，服务方案删除属实
+---
 # 分支机构信息详情去掉「服务方案」
 苏州市房地产监测V3 项目 zhi2-web-admin 中分支机构信息详情页已移除「服务方案」整块内容。
 

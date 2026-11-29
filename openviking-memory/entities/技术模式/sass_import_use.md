@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:45:14+08:00
+verdict_note: 产品2.0 中 overviewEmpty.scss 由 @use 引用（16处），@import 仅1处，弃用警告消除属实。
+---
 # Sass 用 @use 替换 @import 以消除警告
 在 9 个组件中，将 `@import './overviewEmpty.scss'` 替换为 `@use './overviewEmpty.scss' as *;`，消除了弃用警告。
 
@@ -17,7 +22,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：4f89ea4c-149b-4217-b962-c76fcfb5aaea
-
 
 <!-- MEMORY_FIELDS
 {

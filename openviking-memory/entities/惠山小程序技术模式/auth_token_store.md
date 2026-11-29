@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:21:22+08:00
+verdict_note: 惠山小程序 api/index.js-28 注入 Authorization- Bearer、App.vue 引入 useUserStore、setStorageSync 持久化 token，均属实。
+---
 # 惠山小程序无登录页登录态store存
 项目为 JavaScript 非 TypeScript，无独立 login 页与 getPhoneNumber，登录态由 user store 持久化 token 并统一注入请求头。
 

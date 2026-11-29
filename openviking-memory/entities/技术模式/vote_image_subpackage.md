@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:15:03+08:00
+verdict_note: 核对：苏住房C pages.json 无 pages_vote 子包，house_szf 仅在 DecisionList.vue 以 images/house_szf.png 引用；图片复制到 pages_vote/static/images 的子包方案无法证实。
+---
 # Owner Vote List Image Subpackage
 小程序的静态图片不能在子包之间访问，导致 house_szf.png 显示失败。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

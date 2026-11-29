@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T08:26:37+08:00
+verdict_note: 声称 zs-button.vue 有 rest.type==='text' 删 type 设 link=true 的兼容逻辑；核对产品2.0/保障房G 等5份 zs-button.vue 均无该实现，描述与代码不符。
+---
 # ElButton type=text 弃用兼容
 Element Plus 3.0 将 `type="text"` 标废弃，页面改 `link` 并在 zs-button 做透传兼容。
 

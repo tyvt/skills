@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:51:48+08:00
+verdict_note: dict.js 命中 getDictsIncludeDisabled，personnelTypeDictMixin.js 存在，字典缓存分离属实
+---
 # 字典全量与常规必须用两套缓存key
 人员类型下拉需查看态显示停用项label、新增编辑态不出现停用项；字典全量与常规缓存key不能复用，否则互相污染。
 

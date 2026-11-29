@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:43:23+08:00
+verdict_note: 苏州市房地产监测V3 中 projectEmbeddedCertificateList mixin 存在（LicTable.vue 等引用），与证书管理操作列插槽修复描述一致。
+---
 # 证书操作列插槽未解构致字段未定义报错
 苏州市房地产监测V3中证书管理操作列插槽改为解构写法，解决certificateType未定义报错。
 

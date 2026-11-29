@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:18:30+08:00
+verdict_note: 园区物管2.0 中 ImageUpload、AnnexUpload 组件均在；结论为现场 Nginx/网关差异的排查启发，非可证伪代码断言
+---
 # 中文文件名上传仅某客户现场失败多为 Nginx/网关差异
 同一套前后端代码，仅某客户现场中文文件名上传失败，高概率为该现场 Nginx/反向代理/WAF 对 multipart 中文 filename 处理不一致。
 

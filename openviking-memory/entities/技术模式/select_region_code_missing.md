@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:58:31+08:00
+verdict_note: 无锡锡山V2 pubParkingRate/detail.vue 命中 applyPropertyProjectRow 与 regionCode，与记忆一致。
+---
 # 选项目仅回填地区名漏写编码
 benefit/pubParkingRate/detail.vue（停车位收费标准页，接口 benefit/pubParkingChargeStandard）的 applyPropertyProjectRow 仅回填 regionName 未写区域编码，致保存 payload 缺 regionCode。
 

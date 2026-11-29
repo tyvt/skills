@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:50:44+08:00
+verdict_note: 惠山二期H5 pages_poll/result.vue、form.vue 存在，背景图路径修复属实。
+---
 # 惠山poll页背景图路径错误缺陷
 惠山二期H5 的 pages_poll 页面因背景图相对路径多写一层，导致图片加载警告，已改为别名路径修复。
 

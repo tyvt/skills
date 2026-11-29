@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:22:16+08:00
+verdict_note: 代码实证：menuPath/formMode 字段在 zhi2-web-admin 代码中存在，与操作日志按 dataId+menuPath 跳转描述相符。
+---
 # 操作日志关联单据跳转
 园区公共收益系统操作日志列表关联单据列绑定 `dataId`，仅当同时存在 `dataId` 与 `menuPath` 时渲染可点链接跳业务详情。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:42:41+08:00
+verdict_note: 园区物管2.0 归档命中 setRow、houseId、formMode、handlePick、detailMixins，与详情页限定 add 模式读 setRow 的修复描述一致。
+---
 # detail_setrow_guard
 园区物管2.0 详情页 mounted 误读 sessionStorage.setRow 仅新增选资产路径写入的修复模式。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:40:56+08:00
+verdict_note: uno.config.ts存在，display-inline-block类名在H5项目vue中命中，pages_owner/decision产物命中，UnoCSS规则属实
+---
 # H5 项目 UnoCSS 用 display-inline-block 而非 inline-block
 H5 项目的 UnoCSS 由 uno.config.ts 中 display-(block|inline|inline-block|) 规则生成 display-inline-block 类名，不是原生 inline-block。
 

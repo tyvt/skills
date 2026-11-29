@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:41:04+08:00
+verdict_note: Project_Suzhufang.vue 的 swiper 仅用于 banner 轮播；图标导航仍用 scroll-view+scrollLeft 推算页码(L39,L199)，与记忆『改用swiper整页切换、不自己算scrollLeft』矛盾，flex均分公式未命中。
+---
 # 横向图标导航改用swiper
 苏住房C「苏找房」页顶部图标导航横向分页滑动UI错位，改用swiper整页切换+flex均分列宽解决。
 

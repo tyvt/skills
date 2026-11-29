@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:21:50+08:00
+verdict_note: 家园区一网通办 interceptor.ts(3)、请先登录(1)、userStore(76)、addInterceptor(1) 命中，登录判断机制属实。
+---
 # 家园区一网通办uni-app登录判断机制
 家园区一网通办是 uni-app 项目，无 Vue Router 与前端路由守卫，登录判断依赖 HTTP 响应层、Pinia userStore 与 URL token 三条路径。
 

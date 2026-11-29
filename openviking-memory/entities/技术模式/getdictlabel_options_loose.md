@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:52:16+08:00
+verdict_note: 无锡锡山业主决策H5/src/utils/index.ts 确实定义 getDictLabel（非归档真实代码），options 过严兼容修复的项目与文件属实。
+---
 # options类型过严致getDictLabel报错
 无锡锡山业主决策H5 中 getDictLabel 原对 options 类型假设过严，致 detail.vue 渲染报 find is not a function。
 

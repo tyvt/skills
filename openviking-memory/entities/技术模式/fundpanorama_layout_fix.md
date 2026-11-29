@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:43:11+08:00
+verdict_note: fundPanorama 的 api/benefit/fundPanorama.js 与 views/benefit/dataSandbox/fundPanorama/chartConstants.js 在产品2.0、园区公共收益均存在，与描述的文件布局一致。
+---
 # fundPanorama 账户余额与趋势图布局修复
 园区物管2.0 的 fundPanorama 中，趋势图固定高度导致容器塌陷、收入/支出趋势图重叠，已修复。
 

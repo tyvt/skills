@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:59:33+08:00
+verdict_note: 苏州市房地产监测V3 bond/detail.vue 命中 SelectDialog；当前改用 selectDialog 工具函数(openProjectSelect 等)，与记忆记录的组件修复方向一致。
+---
 # SelectDialog拆散致Vue SFC解析失败
 苏州市房地产监测V3 中 bond/detail.vue 的 SelectDialog 标签被拆散，导致 Vue SFC 未闭合标签解析错误及 Vite 热更新中断，合并修复。
 

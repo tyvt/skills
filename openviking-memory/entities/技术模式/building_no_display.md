@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:31:07+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[CashsaleSelectBuildingDialog,PresaleSelectBuildingDialog,PresaleProgressDialog,flattenCashsaleHouses,PresaleBuildingTable]命中12/12(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 楼幢号展示改用buildingNo
 苏州市房地产监测V3 完成「楼幢号」展示统一改用 `buildingNo`（无则回退 `buildingCode`），预售许可与现售备案模块同步对齐。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T18:18:01+08:00
+verdict_note: fund robustness_report.md/metrics_fusion_optimal.json 全 0 命中，仅 signal_generators.py 有 max_holdings 参数，核心产物无法核，无法证明有效
+---
 # 融合排序稳健性持仓上限与buffer归因
 投资推送项目中股息+低波融合策略的持仓上限显式化、buffer 归因与生产配置规则。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:28:10+08:00
+verdict_note: 实机核对：引用文件 4/4 在 D-/repository 命中，关键实现令牌 10/11 于对应文件确认，描述与代码现状一致。
+---
 # committeeTable 跳转存量业委会缺失 ID 修复
 产品2.0 项目修复 publicQuery/complex/components/committeeTable.vue 的 handleView 跳转逻辑 bug。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:23:36+08:00
+verdict_note: 产品2.0 git 分支确认 develop/v2.6.1、develop/v2.6.2、develop/v2.6.2-yulin 均存在，分支规则属实。
+---
 # 产品2.0 分支拓扑与改动落点规则
 产品2.0 仓库并行维护多分支，改动落点由目标分支是否已存在该文案/功能决定，262-yulin 为实际在用环境分支。
 

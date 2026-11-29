@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:46:12+08:00
+verdict_note: operatorAuthId 主键与 /company/.../bindSource/page 接口在产品2.0/园区公共收益 operatorAuth 模块均存在，与授权弹窗用 operatorAuthId 的描述一致。
+---
 # 授权弹窗operatorAuthId
 园区公共收益操作人员管理详情里行内「授权」弹窗拉取物业管理区域时，bindSource/page 必须用 operatorAuthId 而非 operatorId。
 

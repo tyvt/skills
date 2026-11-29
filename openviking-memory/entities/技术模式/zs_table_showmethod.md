@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:12:37+08:00
+verdict_note: 园区物管2.0 zs-table.vue showMethod/column.type===index/column.property||prop 均命中，rangeTable.vue 存在，描述属实
+---
 # zs-table 小计列识别失效致 summary 不渲染
 园区物管2.0 中 zs-table 的 showMethod 仅用 column.type==='index' 识别小计列，遇 selection 列或字段差异时 summary 整块不渲染。
 

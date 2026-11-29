@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T18:12:23+08:00
+verdict_note: list-type=picture-card/removeAppendixFile/EntrustSaleAddAppendix 均命中属实，但关键断言 --appendix-thumb-size 在 V3 源码 0 命中，描述与现状不符
+---
 # 要件宫格上传改为图片卡片式
 苏州市房地产监测V3 中将要件宫格（requirement-grid）可编辑上传改为 el-upload 的 picture-card 样式，并移除标题栏「文件上传」按钮。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:16:15+08:00
+verdict_note: 苏州V3 src/utils/companyRecordId.js 含 isUsableCompanyRecordId/resolveCompanyRecordIdFromRoute，qualificationRecord 接入，修复属实。
+---
 # 企业备案ID占位符过滤修复
 苏州市房地产监测V3 中修复 getByCompanyRecordId 请求体携带菜单未替换占位符（如 tabUuid）的问题，统一解析可用企业备案ID。
 

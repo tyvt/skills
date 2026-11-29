@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:21:40+08:00
+verdict_note: 代码实证：无锡市区H5 真实代码含 sfbFaceAuth/h5Context/sfbEncryptionLogin/clearSfbTokenIfStored/callSfbLivenessFaceAuth，鉴权分离描述一致。
+---
 # 无锡苏服办H5人脸集成落点
 无锡苏服办H5的人脸识别通过官方jssdk与sfbFaceAuth/h5Context封装实现，入口token仅限人脸SDK使用，业务Authorization须换内部token。
 

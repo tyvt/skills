@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:56:32+08:00
+verdict_note: 实机核对：符号「leaseApply/detail.vue」在 产品2.0 等真实代码命中(2处)，与记忆描述一致
+---
 # subVenueTable 导入路径错误
 在 leaseApply/detail.vue 中对 subVenueTable 的导入指向了 pubUseMoneyApply/components，而不是自身的包。
 
@@ -17,7 +22,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：e9d0317f-8909-475d-8300-5760a17efba4
-
 
 <!-- MEMORY_FIELDS
 {

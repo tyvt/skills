@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:14:47+08:00
+verdict_note: 关键环境变量 VITE_APP_FILE_PROXY_ADDRESS 在苏州V3 源码及所有 .env 中均不存在（仅记忆归档里出现），resolveServerAssetUrl 虽在但与描述的代理修复现状不符。
+---
 # 静态资源误代理多余v3.0层修复
 苏州市房地产监测V3 中静态资源被错误代理至含多余 /v3.0 路径且网关无文件服务，通过调整 vite 代理与新增环境变量规范路径修复。
 

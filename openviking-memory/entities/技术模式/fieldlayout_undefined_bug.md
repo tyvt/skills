@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:45:52+08:00
+verdict_note: detailLayout.js 命中 FORM_COL_TWO，fieldLayout 引用已清零，替换修复属实
+---
 # detail-template 组件使用了未定义的 fieldLayout
 常量模块 `fieldLayout` 未在 `contentInfo` 中定义，导致在 苏州市房地产监测V3 项目中出现 ReferenceError。
 
@@ -23,7 +28,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

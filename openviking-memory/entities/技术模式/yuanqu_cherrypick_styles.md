@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:26:11+08:00
+verdict_note: 园区公共收益 index.scss 实机含 sub-container 布局选择器，cherry-pick 保留本地布局约定描述属实。
+---
 # 园区yuanqu分支样式cherry-pick冲突处理约定
 子模块 zhi2-web-admin 从 develop/v2.6.1 批量 cherry-pick 到 develop/v2.6.1-yuanqu 时保留本地布局约定并合入上游样式优化。
 

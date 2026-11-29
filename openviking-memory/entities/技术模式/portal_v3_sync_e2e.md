@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:26:33+08:00
+verdict_note: 门户 auth-helpers.js 实机含 UnifiedLogin 登录步骤，与 e2e 登录适配描述一致。
+---
 # 门户V3组件同步与e2e登录适配
 门户 zhi2-web-admin 作为父仓子模块，常从苏州市房地产监测V3同期拷贝公共组件与全局样式，同步后需验证编译并适配e2e登录步骤。
 
@@ -20,7 +25,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:57:10+08:00
+verdict_note: 实机核对：符号「redirect/index.vue」在 无锡市区G 等真实代码命中(2处)，与记忆描述一致
+---
 # sfb分支合并main-v2.1裁决口径
 苏住房C市民端zhi2-mobile-shimin的sfb分支（苏服办渠道）需周期性合并main（suzhou-shiqu-suzhufang-main-v2.1）并手工解冲突。
 

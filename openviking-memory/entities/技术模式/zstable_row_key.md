@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:22:37+08:00
+verdict_note: 园区公共收益 AssetLeaseInfoTable.vue-3有row-key="assetLeaseId"，ZsTable透传row-key修复在真实源码命中(非仅归档)。
+---
 # ZsTable透传attrs需row-key
 项目 ZsTable 用 v-bind="attrs" 透传未声明 prop 到内部 el-table，缺 row-key 会报警告。
 

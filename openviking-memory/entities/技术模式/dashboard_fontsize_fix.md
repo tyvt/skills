@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:48:44+08:00
+verdict_note: marketMonitor/index.vue created() 内设 font-size-16px important，注释明确 1280~1440px 被压到14px，提前到 created 属实。
+---
 # 门户全局CSS压缩html字号导致大屏rem错位修复
 在 zhi2-web-admin 的 property/marketMonitor 大屏中，门户全局 CSS 在 1280 至 1440px 把 html 字号压到 14px 导致 rem 错位，已在 created() 锁定 16px 修复。
 

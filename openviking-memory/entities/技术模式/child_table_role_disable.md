@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:50:04+08:00
+verdict_note: 产品2.0/zhi2-web-admin/src/mixins/table.js-112 有 multiDeleteButton，layout 有 isCompanyAdmin 状态，与重写 multiDeleteButton 按角色置灰的描述一致。
+---
 # 子表按角色禁用操作按钮
 需求为某角色（如企业管理员 isCompanyAdmin）在详情页子表上「新增/删除」按钮可见但置灰时，需重写 multiDeleteButton + handleDelete 双层拦截。
 ## 问题根因

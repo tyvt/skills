@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:16:16+08:00
+verdict_note: 苏住房G worktrees/screen-motion/OperationBtnGroup/index.vue-40/197 cancelApprovalLoading 存在，forceShowSubmit 已移除，与记忆一致。
+---
 # 取消审核按钮去图标增loading
 OperationBtnGroup 的「取消审核」按钮移除图标并绑定 loading 防止重复点击。
 

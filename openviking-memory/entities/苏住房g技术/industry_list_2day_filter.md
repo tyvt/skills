@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:49:24+08:00
+verdict_note: 苏住房G src/utils/companyListQuery.js（4KB）实机无 TWO_DAYS_MS/TWO_YEARS_MS/"跨度最多可选择2天"，所述 2 天限制修复无法证实。
+---
 # 行业管理列表更新时间最多跨 2 天
 苏住房G 行业管理 6 个列表的「更新时间」筛选前后跨度最多 2 天，限制内聚到共享工具而非逐页改。
 
@@ -21,7 +26,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房G
 - 来源会话：84fe40ac-f546-41bc-9d7e-76bd876f4594
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:47:12+08:00
+verdict_note: $listeners/inheritAttrs/onXxx Vue3迁移笔记，zs-form/zs-input相关源码与组件文档命中，技术事实属实
+---
 # Vue3 移除 $listeners 需 $attrs 透传
 Vue3 移除 `$listeners`，事件监听合并至 `$attrs` 的 `onXxx`，组件访问即触发渲染警告。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:55:55+08:00
+verdict_note: 命中RegisterUploadItem/InstitutionUploadItem/Step3Appendix，上传UI全局提示属实。
+---
 # 企业要件上传 UI 全局提示且逐项同行
 苏州市房地产监测V3 企业注册 Step3 上传 UI 采用顶部单条红色全局提示，每项名称与星号同行显示，无逐项格式。
 

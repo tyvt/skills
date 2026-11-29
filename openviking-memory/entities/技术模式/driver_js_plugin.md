@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:39:25+08:00
+verdict_note: driver插件真实存在(zhi2-web-admin utils/driver.js)，defineSteps/$driver在App.vue、main.js命中；仅目录记为plugins略有偏差，核心封装属实
+---
 # driver.js 新手引导插件
 zhi2-web-admin 封装 driver.js 实现进入非首页时的自动新手引导。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:45:40+08:00
+verdict_note: v2.6.2-portal在门户version.json命中，/portal/sso/login与setStoredUserId在产品2.0/门户源码命中
+---
 # 登录页改版改错分支
 后台登录页改造需落在 develop/v2.6.2-portal 分支并基于门户逻辑重新整合，不可直接套用其他分支 UI 代码。
 

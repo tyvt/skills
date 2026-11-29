@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:23:31+08:00
+verdict_note: fund/backtest_html.py 实机 DEFAULT_GRANULARITY='day'、ytd 起点 end.slice(0,4)+'-01-01'、resetBtn 恢复默认，与记忆一致。
+---
 # 投资推送回测HTML图表默认筛选约定
 backtest_html.py 生成的交互图表须使用固定的默认横轴粒度与日期区间，重置操作须恢复该默认而非全回测区间。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:41:18+08:00
+verdict_note: 门户 public-portal-designs.ts 含 PORTAL_DESIGNS，scripts/portal-visual-reference.py 实存，设计稿对接描述属实
+---
 # 门户设计稿 PNG 与 PORTAL_DESIGNS 对接
 仓库视觉底座默认要求设计目录恰好 24 张 PNG、按文件名 Unicode 排序并与 PORTAL_DESIGNS 24 条逐条对应。
 

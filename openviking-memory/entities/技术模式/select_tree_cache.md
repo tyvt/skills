@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:44:09+08:00
+verdict_note: selectedTreeRow/showBusinessItemDialog在园区物管2.0 pubPaymentNotice/detail.vue命中，onTreeClick在zs-select-dialog-func.vue命中
+---
 # 树+表选择对话框中的树节点缓存
 在 园区物管2.0 项目中，在左侧树、右侧明细表的对话框场景（SelectDialog.open / zs-select-dialog-func）中，主数据的填充应使用左侧树中选择的节点。
 

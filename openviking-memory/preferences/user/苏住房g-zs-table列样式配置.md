@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:18:28+08:00
+verdict_note: 苏住房G worktrees 中 zs-operate-column.vue 含 showOverflowTooltip，表格列样式配置约定与代码一致。
+---
 - 列表列需换行时配 `showOverflowTooltip: false` + 专属 className 放开多行；需单行完整时同样关 tooltip 但必须显式给宽（width 或 slotWidth）。
 - 表格外层加专属 class 让表体横向滚动，窄屏靠滚动而不是压缩列。
 - 组件层小范围修复：合并列 className 时保留自定义类、弹性列显式设置 `showOverflowTooltip: false` 时不再强制 true。

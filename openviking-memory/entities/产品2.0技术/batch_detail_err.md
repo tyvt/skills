@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:48:04+08:00
+verdict_note: VoteResult.vue 命中 calculationChart、report.html 命中 publish，被误伤接口存在，分词改造经验与现状一致。
+---
 # 批量接口改 /detail 误伤动作与统计类接口
 按 V3 规范批量将拼主键的接口改为 POST …/detail 会误伤动作类与统计类接口，须按「实体详情 / 查询 / 动作」三类分词后改造。
 

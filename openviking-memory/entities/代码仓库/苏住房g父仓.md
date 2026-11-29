@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:02:06+08:00
+verdict_note: git log 确认 2adb355 子模块 zhi2-web-admin bump(bug6899)，develop/v2.6.2-suzhufang 在文档多处命中，父仓 gitlink 描述属实。
+---
 # 苏住房G父仓
 苏住房前端项目的父级 Git 仓库，通过 submodule gitlink 引用子模块 `zhi2-web-admin`（苏住房前端）。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T14:09:27+08:00
+verdict_note: 产品2.0 src/views/maintenance 下无 guaranteeDepositAccount 目录，仅归档JSON提及；源码无法证明该备注修复，判无效。
+---
 # 房屋质量保证金备注不显示修复
 修复房屋质量保证金管理详情页备注不显示的问题，涉及查看模式隐藏与数据解析不完整两处原因。
 

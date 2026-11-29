@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:46:00+08:00
+verdict_note: system/user/detail.vue 仍保留 this.$get('/system/user/')(273行) 与 postOptions，记忆称已删除该冗余请求，与现状不符。
+---
 # system/user/detail.vue 冗余请求修复
 产品2.0 修复用户管理新增用户时多余请求导致报错的问题。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

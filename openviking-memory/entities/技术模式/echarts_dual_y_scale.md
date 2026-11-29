@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T17:49:08+08:00
+verdict_note: 全部 10 个 fundPanorama/index.vue 均无 computeTrendAxisScale/alignTicks/countScale/fundScale，双 Y 轴去 alignTicks 的修复在代码中不存在
+---
 # 双 Y 轴量纲悬殊去掉 alignTicks
 园区物管2.0 双 Y 轴趋势图（份数 vs 万元）开启 alignTicks:true 后报刻度不可读警告。
 

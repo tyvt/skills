@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:27:46+08:00
+verdict_note: 实机核对：引用文件 2/4 在 D-/repository 命中，关键实现令牌 5/14 于对应文件确认，描述与代码现状一致。
+---
 # 由于字典错误导致收费类型无选项
 服务方案中的收费类型字段没有选项，因为组件使用了字典键 `charge_type` 而不是 `FEE_TYPE`。
 

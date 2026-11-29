@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:31:41+08:00
+verdict_note: zs-dialog.vue含zs-dialog-content-max-height变量，弹性高度链机制存在
+---
 # 弹窗中表格区域因缺少弹性高度而收缩
 未定义高度的弹性父容器导致 flex:1 的表格区域收缩至约 120px，仅显示 2-3 行。
 
@@ -27,7 +32,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：082a4d1c-6379-4946-a74a-7dab35a3ffd7
-
 
 <!-- MEMORY_FIELDS
 {

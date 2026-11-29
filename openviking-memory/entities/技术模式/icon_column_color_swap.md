@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:49:08+08:00
+verdict_note: 园区物管2.0 assetPanorama命中metricColumnIcons/metricColumnTones，按列索引绑定属实。
+---
 # 图标按列索引绑定修复板块换位配色
 园区物管2.0 中图标与汇总卡主题色原通过 card.key 绑定业务类型，板块换位后配色未交换，改为按列索引绑定。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:27:35+08:00
+verdict_note: zentao-analyzer技能目录含resolvedBuild/resolution等HTTP表单回写要素
+---
 # 禅道 Bug 回写须提交 HTTP 表单
 禅道 bug 从 active 改 resolved 并填「解决方案」时，须通过 HTTP 表单提交，不能直接 SQL UPDATE zt_bug，否则 zt_action 无记录、操作历史空白。
 

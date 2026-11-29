@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:50:17+08:00
+verdict_note: yiwen.png 图标资源与 ZsImage 分包 subpackage 写法在小 Programs 多仓存在，与发布角色页疑问图标分包解析修复描述一致。
+---
 # type.vue 发布角色页样式修复
 苏住房C 小程序 `pages_transaction/publishHouse/type.vue`（选择发布角色页）修复两类样式问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:20:05+08:00
+verdict_note: 苏州市房地产监测V3 中 type-amount 与 align-right 同现数=0，align-left(791)大量存在；与记忆二次校验0匹配一致。
+---
 # type amount 使用 align left
 全局范围内，type: 'amount' 使用 align: 'right' 应改为 align: 'left'。
 
@@ -15,7 +20,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=bugfix
 - 来源会话：9d21af84-c650-421a-bfb6-02ee07eee6e0
-
 
 <!-- MEMORY_FIELDS
 {

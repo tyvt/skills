@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T07:19:22+08:00
+verdict_note: .env.test 不入代码库，VITE_API_BASE_URL 配置无法在代码中核对，CI 构建修复描述无实证。
+---
 # CI test 构建需 .env.test 提供 VITE_API_BASE_URL
 test 部署站点因 CI test 构建缺少 .env.test 文件，导致 VITE_API_BASE_URL 为空并提示未配置。
 

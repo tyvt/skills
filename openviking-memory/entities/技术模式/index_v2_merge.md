@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:32:06+08:00
+verdict_note: home/index-v2.vue含currentMonth/CheckDataNav/statStartTime
+---
 # 首页合并审查三缺陷
 首页 index-v2.vue 分支合并后审查发现三类真实缺陷：方法漏写括号、统计周期双源、合并冲突丢布局。
 

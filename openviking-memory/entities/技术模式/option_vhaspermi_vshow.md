@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:16:54+08:00
+verdict_note: 太仓G 命中 optionDecision、v-hasPermi、v-show、v-if，v-show 换 v-if 修复属实。
+---
 # v-hasPermi 与 v-show 冲突导致多余按钮
 在项目太仓G的 optionDecision/detail.vue 文件中，v-show 与 v-hasPermi 的冲突导致了多余按钮。
 
@@ -17,7 +22,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=太仓G
 - 来源会话：d78da6c5-2f67-48d6-9fd2-d7742debc541
-
 
 <!-- MEMORY_FIELDS
 {

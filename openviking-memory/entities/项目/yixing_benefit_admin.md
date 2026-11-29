@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:46:02+08:00
+verdict_note: VoteQrcodeDialog.vue 实机使用 VITE_APP_OWNER_DECISION_DETAIL_URL 与 decisionId 拼二维码，宜兴公共收益仓存在，符合项目归属与实现描述。
+---
 # 宜兴公共收益 zhi2-web-admin H5
 宜兴公共收益后台项目使用 GitLab `gitlab.zhi.com-zhi-wuxi-yixing-benefit-fe-zhi2-web-admin-h5-g-unlimited`，主仓含 `zhi2-web-admin` 子模块，分支 `develop/v2.6.1-yixing`。
 

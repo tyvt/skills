@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:48:19+08:00
+verdict_note: 苏住房G home.js getStudyList 默认 tab='1'(310行)，StudyPanel.vue activeTab/tab-change(13/61行)联动，1105 修复在位。
+---
 # 导航Tab参数只切UI未参与请求致1105报错
 苏住房G门户首页学习园地接口报 1105 tab不能为空，根因是页签组件只切高亮未将 activeTab 并入请求参数。
 

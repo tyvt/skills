@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:46:09+08:00
+verdict_note: 苏住房G 存在 v2.6.2-suzhufang 痕迹(9处)与 complexFieldConfig 等冲突文件；合并提交 c828f7ebf 不在当前本地 log，分支与文件证据一致。
+---
 # 子模块 zhi2-web-admin v2.6.2 合并
 苏住房G 子模块 zhi2-web-admin 已完成 develop/v2.6.2 → develop/v2.6.2-suzhufang 的合并，提交 c828f7ebf。
 

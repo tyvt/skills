@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:45:27+08:00
+verdict_note: listMixins.js/PayDetailsTable.vue 命中 skipSearchParamsCache/queryParams/pageSize，缓存兜底属实
+---
 # 详情内嵌子表缓存异常致pageSize白屏
 苏州市房地产监测V3 的详情页内嵌子表场景下，listMixins 按路由读写搜索缓存，queryParams 未就绪时访问 undefined.pageSize 导致 Tab 白屏。
 

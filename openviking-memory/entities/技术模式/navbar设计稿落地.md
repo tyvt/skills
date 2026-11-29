@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:24:13+08:00
+verdict_note: 苏州市房地产监测V3 Navbar.vue 实机含 88px 与 #005ad8，与记忆一致。
+---
 # Navbar 按设计稿落地 88px 与溢出滚动
 苏州市房地产监测V3 依据设计稿实现 Navbar：顶栏高 88px，底色 `#005ad8`，菜单项双行布局，溢出横向滚动。
 

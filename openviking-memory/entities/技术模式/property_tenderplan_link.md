@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:18:27+08:00
+verdict_note: goToLocalPropertyBidDetail 全域业务代码 0 命中，仅存于记忆归档/记忆文件；记忆声称的跳转方法不存在，无法证实。
+---
 # 招标方案详情关联备案编号跳转
 propertyTenderPlan/detail 抬头「关联招标备案编号」配置为可点链接，跳转 localPropertyBid 详情。
 

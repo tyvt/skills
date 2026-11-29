@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:25:28+08:00
+verdict_note: 实机核对：引用文件 3/3 在 D-/repository 命中，关键实现令牌 23/29 于对应文件确认，描述与代码现状一致。
+---
 # 监管弹窗项目参数缺失修复
 苏州市房地产监测V3 中修复 `regulatorDialog.vue`（保函+用款）请求缺少项目参数导致 `getRegProjectByProId` 异常的问题。
 

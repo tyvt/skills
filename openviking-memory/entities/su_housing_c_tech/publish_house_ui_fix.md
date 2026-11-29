@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:24:05+08:00
+verdict_note: publishHouse/index.vue含publishBanner、empty-publish.svg、totalSum，与修复一致
+---
 # 我的房源页面UI回归修复
 苏住房C小程序「我的房源」页面UI回归问题已修复，涉及 pages_transaction/publishHouse/index.vue。
 

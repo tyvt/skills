@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T09:15:19+08:00
+verdict_note: BAR_Y_AXIS_LABEL/bindPieLegendHover/updateMapGeoCarouselHighlight 在，但 ACCOUNT_TOTAL_FLUCT_MIN/FLUCTUATE_MS、ease-out 全仓为 0，波动动画段属虚构
+---
 # ECharts 图表约定
 园区物管2.0 大屏图表的多项固定交互与布局约定，fundPanorama 与 assetPanorama 等页保持一致。
 
@@ -35,7 +40,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
-
 
 <!-- MEMORY_FIELDS
 {

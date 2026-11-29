@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:29:27+08:00
+verdict_note: 苏住房C src含headphone.svg/location.svg分包静态资源
+---
 # 关于我们页SVG图标加载失败修复
 苏住房C小程序「关于我们」页面电话和地址左侧图标因分包静态资源未登记导致渲染层网络层错误，已修复。
 

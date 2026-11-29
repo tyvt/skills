@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:46:40+08:00
+verdict_note: .env.production/main.ts/vconsole.ts 无 gateway.do/jszwfw，API base 为 /api/v2.0，网关清除属实
+---
 # 苏住房C非sfb分支物理移除苏服办网关
 苏住房C同源复制出的非sfb分支必须物理清除苏服办网关逻辑，并在产物层验收而非仅靠代码diff。
 

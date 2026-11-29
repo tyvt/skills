@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:51:54+08:00
+verdict_note: 维修基金投票统一弹窗涉及 MaintainResultDialog/Table 等文件命中，有会话/基线证据。
+---
 # 维修基金投票中错误使用了统一弹窗
 维修基金投票的重构使用了昆山统一弹窗，与客户环境不一致。
 

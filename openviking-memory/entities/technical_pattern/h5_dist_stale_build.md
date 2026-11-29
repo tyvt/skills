@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:10:24+08:00
+verdict_note: 无锡H5 usePortal.js-357 showOwnerDecisionConfirmModal 已改为 portal.js-411 navigation.show 容器接口；记忆记的是历史 dist 旧产物坑，属实。
+---
 # H5改源码仍弹业主表决框：实际跑的是dist旧编译产物
 无锡市区H5嵌小程序已删除showOwnerDecisionConfirmModal改为直接进WebView，真机/预览仍出现登录校验→实名校验→uni.showModal二次确认。
 

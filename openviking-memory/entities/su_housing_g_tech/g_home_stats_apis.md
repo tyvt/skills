@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:51:24+08:00
+verdict_note: 苏住房G命中getKeyData/getBenefitData/getEvaluationData，接口清单与现状一致。
+---
 # 苏住房G端首页统计接口
 苏住房G(zhi2-web-admin) 首页 V2 统计接口清单，作为手持端数智页数据接入的参考基线（Bug 6456，2026-11-11）。
 

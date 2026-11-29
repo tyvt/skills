@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T11:47:57+08:00
+verdict_note: webViewNav 公共组件与 houseLoanGuide 页面在多仓存在，与未注册本地页改 webViewNav 打开 H5 的描述一致。
+---
 # 未注册本地页跳转致navigateTo失败
 苏住房C(zhi2-mobile-shimin)中houseLoanGuide页面跳转未注册页面引发navigateTo失败，改为webViewNav打开H5。
 
@@ -14,7 +18,6 @@
 - 验证证据src=苏住房C/068.md
 - 涉及文件：src/pages_transaction/houseLoanGuide/index.vue、src/pages.json、src/api/transaction.js、src/pages_main/common/webViewNav.vue、src/pages_transaction/service/bankList.vue、bankDetail.vue、taxGuide/index.vue、src/utils/index.js
 - 来源会话：2d03bb3e-84c4-4246-ae8a-bea874fd391d；代码基线none
-
 
 <!-- MEMORY_FIELDS
 {

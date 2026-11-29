@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:48:15+08:00
+verdict_note: 园区物管2.0 实存 zs-summary-text、sub-container、syncObligee 相关组件；同步弹窗去边框标准样式修复成立。
+---
 # 同步弹窗统一sub-container标准去边框样式
 园区物管2.0 同步权利人弹窗统一应用 sub-container 无边框标准样式。
 

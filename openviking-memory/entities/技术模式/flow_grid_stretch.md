@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:19:03+08:00
+verdict_note: 门户源码中不存在 flow-grid/flow-steps 类（仅记忆归档出现），index-new.vue 实为 index-wrapper.vue，双行宽度修复无源码证据。
+---
 # 双行flow-steps外框同宽
 门户首页 index-new 商品房9步与另一业务6步上下两行 .flow-steps 外框宽度随步数变化不一致，需 flow-grid 列宽取 max-content 且行内 stretch。
 

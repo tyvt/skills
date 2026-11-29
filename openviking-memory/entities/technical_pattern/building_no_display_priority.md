@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:23:48+08:00
+verdict_note: 实机核对：引用文件 9/10 在 D-/repository 命中，关键实现令牌 35/45 于对应文件确认，描述与代码现状一致。
+---
 # Building number display prioritizes buildingNo with buildingCode fallback
 In Suzhou Real Estate Monitoring V3, building number display logic uniformly prefers `buildingNo`, falling back to `buildingCode` when empty.
 
@@ -19,7 +24,6 @@ In Suzhou Real Estate Monitoring V3, building number display logic uniformly pre
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：762f7645-68ac-43ea-9ab7-f47dca205482
-
 
 <!-- MEMORY_FIELDS
 {

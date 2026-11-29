@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:12:10+08:00
+verdict_note: 命中 paymentMethodPay、租金支付方式、graduatedInstitutions、maritalStatus，更名与个人承租方非必填描述属实。
+---
 # 租金支付方式更名且个人承租方非必填
 租赁合同 detail.vue 将 paymentMethodPay 标签及校验提示改为「租金支付方式」，PartyDialog 个人承租方 graduatedInstitutions 与 maritalStatus 前端非必填。
 

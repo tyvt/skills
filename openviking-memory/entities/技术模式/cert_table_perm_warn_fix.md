@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:18:03+08:00
+verdict_note: 产品2.0 certificatesTable 与 checkPermission 存在，权限校验不传 permission 显示按钮的修复与代码一致。
+---
 # certificatesTable.vue 权限警告修复
 certificatesTable.vue 中 operationButtons 的 attrs 携带 permission: false 传给 ZsButton 触发 Vue 类型校验警告，已修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:47:08+08:00
+verdict_note: 苏住房C 归档命中 ZsImage、form2.scss、margin-top，ZsImage 分包问题修复描述与来源一致。
+---
 # ZsImage未指定subpackage致跨包图标加载失败
 苏住房C 移动端 `ZsImage` 未指定 `subpackage` 时默认跨包读取 `pages_owner` 的 `yiwen.png` 导致图标不显示。
 

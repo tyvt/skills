@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:56:44+08:00
+verdict_note: 实机核对：符号「unified-login-visual.spe」在 门户 等真实代码命中(2处)，与记忆描述一致
+---
 # 门户 UnifiedLogin 视觉回归测试与 gitignore 调整
 门户 zhi2-web-admin 提交 64d7572 完成 UnifiedLogin 改版并新增 Playwright 视觉回归测试，同步调整 .gitignore 忽略 e2e 产物。
 

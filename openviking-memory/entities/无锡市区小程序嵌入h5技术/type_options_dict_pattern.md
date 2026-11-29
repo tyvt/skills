@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:55:20+08:00
+verdict_note: 无锡市区 zhi2-mobile-admin-h5-c-unlimited sharedFunds 下 DetailsTab/OverviewTab/PublicityTab.vue 均存在，字典直取修复属实。
+---
 # 类型选项直取字典数据免硬编码重复
 受益资金类型选项原硬编码致重复，改为直取字典数据并默认选中首项。
 

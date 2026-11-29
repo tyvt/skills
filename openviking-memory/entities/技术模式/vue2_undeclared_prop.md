@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:45:23+08:00
+verdict_note: 淮安物管 pubRevenueContract/detail.vue 与 pubExpenditureContract/detail.vue 实存 showManualInput；data() 声明缺失致按钮无响应的修复成立。
+---
 # Vue 2 中因 data() 未声明属性导致按钮无响应
 
 在 淮安物管 项目中，一个切换按钮未更新界面，因为该属性在 Vue 2 中不是响应式的。
@@ -21,7 +26,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=淮安物管
 - 来源会话：5dde2ae1-89fa-428b-838d-b1e71ffd7a23
-
 
 <!-- MEMORY_FIELDS
 {

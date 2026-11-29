@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:22:11+08:00
+verdict_note: 门户 PropertyDetailDialog.vue 命中 nowrap/270px/平方米，长文案溢出分析属实。
+---
 # 许可弹窗半栏长文案桌面 nowrap 溢出
 门户 PropertyDetailDialog 许可双栏半栏约 270px 宽时，房屋坐落、售房单位等字段若 white-space:nowrap 且无 text-overflow/换行，桌面端易裁切或撑出横向滚动（仅 max-width:650px 才 normal）。
 

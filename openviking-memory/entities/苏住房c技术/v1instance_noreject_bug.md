@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:28:02+08:00
+verdict_note: v1Instance.js含supportNoReject-true
+---
 # v1Instance缺失supportNoReject致noReject静默失效
 苏住房C小程序二手房房源核验接口配置noReject:true但因请求实例未开supportNoReject开关而无效，导致业务失败被误报为网络错误。
 ## 问题现象

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T13:25:30+08:00
+verdict_note: 无锡市区H5 benefit/index.vue 实机仍直接渲染 userStore.projectName/address，全仓无 buildRegionAddress、projectAddress 计算属性；记忆所述方案未落地。
+---
 # 地址取值参考benefit页计算属性
 模板直接拼接[userStore.projectName,userStore.address]不准确，应改用benefit/index.vue的计算属性模式。
 

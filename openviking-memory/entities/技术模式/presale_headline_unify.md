@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T19:16:14+08:00
+verdict_note: PermitInfoPanel.vue用Headline包裹表单，contractTable为兄弟节点各带title-text，预售基本信息Headline统一已核实
+---
 # 预售页基本信息统一Headline展示
 苏州市房地产监测V3 预售页基本信息原用 zs-tabs 卡片 Tab 或无标题边框，与预售方案 Headline 样式不一致，现统一用 Headline 包裹。
 

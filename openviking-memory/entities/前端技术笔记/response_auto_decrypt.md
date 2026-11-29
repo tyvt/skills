@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:42:34+08:00
+verdict_note: index.js 命中 x-encrypt/JSEncrypt，index.html 命中 jsencrypt.min.js，自动解密机制属实。
+---
 # 响应拦截器依x-encrypt头自动解密
 `src/utils/request.js`响应拦截器在`x-encrypt`为`"true"`时，RSA解密`res.data.key`获AES密钥，AES-CBC零IV解密`res.data.data`并写回`res.data`。
 

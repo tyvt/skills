@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:51:18+08:00
+verdict_note: 太仓G MaintainResultDialog 含 getChartResult、toFixed(2)、参与户数占比，占比保留两位小数修复属实。
+---
 # 业委会选举与维修资金结论弹窗占比小数位修复
 太仓G 业委会选举表决与维修资金表决的维护结论弹窗中，参与户数占比、参与面积占比因浮点除法直接赋值而显示过长小数位，已修复为保留两位小数。
 

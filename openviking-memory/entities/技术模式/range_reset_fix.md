@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:47:44+08:00
+verdict_note: 产品2.0 message 目录含 resetRangeFilter、treeRenderKey、queryParams、highlight-current，provide/inject 重置修复属实。
+---
 # 发布范围筛选重置修复
 产品2.0 消息发布范围筛选弹窗（`selectRangeDialog`）修复左侧行政区树搜索后无法重置的问题。
 

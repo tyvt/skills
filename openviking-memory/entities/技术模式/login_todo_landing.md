@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:14:50+08:00
+verdict_note: 苏州市房地产监测V3 命中 DEFAULT_LANDING_PATH、/todo、noCache、affix，登录落地待办页描述属实。
+---
 # 登录后默认落地页改为待办页并移除首页标签
 苏州市房地产监测V3 登录后默认进入待办事项（`/todo`），并去掉 TagView 中固定的「首页」标签。
 

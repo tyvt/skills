@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T12:20:52+08:00
+verdict_note: 园区物管2.0 bProjectDialog.vue 含 driverProjectSwitch，多个 css 含 box-shadow- inset，driver.js 贴顶裁切修复与代码一致。
+---
 # driver.js 引导聚焦贴顶元素被裁切
 园区物管2.0 用 driver.js 做新手引导时，聚焦贴顶元素（如顶部导航栏「切换项目」按钮）聚焦框上边框被屏幕裁掉。
 
@@ -17,7 +21,6 @@
 - 验证证据：src=园区物管2.0/028.md；来源会话 b97cc65a-b35d-4756-a207-7c59f24b16eb。
 - 涉及文件：zhi2-web-admin/src/utils/driver.js、zhi2-web-admin/src/views/home/bProjectDialog.vue、zhi2-web-admin/src/styles/index.scss、zhi2-web-admin/node_modules/driver.js/dist/driver.min.css、zhi2-web-admin/src/layout/components/Navbar.vue、zhi2-web-admin/package.json、zhi2-web-admin/src/App.vue、zhi2-web-admin/src/main.js。
 - 所属项目：园区物管2.0；代码基线 none。
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:45:06+08:00
+verdict_note: 苏住房C fddydetail.vue 含 contactInformation/ZsRichText/loanAmount，字段对齐与富文本电话修复属实
+---
 # fddydetail字段映射与富文本电话修复
 苏住房C小程序 `fddydetail.vue` 因接口字段名与页面字段名不一致导致数据读不到，已修复并支持富文本内电话拨打。
 

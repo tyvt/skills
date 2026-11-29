@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T10:46:01+08:00
+verdict_note: defineAsyncComponent 仅命中 vue.js 框架库，业务源码仍有38处 ()=>import（Process/index.vue），与『全局替换』记忆矛盾。
+---
 # 组件内动态导入须用 defineAsyncComponent
 zhi2-web-admin 中组件内 `() => import(...)` 动态组件需全局替换为 `defineAsyncComponent`。
 

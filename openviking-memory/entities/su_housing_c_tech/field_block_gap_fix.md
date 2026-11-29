@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:34:05+08:00
+verdict_note: 苏住房防汛C端 ref8443.css line31 实机含 .card>.field-block+.field-block{margin-top-14px}，间距修复描述一致。
+---
 # 汛前检查页字段块间距修复
 苏住房防汛C端 H5 修复汛前检查页「填报日期」与「出动巡查人员」字段块间距过小的问题。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T05:53:35+08:00
+verdict_note: property.js 仍有 3 处 noReject-true（80/446/460行），与"去掉noReject-true、清理noReject"描述矛盾
+---
 # 移动端请求约定：then内不判code由拦截器统一toast
 zhi2-mobile-shimin约定接口调用then里直接写成功逻辑，失败由httpInstance拦截器统一reject并toast，配套清理noReject。
 

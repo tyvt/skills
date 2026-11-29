@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:13:58+08:00
+verdict_note: 苏州市房地产监测V3 projectForm.vue 中 formatDateOnly(78)、计划开工日期(12) 命中，日期格式修复属实。
+---
 # 楼盘表查询项目信息日期格式修复
 苏州市房地产监测V3 楼盘表查询「项目信息」的日期字段展示格式已修复为纯日期。
 

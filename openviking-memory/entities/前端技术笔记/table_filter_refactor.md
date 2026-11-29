@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T11:23:59+08:00
+verdict_note: 园区物管2.0 feeCustomTypeTable.vue-189仍用visible-(row)=>行条件，isOperateButtonVisible(-216)按typeof visible==function处理，rowVisible=0；记忆所述rowVisible改造与现状不符。
+---
 # feeCustomTypeTable 按钮计算属性 filter 改造
 园区物管2.0 的 feeCustomTypeTable.vue 按 candidateCollect 的「先组数组再 .filter」方式重构了按钮显隐逻辑。
 

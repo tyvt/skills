@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:18:59+08:00
+verdict_note: 昆山市民仓库中 examineDetail/refreshKey/operationBtn 均为 NONE，仅命中记忆归档；onShow 刷新与 refreshKey 修复无实机代码证据。
+---
 # 审核详情页onShow未刷新致按钮状态旧
 昆山市民审核详情页onShow未重拉详情、operationBtn.vue watch漏监听致审批后按钮状态旧，已通过onShow拉取与refreshKey修复。
 

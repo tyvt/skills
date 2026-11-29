@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:09:48+08:00
+verdict_note: 门户 zhi2-web-admin/src/api/security/suzhouDao.js-9 getQrLoginParam、-14 scanLogin，POST /portal/login/external/suzhouDao/... 存在，与记忆一致。
+---
 # zhi2-web-admin (Portal)
 Vue 2.7 admin frontend submodule under the 门户 (Portal) repo implementing Suzhou Dao QR login.
 

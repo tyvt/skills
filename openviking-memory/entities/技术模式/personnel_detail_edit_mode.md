@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:47:59+08:00
+verdict_note: 苏州市房地产监测V3 e2e company-helpers 与 personnel-record.spec.js 命中，人员详情编辑模式验证描述属实。
+---
 # 已备案企业从业人员详情编辑模式
 已备案（bizState=2）企业从业人员在 ToB/管理端详情页展示「编辑」而非「变更」，保存调用 `companyUpdatePersonnel`。
 

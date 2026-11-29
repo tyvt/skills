@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:19:00+08:00
+verdict_note: 产品2.0 zs-table.vue 命中 zs-table-container--bottom-spacing，element-ui.scss 中 padding-bottom-0，去白边属实。
+---
 # Table Container Bottom Padding Whitespace
 The zs-table-container--bottom-spacing adds padding-bottom:12px when pagination is hidden, causing extra whitespace under horizontal scrollbar.
 
@@ -26,7 +31,6 @@ The zs-table-container--bottom-spacing adds padding-bottom:12px when pagination 
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：c719772b-6ff9-441f-b247-7d29dfa7d3e2
-
 
 <!-- MEMORY_FIELDS
 {

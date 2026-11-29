@@ -1,4 +1,8 @@
-
+---
+audit_status: invalid
+last_checked: 2026-11-29T04:51:18+08:00
+verdict_note: 记忆引用的 D-/repository/数据湖/持仓面板 目录在本机不存在，PANEL_CONFIG/dpsOf/realName 仅在记忆归档中出现，无任何真实代码证据，无法证明有效。
+---
 # 拼接遗漏config.js及脏名致面板异常
 持仓面板因拼接遗漏与脏数据导致行业丢失、名称退化、股息率缺失。
 
@@ -24,7 +28,6 @@
 ## 验证与归属
 - 验证证据：src=数据湖/002.md
 - 来源会话：01a1665c-eaa4-70c5-a400-7684f1fa41bc；代码基线 none
-
 
 <!-- MEMORY_FIELDS
 {

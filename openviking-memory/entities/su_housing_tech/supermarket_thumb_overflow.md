@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:44:23+08:00
+verdict_note: 苏住房C 归档命中 houseSupermarket、aspectFill、overflow、ZsImage，缩略图溢出改用 image 组件的修复描述属实。
+---
 # Property supermarket thumbnail missing overflow causes watermark overflow
 In the 苏住房C mobile end property supermarket list page, the thumbnail container lacked overflow:hidden and fixed dimensions, causing the watermark large image to overflow into the right-side text area.
 
@@ -21,7 +26,6 @@ In the 苏住房C mobile end property supermarket list page, the thumbnail conta
 - 所属项目：苏住房C
 - 验证证据：extracted source=cursor project=苏住房C
 - 来源会话：8c3976ef-34b9-45cd-8872-edd95968dc75
-
 
 <!-- MEMORY_FIELDS
 {

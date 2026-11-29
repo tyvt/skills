@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:48:49+08:00
+verdict_note: navbar-sidebar-accessibility.spec.js 在真实仓库不存在，beforeMainText 仅见于记忆归档，所述 E2E 遍历规范无法证实。
+---
 # 侧栏目录型菜单E2E遍历规范
 navbar-sidebar-accessibility用例需遍历全部直接子叶子，同URL用main-content文本变化判定跳转成功。
 ## 解决方案

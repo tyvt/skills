@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:43:59+08:00
+verdict_note: zs-table-column 组件与 pubLedger 页面均为真实存在（产品2.0组件、惠山二期G pubLedger），与按表头算列宽覆盖 minWidth 的场景一致。
+---
 # zs-table-column 按表头字数算列宽覆盖配置
 淮安物管 zhi2-web-admin 中 zs-table-column.vue 按表头字数自动计算列宽并覆盖显式 minWidth，导致 pubLedger 短表头列内容挤压。
 ## 问题现象

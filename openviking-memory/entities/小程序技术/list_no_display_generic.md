@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:23:34+08:00
+verdict_note: 苏住房C命中 useLoadMore/stockHouseList/res.result.records，列表无展示排查修复属实。
+---
 # 列表接口返回但无展示通用排查
 苏住房C 小程序列表页出现「接口正常返回但数据不展示」，根因通常为响应结构硬解、无效 computed 遮蔽、useLoadMore 无 catch 三处叠加。
 

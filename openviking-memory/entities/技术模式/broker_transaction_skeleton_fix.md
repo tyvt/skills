@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:50:11+08:00
+verdict_note: BrokerPages.vue 命中 TRANSACTION_SKELETON_MAX_WAIT/transactionLoading/ownerId，骨架屏兜底属实
+---
 # 门户经纪机构页交易记录骨架屏修复
 修复门户经纪人/机构详情页交易记录骨架屏持续转动不揭开的问题，通过最长等待兜底与分支复位解决。
 

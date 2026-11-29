@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T12:16:54+08:00
+verdict_note: DEVIATION_THRESHOLD_MAP/savedTargetAllocation 在源码中均无（仅记忆归档出现），D-/repository 下不存在所述 index.html ETF 配置，无代码证据。
+---
 # index.html ETF目标配置与偏离阈值
 `index.html` 中 `savedTargetAllocation`、`allEtfCodes`、`etfNameMap`、`DEVIATION_THRESHOLD_MAP` 的 ETF 配置规则与变更记录。
 

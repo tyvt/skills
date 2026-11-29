@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:22:35+08:00
+verdict_note: 苏州V3 permitConstants.js 命中 resolvePermitAppendixBusCode，PermitAppendixPanel/AnnexUpload 齐备。
+---
 # 预售详情附件busCode不可靠修复
 预售许可详情页因 busCode 获取不可靠导致附件面板缺失，已通过路由链解析与显式传参修复。
 

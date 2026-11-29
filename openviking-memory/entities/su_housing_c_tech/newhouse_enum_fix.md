@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T14:15:17+08:00
+verdict_note: 苏住房C indexMore.vue-81 仍为 halfYearAgo- pageType.value，源码无 HALF_YEAR_AGO_MAP 映射表；记忆声称已加映射修复，与现状不符，判无效。
+---
 # 最新楼盘页type与接口枚举未对齐修复
 苏住房C新房「最新楼盘」列表页因页面type直接当作halfYearAgo传给后端，导致查询条件错误返回空数据，已通过增加映射表修复。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:41:26+08:00
+verdict_note: 产品2.0/保障房G public/assets/js/element-ui.js 命中 el-dialog、ImageViewer、handleClose、showViewer、v-dialogDrag 实现，图片预览与拖拽吞点击关闭机制在代码中存在。
+---
 # custom-image-viewer
 Element UI `el-dialog`-based image preview component used in the zhi2-web-admin project.
 

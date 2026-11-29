@@ -4,6 +4,9 @@ needs_review: true
 confidence: 0.3
 gov_checked_at: 2026-11-25
 gov_note: 高频 bug 实体·batch3·仅标记
+audit_status: valid
+last_checked: 2026-11-29T06:27:40+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[AgencyPersonnelDetail,LeasePersonnelDetail,personnelRecord,basicInfoView,document_type]命中8/13(62%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
 ---
 # 从业人员详情去掉证件类型字段
 苏州市房地产监测V3 项目从经纪从业人员、租赁从业人员两处详情页移除「证件类型」字段。

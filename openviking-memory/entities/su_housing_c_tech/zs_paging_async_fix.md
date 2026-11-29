@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:22:15+08:00
+verdict_note: 苏住房C ZsPaging.vue 实机为静态导入 z-paging/components/z-paging/z-paging.vue，无 defineAsyncComponent，与记忆一致。
+---
 # ZsPaging.vue 异步组件不支持修复
 苏住房C 小程序 `ZsPaging.vue` 使用 `defineAsyncComponent` 加载 `z-paging`，uni-app 微信小程序不支持该 API 导致运行时报错，已改为静态导入。
 

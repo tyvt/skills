@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:19:25+08:00
+verdict_note: 泰兴小程序 knowledge/index.vue 命中 normalizeCategory/loadCategories，confirmFilter/categoryId 齐备。
+---
 # 知识库筛选因循环引用 JSON 报错失效
 工作台知识库筛选点击无反应，根因是分类树带环导致 uni-app setData 校验抛错并截断后续请求。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:23:12+08:00
+verdict_note: 太仓G listMixins.js-18有searchParamsKey(10)、decisionRange(133)、votingItems(2)、bizState(1715)，独立缓存key修复属实。
+---
 # 选项表决详情决策范围数据不显示修复
 太仓G 选项表决详情页「决策范围」子表格因 listMixins 缓存 key 冲突导致请求多带 `bizState=1` 而返回空数据，已修复。
 

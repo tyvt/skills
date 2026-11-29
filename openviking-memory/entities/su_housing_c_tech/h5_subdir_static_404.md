@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:46:22+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/src/utils/index.js 定义 resolveStaticUrl/resolveMediaUrl(90/101/128/154行)，子目录静态路径修复在位。
+---
 # 苏服办H5子目录部署静态资源404
 苏服办H5部署在ydzt.jszwfw.gov.cn子目录下，因绝对路径/static导致404，新增resolveStaticUrl统一处理。
 
@@ -15,7 +20,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor session=91e19c66-ea53-4696-8d39-418b79f76553
 - 所属项目：苏住房C（zhi2-mobile-shimin）；来源会话：91e19c66-ea53-4696-8d39-418b79f76553；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

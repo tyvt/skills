@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:14:03+08:00
+verdict_note: 惠山二期H5 zhi2-mobile-admin-h5-c-unlimited/src/utils/lingxi.js 含 skipLingxiHouseAuth/checkLingxiHouseAuth/VITE_APP_OUT_LOGIN，与描述一致。
+---
 # 测试环境不可跳过灵锡第三方授权
 惠山二期H5 中测试环境原可跳过灵锡房屋授权，无法验证第三方登录流程。
 

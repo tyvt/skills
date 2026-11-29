@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T04:54:49+08:00
+verdict_note: 记忆为一次性 git 合并状态（提交 a93d9cc、指针 1db695f→490fe1d、领先2提交），属易失效的瞬时状态，当前代码无法核对该状态，判无效。
+---
 # 主模块冲突合并（zhi2-web-admin 子模块）
 产品2.0 的 zhi2-web-admin 子模块与远程 develop/v2.6.2-yulin 的冲突已通过合并提交解决，待推送远程。
 

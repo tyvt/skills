@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:15:29+08:00
+verdict_note: 苏住房C ZsDict/ZsDict.vue-8/20 使用 getDictLabel，单选字段历史误用问题属实；函数存在，属有效经验。
+---
 # 单选字段误用 getDictLabel 导致多标签拼接
 苏住房C 小程序年度预算页单选预算科目被错误拼接成多个标签显示。
 

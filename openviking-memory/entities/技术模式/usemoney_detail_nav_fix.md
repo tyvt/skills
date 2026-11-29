@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:17:37+08:00
+verdict_note: 苏州市房地产监测V3 ruoyi.js 中 pickDetailRouteForList(2)、buildTableIdNavigation(5)、emphasis/usemoney(110) 命中，详情路由修复属实。
+---
 # 用款申请详情路由误跳修复
 苏州市房地产监测V3 修复非监管/重点/监管用款申请详情误跳转到非监管详情的路由问题。
 

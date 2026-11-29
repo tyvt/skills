@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:44:14+08:00
+verdict_note: 苏住房C 含 mergeVirtualHostAttributes、ZsMap、facilityCategory、resolveStaticUrl，地图高度/初始化时机/图标路径修复相关代码齐备。
+---
 # 新房详情页周边地图不显示修复
 苏住房C小程序新房详情页「项目周边」地图不显示的问题已修复，根因包含地图高度为0、初始化时机不对和图标路径错误。
 
@@ -19,7 +24,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:46:52+08:00
+verdict_note: 苏住房G zhi2-web-admin electrocar/patrol/index.vue L157/L164 permission-true 精确命中；canManagePatrol 门控已删（grep无命中），与记忆一致。
+---
 # 巡查记录页（电动车管理）
 防台防汛 > 电动车管理下的巡查记录页，路由 `#/safety/electricar/patrol`，页面文件为 `src/views/electrocar/patrol/index.vue`（模块目录实为 electrocar，不是 electricar）。
 

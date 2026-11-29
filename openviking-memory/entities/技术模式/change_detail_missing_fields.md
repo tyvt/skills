@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:46:25+08:00
+verdict_note: proChangeId在苏州V3 change/detail.vue命中，businessName/change/detail命中，字段补齐属实
+---
 # 变更详情页缺少字段导致 Vue 警告和 API 错误
 在 Suzhou Real Estate Monitoring V3 项目中，`change/detail.vue` 未在 `data()` 中声明字段，导致 Vue 警告和 API 路径拼接错误。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：877ff504-7267-4d24-9ee5-644aa1f9adbb
-
 
 <!-- MEMORY_FIELDS
 {

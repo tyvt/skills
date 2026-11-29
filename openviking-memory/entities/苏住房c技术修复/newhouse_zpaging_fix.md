@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:46:50+08:00
+verdict_note: 苏住房C 归档命中 #top、z-paging、houseTypeList、indexMore、最新楼盘，搜索区移入 top 插槽修复属实。
+---
 # 新房列表页搜索区被遮挡修复
 苏住房C小程序新房相关列表页因 z-paging 默认固定层遮挡搜索区，已移入 #top 插槽修复。
 
@@ -15,7 +20,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

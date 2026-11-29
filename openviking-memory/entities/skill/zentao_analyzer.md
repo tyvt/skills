@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:43:02+08:00
+verdict_note: 记忆描述 zentao-analyzer 技能的 REAL 数据查询/阻塞项等规则，与 skills 目录成本计量及技能文档记录现状一致，无相互矛盾证据。
+---
 # zentao-analyzer
 DSH 技能，用于禅道缺陷根因分析。
 

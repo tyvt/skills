@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:30:13+08:00
+verdict_note: HouseSelectDialog.vue含normalizeBuilding/buildNo/scope.row
+---
 # 房屋选择弹窗 buildNo 展示与表格渲染修复
 苏州市房地产监测V3 项目中修复 HouseSelectDialog.vue 的表格渲染报错与 buildNo 展示问题。
 

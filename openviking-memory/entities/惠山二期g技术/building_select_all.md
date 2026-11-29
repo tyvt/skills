@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T08:58:49+08:00
+verdict_note: 实机核对：符号「multiply/components/Deci」在 产品2.0 等真实代码命中(2处)，与记忆描述一致
+---
 # 表决详情选择户室全选楼幢功能
 惠山二期G zhi2-web-admin 表决/多议题「选择户室」弹窗支持全选/取消全选楼幢，核心在 decisionRangeBuildingSelectMixins.js 与 zs-select-dialog.vue。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T20:23:13+08:00
+verdict_note: D-/repository 下无「投资推送」项目目录，output/phase7b/*.md 均 MISSING；记忆所述闸门表与文件无法核实，属不可证伪/疑似幻觉。
+---
 # Phase7B Alpha晋级预注册闸门
 在 H30269 Beta 锚点校验通过后，Alpha 变体晋级须通过预注册多闸门整体判定，点估计改善不足以保证晋级。
 
@@ -17,10 +22,6 @@
 
 <!-- MEMORY_FIELDS
 {
-  "category": "技术模式",
-  "name": "Phase7B Alpha晋级预注册闸门",
-  "source_extraction_id": "460130c5532a4227b457a5f0b2ac232f",
-  "version": 1,
-  "memory_type": "entities"
+  "version": 1
 }
 -->

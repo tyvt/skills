@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:20:38+08:00
+verdict_note: V3 AgencyBasicInfoDetail(companyManagement/components/AgencyBasicInfoDetail.vue-142)、loadDetail(58)、getOwnCompany(56)均在，created直调接口属实。
+---
 # 机构详情组件创建时直调接口不依赖表单模式
 苏州市房地产监测V3 中机构详情组件在 created 阶段无条件调用 loadDetail()，避免依赖 detailMixins 的 formMode 导致接口漏调。
 

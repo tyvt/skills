@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:55:49+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin 存在 src/static/images/my/owner-card.png，MenuSection.vue 用 resolveStaticUrl(images/my/owner-card.png)，本地静态图替代远程图标属实。
+---
 # H5插图以Android原生为视觉基准
 当H5与Android/iOS原生端同页视觉不一致时，原生端写死的资源为权威源，抄图并统一走本地静态路径。
 ## 问题背景

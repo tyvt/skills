@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:47:14+08:00
+verdict_note: ZsMap.vue命中inheritAttrs、manifest命中mergeVirtualHostAttributes，height prop存在，与记忆一致。
+---
 # ZsMap 标签样式不生效致地图高度塌陷
 苏住房C 新房详情页「项目周边」地图不显示，根因是 mergeVirtualHostAttributes:false 让标签 height 不透传，且隐藏态初始化，地图区域塌缩成 0 高。
 

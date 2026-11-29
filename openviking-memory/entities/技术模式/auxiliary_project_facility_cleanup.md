@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:24:24+08:00
+verdict_note: 苏州V3 auxiliaryProject/detail.vue 与'封闭设施'/facilityInfo 删除无真实代码证据，仅命中记忆归档。
+---
 # 配套用房改名删设施须改详情页防回写
 苏州市房地产监测V3 前端配套用房命名已统一，删除「封闭设施」须同步修改详情页并防范 detailMixins 回写残留字段。
 

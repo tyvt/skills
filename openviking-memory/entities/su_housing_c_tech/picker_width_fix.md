@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:50:55+08:00
+verdict_note: uni.scss 用具体 .uni-easyinput 类(244/248行)，form2.scss/uni.scss 均无 > * 通配选择器，编译修复在位。
+---
 # 表单内picker宽度撑满WXSS编译修复
 苏住房C 微信小程序因使用 `> *` 通配选择器导致 app.wxss 与 add.wxss 编译失败，已改为具体类名设置宽度并修复。
 

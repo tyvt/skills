@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T16:17:48+08:00
+verdict_note: 产品2.0 zhi2-web-admin 全仓未找到关键符号 openBuildingTable，'按钮跳独立页+删53行弹窗'描述无法用现状代码证实。
+---
 # 独立页功能不内嵌弹窗减法优先
 已有独立页的功能不在变更/详情页内嵌弹窗副本，楼盘表按钮改按filePath跳独立页并删弹窗模板。
 

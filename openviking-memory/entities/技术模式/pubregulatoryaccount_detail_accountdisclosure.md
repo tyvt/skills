@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:54:31+08:00
+verdict_note: pubRegulatoryAccount/detail.vue中无accountDisclosureDialog，固定传accountDisclosure=1与移除按钮属实。
+---
 # 开户申请详情账户公开固定传值
 淮安物管收益监管开户申请详情页要求账户始终公开，前端固定传 accountDisclosure=1。
 

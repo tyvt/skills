@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:21:35+08:00
+verdict_note: 门户 publicPortal/portal.scss 含 portal-detail-dialog，PortalDialogHost/PropertyDetailDialog 存在，弹窗内边距规则与代码一致。
+---
 # 门户详情弹窗正文内边距统一规则
 portal.scss 对 .portal-detail-dialog 正文区统一上下 24px、左右 40px（与 form-box 一致），窄屏 max-width 650px 时左右 16px。
 

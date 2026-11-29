@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T15:21:30+08:00
+verdict_note: 泰兴小程序命中 inspectPerson/inspectPhone/getRecordPage/getRecordDetail，巡检字段展示修复属实。
+---
 # 巡检详情巡检人与电话展示修复
 泰兴小程序设施巡检记录详情页修复巡检人、联系电话在巡检结果下方不展示及页面异常拉长问题。
 
@@ -15,7 +19,6 @@
 - 验证：extracted source=cursor session=b9405f2a-0ee5-4810-86af-5e99506d88f3
 - 涉及文件：d:/repository/泰兴小程序/src/staff/pages_facility/record/detail.vue、add.vue、src/pages_facility/record-detail.vue、src/staff/api/maintenance.ts、src/staff/api/maintenance.js
 - 所属项目：泰兴小程序；来源会话：b9405f2a-0ee5-4810-86af-5e99506d88f3；代码基线：none
-
 
 <!-- MEMORY_FIELDS
 {

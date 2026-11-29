@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:19:14+08:00
+verdict_note: 苏州V3命中 canEditInHeader/showSaveButton/isViewDisplay，查看态保存按钮按业务状态隐藏属实。
+---
 # 分支机构详情查看态头部保存按钮未按业务状态隐藏
 苏州市房地产监测V3 中分支机构详情查看态头部仍显示「保存」按钮，因按钮组未按业务状态限制可编辑性。
 

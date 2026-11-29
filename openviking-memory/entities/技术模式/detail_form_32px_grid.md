@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:44:23+08:00
+verdict_note: 苏州市房地产监测V3/styles/detail-form.scss-5 column-gap- var(--detail-collapse-col-gap, 32px)、index.scss-1187 同变量、detailLayout.js 均存在，与 32px 网格改动完全一致。
+---
 # 终止协议表单采用32px与网格的对齐
 在苏州市房地产监测V3中，详情表单的列间距已通过全局变量和网格调整为32px。
 
@@ -13,7 +18,6 @@
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

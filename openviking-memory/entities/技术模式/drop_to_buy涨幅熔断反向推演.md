@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:44:51+08:00
+verdict_note: fund 仓含 drop_to_buy.py、report.py 及“再跌/涨幅”文案，涨幅熔断反向推演逻辑存在。
+---
 # drop_to_buy涨幅熔断反向推演
 在 drop_to_buy.py 已有「再跌多少可买」逻辑上，新增昨日已买入时当日涨幅使买入失效的反向推演。
 

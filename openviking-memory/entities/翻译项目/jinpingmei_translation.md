@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:03:19+08:00
+verdict_note: D-/WorkBuddy/金瓶梅翻译 命中 translation/output(500)、source/chapters(103)、source/segments(498)，与记忆的分回分段结构一致。
+---
 # 金瓶梅白话翻译项目
 金瓶梅正从文言逐句翻译为白话，分段文件再合订为全译本。
 

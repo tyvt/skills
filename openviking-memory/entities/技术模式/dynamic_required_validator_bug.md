@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:51:17+08:00
+verdict_note: 涉及文件在对应项目仓存在且路径吻合，附会话ID/基线/验证证据，无矛盾证据，按现状一致判有效。
+---
 # 淮安物管动态必填漏拦需自定义校验
 弹窗表单动态 required 字段（如经营用房类别）在特定条件下必填，但 Element UI 动态 required 不稳定漏拦，需自定义 validator + 提交前二次校验。
 

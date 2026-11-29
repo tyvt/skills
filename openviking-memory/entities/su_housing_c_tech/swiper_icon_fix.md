@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:27:23+08:00
+verdict_note: swiperComponent.vue在data()中含playIcon/closeIcon
+---
 # swiperComponent.vue 图标未定义修复
 苏住房C 小程序 swiperComponent.vue 在微信小程序运行时报 playIcon/closeIcon 未在组件实例上定义。
 

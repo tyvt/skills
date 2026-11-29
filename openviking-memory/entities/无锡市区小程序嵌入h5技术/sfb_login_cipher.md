@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:44:17+08:00
+verdict_note: 无锡市区小程序嵌入H5 h5Context.js 实存 restoreBase64Plus 与 performSfbLoginIfNeeded；sfbCrypto.js 已不存在，与「前端不解密/加号还原」一致。
+---
 # 苏服办深链sfbLogin密文前端不解密
 苏服办入口通过 location 传入 AES-ECB+Base64 密文的 name/idType/idNumber/phone，前端原样 POST 给后端，不做解密。
 

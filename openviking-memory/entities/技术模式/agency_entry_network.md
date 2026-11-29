@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:19:36+08:00
+verdict_note: 苏州市房地产监测V3 命中 companyAlias、industryAssociation、AgencyEntryNetworkDetail、INDUSTRY_ASSOCIATION，必填字段描述属实。
+---
 # 代理认证中别名和关联的必填字段
 房地产代理网络接入认证必须提交非必填字段 `companyAlias` 和 `industryAssociation`。
 
@@ -14,7 +19,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：55b4a7f2-9aca-4e4f-906e-0245c0774837
-
 
 <!-- MEMORY_FIELDS
 {

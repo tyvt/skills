@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:49:41+08:00
+verdict_note: UnifiedLogin.vue-41 使用 icon_guide_arrow，操作指引箭头资源在位。
+---
 # UnifiedLogin 首页操作指引箭头
 门户 zhi2-web-admin 的 UnifiedLogin.vue 顶部三张卡片行内的「操作指引」指引图标，动效资源位于 public/assets/images/UnifiedLogin/。
 

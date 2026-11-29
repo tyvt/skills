@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:22:41+08:00
+verdict_note: chartOptions.js中silent-true、selectedMode-false、emphasis及基础样式常量均在；常量现名MAP_GEO_BASE_ITEM_STYLE(原WUXI_GEO)，属重命名
+---
 # 地图鼠标移入与点击禁用高亮
 园区物管2.0 地图概览页已禁用鼠标移入与点击地图区域时的高亮样式，轮播高亮不受影响。
 

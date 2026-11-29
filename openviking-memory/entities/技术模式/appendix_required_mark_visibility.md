@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:40:31+08:00
+verdict_note: showRequiredMark/AppendixRequirementCard/checkRequiredAppendix 在苏州V3 AnnexUpload组件命中
+---
 # 要件上传必填星号可见性缺陷
 AppendixRequirementCard.vue 未依据 operable 控制必填星号，致详情查看页错误显示红色 *，新增 showRequiredMark 计算属性修复。
 
@@ -16,7 +21,6 @@ AppendixRequirementCard.vue 未依据 operable 控制必填星号，致详情查
 ## 验证与归属
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

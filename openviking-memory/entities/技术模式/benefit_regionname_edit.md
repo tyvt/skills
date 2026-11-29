@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T14:59:07+08:00
+verdict_note: 无锡市区G 三页命中 fillProjectInfo/PubRegulatoryAccount，getFullRegionNameByRegionCode 在 utils/index.js，与记忆一致。
+---
 # 公共收益专户页行政区划为空修复
 无锡市区G（公共收益/专户管理）下管理主体、开户申请、开户变更三个编辑页保存报"行政区划不能为空"，前端未补全 regionCode 与 regionName 所致。
 
@@ -18,7 +22,6 @@
 - pubManagementOrg/detail.vue（管理主体）、pubRegulatoryAccount/detail.vue（开户申请/监管账户）、pubRegAccountChange/detail.vue（开户变更）
 - 提交：e4e4d0bd0（初版 regionName 补齐）、f950bb0c7（开户变更新增态补 fillProjectInfo）、7f214174b（补 regionCode 赋值+isMissing 含 regionCode，含回滚误改 complexChange）
 - 构建产物 D:\repository\无锡市区G\dist，nginx 自测端口 8105；所属项目无锡市区G（公共收益）
-
 
 <!-- MEMORY_FIELDS
 {

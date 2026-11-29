@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:19:13+08:00
+verdict_note: 苏州V3 AgencyBranchDetail/buildSavePayload 命中，ServiceSchemePanel 已不存在，删除服务方案属实。
+---
 # 分支机构详情页移除服务方案模块
 苏州市房地产监测V3 的 `AgencyBranchDetail.vue` 已删除「服务方案」表格及 `ServiceSchemePanel`，提交不再携带服务方案数据。
 ## 改动要点

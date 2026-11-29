@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:20:02+08:00
+verdict_note: 苏州V3命中 zs-input-number/step-strictly/presale-permit-helpers，小数输入限制修复属实。
+---
 # zs-input-number step=1 致小数输入受限
 苏州市房地产监测V3 的 zs-input-number 组件因默认 step 配置仅允许整数输入，导致小数输入被限制。
 

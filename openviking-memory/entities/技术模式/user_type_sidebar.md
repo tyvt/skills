@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:14:53+08:00
+verdict_note: shouldShowLayoutSidebar(4)、shouldPersistHideLayoutChrome(4)、portalLayout.js/getters.js 均在
+---
 # 侧栏按用户类型显隐逻辑
 门户登录后左侧菜单栏是否渲染由 `shouldShowLayoutSidebar` 控制，按用户类型（G 端管理端 vs B 端企业端）区分，而非仅超级管理员。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:23:17+08:00
+verdict_note: 代码实证：苏州V3 e2e fixtures 含 CompanyBasicInfoDetail/LicenseAppendix，api 含 getCompanyApplyOverview，与修复描述一致。
+---
 # 开发企业基本信息界面修复
 苏州市房地产监测V3 中修复 `CompanyBasicInfoDetail.vue`，对齐开发企业模板并移除经纪机构逻辑。
 

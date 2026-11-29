@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:20:52+08:00
+verdict_note: 苏州市房地产监测V3 中 generateQrCode 0 命中(符合已清理)、AnnexUpload(94) 命中，扫码上传清理属实。
+---
 # generateQrCode 接口及相关逻辑清理
 苏州市房地产监测V3 项目按计划完成 `generateQrCode` 接口及相关前端逻辑的清理下线。
 

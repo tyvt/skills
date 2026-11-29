@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:18:25+08:00
+verdict_note: 苏州V3 OperationBtnGroup 中 businessName 仅为 prop，无同名 computed，冲突修复属实。
+---
 # OperationBtnGroup businessName 冲突修复
 苏州市房地产监测V3 修复 `OperationBtnGroup` 中 `businessName` 同时定义为 prop 和 computed 导致的 Vue 警告。
 
@@ -17,7 +22,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
-
 
 <!-- MEMORY_FIELDS
 {

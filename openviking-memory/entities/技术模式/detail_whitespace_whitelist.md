@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:19:28+08:00
+verdict_note: 苏州V3 detail-form.scss 与 sub-container 白名单相关脚本/e2e 均存在，留白白名单修复与代码一致。
+---
 # 详情页留白白名单遗漏表格与zs-form缺16px
 苏州市房地产监测V3 中将水平留白从 `.collapse-content` 移至直接子元素白名单后，`sub-container` 与 `zs-form` 未纳入致左右 16px 缺失。
 

@@ -1,4 +1,8 @@
-
+---
+audit_status: valid
+last_checked: 2026-11-29T12:44:40+08:00
+verdict_note: 园区物管2.0 accountOpen/owner 与组件含 costMap?.sum、defaultSum，可选链空值防护与默认小计合并属实。
+---
 # 开户费用小计空值防护
 维保开户模块中 response.costMap 为 null/undefined 或 sum 为 null/undefined 时做防护，避免报错并使用默认小计。
 
@@ -18,7 +22,6 @@
 - 涉及文件：zhi2-web-admin/src/views/maintenance/accountOpen/owner/index.vue、OpeningBuildingDialog.vue
 - 所属项目：园区物管2.0（项目2-0）
 - 来源会话：43c3714d-1845-47df-a896-b1f6b3f03897
-
 
 <!-- MEMORY_FIELDS
 {

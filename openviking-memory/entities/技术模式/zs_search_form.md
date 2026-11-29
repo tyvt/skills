@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:42:42+08:00
+verdict_note: 苏住房G zhi2-web-admin/src/components/zs-search-form/ 实存组件本体、QueryResetButtons 与 formItems/--search-form-control-height；搜索区内聚约定成立。
+---
 # 列表搜索区交互内聚zs-search-form
 苏住房G列表页新增搜索区交互必须内聚进公共 zs-search-form，唯一例外是多条件组这类「动态行数」场景，此时允许自建搜索区但须显式对齐公共令牌。
 

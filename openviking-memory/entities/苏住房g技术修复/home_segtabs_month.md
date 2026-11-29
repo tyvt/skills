@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:47:28+08:00
+verdict_note: 苏住房G PublicBenefit.vue/RepairPanel.vue均为mode-'month'，默认当月数据修复属实。
+---
 # 首页SegTabs默认当月数据修复（苏住房G）
 苏住房G 项目 G 端新版首页「公共收益」与「报事报修」卡片的 SegTabs 默认展示「当月数据」。
 

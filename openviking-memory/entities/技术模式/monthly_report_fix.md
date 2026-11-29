@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:46:43+08:00
+verdict_note: 苏住房G monthlyReport.js 实机含 buildHierarchyCells、fillInstruction、applyInstructionSpans 与 rowspan 合并，符合填写说明列/表头对齐修复（函数名略有出入）。
+---
 # 月报详情页表格设计修复（苏住房G）
 苏住房G 月报详情页表格已按设计修复，对齐表头与数据列。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T17:19:52+08:00
+verdict_note: 惠山二期G attachments.js 定义 normalizeAttachmentList 与 INVALID_URLS 含 '[]'/'null'，属实
+---
 # C 端附件 JSON 字符串 "[]" 被当有效 URL
 惠山二期G 项目中，后端以 JSON 字符串返回附件致空附件 "[]" 被渲染为可点链接的缺陷与统一修复。
 

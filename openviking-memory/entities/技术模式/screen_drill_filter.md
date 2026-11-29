@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:42:04+08:00
+verdict_note: 园区物管2.0 autonomy/record/components/index.vue 实存 committeeState 列(prop/dictUrl IS_START)、queryParams 与 initDict；目标页筛选项对齐这一核心结论成立。
+---
 # 大屏穿透筛选参数与目标页对齐模式
 园区物管2.0 物业数据大屏左菜单穿透到列表页时，穿透参数必须在目标页有同名筛选项，否则用户看到全量数据。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 会话 859e9c31（基线 23d6668）：用户诉求 1「页面无筛选项也要加」、诉求 2「后端改对照文档完善」；#7/#13 属后端改口径前端无需替换（物业服务企业备案数 4→13）。
 - 涉及文件：smartPropertyScreen/components/PropertyManageLeft.vue、autonomy/record/components/index.vue；来源会话：859e9c31-a0be-49d9-8fc3-d4c91555496e；代码基线：23d6668。
-
 
 <!-- MEMORY_FIELDS
 {

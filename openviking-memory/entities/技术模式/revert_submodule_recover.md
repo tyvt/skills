@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:32:19+08:00
+verdict_note: propertyContract/components/index.vue含businessType/bizState，与revert恢复清单一致
+---
 # revert_submodule_recover
 苏住房G 父仓为 superproject，真实代码在子模块 zhi2-web-admin；误 revert 子模块改动后需「子模块 revert the revert + 父仓更新指针」恢复。
 

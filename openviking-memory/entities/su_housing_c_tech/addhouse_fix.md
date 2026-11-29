@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:10:11+08:00
+verdict_note: 苏住房C zhi2-mobile-shimin/src/pages_owner/house/owner/addHouse.vue-23 @click="popup.open()" 页内弹窗替代跨分包跳转，uni-easyinput__placeholder-class 样式存在，与记忆一致。
+---
 # addHouse.vue 问号弹窗与 placeholder 样式修复
 苏住房C 小程序 addHouse.vue 修复问号图标弹窗不显示与 placeholder 样式不一致两个问题。
 

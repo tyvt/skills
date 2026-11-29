@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:17:57+08:00
+verdict_note: 门户命中 index-new.vue/flow-step/min-content，CSS 审查结论与现状一致。
+---
 # 门户 flow-step 单元格 CSS 审查结论
 门户首页 flow-step 相关 CSS 改动方向正确，但存在窄屏对齐与 key 稳定性隐患。
 

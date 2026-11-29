@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:12:42+08:00
+verdict_note: 门户命中 PortalDetailHeader、PortalDialogHost、#f0f2f5，统一灰底标题栏描述属实。
+---
 # 门户首页叠层弹窗统一灰底标题栏
 首页 publicPortal 所有叠层详情弹窗头部统一接入 PortalDetailHeader.vue，禁止各组件仿写 zs-dialog 或保留多套 header 样式。
 

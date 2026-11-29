@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T14:08:41+08:00
+verdict_note: 全仓仅归档JSON提到 receiveAddress/workUnit/perEdit；iHome小程序 src 源码无 receiveAddress/workUnit，项目标为“0”且代码基线 none，无法用实机源码证明。
+---
 # rent个人资料页新增收货地址与工作单位字段
 在 rent 个人资料展示页 per.vue 与编辑页 perEdit.vue 增加「收货地址」「工作单位」两个字段。
 

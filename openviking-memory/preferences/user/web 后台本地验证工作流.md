@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:47:11+08:00
+verdict_note: 本机构建→核对 dist→nginx 建站→reload→HTTP 200 验证的流程偏好，与会话部署/验证门规则一致（文案与站点名为举例）。
+---
 - 改完 Web 后台页面后，用「本机就能打开、能证明改动生效」的验证环境，而非只看代码或构建通过；构建成功 ≠ 改动进了产物 ≠ 页面真能访问，每一步都要有可观测证据。
 - 构建：`npm install -f` + `npm run build` 产出 `dist`。
 - 核对产物：在 `dist/assets/js/<组件名>.js` 里搜新文案（如 TableBody.js 含「请勿上传pdf，注意控制图片大小！」），搜不到说明改动没进产物，别急着往下走。
@@ -14,5 +19,11 @@
   "source_extraction_id": "242b85e4694845f1bad3189a38632eeb",
   "version": 1,
   "memory_type": "preferences"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "version": 1
 }
 -->

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:45:03+08:00
+verdict_note: 苏住房G serviceItem/detail.vue 含 operation-btn-group 与“文本输入”类型判断，文本输入行统一显示加减按钮属实。
+---
 # 阳光物业服务事项文本输入操作按钮修复（苏住房G）
 苏住房G 项目修复阳光物业服务事项详情页切换为「文本输入」行类型时操作列按钮丢失的问题。
 

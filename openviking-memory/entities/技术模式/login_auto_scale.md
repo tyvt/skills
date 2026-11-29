@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:19:24+08:00
+verdict_note: 苏州V3 login.vue 已无 syncLoginBoxLayout/ResizeObserver，改为固定 520px 宽与 object-fit-cover，删除动态放大逻辑属实。
+---
 # 登录页JS动态放大修复
 苏州市房地产监测V3 登录页因JS动态计算尺寸导致加载中自动放大拉伸的bug与修复要点。
 

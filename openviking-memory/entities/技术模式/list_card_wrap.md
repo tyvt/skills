@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:17:26+08:00
+verdict_note: 产品2.0 ListTemplate.js 与大量 index.vue 的 list-card 包裹结构存在（list-card 命中多文件）；一次性脚本 wrap-list-card.mjs 未入库，约定属实。
+---
 # 列表涉及表格和分页（使用 list-card）
 遵循 ListTemplate.js，列表页面使用 `<div class="list-card">` 来包裹操作区域 + 表格 + 分页（搜索在外部）。
 
@@ -17,7 +22,6 @@
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：2a132670-9deb-4220-9d16-a2853aa45068
-
 
 <!-- MEMORY_FIELDS
 {

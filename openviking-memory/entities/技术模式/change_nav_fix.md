@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T04:53:24+08:00
+verdict_note: V3 companyChangeManage/index.vue 含 jbxxbg、BASIC_CHANGE_TARGET_BY_ORGAN_TYPE、navigateToChangeDetail，organType 区分跳转修复属实。
+---
 # 基本信息变更详情硬编码致经纪机构跳转错误修复
 companyChangeManage/index.vue 中基本信息变更（busCode `jbxxbg`）硬编码映射至开发企业详情，致经纪机构查看跳错。
 

@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T14:16:39+08:00
+verdict_note: 产品2.0 multiply/detail.vue-114 有 biz-state 下发但源码无 canEditSubTable 判定（仅归档JSON提及）；记忆核心符号未落地，无法证明，判无效。
+---
 # multiply_subtable_guard
 多议题表决详情页的子表（VotingItemsTable / DecisionRangeTable）增删编辑须由单据 bizState 与 formMode 共同判定，提交审核后转只读。
 

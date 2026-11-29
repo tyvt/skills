@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:19:10+08:00
+verdict_note: getCurrentPages(11)、navigateBack、@click.native(7) 命中，intention/ZsSearch 相关文件在
+---
 # 子页返回写死navigateBack(delta:1)致栈重复
 苏住房C 跳转类页面因入口双事件重复 navigateTo 使页面栈重复，子页返回写死 delta:1 需多次才退干净，应查页面栈一次性回退。
 

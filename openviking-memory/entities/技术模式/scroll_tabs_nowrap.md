@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:47:34+08:00
+verdict_note: 苏住房防汛C端/src/styles/theme.css 含 .scroll-tabs 与 scrollbar-width-none，与单行不换行+隐藏滚动条可横向滚动描述一致。
+---
 # 学习园地页签单行滚动改造
 苏住房防汛C端移动查询H5（zhi2-mobile-query-h5-c）学习园地页签从「换行无滚动」改为「单行不换行+隐藏滚动条+可横向滚动」。
 

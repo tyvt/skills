@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:48:27+08:00
+verdict_note: 门户 Navbar.vue/menuVisibility.js 实存 isRouteHidden、topMenus、children?.find 首个可见子项；顶栏展平修复一致。
+---
 # 门户顶栏 topMenus 展平取首个可见子项
 门户顶栏 topMenus 在 menu.path==='/' 展平根路径菜单时，须取第一个可见子项而非直接取 children[0]，未对齐会展示错误项。
 

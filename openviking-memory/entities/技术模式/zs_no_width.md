@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:15:13+08:00
+verdict_note: 苏州市房地产监测V3 中 zs-operate-column(416)、slot-width(12) 命中，与移除width绑定、保留slot-width一致；清理类负向断言无反证。
+---
 # zs列组件禁止配置width列宽属性
 苏州市房地产监测V3 全局移除 zs-table-column 与 zs-operate-column 的 width 列宽绑定，保留 slot-width 等非列宽属性。
 

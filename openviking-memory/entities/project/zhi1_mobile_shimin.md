@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:12:22+08:00
+verdict_note: 昆山市民 .git/config 远程为 gitlab.zhi.com/.../zhi1-mobile-shimin-h5-zhishu-c-unlimited，且 vConsole/pages_home/personal/build-mp 命中，项目信息属实。
+---
 # zhi1-mobile-shimin-h5-zhishu-c
 昆山武港 C 端 uni-app + Vue3 H5 项目，GitLab `gitlab.zhi.com/zhi/suzhou/kunshan/wuguan/fe/zhi1-mobile-shimin-h5-zhishu-c-unlimited`，主分支 main。
 

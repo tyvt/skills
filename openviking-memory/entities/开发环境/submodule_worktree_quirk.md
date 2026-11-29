@@ -1,3 +1,8 @@
+---
+audit_status: invalid
+last_checked: 2026-11-29T06:48:09+08:00
+verdict_note: bug-6373 子模块提交 d71a36607 不在当前 checkout，相关 worktree 已移除，环境怪象无法实机复核。
+---
 # 扁平子模块 Worktree 缺陷（苏州市房地产监测V3）
 父仓库与子模块 zhi2-web-admin 的 worktree 在本环境有多处怪象，基础分支 develop/v3.0.0。
 

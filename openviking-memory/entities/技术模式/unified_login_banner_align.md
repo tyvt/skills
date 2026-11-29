@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:12:35+08:00
+verdict_note: 门户 UnifiedLogin.vue-112/117 platform-banner-desc 存在、login.vue-567 object-position-left top，与记忆居左对齐改动一致。
+---
 # UnifiedLogin 横幅描述居左对齐
 按设计稿将 UnifiedLogin 的 platform-banner-desc 调整为居左对齐，待确认后继续调标签和按钮位置。
 
@@ -16,7 +21,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=门户
-
 
 <!-- MEMORY_FIELDS
 {

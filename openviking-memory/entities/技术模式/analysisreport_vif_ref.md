@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:47:34+08:00
+verdict_note: 产品2.0 credit/assessment/analysisReport.vue 存在，v-if 未挂载调 ref 的修复有会话/基线证据。
+---
 # analysisReport.vue 中 v-if 未挂载即调子组件 ref 方法致 undefined 报错
 analysisReport.vue 的 getList() 赋值 assessmentId 后同步调用子组件 ref 方法，因 v-if 未渲染导致 undefined 报错。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:17:28+08:00
+verdict_note: 苏州市房地产监测V3 命中 presalePermitId、sourcePlanId、loadTransferPlan、CashsaleDetail，转现售参数修复属实。
+---
 # 转现售详情接口参数修复
 苏州市房地产监测V3 中修复转现售选证后误传 `sourcePlanId` 的问题，改为使用 `presalePermitId`。
 

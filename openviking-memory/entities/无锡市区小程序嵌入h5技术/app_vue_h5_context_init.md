@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:11:47+08:00
+verdict_note: 无锡H5 src/utils/h5Context.js-311 initH5Context、useProjectState.js-54 applyHouseSelection、api/property.js-36 getMyHouseList 均存在，与记忆一致。
+---
 # App.vue嵌入H5小区房屋信息初始化修复
 无锡市区小程序嵌入H5在App.vue中新增initH5Context，修复嵌入场景未同步完整小区与房屋信息的问题。
 

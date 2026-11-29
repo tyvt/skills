@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:46:36+08:00
+verdict_note: company-record-flow.spec.js 命中 loginWithRealAccount，save-auth-state 命中 package.json，storageState 命中 playwright.config.js，修复属实。
+---
 # 同址E2E清会话后storageState登录失效修复
 苏州市房地产监测V3 同址 E2E 注册流程在清除会话后 storageState 恢复登录失效，已修复为优先账号密码登录。
 

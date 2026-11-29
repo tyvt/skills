@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T18:43:07+08:00
+verdict_note: 惠山二期G/zhi2-web-admin 仓存在，develop/v2.6.2-huishan 分支在代码中被引用，项目身份与代码基线一致。
+---
 # Huishan Phase 2G zhi2-web-admin
 Wuxi Huishan Phase 2G (Product 2.0) is a real-estate service platform property-management admin frontend whose defects are tracked and written back in Zentao.
 
@@ -27,5 +32,11 @@ Wuxi Huishan Phase 2G (Product 2.0) is a real-estate service platform property-m
   "source_extraction_id": "e3712e5dae714c35b6d3f4d5e0113e49",
   "version": 12,
   "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "version": 1
 }
 -->

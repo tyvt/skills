@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T10:13:11+08:00
+verdict_note: 门户命中 SHOW_PORTAL_PERSON_BADGE、BrokerPages、RentalDetailDialog、has-badge，开关统一隐藏描述属实。
+---
 # 二级页人员名称资质图标由开关统一隐藏
 portalAssets.js 新增 SHOW_PORTAL_PERSON_BADGE 开关常量，统一控制二级页人员姓名旁资质 badge 图标的显隐。
 

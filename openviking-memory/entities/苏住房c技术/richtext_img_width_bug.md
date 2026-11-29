@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T16:24:11+08:00
+verdict_note: 苏住房C utils/index.js-320 formatRichTextContent 存在并有 img 处理正则，富文本图片限宽入口属实。
+---
 # 富文本图片超宽需注入内联样式
 苏住房C小程序rich-text组件内部img不受外部CSS控制，需在formatRichTextContent中统一注入内联宽度样式。
 ## 问题现象

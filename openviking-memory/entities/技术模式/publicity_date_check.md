@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T11:46:32+08:00
+verdict_note: 园区公共收益/zhi2-web-admin/src/views/autonomy/publicity/detail.vue-214 validator- this.validatePublicityDateRange，与公示期不少于7天校验描述一致。
+---
 # 公示起止日期不少于7天校验
 自治/公示类详情要求公示期不少于7天，产品约定初始日期不算天数，用 dayjs 日历差实现。
 

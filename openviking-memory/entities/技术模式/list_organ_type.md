@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:52:17+08:00
+verdict_note: 命中resolveOrganTypeFromFilePath/filePath/organType，按路由推断organType属实。
+---
 # 管理员列表 organType 路由推断修复
 苏州市房地产监测V3 修复了因菜单指向旧内核页导致管理员列表 organType 默认错误的问题，改为按路由 filePath 推断。
 

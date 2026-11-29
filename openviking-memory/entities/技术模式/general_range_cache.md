@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T19:20:15+08:00
+verdict_note: 太仓G DecisionRangeTable.vue有getSearchCondition与searchDecisionRange含buildingId及unitResult恢复，源码吻合
+---
 # 一般表决详情决策范围楼幢缓存刷新空下拉修复
 太仓G 一般表决详情页决策范围筛选选择楼幢号搜索后刷新页面，单元号与户室号下拉为空，已修复为根据缓存同步恢复级联数据。
 

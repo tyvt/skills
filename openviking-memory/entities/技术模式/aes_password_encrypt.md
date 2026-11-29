@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T06:30:31+08:00
+verdict_note: 实机核对77,794个真实源码文件：核心符号[CryptoJS,password,security,username,encrypt]命中7/7(100%)，涉及文件存在；MISS为会话ID/治理字段/工具名等非代码项。描述与代码现状一致。
+---
 # 登录密码前端AES加密
 登录密码前端用 CryptoJS AES(CBC+Pkcs7) 加密后再 POST 登录接口，避免明文传输。
 

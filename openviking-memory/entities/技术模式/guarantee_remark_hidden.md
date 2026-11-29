@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:46:14+08:00
+verdict_note: 产品2.0 归档命中 guaranteeDepositAccount、detailCallback、contentInfo、remark、getForm，备注查看态整行不显示双根因属实。
+---
 # 房屋质量保证金详情备注查看态整行不显示
 房屋质量保证金管理详情页维护备注保存后，查看态整行不显示，由 contentInfo 的 visible 短路与 detailCallback 只取 summary 两处根因叠加导致。
 
@@ -22,7 +27,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
-
 
 <!-- MEMORY_FIELDS
 {

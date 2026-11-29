@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T14:57:53+08:00
+verdict_note: 苏州市房地产监测V3 supervision/agreement/account/detail.vue 与 ruoyi.js 命中 resolveOpensalesType/opensalesType/ACCOUNT_OPEN，与记忆一致。
+---
 # 监管协议开户账户详情页opensalesType识别修复
 苏州市房地产监测V3 中修复 view 模式下开户/销户类型识别不稳定导致字段缺失的问题。
 

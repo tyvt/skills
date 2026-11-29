@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:23:06+08:00
+verdict_note: src/api中sfbConfig.js/sfbSign.js/requestLog.js已删除、httpInstance存在，与合并重构一致
+---
 # 苏住房C接口调用统一重构
 参考既有项目对苏住房C的接口调用进行统一修改，逻辑保持不变，精简文件结构。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

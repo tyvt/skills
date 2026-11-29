@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T12:22:31+08:00
+verdict_note: 门户 login.vue 含 loadIpWhitelistStatus，账号密码区块显示规则与代码一致。
+---
 # 门户登录页账号密码区块显示规则
 zhi2-web-admin 门户登录页账号密码登录区块在开发环境始终显示，生产环境须等待 IP 白名单检查完成且当前 IP 在白名单内才显示。
 

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T09:42:28+08:00
+verdict_note: 苏州市房地产监测V3 detail-form.scss 命中 --detail-block-gap、detail-from-container、Headline、zs-form，间距特异性修复描述与代码一致。
+---
 # 详情页 Headline/Collapse 区块间距修复
 苏州市房地产监测V3 修复 `.detail-from-container.el-row { gap: 0 }` 特异性高于容器 `gap: var(--detail-block-gap)` 导致 Headline 分块间距被覆盖的问题。
 

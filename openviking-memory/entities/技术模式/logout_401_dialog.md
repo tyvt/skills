@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T05:50:27+08:00
+verdict_note: request.js/user.js/auth.js 命中 isLoggingOut/setLoggingOut/showAuthDialog，抑制过期弹窗属实
+---
 # 主动退出登录抑制401过期弹窗
 苏住房G项目退出登录时仍弹「登录状态已过期」，需通过 isLoggingOut 标志区分主动退出与自然过期。
 ## 问题根因

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T13:33:53+08:00
+verdict_note: 苏V3 companyRegister.vue 实机含 center，窄版表单居中描述一致。
+---
 # 企业注册页窄版表单与按钮栏水平居中
 苏州市房地产监测V3 的 companyRegister.vue 窄版表单容器与 Step2 按钮栏改为水平居中，宽表单布局不受影响。
 

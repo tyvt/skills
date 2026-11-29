@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:45:50+08:00
+verdict_note: market_data/cn_broad_data/data_sources 在fund量化项目源码(backtest_buy_signals.py等)命中，实时取数链路属实
+---
 # 行情实时优先CLI不分支回退
 report 买卖点位与金额判断优先用可免费/已接入的指数实时快照；命令行不增加「实时/历史」开关。
 

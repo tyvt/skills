@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T07:20:37+08:00
+verdict_note: 代码实证：苏住房C 含 showTypePrefix/showHot 构建产物，Project_Suzhufang.vue 与 agentCompanyName/publishRole 映射可查。
+---
 # 苏找房二手房个人中介定位标志缺失修复
 苏住房C苏找房二手房卡片缺少「个人/中介/定位」标志的问题已修复，根因含徽章显示条件、前缀拆分与数据映射缺失。
 
@@ -18,7 +23,6 @@
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
-
 
 <!-- MEMORY_FIELDS
 {

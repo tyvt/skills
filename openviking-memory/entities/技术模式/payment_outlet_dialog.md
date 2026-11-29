@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T15:24:37+08:00
+verdict_note: 苏州V3命中 pageBankBranch/bankBranchAddress/isStart/showVisionOfBank，收款点对话框 bankBranch 集成属实。
+---
 # 收款点对话框集成 bankBranch 并验证
 在 苏州市房地产监测V3 项目中，PaymentOutletDialog.vue 已集成到 bankBranch API，并调整为验证和填写银行网点地址。
 
@@ -16,7 +21,6 @@
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：c1d229b5-5e70-4279-8177-940f8e52a440
-
 
 <!-- MEMORY_FIELDS
 {

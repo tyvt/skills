@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-11-29T03:47:02+08:00
+verdict_note: 苏住房C newHouse/detail.vue命中createSelectorQuery/pageScrollTo，md6 class存在，跨端滚动修复属实。
+---
 # 新房详情页锚点滚动修复
 苏住房C(zhi2-mobile-shimin)修复了新房详情页在微信小程序中因使用H5专用API导致的滚动报错问题。
 
