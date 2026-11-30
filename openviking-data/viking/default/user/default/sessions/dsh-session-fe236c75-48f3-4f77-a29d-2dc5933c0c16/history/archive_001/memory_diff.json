@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-fe236c75-48f3-4f77-a29d-2dc5933c0c16/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T10:02:45.040335+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/技术模式/每日同步重生成html定时任务.md",
+                "memory_type": "entities",
+                "after": "# 每日同步重生成HTML定时任务\n投资推送项目在每天 00:00（Asia/Shanghai）自动同步交易数据、仅在数据推进时重生成回测 HTML 的 DSH 定时任务。\n\n## 任务配置\n- 调度载体：DSH `dsh-schedule-task`，`new` 模式每天新会话，每天 00:00（Asia/Shanghai）触发\n- 任务 ID：`schedule-5d62b849-f834-4898-bd0c-36a2a585a6bc`；首触发 2026-12-01 00:00 +08:00；`FREQ=DAILY`；Web 列表可见\n- 脚本：`D:\\repository\\fund\\daily_sync_and_regen.py`，含 `--dry-run`，日志追加到 `output/daily_sync_and_regen.log`\n- “12点”含义：拉取刚结束的这一天（00:00 拉前一日），实现上不硬编码日期\n\n## 执行逻辑\n- 同步：`python sync_market_duckdb.py --skip-stockdb`；阶段2 StockDB 缺 `stock_sdk` 故跳过，保留阶段1公网拉数+阶段3 CSV→DuckDB\n- 新数据判定：同步前后对比 `SELECT max(trade_date) FROM ts_point`，仅 `after > before` 才重生成，复用 `sync_meta.max_date` / `ts_point.trade_date`\n- 重生成：`python backtest.py --mode trade`（rc==0 自动 refresh_panel 出 HTML）\n- 判定抽成纯函数 `should_regenerate`，5 分支单测通过\n\n## 验证与状态\n- `py_compile` 通过；端到端实跑 rc=0，正确判定“无新数据→跳过重生成”\n- 计划 `D:\\plan\\fund\\session-fe236c75-48f3-4f77-a29d-2dc5933c0c16.md` 经 plan_review PASS（84/100），用户确认后落地\n- 本地提交 `c0810e5`；`git push origin master` 两次因 `Connection was reset` 失败，需网络恢复后手动推送\n- DB(11-28) 与 HTML(11-27) 不一致是验证副作用，产物在 `output/` 被 gitignore"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -12,17 +12,17 @@ backtest_html.py 生成的交互图表须使用固定的默认横轴粒度与日
 - 「重置」须恢复上述默认，而不是回到整个回测区间的起止日
 
 ## 生效方式
-- 修改 backtest_html.py 后须重新跑回测生成 HTML 才生效（如 run_backtest_inception.bat）
+- 修改 backtest_html.py 后须重新跑回测生成 HTML 才生效；原 run_backtest_inception.bat 截至 2026-11-30 已不存在，重跑入口点已变化（新入口待确认）
 - 验证证据：会话 194c1fa9 最终结论（横轴默认日、日期默认当年1/1到当天、重置不再回到全区间）
-- 涉及文件：backtest_html.py、run_backtest_inception.bat
+- 涉及文件：backtest_html.py；原 run_backtest_inception.bat 已不存在（2026-11-30）
 - 所属项目：投资推送；来源会话ID：194c1fa9-e4a4-4b24-a1b6-32a7114a60a6
 
 <!-- MEMORY_FIELDS
 {
   "category": "技术模式",
   "name": "投资推送回测HTML图表默认筛选约定",
-  "source_extraction_id": "689d404357eb4c9b968517a38c9f59f4",
-  "version": 1,
+  "source_extraction_id": "836d38ea66c3427f8fd7106acca102e2",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

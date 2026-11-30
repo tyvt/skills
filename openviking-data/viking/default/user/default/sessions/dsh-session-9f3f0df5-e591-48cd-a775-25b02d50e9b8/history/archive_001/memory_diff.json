@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-9f3f0df5-e591-48cd-a775-25b02d50e9b8/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T14:54:44.142246+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7085.md",
+                "memory_type": "entities",
+                "before": "# 禅道缺陷 7085（用户管理列表移除查看明文）\n禅道 bug 7085 要求门户「应用对接-用户管理」列表页移除\"查看明文\"按钮以消除脱敏泄露风险、详情页保留该按钮；2026-11-30 hop1 实机验证达成，但用户确认未完成，提交推送与禅道回写待 hop2 接续。\n\n## 任务与目标\n- 链 chain_id=`bug7085-portal-user-remove-plaintext`，当前 hop=1；落点仓为 `D:\\repository\\门户`（非苏住房G），分支 `develop/v2.6.2-portal`。\n- 目标：列表页移除\"查看明文\"（脱敏泄露风险），详情页的查看明文保留；验收口径为列表无该入口、详情仍有。\n- 文档/reminder 带 maxHops=10，但当前 AGENTS.md P0 规则（2026-11-23）已否决 maxHops，任务未完成不得因跳数主动终止。\n- 上一跳已完成代码改动、`npm run build`、grep 核查、面板登记，不得重做。\n\n## 实机验证（hop1 已完成）\n- 通过本地合并服务器 18093（本地改动 dist 作静态资源 + 公司域名反代 API，环境详见门户项目实体）以 admin 超级管理员登录完成验证。\n- 列表页：列头为\"姓名/证件类型/证件号码/是否启用/关联应用数/最近登录时间/修改时间\"，证件号脱敏（`911***********412X`、`320***********3321`），viewPlain=false，全页无\"查看明文\"，操作列仅\"查看/编辑\"。\n- 详情抽屉（陈春霖）：证件号码下方的关联应用区仍保留\"查看明文\"按钮。\n- 证据图 2 张自检通过并 present + 内嵌：`C:/Users/ADMINI~1/AppData/Local/Temp/zentao-7085/detail-20261130-183945.png`（详情）、`C:/Users/ADMINI~1/AppData/Local/Temp/zentao-7085/list-clean-20261130-184100.png`（干净列表）。\n\n## 阻塞与交接（hop2 待办）\n- `ask_user_question` 等待约 40 分钟被中止、用户未确认；前端验证门为硬约束，未确认前不得提交/推送/回写禅道。\n- 已写 hop=2 交接文档（文件名含 `hop2-20261130-192217.md`），排程 hop2 新会话 19:23:14 一次性投递，由下一跳重新展示证据并等待用户确认。\n- 临时服务器（18091/18092/18093）保留供下一跳复核；产物清零留待确认与提交后完成。\n- 按 DSH P0 规则交接新会话应置顶会话列表，宿主 UI 排序当前工具无法核验，已提示用户手动置顶。",
+                "after": "# 禅道缺陷 7085（用户管理列表移除查看明文）\n禅道 bug 7085 要求门户「应用对接-用户管理」列表页移除\"查看明文\"按钮以消除脱敏泄露风险、详情页保留该按钮；2026-11-30 hop2 完成证据复检与重新展示，但用户确认连续两跳被中止，提交推送与禅道回写待 hop3 接续。\n\n## 任务与目标\n- 链 chain_id=`bug7085-portal-user-remove-plaintext`，当前 hop=3（hop2 完成、hop3 已排程）；落点仓 `D:\\repository\\门户`（非苏住房G），分支 `develop/v2.6.2-portal`。\n- 目标：列表页移除\"查看明文\"（脱敏泄露风险），详情页保留；验收＝列表无该入口、详情仍有。\n- 文档/reminder 带 maxHops=10，但 AGENTS.md P0 规则（2026-11-23）已否决 maxHops，任务未完成不得因跳数主动终止。\n- 早期已完成代码改动、`npm run build`、grep 核查、面板登记、实机验证与出图，不得重做。\n\n## 实机验证（hop1 完成，hop2 复检通过）\n- 通过本地合并服务器 18093（本地改动 dist 作静态资源 + 公司域名反代 API，环境详见门户项目实体）以 admin 超级管理员登录完成验证。\n- 列表页：列头\"姓名/证件类型/证件号码/是否启用/关联应用数/最近登录时间/修改时间\"，证件号脱敏（`911***********412X`、`320***********3321`），viewPlain=false，全页无\"查看明文\"，操作列仅\"查看/编辑\"。\n- 详情抽屉（陈春霖）：证件号码下方关联应用区仍保留\"查看明文\"按钮；用户详情面板保留该按钮。\n- 证据图 2 张（1256×581）自检通过并 present+内嵌，位于 `C:/Users/Administrator/AppData/Local/Temp/zentao-7085/`：`detail-20261130-183945.png`（详情，短路径 `C:/Users/ADMINI~1/...`）、`list-clean-20261130-184100.png`（干净列表）。hop2 再次自检有效非空并重新 present+内嵌。\n\n## 阻塞与交接（hop3 待办）\n- `ask_user_question` 用户确认连续两跳被中止：hop1 约 2426s、hop2 约 12497s，用户均未确认；前端验证门 P0 要求确认后才能提交/推送/回写禅道，此前不得执行。\n- hop2 因确认未过且成本触顶，未动代码、未提交推送、未回写禅道、未删图（图须保留待确认）。\n- 已写 hop=3 交接文档 `D:/plan/苏住房G/HANDOFF-CHAIN-bug7085-portal-user-remove-plaintext-hop3-20261130-225217.md`，排程 hop3 新会话 22:53:29 触发（DTSTART 现算 +15s，target=new_once）；hop2 文档文件名含 `hop2-20261130-192217.md`、曾排程 19:23:14。\n- 链路未终止，待用户确认后收口；用户在线直接答复即可提前完成，无需等新会话。\n- 临时服务器（18091/18092/18093）保留供下一跳复核；产物清零（停服务、删临时脚本、确认与回写后删图）留待确认与提交后完成。\n- 按 DSH P0 规则交接新会话应置顶会话列表，宿主 UI 排序当前工具无法核验，已提示用户手动置顶。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

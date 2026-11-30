@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-ef2551e5-c6d8-41b6-bffa-77511bde482f/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T03:44:14.608885+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7096.md",
+                "memory_type": "entities",
+                "after": "# 禅道 7096 审批流程抽屉盖住导航栏\n禅道 7096 是 zhi2-web-admin（苏住房G）「专业化物业管理住宅小区详情」页的审批流程抽屉盖住顶部导航栏缺陷，2026-11-30 完成定位、CSS 修复与构建，现处于 P0 硬交接后的 hop1 结束阶段。\n\n## 缺陷与复现\n- 禅道链接 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7096；Page 类型，处理人 tiany，环境为客测（UAT）。\n- 现象：详情页点「流程查看」打开「审核流程」抽屉后，盖住顶部导航栏底部约 54px，且抽屉底部溢出视口。\n- agent-browser 实机复现：抽屉 top=56px、height 581px、bottom 637px 超出视口 581px；导航栏占 0–110px。\n- 部署面板项目 key `suzhufang-g`，无 uat 环境，local=8165、test=8167；禅道截图下载后用于定位目标页面。\n\n## 根因\n- 导航栏高度由 56px 增至 110px（提交 d12416cff，2026-11-16），但共享抽屉组件 `attachmentDraw.vue` 的 `top: 56px`（2025-10-10）未同步更新。\n- `main.js:6` 引入 `@/styles/index.scss`，其中 `@use './variables.css'` 使变量全局加载，据此采用 CSS 变量作为单一来源的修复方案。\n\n## 修复与验证\n- 用户确认后落地 3 文件 CSS 修改：`variables.css`、`Navbar.vue`（媒体查询改用变量）、`attachmentDraw.vue`。\n- 计划两次审核通过（92 分、PASS、无 P0），approved_sha256=e58d0976…；ESLint 通过，npm test 构建 exit 0，dist 已刷新。\n- 工作区存在 2 个预存无关脏文件（flood/screen），后续提交需排除。\n\n## 交接与待办\n- 累计等效成本越过 1.00M 自动交接档位，注入 P0 硬交接；交接文档 `D:/plan/苏住房G/HANDOFF-CHAIN-bug7096-审批流程抽屉盖住导航栏-hop1-20261130-1142.md`（9 节）。\n- 下一跳 hop2 已排程：session `session-fe8090b2-7267-4b99-8743-c6fe8068a6d4`，11:43:37 以 new_once 触发。\n- 未完成：实机复验抽屉定位、出带时间戳验证图入会话、用户肉眼确认、提交推送 + 禅道回写附图、清理过程产物。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

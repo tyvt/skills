@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-cb76e333-c78d-491f-b677-8901d35f925e/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T07:36:18.490089+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7107.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷 7107\n禅道缺陷 7107：B 端登录首页不应显示「关键数据导航」，2026-11-30 完成排查但因成本触顶硬交接，本会话未改代码、未构建、未回写禅道。\n\n## 问题与定位\n- Bug 链接 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7107，类型 type=codeerror；问题为 B 端登录首页出现「关键数据导航」区块，按要求应隐藏。\n- 相关页面 `src/pages/home/index.vue` 已存在 `v-if=\"!isBEnd\"` 守卫，代码与编译 dist 中均确认存在。\n- B 端判定键 `wyqy`/`wyqygly` 正确：后端苏住房测试 `COMMON_FRAMEWORK.SYS_ROLE` 实证存在这两个键。\n- 下载并分析了截图附件 fileID 25040，确认问题表现。\n\n## 根因与环境\n- 疑似根因：冷启动 `extractLoginUser()` 只取 `body.user` 并丢弃 getInfo 顶层 `roles`，导致 B 端角色未被识别；commit `5fb2f05` 将登录态改为 sessionStorage 是关键线索。\n- 项目为 `防汛C端`，本地环境端口 8150，工作区干净、当前分支 `dev`。\n\n## 排查与复现\n- agent-browser 会话多次卡死或空输出、Chrome 进程残留，未完成实机复现；因类型 type=codeerror，实机复现非强制。\n- 已收到 B 端账号供下一跳实机复现，未落盘。\n- 多次探查后意识到过度探索，转而执行硬交接。\n\n## 交接\n- 会话成本触顶（1.01M），按 P0 完成硬交接并停手。\n- 交接文档（9 节）：`D:/plan/苏住房防汛C端/HANDOFF-CHAIN-禅道7107B端首页隐藏关键数据导航-hop1-20261130-1534.md`。\n- 下一跳：`接续 禅道7107B端首页隐藏关键数据导航（成本交接·hop1/10）`，new_once，15:35:14 投递，session-f34eeda5。\n- 本会话未改任何代码、未构建、未回写禅道。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

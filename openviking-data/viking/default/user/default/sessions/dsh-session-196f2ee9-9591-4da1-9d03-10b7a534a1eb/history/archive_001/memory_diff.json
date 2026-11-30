@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-196f2ee9-9591-4da1-9d03-10b7a534a1eb/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T05:53:05.827470+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/suzhufang_g/hazard_photo_required.md",
+                "memory_type": "entities",
+                "after": "# Hazard Disposal Feedback Photo Required\n\nIn Suzhufang G, the hazard disposal feedback dialog's disposal photo field was made required and its extra hint removed in both feedback and completion modes.\n\n## Requirement\n- Bug 7100 (隐患处置-反馈进度弹窗): make 处置照片 (disposal photo) required and remove the second-line hint 照片选填，可上传整改过程照片。\n- User expanded scope by explicit choice: also remove the completion-mode hint 处置完成至少上传 1 张整改后照片。\n- Acceptance: feedback mode shows required star; both custom second-line hints gone; empty submit blocked; completion mode otherwise unaffected.\n\n## Implementation and Verification\n- Star retained on 处置照片 in both 反馈进度 and 处置完成 dialogs; only the upload box native size/format hint remains.\n- Empty submit is blocked by the validation error 请上传处置照片 in both modes.\n- Verified live with agent-browser screenshots; npm test build exit 0 and eslint exit 0.\n\n## Resolution\n- Submodule commit a205ac622 pushed on develop/v2.6.2-suzhufang; parent repo gitlink ac1c3e6 pushed; both local=remote and ahead=0.\n- ZenTao bug 7100 written back: status=resolved, resolution=fixed, resolvedBy=tiany, assignedTo=lichandan, verification images attached as fileIDs 25018 and 25019; transaction committed and DB session closed.\n- Only the two bug7100 files were committed despite other dirty files from concurrent tasks in the worktree; build redone after commit so version.json gitHash matched HEAD.\n\n## Attribution\n- Project: Suzhufang G (zhi2-web-admin-h5-g-unlimited); chain_id=bug7100-hazard-photo-required."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/dev_environment/git_credential_path.md",
+                "memory_type": "entities",
+                "after": "# Git Credential Manager PATH Fix\n\nIn the MSYS shell used for Suzhufang git operations, git fetch and push hang because the configured credential helper manager is not on PATH.\n\n## Symptom\n- Git config sets credential helper to manager (Git Credential Manager), but git-credential-manager is not on PATH in the MSYS shell.\n- The helper waits for interactive input, so fetch and push hang even though the internal GitLab is reachable.\n\n## Solution\n- Test HTTP reachability first to rule out a real network outage; root HTTP responded quickly.\n- Locate the GCM executable and its cached credential for gitlab.zhi.com.\n- Add the GCM bin directory to PATH before running git fetch or push; fetch then succeeds with behind=0 and no rebase needed."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -28,12 +28,22 @@ verdict_note: 无锡H5 命中 h5Context.js(9)、mergeLingXiHouse(1)，与链路�
 - 子模块 tag `202611131548`（dev_wuxi-sfb，提交 9f04cb5，远程 30887b1，2026-11-13）注释「苏服办跳转增加链路日志（密文脱敏）+ 缺失手机号提示改为绑定指引（禅道任务 2461）」；前一 tag `202611041456` 同为附注 tag，父仓+子模块同名成对推送。
 - 禅道 2461：wait → done，consumed 1.00 / left 0.00，finishedBy tiany，派回提出人 zhengxin，action 92821 写入根因与验证证据（2026-11-13）。
 
+## 业主决策调试弹窗（2026-11-30）
+- 缺陷：首页点击「业主决策」后一直显示加载中，既不跳转也无错误提示。
+- 需求与行为：加调试弹窗打印获取决策 URL 接口的完整返回；跳转成功后 3s 自动关闭，跳转失败时弹窗常驻可见数据。
+- 关键修正：3s 计时改为跳转成功后才启动（原实现失败也会关闭）；失败分支把 `e.data` 原样挂到弹窗数据，避免 `[object Object]` 丢失后端错误。
+- 改动落在子模块 `dev_wuxi-sfb`（5 处文件 + 1 新组件）：`utils/portal.js` 加详情获取函数；store 加调试状态与重置字段；新增调试弹窗组件；`home.vue` 接入模板/导入/解构；`usePortal.js` 加导入、计时器辅助、`closeOwnerDecisionDebug`，并在重置/卸载时清理计时器。
+- 后端返回结构核对见 `estate-manage` 实体（`develop/v2.6.2-wuxisanzi` 分支）；前端拦截器 `code != 200` 时 reject 整个响应。
+- 验证：`node --check` 与 `npm run build` 通过；agent-browser 注入完整嵌套返回确认弹窗渲染；本地无绑定房屋/SFB 容器，未触发真实跳转。
+- 成本触顶交接：文档 `D:\plan\无锡市区小程序嵌入H5\HANDOFF-CHAIN-业主决策调试弹窗-hop1-20261130-1155.md`（hop1/10，下一跳已排程）；未完成：最终构建重截图、用户确认、提交推送子模块、清理后台 job 与 TEMP 截图。
+
+
 <!-- MEMORY_FIELDS
 {
   "category": "项目",
   "name": "zhi2_mobile_admin",
-  "source_extraction_id": "49213c6f3b7c44fda78dc446b7199b48",
-  "version": 7,
+  "source_extraction_id": "2c500c0158c14cbaa52c654b25b10c1f",
+  "version": 8,
   "memory_type": "entities"
 }
 -->

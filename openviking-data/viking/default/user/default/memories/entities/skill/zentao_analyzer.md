@@ -4,26 +4,32 @@ last_checked: 2026-11-29T11:43:02+08:00
 verdict_note: 记忆描述 zentao-analyzer 技能的 REAL 数据查询/阻塞项等规则，与 skills 目录成本计量及技能文档记录现状一致，无相互矛盾证据。
 ---
 # zentao-analyzer
-DSH 技能，用于禅道缺陷根因分析。
+A DSH skill for root-cause analysis of Zentao bugs.
 
-## 功能
-- 根因顺序：症状 → 先查真实数据 → 再读代码；2026-11-11 起第 5 条改为阻塞项，必须先完成一条真实数据查询（表结构或样本行，如 ALL_TAB_COLUMNS 与一行样本固定 SQL，见 references/dbx.md）才能进入代码阅读。
-- 2026-11-24 codeerror 类 UI 缺陷须先用 agent-browser 在目标环境复现再写修复方案；zt_action 无评论时改读 zt_bug.steps 分片与附件截图辅助定位；codeimprovement 类型无强制复现要求，可直接以附件截图作证据。
-- 截图用缓存下载脚本落到 `D:\禅道附件\bug\<bugID>\`；DBX 连接名「新禅道」，工具参数为 sql 与 connection_id/connection_name；2026-11-26 DBX 查禅道缺陷时 zt_action 与 zt_bug 列名不同，先 describe 两张表再查询。
-- 2026-11-25 目标环境登录复现受限（验证码算术题、login POST 不触发）时记「登录失败」为复现失败退出，按技能非阻塞，转代码+截图证据；2026-11-26 devel 类型任务（非 bug）无需浏览器复现，禅道任务通过 `index.php?m=task&f=view&id=<id>` 定位，查 zt_task 与 zt_action 评论，任务表无 steps 列。
-- 2026-11-24 行号脚本改大文件易引入语法错误（重复 methods/items、缺括号），恢复文件后改用精确字符串替换加断言更稳；文件缩进为 20 空格而非 21，区块插入须消耗锚点行否则死循环。2026-11-26 完整任务工作流含计划文件、todo 清单 gate、计划复审评分、用户确认（approved_sha256）、实施、构建、前端验证 gate（带时间戳截图证据）与回写禅道。
-- 2026-11-26 浏览器复现时 `data-testid="login-submit"` 被 span 遮挡的 covered 提示可用 JS 直接点击绕过；侧边栏收起/展开用 `.hamburger-svg`；registry 的 `frontend_url` 可能过期，实际服务端口需另行探测确认。截图视觉识别可能误读标题遮挡，需精确裁剪原图核对；元素 DOM 几何无重叠时应转向父容器固定高度/overflow 排查。
-- 2026-11-27 已 resolved 的 bug 被重新激活时，先读新评论确认旧修复为何失效，再查目标文件 git 历史定位重新引入问题的提交；若原修复已有恢复机制（如 syncSelectedHouseHighlight），优先复用而非另造方案。
+## Root Cause Workflow
+- Root-cause order: symptoms, then query real data first, then read code; from 2026-11-11 rule 5 became a blocking item requiring one real data query (schema or sample row, such as ALL_TAB_COLUMNS plus a fixed one-row sample SQL, see references/dbx.md) before code reading.
+- From 2026-11-24, codeerror-class UI bugs must first be reproduced in the target environment with agent-browser before writing a fix plan; when zt_action has no comments, read zt_bug.steps in chunks and attachment screenshots to assist locating; codeimprovement-class bugs have no mandatory reproduction and may use attachment screenshots directly as evidence.
+- From 2026-11-27, when a resolved bug is reactivated, first read new comments to confirm why the old fix failed, then check the target file's git history to locate the commit that reintroduced the issue; if the original fix already has a recovery mechanism (such as syncSelectedHouseHighlight), prefer reusing it over creating a new solution.
 
-## 关系
-- 与 dsh-cost-meter、agent-cost-hygiene 同批次降本优化。
+## Environment And Tool Operations
+- Screenshots are downloaded by a cache script to `D:\禅道附件\bug\<bugID>\`; the DBX connection name is 新禅道, with tool parameters sql and connection_id/connection_name; on 2026-11-26, when querying Zentao bugs via DBX, zt_action and zt_bug have different column names, so describe both tables before querying.
+- On 2026-11-25, when target-environment login reproduction was limited (captcha arithmetic question, login POST not firing), record 登录失败 as reproduction-failure exit; per the skill this is non-blocking and switches to code plus screenshot evidence; on 2026-11-26, devel-type tasks (not bugs) need no browser reproduction, Zentao tasks are located via `index.php?m=task&f=view&id=<id>`, query zt_task and zt_action comments, and the task table has no steps column.
+- On 2026-11-24, line-number scripts editing large files easily introduce syntax errors (duplicate methods/items, missing parentheses); after restoring the file, precise string replacement plus assertions is more robust; file indentation is 20 spaces, not 21, and block insertion must consume the anchor line or it loops forever. On 2026-11-26, the full task workflow includes a plan file, todo checklist gate, plan review scoring, user confirmation (approved_sha256), implementation, build, frontend verification gate (with timestamped screenshot evidence), and Zentao writeback.
+- On 2026-11-26 browser reproduction, the covered warning where `data-testid="login-submit"` is covered by a span can be bypassed by clicking directly via JS; sidebar collapse/expand uses `.hamburger-svg`; the registry's `frontend_url` may be stale, so the actual service port must be probed separately. Screenshot visual recognition may misread title occlusion, so precisely crop the original image to verify; when element DOM geometry shows no overlap, investigate the parent container's fixed height/overflow instead.
+- On 2026-11-30, agent-browser CLI process hangs after command output (browser kept alive via CDP), and `timeout` kills the process before output flush; switch to running commands in the background and collecting output with job_output to keep the browser alive; after mistakenly killing the browser process tree, reopen the session; in another session all commands silently exit 0 with no screenshots produced, judged as the tool being unavailable, so per the verification gate do not commit/push/Zentao-writeback.
+
+## Cost Handoff
+- On 2026-11-30 P0 cost handoff boundary: capture the exact time, write a 9-section handoff document, recompute the new DTSTART, schedule the next hop about 15 seconds later, verify the new session appears at the top of the DSH session list, then stop the current session.
+
+## Relations
+- Part of the same batch of cost-reduction optimization as dsh-cost-meter and agent-cost-hygiene.
 
 <!-- MEMORY_FIELDS
 {
   "category": "skill",
   "name": "zentao_analyzer",
-  "source_extraction_id": "1e3c306705ff400ca5f07fd77aa5614e",
-  "version": 8,
+  "source_extraction_id": "76238a3620394a90b810327f99666c21",
+  "version": 11,
   "memory_type": "entities"
 }
 -->

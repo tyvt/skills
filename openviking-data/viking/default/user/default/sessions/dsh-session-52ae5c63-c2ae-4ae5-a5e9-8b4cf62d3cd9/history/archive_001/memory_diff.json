@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-52ae5c63-c2ae-4ae5-a5e9-8b4cf62d3cd9/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T07:45:17.614781+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/su_housing_g_fix/announcement_backlog_fix.md",
+                "memory_type": "entities",
+                "after": "# ZenTao 7106 announcement and backlog fix\n苏住房G property handheld B-end fix for ZenTao 7106: the announcement publish unit rendered the literal \"发布单位\", and clicking back caused a 404 on /property/backlog/statistics.\n\n## Problem and scope\n- Symptom 1: the announcement publish unit displayed the literal placeholder \"发布单位\" instead of a real value.\n- Symptom 2: clicking back hit /property/backlog/statistics and returned 404.\n- Repo is the property handheld B-end; both symptoms were in scope; frontend and backend changes were authorized, with backend limited to SysMsgListVo.\n\n## Changes landed\n- Backend: added a publishUnit field to common-framework SysMsgListVo (Lombok @Data already present).\n- Frontend announcement/index.vue:156: replaced the \"发布单位\" fallback with \"-\".\n- Frontend home/index.vue: removed the dead getBacklogStatistics call (original lines 329-339) and its unused import; kept applyBacklogStatistics defined.\n- No count-initialization edit was needed: resetBacklogStatistics already sets \"--\" (line 311) and pendingItems initializes to \"--\" (lines 160/167).\n\n## Verification and status\n- Frontend build passed before and after edits; grep confirmed no remaining backlog request.\n- Backend compile showed 48 pre-existing \"cannot find symbol\" errors from stale offline API jars; a stash comparison confirmed SysMsgListVo/publishUnit is not implicated.\n- bootstrap.yml is a pre-existing dirty file and was excluded from commits.\n- Frontend visual verification was blocked by captcha uuid/image mismatch plus server 500/400 responses, so no token, screenshot, or user confirmation was obtained; commit, push, and ZenTao 7106 write-back remain pending, with work handed off at hop 3 of the 禅道7106小区公告返回404 chain on 2026-11-30 (branch develop/v2.6.2-suzhufang)."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

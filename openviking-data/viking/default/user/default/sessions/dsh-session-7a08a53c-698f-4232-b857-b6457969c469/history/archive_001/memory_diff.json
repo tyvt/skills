@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-7a08a53c-698f-4232-b857-b6457969c469/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T08:00:01.277500+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7106.md",
+                "memory_type": "entities",
+                "after": "# ZenTao Bug 7106\nZenTao bug 7106 \"community announcement returns 404\" is a Suzhufang frontend fix for two symptoms; code, builds and root-cause checks are done, but visual verification is blocked by a backend login error.\n\n## Problem and Goal\n- chain_id=禅道7106小区公告返回404, hop=3 of maxHops=10; fix the announcement \"publish unit\" showing a literal value and the backlog/statistics 404 after returning.\n- Required flow: pass the frontend verification gate, then commit/push both repos (excluding bun.lock and bootstrap.yml) and write back to ZenTao 7106 with verification screenshots.\n- The handoff was consistent with this fresh ephemeral session (no conflicting prior memory).\n\n## Root Cause and Fixes\n- Three code changes landed and diff-verified: backend SysMsgListVo adds publishUnit, announcement page falls back to '-', homepage removes the getBacklogStatistics route.\n- Frontend build passed at baseline and after changes (both exit 0); the backend Maven compile failure was proven pre-existing by a stash before/after diff and is unrelated.\n- ZenTao data and root cause were verified.\n\n## Verification Blocker\n- agent-browser real login: ImgCode fetches /code once on mount and emits the same response's uuid (image/uuid paired in-page); any refresh causes drift; inputs mapped e3=username, e4=password, e2=captcha.\n- Local vision gateway (3425) returned 502, so captcha JPEGs were decoded and read with the built-in image tool; wrong answers caused \"验证码错误\" and refresh.\n- Two-digit answers were truncated (typed \"14\", sent \"code\":\"1\") until an eval input event synced v-model; correct answers were then accepted.\n- Login still failed with generic backend 500 \"登录遇到问题，请稍后重试\" on both local nginx and the real gateway, even with correct captcha, session cookie and password; a deliberately wrong password gave the same 500.\n- Conclusion: server-side auth blocker (likely lockout after repeated attempts across earlier hops), not fixable in frontend code; only one account exists and no saved auth.\n\n## Handoff and Next Steps\n- Per chain rule (unfinished items non-empty), wrote the hop4 handoff with updated findings and scheduled the next session for 2026-11-30 15:58:21 +08:00 (target=new_once, active, top of list).\n- Remaining todos: frontend verification gate (login → open changed pages → full-page screenshots to $env:TEMP → self-check → embed → user confirmation), then two-repo commit/push and ZenTao 7106 writeback, then artifact cleanup.\n- Background browser job was stopped and temp artifacts were being cleaned up."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

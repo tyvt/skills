@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-5c753fea-1248-4eac-b9ae-76627df11328/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T09:31:37.943117+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/禅道缺陷/zentao_bug_7115.md",
+                "memory_type": "entities",
+                "before": "# 禅道缺陷 7115 多议题表决维护结果修复\n惠山二期G zhi2-web-admin（前端子模块 zhi2-web-admin-h5）的禅道缺陷 7115 前端修复，当前处于后端 502 阻塞验证并已交接排程的状态。\n\n## 问题与目标\n- 缺陷：禅道 7115「多议题表决维护结果点击确定无反应」，针对业主自治多议题表决完成后维护表决结果点击确定无反应；属惠山二期G zhi2-web-admin（前端子模块 zhi2-web-admin-h5）。\n- hop6 目标：按前端验证门验证、提交推送并回写禅道；不重跑已完成项，文档与上下文冲突时以文档为准。\n- 已完成且不重跑：根因定位、计划审批（计划已审核并经人工确认）、两处代码改动、构建（文档 exit 0）。\n\n## 根因与改动\n- 根因：`MaintainResultDialog.vue:256` 的 `this.$parent.getList` 抛 TypeError，中断成功提示与弹窗关闭。\n- 基线与改动后构建均为 exit 0；改动后日志 `fixed-build.log`（17:00:24 / `42346ca98` / develop/v2.6.2-huishan），`fixed-build.log:13-19` 正常收尾（version.json 生成、无编译错误）。\n- 以读最近构建日志替代重跑，未重跑构建。\n\n## 阻塞与验证\n- 后端自治接口 localhost:9606 持续 502：curl http://localhost:9606/v2.0/autonomy/decision/list → HTTP=000、curl_exit=7，与 hop4/hop5 一致，截至 2026-11-30 hop5 实机验证受阻。\n- 按用户此前确认/决策的分支：502 持续则如实记录受阻，未提交、未推送、未回写禅道，也未用 mock 伪造验证通过，本会话不进入验证门。\n- 本会话未改生产代码（仅写交接文档）、未产出截图、无后台任务，本跳无新增验证图。\n- 待 9606/后端恢复后由 hop7 走通验证门，完成实机验证→截图确认→提交推送→禅道回写（附验证图）。\n\n## 交接与过程约束\n- hop6 交接文档：`D:/plan/惠山二期G/HANDOFF-CHAIN-禅道7115多议题表决维护结果修复-hop6-20261130-1713.md`；下一跳 hop7 已排 `schedule-e2717422`，DTSTART 2026-11-30 17:13:37（+08:00），target=new。\n- hop7 未设 maxHops，与 session-handoff 默认上限 10 冲突，以交接文档及 AGENTS P0 为准。\n- hop6 曾排定 17:12:10（new_once，无 maxHops）接续，排程 `schedule-2d5a917c`；hop5 交接文档：`D:/plan/惠山二期G/HANDOFF-CHAIN-禅道7115多议题表决维护结果修复-hop5-20261130-1711.md`。\n- 禅道附件已缓存并分析，勿重下、勿整读大文件、勿全模块 grep；`Temp/zt7115/` 过程产物保留至截图入会话并落禅道后再清理。",
+                "after": "# 禅道缺陷 7115 多议题表决维护结果修复\n惠山二期G zhi2-web-admin（前端子模块 zhi2-web-admin-h5）的禅道缺陷 7115 前端修复，当前处于后端 502 阻塞验证并已交接排程的状态。\n\n## 问题与根因\n- 缺陷：禅道 7115「多议题表决维护结果点击确定无反应」，针对业主自治多议题表决完成后维护表决结果点击确定没反应；属惠山二期G zhi2-web-admin（前端子模块 zhi2-web-admin-h5）。\n- 根因：`MaintainResultDialog.vue:256` 的 `this.$parent.getList` 抛 TypeError，中断成功提示与弹窗关闭。\n- 目标：按前端验证门实机截图、用户确认后提交推送并回写禅道（附验证图）；不重跑已完成项，文档与上下文冲突时以文档为准。\n- 已完成且不重跑：根因定位、计划审批（已审核并经人工确认）、两处代码改动、基线+改动后构建 exit 0；改动后日志 `fixed-build.log`（17:00:24 / `42346ca98` / develop/v2.6.2-huishan），`fixed-build.log:13-19` 正常收尾（version.json 生成、无编译错误）；以读最近构建日志替代重跑、未重跑构建。\n\n## 阻塞与约束\n- 后端自治接口 localhost:9606 持续 502：`curl http://localhost:9606/v2.0/autonomy/decision/list` → HTTP=000、curl_exit=7，与 hop4~hop16 一致，截至 2026-11-30 hop17 实机验证受阻。\n- 按用户既定决策：502 持续则如实记录受阻，保持不提交/不推送/不回写禅道，未用 mock 伪造验证通过，不进入验证门。\n- 前端验证门未通过（无修复后截图、用户未确认）时依 P0 禁止提交/推送/回写。\n- 禅道附件已缓存并分析，勿重下、勿整读大文件、勿全模块 grep；`Temp/zt7115/` 过程产物保留至截图入会话并落禅道后再清理。\n- 不设 maxHops、不标记最后一跳；与 session-handoff 默认上限 10 冲突时以交接文档及 AGENTS P0 为准。\n\n## 交接进度\n- hop17（2026-11-30）：复核后端仍 502、无新增可推进事实；未改源码、未重跑构建、未产出截图、无后台任务与过程产物残留；仅落交接文档 `D:/plan/惠山二期G/HANDOFF-CHAIN-禅道7115多议题表决维护结果修复-hop17-20261130-1729.md`（D:/plan 下 .md，非源码改动，build-gate 不适用）。\n- hop18 已排 `schedule-300c5666…`，DTSTART 2026-11-30 17:29:51（+08:00；MSYS 缺 tzdata，按 `date -u ... +8 hours` 现算），active、列表首位。\n- 历史：hop6 文档 `...hop6-20261130-1713.md` → hop7 `schedule-e2717422`（DTSTART 17:13:37，target=new）；hop6 曾排 17:12:10（new_once，无 maxHops）`schedule-2d5a917c`；hop5 文档 `...hop5-20261130-1711.md`。\n- 待 9606/后端恢复后由 hop18 走通验证门：实机验证→截图内嵌→用户确认→提交推送→禅道回写（附验证图）→清理临时产物；链路不设 maxHops，未完成项清空前持续接续。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

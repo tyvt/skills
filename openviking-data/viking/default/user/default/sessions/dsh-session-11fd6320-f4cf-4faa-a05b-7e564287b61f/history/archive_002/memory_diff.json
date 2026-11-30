@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-11fd6320-f4cf-4faa-a05b-7e564287b61f/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T07:33:03.513040+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-shiqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/entities/业主决策技术/业主决策调试弹窗与跳转核查.md",
+                "memory_type": "entities",
+                "after": "# 业主决策调试弹窗与跳转 token 核查\n园区公共收益业主决策投票调试弹窗（子模块提交 18aa0be）未改动 token 获取与跳转传参，仅新增调试展示层。\n\n## token 与跳转链路（未改动）\n- token 获取：fetchOwnerDecisionVoteUrlDetail() 调用 getOwnerDecisionToken()，取 tokenRes.data.token，再 getOwnerDecisionVoteUrl({ token, houseId })；取法、传参字段、houseId 全未变\n- 跳转传参：调用仍为 navigateToExternalUrl(withVoteParams(detail.url))，withVoteParams 本身完全未动\n- 容器打开参数 { url, title:'业主决策', isgoback:'0' } 由更早的 152e69b 引入，非本次调试弹窗改动；本次仅把 url 来源从 fetchOwnerDecisionVoteUrl() 换成 detail.url，值相同\n\n## 18aa0be 实际改动（调试层）\n- usePortal.js +51 行：showOwnerDecisionDebug / 3s 定时器 / onUnload 清理\n- portal.js +44 行：detail 记录 tokenRes/urlRes 原始返回与错误包装；旧 fetchOwnerDecisionVoteUrl() 变为返回 detail.url 的薄包装\n- 提交 18aa0be 对应功能「业主决策调试弹窗展示接口完整返回并支持复制」\n\n## 后续提交状态\n- 核查时（2026-11-30）子模块 HEAD 已为 7acd013（比 18aa0be 多一提交），内容为「恢复业主决策确认弹窗适用范围红字」，仅把 scope 从空字符串改为按模式传值，不涉及跳转/token\n- 7acd013 非用户本次操作产生，是上次收尾后新出现；父仓 tag 202611301400 的 gitlink 指向 18aa0be，不包含该提交，如需纳入需重打父仓指针/tag"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-shiqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/entities/发布打标/业主决策父仓打标记录.md",
+                "memory_type": "entities",
+                "after": "# 业主决策调试弹窗父仓打标记录\n2026-11-30 为纳入业主决策调试弹窗子模块提交 18aa0be，在父仓 main-sfb 完成提交、附注 tag 创建与推送。\n\n## 提交与推送\n- 父仓 main-sfb 原 HEAD 8047fa9，gitlink 仍指向旧 152e69b，工作区已变新 18aa0be 但未提交\n- 暂存 gitlink 并提交 6f64990（chore(sfb): 更新业主决策调试弹窗子模块指针），推送 origin/main-sfb，远端 SHA == 本地 6f64990\n- 推送用 -c credential.helper=wincred 绕过本机缺失的 manager helper；提交前查 ahead/behind 均为 0 无需 rebase，提交后 ahead=1 behind=0 安全推送\n\n## 附注 tag\n- tag 名 202611301400，按项目约定为 YYYYMMDDHHmm 附注标签 + 中文注释注明子模块短哈希\n- 注释「业主决策调试弹窗展示接口完整返回并支持复制（子模块 18aa0be）」\n- tag 对象 SHA 8288e174（ls-remote 显示为 tag 对象而非 commit），peel 到 commit 6f64990，两端一致\n- 按用户确认只打父仓 tag，未给子模块打新 tag，尽管项目有父仓+子模块成对同名推送先例\n\n## 收尾清理\n- 清理 3 个未跟踪残留：_review.json（fail-closed 门控残留）、'ERR 与 Object.keys(m).join('（两个 0 字节历史垃圾）\n- 清理后父仓工作区仅剩 gitlink 变更，提交打标后工作区干净"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

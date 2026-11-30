@@ -23,18 +23,20 @@
 - Bug 6953（街道/社区全称置于简称之前）：2026-11-25 改三个 Vue 文件共 6 处字段顺序，ESLint 与基线/改后 build 均通过，实机三页 DOM+截图验证经用户确认并选「提交并推送」，验证图上传禅道 fileID 24298/24299/24300；成本 1.01M 触发 P0 交接，禅道回写、子模块提交推送与清理留待 hop2，细节见 `zentao_bug_6953` 实体。
 - 禅道 2788（新增按钮权限字符）交付链见 `zentao_2788` 实体。
 - 2026-11-25 ZenTao 2730 (monthly report sticky-header rework): stale dist caused a false double-scroll; rebuilt and redeployed to nginx 8101 with live verification passing all three checks, but the verification gate was aborted so no commit/push/ZenTao write-back was done; handed off to hop3. Details in `zentao_bug_2730` entity.
+- 2026-11-30 禅道 7099（巡查记录样式优化）：在 `detail.vue`/`HazardDialog.vue` 实施 4 处改动并经 agent-browser 实机验证，ESLint 与 `npm test` 通过；3 张 1256×2400 全屏图覆盖 5 项诉求并经用户确认通过，P0 成本交接至 hop2 待提交推送、禅道回写与清理，见 `zentao_bug_7099` 实体。
+- 2026-11-30 禅道 7097（安全台账页面样式问题，severity=4）：链 bug7097-electrocar-style 在 hop4 完成 resolved/fixed 回写（resolvedBy=tiany，assignedTo=lichandan，附件 fileID 25023/25024/25025，action id=102324）与临时产物清理，链路终止，见 `zentao_bug_7097` 实体。
 
 <!-- MEMORY_FIELDS
 {
   "category": "项目",
   "name": "zhi2_web_admin",
-  "source_extraction_id": "ee14901f4a53466cbd622cc16829b2ac",
+  "source_extraction_id": "06cf2b0019b34b67b30f017d40245947",
   "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited",
   "source_extraction_ids": [
     "5d0db96366bc468f84e203438485ba92",
     "707754838db84be486464e18fa56198a"
   ],
-  "version": 20,
+  "version": 23,
   "memory_type": "entities"
 }
 -->

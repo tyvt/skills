@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-149d8dc6-c8f7-4861-9a52-5b59905454be/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T07:54:00.315256+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7110.md",
+                "memory_type": "entities",
+                "before": "# 禅道 Bug 7110\n禅道缺陷 7110「工作台常用功能链接全部跳转首页」：2026-11-30 完成根因定位与 C 端修复、构建通过，但实机验证被 agent-browser 工具故障阻塞，未提交/推送/回写禅道。\n\n## 问题与证据\n- 提单 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7110；工作台\"常用功能\"链接（巡查填报/隐患上报/物业自查/汛中巡检等）全跳首页而非对应功能页。\n- 期望：物业自查 → `/pages/project-check/records/index?checkType=1`；禅道截图 fileID 25048/25050/25051。\n- 手持端 `h5RouteMap` 深链正确；`H5_BASE` 指向 C 端 `unlimited.c.h5...`，但路由为 G 端页面，期望截图域名为 `g.shiqu.suzhou.test.zhi.com`。\n\n## 根因与修复\n- 根因：C 端 `苏住房防汛C端/src/App.vue` 的 `onLaunch` 带 token 鉴权成功后无条件 `reLaunch('/pages/home/index')`，丢弃手持端深链；该 reLaunch 自 11-12/13 存在，早于手持端深链（11-26），token 参数（11-27）触发该路径；手持端不改。\n- 修复：`App.vue` 新增 `pendingDeepLink` 在剥离 token 前缓存 hash 目标路由，两处鉴权成功分支改为回该路由（无深链仍回首页）；+22/-2 行。\n- 计划送审 PASS（86/100），用户确认实施并回填 approved_sha256；`npm run build:h5` 通过（仅 Sass 弃用告警）。\n\n## 验证阻塞与交接\n- 实机验证受阻：本会话 agent-browser 全程静默无输出、不落截图（open/snapshot/screenshot/doctor/close 均 exit 0），判定工具不可用；按前端验证门无证据不得提交/推送/回写禅道。\n- 用户选「先修浏览器工具再验证」。\n- 交接 hop1/10，`schedule-2fbfeeac`，触发 2026-11-30 15:40:21 +08:00，target=new_once；文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7110工作台填报跳转首页修复-hop1-20261130-1539.md`；下一跳读第 9 节接续。",
+                "after": "# 禅道 Bug 7110\n禅道缺陷 7110「工作台常用功能链接全部跳转首页」：2026-11-30 完成根因定位与 C 端修复、构建通过；agent-browser 已恢复但实机深链验证仍未通过，未提交/推送/回写禅道，链路推进至 hop2/10。\n\n## 问题与证据\n- 提单 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7110；工作台\"常用功能\"链接（巡查填报/隐患上报/物业自查/汛中巡检等）全跳首页而非对应功能页。\n- 期望：物业自查 → `/pages/project-check/records/index?checkType=1`；禅道截图 fileID 25048/25050/25051。\n- 手持端 `h5RouteMap` 深链正确；`H5_BASE` 指向 C 端 `unlimited.c.h5...`，但路由为 G 端页面，期望截图域名为 `g.shiqu.suzhou.test.zhi.com`。\n\n## 根因与修复\n- 根因：C 端 `苏住房防汛C端/src/App.vue` 的 `onLaunch` 带 token 鉴权成功后无条件 `reLaunch('/pages/home/index')`，丢弃手持端深链；该 reLaunch 自 11-12/13 存在，早于手持端深链（11-26），token 参数（11-27）触发该路径；手持端不改。\n- 修复：`App.vue` 新增 `pendingDeepLink` 在剥离 token 前缓存 hash 目标路由，两处鉴权成功分支改为回该路由（无深链仍回首页）；+22/-2 行。\n- 计划送审 PASS（86/100），用户确认实施并回填 approved_sha256；`npm run build:h5` 通过（仅 Sass 弃用告警）。\n\n## 验证与交接进展\n- 实机验证受阻（hop1）：agent-browser 全程静默无输出、不落截图（open/snapshot/screenshot/doctor/close 均 exit 0），判定工具不可用；按前端验证门无证据不得提交/推送/回写禅道。\n- 用户选「先修浏览器工具再验证」。\n- 交接 hop1/10，`schedule-2fbfeeac`，触发 2026-11-30 15:40:21 +08:00，target=new_once；文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7110工作台填报跳转首页修复-hop1-20261130-1539.md`；下一跳读第 9 节接续。\n- agent-browser 恢复（hop2）：改用 MCP 工具传输（区别于上次静默失败的 CLI）后浏览器可用、深链 URL 能加载；8185 本地 C 端 `suzhufang-c` 登录打通（账号 `15190562801`，验证码识别为 15），登录 token 落在 `user` localStorage。\n- 深链验证失败：带 token 打开深链后 hash 更新，但 onLaunch 仅在启动触发，强制刷新后页面空白；`getToken()` 读 sessionStorage `flood-token-v1` 为空（与登录 token 落点不一致）→ onLaunch 提前返回、getInfo 未触发；停在 `project-check/records` 路由仅为早退，非修复生效证据。\n- 关键疑点：先前 grep 到含 pendingDeepLink 修复模式的 `index-Brx1yTVa.js`/`index-Ba19-7vQ.js` 实为仓库 dist 中的旧构建；8185 实际服务另一 bundle `index-867d6f93.js`（修复状态未确认）；下一跳首要排查 8185 nginx 真实 root 与部署 dist 一致性。\n- 交接 hop2/10，`schedule-5a143d05…`，DTSTART 2026-11-30 15:52:23 +08:00，target=new_once，排在会话列表首位；文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7110工作台填报跳转首页修复-hop2-20261130-1550.md`；第 4 节 6 项待办仍非空，未提交/未回写禅道。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

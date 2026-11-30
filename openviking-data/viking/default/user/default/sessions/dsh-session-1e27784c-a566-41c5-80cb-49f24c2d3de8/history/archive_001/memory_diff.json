@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1e27784c-a566-41c5-80cb-49f24c2d3de8/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T07:09:20.844527+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7106.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷 7106\n禅道缺陷 7106「小区公告发布单位显示字面值且返回后 404」：两个症状均定位在物业手持B端仓库，2026-11-30 完成 hop1 定位并交接，尚未改动代码。\n\n## 问题描述\n- 症状一：小区公告列表页（`#/pages/announcement/index`）把发布单位显示成字面值\"发布单位\"，而非真实单位名\"江苏诗漫林物业管理有限公司\"。\n- 症状二：公告页点返回后触发 404：`/api/v2.0/property/backlog/statistics?complexId=667597262967227`。\n- 禅道链接 `http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7106`；报告截图提供现象/页面/接口/证据路径。\n- 仓库范围经用户两次确认：先选苏住房C（zhi2-mobile-shimin），后据证据改确认为物业手持B端（`D:\\repository\\物业手持B端`，分支 main-suzhufang）。\n\n## 根因定位\n- 发布单位：测试库 SYS_MSG 的 PUBLISH_UNIT 实为真名\"江苏诗漫林物业管理有限公司\"，属前端文案问题；`src/pages/announcement/index.vue:156` 兜底 `|| '发布单位'` 导致显示字面值。\n- 404：`src/api/home.js:33-37` 调用 `/property/backlog/statistics`，调用点 `src/pages/home/index.vue:332`；当前苏住房后端已无该接口（仅旧 estate-manage 有），疑似下线接口未摘。\n- 判别依据：字面 `发布单位` 兜底、`pagePermissions`/`pageNoPermissions`/`backlog/statistics` 网络请求与 host `unlimited.b.h5.shimin.mobile...` 只匹配物业手持B端；该端点出现在物业手持B端与泰兴小程序，不在苏住房C/G端 admin。\n\n## 状态与交接\n- 2026-11-30 hop1：代码未改、build/测试未跑；agent-browser 因图形验证码登录未能复现（build-gate 提示系写计划文档导致的误报）。\n- 交接文档 `D:\\plan\\苏住房G\\HANDOFF-CHAIN-禅道7106小区公告返回404-hop1-20261130-1507.md`（9 节，chain_id=禅道7106小区公告返回404，hop=1/maxHops=10）。\n- 下一跳 `schedule-3924873e-21a9-499f-9308-bf77afebda2d`：15:08:11 触发，target=new_once，状态 active；新会话 session-0f54da4d… 已预留（需确认是否置顶）。\n- 待办（移交下一跳）：计划送审、修复、前端验证门、禅道回写。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -3,13 +3,15 @@
 - 本地验证在 Windows 的 Bash 环境中进行，开发网关端口为 8120；关于 8119 的交接说明已过时。(as of 2026-11-25)
 - 缺陷通过禅道跟踪，回写与提交使用 zentao-analyzer 和 submodule-commit 技能流程。(as of 2026-11-25)
 - 本环境的 Git 提交和推送通过 -c core.hooksPath=/dev/null 绕过 husky hook 权限错误，gitlab.zhi.com 因缺少 credential-manager 而使用 wincred。(as of 2026-11-25)
-- 本环境的 MSYS 缺少 tzdata，TZ=Asia/Shanghai 会回退到 UTC；本地墙上时钟已是上海时间。(as of 2026-11-27)
+- 本环境的 MSYS 缺少 tzdata，TZ=Asia/Shanghai 会回退到 UTC；本地墙上时钟已是上海时间。(as of 2026-11-30)
+- 惠山二期G 自治后端接口的本地验证地址为 `localhost:9606`。(as of 2026-11-30)
+- 链式任务按 AGENTS.md P0（2026-11-23）执行：不设 maxHops、不标记最后一跳。(as of 2026-11-23)
 
 <!-- MEMORY_FIELDS
 {
-  "source_extraction_id": "dc7ea7b6cf9a4ab4b7a03a1ab6c181a9",
+  "source_extraction_id": "416c5b05df6b4a42bb812dfa1d09de31",
   "peer_id": "gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited",
-  "version": 6,
+  "version": 8,
   "memory_type": "profile"
 }
 -->

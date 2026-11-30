@@ -19,6 +19,7 @@ Suzhou housing flood-control C-end mobile query H5 using uni-app + Vue3, GitLab 
 - `project-check/form/index.vue`: ZenTao 6931 evaluation level selector was uncommented and passes level; 3 frontend files were uncommitted, local draft level-switch reload issue remained, `startCheck` passes level, and backend root cause/commit/dual acceptance are in "ZenTao bug 6931 evaluation level transmission".
 - 2026-11-25 ZenTao 6955 removed MOCK, distinguished B-end display, and connected real data; 2026-11-25 ZenTao 6968 showed the G-end rescue detail operation bar (immediate accept/report/progress feedback/completion) when roles exclude `wyqy`/`wyqygly`; concurrent session 43f282f fixed `detail.vue` and real screenshot passed, but accept POST was not persisted and ticket stayed `status=1`.
 - 2026-11-27 ZenTao 7034: rescue workorder list refresh fixed by moving list loading from `onLoad` to `onShow` in `src/pages/rescue-workorder/index.vue`; commit `fca4df7e` pushed `dev`; resolved/fixed with image fileID 24710; see "ZenTao bug 7034".
+- 2026-11-30 ZenTao 7110: `src/App.vue` `onLaunch` 新增 `pendingDeepLink`，带 token 鉴权成功后跳回进入时的 hash 深链（无深链仍回首页），修复手持端工作台常用功能链接全跳首页；构建通过但实机验证受 agent-browser 故障阻塞；详见禅道 Bug 7110。
 
 ## Login And Requirements
 - Login: `useFloodStore().login` calls `/v2.0/security/auth/login` returning `nickName/userName/userId/phone/roles`; captcha placeholder is "请输入图形验证码"; token key `flood-token-v1` is set in `request.ts`; user key `flood-login-user-v1` stores roles/roleKeys/deptId; injecting both keys simulates login.
@@ -40,8 +41,8 @@ Suzhou housing flood-control C-end mobile query H5 using uni-app + Vue3, GitLab 
 {
   "category": "project",
   "name": "zhi2_query_h5",
-  "source_extraction_id": "3e0b9f076e284ca098f556ec1e667cf2",
-  "version": 56,
+  "source_extraction_id": "3d079194e210448596cef968c0b7037b",
+  "version": 57,
   "memory_type": "entities"
 }
 -->

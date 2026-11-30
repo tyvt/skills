@@ -1,0 +1,58 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-623140f5-5f43-431b-910f-85911030f05a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T02:09:07.035451+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码识别重试统计.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30，github.com-tyvt-skills 请求分析最近会话中的 captcha 调用；分析覆盖 2026-11-24 至 2026-11-30 的会话记录，发现 91 个会话共 231 次 captcha 识别，仅 29% 一次通过，71% 至少重试 2 次，38% 至少重试 3 次，最差 11 次；识别调用次数分布为 1 次 26 个会话、2 次 31 个、3 次 20 个、4 次 2 个、5 次 7 个、6 次 1 个、7 次 2 个、9 次 1 个、11 次 1 个；已知成功会话从首次识别到拿到 token 间隔 13 至 107 个消息步，相城 dsh-session-0262ad61 出现多次 7 连败，泰兴 ff40cdb3 间隔 85 步，知术 757df6a9 间隔 107 步。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: **结论**：91 个会话共 231 次 captcha 识别，只有 29% 一次通过；71% 要重试 ≥2 次，38% ≥3 次，最差 11 次。瓶颈不在识别模型，而在识别前后的取码/落盘/提交管道。\n\n**数据（2026-11-24 ~ 11-30，会话消息实测）**\n| 识别调用次数 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 9 | 11 |\n|---|---|---|---|---|---|---|---|---|---|\n| 会话数 | 26 | 31 | 20 | 2 | 7 | 1 | 2 | 1 | 1 |\n\n已知成功的会话，从首次识别到拿到 token 间隔 13~107 个消息步（相城 `dsh-session-0262ad61` 多次 7 连败，泰兴 `ff40cdb3` 85 步、知术 `757df6a9` 107 步）。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码失败原因归纳.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30 的 captcha 分析显示，231 次识别中有 44 次异常，归因包括 ok/other 187 次、browser friction 17 次、empty/blank 11 次、path/temp 10 次、field/key mismatch 7 次且存在重叠；榆林 e419c7fa 前两次因 MSYS /tmp 与 Python/Windows 临时路径不一致出现 FileNotFoundError 和 Device or resource busy，第三次改用 Windows 路径才识别成功；相城 archive_004 将取码字段假设为 data 但实际返回 img，KeyError:'img' 导致空验证码反复提交；识别脚本空答案时已 exit 1，但调用方 2>/dev/null 吞掉错误继续提交；uuid 与图片未从同一个 /code 响应绑定、uni-app 输入框用 fill 不触发 v-model、agent-browser daemon 占用管道也是失败来源。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: ...**失败归因（231 次调用中 44 次异常）**\n- `ok/other` 187、`browser friction` 17、`empty/blank` 11、`path/temp` 10、`field/key mismatch` 7（有重叠）。\n- 三条决定性证据：① 榆林 `e419c7fa` 前两次败在 MSYS `/tmp` 与 Python/Windows 临时路径不一致（`FileNotFoundError`、`Device or resource busy`），第三次换 Windows 路径才识别成功；② 相城 `archive_004` 取码字段假设为 `data`，实际返回 `img`，`KeyError:'img'` 导致空验证码反复提交（\"验证码不能为空\"）；③ 识别脚本空答案时已 `exit 1`，但调用方 `2>/dev/null` 吞掉错误继续提交，把一次识别失败放大成登录失败+换图重试。\n- uuid 与图片未从同一个 `/code` 响应绑定（用全局 `page.on('response')` 覆盖）是 uuid 失配类失败的高发点；uni-app 输入框用 `fill` 不触发 v-model、agent-browser daemon 占管道，属于浏览器摩擦类。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码登录闭环封装提议.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30 分析建议新增 captcha-login.mjs，内部完成取码、识别、登录、判 token 闭环，并自动重试不超过 5 轮，使 agent 从 3 至 11 步压到 1 步。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: ...**优化（按收益排序）**\n1. **封装成一条命令**：新增 `captcha-login.mjs`，内部完成 取码→识别→登录→判 token 闭环，自动重试 ≤5 轮，agent 从 3~11 步压到 1 步。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码内存取码提议.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30 分析建议让 solve-captcha.mjs 走 stdin base64（node solve-captcha.mjs - < b64），跳过落盘，从根源消除 /tmp 与 Windows 路径不一致问题。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: ...2. **走 stdin base64**：`node solve-captcha.mjs - < b64`，跳过落盘，从根上消灭 `/tmp` vs Windows 路径坑。\n3. **取码字段自动探测**：`img`/`data`/`image` 全兼容，用一次性 `waitForResponse` 把 uuid+base64 绑在同一响应上。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码取码字段探测提议.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30 分析建议兼容 img、data、image 取码字段，并用一次性 waitForResponse 将 uuid 与 base64 绑定在同一个响应上。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: ...2. **走 stdin base64**：`node solve-captcha.mjs - < b64`，跳过落盘，从根上消灭 `/tmp` vs Windows 路径坑。\n3. **取码字段自动探测**：`img`/`data`/`image` 全兼容，用一次性 `waitForResponse` 把 uuid+base64 绑在同一响应上。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码空答案换图提议.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30 分析建议在 answer 为空或 confidence low 时不提交而直接换图，去掉 2>/dev/null 吞错，失败后重新取码。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: ...4. **空答案直接换图**：`answer===''` 或 `confidence low` 时不提交，去掉 `2>/dev/null` 吞错，失败即重新取码。\n5. **默认 `--vote=3 --upscale=2 --json`**：算术图抗噪，降低 medium/low 置信度重试。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码识别参数默认提议.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30 分析建议默认使用 --vote=3 --upscale=2 --json，以提高算术图抗噪能力并降低 medium/low 置信度重试。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: ...4. **空答案直接换图**：`answer===''` 或 `confidence low` 时不提交，去掉 `2>/dev/null` 吞错，失败即重新取码。\n5. **默认 `--vote=3 --upscale=2 --json`**：算术图抗噪，降低 medium/low 置信度重试。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/验证码登录实现调整提议.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-30 分析建议优先 HTTP 级登录（取码、AES、POST），比 agent-browser 表单稳定；验证码输入框必须使用 type 而非 fill；模型继续使用 deepseek-v4.1-flash，不使用 hy3。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 检查最近所有会话记录，分析captcha调用具体的上下文，看看每次都是经历了多少步才通过captcha，看看怎么优化\n...\n**assistant [peer=github.com-tyvt-skills]**: ...4. **空答案直接换图**：`answer===''` 或 `confidence low` 时不提交，去掉 `2>/dev/null` 吞错，失败即重新取码。\n5. **默认 `--vote=3 --upscale=2 --json`**：算术图抗噪，降低 medium/low 置信度重试。..."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 8,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

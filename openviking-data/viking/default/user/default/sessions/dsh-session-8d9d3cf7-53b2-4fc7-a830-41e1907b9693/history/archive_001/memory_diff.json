@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-8d9d3cf7-53b2-4fc7-a830-41e1907b9693/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T03:28:28.316600+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/榆林g任务/榆林g菜单图标sprite问题.md",
+                "memory_type": "entities",
+                "after": "# 榆林G菜单图标sprite命名空间问题\n「榆林G菜单图标sprite缓存破坏」任务：UAT 菜单管理弹窗图标下拉多项只显示文字无图形，根因为 sprite.svg 命名空间前缀写错；截至 2026-11-30 的 hop6 代码未改、计划待人工确认，已交接 hop7。\n\n## Description\n- 用户反馈「这里很多图标不显示了」（UAT 菜单管理弹窗截图，图标下拉多项只有文字无图形）。\n- 完成判定：下拉全部出图 + build 通过 + 用户确认验证图 + 已提交推送。\n- 根因（hop5 坐实，不重跑）：`public/assets/images/sprite.svg` 根节点写成 `xmlns:link`，应为 `xmlns:xlink`；第 8 个起含 `xlink:href` 的 symbol 因前缀未绑定导致 XML 解析失败，Chrome 外部 `<use>` 全空，前 7 个纯矢量 symbol 能出图。\n- `?v=f1ffb1fa` 缓存方案已 A/B 证伪，禁止再往缓存方向查。\n\n## Fix Location and Mechanism\n- sprite.svg 不入 git（`git ls-files` 空），由 `predev/prebuild/pretest` 跑 `node ../generate-sprite.js` 生成，是生成物，真正待改的是父仓生成器。\n- 真正待改点：父仓受控文件 `generate-sprite.js:84` 的模板字符串 `xmlns:link` → `xmlns:xlink`；sprite.svg 根节点实测确为 `xmlns:link`。\n- 版本机制：`vite.config.js:38` 用 sprite.svg 内容 md5 哈希，命名空间修正后内容变、哈希自动变，`?v=` 缓存自动失效，无需手改 `__SPRITE_VERSION__` 常量（与 hop5 交接文档表述有出入，以 hop6 实测为准）。\n- hop1 改动（`vite.config.js` 内容哈希 + `__SPRITE_VERSION__` define、`SvgIcon` 拼 `?v=`）保留；真正待改仅 `generate-sprite.js:84` 一处。\n- 禁止重做：getBBox 判定、innerHTML 注入副本做结论、整读 sprite.svg（1.95MB）、全仓 grep、缓存方向排查。\n\n## Plan and Progress\n- 计划 `D:/plan/榆林G/session-022a16a7c38a.md`：两轮 plan_review PASS（90→93 分），补 3 个 P1（提交范围、8081 刷新、断言）后重审绑定新文本；`approved_sha256=cf43e1dd...` v2，仍 draft 待人工确认回填。\n- 基线 build：后台 job 完成，无 error、有 buildTime，日志 `.task-state/build-baseline.log`，无预存编译错误。\n- 交接文档 `D:/plan/榆林G/HANDOFF-CHAIN-榆林G菜单图标sprite缓存破坏-hop6-20261130-1125.md`；下一跳 hop7 `schedule-fcbcf686`（03:26:46Z，新会话，不设 maxHops）；本会话等效成本 152k 触顶交接阈值、无工具残留。\n- 截至 hop6 代码未改，人工确认需用户完成；父仓根目录有 3 个诊断误落盘的垃圾文件需收尾清理。\n- 待办（hop7）：人工确认计划→回填 sha→改代码+重生成→build→8081 真实弹窗验证门（截图+用户确认）→提交推送（含父仓 generate-sprite.js）→清理 Temp/垃圾文件；前端提交方式按验证门延后，不在计划确认轮询问。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

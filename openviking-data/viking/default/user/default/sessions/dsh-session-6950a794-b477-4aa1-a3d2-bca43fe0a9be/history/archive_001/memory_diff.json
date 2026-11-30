@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-6950a794-b477-4aa1-a3d2-bca43fe0a9be/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T10:16:06.910437+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/股票看板技术/600900资产地图.md",
+                "memory_type": "entities",
+                "before": "# 600900 资产地图水系可视化\n股票看板 600900.html 中的 ECharts geo 资产地图，叠加长江干流与六库级联水系连线。\n\n## 实现方式\n- 在 initAssetMap()（约 600900.html:273-336）叠加长江干流、六库级联两条 lines 系列，并加 1~6 编号 label 与图例\n- 在 data/assets.js（约 41-54 行）新增 34 点长江干流路径与六库顺序数组\n- 静态校验通过，实机确认两条 lines 数据齐全（干流 34 点、级联 6 点）\n\n## 待处理\n- P0：截图中「长江干流」浅蓝细线视觉上不可见，需加深加宽后重新验证\n- 前端验证门未走完：未展示截图给用户确认、临时产物未清理",
+                "after": "# 600900 资产地图水系可视化\n股票看板 600900.html 中的 ECharts geo 资产地图，叠加长江干流与六库级联水系连线。\n\n## 实现方式\n- 在 initAssetMap()（约 600900.html:273-336）叠加长江干流、六库级联两条 lines 系列，并加 1~6 编号 label 与图例\n- 在 data/assets.js（约 41-54 行）新增 34 点长江干流路径与六库顺序数组\n- 静态校验通过，实机确认两条 lines 数据齐全（干流 34 点、级联 6 点）\n\n## 可见性修复\n- chain_id=股票看板长江干流水系，hop=2（上限 10）；用户选「完整长江干流示意 + 六库顺序编号 1~6」，验收＝干流连线+级联箭头+1~6 编号实机可见、图例齐全、截图入会话并经用户确认\n- 不可见原因：干流线原 `color:'#8fb8d8'`/width2/opacity0.75/zlevel1，在浅灰地图 `#e3ecf5` 上对比度低，且与深蓝级联线（zlevel3、更粗）重合段被盖住；geo 无显式 zlevel（默认 0），干流 zlevel1 本已在地图之上\n- 改动（600900.html:321-322）：干流线改为 `#1e7fc4`/width3.5/opacity0.95/zlevel2（提到 scatter 之上、级联之下），在已审计划 approved_sha256 授权范围内\n\n## 验收与收尾\n- 校验：抽取内联脚本 `node --check` 通过（build 未执行——静态 HTML 无构建系统）\n- 实机全页截图 `C:/Users/Administrator/AppData/Local/Temp/stock-yangtze-600900-20261130-180953.png`（378KB）自检通过：干流浅蓝长线（唐古拉山→上海）、深蓝级联箭头、1~6 编号、两项图例齐全，入会话并经用户确认通过\n- 清理：2 张临时截图删除、18765 HTTP 服务（PID 2780）与后台 job 终止\n- 结论：hop=2 收口、未完成项清空、不排程；项目非 git 仓、无禅道链接，无需提交/推送/回写"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

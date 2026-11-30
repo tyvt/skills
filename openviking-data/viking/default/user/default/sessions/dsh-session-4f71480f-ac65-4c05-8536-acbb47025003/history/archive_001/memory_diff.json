@@ -1,0 +1,36 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-4f71480f-ac65-4c05-8536-acbb47025003/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-11-30T08:58:38.394737+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/11/30/找不到数据凭据清理决策.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户指示对部署看板中隐私库找不到对应数据的凭据行，把用户名和密码都清理掉，能找到数据的行保留。据此清理后 C3 违规由 42 降至 36；迁移后的 biz 行因缓存未注入显示\"未注入\"，仍在核对 state 中三行的 password 字段。\n# 2026-11-30 (Monday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 这种的找不到数据是把用户名和密码清理掉，有数据的保留\n**assistant [peer=github.com-tyvt-skills]**: 收到截图指示。先拿事实再动手——并行查当前数据与看板渲染逻辑。\n**assistant [peer=github.com-tyvt-skills]**: 隐私库返回被截断，我用一条命令把两表所有 REF 行与隐私库 target 逐一对照，判定哪些是\"找不到数据\"。\n**assistant [peer=github.com-tyvt-skills]**: C3 由 42→36（正好消除 6 条违规），但迁移后的 biz 行可能因为缓存未注入而显示\"未注入\"。精确核对 state 中三行的 password 字段。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/git_niugit_credential.md",
+                "memory_type": "entities",
+                "before": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-27T21:13:50+08:00\r\nverdict_note: 实机在 niubash-prepared/.../winuxcmd/usr/bin/ 找到 git-credential-manager.exe，与记忆所述复制落点一致；维护脚本按记忆自述未落盘，非矛盾。\r\n---\r\n# niugit 会话推送失败与 git-credential-manager\r\n当前会话的 git 是 niugit，PATH 缺少标准 Git 的 bin，导致 credential.helper=manager 找不到 git-credential-manager.exe，推送报「credential-manager is not a git command」并常表现为超时 exit 124；这是“之前一直能推送、现在不行”的根因。\r\n\r\n## 环境事实\r\n- git-credential-manager.exe 存在于 C:/Program Files/Git/mingw64/bin/；全局/系统配置 credential.helper=manager，但 niugit PATH 未含该目录。\r\n- 无 .git-credentials 文件；补 PATH 后 git credential fill 能返回已存的 gitlab.zhi.com 凭据，凭据一直在，无需用户提供。\r\n- SSH key id_ed25519 存在但对 GitLab Permission denied；HTTP 匿名推送被拒（302 到登录）。\r\n\r\n## 解决与诊断\r\n- 临时补 PATH：`export PATH=\"/c/Program Files/Git/mingw64/bin:$PATH\"` 后推送成功，不改全局配置。\r\n- 报 helper 缺失时不要直接索要凭据，先用带标准 Git bin 的 PATH 验证 git credential fill；fetch/push 卡住先查 git 来源（niugit vs 标准 Git）和 helper 可执行文件位置，再决定是否问用户。\r\n\r\n## DSH Web 持久修复（2026-11-25）\r\n- 触发仅发生于 DSH Web/niubash（ops_bash），UGit/完整 Git 终端正常；属内网 GitLab helper 路径问题，与 GitHub 443 超时不同。用户要求 DSH Web 内可用且不影响全局配置。\r\n- 把 niugit 自带 git-credential-wincred.exe 复制为 niubash prepared 目录的 winuxcmd/usr/bin/git-credential-manager.exe，使全局 credential.helper=manager 可解析；仅改 .dsh，不动全局 git config。具体路径：C:\\Users\\Administrator\\.dsh\\dsh-ops\\shells\\niubash-prepared\\<hash>\\winuxcmd\\usr\\bin\\git-credential-manager.exe。\r\n- 已验证 git ls-remote 与 git push origin dev 正常（含 87d84b0..5fb2f05 一次推送，当前 Everything up-to-date）；目标仓苏住房防汛C端 D:\\repository\\苏住房防汛C端，origin http://gitlab.zhi.com/zhi2-mobile-query-h5-c-unlimited.git，dev 与 origin/dev 同步。\r\n- 标准 Git 自带 GCM .exe 复制到 niubash 会本地 .NET 异常/挂死；wincred 别名稳定且能读到 gitlab.zhi.com 凭据。无效项：~/.niubashrc（ops_bash 不读）、仅设 GIT_CONFIG_GLOBAL=wincred（仍走全局 helper 链卡住）、credential.helper=wincred 单条 -c（须先 credential.helper= 清空 helper 链再加 wincred）。\r\n- 新开会话无需重启 DSH Web（改的是 prepared shell）；niubash 被 dsh-ops 重装/重建后需重跑复制或维护脚本 C:\\Users\\Administrator\\.dsh\\scripts\\ensure-niubash-git-credential.sh（因 plan-gate 未落盘，待用户确认）；防汛C端工作区未提交改动与异常未跟踪文件与推送无关。\n\n## 后续状态变更（2026-11-30）\n- 2026-11-30 起全局 credential.helper 已由 manager 永久改为 wincred；上述为维持 manager 可用而复制别名、补 PATH 的方案在同机不再需要，直接推送即可。",
+                "after": "---\naudit_status: valid\nlast_checked: 2026-11-27T21:13:50+08:00\nverdict_note: 实机在 niubash-prepared/.../winuxcmd/usr/bin/ 找到 git-credential-manager.exe，与记忆所述复制落点一致；维护脚本未落盘，非矛盾。\n---\n# niugit 会话推送失败与 git-credential-manager\n当前会话 git 是 niugit，PATH 缺标准 Git 的 bin，credential.helper=manager 找不到 git-credential-manager.exe，推送报「credential-manager is not a git command」并常超时 exit 124；这是\"之前一直能推送、现在不行\"的根因。\n\n## 环境事实\n- git-credential-manager.exe 在 C:/Program Files/Git/mingw64/bin/；全局/系统配置 credential.helper=manager，但 niugit PATH 未含该目录。\n- 无 .git-credentials 文件；补 PATH 后 git credential fill 能返回已存的 gitlab.zhi.com 凭据，凭据一直在，无需用户提供。\n- SSH key id_ed25519 存在但对 GitLab Permission denied；HTTP 匿名推送被拒（302 到登录）。\n\n## 诊断与临时解决\n- 报 helper 缺失时不要直接索要凭据，先用带标准 Git bin 的 PATH 验证 git credential fill；fetch/push 卡住先查 git 来源（niugit vs 标准 Git）和 helper 位置，再决定是否问用户。\n- 临时补 PATH：`export PATH=\"/c/Program Files/Git/mingw64/bin:$PATH\"` 后推送成功，不改全局配置。\n- 触发仅发生于 DSH Web/niubash（ops_bash），UGit/完整 Git 终端正常；属内网 GitLab helper 路径问题，与 GitHub 443 超时不同。用户要求 DSH Web 内可用且不影响全局配置。\n\n## DSH Web 持久修复（2026-11-25）\n- 把 niugit 自带 git-credential-wincred.exe 复制为 niubash prepared 目录的 winuxcmd/usr/bin/git-credential-manager.exe，使全局 credential.helper=manager 可解析；仅改 .dsh，不动全局 git config。路径：C:\\Users\\Administrator\\.dsh\\dsh-ops\\shells\\niubash-prepared\\<hash>\\winuxcmd\\usr\\bin\\git-credential-manager.exe。\n- 已验证 git ls-remote 与 git push origin dev 正常（含 87d84b0..5fb2f05 一次推送，当前 Everything up-to-date）；目标仓苏住房防汛C端 D:\\repository\\苏住房防汛C端，origin http://gitlab.zhi.com/zhi2-mobile-query-h5-c-unlimited.git，dev 与 origin/dev 同步。\n- 标准 Git 自带 GCM .exe 复制到 niubash 会本地 .NET 异常/挂死；wincred 别名稳定且能读到 gitlab.zhi.com 凭据。无效项：~/.niubashrc（ops_bash 不读）、仅设 GIT_CONFIG_GLOBAL=wincred（仍走全局 helper 链卡住）、credential.helper=wincred 单条 -c（须先 credential.helper= 清空 helper 链再加 wincred）。\n- 新开会话无需重启 DSH Web（改的是 prepared shell）；niubash 被 dsh-ops 重装/重建后需重跑复制或维护脚本 C:\\Users\\Administrator\\.dsh\\scripts\\ensure-niubash-git-credential.sh（因 plan-gate 未落盘，待用户确认）；防汛C端工作区未提交改动与异常未跟踪文件与推送无关。\n\n## 当前状态（2026-11-30）\n- 2026-11-30 起全局 credential.helper 已由 manager 永久改为 wincred；上述维持 manager 可用的复制别名、补 PATH 方案在同机不再需要，直接推送即可。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/部署看板凭据存储方式.md",
+                "memory_type": "preferences",
+                "before": "- 要求 deploy-env 看板的账号（login_user）与密码两类凭据都补齐，历史凭据从对话记录与隐私库中恢复。\n- 接受为账号展示调整表结构与 api.py，但生产文件改动仍须先走计划审批；密码保持不入库、由隐私库与 secret_ref 承载。\n- 遇到 secret_ref 与隐私库 key 格式错配时，倾向先修引用而非重录全部数据。\n- 要求去掉看板「显示」按钮、改为直接明文显示密码（密码随 state 返回、前端直接渲染明文）；涉及前端改动仍须先走计划审批。\n- 单边凭据（只有用户名或只有密码）无法登录使用；缺失的一半若无法从隐私库或对话记录补充，应把残留字段也清理掉，不保留半套凭据。",
+                "after": "- 要求 deploy-env 看板的账号（login_user）与密码两类凭据都补齐，历史凭据从对话记录与隐私库中恢复。\n- 接受为账号展示调整表结构与 api.py，但生产文件改动仍须先走计划审批；密码保持不入库、由隐私库与 secret_ref 承载。\n- 遇到 secret_ref 与隐私库 key 格式错配时，倾向先修引用而非重录全部数据。\n- 要求去掉看板「显示」按钮、改为直接明文显示密码（密码随 state 返回、前端直接渲染明文）；涉及前端改动仍须先走计划审批。\n- 单边凭据（只有用户名或只有密码）无法登录使用；缺失的一半若无法从隐私库或对话记录补充，应把残留字段也清理掉，不保留半套凭据。\n- 隐私库中找不到对应数据的凭据行，把用户名和密码都清理掉；能找到数据的行保留。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}
