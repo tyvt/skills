@@ -49,6 +49,19 @@ def norm_gw(url):
     return '%s:%d%s' % (host, port, path)
 
 
+COMPANY_GW_SUFFIXES = ('.zhi.com', '.zhishusz.com')
+
+
+def is_company_gw(url):
+    """公司环境前端域名网关（由其前端转发接口到对应后端），不参与 local 基准比对。"""
+    u = (url or '').strip()
+    if not u:
+        return False
+    p = urlparse(u if '://' in u else 'http://' + u)
+    host = (p.hostname or '').lower()
+    return any(host.endswith(s) for s in COMPANY_GW_SUFFIXES)
+
+
 def connect_ro(path):
     """以只读模式打开注册表；失败则返回 None。"""
     try:
@@ -189,7 +202,8 @@ def audit(db, env_sites, do_probe):
                     add('C2', 'no_local_baseline', '%s/%s' % (pk, env), '无 local 登记')
                 elif base is None:
                     add('C2', 'ambiguous_local_baseline', '%s/%s' % (pk, env), 'local 网关冲突或为空')
-                elif norm_gw(r.get('backend_gateway')) != base:
+                elif (norm_gw(r.get('backend_gateway')) != base
+                      and not is_company_gw(r.get('backend_gateway'))):
                     add('C2', 'gateway_mismatch', '%s/%s' % (pk, env),
                         '%s != local %s' % (norm_gw(r.get('backend_gateway')), base))
             pb, port = r.get('port_base'), r.get('port')
