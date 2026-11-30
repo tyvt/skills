@@ -35,9 +35,9 @@ node scripts/solve-captcha.mjs cap.jpg --vote=3 --upscale=2 --json
 echo "<base64...>" | node scripts/solve-captcha.mjs -
 ```
 
-可选参数（默认无参数 = 单次识别，输出 answer，完全向后兼容）：
-- `--vote=K`：K 次独立识别取众数（K≥1，默认 1）。K>1 时 temperature=0.3 增加采样多样性；平票按 confidence 等级优先。
-- `--upscale=N`：与 vote 合并生效（`vote = max(vote, N)`），并在提示中强调放大图片细节。
+可选参数（默认值已调为抗噪，显式传参可覆盖）：
+- `--vote=K`：K 次独立识别取众数（K≥1，**默认 3**）。K>1 时 temperature=0.3 增加采样多样性；平票按 confidence 等级优先。
+- `--upscale=N`：与 vote 合并生效（`vote = max(vote, N)`），**默认 2**，并在提示中强调放大图片细节。
 - `--model=NAME`：覆盖 `CAPTCHA_VISION_MODEL`/默认值。
 
 `--json` 输出：`answer`（答案）、`raw`（模型原始回显）、`confidence`（`high`=从算式自算 / `medium`=纯结果或文本 / `low`=离谱值，answer 可能为空）。
@@ -49,7 +49,26 @@ echo "<base64...>" | node scripts/solve-captcha.mjs -
 
 退出码 0 成功；1 失败（stderr 有原因）。
 
-## 用法二：配合 E2E 登录（推荐，最可靠）
+## 用法二：一条命令闭环登录（推荐，HTTP 级最可靠）
+
+`scripts/captcha-login.mjs` 把取码→识别→登录→判 token→退出封成一条命令，规避 90% 手工管道坑：
+- **uuid 与图片同源**：一次 `/code` 响应同时给 uuid+base64，杜绝多次取码覆盖导致的失配。
+- **走 stdin base64**：识别不落盘，根除 MSYS `/tmp` vs Windows 临时路径不一致（`FileNotFoundError`/`Device or resource busy`）。
+- **空答案直接换图**：不吞 stderr，识别 exit≠0 或 answer 为空即换图重试，绝不拿空验证码提交。
+- **字段自动探测**：`/code` 返回 `data`/`img`/`image` 都能识别（`fetch-captcha.mjs:pickImageField`）。
+- **抗噪默认**：solve-captcha 默认 `--vote=3 --upscale=2`。
+- **优先级**：能用 HTTP 级登录就不要 agent-browser 表单；uni-app 页面若必须填验证码框，用 `type` 键入，不能用 `fill`（v-model 不响应）。
+
+```bash
+export CAPTCHA_PASSWORD='<从隐私引用解析后注入，不落盘>'
+node scripts/captcha-login.mjs --base http://127.0.0.1:8165 --user zsbase --json
+# 连测 10 次登录+退出
+node scripts/captcha-login.bench.mjs --base http://127.0.0.1:8165 --user zsbase --rounds 10 --logout --json
+```
+
+`/code` 取码字段为 `data`/`img`/`image` 自动探测；登录 AES 密钥可用 `--aes KEY:IV` 覆盖（默认苏住房 G 端 `A-16-Byte-keyValA-16-Byte-keyVal:A-16-Byte-String`，AES-256-CBC/Pkcs7）。
+
+## 用法三：配合 Playwright E2E 登录
 
 在 Playwright spec 里，从页面上下文拿验证码（保证同源、同 uuid），落盘 → 调脚本识别 → 回填提交 → **判定结果，失败则换图重试**。这是闭环流程，单点识别再准也有偶发失败，必须靠流程兜底。
 
@@ -107,5 +126,10 @@ if 三次都失败: 报错退出，人工介入
 
 ```bash
 cd scripts
+node --test *.test.mjs                    # 12 项单测（字段探测/AES/uuid/默认值/答案归一）
 node solve-captcha.mjs D:/一些/验证码.jpg --json
+# 真实站点冒烟（密码从隐私引用注入环境变量）
+CAPTCHA_PASSWORD='<pwd>' node captcha-login.mjs --base http://127.0.0.1:8165 --user zsbase --json
+# 10 次稳定性连测
+CAPTCHA_PASSWORD='<pwd>' node captcha-login.bench.mjs --base http://127.0.0.1:8165 --user zsbase --rounds 10 --logout --json
 ```

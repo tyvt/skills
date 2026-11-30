@@ -38,7 +38,7 @@ test('文本型保留大小写', () => {
 
 test('parseArgs 默认与参数解析', () => {
   const d = parseArgs(['cap.jpg'])
-  assert.equal(d.vote, 1); assert.equal(d.upscale, 1); assert.equal(d.arg, 'cap.jpg')
+  assert.equal(d.vote, 3); assert.equal(d.upscale, 2); assert.equal(d.arg, 'cap.jpg')
   const v = parseArgs(['cap.jpg', '--json', '--vote=3', '--upscale=2', '--model=auto/x'])
   assert.equal(v.vote, 3); assert.equal(v.upscale, 2); assert.equal(v.model, 'auto/x')
   assert.equal(v.wantJson, true); assert.equal(v.arg, 'cap.jpg')

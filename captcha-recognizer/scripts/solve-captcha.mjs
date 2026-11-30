@@ -121,8 +121,9 @@ function parseArgs(args) {
     const hit = args.find((a) => a.startsWith(name + '='))
     return hit ? hit.slice(name.length + 1) : def
   }
-  const vote = Math.max(1, parseInt(getOpt('--vote', '1'), 10) || 1)
-  const upscale = Math.max(1, parseInt(getOpt('--upscale', '1'), 10) || 1)
+  // 默认开启抗噪：K 次采样取众数 + 放大提示（历史会话一次通过率仅 29%）
+  const vote = Math.max(1, parseInt(getOpt('--vote', '3'), 10) || 3)
+  const upscale = Math.max(1, parseInt(getOpt('--upscale', '2'), 10) || 2)
   const model = getOpt('--model', MODEL)
   const arg = args.find((a) => a !== '--json' && !a.startsWith('--')) || '-'
   return { wantJson, vote: Math.max(vote, upscale), upscale, model, arg }
