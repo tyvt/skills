@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-41aebb09-3bd5-4a75-95f6-a4734ab12bf3/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T01:48:35.699062+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/禅道缺陷/zentao_bug_7188.md",
+                "memory_type": "entities",
+                "after": "# Zentao Bug 7188 Election Duplicate Save\nZentao bug 7188 is a frontend duplicate-save defect in the Wuxi Xishan V2 zhi2-web-admin submodule; as of 2026-12-03 hop4 verified the anti-duplicate fix works, but a successful save is still blocked by a business prerequisite.\n\n## Goal and Constraints\n- Defect: Zentao 7188 \"【锡山物管】业委会选举申请新增保存多次点击产生重复数据\" (owners-committee election apply, rapid save clicks create duplicate data).\n- Acceptance: rapid save clicks create only 1 record; after fix, browser verification plus user confirmation, then commit/push and Zentao writeback with screenshots.\n- chain_id=`bug7188-election-duplicate-save`, maxHops=10; handoff doc marked hop=3 handing off to hop4; section 4 was non-empty so work continued (hop<10).\n\n## Fix and Verification\n- Fix in `zhi2-web-admin/form.js`: debounce(500ms) plus a flag around the `/autonomy/ownerCommitteeElection` POST; not yet committed.\n- Native network capture: 6 rapid \"保存\" clicks produced exactly 1 POST to `ownerCommitteeElection`, confirming the debounce+flag fix works.\n- The single POST returned 400 due to business prerequisite \"业委会选举征集确认单未公示通过\" (candidate confirmation not publicized), so no record was created; the \"1 record\" screenshot is still pending.\n\n## Key Findings\n- The add URL must include `?formMode=add`: formMode comes from the route query; without it decisionWay is disabled yet required, blocking valid submission - likely why earlier hops could not save.\n- Preparatory-apply API `/autonomy/preparatoryApply/page` (GET) filters `bizState=2&complexId=...`; browser fetch intermittently returned 404/fake 200, so retry.\n- Area \"阳光物业验收测试\" had no preparatory application; switched to \"金水湾\" (complexId=1990956216414023681) with application number YW2025645.\n- decisionWay=0 (分组) disables the committee-count min/mix fields, simplifying form filling.\n- Candidate-confirm businessName=`ownerCandidateConfirm`; form candidateConfirmId was undefined in the POST, so a publicized preparatory application is still needed.\n\n## Handoff\n- 2026-12-03 P0 handoff doc `D:/plan/无锡锡山V2/HANDOFF-CHAIN-bug7188-election-duplicate-save-hop5-20261203-0946.md` (9 sections; section 5 has chain_id/hop=5/maxHops=10; section 4 lists 4 pending items).\n- Next hop5 scheduled `schedule-a33ab457-...`, one-time delivery 09:47:18, target=new.\n- Pending: find a publicized candidate-confirm application for a successful save, capture a full-page screenshot to %TEMP% with timestamp plus read_image self-check and inline image; after user confirmation commit/push only form.js and comment on Zentao 7188 with the image, then clean temp scripts."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

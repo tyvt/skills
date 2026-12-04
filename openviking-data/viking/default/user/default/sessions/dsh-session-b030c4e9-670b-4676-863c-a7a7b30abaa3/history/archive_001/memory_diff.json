@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b030c4e9-670b-4676-863c-a7a7b30abaa3/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T08:54:18.259231+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-jingjiang-wuguan-fe-zhi1-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7177.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷 7177 图片查看器按钮无法点击\n禅道缺陷 7177 是靖江物管图片查看器放大/旋转等按钮无法点击的问题；2026-12-02 hop1 完成登录突破但仍卡在实机验证，已交接 hop2 并排程 hop3。\n\n## 链路与目标\n- chain_id=禅道7177图片查看器按钮，hop=1，maxHops=10；第 4 节未完成项非空、hop<10 故接续执行（非终止）。\n- 目标：修复 #7177 按钮无法点击，实机验证+截图证据→用户确认→提交推送 CSS→带图回写禅道 resolved/fixed→清理产物。\n- 根因：viewerjs.css 为陈旧样式，实际安装的是 viewerjs@1.15.2。\n- 已完成勿重跑：禅道取数、附件下载、远端复现、根因定位、plan_review 通过+用户已确认实施、CSS 精确替换（byte-identical）、基线与改后两次 build 均 exit=0、本地站点 8104 部署返回 200。\n- 待办 6 项：前端实机验证（本地会话 bug7177local-0b3c778c52e0）、出截图（$env:TEMP+时间戳+read_image 自检+正文 present/内嵌）、ask_user_question 确认、确认后提交推送 src/styles/viewerjs.css（.env 禁提交）+带图回写禅道 #7177、过程产物清零、job_list 收尾。\n\n## 登录与代理突破\n- uni-app 登录页验证码必须用 type 键入触发 v-model；fill 会让后端报「验证码错误」（前 3 次失败皆因于此），改 type --clear 后验证码通过。\n- 本地 8104 新 dist 原代理 dev 域名，不认禅道账号；远端 112.4.105.145:8990 是完整站点（前端+后端同域 /prod-api），禅道账号在此可用。\n- 用 replace_all 把 nginx 配置 5 处 dev 域名替换为 112.4.105.145:8990，校验并 reload 成功，重新登录成功（验证码 5+7=12）。\n- 8104 在面板登记为 fdc-v3/prod，但 nginx 实际是靖江物管 dev 站点；远端会话 bug7177-0b3c778c52e0 仍登录（step=4 详情页）但跑旧代码。\n\n## 验证卡点\n- 钢丝绳待办实际是第 7 条（文档说 6）：靖江碧桂园13号楼2单元货梯钢丝绳坏更换，详情页 ks/5624?step=2。\n- 附件汇总第 1 类「维修资金使用申请书、业主诉求、维修前照片」有 2 个文件；点查看后 dialog 含 PDF+一张钢丝绳图。\n- 点缩略图走 FileListDialog.vue:155-164 的 isPic=false 分支 window.open(file.url) 跳 404，非 viewer 入口；58px base64 图可能 isPic=false，需对照仍登录的远端会话找真正触发 $viewerApi 的入口（可能在立项信息 tab 的 ImageGrid.vue）。\n\n## 交接与收尾\n- hop2 交接文档 D:/plan/靖江物管/HANDOFF-CHAIN-禅道7177图片查看器按钮-hop2-20261202-165218.md（9 节，含 chain_id/hop=2/maxHops=10、nginx 临时变更待恢复）。\n- 下一跳 hop=3 已排程，DTSTART 16:53:10（现算 +15s），target=new_once，列表第一条已确认是新会话。\n- 实机验证未通过，未提交、未回写禅道；恢复临时 nginx 变更与清理产物仍待办。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

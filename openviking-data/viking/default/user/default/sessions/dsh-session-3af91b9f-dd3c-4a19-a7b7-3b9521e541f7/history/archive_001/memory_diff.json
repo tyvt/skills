@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-3af91b9f-dd3c-4a19-a7b7-3b9521e541f7/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T01:35:56.179697+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/技术模式/panel_advice_fix.md",
+                "memory_type": "entities",
+                "after": "# 交易面板建议联动与盘中刷新修复\nfund-trade-inception-advice-live 链修复了 trade_inception_present.html 的指数下拉建议卡联动与盘中自动刷新，并已提交推送。\n\n## 背景与根因\n- push.py 仅替换 HTML 的 DAILY_ADVICE 区块，旧产物主脚本缺少 liveRefresh / syncAdviceCard 函数，调用 window.syncAdviceCard() 会报错\n- 整页重建需调用 save_backtest_html（backtest_html.py:993）或运行 python backtest.py，不能只用 refresh_daily_advice\n\n## 修复内容\n- backtest_html.py:927 的 f-string JS 模板写成 `${parsed.price` 被误当变量，触发 NameError: parsed；改为 `${{parsed.price` 转义后整页重建成功\n- save_backtest_html 写入完整主脚本，产物含 function liveRefresh 与 setInterval(liveRefresh, 60000)\n- 下拉切换指数只显示对应单张建议卡；盘中行情约 60s、侧车建议约 120s 自动刷新\n\n## 验证与提交\n- PYTHONPATH=. pytest tests/test_backtest_html.py -q：7 passed；grep 产物含 liveRefresh 与 setInterval\n- 浏览器验证：NDX 买入单卡 + 盘中 27523.77；切换 H30269 仅观望单卡 + -0.73% 实时\n- 已提交并推送 backtest_html.py、push.py、tests/test_backtest_html.py 到 master，commit 098804d\n\n## 遗留事项\n- P2（可选）：liveRefresh 倍率仍用简化公式 1 - pct * 10，未与 Python change_multiplier 完全对齐\n- 侧车建议 file:// 协议下 fetch 可能失败，需同目录 trade_inception_present_advice.json + 静态服务验证"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-5caee040-aae4-495b-9f07-56e578ec8ca9/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T05:50:40.313530+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/tech_doc/zt7133_height_handoff.md",
+                "memory_type": "entities",
+                "after": "# ZenTao 7133 Floor Height Handoff\n\nHandoff for the ZenTao 7133 floor-height two-decimal validation chain at hop 2.\n\n## Goal And Scope\n- chain_id was `禅道7133层高2位小数`; this session was hop 2.\n- Goal: resolve the browser verification blocker, real-machine verify that building-change maintenance \"层高\" floor-height input accepts at most two decimals with a screenshot, obtain user confirmation, then commit/push the submodule and write back to ZenTao 7133 with the image.\n- Remaining todos: agent-browser validation of 层高<=2 decimals plus a screenshot to `$env:TEMP`; embed the session in the screenshot and confirm via `ask_user_question`; after confirmation commit/push the submodule and write back ZenTao 7133 with the image; clear all artifacts.\n- Do not rerun DBX query, screenshot analysis, code location, plan approval, three edits, eslint or build; hop1 had completed all of them.\n\n## Progress\n- The `127.0.0.1:8080` gateway was dead and login failed; port 8098 served the fresh build (build time `2026/12/1 13:28:38`, commit `ef9ce113c`, matching hop1's build).\n- fdc-v3 uat was repointed to the V3 dev backend gateway, nginx conf regenerated and reloaded; 8103 served the fresh dist with `getInfo` returning 200.\n- Repeated HTTP and browser login attempts returned 200 for the login POST and getInfo, but the route guard kept removing the token and bouncing back to login.\n- Current blocker: `handleAuthenticatedRoutes` caught an error from `ensureAuthBootstrap()` (likely at the routes API) and called `FedLogOut`, clearing the token.\n\n## Closeout\n- Current AGENTS.md P0 says the chain has no maxHops and must not stop while work is unfinished; section 4 stayed non-empty, so the chain continued instead of scheduling a terminal hop.\n- At the hard handoff threshold the assistant wrote the handoff document, scheduled the next hop with a fresh DTSTART, and verified the new session was at the top of the session list."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/tech_doc/fdc_v3_login.md",
+                "memory_type": "entities",
+                "after": "# FDC V3 Backend And Login\n\nTechnical setup discovered for real-machine verification and HTTP login against the fdc-v3 admin V3 build.\n\n## Gateways\n- The dead local backend gateway was `127.0.0.1:8080`; a customer-test gateway `58.210.252.230:9001` requires `Host 58.210.252.230`.\n- The nginx generator derives the `Host` header from the gateway URI host, so repointing fdc-v3 uat automatically produces the required Host.\n- Production gateway `https://fdc.zfcjj.suzhou.gov.cn:8089/sys/fdc/prod-api/` serves v2 only and returns 404 for `/api/v3.0/code`, so it cannot support V3 login.\n- The real V3 backend came from `.env`: `http://unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.dev.zhi.com` with base `/api/v3.0`; `/api/v3.0/code` returned 200 with a base64 JPEG captcha.\n\n## Login Flow\n- V3 uses `/api/v3.0/code` and `/api/v3.0/security/auth/userLogin`, not the v2 paths that `captcha-login.mjs` defaults to.\n- The dev `/api/v3.0/code` response includes `captcha` (the answer), `uuid`, and the image together.\n- V3 uses a custom `encryptPassword`, not the G-end AES key used by the captcha-login script.\n- Auth token key is `Admin-Token` (243-character token); `getInfo` returned admin with `*:*:*` permissions.\n- The login page stores the token in sessionStorage; setting the token alone is not enough because the route guard removes it unless the app's own login flow also sets the Vuex state."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

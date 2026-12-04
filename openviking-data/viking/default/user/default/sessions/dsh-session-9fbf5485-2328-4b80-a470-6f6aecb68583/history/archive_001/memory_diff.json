@@ -1,0 +1,40 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-9fbf5485-2328-4b80-a470-6f6aecb68583/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T01:24:42.047130+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/部署环境/客户测试环境网关.md",
+                "memory_type": "entities",
+                "after": "# 客户测试环境网关（58.210.252.230:9001）\nzhi2-web-admin 门户大屏的客户测试环境后端网关，2026-12-01 确认为正确网关并登记进部署面板。\n\n## 接口与配置\n- 网关地址 `58.210.252.230:9001`，属 v3.0 portal 接口体系。\n- `POST /api/v3.0/portal/platformConfig/getInfo` 返回 200，含 `platformName=苏州市房地产综合服务平台`、`sysLogo=/zhi2/...png`。\n- 曾探测到另一接口 `GET /test/api/v2.0/system/platformConfig/getInfo`（返回 sysLogo=`/zhi2-test/...png`），属物管平台 v2.0 system 体系，与本地 dist 的 v3.0 portal 请求不兼容，不能用作本网关。\n\n## 部署面板登记（2026-12-01）\n- 部署面板 uat=8093 网关由已失效的 `192.168.1.199:8081` 改为 `58.210.252.230:9001`，Host 头设为 58.210.252.230。\n- 账号 admin；密码经 privacy_upsert 入库并将引用写入 secret_ref，已注入看板（18098 端口）；查询显示 password_resolved=false 仅因 query 脚本不读注入缓存。\n- 重新生成 nginx 片段并 reload 后，8093 代理 getInfo→200 返回 platformName 与 sysLogo，代理验证通过。\n\n## 与其他环境区分\n- `https://szf.szzfcjj.cn/test/` 是「苏住房智慧物业管理平台」（v2.0 system 接口），不承载门户大屏，`/market-monitor` 会重定向到 `/index`，不要把它当作本网关的大屏验证环境。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/部署环境/苏住房智慧物业管理平台测试环境.md",
+                "memory_type": "entities",
+                "after": "# 苏住房智慧物业管理平台测试环境\n`https://szf.szzfcjj.cn/test/` 上的物管平台测试环境，2026-12-01 排查中被确认不是统一门户大屏的承载环境。\n\n## 接口体系\n- 后端为 v2.0 system 接口：`GET /test/api/v2.0/system/platformConfig/getInfo` 能返回 sysLogo=`/zhi2-test/...png`。\n- 本地改好的门户 dist 请求 `POST /api/v3.0/portal/platformConfig/getInfo`（v3.0 portal）；把网关指向本环境会因接口不兼容导致 getInfo 404。\n\n## 页面与登录\n- `/market-monitor` 路由被重定向到 `/index`，本环境不承载门户大屏，只提供后端接口配置。\n- 登录 token 位于 sessionStorage 的 `Admin-Token`；登录页有动态刷新验证码（data:image/gif base64）。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/项目/禅道3004大屏顶栏背景与icon.md",
+                "memory_type": "entities",
+                "after": "# 禅道3004大屏顶栏背景与icon\nzhi2-web-admin 门户大屏顶栏 V3 背景与左上角 icon（读 sysLogo）修复任务，2026-12-01 完成背景验证并精确定位 icon 根因后，按 P0 硬交接指令转 hop2。\n\n## 进展与验证\n- 2026-12-01 本地 `http://localhost:8093/#/market-monitor` 实机验证：顶栏深蓝+天际线 V3 背景已生效，数据正常。\n- 左上角 logo 仍显示白色线条楼宇 SVG 兜底，说明 icon 未读到 sysLogo；未改代码、未提交（验证门未过）。\n- 已按 P0 硬交接指令写交接文档并排程下一跳，本会话停手。\n\n## icon 根因\n- `resolveServerAssetUrl.js:51-55` 把 `/zhi2/...png` 强制走鉴权预览通道 `resolveMinioPreviewUrl`；其前缀 `import.meta.env.VITE_APP_BASE_API`（门户 dist 为 `/api/v2.0`）拼出 `/api/v2.0/file/file/preview`→500，img 加载失败触发 `onLogoError`→`logoFailed=true`→回退 SVG。\n- 正确预览路径为 `/file/file/preview` 或 `/v2.0/file/file/preview`（探测均 200），但 nginx 未代理 `/file/` 前缀，浏览器请求落到 SPA fallback 返回 index.html。\n- 网关直链 `/zhi2/...png` 返回 200，但本地 8093 nginx 的 `.png` 静态规则优先匹配导致 404；修复需改代码前缀并调整 nginx，超出当前 approved 计划范围，须重新走计划审批。\n\n## 交接信息\n- 交接文档：`D:\\plan\\门户\\HANDOFF-CHAIN-禅道3004大屏顶栏背景与icon-hop2-20261201-0921.md`（9 节齐全，第 5 节带 chain_id/hop=2/maxHops=10，第 4 节 4 项未完成）。\n- 下一跳排程：`schedule-bd4498fc-3f9f-490e-82f8-93820bb564a5`，target=new_once，投递 09:22:04，prompt 仅含四项（文档路径+读第9节+chain元信息+目标）。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/项目/zhi2_web_admin.md",
+                "memory_type": "entities",
+                "before": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T01:45:11+08:00\r\nverdict_note: 项目知识记忆：version.json/returnRawResponse/LEASE_CHANGE_FLOW_BUS_CODE/common-errors.md 等命中，子模块提交流程与仓库结构属实。\r\n---\r\n# zhi2-web-admin\r\n房地产综合服务平台门户，主仓 `苏州市房地产监测V3`（`D:\\repository\\苏州市房地产监测V3\\`）的 git 子模块，路径 `D:\\repository\\门户\\zhi2-web-admin`。\r\n\r\n## 仓库与流程\r\n- 提交顺序固定：先推子模块，再提交父仓 gitlink 并推送；子模块 `version.json` 构建后须回退保干净；主仓未跟踪产物与被改 `env/.env` 不动（2026-11-09 父仓 gitlink `77a7e6dee` 与 HEAD 一致）。\r\n- 错误台账 `docs/frontend/common-errors.md` 只改 worktree 副本、禁改主仓库：2026-11-09 加 E-046、2026-11-13 加 E-052。\r\n- `suzhufang-li` checkout 于 `bug5897` worktree（主检出 detached HEAD），提交后同步主检出并刷父仓 gitlink（2026-11-10）；子模块目录空或 `.git` 缺失可 `git submodule update` 恢复（2026-11-09）；`.git` 指针含中文路径误报 \"modified content\" 实为正确 UTF-8。\r\n- 2026-11-14 基线核对：父仓保留 3 项原有改动、子模块干净；候选 worktree 基线、test 与生产构建通过，产物标记/分支哈希 `b48629cd4`，产物在其 `dist`；待产物扫描、站点 root 核验与截图交互检查。\r\n\r\n## 提交与改动\r\n- 2026-11-13 删三个注册页附件区重复 uploadTip：子模块 `26282982b` 推 develop/v3.0.0，父仓 gitlink `26ae481b`（新增 E-052）。\r\n- 关键数据导航内容纵向撑满卡片底部：提交 `50d3a8961`（style(home-v2)），仅改 KeyDataNav.vue、SectionCard.vue，lint 通过已推分支。\r\n- `src/views/benefit/pubAllotNotice/detail.vue` 既有改动未暂存未提交，有意保留。\r\n- 任务 2468（顶部导航）需求、验收标准与进展见卡片「任务2468顶部导航平铺」。\r\n\r\n## 问题与缺陷\r\n- companyRecord.js 缺 `LEASE_CHANGE_FLOW_BUS_CODE` 导出致 `AgencyBasicInfoDetail.vue` 编译中断；`0049c14e3` 定为 `'zljgbgxq'`（租赁机构），待补导出（2026-11-11）。\r\n- `utils/request.js:215` 的 `returnRawResponse` 支持透传原始响应。\r\n- develop/v2.6.2-suzhufang 已合入 bug6369、bug6540、bug6568、bug6577、bug6576、bug5819、bug6582（根因/提交/禅道状态见同名卡片）；develop/v3.0.0 已修复 bug6563（经纪机构基本信息变更表单补机构类型字段，见 bug6563 卡片）。\r\n- bug6559：惠山 `6fc3bb94d`、苏住房 `4a32dc38f` 均仅改 detail.vue（pubAllotNotice 漏 noticeAmount、金额无兜底）；禅道 resolved/fixed（zt_action 92984），目视验证未完成，后端 Dameng 表缺合同列待补，详见 zentao_bug_6559。",
+                "after": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T01:45:11+08:00\r\nverdict_note: 项目知识记忆：version.json/returnRawResponse/LEASE_CHANGE_FLOW_BUS_CODE/common-errors.md 等命中，子模块提交流程与仓库结构属实。\r\n---\r\n# zhi2-web-admin\r\n房地产综合服务平台门户，主仓 `苏州市房地产监测V3`（`D:\\repository\\苏州市房地产监测V3\\`）的 git 子模块，路径 `D:\\repository\\门户\\zhi2-web-admin`。\r\n\r\n## 仓库与流程\r\n- 提交顺序固定：先推子模块，再提交父仓 gitlink 并推送；子模块 `version.json` 构建后须回退保干净；主仓未跟踪产物与被改 `env/.env` 不动（2026-11-09 父仓 gitlink `77a7e6dee` 与 HEAD 一致）。\r\n- 错误台账 `docs/frontend/common-errors.md` 只改 worktree 副本、禁改主仓库：2026-11-09 加 E-046、2026-11-13 加 E-052。\r\n- `suzhufang-li` checkout 于 `bug5897` worktree（主检出 detached HEAD），提交后同步主检出并刷父仓 gitlink（2026-11-10）；子模块目录空或 `.git` 缺失可 `git submodule update` 恢复（2026-11-09）；`.git` 指针含中文路径误报 \"modified content\" 实为正确 UTF-8。\r\n- 2026-11-14 基线核对：父仓保留 3 项原有改动、子模块干净；候选 worktree 基线、test 与生产构建通过，产物标记/分支哈希 `b48629cd4`，产物在其 `dist`；待产物扫描、站点 root 核验与截图交互检查。\r\n\r\n## 提交与改动\r\n- 2026-11-13 删三个注册页附件区重复 uploadTip：子模块 `26282982b` 推 develop/v3.0.0，父仓 gitlink `26ae481b`（新增 E-052）。\r\n- 关键数据导航内容纵向撑满卡片底部：提交 `50d3a8961`（style(home-v2)），仅改 KeyDataNav.vue、SectionCard.vue，lint 通过已推分支。\r\n- `src/views/benefit/pubAllotNotice/detail.vue` 既有改动未暂存未提交，有意保留。\r\n- 任务 2468（顶部导航）需求、验收标准与进展见卡片「任务2468顶部导航平铺」；禅道3004 大屏顶栏背景与 icon 修复见卡片「禅道3004大屏顶栏背景与icon」。\r\n\r\n## 问题与缺陷\r\n- companyRecord.js 缺 `LEASE_CHANGE_FLOW_BUS_CODE` 导出致 `AgencyBasicInfoDetail.vue` 编译中断；`0049c14e3` 定为 `'zljgbgxq'`（租赁机构），待补导出（2026-11-11）。\r\n- `utils/request.js:215` 的 `returnRawResponse` 支持透传原始响应。\r\n- develop/v2.6.2-suzhufang 已合入 bug6369、bug6540、bug6568、bug6577、bug6576、bug5819、bug6582（根因/提交/禅道状态见同名卡片）；develop/v3.0.0 已修复 bug6563（经纪机构基本信息变更表单补机构类型字段，见 bug6563 卡片）。\r\n- bug6559：惠山 `6fc3bb94d`、苏住房 `4a32dc38f` 均仅改 detail.vue（pubAllotNotice 漏 noticeAmount、金额无兜底）；禅道 resolved/fixed（zt_action 92984），目视验证未完成，后端 Dameng 表缺合同列待补，详见 zentao_bug_6559。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

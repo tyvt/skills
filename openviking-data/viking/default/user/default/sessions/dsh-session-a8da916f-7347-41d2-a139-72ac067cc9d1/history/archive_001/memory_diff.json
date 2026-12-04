@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a8da916f-7347-41d2-a139-72ac067cc9d1/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T00:47:23.590275+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/zentao7115_vote_fix.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷7115 表决结果维护\n禅道缺陷 7115「维护表决项表决结果点击确定无反应」是惠山二期G zhi2-web-admin-h5 的前端缺陷，修复代码已完成但实机验证受阻。\n\n## 缺陷与根因\n- 缺陷编号 7115，标题「维护表决项表决结果点击确定无反应」\n- 根因位于 `MaintainResultDialog.vue:256`：`this.$parent.getList()` 抛错导致点击确定无反应\n- 修复计划已审核并经人工确认\n\n## 修复进展\n- 两处代码已在前序跳次（hop1~25）修改完成\n- 基线与改动后构建均 exit 0，构建日志位于 `zt7115/fixed-build.log`，交接文档明确勿重跑构建\n- 本会话（hop26）未改动项目代码，仅更新 `D:\\plan` 下交接文档\n\n## 验证状态\n- 前端验证受阻：自治业务接口返回 502，无法走到「维护表决结果」按钮，无有效验证证据\n- 按用户已选「502 持续则如实记录受阻」，保持不提交、不推送、不回写禅道\n- 回写禅道须附验证图；截至 2026-12-01 仍需用户提供可达的自治后端网关"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/autonomous_api_verify.md",
+                "memory_type": "entities",
+                "after": "# 自治业务接口验证环境\n惠山二期G 自治功能的实机验证涉及本地 8120 入口、dev 域名与 localhost:9606 后端，当前自治业务接口不可用。\n\n## 验证入口与登录\n- 本地入口 `http://localhost:8120` 可达（HTTP 200），是 agent-browser 一直使用的验证入口，登录态下首页待办能渲染出标题\n- 登录验证码为算术题（如 `3+4=?=7`、`8+6=?=14`），答错会触发提示并刷新图片\n- 登录按钮常被 span 覆盖层遮挡，改用验证码框按回车提交\n- dev 域名（用户 2026-11-30 提供，确认可登录）裸请求自治接口返回 401，带签名头经浏览器拿到 SPA HTML（假 200），浏览器侧报 `ERR_BLOCKED_BY_CLIENT`\n\n## 自治后端状态\n- 自治后端本地地址 `localhost:9606` 不可用：curl HTTP=000、exit 7（hop4~hop26 持续）\n- 本地 8120 登录态下自治业务接口全部 502：`decisionManage`、`decision/page`、`decisionRange/listForManage`、`resultViewPermission`\n- 字典接口返回 200，说明网关正常、自治后端服务自身 502\n- 详情页基本信息全为 `-`、表决项「暂无数据」并弹「异常提示：Request failed with status code 502」\n- 登录可达 ≠ 自治数据接口可达：无法走到「表决完成 → 维护表决结果」流程，无法产出真实修复验证证据"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/agent_browser_msys.md",
+                "memory_type": "entities",
+                "after": "# agent-browser MSYS 操作注意事项\n在 Windows MSYS/Bash 环境使用 agent-browser 做实机验证时有若干易踩的操作陷阱。\n\n## 命令与输出\n- 对 agent-browser 输出用 `head -c` 截断会触发 SIGPIPE，连带搞乱/终止浏览器进程；应改为输出重定向到文件再读\n- `timeout` 命令在 MSYS 环境不可执行（退出码 126），不要用它包裹 agent-browser 命令\n- `job_kill` 结束后台任务会连带终止浏览器进程，导致会话状态损坏\n- eval 中 `JSON.stringify` 表达式在 MSYS 引号下易语法错，读验证码改用截图识别更稳\n\n## 浏览器拦截与恢复\n- dev 域名报 `ERR_BLOCKED_BY_CLIENT` 多为浏览器扩展或白名单拦截，curl 不受该拦截影响\n- 浏览器守护进程进入坏状态时，CLI 仍能生成 session id 但操作静默返回空，需换新 session 或谨慎 close 清理"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

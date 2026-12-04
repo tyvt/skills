@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-10df2115-0eb0-4b17-b14e-9182a20d9266/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T08:41:43.652257+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-jingjiang-wuguan-fe-zhi1-web-admin-h5-g-unlimited/memories/entities/缺陷/禅道7177图片查看器按钮缺陷.md",
+                "memory_type": "entities",
+                "after": "# 禅道7177图片查看器按钮缺陷\n靖江物管项目禅道 #7177 的图片查看器放大/旋转按钮无法点击缺陷，根因为陈旧 viewerjs CSS 与安装版本不匹配，已修复并构建通过。\n\n## 缺陷与复现\n- 缺陷地址：http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7177，附件 fileID 25397。\n- 现象：图片查看器放大/旋转工具栏按钮无法点击。\n- 复现路径为维护基金页面 todo #6（靖江碧桂园货梯钢丝绳坏更换）的图片查看器；elementFromPoint 在缩放按钮中心返回 .viewer-canvas，点击被 canvas 拦截。\n\n## 根因\n- src/styles/viewerjs.css 为 v1.11.1 陈旧版本，实际安装的 viewerjs 为 1.15.2。\n- 新版 DOM 使用 -bottom 修饰类（.viewer-toolbar-bottom、.viewer-navbar-bottom、.viewer-title-*-bottom），旧 CSS 仅样式化旧结构 .viewer-footer。\n- 工具栏失去定位后位于全屏 canvas 之下，导致按钮不可点击。\n\n## 修复与验证\n- 修复方式：将安装的 viewerjs 1.15.2 CSS 逐字复制替换到 src/styles/viewerjs.css（CSS-only 改动）。\n- 运行时注入新版定位规则验证所有工具栏按钮可点击，真实缩放点击生效；旧 CSS 与新 CSS 均无 url()/@font-face 引用，无本地定制丢失。\n- 改动前后两次构建均 exit=0；dist 含新规则；本地 nginx 站点 8104 指向本项目 dist 并代理开发后端，可达。\n- 本地实机验证未完成（登录验证码需重填），验证门未过前禁止提交/推送/回写禅道 #7177。\n\n## 交接状态\n- 2026-12-02 触发 P0 硬交接，等效成本 1.00M 跨档；chain_id=禅道7177图片查看器按钮，hop=1/10。\n- 交接文档：D:\\plan\\靖江物管\\HANDOFF-CHAIN-禅道7177图片查看器按钮-hop1-20261202-163900.md（9 节完整）。\n- 下一跳 new_once 会话 session-b030c4e9，16:39:50 投递，ended 状态已成功送达，目标目录 D:\\repository\\靖江物管。\n- 留给下一跳：本地实机验证 → 带时间戳截图入会话 → 用户确认 → 提交推送 + 带图回写禅道 #7177 → 过程产物清零。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/skill/session_handoff.md",
+                "memory_type": "entities",
+                "before": "# session-handoff\nDSH harness 在会话成本触顶 P0 档位时，通过 session-handoff 技能把未完成工作移交给下一会话继续执行的交接 workflow。\n\n## 触发条件\n- 会话成本触顶 P0 档位（2026-11-30 实测 1.10M > 1.00M）时触发交接并立即停手。\n- 仅允许在未实施阶段交接：计划刚批准但尚未改动业务代码时视为 pre-implementation，可交接。\n- On 2026-12-01 the 禅道7120 hop19 session hit the cost ceiling at 151k>150k and triggered a P0 handoff per chain-doc section 9 step 3, stopping immediately.\n\n## 交接步骤\n- 立即加载 session-handoff 技能并读取交接要求。\n- 先在计划 frontmatter 回填 `approved_sha256`、`status: approved`、`human_confirmed: true`，放行下一跳的 plan gate。\n- 写交接文档（如 `D:\\plan\\苏住房G\\HANDOFF-CHAIN-bug7097-electrocar-style-hop1-20261130-1146.md`），含 chain_id/hop/maxHops、未完成清单、文件锚点、验证状态、已知坑等 9 节。\n- 取当前时间戳并 schedule 下一跳（target=new_once），prompt 仅四项：文档路径＋读第 9 节＋chain 元信息＋目标。\n- The skill default maxHops=10 can be overridden by the chain doc; the 禅道7120 chain explicitly sets no maxHops and does not mark a last hop.",
+                "after": "# session-handoff\nDSH harness 在会话成本触顶 P0 档位时，通过 session-handoff 技能把未完成工作移交给下一会话继续执行的交接 workflow。\n\n## 触发条件\n- 会话成本触顶 P0 档位（2026-11-30 实测 1.10M > 1.00M）时触发交接并立即停手。\n- 仅允许在未实施阶段交接：计划刚批准但尚未改动业务代码时视为 pre-implementation，可交接。\n- On 2026-12-01 the 禅道7120 hop19 session hit the cost ceiling at 151k>150k and triggered a P0 handoff per chain-doc section 9 step 3, stopping immediately.\n- 2026-12-02 禅道7177 hop1 会话在等效成本 1.00M 触顶时触发 P0 硬交接并立即停手，chain_id=禅道7177图片查看器按钮，hop=1/10（沿用默认 maxHops，未覆盖）。\n\n## 交接步骤\n- 立即加载 session-handoff 技能并读取交接要求。\n- 先在计划 frontmatter 回填 `approved_sha256`、`status: approved`、`human_confirmed: true`，放行下一跳的 plan gate。\n- 写交接文档（如 `D:\\plan\\苏住房G\\HANDOFF-CHAIN-bug7097-electrocar-style-hop1-20261130-1146.md`），含 chain_id/hop/maxHops、未完成清单、文件锚点、验证状态、已知坑等 9 节。\n- 取当前时间戳并 schedule 下一跳（target=new_once），prompt 仅四项：文档路径＋读第 9 节＋chain 元信息＋目标。\n- The skill default maxHops=10 can be overridden by the chain doc; the 禅道7120 chain explicitly sets no maxHops and does not mark a last hop."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

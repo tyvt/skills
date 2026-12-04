@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b51fcdc3-7118-4cba-bdf4-be4157a44ef8/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T02:35:42.544648+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/entities/zentao_bug/zentao_bug_7120.md",
+                "memory_type": "entities",
+                "before": "# 禅道缺陷7120 退出登录后未返回门户登录地址\n物业手持端禅道缺陷 7120 于 2026-12-01 被 tiany 重新激活为 active，hop4 已把根因坐实到代码层但未修复，链路交接 hop5。\n\n## 目标与验收\n- ticket 来源进入手持端后退出应整页回跳门户；直接本地登录退出仍回本地登录页。\n- 验收＝两分支真机验证 → 截图入会话+用户确认 → 提交推送 → 禅道 resolved/fixed 附图 → 产物清零。\n- chain_id=`禅道7120退出登录返回门户`，不设最大跳数（当前 P0 优先于旧文档 maxHops=10）；终止取决于第4节未完成项清空/目标达成。\n\n## 根因与证据\n- DBX comment 102499（`zt_action.id=102499`，SUBSTRING 分段绕过 200 字截断）：上次验证为本地8182同 origin 合成页+手动注入 key，从未测真实跨域 referrer，为高可信根因方向。\n- `src/utils/ticketAuth.js:74-90` 的 `savePortalReturnUrl()` 只从 `document.referrer` 推断门户来源，空/同源/非 http(s) 跳过、不写 `portal-return-url`，第77/83行直接 return。\n- `src/pages/login/index.vue:256-273` 换票后无条件调 `savePortalReturnUrl()`（login:268）；referrer 失效则不存 key，退出走本地登录页。\n- 手持端全仓 0 处 `referrer`/`Referrer-Policy` 配置 → 浏览器默认 `strict-origin-when-cross-origin`：同源发完整 URL、跨源同协议只发 origin、跨协议（http↔https）置空。\n- `src/env/mp.js` 混用 http（H5_BASE）与 https（trial:19002/release:28443）；门户 `gotoApp` 用 `window.open(url,'_blank')` 未带 noreferrer、未传回跳地址，`redirectUrl` 由后端 `/portal/sso/jump` 返回，完全依赖手持端读 referrer；上次同 origin 合成页验证绕过此门。\n\n## 当前状态与待办\n- 2026-11-30 曾修复回写（commit `ea6c0be` 已推送），2026-12-01 被 tiany 重新激活为 active，按未修复处理（DBX 实时 active + 当前 P0 优先于记忆「11-30 已修完」）。\n- 第4节7项待办：①坐实真实跨域根因（hop4 已完成）；②突破 mock（手持端 tab 打开后、换票前注册 `/security/auth/portal/token` 成功响应）；③plan_review+用户确认（改码前硬门）；④改码+改动前基线 build；⑤两分支真机截图+自检+用户确认；⑥提交推送+禅道回写+产物清零；⑦job_list 收尾。②-⑦移交 hop5。\n- 不重跑 hop1/2/3/4 已完成的禅道取证、截图分析、代码定位、git 历史、真机复现结论与根因坐实，不再纠结 `result.data` 结构。\n\n## 交接与环境\n- 部署面板 key「物业手持B端」，手持端 test=8182、portal prod=8094。\n- hop4 交接文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7120退出登录返回门户-hop5-20261201-1028.md`（9节，事实+文件:行号证据）；hop5 已排程 `scheduledAtLocal=2026-12-01 10:29:21`、`target=new_once`、active、任务列表首位，不设 maxHops、未标最后一跳。\n- hop4 成本触顶（165k）、output 持续超3k，未进入可验证态：无生产改动、无截图、无后台任务、无构建/回写。",
+                "after": "# 禅道缺陷7120 退出登录后未返回门户登录地址\n物业手持端禅道缺陷 7120 于 2026-12-01 被 tiany 重新激活为 active，用户确认仍复现；hop4/hop5 已把根因坐实到代码层但未修复，当前链路交接 hop6。\n\n## 目标与验收\n- ticket 来源进入手持端后退出应整页回跳门户；直接本地登录退出仍回本地登录页。\n- 验收＝两分支真机验证 → 截图入会话+用户确认 → 提交推送 → 禅道 resolved/fixed 附图 → 产物清零。\n- chain_id=`禅道7120退出登录返回门户`，不设最大跳数（当前 P0 优先于旧文档 maxHops=10）；终止取决于第4节未完成项清空/目标达成。\n\n## 根因与证据\n- DBX comment 102499（`zt_action.id=102499`，SUBSTRING 分段绕过 200 字截断）：上次验证为本地8182同 origin 合成页+手动注入 key，从未测真实跨域 referrer，为高可信根因方向。\n- `src/utils/ticketAuth.js:74-90` 的 `savePortalReturnUrl()` 只从 `document.referrer` 推断门户来源，空/同源/非 http(s) 跳过、不写 `portal-return-url`，第77/83行直接 return。\n- `src/pages/login/index.vue:256-273` 换票后无条件调 `savePortalReturnUrl()`（login:268）；referrer 失效则不存 key，退出走本地登录页。\n- 手持端全仓 0 处 `referrer`/`Referrer-Policy` 配置 → 浏览器默认 `strict-origin-when-cross-origin`：同源发完整 URL、跨源同协议只发 origin、跨协议（http↔https）置空。\n- `src/env/mp.js` 混用 http（H5_BASE）与 https（trial:19002/release:28443）；门户 `gotoApp` 用 `window.open(url,'_blank')` 未带 noreferrer、未传回跳地址，`redirectUrl` 由后端 `/portal/sso/jump` 返回，完全依赖手持端读 referrer；上次同 origin 合成页验证绕过此门。\n\n## 当前状态与待办\n- 2026-11-30 曾修复回写（commit `ea6c0be` 已推送），2026-12-01 被 tiany 重新激活为 active，按未修复处理（DBX 实时 active + 当前 P0 优先于记忆「11-30 已修完」）。\n- 第4节7项待办：①坐实真实跨域根因（hop4 已完成）；②突破 mock（手持端 tab 打开后、换票前注册 `/security/auth/portal/token` 成功响应）；③plan_review+用户确认（改码前硬门）；④改码+改动前基线 build；⑤两分支真机截图+自检+用户确认；⑥提交推送+禅道回写+产物清零；⑦job_list 收尾。②-⑦移交 hop6。\n- 不重跑 hop1–5 已完成的禅道取证、截图分析、代码定位、git 历史、comment 102499、真机复现结论与代码事实层根因结论，不再纠结 `result.data` 结构。\n\n## 交接与环境\n- 部署面板 key「物业手持B端」，手持端 test=8182、portal prod=8094。\n- hop4 交接文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7120退出登录返回门户-hop5-20261201-1028.md`（9节，事实+文件:行号证据）；hop5 已排程 `scheduledAtLocal=2026-12-01 10:29:21`、`target=new_once`、active、任务列表首位，不设 maxHops、未标最后一跳。\n- hop4 成本触顶（165k）、output 持续超3k，未进入可验证态：无生产改动、无截图、无后台任务、无构建/回写。\n- hop5（本会话）只读复核 `ticketAuth.js:1-122`、`login/index.vue:256-273`、`security.js:23-29`、`env/mp.js`，根因结论一致、生产代码未改；成本再次触顶（167k>150k），第4节7项仍非空，按链路规则交接 hop6，未终止、未排程终止；无生产改动/截图/build/回写、未进验证门，job_list 无后台任务。\n- hop6 文档 `HANDOFF-CHAIN-禅道7120退出登录返回门户-hop6-20261201-1032.md`（9节完整，链不设跳数上限）；排程 `schedule-62384d11…`、DTSTART 2026-12-01 10:33:05、target=new_once。\n- 部署面板得复现地址/账号：端口 8182、login_user 601117997；git 状态 `M src/pages/home/index.vue`、`?? bun.lock` 为非本任务产物，保持不动。\n- 下一跳重点：agent-browser 实机采样真实跨域 referrer（待办1/2）→ 定方案 → plan_review → 用户确认 → 改代码+build → 前端验证门 → 提交推送+禅道回写+产物清零。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

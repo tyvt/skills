@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c8834cf3-41ed-4154-acc8-72d1954794ea/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T09:07:22.495011+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-taizhou-jingjiang-wuguan-fe-zhi1-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7177.md",
+                "memory_type": "entities",
+                "before": "# 禅道缺陷 7177 图片查看器按钮无法点击\n禅道缺陷 7177 是靖江物管图片查看器放大/旋转等按钮无法点击的问题；2026-12-02 hop1 完成登录突破但仍卡在实机验证，已交接 hop2 并排程 hop3。\n\n## 链路与目标\n- chain_id=禅道7177图片查看器按钮，hop=1，maxHops=10；第 4 节未完成项非空、hop<10 故接续执行（非终止）。\n- 目标：修复 #7177 按钮无法点击，实机验证+截图证据→用户确认→提交推送 CSS→带图回写禅道 resolved/fixed→清理产物。\n- 根因：viewerjs.css 为陈旧样式，实际安装的是 viewerjs@1.15.2。\n- 已完成勿重跑：禅道取数、附件下载、远端复现、根因定位、plan_review 通过+用户已确认实施、CSS 精确替换（byte-identical）、基线与改后两次 build 均 exit=0、本地站点 8104 部署返回 200。\n- 待办 6 项：前端实机验证（本地会话 bug7177local-0b3c778c52e0）、出截图（$env:TEMP+时间戳+read_image 自检+正文 present/内嵌）、ask_user_question 确认、确认后提交推送 src/styles/viewerjs.css（.env 禁提交）+带图回写禅道 #7177、过程产物清零、job_list 收尾。\n\n## 登录与代理突破\n- uni-app 登录页验证码必须用 type 键入触发 v-model；fill 会让后端报「验证码错误」（前 3 次失败皆因于此），改 type --clear 后验证码通过。\n- 本地 8104 新 dist 原代理 dev 域名，不认禅道账号；远端 112.4.105.145:8990 是完整站点（前端+后端同域 /prod-api），禅道账号在此可用。\n- 用 replace_all 把 nginx 配置 5 处 dev 域名替换为 112.4.105.145:8990，校验并 reload 成功，重新登录成功（验证码 5+7=12）。\n- 8104 在面板登记为 fdc-v3/prod，但 nginx 实际是靖江物管 dev 站点；远端会话 bug7177-0b3c778c52e0 仍登录（step=4 详情页）但跑旧代码。\n\n## 验证卡点\n- 钢丝绳待办实际是第 7 条（文档说 6）：靖江碧桂园13号楼2单元货梯钢丝绳坏更换，详情页 ks/5624?step=2。\n- 附件汇总第 1 类「维修资金使用申请书、业主诉求、维修前照片」有 2 个文件；点查看后 dialog 含 PDF+一张钢丝绳图。\n- 点缩略图走 FileListDialog.vue:155-164 的 isPic=false 分支 window.open(file.url) 跳 404，非 viewer 入口；58px base64 图可能 isPic=false，需对照仍登录的远端会话找真正触发 $viewerApi 的入口（可能在立项信息 tab 的 ImageGrid.vue）。\n\n## 交接与收尾\n- hop2 交接文档 D:/plan/靖江物管/HANDOFF-CHAIN-禅道7177图片查看器按钮-hop2-20261202-165218.md（9 节，含 chain_id/hop=2/maxHops=10、nginx 临时变更待恢复）。\n- 下一跳 hop=3 已排程，DTSTART 16:53:10（现算 +15s），target=new_once，列表第一条已确认是新会话。\n- 实机验证未通过，未提交、未回写禅道；恢复临时 nginx 变更与清理产物仍待办。",
+                "after": "# 禅道缺陷7177 图片查看器按钮无法点击\n禅道缺陷 7177 是靖江物管图片查看器放大/旋转等按钮无法点击的问题；2026-12-02 hop2 完成实机验证与用户确认、CSS 提交推送、禅道带图回写 resolved/fixed 及环境产物收尾，链路终止不排下一跳。\n\n## 问题与根因\n- chain_id=禅道7177图片查看器按钮，maxHops=10；完成判定只看未完成项清空/目标达成，与跳数无关。目标：修复按钮无法点击→实机验证截图→用户确认→提交推送 CSS→带图回写禅道→清理产物。\n- 根因：viewerjs.css 为陈旧样式 v1.11.1，实际安装 viewerjs@1.15.2，按钮被 .viewer-canvas 遮挡；精确替换后与 node_modules 安装版 md5 一致。\n- 真正 viewer 入口是 dialog 第 2 个 image-item（真实 jpg，isPic=true）触发 $viewerApi；此前点 57px PDF 占位图走 FileListDialog.vue:155-164 的 isPic=false 分支 window.open 跳 404。\n- 测试数据：钢丝绳待办实为第 7 条「靖江碧桂园13号楼2单元货梯钢丝绳坏更换」，详情页 ks/5624?step=2；附件汇总第 1 类含 PDF+钢丝绳图 2 文件。\n\n## 环境与登录\n- uni-app 登录页验证码须 type 键入触发 v-model；fill 报「验证码错误」（前3次失败原因），改 type --clear 通过（验证码 5+7=12）。\n- 本地 8104 dist 原代理 dev 域名不认禅道账号；远程 112.4.105.145:8990 是前端+后端同域 /prod-api 完整站点，禅道账号可用。\n- hop1 用 replace_all 把 nginx 配置 5 处 dev 域名改为 112.4.105.145:8990 并 reload 成功；.env 是开工前既有脏文件（VITE_APP_PROXY_ADDRESS 指向 IP），禁提交。\n- 8104 面板登记 fdc-v3/prod，实际是靖江物管 dev 手动 nginx；临时指向未入面板 registry，恢复无需回写面板。\n\n## 验证与确认\n- 远端会话 bug7177-0b3c778c52e0 仍登录、viewer 11 按钮齐备；本地 bug7177local-0b3c778c52e0 用新 CSS。图 src=localhost:8104/statics 致 naturalWidth=0（本地无 /statics），切到 data-URI 缩略图 natW=57 完成验证。\n- P0：5 按钮 elementFromPoint 均 hitSelf=true（不再被 .viewer-canvas 遮挡）；真实点击 Zoom In 宽 57→95、Rotate Right transform rotate(90deg)。\n- 截图 bug7177-verified-20261202-165831.png（1256×628、60KB、TEMP 正斜杠带时间戳、read_image 自检有效）内嵌 present；用户 2026-12-02 确认通过。\n- hop1 已完成勿重跑：禅道取数、附件下载、远端复现、根因定位、plan_review 通过+用户确认实施、CSS 替换、基线及改后 build 均 exit=0、8104 部署 200。\n\n## 提交回写与收尾\n- 提交前 main 分支 HEAD d00ea98d8561、ahead/behind=0、dirty=3（.env 禁提交/viewerjs.css 目标/.task-state/ 过程产物）；version.json 无 gitHash 跳过核对；提交 11e97ce422 仅含 CSS，推送 origin/main 远端 SHA 一致。\n- build-gate：基线 exit=0（16:32:07）、改后 exit=0（16:35:40），本会话未改代码字节，无需重跑。\n- 禅道走 dbx MCP（新禅道 zentao-biz.zhi.com）：product=17/project=245/execution=246/openedBy=zhoudongdong；验证图上传 fileID=25422；事务 UPDATE zt_bug+INSERT zt_action+挂附件复核通过，status=resolved/resolution=fixed/resolvedBy=tiany/resolvedBuild=trunk/assignedTo=zhoudongdong，action files=25422。\n- 恢复：nginx 5 处 IP→dev 域名、.env 恢复 dev 域名并删临时注释，nginx -t 通过、reload exit=0、git status 干净。\n- 收尾：删除 $env:TEMP 下 22 个 bug7177-* 与 .task-state/ 复核为 0，job_list 无后台任务；完成判定全达成，链路终止；hop2 交接文档 D:/plan/靖江物管/HANDOFF-CHAIN-禅道7177图片查看器按钮-hop2-20261202-165218.md。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

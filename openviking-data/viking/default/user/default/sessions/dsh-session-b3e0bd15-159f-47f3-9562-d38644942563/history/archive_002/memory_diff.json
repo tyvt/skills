@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b3e0bd15-159f-47f3-9562-d38644942563/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T09:55:11.303251+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/events/2026/12/03/英雄出装加点推荐方案确定.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-03，用户要求页面增加英雄选择并按英雄从 OpenDota 数据推荐出装与加点。方案决策确定：出装与分路用 OpenDota（itemPopularity 接口与 heroStats 分路热度），加点用比赛详情实战聚合，替换“选人阵容”Mock，并采用构建/手动更新入库、运行时零联网。计划为新增 hero_items/skill_order/hero_lane 三表、新增 refresh_hero_builds() 拉取函数、UI 用英雄下拉替换“选人阵容”按钮。方案送审阶段因等效成本越过阈值触发 P0 硬交接（chain_id=Dota2HelperHeroBuild, hop=1/10），实施尚未开始。\n# 2026-12-03 (Thursday) ChatLog:\n**user**: 现在的推荐逻辑有没有根据不同的英雄来？程序页面做个选择英雄的，要根据英雄从opendota里面拉取的数据来推荐出装和加点。\n...\n**assistant**: 核实结果：当前推荐**部分按英雄**——`opendota_cache.py:445` 用 `hero_id` 选专属模板（仅 5 个英雄）或按主属性的通用模板，但加点/出装内容是 `BUILDS`/`GENERIC_BUILDS` 写死的；OpenDota 数据只贡献 `mode/winrate/source` 三个字段（`:452-466`）。所以你要的\"根据英雄从 OpenDota 拉的数据推荐出装加点\"目前**没有实现**。\n\n现在查 OpenDota 是否有可用的出装/加点数据源，以及页面现有英雄选择入口：\n...\n**assistant**: 比赛详情确实含 `purchase_log`/`ability_upgrades`（出装/加点原始数据），但 `heroStats` 缓存里没有。再确认 OpenDota 是否有现成的英雄出装聚合端点，避免自己聚合海量比赛：\n...\n**assistant**: 关键事实清楚了。我先回答你的问题，再说方案。\n\n## 现在的推荐逻辑有没有按英雄区分？\n\n**部分按英雄，但内容不是来自 OpenDota。** 核实结果：\n\n- `opendota_cache.py:445` 用 `hero_id` 选模板：只有 5 个英雄有专属模板（`BUILDS`），其余按主属性套通用模板。\n- 加点/出装/分路全是 `BUILDS`/`GENERIC_BUILDS` 里**写死**的（`:93-163`）。\n- 从 OpenDota 拉的 127 英雄数据（`hero_stats.json` 的 `turbo_picks`/`1_pick`~`8_pick` 等）只被 `recommend()` 用来算 `mode`/`winrate`/`source`（`:452-466`），**完全不影响推荐什么装备和技能**。\n\n所以你看到的\"推荐\"，对不同英雄只有模板差异，没有真正用 OpenDota 的实战数据来选出装加点。\n\n## 好消息：OpenDota 有现成数据可用\n\n我实测了两个端点，都能免 key 拿到（走 web_fetch 通道，脚本直连被限流 403，但程序里用 refresh 通道可解决）：\n\n1. **`heroes/{id}/itemPopularity`** — 直接返回该英雄的分阶段热门出装（start/early/mid/late game items，含购买次数）。这就是\"按英雄从 OpenDota 拉的出装数据\"，无需自己聚合比赛。\n2. **`matches/{match_id}`** — 含 `purchase_log` + `ability_upgrades`，可聚合出加点顺序，但要拉大量比赛、开销大。\n\n另外 `heroStats` 里的 `1_pick`~`8_pick`/`1_win`~`8_win` 能反映各分路（1=优势路核心、2=中路…）的实战热度，可用来定分路。\n\n## 需要你先定的两点\n\n这是 UI 改动（要加英雄选择控件）+ 数据链路改动，动手前要出计划审批。有两个决策只能你定：\n**assistant**: 三项决策已定：出装+分路用 OpenDota、加点用实战聚合、替换\"选人阵容\"Mock、构建/手动更新入库（运行时零联网）。先收集实施事实再出计划。\n**assistant**: 事实够了。方案设计要点已清晰，现在写计划送审：\n\n- 数据层：`opendota_db.py` 新增 3 表（hero_items/skill_order/hero_lane），由 refresh 时拉取写入\n- 拉取层：`opendota_cache.py` 新增 `refresh_hero_builds()`，用 itemPopularity + 少量比赛详情聚合加点 + heroStats 分路热度；`recommend()` 优先读新表\n- UI：把\"选人阵容\"按钮换成英雄下拉 + 选人触发，展示该英雄的 OpenDota 推荐\n\n先探一下加点聚合的可行性（用几个比赛详情统计 ability_upgrades 的 skill 顺序），避免计划里写不确定的实现："
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/dota2helper技术/数据缓存与推荐机制.md",
+                "memory_type": "entities",
+                "before": "# Dota2Helper 数据缓存与推荐机制\nDota2Helper 的 OpenDota 统计缓存、SQLite 存储与推荐数据来源关系（2026-12-03 核查结论）。\n\n## 数据更新功能\n- refresh_cache()（opendota_cache.py:269）从 OpenDota 拉 127 英雄的 Turbo/普通模式 pick/win 数据写入 SQLite。\n- recommend()（opendota_cache.py:441-466）只用它产出 3 个字段：mode（turbo/normal）、winrate（胜率）、source（数据源标记，如 opendota_turbo）。\n- 实际推荐内容（分路/加点/出装）全部来自内置 BUILDS 模板、写死，不随 OpenDota 数据变化；故数据更新功能有限有用——只影响显示信息，不影响推荐什么。\n\n## 数据存放\n- OpenDota 英雄统计：进了 SQLite，在 dist/data/opendota.db（非仓库根目录，repo 根 data/opendota.db 不存在，运行时 DB 在 dist/data/），127 行，last_updated=2026-12-03 15:07:19，row_count=127，字段含 localized_name、turbo_picks。\n- 中文名词表：没进 SQLite，在 dota_names_zh.py（127 英雄 + 3583 词条），是打包进 exe 的静态 Python 模块，不需联网更新。\n- 两类数据分开放置是有意的：统计数据可刷新，中文名是代码常量。",
+                "after": "# Dota2Helper 数据缓存与推荐机制\nDota2Helper 的 OpenDota 统计缓存、SQLite 存储与推荐数据来源关系（2026-12-03 核查结论）。\n\n## 数据更新功能\n- refresh_cache()（opendota_cache.py:269）从 OpenDota 拉 127 英雄的 Turbo/普通模式 pick/win 数据写入 SQLite。\n- recommend()（opendota_cache.py:441-466）只用它产出 3 个字段：mode（turbo/normal）、winrate（胜率）、source（数据源标记，如 opendota_turbo）。\n- 实际推荐内容（分路/加点/出装）全部来自内置 BUILDS/GENERIC_BUILDS 模板（:93-163）、写死：opendota_cache.py:445 用 hero_id 选模板，仅 5 个英雄有专属模板，其余按主属性套通用模板；不随 OpenDota 数据变化，故数据更新只影响显示信息，不影响推荐什么。\n\n## 数据存放\n- OpenDota 英雄统计：进了 SQLite，在 dist/data/opendota.db（非仓库根目录，repo 根 data/opendota.db 不存在，运行时 DB 在 dist/data/），127 行，last_updated=2026-12-03 15:07:19，row_count=127，字段含 localized_name、turbo_picks。\n- 中文名词表：原为 dota_names_zh.py 静态模块（127 英雄 + 3583 词条），2026-12-03 hop6 已迁入 SQLite 的 name_map 表并删除该模块，由 names_db.py 载入内存、to_zh 走缓存降级恒等；不需联网更新。\n- 两类数据用途不同：统计数据可刷新（refresh_cache 从 OpenDota 拉取）；中文名在 hop6 后也已入库（name_map 表，构建时 seed 3710 行）。\n\n## OpenDota 可用数据源（2026-12-03 实测）\n- 本地 hero_stats.json/heroStats 缓存仅含 127 英雄的 pick/win/分路字段（1_pick~8_pick、1_win~8_win 等），无出装和加点数据；1~8 对应分路热度可用于定分路。\n- heroes/{id}/itemPopularity 端点免 key 返回该英雄分阶段热门出装（start/early/mid/late game items，含购买次数），无需自行聚合比赛。\n- matches/{match_id} 详情含 purchase_log + ability_upgrades 原始数据，可聚合加点顺序，但需大量比赛、开销大。\n- OpenDota 脚本直连被限流（403）；web_fetch 通道可取到数据，程序可用 refresh 通道解决。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

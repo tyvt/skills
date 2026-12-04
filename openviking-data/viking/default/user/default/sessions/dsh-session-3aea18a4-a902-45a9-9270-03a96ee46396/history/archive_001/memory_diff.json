@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-3aea18a4-a902-45a9-9270-03a96ee46396/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T01:36:51.740632+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/红利指数买入判断条件代码现状.md",
+                "memory_type": "entities",
+                "after": "# 红利指数买入判断条件（代码现状）\n红利指数买入判断采用「一票否决、全部满足」型，核心逻辑在 is_buy_signal()（dividend_data.py:223），阈值按指数通过 get_dividend_signal_config(index_code) 读取。\n\n## 六个核心条件（一）：利差与估值\n- 股息率-国债利差绝对值：spread > buy_spread_min，默认 2.8%（config/dividend.py:25）\n- 利差历史分位偏高：spread_percentile >= buy_spread_percentile_min，默认 38（config/dividend.py:28）\n- PE 十年分位偏低：pe_percentile <= buy_pe_percentile_max，默认 72（config/dividend.py:31）\n\n## 六个核心条件（二）：位置与可持续性\n- 距低点涨幅不过高：pct_above_low <= buy_max_above_low_pct，默认 5%、90 日窗口（config/dividend.py:49）\n- 距高点回撤够深：pct_below_high >= buy_min_drawdown_from_high_pct，默认 12%、252 日窗口（config/dividend.py:58）\n- 股息可持续性（dividend_data.py:298）：PE ≥ 5.0 排除盈利恶化假低 PE；股息率飙升倍数 ≤ 1.50× 排除暴跌推高股息率的价值陷阱\n\n## 关键豁免机制\n- 近1年区间低位（near_low）：放宽利差绝对门槛（−1.2pct）、利差分位门槛、PE 分位上限与距低点涨幅；极端低位（≤5%）可直接豁免绝对利差硬门槛（dividend_data.py:248-261）\n- 回撤豁免：近1年低位时豁免「距高点回撤 ≥12%」（price_position.py:194）\n- 股息率飙升豁免：近1年极低位（≤10%）时豁免 1.5× 检查，但保留 PE 下限（config/dividend.py:84）\n- 中高位收紧：区间位置 >35% 时距低点涨幅上限收紧到 2%，防反弹途中追高（price_position.py:207）\n\n## 配置与适用范围\n- 按指数单独配阈值：各指数用 BUY_SPREAD_MIN / BUY_SPREAD_PERCENTILE_MIN / BUY_PE_PERCENTILE_MAX 等后缀覆盖（config/dividend.py:88）；H30269、930955、931446 历史阈值各不相同\n- 只有买点、没有卖点：红利指数仅配买入阈值，卖出不走这套（config/dividend.py:22）\n- 历史记忆中的 3.4%→3.0% 等为旧阈值，当前代码默认已是 2.8%，以当前代码为准"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/红利买入阈值放宽全窗口回测要求.md",
+                "memory_type": "entities",
+                "before": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T01:44:58+08:00\r\nverdict_note: fund/ 仓 backtest_buy_signals.py/drop_to_buy.py/config.py 实存；2015 全窗口回测、930955/H30269 指数代码在仓内 docs/.plan 命中，方法论记忆有据。\r\n---\r\n# 红利买入阈值放宽全窗口回测要求\r\n红利买入阈值放宽须用 2015 至今全窗口回测，兼顾买入次数与长期收益。\r\n\r\n## 配置示例\r\n- 全局利差门槛 3.4%→3.0%\r\n- 930955 PE 分位上限 65%→68%\r\n- H30269 利差分位 56%→42%、PE 60%→72%\r\n- 结果：930955 买入 +6、收益 +1.0pp；H30269 买入 +56、+6.7pp\r\n- 再放宽会在 PE 极高、利差不足时损害长期收益\r\n\r\n## 策略增强方向\r\n- 优化动作文档中的「股息支付率≥80% 且利率分位>70% 减至目标权重 50%」\r\n- PEG 分母用 min(近5年增速,近1年增速) 属策略增强方向，改阈值后同样要全窗口回测\r\n- 用户表要求红利防价值陷阱与 PEG 保守分母\r\n\r\n## 验证与归属\r\n- 验证证据：会话结论写明 2015 至今回测数字\r\n- 涉及文件：config.py、drop_to_buy.py、README.md、backtest_buy_signals.py\r\n- 所属项目：投资推送；来源会话ID：9710a7b2-e6a8-4439-8e59-1b6bca84d1dc, 4cf2331f-e187-4795-852d-e81ba087c405",
+                "after": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T01:44:58+08:00\r\nverdict_note: fund/ 仓 backtest_buy_signals.py/drop_to_buy.py/config.py 实存；2015 全窗口回测、930955/H30269 指数代码在仓内 docs/.plan 命中，方法论记忆有据。\r\n---\r\n# 红利买入阈值放宽全窗口回测要求\r\n红利买入阈值放宽须用 2015 至今全窗口回测，兼顾买入次数与长期收益。\r\n\r\n## 配置示例\r\n- 全局利差门槛 3.4%→3.0%（历史回测配置；当前代码默认利差门槛已是 2.8%，以「红利指数买入判断条件代码现状」为准）\r\n- 930955 PE 分位上限 65%→68%\r\n- H30269 利差分位 56%→42%、PE 60%→72%\r\n- 结果：930955 买入 +6、收益 +1.0pp；H30269 买入 +56、+6.7pp\r\n- 再放宽会在 PE 极高、利差不足时损害长期收益\r\n\r\n## 策略增强方向\r\n- 优化动作文档中的「股息支付率≥80% 且利率分位>70% 减至目标权重 50%」\r\n- PEG 分母用 min(近5年增速,近1年增速) 属策略增强方向，改阈值后同样要全窗口回测\r\n- 用户表要求红利防价值陷阱与 PEG 保守分母\r\n\r\n## 验证与归属\r\n- 验证证据：会话结论写明 2015 至今回测数字\r\n- 涉及文件：config.py、drop_to_buy.py、README.md、backtest_buy_signals.py\r\n- 所属项目：投资推送；来源会话ID：9710a7b2-e6a8-4439-8e59-1b6bca84d1dc, 4cf2331f-e187-4795-852d-e81ba087c405"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

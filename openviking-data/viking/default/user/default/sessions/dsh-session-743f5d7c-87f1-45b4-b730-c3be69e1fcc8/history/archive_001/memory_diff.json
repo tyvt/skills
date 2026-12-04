@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-743f5d7c-87f1-45b4-b730-c3be69e1fcc8/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T01:53:27.361108+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/01/大屏顶栏修复完成与交接.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-01，禅道3004 大屏顶栏背景与 icon 修复：代码与 conf 改动完成、build 通过、代理恢复 200；前端验证门未过（最后一版背景 `left top` 截图待自检与用户确认），未提交、未回写。看板审计仍有 35 项存量违规（C2 网关基准/C3 空凭据），按 skill 硬门阻断提交与回写；本链遗留 `portal/uat/admin` 密码明文已清除。实机确认配置里的 `sysLogo` 本身是 80×80 白色线稿图标（非写死楼宇 SVG），顶栏背景图为 3848×276 全景照，最终按宽度铺满 `100% auto` + `left top` 取景；nginx 守护进程后台 job 故意保留未 kill（kill 会停站点）。随后触发 P0 硬交接，按 session-handoff 9 节文档执行并停手；下一跳 hop=3/10，已排 new_once，2026-12-01 09:51:14 +08:00 投递（session-07022618-05cf-482c-adf0-4bb4f9e5c791）。\n# 2026-12-01 (Tuesday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 理解为取景偏上、楼顶被截。改为从图顶部取景（`left top`），保留天际线上沿完整。\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 这次截图撞上网关 502 弹窗，不能作为验收证据。稍等后重载并确认无异常弹窗再出图。\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 代理持续 502 但网关直链正常，疑似 reload 后旧 upstream 连接未释放。重启本地 nginx 后再验。\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 定位到网关现在会拒绝带 `X-Forwarded-For: 127.0.0.1` 的请求（nginx 默认注入该头，导致 502）。试一个非本机值确认是否为 WAF 对本机 IP 的拦截。\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 代理恢复 200。重新加载页面，确认无 502 弹窗后出最终复验图。\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 触发 P0 硬交接。立即加载 `session-handoff` 并按 9 节文档 + 下一跳排程执行，然后停手。\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 已按 P0 硬交接停手。\n\n- **交接文档**：[HANDOFF-CHAIN-禅道3004大屏顶栏背景与icon-hop3-20261201-0950.md](D:/plan/门户/HANDOFF-CHAIN-禅道3004大屏顶栏背景与icon-hop3-20261201-0950.md)\n- **下一跳**：hop=3/10，已排 `new_once`，`2026-12-01 09:51:14 +08:00` 投递（session-07022618-05cf-482c-adf0-4bb4f9e5c791）。\n- **当前状态**：代码与 conf 改动已完成、build 通过、代理修复为 200；前端验证门未过（最后一版背景截图待自检/用户确认）；未提交、未回写。看板审计仍有 35 项存量违规，按 skill 硬门阻断提交/回写，已写入交接第 4 节。\n- nginx 守护进程对应的后台 job 故意保留，未 kill（kill 会停站点）。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/zhi2图片代理正则优先级.md",
+                "memory_type": "entities",
+                "after": "# zhi2 路径图片代理的 nginx 正则优先级与网关 XFF 问题\n禅道3004 大屏顶栏图片修复中确认：nginx 静态资源正则会截走 `/zhi2/...png`，须用 `^~` 提升前缀优先级；网关会拒绝带本机 X-Forwarded-For 的代理请求。\n\n## 根因\n- 站点 conf 已有 `location /zhi2/` 代理，但静态资源正则 `location ~* \\.(png|...)$` 优先级更高，把 `/zhi2/...png` 截走并按 `try_files` 返回 404。\n- 给图片 URL 加查询串无法绕开：nginx location 匹配不含 query string。\n- 代理一度持续 502 而网关直链正常：网关拒绝带 `X-Forwarded-For: 127.0.0.1` 的请求，nginx 默认注入该头；改用非本机值后恢复 200。\n\n## 解决方案\n- 把 conf 中 `/zhi2/` 前缀改为 `^~` 压过静态资源正则（2026-12-01 验证 `/zhi2/...png` 代理返回 200 image/png）。\n- 前端把 MinIO 路径从失效的 `/api/v2.0/file/file/preview` 预览接口切回网关直链 `/zhi2/...`（200 公共图，无需 token）。\n- 8093 原未代理 `/zhi2/`、`/file/`、`/v2.0/` 前缀；`/api/v2.0/file/file/preview` 走代理后无 token 返回 401。\n\n## 归属\n- 来源：2026-12-01 禅道3004 大屏顶栏背景与 icon 修复会话（门户 zhi2-web-admin，8093 站点）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

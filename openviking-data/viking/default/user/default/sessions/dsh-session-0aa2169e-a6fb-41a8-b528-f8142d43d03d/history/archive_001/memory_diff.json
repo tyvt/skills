@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0aa2169e-a6fb-41a8-b528-f8142d43d03d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T09:51:24.915101+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7171.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷 7171\n苏住房 G 端 zhi2-web-admin「停车泊位租赁管理」页「下载模板」弹窗的「选择车位号」占位文案被截断，2026-12-02 hop1 完成根因定位、修复与实机验证，代码尚未提交推送，禅道未回写。\n\n## 缺陷与根因\n- 禅道链接 `http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7171`；codeerror 类型、浏览器可复现，禅道截图 `25366.png`，无评论；chain_id=bug7171-input-placeholder。\n- 组件 `zhi2-web-admin/src/views/benefit/parkingSpaceContractFiling/components/DownloadTemplateDialog.vue`；`spacePlaceholder` 返回「请先选择物业管理区域」（11 字）在窄输入框被截断，另一变体「不选则导出该区域全部 N 个已备案车位」更长。\n- 弹窗 `zs-size=\"common\"`（约 900px），两 `el-col :span=\"12\"` + `gutter=40`，实测表单体约 650px、每列约 217px；`.el-form-item` 约 177px（列内 20px 左右 padding），全局 `.el-form .el-input{width:100%}` 未生效，输入框停在约 175px。\n\n## 修复与验证\n- 最终修复：scoped 样式 `.template-dialog__form ::v-deep .el-input{min-width:230px}`；曾误用嵌套 `::v-deep`、仅 `width:100%`、SCSS `//` 注释导致构建失败，均已纠正；`min-width:230px` 实测两输入框 230px、scrollWidth==clientWidth、占位文案含「域」字完整显示。\n- eslint 0、npm test 构建 exit 0，产物含 `.template-dialog__form[data-v-…] .el-input{min-width:230px}`；公司测试环境 8167（代理公司测试网关，200）实机登录验证通过（验证码 OCR 答案 30）。\n- 验证截图 `C:/Users/Administrator/AppData/Local/Temp/zentao-7171/verify-7171-20261202-174855.png`；本地后端 127.0.0.1:8080（8165 的 nginx upstream）不可达，captcha 停在「点击刷新」，本地复现受阻；部署面板 local=8165、test=8167。\n\n## 交接与待办\n- 2026-12-02 因成本触顶（1.01M）按 P0 交接停手；hop=1/10，下一跳 `session-8b6960bb-e431-409d-a35b-e98dcf1fe3ba` 于 17:50:20 投递并确认位于会话列表顶部。\n- 9 节交接文档 `D:\\plan\\苏住房G\\HANDOFF-CHAIN-bug7171-input-placeholder-hop1-20261202-1749.md`。\n- 待下一跳：截图发会话 + 用户确认 → 提交推送 → 回写禅道 7171（附图）→ 清理临时产物；用户确认前未提交/推送/回写。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

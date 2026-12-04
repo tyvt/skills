@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-53ebfa3d-1c61-4342-88ee-4d1c705dbdca/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T05:51:10.050112+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/问题排查/suzhufang_login_400.md",
+                "memory_type": "entities",
+                "after": "# 物业手持B端登录 HTTP 400 排查\n这是针对物业手持B端使用手持端 H5 登录面板时 HTTP 400「用户名或密码错误」的排查记录，最终定位为 8180 生效 nginx 配置与部署面板 registry 不一致。\n\n## 登录页与表单\n- 真实登录页为 `src/pages/login/index.vue`，提交逻辑约 200–240 行；约 237–238 行登录错误时清空 code 并刷新验证码。\n- `validate()` 要求 `form.code` 与 `form.uuid`，uuid 由 `ImgCode` 的 `@get-code` 提供；按钮是唯一标注「立即登录」的 `uni-button`。\n- 原生 `fill` 把值放进三个 DOM input 但未触发 uni-app v-model `input` 事件，Vue data 仍为空、登录停在 `#/` 并提示用户名；此阶段判定为 v-model 事件问题而非验证码识别，随后成本触顶并写交接 hop6。\n\n## 2026-11-26 请求证据\n- 两个面板账号均返回 HTTP 400「用户名或密码错误」；netlog 只有 hop9 旧验证码 `6*6=36` 的一条 `userLogin`（code=36、HTTP 400），与输入验证码 1 不一致；点击没有新请求，密码框含密文 `NE3Cqwy3nFw3Nna6VXxScQ==`，后续排查推翻此阶段结论。\n- hop11 干净 patch XHR 并清空 netlog 后，点击「立即登录」触发新 `userLogin`，新 uuid `041e…`、验证码 `4+9=?` 答案 13；密码密文仍为 `NE3Cqwy3nFw3Nna6VXxScQ==`，后端仍 HTTP 400，证明请求按正确值发出，问题非验证码绑定或点击。\n\n## 根因与处置\n- 根因是 8180 生效 nginx 配置 `物业手持B端-local.conf` 把 `/api/v2.0` 反代到 `https://www.ylzhwy.com:8081`，而部署面板 registry 中可用 `backend_gateway` 为 `http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhishusz.com`、`login_user=601117997`；错误网关拒绝有效凭据，属 conf/registry 不一致而非代码问题。\n- 此后成本达 184k 超过 150k 且第 4 节非空，交接至 hop12，交接文档与 `schedule-0faf1e43…` 排定的新会话 `session-71da…` 于 17:01:03 触发。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/问题排查/suzhufang_redirect_chain.md",
+                "memory_type": "entities",
+                "after": "# 苏住房手持端回跳链路排查\n这是 2026-12-03 对苏住房手持端接收与门户 dev 回跳路径的排查记录。\n\n## 接收端状态\n- 2026-12-03 确认手持端接收逻辑提交 `3edd58c` 此前已推送且未改动，接收逻辑正确；门户 dev 域名 `…zhishusz.com` 已命中手持端白名单。\n- 2026-12-03 带缓存绕过检查确认手持端 test 当前 build-commit 为 `3edd58c`（不带缓存参数亦一致），已更新成功；早先 `build-commit=0de6b75` 的判断已过时。\n\n## 前端 bundle 排查\n- 2026-12-03 门户 dev 入口 bundle 从 `index-BDYgmR6_.js` 变为 `index-DXw2o-ag.js`，主 bundle 中 `returnUrl`/`searchParams`/`sso/jump` 命中均为 0，`systems/index` 命中 2 次。\n- 实际 `systems/index` 页面代码在异步 chunk `assets/pages-systems-index.DlJSrr1j.js` 中，之前只查主 bundle 导致误判。\n\n## 验证受阻\n- 2026-12-03 用户实测仍不行且看到跳转 URL 没有 `returnUrl`；已进入 P0 前端验证门，但门户 dev 与手持端 test 在 agent-browser 中均被强制升级 https 并命中 SSL VPN 登录页，浏览器侧无 VPN 会话，实机复现受阻。\n\n## 待定位\n- 2026-12-03 当前待定位：门户跳转路径为 `enter()`→`jumpToPortalApp()`→`openRedirect()`→`window.location.href`，代码含 `searchParams.set(\"returnUrl\",...)`；怀疑 `/sso/jump` 返回的 redirectUrl 结构复杂或 `new URL(url).searchParams.set` 抛异常走 catch 回退直跳，计划用 curl 获取真实 redirectUrl。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/缺陷修复/bug7219_facility_picker.md",
+                "memory_type": "entities",
+                "after": "# 禅道 7219 报修设施设备占位点击无响应\n这是禅道 7219 关于报修提交页「报修设施设备」占位文案点击无响应的缺陷修复记录。\n\n## 问题与根因\n- 2026-12-03 禅道 7219：报修提交页点「报修设施设备」占位文案无响应、箭头可点。\n- 根因 `.facility-picker` 带 `@tap=\"chooseFacility\"` 却包裹 `disabled` 的 `<input>`，H5 下 disabled input 吞 tap，而「所在房屋」用 `<span>` 可点。\n- 页面从 localStorage 读 `repair_category`、从 URL 读 `complexId`；本地后端 127.0.0.1:8080 不可用，test 8182 用远端网关且共享同一 dist。\n\n## 修复与构建\n- 计划经 plan_review 通过（84/100）、用户确认；修复落地 `submit.vue` 模板/样式，占位改为 `<span class=\"facility-placeholder\">` 并移除 `facility-input`（仅目标文件 3 处）。\n- 基线及改后 `npm run build` 均通过、无残留。\n\n## 验证情况\n- 实机验证（390x844 视口）点占位已触发 `chooseFacility`（弹「请先选择您所在的房屋」toast 证明 tap 到达父级）；因已 seed localStorage，`complexId` 分支未走、真实跳转未验证。\n- 状态：已修复并构建、部分验证通过；未提交推送、未回写禅道、未出全页截图、未经用户最终确认，待下一跳续做。\n\n## 交接\n- 达 1.00M 硬交接，hop=1/10、chain_id=`bug7219报修设施设备占位文案点击无响应`。\n- 交接文档 `D:\\plan\\物业手持B端\\HANDOFF-CHAIN-bug7219报修设施设备占位文案点击无响应-hop1-20261203-1345.md`，下一跳 `new_once` 于 2026-12-03 13:40:32 +08:00。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/openacc_scroll_fix.md",
+                "memory_type": "entities",
+                "after": "# 开户明细弹窗表格第9-10行不可达修复\n苏住房G 业主账户开户详情「新增开户明细」弹窗每页10条只能划到第8行，第9-10行不可达（禅道7209）。\n\n## 问题根因\n- 弹窗表格由 zs-table.vue 渲染，容器高度固定且 overflow:hidden 裁切，导致第9-10行无法滚动到达。\n- 调用方 ScopeSelectDialog.vue 在受限视口中打开弹窗，表格高度未随可用高度自适应。\n\n## 修复要点\n- zs-table.vue:44 新增 containerHeight prop，容器高度按可用高度自适应并改为可滚动（overflow:auto）。\n- zs-table.vue:181 改为高度优先返回，传入 containerHeight 时优先采用。\n- 修复后弹窗10行全部可见可达，每页10条分页正常。\n\n## 涉及文件\n- zhi2-web-admin/src/components/zs-table.vue（改动 +6 行）。\n- ScopeSelectDialog.vue（调用方）。\n\n## 验证与归属\n- 禅道7209；所属项目：苏住房G。\n- 实机验证：本地部署前端代理到姑苏 test 网关 maintain.gusu.suzhou.test.zhi.com，草稿账户 YZKH20261203000004（绿城玫瑰园，与禅道截图同小区）编辑态打开弹窗，10行全可见，用户确认通过。\n- 截图证据：bug7209-verify-full-20261203-1350.png。\n- 子模块提交 HEAD 86b82df2a，构建 version.json.gitHash 核对一致。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

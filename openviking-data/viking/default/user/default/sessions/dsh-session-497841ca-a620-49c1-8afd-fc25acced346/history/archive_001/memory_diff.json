@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-497841ca-a620-49c1-8afd-fc25acced346/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T02:14:51.022687+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7120.md",
+                "memory_type": "entities",
+                "after": "# 禅道 Bug 7120\n禅道缺陷 7120「退出登录后未返回门户登录平台」：2026-11-30 曾修复回写，2026-12-01 09:53:28 被 tiany 无原因重新激活，用户确认仍复现，需真修。\n\n## 基本信息\n- 链接 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7120；部署项目 key「物业手持B端」，环境仅 local:8180 与 test:8182。\n- 期望结果（图 25074）：退出后回到门户登录页 `unlimited.b.h5.admin...dev.zhishusz.com/#/`；实际（图 25073）：落在手持端自身登录页。\n- 复现链路：门户 `fangdichan...dev` 通过 `window.open` 打开手持端 `shimin...test`（跨域），门户 `gotoApp` 只加 ticket/appId/timestamp/nonce，不传回跳地址。\n\n## 状态与历史\n- 2026-11-30 17:33 修复回写：status=resolved、resolution=fixed、双分支验证图已上传、commit `ea6c0be` 已推送，在本仓 `main-suzhufang` history 内。\n- 2026-12-01 09:53:28（本会话开始前 24 秒）被 tiany 重新激活为 active，清空 fixed 结论、toTask=3013 归零，无激活原因、无新步骤或截图。\n- 2026-12-01 用户确认「没有返回到门户登录平台」，要求真修而非误关单。\n\n## 根因排查\n- 上次修复靠 `savePortalReturnUrl()` 从 `document.referrer` 保存 `${from.origin}${from.pathname}`，退出时 `redirectAfterLogout()` 读独立 storage key 回跳。\n- 上次「验证」为同 origin 合成页 + 手动注入 key，从未测真实跨域；dist 2026-12-01 09:58 重建且含修复逻辑（`security.afc92401.js` 内 `portal/token`、`portal-return-url`），但仍失效。\n- 禅道步骤锚点用 `rel=\"noreferrer noopener\"`；实测简单跨域 `window.open` 下 `document.referrer` 非空（`http://localhost:8090/`），故 referrer 非空不足以解释失败。\n- token 接口响应体无回跳地址字段；`src/api/index.js:115` 全局换票未在登录页前消费 ticket；无其它清 storage 代码。\n\n## 交接与待办\n- 成本触顶 1.00M 触发 P0 硬交接；文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7120退出登录返回门户-hop1-20261201-1012.md`（9 节）。\n- 下一跳 schedule `a609072d`（new_once，2026-12-01 10:13:13，chain_id=禅道7120退出登录返回门户，hop1/10），新会话 `session-26020fae`。\n- 待办：真实 ticket 链路根因定位 → plan_review + 用户确认 → 代码修复 + build → agent-browser 两分支验证 + 截图 + 用户确认 → 提交推送 + 禅道 resolved/fixed 附图回写 + 产物清零。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/project/zhi2_shimin_suzhufang.md",
+                "memory_type": "entities",
+                "before": "# zhi2-mobile-shimin-h5-b-unlimited\n\nuni-app Vue3 H5 submodule repository on branch `main-suzhufang`, serving the Suzhufang (苏住房) H5 jump domain; GitLab project path `zhi-wuxi-huishan-product-fe/zhi2-mobile-shimin-h5-b-unlimited`.\n\n## Configuration\n- `src/env/mp.js:6` defines `H5_BASE`; `src/pages/workbench/index.vue:221` composes it as `${H5_BASE}/#${route}`, so the stored value must have no trailing slash.\n- Current `H5_BASE` (confirmed 2026-11-30): `http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhishusz.com` without a trailing slash.\n- The previous stored value used the `...test.zhi.com` domain; the 2026-11-30 change replaced it.\n\n## Git Workflow\n- A plan/todo and a baseline `npm run build` (exit 0) are required before landing changes; post-change build also exit 0.\n- Global Git credential helper `manager` is not resolvable in this shell; use `wincred` with `git-credential-wincred.exe` explicitly.\n- Commit `0bc7609` (H5_BASE change) was rebased onto newer `origin/main-suzhufang` (remote had 5 new commits) and pushed as `5ad195d..0bc7609`.\n- Pre-existing untracked `bun.lock` was left out of the commit.",
+                "after": "# zhi2-mobile-shimin-h5-b-unlimited\n\nuni-app Vue3 H5 submodule repository on branch `main-suzhufang`, serving the Suzhufang (苏住房) H5 jump domain; GitLab project path `zhi-wuxi-huishan-product-fe/zhi2-mobile-shimin-h5-b-unlimited`.\n\n## Configuration\n- `src/env/mp.js:6` defines `H5_BASE`; `src/pages/workbench/index.vue:221` composes it as `${H5_BASE}/#${route}`, so the stored value must have no trailing slash.\n- Current `H5_BASE` (confirmed 2026-11-30): `http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhishusz.com` without a trailing slash.\n- The previous stored value used the `...test.zhi.com` domain; the 2026-11-30 change replaced it.\n\n## Git Workflow\n- A plan/todo and a baseline `npm run build` (exit 0) are required before landing changes; post-change build also exit 0.\n- Global Git credential helper `manager` is not resolvable in this shell; use `wincred` with `git-credential-wincred.exe` explicitly.\n- Commit `0bc7609` (H5_BASE change) was rebased onto newer `origin/main-suzhufang` (remote had 5 new commits) and pushed as `5ad195d..0bc7609`.\n- Pre-existing untracked `bun.lock` was left out of the commit.\n\n## 禅道 7120 与部署环境\n- 部署面板项目 key 为「物业手持B端」，环境仅 `local:8180` 与 `test:8182`。\n- 禅道 7120（退出登录未返回门户登录平台）2026-11-30 曾修复、2026-12-01 被 tiany 重新激活待真修，详见 zentao_bug_7120。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

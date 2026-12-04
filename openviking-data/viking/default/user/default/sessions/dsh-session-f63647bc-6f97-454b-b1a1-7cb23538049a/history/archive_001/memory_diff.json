@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-f63647bc-6f97-454b-b1a1-7cb23538049a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T07:22:26.977359+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/tech_doc/zt1552_watermark_handoff.md",
+                "memory_type": "entities",
+                "after": "# ZT1552 Inspection Watermark Handoff\nHandoff chain for ZenTao story 1552 adding forced camera and time/address watermark to photos in the property handheld client, continued on 2026-12-02.\n\n## Chain Setup\n- chain_id `禅道1552巡检维保年检水印`, hop=2/10 (maxHops 10); goal: handheld repair/issue work orders and inspection/maintenance/annual-check records must force camera and add time/detailed-address watermark, showing \"定位失败\" on GPS failure but always generating time; owner side already done.\n- Already completed (do not rerun): story fact check, approved and manually confirmed plan, code change limited to one `camera-watermark` line at `add.vue:146`, baseline `npm run build` EXIT=0.\n- Must pass the frontend real-device verification gate before submit/push and ZenTao 1552 writeback with screenshots.\n- Section 4 todos: real-device verification, timestamped `$env:TEMP` screenshot evidence plus user confirmation, submit/push plus ZenTao writeback, artifact cleanup.\n\n## Verification Findings\n- Local frontend 8180 responds 200, but local gateway 8080 returns a JSON 404 for `/code`; captcha is `api.get('/code')` with base `/api/v2.0` from `VITE_APP_API_BASE_URL`.\n- Test env site 8182 proxies to the remote test gateway where `/api/v2.0/code` returns 200 with a base64 JPEG captcha (160px); same dist build, so verification switched to 8182 despite the handoff's 8180 assumption.\n- Login on 8182 succeeded after solving an arithmetic captcha; `form.uuid` comes from `ImgCode` `@get-code`, and a uuid-rotation race first produced \"验证码错误\" before a tight read-fill-submit loop worked.\n- Facility record add route is `#/pages_facility/record/add`, onLoad `options.type` = inspect/maintain/annualCheck; `type=annualCheck` rendered \"添加年检记录\".\n\n## Blocker and Handoff\n- Procedure API returns `403 没有访问权限` for all procedure types (annualCheck=3, inspect=2, maintain=1) on the test account, blocking the normal UI path to the step image uploader; the step form is gated by `showStepFormPopup` and `v-if=\"selectedProcedure\"`.\n- Plan: mock the procedure API through a network route to reach the UI and verify the `camera-watermark` prop on the step uploader.\n- Cost exceeded 155k (threshold 150k); hop=3 handoff document was written and scheduled for 15:21:07 with a new_once session reserved at the top of active tasks."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a371dfbc-aed6-430b-8fef-7bfd75c4fa3d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T07:36:24.925240+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/tech_doc/task3014_visitlog_handoff_hop19.md",
+                "memory_type": "entities",
+                "after": "# HANDOFF-CHAIN-task3014-visitlog-hop19-20261202-1532\n记录 `task3014-visitlog` 链本跳执行与交接状态，写于 2026-12-02，第 4 节非空按第 9 节交接 hop19。\n\n## 位置与链路\n- 路径：`D:/plan/苏住房防汛C端/HANDOFF-CHAIN-task3014-visitlog-hop19-20261202-1532.md`。\n- chain_id=`task3014-visitlog`，无 maxHops；终止仅看第 4 节是否清空；文档与上下文冲突以文档为准。\n- 本跳无 edit/build/验证/ask，成本触顶（27k>10k「极高」），在步骤边界按第 9 节第 2 条交接 hop19。\n- 下一跳 hop19：schedule `schedule-d68b6c48-4d4b-401b-bb91-ef0fce20c6ed`，target=new_once，DTSTART=2026-12-02 15:33:32 +08:00（现算 +15s，≤30s）。\n\n## 目标与待办\n- 目标（第 2 节，禅道 #3014 / story 1558）：服务注册到网关 + 本地部署代理到网关地址；agent-browser 纯前端验证（禁直接调接口绕过）。\n- C 端仅埋点不加文案，G 端展示 UV 2（同一 bizId）；测库无 `T_VISIT_LOG` 则 visitLog 走 dev 网关，认证服务保持 yulin。\n- 第 4 节待办非空：① 修后端 500（`zhi-project-id` 头契约不匹配，fix a/b/c）；② `BANK_AUTH_ENABLED` 缺列评估；③ 登录成功后 UV 1→2 截图；④ 前端验证门 + 提交推送 + 禅道回写；⑤ 低优遗留；⑥ 清产物。\n- 文档 vs 上下文无冲突实时事实（本跳未改文件），以文档为准。\n\n## 阻塞与本跳结论\n- 结构性阻塞未解：后端源码 edit 受 P0 硬门（Markdown 计划 + 人工确认）；fix a 含「受控重启 9211」「yulin-vs-dev」两处用户裁决项，无人值守无法取得确认，故本跳不改码。\n- 本跳未执行前端验证门截图、提交推送、禅道回写、产物清理。\n- 待定项：需真人在场裁决「受控重启 9211」与「切 dev 网关与否」后，方可进行 fix a 改码。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/tech_doc/task3014_visitlog_handoff_hop16.md",
+                "memory_type": "entities",
+                "before": "# HANDOFF-CHAIN-task3014-visitlog-hop16-20261202-1522\n记录 `task3014-visitlog` 链 hop15 执行与交接 hop16 的状态，写于 2026-12-02。\n\n## 位置与链路\n- 路径：`D:/plan/苏住房防汛C端/HANDOFF-CHAIN-task3014-visitlog-hop16-20261202-1522.md`。\n- chain_id=`task3014-visitlog`，hop=15，无 maxHops；终止仅看第 4 节是否清空、不看跳数；文档与上下文冲突以文档为准。\n- 复用会话确认卡点仍在（15:20:47 日志，四端口全 LISTENING），成本触顶后交接 hop16。\n- hop16 已排程 15:26:00（session `514c8685…`），prompt 仅含文档路径、第 9 节与 chain 元信息，无 maxHops。\n\n## 目标与未完成项\n- 原始目标（禅道 #3014 / story 1558）：服务注册测试网关、本地代理指向测试网关；agent-browser 纯前端验证禁直接调接口绕过；测库无 `T_VISIT_LOG`、dev 库有，故 visitLog 走 dev 网关、认证服务保持 yulin；G 端详情 UV 1→2，C 端仅埋点不展示。\n- 第 4 节待办按优先级：① G 登录成功（卡点：后端查用户 500）；② 登录后 agent-browser 纯前端验 UV 1→2 截图；③ 验证门产物（截图→自检→present+内嵌→用户确认）；④ 三分支提交 + 禅道 #3014 回写附图；⑤ hop1 遗留低优（8150 smoke、ProcessDetail visitLog）；⑥ 产物清理（截图待确认 + 回写后再删）。\n- 第 3 节已完成勿重跑：验证码链路已通、`userLogin` status 200、认证服务 9211 注册 yulin 生效、会话可达、网关 visitLog 200、404 已解除。\n- 第 9 步要求：聚焦后端 500、复用会话、先确认卡点仍在、根因看 `$TEMP/cf-9211.log`、决定补列/补请求头/切 dev 网关，禁直接调接口绕过；触顶则交接 hop16。\n\n## 500 根因与阻塞\n- 根因精确锁定为契约不匹配：Feign `RemoteUserService.java:394-396` 只发 `@RequestHeader(SecurityConstants.FROM_SOURCE)`（`from-source`），控制器 `SysUserController.java:290` 强制要求 `@RequestHeader(\"zhi-project-id\")`（无默认值）；`:313` 同头已有 `defaultValue=INNER` 的既有模式。\n- `BANK_AUTH_ENABLED` 缺列（测库/达梦）可能是修完 header 后的第二层阻断。\n- 未改码：修复需后端源码改动 + 重建 jar + 受控重启 9211，与原 handoff「勿重启 9211/jar 保留至验证完成」冲突，且 P0 要求计划审核 + 人工确认，无人值守链不可自行裁决，故如实交接。\n\n## 状态与下一步\n- 本跳未执行前端验证门截图、提交推送、禅道回写、产物清理，均依赖登录成功。\n- hop16 接续：聚焦后端 500，复用会话，确认卡点仍在，据 `$TEMP/cf-9211.log` 决定补列/补请求头/切 dev 网关，禁直接调接口绕过；触顶则再交接。",
+                "after": "# HANDOFF-CHAIN-task3014-visitlog-hop16-20261202-1522\n记录 `task3014-visitlog` 链 hop15 执行与交接 hop16 的状态，写于 2026-12-02。\n\n## 位置与链路\n- 路径：`D:/plan/苏住房防汛C端/HANDOFF-CHAIN-task3014-visitlog-hop16-20261202-1522.md`。\n- chain_id=`task3014-visitlog`，hop=15，无 maxHops；终止仅看第 4 节是否清空、不看跳数；文档与上下文冲突以文档为准。\n- 复用会话确认卡点仍在（15:20:47 日志，四端口全 LISTENING），成本触顶后交接 hop16。\n- hop16 已排程 15:26:00（session `514c8685…`），prompt 仅含文档路径、第 9 节与 chain 元信息。\n\n## 目标与未完成项\n- 原始目标（禅道 #3014 / story 1558）：服务注册测试网关、本地代理指向测试网关；agent-browser 纯前端验证禁直接调接口绕过；测库无 `T_VISIT_LOG`、dev 库有，故 visitLog 走 dev 网关、认证服务保持 yulin；G 端详情 UV 1→2，C 端仅埋点不展示。\n- 第 4 节待办按优先级：① G 登录成功（卡点：后端查用户 500）；② 登录后 agent-browser 纯前端验 UV 1→2 截图；③ 验证门产物（截图→自检→present+内嵌→用户确认）；④ 三分支提交 + 禅道 #3014 回写附图；⑤ hop1 遗留低优（8150 smoke、ProcessDetail visitLog）；⑥ 产物清理（截图待确认 + 回写后再删）。\n- 第 3 节已完成勿重跑：验证码链路已通、`userLogin` status 200、认证服务 9211 注册 yulin 生效、会话可达、网关 visitLog 200、404 已解除。\n- 第 9 步要求：聚焦后端 500、复用会话、先确认卡点仍在、根因看 `$TEMP/cf-9211.log`、决定补列/补请求头/切 dev 网关，禁直接调接口绕过；触顶则交接 hop16。\n\n## 500 根因与阻塞\n- 根因精确锁定为契约不匹配：Feign `RemoteUserService.java:394-396` 只发 `@RequestHeader(SecurityConstants.FROM_SOURCE)`（`from-source`），控制器 `SysUserController.java:290` 强制要求 `@RequestHeader(\"zhi-project-id\")`（无默认值）；`:313` 同头已有 `defaultValue=INNER` 的既有模式。\n- `BANK_AUTH_ENABLED` 缺列（测库/达梦）可能是修完 header 后的第二层阻断。\n- 未改码：修复需后端源码改动 + 重建 jar + 受控重启 9211，与原 handoff「勿重启 9211/jar 保留至验证完成」冲突，且 P0 要求计划审核 + 人工确认，无人值守链不可自行裁决，故如实交接。\n\n## 状态与下一步\n- 本跳未执行前端验证门截图、提交推送、禅道回写、产物清理，均依赖登录成功。\n- hop16 接续按第 9 步要求推进，触顶则再交接。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

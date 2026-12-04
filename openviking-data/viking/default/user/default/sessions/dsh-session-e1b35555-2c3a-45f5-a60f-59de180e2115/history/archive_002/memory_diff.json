@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-e1b35555-2c3a-45f5-a60f-59de180e2115/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T06:37:06.944254+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/02/切换开发网关决策.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-02 排查 task3014-visitlog 时确认测试库无 T_VISIT_LOG（仅 6 张无 visitLog 的表）、dev 库有 T_VISIT_LOG，于是按用户规则把 visitLog 验证从测试网关改用开发环境网关，并继续查 dev 网关地址与 service-expand 项目位置。\n# 2026-12-02 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 你代理到哪个网关测试的？\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 测试库**没有 `T_VISIT_LOG`**（只有 6 张无 visitLog 表），dev 库**有 `T_VISIT_LOG`**——按你的规则改用**开发环境网关**。继续查 dev 网关地址和 service-expand 位置。\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: dev 库有 `T_VISIT_LOG`（测试库没有），改用 dev 网关。查 service-expand 项目实际路径与 dev 网关地址。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/02/任务硬交接完成.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-02 因 hop=3 已达 1.01M 触发 P0 硬交接并写好 9 节交接文档 D:/plan/苏住房防汛C端/HANDOFF-CHAIN-task3014-visitlog-hop3-20261202-1433.md，第 4 节列 8 项未完成、第 5 节含 chain_id/hop=3/maxHops=10；下一跳 schedule-6e626059（hop4/10，new_once）于 2026-12-02 14:34:37 投递；本会话停手，未提交/未回写，前端验证门未过。\n# 2026-12-02 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 你代理到哪个网关测试的？\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 触发 P0 硬交接（hop=3 已到 1.01M）。按 session-handoff 执行：写 9 节文档 + 排下一跳后停手。\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: P0 交接完成，本会话停手。\n\n**交接状态**\n- 文档：[HANDOFF-CHAIN-task3014-visitlog-hop3-20261202-1433.md](D:/plan/苏住房防汛C端/HANDOFF-CHAIN-task3014-visitlog-hop3-20261202-1433.md)（9 节，第 4 节列 8 项未完成，第 5 节带 chain_id/hop=3/maxHops=10）\n- 下一跳：`schedule-6e626059`，hop4/10，`new_once`，2026-12-02 14:34:37 投递\n- 关键取证已落文档：测库无 `T_VISIT_LOG`、dev 库有 → 按你的规则改用 dev 网关；9610 在跑；8165/8167 visitLog 均 404（service-expand 未注册到网关）\n- 你的硬约束（注册网关 + 本地代理 + agent-browser 纯前端、禁止接口绕过）已写入第 5 节，下一跳据此接续\n\n未提交/未回写（前端验证门未过）。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/h5_login_automation.md",
+                "memory_type": "entities",
+                "before": "# uni-app H5 登录自动化技术要点\n源自 zhi2-mobile-shimin-h5-b-unlimited 登录验证会话，记录 agent-browser 自动化验证 uni-app H5 登录时的事件触发、验证码提取、命令行为和 G 端取码/登录路径改写要点。\n\n## 填充与验证码\n- 原生 `fill` 填充后 DOM 三个 input 均有值，但未触发 uni-app 的 v-model `input` 事件，Vue 内部 data 仍为空，登录停留在 `#/` 并提示“请输入用户名”。\n- 验证码图为页面第 3 个 img，src 是 `data:image/jpeg;base64,...`；`find` 偶发返回 undefined，改用 `filter` 重试可稳定提取。\n- 解码需先去掉 base64 前缀污染；有效图约 2966 字节 JPEG，用视觉模型多轮确认以降低误判。\n\n## 浏览器命令行为\n- agent-browser 命令执行后浏览器持有 stdout 使进程挂起，但结果已返回；用 `timeout` 包裹命令。\n- 中途 kill job 会连带关闭浏览器进程导致下次重启，应保持浏览器在后台以便复用（无 \"launched browser\" 输出即复用成功）。\n- Windows shell 把 `|` 当管道符，含管道的 eval 会失败；写门禁禁止为纯浏览器验证落地临时脚本，改用内联命令；本次以 heredoc 经 stdin 喂入 XHR patch 规避 `|`/`||` 引号问题。\n\n## G端取码与登录路径\n- 2026-12-02 按计划接续 chain task3014-visitlog hop3：先读取交接文档第 9 节并核对目标与待办；hop=3 接续先核对 9610 与 count。\n- 2026-12-02 排查 G 端 `/api/v2.0/code` 登录链路；根因是网关认 `/v2.0/code` 不认 `/api/v2.0/code`，需改 nginx 反代并走 G 端登录验证。\n- 2026-12-02 nginx 仍返回 404 时需核对 rewrite 与取码接口；登录接口在 JSON 里仍报「服务未找到」，改走 agent-browser 原生登录并核对政策详情路由。\n- 2026-12-02 取码 JSON 结构已确认，正在修复登录脚本并重试；登录 POST 仍走 `/api/v2.0` 会得到 404，需对 `security/auth` 做与验证码相同的 `/v2.0` 改写。\n- 2026-12-02 用验证码 5（9−4）重试 G 端登录并打开政策详情。",
+                "after": "# uni-app H5 登录自动化技术要点\n源自 zhi2-mobile-shimin-h5-b-unlimited 登录验证会话，记录 agent-browser 自动化验证 uni-app H5 登录时的事件触发、验证码提取、命令行为和 G 端取码/登录路径改写要点。\n\n## 填充与验证码\n- 原生 `fill` 填充后 DOM 三个 input 均有值，但未触发 uni-app 的 v-model `input` 事件，Vue 内部 data 仍为空，登录停留在 `#/` 并提示“请输入用户名”。\n- 验证码图为页面第 3 个 img，src 是 `data:image/jpeg;base64,...`；`find` 偶发返回 undefined，改用 `filter` 重试可稳定提取。\n- 解码需先去掉 base64 前缀污染；有效图约 2966 字节 JPEG，用视觉模型多轮确认以降低误判。\n\n## 浏览器命令行为\n- agent-browser 命令执行后浏览器持有 stdout 使进程挂起，但结果已返回；用 `timeout` 包裹命令。\n- 中途 kill job 会连带关闭浏览器进程导致下次重启，应保持浏览器在后台以便复用（无 \"launched browser\" 输出即复用成功）。\n- Windows shell 把 `|` 当管道符，含管道的 eval 会失败；写门禁禁止为纯浏览器验证落地临时脚本，改用内联命令；本次以 heredoc 经 stdin 喂入 XHR patch 规避 `|`/`||` 引号问题。\n\n## G端取码与登录路径\n- 2026-12-02 按计划接续 chain task3014-visitlog hop3：先读取交接文档第 9 节并核对目标与待办；hop=3 接续先核对 9610 与 count。\n- 2026-12-02 排查 G 端 `/api/v2.0/code` 登录链路；根因是网关认 `/v2.0/code` 不认 `/api/v2.0/code`，需改 nginx 反代并走 G 端登录验证。\n- 2026-12-02 nginx 仍返回 404 时需核对 rewrite 与取码接口；登录接口在 JSON 里仍报「服务未找到」，改走 agent-browser 原生登录并核对政策详情路由。\n- 2026-12-02 取码 JSON 结构已确认，正在修复登录脚本并重试；登录 POST 仍走 `/api/v2.0` 会得到 404，需对 `security/auth` 做与验证码相同的 `/v2.0` 改写。\n- 2026-12-02 用验证码 5（9−4）重试 G 端登录并打开政策详情。\n\n## 网关与visitLog验证状态（2026-12-02）\n- 本地网关 `http://127.0.0.1:8080` 是 G 端 8165 nginx 的 `backend_gateway`，把 `/api/v2.0/` rewrite 成 `/v2.0/` 直连；验证码 `/v2.0/code` 间歇 200/404，登录 POST 一直「服务未找到」。\n- 部署面板另一条：test 环境 8167 → 真实 test 网关 `unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.test.zhi.com`，验证码 200 可用。\n- visitLog 计数 `/api/v2.0/article/visitLog/count`：仅本地 9610 有数据（uv=0/pv=1），8165/8167 均 404（service-expand 未注册到网关）；8165 改 rewrite 后从 hop2 的 200 退化为 404；local 有 visitLog 但登录不通、test 能登录但没 visitLog。\n- 测试库无 `T_VISIT_LOG`（仅 6 张无 visitLog 表），dev 库有 `T_VISIT_LOG`；按用户规则改用开发环境网关，继续查 dev 网关地址与 service-expand 位置。\n- 用户硬约束：前端验证必须注册网关 + 本地代理 + agent-browser 纯前端，禁止接口绕过；已写入交接文档第 5 节，下一跳据此接续。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

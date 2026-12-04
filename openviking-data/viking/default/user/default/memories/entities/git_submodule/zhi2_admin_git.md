@@ -27,6 +27,8 @@ zhi2-web-admin is an independent git submodule of the parent "portal" repo; chan
 - 2026-11-27 portal-banner-align on `develop/v2.6.2-portal`: goal was design-2 alignment of banner second-line text (area management / brokerage agency supervision) and the "一网通办·全程网办" corner badge in `UnifiedLogin.vue`. User confirmation `验证通过` authorized commit/push.
 - 2026-11-27 portal-banner-align results: parent and submodule were on branches (not detached); submodule commit `f44a90433...` `style(home): 按设计稿调整横幅第二行与角标位置` contained only `src/views/home/UnifiedLogin.vue:1103-1108,1152-1160,1425-1428`; `public/version.json` stayed uncommitted. Parent gitlink commit `add6738ee2403...` `chore: 更新 zhi2-web-admin 子模块指针（横幅对齐）` added only `zhi2-web-admin`; git ls-remote matched local/remote SHAs; no ZenTao link, no write-back.
 
+- 2026-12-03 bug7171：子模块分支 develop/v2.6.2-suzhufang-story1558 上的修复提交 5ecf64ea（DownloadTemplateDialog.vue 的 6 行 CSS 改动，已验证并 resolved）被干净 cherry-pick 到苏住房主分支 develop/v2.6.2-suzhufang；子模块新提交 7d90e4f95 已推送，父仓 gitlink fff518db → 7d90e4f95、父仓提交 4af9d68 已推送，远端 SHA 核对一致。禅道 7171 补充 commented 备注（id 104508，复用验证截图 25442），status 保持 resolved、resolvedBy/resolvedDate 未改；eslint 通过，未执行构建（逐字 CSS cherry-pick），临时 worktree 已清理。
+
 ## Cleanup & Recovery
 - Worktree cleanup: if there is a junction to main `node_modules`, first `cmd /c rmdir`, then delete worktree; if the worktree contains a submodule, git refuses deletion, so delete its own directory and then prune.
 - 2026-11-09 worktree merge of `develop/v3.0.0` (submodule tip `c29dcdb87`, parent tip `2892034`, gitlink `c29dcdb87`): restoring main parent failed because the worktree still occupied `develop` (locked branch); detach to release `develop`, then restore. `wtSub` and `mainSub` are different repos, so main submodule was unaffected.
@@ -38,8 +40,8 @@ zhi2-web-admin is an independent git submodule of the parent "portal" repo; chan
 {
   "category": "git_submodule",
   "name": "zhi2_admin_git",
-  "source_extraction_id": "40dea65c38824568897df0ae2fd40fc5",
-  "version": 30,
+  "source_extraction_id": "4ac6320b91a24df3bb20737c1c69cfa8",
+  "version": 31,
   "memory_type": "entities"
 }
 -->

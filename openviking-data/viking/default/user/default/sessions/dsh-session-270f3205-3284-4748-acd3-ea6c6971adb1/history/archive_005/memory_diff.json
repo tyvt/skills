@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-270f3205-3284-4748-acd3-ea6c6971adb1/history/archive_005",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T10:14:09.486954+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/technical_pattern/contract_attachment_download.md",
+                "memory_type": "entities",
+                "after": "# Contract Attachment Download Fix\nThe Kunshan citizen H5 contract attachment download fix addressed an attachment URL regression and a mini-program bridge detection crash in the Lutong web-view download flow.\n\n## Source Data\n- api/estate/AppDecision/getShareFilesByApp returned code 200 / msg \"操作成功\"; configName \"相关附件\", configAppendixId 1397, busCode \"080402\", fileType \"0,3\", fileMaxSize 10000000000, fileMaxAmount 10.\n- The attachment was \"赛格（含住宅、办公楼、商业）.pdf\", attachmentId 59778, numbers \"1294\", createTime 2025-05-09 13:16:18, createUser \"6002198\", fileType \"pdf\".\n- fileThumbnailSite was \"/statics/2025/05/09/0cece5e6-98c6-41f8-ac46-dc3d91a279af.pdf\"; fileSite was null and no fileUrl field was present.\n\n## Root Causes\n- The file URL itself was valid: https://kwt.ksjzaq.com/statics/2025/05/09/0cece5e6-98c6-41f8-ac46-dc3d91a279af.pdf returned HTTP 200, application/pdf, 5.4 MB anonymously; adding an \"/app/\" prefix returned HTML and was wrong.\n- e009e74, the version where desktop mini-program download worked, passed the original relative url to /pages/action/index?action=downloadFile; 0d3ceba changed it to absoluteUrl, causing a regression because the host action prepends the domain itself.\n- Mobile web-view UA contained \"miniprogram\" but window.wx.miniProgram was undefined or not injected, so a UA-only fallback forced navigateTo and produced \"文件下载失败(Cannot read properties of undefined (reading 'navigateTo'))\".\n\n## Fix and Status\n- The code reverted absoluteUrl and restored passing the original relative url, while retaining detailed errMsg / HTTP status error reporting.\n- The bridge fix requires window.wx.miniProgram.navigateTo to exist before mini-program detection, waits up to about 2 seconds for bridge readiness, falls back to browser download when unavailable, and guards downloadFileViaMiniProgram against navigateTo crashes.\n- Commit 9a23d79 with tag 202612011743 was pushed after the first revert and built successfully; later src/utils/wxJssdk.js bridge-readiness changes built successfully but were still uncommitted at handoff with HEAD=9a23d79.\n- Handoff used chain_id \"昆山合同附件下载修复\", hop=1, maxHops=10; next hop session-68b925d4 was scheduled as new_once for 2026-12-01 18:13:08; document D:\\plan\\昆山市民\\HANDOFF-CHAIN-昆山合同附件下载修复-hop1-20261201-1812.md."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

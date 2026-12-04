@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a26ca11b-42e6-4a65-b6c1-bb377bed49b8/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T01:43:45.182665+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/stock_valuation_sources.md",
+                "memory_type": "entities",
+                "after": "# Stock Valuation Data Sources\nData sources and pipeline for PE/PB/ROE valuation history used by the stock K-line dashboard pages 600900 and 003816.\n\n## Public Sources\n- Baidu via akshare `stock_zh_valuation_baidu` supplies PE(TTM) and PB history (period \"all\"); its 股息率/dividend-yield indicator errors out and is unusable.\n- Sina via akshare `stock_financial_analysis_indicator` supplies ROE history; both sources were confirmed working on akshare 1.18.74.\n- The available local data cannot produce precise ROE/payout-ratio ladders or an exact rolling dividend yield.\n\n## Pipeline and Output\n- `fetch.py` was extended with `fetch_valuation` and `fetch_roe`; each key now fetches independently with old-payload fallback on failure.\n- Output was written to `data/600900.js` and `data/003816.js`: 600900 valuation 601 rows and roe 47 rows; 003816 valuation 885 rows and roe 47 rows.\n- The ROE series uses the source column `加权净资产收益率(%)` and is stored as key `roe_weighted` (weighted ROE, not deducted ROE).\n\n## Data Caveats\n- Missing `roe_weighted` values: 600900 has 1 row (2016-12-31); 003816 has 17 pre-IPO rows (2015 to 2019-03, before its 2019-08 listing).\n- Browser caching of `data/*.js` required a fresh browser session to load the new `valuation` and `roe` keys.\n- Local `kline` rows contain only date/open/close/high/low/vol/amount/turnover; `dividend` has only 7 ex-dividend records."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/kline_render_fix.md",
+                "memory_type": "entities",
+                "after": "# Stock K-Line Render Fix\nDiagnosis and fix for stock 003816 K-line page failing to render after a batch chart refactor.\n\n## Problem\n- The 003816.html K-line chart showed canvas=0 and `getOption` undefined; `setOption` never completed on load.\n- Directly invoking renderKline threw `avgAmount250 is not defined` at `003816.html:150`.\n\n## Root Cause\n- A batch edit inserted the new folded-line series and axis references into 003816.html but skipped the helper declarations present in 600900.html:110-130.\n- The missing block contained `num`, `makeAvg`, `makeTurnoverPct`, and the three `const` series definitions.\n\n## Fix and Verification\n- Added the missing helper block to `003816.html:110-130`, completing the already-approved plan's intended change.\n- Post-fix 003816: canvas=3, 7 series, 4 Y-axes, and 3 new lines with last values 6.19亿 / 0.37% / 58.1%.\n- Both 600900 and 003816 full-page screenshots passed read_image self-check with no axis-label overlap.\n\n## Lesson\n- When batch-editing multiple files, verify that helper declarations are inserted in every file, not only the series and axis references."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default/chain_handoff.md",
+                "memory_type": "preferences",
+                "after": "- Chain continuation prompts must not include maxHops and must not terminate due to hop count; termination only when section 4 incomplete items are cleared.\n- AGENTS.md P0 (2026-11-23) takes priority over older handoff-document rules that set maxHops=10 or hop>=10 termination.\n- Frontend validation gate: hold screenshot artifacts and do not declare a chain complete until the user confirms the verification gate."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

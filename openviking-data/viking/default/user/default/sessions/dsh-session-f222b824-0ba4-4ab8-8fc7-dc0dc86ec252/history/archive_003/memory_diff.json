@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-f222b824-0ba4-4ab8-8fc7-dc0dc86ec252/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T01:31:44.599304+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7188.md",
+                "memory_type": "entities",
+                "before": "# 禅道缺陷 7188\n禅道缺陷 7188 处理业委会选举申请新增页的连点保存验证；2026-12-03 处于 hop=3，卡在登录验证码校验，尚未进入新增页完成验证。\n\n## 问题与目标\n- 禅道缺陷 7188，链式任务 2026-12-03 处于 hop=3，接续交接文档第 9 节，§4 未完成项仍有效。\n- 目标：完成浏览器登录并进入「业委会选举申请新增页」做连点保存验证。\n- hop3 开始时加载禅道/浏览器 skill，确认本地环境与路由。\n\n## 登录与验证码排查\n- 需要重新登录，按交接文档的验证码管线处理。\n- 登录方式可能为 `loginMethod=3`（走短信而非 `code`）；用 eval 检查并尝试直接调用 `userLogin`。\n- 登录卡在验证码校验，用窄读查清 `code` 校验规则，并用一次 eval 查看当前 `loginMethod`。\n- 验证码 OCR 不清晰，再刷新一次并走 UI 填写后登录。\n\n## HTTP 闭环登录方案\n- 为规避浏览器验证码同步问题，hop3 改用 HTTP 闭环登录，先查部署面板 API 基址并取一条 xishan-v2-g local 环境记录\n- 查 `captcha-login.mjs` 的调用参数后走 HTTP 登录，再把 token 注入浏览器并进入业委会选举申请页\n- `captcha-login` 无输出，改为先打一条 `/code` 请求查看返回结构",
+                "after": "# 禅道缺陷 7188\n禅道缺陷 7188 处理业委会选举申请新增页的连点保存验证；2026-12-03 处于 hop=3，HTTP 登录已成功并把 token 注入浏览器进入业委会选举申请页，正继续找「新增」入口做连点保存验证。\n\n## 问题与目标\n- 禅道缺陷 7188，链式任务 2026-12-03 处于 hop=3，接续交接文档第 9 节，§4 未完成项仍有效。\n- 目标：完成浏览器登录并进入「业委会选举申请新增页」做连点保存验证。\n- hop3 开始时加载禅道/浏览器 skill，确认本地环境与路由。\n\n## 登录与验证码排查\n- 需要重新登录，按交接文档的验证码管线处理。\n- 登录方式可能为 `loginMethod=3`（走短信而非 `code`）；用 eval 检查并尝试直接调用 `userLogin`。\n- 登录卡在验证码校验，用窄读查清 `code` 校验规则，并用一次 eval 查看当前 `loginMethod`。\n- 验证码 OCR 不清晰，再刷新一次并走 UI 填写后登录。\n\n## HTTP 闭环登录方案\n- 为规避浏览器验证码同步问题，hop3 改用 HTTP 闭环登录，先查部署面板 API 基址并取一条 xishan-v2-g local 环境记录\n- 查 `captcha-login.mjs` 的调用参数后走 HTTP 登录，再把 token 注入浏览器并进入业委会选举申请页\n- `captcha-login` 无输出，改为先打一条 `/code` 请求查看返回结构\n- HTTP 登录已成功，token 存于 `sessionStorage`（非 `localStorage`）；修正注入后成功进入业委会选举申请页。\n- 继续 hop3：直连详情路由找「新增」入口，再连点保存验证。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

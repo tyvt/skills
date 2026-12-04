@@ -19,7 +19,7 @@ DSH 本地插件，在会话内按阈值注入实时成本提醒，把降本规�
 
 ## 改动与部署
 - 2026-11-14 B 批（本地提交 08c1cea7）：撤销 inspectSize 导出（B1）；大未命中时整读/整 grep/整 dump 走 tools.guard 白名单拦截（B2）
-- 2026-11-10 A1 改 lib/index.js：三键全 0 且无 cacheReadTokens 时仅 absentSteps；新增 15 万/100 万累计档，0.1 与 4 注释待校准
+- 2026-11-10 A1 改 lib/index.js：三键全 0 且无 cacheReadTokens 时仅 absentSteps；新增 15 万/100 万累计档
 - 2026-11-11 fired 改为按 turn 计数且仅对上一步生效，修复会话级只提醒一次导致 Step12 被吞；同日新增 perStepLookup 与 bareReasoningEscalate，selftest 全绿并同步安装副本，提交 db769807（仅提交未推送）
 - 源码在 C:\Users\Administrator\.dsh\cost-meter\lib\index.js（亦 dsh/cost-meter/lib/index.js），profile 以 file:../../cost-meter 引用；node_modules\dsh-cost-meter 是安装结果（非链接），改源码勿改安装目录，需重启 Web 生效
 - 与 token_optimizer 技能同源成本数据；零依赖 host 插件，扩展 dsh-context 成本可视化意图
@@ -28,8 +28,8 @@ DSH 本地插件，在会话内按阈值注入实时成本提醒，把降本规�
 {
   "category": "plugin",
   "name": "dsh_cost_meter",
-  "source_extraction_id": "cc99a890d0f34b5294535a78db54e327",
-  "version": 12,
+  "source_extraction_id": "2e355ca30e9245848a45bcbd7d5e1a88",
+  "version": 13,
   "memory_type": "entities"
 }
 -->

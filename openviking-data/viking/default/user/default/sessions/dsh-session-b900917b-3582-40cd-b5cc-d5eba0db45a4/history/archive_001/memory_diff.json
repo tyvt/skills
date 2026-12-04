@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b900917b-3582-40cd-b5cc-d5eba0db45a4/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T03:19:11.621867+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/技术模式/index_quote_coverage.md",
+                "memory_type": "entities",
+                "after": "# 移除纯展示指数并补齐面板实时行情\n交易回测面板需为全部指数提供实时行情，纯展示（chart-only）指数没有建议与实时数据，应移除该分支并让所有指数走统一数据管线。\n\n## 问题根因\n- 中证银行指数 399986 由 CHART_ONLY_INDICES（唯一项）标记为纯展示，不产生 advice 与实时行情。\n- commit 6e99a96 已恢复 000300/000905/000852 三个宽基指数，但生成的 HTML advice 块仅 6 个指数，面板为过期产物，需要重跑刷新。\n- 源码配置与生成物（HTML/advice）需同步，否则前端仍显示旧数据。\n\n## 修复方案\n- config/indices.py 删除 CHART_ONLY_INDICES（399986 为唯一项）；backtest_trade_signals.py 删除对应 import 与 collect_trade_chart_tables() 纯展示分支。\n- 删除缓存 cache/cn/index_perf_399986.csv。\n- 重跑 python backtest.py --mode trade（exit 0），自动刷新 advice，使下拉/ALL_DATA/DAILY_ADVICE_BY_CODE 均含 9 个指数、无 399986。\n- 生成物（HTML/advice）均 gitignored 未提交，仅提交源码 2 处。\n\n## 验证与归属\n- 数据断言：9 个指数均有 tencentSymbol 与非空实时值（含新增 000300/000905/000852）；py_compile 通过，源码 grep 399986|CHART_ONLY_INDICES 无残留。\n- agent-browser 实机逐项验证 PASS=9/FAIL=0，截图确认有效后已清理。\n- 2026-12-04 提交 cb720fa 已推送 origin/master，远端 SHA 一致。\n- 仓库 github.com-tyvt-fund；涉及文件 config/indices.py、backtest_trade_signals.py、cache/cn/index_perf_399986.csv。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-591c5c92-ed48-48c3-9be4-23c9c7c94ced/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T09:08:19.232238+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7240.md",
+                "memory_type": "entities",
+                "after": "# ZenTao Bug 7240\n禅道缺陷 7240：2026-12-03 处理工作台「我的」页设计缺陷，要求个人信息手机号禁止编辑并移除「修改密码」入口。\n\n## 需求与来源\n- 链接 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7240，类型 designdefect（设计缺陷），附 2 张截图。\n- 两项需求：个人信息页手机号改为只读不可编辑；「我的」页删除「修改密码」入口。\n- zt_action 无评论，长 steps 用分段子串读取（DBX 单元格 200 字上限）；按技能先读评论与截图再定位代码。\n\n## 修复实施\n- 计划评审 81/100、0 P0；P1 建议移除保存时手机号格式校验并保留原 `form.phone`（不写 `--` 占位），用户确认后实施。\n- personal-info.vue：手机号改只读文本，从 handleSave 删除手机号 trim 与格式校验，仍提交原 `form.phone`。\n- index.vue 删除「修改密码」入口与 handler，pages.json 删除路由并删除页面文件；grep 确认无悬挂引用。\n- 共 4 处改动，项目为 uni-app；`build:h5` exit 0，dist 为最新构建。\n\n## 验证与交接\n- 测试环境 8182 服务最新 dist 并代理测试后端；agent-browser 登录（验证码 `0*9=?`→0）截图确认「我的」页已无「修改密码」。\n- 触发 P0 成本交接：9 节文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7240工作台我的功能优化-hop1-20261203-1705.md`，下一跳 `session-3786af61...` 于 17:05:46 投递。\n- 未完成：个人信息页手机号只读截图、present/内嵌/用户确认、提交推送、禅道回写附图与产物清理。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/项目/zhi2_shimin_suzhufang.md",
+                "memory_type": "entities",
+                "before": "# zhi2-mobile-shimin-h5-b-unlimited\n这是苏州住房手持 B 端 H5 跳转域使用的 uni-app Vue3 H5 子模块项目，GitLab 路径为 `zhi-wuxi-huishan-product-fe/zhi2-mobile-shimin-h5-b-unlimited`，分支为 `main-suzhufang`。\n\n## 配置与部署\n- `src/env/mp.js:6` 定义 `H5_BASE`，`src/pages/workbench/index.vue:221` 组合 `${H5_BASE}/#${route}`；存储值不得带尾斜杠。\n- 2026-11-30 确认当前 `H5_BASE` 为 `http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhishusz.com`，无尾斜杠；早先的 `...test.zhi.com` 域名已于 2026-11-30 替换。\n- 部署面板项目 key 为「物业手持B端」，环境只有 `local:8180` 与 `test:8182`。\n- 2026-12-03 用户给出不走 SSL VPN、与 `.zhishusz.com` 等价的手持端 test 验证域名 `http://unlimited.b.h5.shimin.mobile.v2.suzhufang.shiqu.suzhou.test.zhi.com`；该 `.zhi.com` 域名在 agent-browser 中被 `ERR_BLOCKED_BY_CLIENT` 拦截（curl 可通、新 session 同样被拦）。\n- 2026-12-03 手持端 test 部署 build-commit 为 `3edd58c`，SSO 跳转回跳参数由 `peekUrlParam('returnUrl')` 接收，接收端无需改动。\n\n## Git 工作流\n- 落地改动前需要计划/待办与基线 `npm run build` exit 0，改后 `npm run build` 也须 exit 0。\n- 全局 Git credential helper `manager` 在该 shell 无法解析；需显式使用 `wincred` 与 `git-credential-wincred.exe`。\n- `H5_BASE` 改动提交 `0bc7609` 被 rebase 到含 5 个远端新提交的较新 `origin/main-suzhufang` 后推送为 `5ad195d..0bc7609`。\n- 预存未跟踪 `bun.lock` 未纳入该提交。",
+                "after": "# zhi2-mobile-shimin-h5-b-unlimited\n这是苏州住房手持 B 端 H5 跳转域使用的 uni-app Vue3 H5 子模块项目，GitLab 路径为 `zhi-wuxi-huishan-product-fe/zhi2-mobile-shimin-h5-b-unlimited`，分支为 `main-suzhufang`。\n\n## 配置与部署\n- `src/env/mp.js:6` 定义 `H5_BASE`，`src/pages/workbench/index.vue:221` 组合 `${H5_BASE}/#${route}`；存储值不得带尾斜杠。\n- 2026-11-30 确认当前 `H5_BASE` 为 `http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhishusz.com`，无尾斜杠；早先的 `...test.zhi.com` 域名已于 2026-11-30 替换。\n- 部署面板项目 key 为「物业手持B端」（英文标识 `wuye-handheld`），环境只有 `local:8180` 与 `test:8182`；2026-12-03 确认 `test:8182` 服务最新构建 dist 并代理测试后端。\n- 2026-12-03 用户给出不走 SSL VPN、与 `.zhishusz.com` 等价的手持端 test 验证域名 `http://unlimited.b.h5.shimin.mobile.v2.suzhufang.shiqu.suzhou.test.zhi.com`；该 `.zhi.com` 域名在 agent-browser 中被 `ERR_BLOCKED_BY_CLIENT` 拦截（curl 可通、新 session 同样被拦）。\n- 2026-12-03 手持端 test 部署 build-commit 为 `3edd58c`，SSO 跳转回跳参数由 `peekUrlParam('returnUrl')` 接收，接收端无需改动。\n\n## Git 工作流\n- 落地改动前需要计划/待办与基线 `npm run build` exit 0，改后 `npm run build` 也须 exit 0；H5 改动另用 `npm run build:h5`（2026-12-03 bug7240 exit 0）。\n- 全局 Git credential helper `manager` 在该 shell 无法解析；需显式使用 `wincred` 与 `git-credential-wincred.exe`。\n- `H5_BASE` 改动提交 `0bc7609` 被 rebase 到含 5 个远端新提交的较新 `origin/main-suzhufang` 后推送为 `5ad195d..0bc7609`。\n- 预存未跟踪 `bun.lock` 未纳入该提交。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-138dea3d-d443-4efe-9eb7-33b006ec472d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T03:39:15.090953+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/zentao_bug/zentao_bug_7212.md",
+                "memory_type": "entities",
+                "after": "# 禅道 Bug 7212\n苏住房防汛 C 端移动查询 H5「汛前检查/汛中巡检」缺少现场照片必填校验，2026-12-03 完成根因定位、代码修复与构建通过，实机验证受阻后触发 P0 交接待续。\n\n## 工单与现象\n- 禅道链接 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7212；类型 codeerror；禅道 DB 连接名「新禅道」。\n- 缺陷：汛前检查/汛中巡检提交时缺少「现场照片」必填校验，缺照片仍可提交。\n- 截图附件 fileID 25515，显示 `#/pages/inspection/index?kind=pre` 页「现场照片」必填字段 0/6。\n\n## 根因与代码\n- `src/pages/inspection/index.vue` 的 `buildRemoteValues()` 校验 items 与 post-extra，但不检查 photos。\n- `postInspectionValidate.ts` 仅对 `kind==='post'` 强制照片必填，pre/mid 无此校验；store 的 `validatePhotos` 允许空数组。\n- 截图字段（「已落实整改隐患数量」等）来自 `Ref8443Inspection.vue`（`isRef8443()`），但测试环境走 `index.vue`（`.env` 无 `VITE_UI_REF8443`）。\n- 修复：`buildRemoteValues()` 增照片必填校验 `index.vue:294-296`，`showError` 经 `toastError` 显示「请上传现场照片」。\n\n## 验证状态\n- dev 分支 clean tree；AGENTS.md 要求严格 4 段骨架；计划评审 88/100 通过、用户确认后实施。\n- 基线构建因 tee 路径问题 exit 1 但 `DONE Build complete.`；修复后构建 exit 0，产物 `pages-inspection-index` chunk 含新校验；nginx 就地提供 dist。\n- 实机验证受阻：无法构造有效物业区域（complexId）状态——本地 API 代理未接、localStorage 播种未生效、`getCurrentPages` 不在 window。\n\n## 交接与待办\n- P0 交接在 1.02M cost 触发；文档 `D:\\plan\\苏住房防汛C端\\HANDOFF-CHAIN-bug7212-现场照片必填-hop1-20261203-1137.md`。\n- chain_id=bug7212-现场照片必填校验，hop=1/10；下一跳 `schedule-292b0511-f913-4d28-ad64-dfd4cb8d977a`，DTSTART 2026-12-03 11:38:19，new_once。\n- 未完成：agent-browser 实机验证、截图入会话、用户确认、提交推送、禅道回写附图、过程产物清理。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

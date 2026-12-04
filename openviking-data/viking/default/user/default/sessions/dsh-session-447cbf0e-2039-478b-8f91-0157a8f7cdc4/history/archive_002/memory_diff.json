@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-447cbf0e-2039-478b-8f91-0157a8f7cdc4/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T04:00:33.852758+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/backend_mq_usage.md",
+                "memory_type": "entities",
+                "after": "# 苏住房后端 MQ 使用现状\n苏住房后端仓库未使用任何外部 MQ 中间件，异步场景由进程内队列和 DB+Redis 轮询模拟。\n\n## 现状结论\n- 无 Kafka / RabbitMQ / RocketMQ / ActiveMQ / spring-cloud-stream 等外部 MQ 依赖\n- 35 个 pom.xml、Java/yml/properties 注解与 broker 配置三类扫描均 0 命中\n- 无现成 MQ 基础设施可复用，属于从零接入\n\n## 队列式实现（非 MQ）\n- 消息中心派发队列：UserMsgDispatchConsumerImpl、DeptMsgDispatchConsumerImpl 用 @PostConstruct 常驻线程轮询 DB+Redis 待派发消息\n- 源码注释标明「单实例单进程，不可并发」，多实例需重构 DispatchState.DISPATCHING/RECOVERY 状态机\n- 业务异步线程池：WorkOrderMsgAsyncConfig（队列 500）、4 个 appAnalytics 埋点（队列 12）、LogSaveUtil（队列 200）、分摊/身份识别/数据分享定时任务（队列 100/10000）\n- 均为 JDK BlockingQueue + 线程池，非持久、重启即丢、仅削峰\n- Redis opsForList().rightPushAll/range 只是普通 List 缓存读写，非消息队列\n\n## 引入 MQ 代价与建议\n- 代价主要在长期运维：broker 集群、磁盘规划、监控告警、扩容升级，5 套环境（local/dev/test/uat/prod）各部署\n- 代码改造约 10 处进程内队列；一致性从同步变最终一致，需处理消息丢失、重复、乱序\n- 建议按场景局部引入：仅迁消息中心派发 + 工单消息异步，埋点与日志保留进程内队列\n- 更省方案：消息中心多实例痛点可用 DB 抢占（乐观锁/FOR UPDATE SKIP LOCKED）或 Redis Stream，成本远低于 MQ"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

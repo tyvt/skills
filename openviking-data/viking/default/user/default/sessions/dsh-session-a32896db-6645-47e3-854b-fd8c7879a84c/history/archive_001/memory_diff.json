@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a32896db-6645-47e3-854b-fd8c7879a84c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T08:33:35.561003+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/前端任务/楼盘表ui对齐.md",
+                "memory_type": "entities",
+                "after": "# 楼盘表 UI 对齐（code.html 基准）\n2026-12-02 以 `code.html` 为唯一基准完成楼盘表边框线、单元格背景色、间距与房号主题色 UI 100% 对齐；用户豁免截图验证，链路 hop1/10 终止，待实机确认。\n\n## 目标与约束\n- 以 `code.html` 为唯一基准，让楼盘表边框线、单元格背景色、所有间距与房号主题色 UI 100% 对齐。\n- 用户豁免截图验证，完成后口头回报，不主动提交/推送。\n- 交接文档第 4 节待办：定位「网签合同-楼盘表」页（1102验证小区，房号 301/302 仍灰色）改为 `#1349ae`；按 code.html CSS 逐项对齐边框/背景/间距；复核 `.list-card{padding:14px}`。\n- 链路判定 hop=1 < maxHops=10、未完成项非空则继续，再次触顶按 skill 交接 hop=2；文档与上下文无冲突，以文档为准；上一步 32k 未命中主要来自长 instructions 注入，后续只用窄 grep/窄读。\n\n## 关键改动\n- 「网签合同-楼盘表」使用 `ProcessFloorPlan.vue`，其 `.rno` 因 scoped slot 样式未继承主题色；设计稿 `.room .rno` 也未显式写 color，实测需显式补。\n- `dataAnalysis/developerArchive/components/ProcessFloorPlan.vue:224` 补设计稿间距（gap 8px / padding 20px 6px / min-height 46px），`:260` 房号显式主题色 `#1349ae`，解决网签合同-楼盘表灰色房号。\n- `supervision/deposit/components/PayFloorPlan.vue:491,531` 卡片 min-height 110→124px，对齐 `code.html` 的 `.fund-room`。\n- 复核 `.list-card{padding:14px}` 三处仍在（`contractView/index.vue:266` 等），未回退。\n\n## 验证与收尾\n- `npx eslint` 两文件 EXIT=0；`npm run build` EXIT=0（仅存量 Sass @import 弃用告警）。\n- 待办已清零、链路终止（hop1/10，未完成项为空），不再排下一跳。\n- 按用户豁免未做截图验证、未提交/推送；请实机确认。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

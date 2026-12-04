@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-f2d0d380-6cc0-4fd4-b1ca-d0d0ef8e59df/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T11:39:05.758540+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7163.md",
+                "memory_type": "entities",
+                "before": "# 禅道缺陷 7163\n预售许可-委托代售申请-选择楼幢弹窗的「房屋性质」显示为原始数字，2026-12-02 完成根因定位与两处字典绑定修复，客测验证中。\n\n## 问题与范围\n- 禅道链接：http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7163\n- 页面路径：预售许可 → 委托代售申请 → 详情/编辑 → 点「+ 选择楼幢」弹窗（选择楼幢）。\n- 组件 `src/components/zs-select-dialog/zs-select-dialog-func.vue:67-72` 渲染列，列定义来自 `src/views/presale/entrustSale/entrustSaleConstants.js:1-8`。\n- 接口 `POST /presale/entrustSaleBuilding/selectBuilding`（entrustSaleConstants.js:14）；证据图 `D:\\禅道附件\\bug\\7163\\file25318_…png`（含「房屋性质：3 / 2」两行）已用 vision 读取确认。\n\n## 根因与证据\n- 弹窗列定义中「房屋性质」用 `prop: 'buildingType'`（entrustSaleConstants.js:4）且未配 `dictUrl`；`zs-table-column` 缺省按 prop 下划线化取 `building_type` 字典（楼幢类型：多层/高层），与 1-9 的房屋性质值域不匹配，字典未命中直接显示原始数字（3、2）。\n- 字典库（COMMON_FRAMEWORK.SYS_DICT_TYPE/SYS_DICT_DATA，dev 库）：`building_property=房屋性质`（1市场化商品房…9其他）、`building_type=楼幢类型`（2多层/4高层）、`cyzt_lpgl_buildingProperty` 为 01-05 购房通口径。\n- 同项目「楼幢信息」页 `src/views/projectManagement/buildinginfo/detail.vue:637` 用 `getDicts('building_property')`，楼幢级字段 `buildingProperty` 对应 `building_property`。\n- 次生污染：`EntrustBuildingTable.vue:176` 把该值写入 `buildingNature`，列表列 `prop=\"buildingNature\"` 按 `building_nature` 取字典同样缺失，落库后继续显示数字；因此只修弹窗列不够，需两处都改。\n\n## 修复与验证\n- 2026-12-02 实施两处字典绑定修复；lint 基线 32 个存量 error 均为既有缩进问题，修复后零新增（32 → 32）。\n- 构建产物已含两处绑定并部署客测站点；导航路由前缀为 `/ysxkxsba`（初版前缀不对已修正）。\n- 2026-12-02 客测登录成功并进入委托代售申请页面，字典 API 正常返回 9 项，最后在确认列绑定是否生效；修复闭环尚待用户确认。",
+                "after": "# 禅道缺陷 7163\n预售许可-委托代售申请-选择楼幢弹窗的「房屋性质」显示为原始数字，2026-12-02 完成根因定位与两处字典绑定修复，客测验证中。\n\n## 问题与范围\n- 禅道链接：http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7163\n- 页面路径：预售许可 → 委托代售申请 → 详情/编辑 → 点「+ 选择楼幢」弹窗（选择楼幢）。\n- 组件 `src/components/zs-select-dialog/zs-select-dialog-func.vue:67-72` 渲染列，列定义来自 `src/views/presale/entrustSale/entrustSaleConstants.js:1-8`。\n- 接口 `POST /presale/entrustSaleBuilding/selectBuilding`（entrustSaleConstants.js:14）；证据图 `D:\\禅道附件\\bug\\7163\\file25318_…png`（含「房屋性质：3 / 2」两行）已用 vision 读取确认。\n\n## 根因与证据\n- 弹窗列定义中「房屋性质」用 `prop: 'buildingType'`（entrustSaleConstants.js:4）且未配 `dictUrl`；`zs-table-column` 缺省按 prop 下划线化取 `building_type` 字典（楼幢类型：多层/高层），与 1-9 的房屋性质值域不匹配，字典未命中直接显示原始数字（3、2）。\n- 字典库（COMMON_FRAMEWORK.SYS_DICT_TYPE/SYS_DICT_DATA，dev 库）：`building_property=房屋性质`（1市场化商品房…9其他）、`building_type=楼幢类型`（2多层/4高层）、`cyzt_lpgl_buildingProperty` 为 01-05 购房通口径。\n- 同项目「楼幢信息」页 `src/views/projectManagement/buildinginfo/detail.vue:637` 用 `getDicts('building_property')`，楼幢级字段 `buildingProperty` 对应 `building_property`。\n- 次生污染：`EntrustBuildingTable.vue:176` 把该值写入 `buildingNature`，列表列 `prop=\"buildingNature\"` 按 `building_nature` 取字典同样缺失，落库后继续显示数字；因此只修弹窗列不够，需两处都改。\n\n## 修复与验证\n- 2026-12-02 实施两处字典绑定修复；lint 基线 32 个存量 error 均为既有缩进问题，修复后零新增（32 → 32）。\n- 构建产物已含两处绑定并部署客测站点；导航路由前缀为 `/ysxkxsba`（初版前缀不对已修正）。\n- 2026-12-02 客测登录成功并进入委托代售申请页面，字典 API 正常返回 9 项，最后在确认列绑定是否生效；修复闭环尚待用户确认。\n\n## 提交与后续验证\n- 2026-12-02 上跳：子模块 `9fb69e213`（两文件加 `building_property` 字典）已推送 `develop/v3.0.0`；父仓本地 `7661511` 仅更新 gitlink，远端 push 未成功，需 pull/rebase 后再推。\n- 2026-12-02 UAT 探测：字典 9 条正常，但当前测试楼幢 `buildingType` 为 null、列显示空白；需改用有码值数据再验「显示数字」。\n- 2026-12-02 P0 成本交接：交接文档 `D:/plan/苏州市房地产监测V3/HANDOFF-CHAIN-zentao7163-hop1-20261202-1837.md`，下一跳 new_once 约 18:38:06、会话 `session-60b0bb2e-…`、工作目录 `D:\\repository\\苏州市房地产监测V3`；剩余待办：有码值楼幢 agent-browser 验证+截图门+用户确认、父仓 push+禅道回写（附图）、清理 `$TEMP/zentao-7163`。\n- 2026-12-02 续跳：元数据 SQL 定位 `BUILDING_TYPE`（`ARCH_BUILDING` 表无效），样本值 `4`、`22`；`BUILDING_TYPE=4` 为公共租赁住房；选用委托单 `2123646607186026497`（楼幢 `BUILDING_TYPE=4`）在 UAT 复现验证。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

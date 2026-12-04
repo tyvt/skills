@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-26335b05-d844-4705-a1e6-e7d6bc92fb16/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T06:02:29.072163+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/技术模式/实时行情5秒刷新与交易时段门控.md",
+                "memory_type": "entities",
+                "before": "# 实时行情5秒刷新与交易时段门控\nfund 投资推送项目将回测 HTML 的实时行情刷新从 60s 改为每 5 秒一次，并只在交易时段刷新，2026-12-04 完成代码、单测与实机验证但尚未提交推送。\n\n## 改动内容\n- 用户要求（2026-12-04）：实时行情改为每 5 秒更新一次，仅交易时段刷新\n- 原实现 `backtest_html.py:968` 为 `setInterval(liveRefresh, 60000)`，无交易时段判断；界面标签「60s 刷新行情」同步调整\n- 改动落在 `backtest_html.py:158/909-994` 与 `tests/test_backtest_html.py`：5s 间隔 + 交易时段门控，非交易时段显示「非交易时段，暂停刷新」\n- 设计含重入标志与超时兜底、节假日边界处理，避免刷新重入与误判\n\n## 验证结果\n- `py_compile` 通过；`tests/test_backtest_html.py` 9 绿（7 基线 + 2 新增）\n- agent-browser 实机：约 10s 内 loader 脚本插入计数 2（5s 触发）、非交易时段暂停提示生效、盘中价正常\n- 截图 `C:/Users/Administrator/AppData/Local/Temp/fund-quote-5s-verify-20261204-135239.png` 经自检有效并展示\n- 全量 pytest 有 4 个既有 collection 错误（缺 `nbformat`、`data.parquet_loader`），与本次改动无关\n\n## 状态与后续\n- 计划经 plan_review PASS（88/100，3 轮），用户确认两处灰区设计决策后实现\n- 代码/单测/实机验证均完成；截至交接停手尚未提交推送\n- 待办：用户确认验证图 → 提交推送 → 清理临时产物；提交前须用户确认验证通过\n- 已写 9 节交接文档并排定下一跳 hop1/10（13:54:18 启动新会话接续）",
+                "after": "# 实时行情5秒刷新与交易时段门控\nfund 投资推送项目将回测 HTML 的实时行情刷新从 60s 改为每 5 秒一次，并只在交易时段刷新；2026-12-04 验证被用户否决，未提交推送，已按链规则交接 hop2。\n\n## 改动内容\n- 用户要求（2026-12-04）：实时行情改为每 5 秒更新一次，仅交易时段刷新\n- 原实现 `backtest_html.py:968` 为 `setInterval(liveRefresh, 60000)`，无交易时段判断；界面标签「60s 刷新行情」同步调整\n- 改动落在 `backtest_html.py:158/909-994` 与 `tests/test_backtest_html.py`：5s 间隔 + 交易时段门控，非交易时段显示「非交易时段，暂停刷新」\n- 设计含重入标志与超时兜底、节假日边界处理，避免刷新重入与误判\n\n## 验证结果\n- `py_compile` 通过；`tests/test_backtest_html.py` 9 绿（7 基线 + 2 新增）；全量 pytest 有 4 个既有 collection 错误（缺 `nbformat`、`data.parquet_loader`），与本次改动无关\n- agent-browser 自检：约 10s 内 loader 计数 2（5s 触发）、非交易暂停提示生效、盘中价正常；截图 `C:/Users/Administrator/AppData/Local/Temp/fund-quote-5s-verify-20261204-135239.png`（1256×978）已展示\n- 用户否决验证：① 实际没有 5s 刷新；② 尾部时间戳 `20261204135236` 需改为人类可读的年月日时分秒\n\n## 根因调查\n- 时间戳来自腾讯行情接口字段 30（`parsed.time = fields[30]`，`backtest_html.py:906`/`:966`）原样输出，需格式化\n- \"5s 刷新\"目前仅单帧静态截图、无动态证据；仓库内无已生成的静态 HTML 产物（全仓仅 `:994` 命中 `setInterval(liveRefresh,5000)`），用户所见可能为旧部署页\n- 需重做 agent-browser 动态验证确认 5s 间隔；静态截图无法体现刷新\n\n## 状态与后续\n- 计划经 plan_review PASS（88/100，3 轮），用户确认两处灰区设计决策后实现\n- 验证未通过，不提交推送；本会话触顶成本档（153k>150k），第 4 节未完成项非空，按链规则交接 hop2/10\n- 已写 9 节交接文档 `HANDOFF-CHAIN-fund-realtime-5s-trading-hop2-20261204-1400.md`（chain meta hop=2/10）；新会话 `session-594898d2…` 于 14:00:53 一次性投递（30 秒内启动）\n- 待办（hop2）：确认 5s 刷新动态证据 → 格式化时间戳 → 前端验证门重新确认 → 提交推送 → 清理临时产物；若 hop2 再触顶且未完成项非空则续 hop3"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

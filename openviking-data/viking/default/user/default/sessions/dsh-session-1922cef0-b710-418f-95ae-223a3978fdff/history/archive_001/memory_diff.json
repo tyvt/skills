@@ -1,0 +1,56 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1922cef0-b710-418f-95ae-223a3978fdff/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T00:03:47.097209+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术模式/工作日早间会话复盘20261201.md",
+                "memory_type": "entities",
+                "after": "# 2026-12-01 工作日早间会话复盘\nD=2026-12-01（Asia/Shanghai）的 DSH 只读复盘于 2026-12-02 执行，按 createdAt / mtime 筛当日，数据源为 `~/.dsh/storages/session_projcache/sessions/session-*.json`，等效成本 = cacheRead×0.1 + uncached + output×4。\n\n## 取证口径与失败信号\n- 投影 JSON 不含工具逐步 stderr/门禁拒绝正文，仅有聚合行如 `failure: null`；context-mode 无 `session_search`，无法逐条列出工具失败/stall/构建失败。\n- 可观测风险：22 个会话缓存命中 <80% 或每步未命中 >12k，多与多 hop 成本交接、禅道续跑相关，易伴随重复探索与返工。\n- 代表：3e4f0602… 禅道3021（composer-2.5，命中 53%，187 步）；68b925d4… 昆山合同附件 hop1（命中 33%，每步未命中约 12k）；fdce3bb0… 楼盘表 UI（每步未命中约 22k，47 步）。\n\n## Token 消耗\n- 会话数 109；未命中 26.73M、缓存读 383.60M、输出 4.03M、等效约 81.20M，整体命中率约 93.5%（缓存读/(未命中+缓存读)）。\n- TOP3 等效成本：3e4f0602… 禅道3021 hop2 275万；11fd6320… 业主决策弹窗 hop2 234万；90a98c4f… 禅道1558阅读统计 hop12 233万。\n\n## 会话步数\n- 总 steps / turns 为 6754 / 165；均值 steps 约 62、turns 约 1.5/会话。\n- TOP3 steps：3e4f0602… 187；90a98c4f… 158；b4052b80… 禅道1558 hop17 154，均为异常高步数。\n\n## 可提升点\n- 低命中长链改路由：3021/合同附件等 composer 或切换会话场景优先高缓存路由，避免 50% 级命中把未命中顶到百万级。\n- 交接 hop 先读交接文档再动工具：同主题多 hop（7120/1558/3021）压重复 grep/整读，单链 steps 可砍 30%+。\n- 长任务一律后台 + job_output：>30s build/test 禁前台 `ops_bash`（当日环境曾批量 INVALID_BASH），改 orchestrate 快路径或 watchdog，减少空转步。\n- 全程只读：未改仓库、未提交、未回写禅道。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/报告框架与计量边界.md",
+                "memory_type": "preferences",
+                "after": "- 要求报告采用「关键路径贡献 + 可节省估算 + 证据强度」框架，禁止将总量占比直接等同根因/浪费。\n- 要求明确计量边界表（每类时间计入 wall/llm/tool 及是否已剔除），避免重复计量。\n- 要求注明并行工具调用假设，关键路径取 max 而非 sum。\n- 要求可节省估算区分收益类型（墙钟/体验/可观测/风险降低）。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/超时重试成本度量.md",
+                "memory_type": "preferences",
+                "after": "- 要求超时区分状态（isError/部分结果/重试），不笼统算浪费。\n- 要求超时重试单列成本漏洞章节独立度量，明确即使分流正确该项浪费仍存在。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/治理规则制定流程.md",
+                "memory_type": "preferences",
+                "after": "- 要求先审计再定硬规则，立即低风险观测与提醒可先行，不拍脑袋下禁令。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/报告证据与结构.md",
+                "memory_type": "preferences",
+                "after": "- 报告开头需明确文档定位（如“某课题的输入”而非“某工作的收尾”），避免读者从错误起点理解不同定位的文档。\n- 引用占比数字时需逐条列明构成该比例的具体条目，不写“约N条”，并说明其余条目为何不计入及分母取值。\n- 问题定性需准确（如 file_reader 是“能力缺位”而非“命名问题”），修复顺序为先加硬约束再评估改名。\n- 取证方法放附录，正文只留结论并指向附录。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/会话分析/session_review_method.md",
+                "memory_type": "entities",
+                "before": "# 会话复盘方法\nDSH 的只读会话复盘方法：按目标日筛选活跃会话文件，统计消耗、步数与错误，数据来自会话 JSON 元数据。\n\n## 数据源\n- 按会话文件 mtime 筛选目标日活跃会话；mtime 可能受批量复制影响，需结合内部 createdAt 判断，createdAt 可早于 mtime。\n- 会话文件仅含元数据、无完整消息文本；字段含 createdAt、tokenUsage（未命中/缓存读/输出/cacheWrite）、title/todos/response。\n- 2026-11-30 复盘命中 342 个会话：createdAt 为 11-30 新建 122，其余 11-24~29 建立但当日活跃。\n\n## 检索限制\n- 2026-11-30 复盘确认 context-mode 知识库为空且无 session_search 工具，无法全文检索会话错误。\n- 错误信号只能来自会话 JSON 元数据（title/todos/response）关键词抽样，可能不完整；需区分字段名（如 invalidSeq）与真实错误。\n\n## 统计口径与观察\n- token 分未命中/缓存读/输出/cacheWrite，用等效成本与缓存命中率衡量健康度；步数（steps）与轮数（turns）分开统计。\n- 2026-11-30：未命中 44,148,755、缓存读 1,127,560,448、输出 12,252,686、cacheWrite 0，等效成本 205,915,544、缓存命中率 96.23%；总 16,079 步/405 轮，均值 47.0 步/1.2 轮。\n- 高消耗 TOP3：1afc1eb8、7c84db9e、cb855cf4；高步数 TOP3：b07b2f6a（191）、f37f8e2c（152）、fa8fa774（148），集中在禅道修复验证/交接链。\n- 模型分布：hy4flash-free 335、zai_glm-5.3-flash 6、NA 1；缓存命中低于 80% 共 13 个，多为 3~6 步记忆审计短会话。",
+                "after": "# 会话复盘方法\nDSH 的只读会话复盘方法：按目标日筛选活跃会话文件，统计消耗、步数与错误，数据来自会话 JSON 元数据。\n\n## 数据源\n- 按会话文件 mtime 筛选目标日活跃会话；mtime 可能受批量复制影响，需结合内部 createdAt 判断，createdAt 可早于 mtime。\n- 会话文件仅含元数据、无完整消息文本；字段含 createdAt、tokenUsage（未命中/缓存读/输出/cacheWrite）、title/todos/response。\n- 2026-11-30 复盘命中 342 个会话：createdAt 为 11-30 新建 122，其余 11-24~29 建立但当日活跃。\n\n## 检索限制\n- 2026-11-30 复盘确认 context-mode 知识库为空且无 session_search 工具，无法全文检索会话错误；2026-12-01 复盘确认投影 JSON 不含工具逐步 stderr/门禁拒绝正文，仅有聚合行如 failure: null，无法逐条列出工具失败/stall/构建失败。\n- 错误信号只能来自会话 JSON 元数据（title/todos/response）关键词抽样，可能不完整；需区分字段名（如 invalidSeq）与真实错误。\n\n## 统计口径与观察\n- token 分未命中/缓存读/输出/cacheWrite；等效成本按 cacheRead×0.1 + uncached + output×4 计算，并用缓存命中率衡量健康度；步数（steps）与轮数（turns）分开统计。\n- 2026-11-30：未命中 44,148,755、缓存读 1,127,560,448、输出 12,252,686、cacheWrite 0，等效成本 205,915,544、缓存命中率 96.23%；总 16,079 步/405 轮，均值 47.0 步/1.2 轮。\n- 高消耗 TOP3：1afc1eb8、7c84db9e、cb855cf4；高步数 TOP3：b07b2f6a（191）、f37f8e2c（152）、fa8fa774（148），集中在禅道修复验证/交接链。\n- 模型分布：hy4flash-free 335、zai_glm-5.3-flash 6、NA 1；缓存命中低于 80% 共 13 个，多为 3~6 步记忆审计短会话。"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/会话耗时归因报告要求.md",
+                "memory_type": "preferences",
+                "deleted_content": "- 要求报告采用「关键路径贡献 + 可节省估算 + 证据强度」框架，禁止将总量占比直接等同根因/浪费。\n- 要求明确计量边界表（每类时间计入 wall/llm/tool 及是否已剔除），避免重复计量。\n- 要求注明并行工具调用假设，关键路径取 max 而非 sum。\n- 要求超时区分状态（isError/部分结果/重试），不笼统算浪费。\n- 要求可节省估算区分收益类型（墙钟/体验/可观测/风险降低）。\n- 要求先审计再定硬规则，立即低风险观测与提醒可先行，不拍脑袋下禁令。\n- 报告开头需明确文档定位（如\"某课题的输入\"而非\"某工作的收尾\"），避免读者从错误起点理解不同定位的文档。\n- 引用占比数字时需逐条列明构成该比例的具体条目，不写\"约N条\"，并说明其余条目为何不计入及分母取值。\n- 问题定性需准确（如 file_reader 是\"能力缺位\"而非\"命名问题\"），修复顺序为先加硬约束再评估改名。\n- 取证方法放附录，正文只留结论并指向附录。\n- 超时重试单列成本漏洞章节独立度量，明确即使分流正确该项浪费仍存在。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 5,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

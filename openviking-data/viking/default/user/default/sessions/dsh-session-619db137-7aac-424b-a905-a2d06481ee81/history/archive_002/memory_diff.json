@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-619db137-7aac-424b-a905-a2d06481ee81/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T08:17:01.410995+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/events/2026/12/03/中文播报失败回归.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-03，用户报告 Dota2HelperGui 冻结 exe 的 TTS 播报失败，报错 `zh is not supported`，推翻此前「冻结 exe 音色验证完成」的结论。\n# 2026-12-03 (Thursday) ChatLog:\n**user**: [TTS] 播报失败（已忽略）：zh is not supported"
+            },
+            {
+                "uri": "viking://user/default/memories/events/2026/12/03/中文音素化数据打包修复完成.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-03，经 plan_review PASS 与用户确认后，修改 dota2-helper.spec 加入 collect_data_files('unicode_rbnf') 并重建 exe（BUILD_EXIT=0），归档确认 zh.xml 已打入，核心 bug 修复完成；UI 验证门与清理待下一跳完成。\n# 2026-12-03 (Thursday) ChatLog:\n**user**: [TTS] 播报失败（已忽略）：zh is not supported\n...\n**assistant**: 已授权修复。按规则先出计划→plan_review→人工确认→改代码。先加载计划/编排相关 skill,并确认 unicode_rbnf 数据目录的实际路径与 PyInstaller hook 支持:\n...\n**assistant**: 用户确认实施。回填 frontmatter(approved+sha256+human_confirmed),然后开始改代码:\n...\n**assistant**: 备份完成(TS=20261203-160910)。改 spec:顶部加 import,datas 增补 `collect_data_files('unicode_rbnf')`:\n**assistant**: spec 改完。先语法检查(spec 是 Python),确认 `collect_data_files('unicode_rbnf')` 能返回 zh.xml:\n**assistant**: 确认:`collect_data_files` 返回 94 项,含 `zh.xml` 目标路径 `unicode_rbnf\\rbnf`——frozen 下会落到 `_MEIPASS/unicode_rbnf/rbnf/zh.xml`,与 `_LANG_DIR` 一致。\n\n现在重建 exe。先确认无占用进程,再走 build_exe.py 后台+日志监听(>30s 长任务):\n**assistant**: 无占用、py_compile OK。后台启动重建,日志落文件:\n**assistant**: 重建任务已启动(`bash-f12788ad37974adc`)。py_compile 已产生 `__pycache__`,属过程产物,最后清理。等待构建完成:\n**assistant**: 构建完成。读取构建日志确认 BUILD_EXIT 与产物:\n**assistant**: BUILD_EXIT=0,exe 重建成功(504MB,时间 16:14 新),models 355M 齐全。现在验证归档内是否含 `zh.xml`。用 PyInstaller archive_viewer 以脚本方式列出:\n**assistant**: 核心验证通过:exe 归档内含 `unicode_rbnf\\rbnf\\zh.xml`(rbnf 相关 102 项)。根因数据已修复。\n\n现在需要在冻结 exe 内真正验证 g2pW 合成不再报 `zh is not supported`。用一个自包含的临时脚本方案:PyInstaller exe 无法直接 import,但可以用 selftest + config 切到 xiao_ya 音色触发——不过 selftest 300ms 太短。改用 hook 方式:临时给 gsi_server 加一个 selftest 合成分支太重。\n\n更实际的办法:用 `pyinstxtractor` 解包 exe 到临时目录,从解包出的 `_MEIPASS` 路径直接跑 Python 验证 `RbnfEngine.for_language('zh')` 能找到 zh.xml。但解包环境缺 pyd 依赖。\n\n最可靠:利用 selftest 会 `controller.start()` + mock 推送触发 speak,但 300ms 不够 g2pW。可以给 exe 传 `--selftest` 并把 config voice 设为 xiao_ya,同时用外部手段延长。看 selftest 是否 `TTS_ENABLED=1` 时 worker 会真正合成——之前判断 daemon 被强杀。改用等待更久的方式:临时改 config + 用正常模式启动但自动点\"启动服务\"不可行。\n\n考虑成本,采用归档证据 + 源码级三音色全 PASS + 根因数据已打入作为主证据(这正是审核认可的替代路径),但尝试一次更直接的:用 archive 提取 zh.xml 到临时 `_MEIPASS` 结构并验证 `RbnfEngine` 在该结构下能加载:"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/dota2helper技术/tts_zh_rbnf_packaging_fix.md",
+                "memory_type": "entities",
+                "after": "# Dota2Helper 中文 TTS 播报 zh is not supported 修复\n冻结 exe 中 TTS 播报报 `zh is not supported`，根因是 PyInstaller 未打包 unicode_rbnf 语言数据导致中文音素化失败。\n\n## 问题与根因\n- 2026-12-03 用户报告 `[TTS] 播报失败（已忽略）：zh is not supported`，推翻上一轮「冻结 exe 音色验证完成」结论\n- 报错唯一来源：`unicode_rbnf/engine.py:616` 的 `RbnfEngine.for_language(language)`，由 `phonemize_chinese.py:215` 以 `\"zh\"` 调用\n- 根因：`RbnfEngine.for_language(\"zh\")` 查 `_LANG_DIR/zh.xml`（实际为 `unicode_rbnf/rbnf/zh.xml`），frozen exe 未打包该数据文件\n- 源码环境 huayan/chaowen/xiao_ya 三音色合成全 PASS，只有 frozen exe 失败，差异在数据打包\n- selftest 仅等 300ms 且 worker 为 daemon 线程，进程退出强杀合成，「无失败告警」是假阴性\n\n## 修复与验证\n- 计划经 plan_review PASS（88→92），用户确认后实施\n- `dota2-helper.spec` 的 datas 加入 `collect_data_files('unicode_rbnf')`（顶部显式 import），返回 94 项含 zh.xml\n- 重建 exe：BUILD_EXIT=0，产物 504MB，models 355M 齐全\n- 归档验证：exe 内含 `unicode_rbnf/rbnf/zh.xml`（rbnf 相关 102 项），落到 `_MEIPASS/unicode_rbnf/rbnf/zh.xml`\n\n## 遗留状态\n- 冻结 exe 内真实 UI 验证门（g2pW 合成不再报错的直接验证）尚未完成\n- 过程产物 `__pycache__` 待清理\n- 已触发 P0 硬交接：交接文档 `D:/plan/dota2-helper/HANDOFF-CHAIN-Dota2HelperGui-h4-20261203-1615.md`，hop5 已排程\n- 核心 bug 已修，剩余 UI 验证/清理/收尾交下一跳"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

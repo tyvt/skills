@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-48d70623-8ad1-48b2-98c3-5171e846889c/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T00:29:53.715587+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/dota2helper技术/播报间隔与文案微调.md",
+                "memory_type": "entities",
+                "after": "# Dota2Helper 播报间隔与文案微调\nDota2Helper 在 2026-12-04 完成三项播报微调：出装播报去金币、日志去「播放完成」、语音间隔降至 0.5 秒。\n\n## 需求与改动\n- 用户要求：出装播报去掉「(XX金)」仅念装备中文名；日志不打印「播报完成」；pause_seconds 改 0.5。\n- gsi_server.py:389 出装播报去掉「(XX金)」，仅念装备名中文；:284/299 删除两条「播放完成」日志，保留此前要求的 [播报] 上屏。\n- config.toml:17/19 的 min_interval_seconds 与 pause_seconds 均改 0.5：段间等待取 max(pause_seconds, min_interval_seconds)，只改 pause_seconds 会被 min_interval=2.5 压制，两者同降才让实际间隔真为 0.5s。\n\n## 计划与审核\n- 计划经 plan_review PASS（80/100），sha256 d447fae5…，人工确认后实施。\n- P0 打回「只改 pause_seconds 无效」；P1 澄清 min_interval_seconds 仅在 :236 的 max() 使用一次、无其他限频点，改 0.5 安全。\n\n## 验证与收尾\n- py_compile + opendota_cache selftest + mock smoke（间隔=0.5、无播放完成、出装无金）全 PASS。\n- exe 重建 BUILD_EXIT=0，dist/config.toml 确认 0.5/0.5；--selftest 出图 dota2-helper-gui-20261204-082811.png 经自检（出装无金币、日志无播放完成、中文与下拉正常），用户确认通过。\n- 清理 bak-h5 两份、D:/tmp 日志与 smoke、TEMP 截图并复核为空，后台 job 结束；非 git 仓未提交，无待定项。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0f4d4ed6-cae4-4feb-91a2-6ee880fe2409/history/archive_007",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T03:17:33.757207+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/无锡市区h5技术修复/业主决策人脸选房循环修复.md",
+                "memory_type": "entities",
+                "after": "# 业主决策人脸选房无限循环修复（szh5/sfb）\n2026-12-02 在当前会话定位并修复业主决策「人脸→选房→回跳→再次人脸」无限循环，改用人脸持久化标志，已推送。\n\n## 问题根因\n- 首版修复（子模块 3b4cb2b、父仓 755e301、tag 202612021046）误让业主决策人脸成功后走 `goBdc()` 选房，用户反馈选完房又自动弹人脸、无限循环\n- `ownerDecisionFacePassed` 存在 pinia 内存态，第三方选房 `window.location.replace` 整页跳转后页面重载、store 重置为 false，`tryConsume` 又走 face\n- `isLingXiSuccess` 内存态同样在第三方往返后丢失，导致又去选房\n- 正确链路：业主决策需人脸+选房，回来调后端接口拿 url 跳决策页\n\n## 修复方案\n- `sfbFaceSession.js` 新增 `mark/is/clearOwnerDecisionFacePassed`，持久化 key `owner_decision_face_passed`（session/localStorage，跨第三方往返保留）\n- `sfbFaceAuth.js` 导出上述三个函数\n- `face.vue` 业主决策人脸成功 → `markOwnerDecisionFacePassed()` → `goBdc()` 选房\n- `usePortal.js` `tryConsume` 读持久标志：未人脸才刷脸、已人脸直接 `openOwnerDecisionVoteH5()`；主动点击 `confirmOwnerDecisionConfirm` 先 clear 标志确保重新人脸；去掉导致循环的 hasHouse/isLingXiSuccess 判断\n- `portal.js` 删除内存态 `ownerDecisionFacePassed` 及 resetFlowState 残留引用\n\n## 提交与验证\n- 修复版子模块 `77847c1`、父仓 `6acacd1`、tag `202612021115`\n- `node --check` 三个 JS 通过；未跑 build 与苏服办实机\n- 待重新部署验证：业主决策 → 人脸 → 选房 → 回来后端取 url → 决策页，不再二次刷脸/选房；若仍循环需反馈停留页面/是否重复弹人脸"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/无锡市区h5技术修复/sfb_face_guard.md",
+                "memory_type": "entities",
+                "before": "# 业主决策全路径强制人脸识别修复（szh5/sfb）\n无锡市区小程序嵌入H5 项目修复业主决策绕过人脸识别直接投票的问题，于 2026-12-02 在当前会话完成编码并推送。\n\n## 问题根因\n- 此前已上线「session 免扫 + bdc verifyResult」，但测试仍不刷脸，存在第二条绕脸路径\n- 业主决策在已绑房时走 `confirmOwnerDecisionConfirm` → 直接 `openOwnerDecisionVoteH5()`，未经过 `face`\n- 回跳 `tryConsumeOwnerDecisionPostAction` 未做人脸闸门；`face.vue` 人脸成功仅 `goBdc()`，不处理 `ownerDecisionVote`\n\n## 修复方案\n- `usePortal.js` 新增 `navigateToOwnerDecisionViaFace()`：确认/消费前必进 `/pages/face/face`，仅 `ownerDecisionFacePassed` 后才开投票或 `navigateToAddHouse`\n- `face.vue` 业主决策成功后回门户 `?resumeOwnerDecision=1`；选房仍 `goBdc()`\n- `portal.js` 新增 `ownerDecisionFacePassed` 状态\n- 选房链路不变：`bdc` 无 `verifyResult=true` → `face`\n\n## 提交与待办\n- 子模块 `dev_wuxi-sfb` commit `08c834f`（fix(portal): 业主决策与回跳统一先人脸识别）；父仓 `main-sfb` commit `eed8fb7`，tag `202612021015`\n- 交接文档：`D:/plan/无锡市区小程序嵌入H5/HANDOFF-CHAIN-sfb-face-all-paths-hop1-20261202-1000.md`\n- 线上 `szh5/sfb` 需用含 `08c834f` 的包重新 build/deploy 后再测：添加房屋、业主决策菜单、深链 `topicvote` 均应先进人脸；助手未跑 build 与苏服办实机",
+                "after": "# 业主决策全路径强制人脸识别修复（szh5/sfb）\n无锡市区小程序嵌入H5 项目修复业主决策绕过人脸识别直接投票的问题，于 2026-12-02 在当前会话完成编码并推送。\n\n## 问题根因\n- 此前已上线「session 免扫 + bdc verifyResult」，但测试仍不刷脸，存在第二条绕脸路径\n- 业主决策在已绑房时走 `confirmOwnerDecisionConfirm` → 直接 `openOwnerDecisionVoteH5()`，未经过 `face`\n- 回跳 `tryConsumeOwnerDecisionPostAction` 未做人脸闸门；`face.vue` 人脸成功仅 `goBdc()`，不处理 `ownerDecisionVote`\n\n## 修复方案\n- `usePortal.js` 新增 `navigateToOwnerDecisionViaFace()`：确认/消费前必进 `/pages/face/face`，仅 `ownerDecisionFacePassed` 后才开投票或 `navigateToAddHouse`\n- `face.vue` 业主决策成功后回门户 `?resumeOwnerDecision=1`；选房仍 `goBdc()`\n- `portal.js` 新增 `ownerDecisionFacePassed` 状态\n- 选房链路不变：`bdc` 无 `verifyResult=true` → `face`\n\n## 提交与待办\n- 子模块 `dev_wuxi-sfb` commit `08c834f`（fix(portal): 业主决策与回跳统一先人脸识别）；父仓 `main-sfb` commit `eed8fb7`，tag `202612021015`\n- 交接文档：`D:/plan/无锡市区小程序嵌入H5/HANDOFF-CHAIN-sfb-face-all-paths-hop1-20261202-1000.md`\n- 线上 `szh5/sfb` 需用含 `08c834f` 的包重新 build/deploy 后再测：添加房屋、业主决策菜单、深链 `topicvote` 均应先进人脸；助手未跑 build 与苏服办实机\n- 后续（2026-12-02 同日，tag 202612021115）发现本方案的内存态 `ownerDecisionFacePassed` 在第三方选房整页回跳后丢失，导致人脸→选房无限循环，已改为持久化标志，详见「业主决策人脸选房无限循环修复」"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

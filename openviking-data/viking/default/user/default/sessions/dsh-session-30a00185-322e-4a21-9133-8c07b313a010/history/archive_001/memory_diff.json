@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-30a00185-322e-4a21-9133-8c07b313a010/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T10:26:55.458353+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7174.md",
+                "memory_type": "entities",
+                "after": "# 禅道 Bug 7174\n苏住房测试H5「报事报修照片上传后，点开显示破图」，2026-12-02 完成代码级根因判定，进入修复实施阶段。\n\n## 问题与根因\n- 【苏住房测试H5】报事报修照片上传后点开显示破图；缩略图正常、仅点开预览破图。\n- 根因候选①（代码级确证）：`ImageGrid.vue:26-31` 的 `preview()` 把原始 `props.list` 原样交给 `uni.previewImage`，零 URL 解析；缩略图走 `<ZsImage :src=\"item\">` → `serverImageSrc` → `resolveMediaUrl`，故缩略图正常、点开破图。\n- `utils/index.js:154-178` H5 PROD 下 `resolveMediaUrl` 返回裸 `/zhi2-dev/...`（无 origin），预览 URL 相对，被 hash 路由解析。\n- `ZsUploader.vue:242` 的 `update:str` emit 解析后的 `mediaUrl` 而非原始 `fileSite`，落库串丢失可访问原始值。\n- 候选②「服务端对象不存在」无法用旧 key 复验（旧 key 是否真实存在已无法证明），但「缩略图正常、点开破图」唯一可解释路径为候选①，修法不变。\n\n## 实测证据\n- curl 双测（本地 8187 与测试网关）：`/zhi2-dev/<key>` 与 `/api/v2.0/zhi2-dev/<key>` 均 404，首页 200，当前落库串在任何层都取不到对象。\n- 测试域名已 curl 实测；部署面板查到 8187，账号 15190562801。\n- 因旧 key 全层 404，验证阶段改为新上传一张照片生成新 key 做实机验证，不依赖旧 key。\n\n## 修复计划与状态\n- 链路 `chain_id=bug7174repair`，hop=1；按 AGENTS P0 规则不设 maxHops、不因跳数终止，只看第 4 节未完成项清零（交接文档写 maxHops=10，冲突时按 AGENTS 更高优先级执行）。\n- 计划已 approved+human_confirmed（sha `cb4689de…`），build 基线通过，受 `dsh-plan-gate` 保护，可直接落地。\n- 待办 6 项：①P0 判定破图真因（本轮已完成）②`ZsUploader.vue` 加 `rawUrl`（emit 原值、delete 兼容）③`ImageGrid.vue:26-31` 预览前统一 `resolveMediaUrl` ④重新 build + 部署 8187、实机验证截图 ⑤验证门：截图入会话→用户确认→提交推送→禅道回写 resolved+附图 ⑥清理产物。\n- 2026-12-02 本轮工作区干净（`ImageGrid`/`ZsUploader` 均无 `rawUrl`），改动尚未应用；下一步实施改码与 build，验证门截图随后入会话，待用户确认后推送与回写禅道。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

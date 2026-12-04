@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-6cac86c7-519f-41fe-b23a-7a8cd27e17ae/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T07:08:00.052720+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/软件项目/dota2helper.md",
+                "memory_type": "entities",
+                "after": "# Dota2Helper 桌面助手\nDota2Helper 是围绕 Dota 2 辅助功能构建的桌面工具，目标包含 Windows 可执行程序与 Linux 构建脚本。\n\n## 功能目标\n- 原始目标包含 GSI 连接测试、OpenDota 数据更新入 SQLite、启动/停止/暂停控制，以及 Mock GSI 直接测试语音播报。\n- Windows 构建产物为 dist/Dota2Helper.exe（80MB）并随附 dist/config.toml；Linux 仅提供 build_linux.sh。\n- README.md 已补充 GUI、打包、配置随 exe 分发、SQLite 缓存说明，并将 selftest 项数改为 5 项。\n- 2026-12-03 的交接链 chain_id=Dota2HelperGui、hop=1、maxHops=10；第 4 节未完成项全部清空后链路终止。\n\n## 实现状态\n- app_gui.py 已包含离屏中文字体修复与 GUI INFO 日志级别修复。\n- build_exe.py 与 build_windows.bat 已改为通过构建包装脚本打包，并补齐 config.toml 随 exe 分发。\n- 清理过程只删除 build/ 与 __pycache__，保留 dist/；data/opendota.db 本就不存在且按需生成。\n- 本仓非 git，未提交推送。\n\n## 验证与归属\n- GUI selftest 截图路径为 C:/Users/Administrator/AppData/Local/Temp/dota2-helper-gui-20261203-150033.png，中文可读，日志含阵容锁定、TRIGGER/金币、TRIGGER/升级、[模拟GSI]。\n- 打包后的 exe 离屏自检输出 GUI_SELFTEST_OK，证明打包产物可运行且字体修复已编入。\n- py_compile 全部通过，两个后台构建任务均 completed。\n- 所属项目：Dota2Helper；验证日期：2026-12-03。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/qt_font_fix.md",
+                "memory_type": "entities",
+                "after": "# 离屏 Qt 中文方块修复\nQt offscreen 平台运行 GUI selftest 时字体库为空会导致中文渲染成方块，设置字体目录并选用中文字体可修复。\n\n## 问题根因\n- offscreen 平台默认不加载系统字体目录，字体查询结果为 TOTAL 0。\n- 未加载到中文字体时，GUI 截图和日志面板中的中文显示为方块。\n- 系统字体目录 C:/Windows/Fonts 下存在 Microsoft YaHei、SimHei 等中文字体。\n- 无 QApplication 时查询字体库会崩溃，必须先创建 QApplication 再查询。\n\n## 解决方案\n- 在 main() 中、selftest 前设置 QT_QPA_FONTDIR=C:/Windows/Fonts，使离屏环境加载系统字体。\n- 创建 QApplication 后通过字体数据库选择可用中文字体族。\n- 关键改动位于 app_gui.py:28/95/351。\n- 使用 py_compile、重跑 --selftest 和截图判读复核修复结果。\n\n## 验证与归属\n- 设置字体目录后字体库达到 187 个，包含 Microsoft YaHei 和 SimHei。\n- 最终截图中文全部可读，时间戳为 20261203-150033。\n- 所属项目：Dota2Helper；涉及文件：app_gui.py；验证日期：2026-12-03。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/gui_log_level.md",
+                "memory_type": "entities",
+                "after": "# GUI 日志面板过滤 INFO 修复\nDota2Helper GUI 模式中的 logger 默认级别为 WARNING，导致 LOG.info 输出的阵容锁定、TRIGGER 和[模拟GSI]日志无法进入面板。\n\n## 问题根因\n- gsi_server 的阵容锁定、TRIGGER 等触发日志使用 LOG=getLogger(\"dota2-helper\") 打印。\n- GUI 的 QtLogHandler 挂在 LOG 上，但 GUI 模式没有调用 basicConfig 设置 logger 级别。\n- logger 默认 WARNING 过滤 INFO，因此 LOG.info 日志全部被拦截。\n- CLI 模式 basicConfig 位于 app_gui.py:482，GUI 模式需要单独设置级别。\n\n## 解决方案\n- 在 QtLogHandler 挂载处设置 LOG.setLevel(logging.INFO)。\n- 保留 CLI basicConfig 的逻辑，只补上 GUI 模式的 logger 级别设置。\n- 修复后重跑 selftest，检查日志面板是否包含阵容锁定、TRIGGER 和[模拟GSI]。\n\n## 验证与归属\n- 日志面板包含阵容锁定、TRIGGER/金币、TRIGGER/升级以及多处[模拟GSI]。\n- TRIGGER/金币证据为金币 1401 达到 1400；TRIGGER/升级证据为等级 5→6。\n- 所属项目：Dota2Helper；涉及文件：app_gui.py、gsi_server 相关代码；验证日期：2026-12-03。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/pyinstaller_dis_patch.md",
+                "memory_type": "entities",
+                "after": "# PyInstaller 在 Python 3.10.0 下依赖分析崩溃修复\nPython 3.10.0 的 dis._unpack_opargs 已知 bug 会让 PyInstaller 6.22.3 在依赖分析阶段抛出 IndexError: tuple index out of range。\n\n## 问题根因\n- 构建失败表现为 IndexError: tuple index out of range，发生在 PyInstaller 6.22.3 分析依赖阶段。\n- 根因是 Python 3.10.0 的 dis.py 中 _unpack_opargs 在无参数 opcode 时未重置 extended_arg。\n- 该问题对应 PyInstaller issue #6301，属于 Python 3.10.0 与 PyInstaller 的经典兼容问题。\n- stderr 被截断后通过 spill 文件定位，traceback 为纯内部栈且未显示触发模块名。\n\n## 解决方案\n- 不修改系统标准库，避免越权并防止影响其他程序。\n- 新增 build_exe.py 作为构建包装脚本，在调用 PyInstaller 前 monkeypatch dis._unpack_opargs。\n- 包装脚本补齐 extended_arg 重置逻辑后再执行打包。\n- build_windows.bat 与 README.md 改为走包装脚本，并说明 config.toml 随 exe 分发。\n\n## 验证与归属\n- 重跑构建后输出 Build complete! 且 exit 0。\n- 产物 dist/Dota2Helper.exe 为 80MB，dist/config.toml 已补齐。\n- exe 离屏自检输出 GUI_SELFTEST_OK，证明打包产物可运行。\n- 所属项目：Dota2Helper；验证日期：2026-12-03。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

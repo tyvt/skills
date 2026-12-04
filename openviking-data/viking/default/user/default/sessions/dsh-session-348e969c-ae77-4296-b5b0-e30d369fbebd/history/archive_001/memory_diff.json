@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-348e969c-ae77-4296-b5b0-e30d369fbebd/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T10:14:47.592132+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/04/对外发布链接登录弹框根因确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-04，在 suzhufang-g（test 环境，localhost:8167，分支 develop/v2.6.2-suzhufang-maintain，子模块 zhi2-web-admin）排查禅道 bug 7283：未登录点击「对外发布链接」（/solicitation 公示页）不弹登录框、详情字段全为「-」；快照中的「重新登录」实为全局 401 认证弹框而非公示页登录弹框。确认后端对未登录请求返回 401（body 为 {\"code\":401,\"msg\":\"令牌不能为空\"}）；getDetail 因 noReject:true（提交 758db6b42 后拦截器把非 200 resolve 进 .then()）使仅写在 .catch() 的登录弹框永不触发；getList 虽有 res.code==4001 判断但未被使用。/solicitation 在登录白名单，loginDialog.vue 为公示页登录弹框组件。\n# 2026-12-04 (Friday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7283\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Confirmed: backend returns `{\"code\":401,\"msg\":\"令牌不能为空\"}` (HTTP 200). With `noReject:true`, this resolves into `.then()` instead of `.catch()`, so the login dialog never opens and `detailData` stays empty (all \"-\"). Let me confirm `getList` is unused and check recent history.\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The root cause is confirmed: commit `758db6b42` made `noReject` resolve non-200 codes into `.then()`, so `getDetail`'s login dialog (only in `.catch()`) never fires. Let me verify that commit's diff."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/04/对外发布链接登录弹框修复实施.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-04，用户确认禅道 7283 修复计划 v3（plan_review PASS，94/100）。修复方案：仅在 index.vue 的 getDetail().then() 加显式三分支——无 res 直接返回；401/4001 弹登录框并 return；仅 code 缺省或 200 才赋值；登录成功刷新由现有 @confirm=\"getDetail\" 覆盖，不改 request.js 与路由。修复已落地 index.vue 的 getDetail 三分支，单文件 eslint 通过；构建 npm test 尚未执行。\n# 2026-12-04 (Friday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7283\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: User confirmed. Let me update the plan frontmatter with the approved values and set up baseline build before editing.\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Now let me apply the fix with explicit three-branch logic.\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Fix applied. Let me run targeted lint on the changed file.\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Lint passes. Now I need to rebuild so the served dist reflects the fix. Let me check the build output target first."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/04/修复会话成本交接排程.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-04，禅道 7283 修复会话累计约 1.01M 越过 1.00M 自动交接档位，触发 P0 成本交接并停手。已生成交接文档 D:/plan/苏住房G/HANDOFF-CHAIN-禅道7283对外发布登录弹框-hop1-20261204-1812.md（9 节，第 5 节含 chain_id、hop=1、maxHops=10），排程下一跳 schedule-67d7a992-... 于 18:13:09 触发（new_once），接续会话读交接文档第 9 节继续。已完成：根因定位、计划确认、修复落地、单文件 eslint 通过；未完成：npm test 构建、实机验证弹框截图+用户确认、提交推送、回写禅道附图、清理收尾。\n# 2026-12-04 (Friday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7283\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: A P0 handoff instruction was injected. Let me load the session-handoff skill to follow it precisely.\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: I must execute the handoff now. Let me get the current timestamp for the handoff document and DTSTART.\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Now let me schedule the next hop with a fresh DTSTART.\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: P0 成本交接已执行完毕，本会话按指令停手，不再继续。\n\n**交接摘要**\n\n- **触发**：累计等效成本 1.01M，越过自动交接档位 1.00M（mid，上限 10 跳）。\n- **交接文档**：[HANDOFF-CHAIN-禅道7283对外发布登录弹框-hop1-20261204-1812.md](D:/plan/苏住房G/HANDOFF-CHAIN-禅道7283对外发布登录弹框-hop1-20261204-1812.md)（9 节完整载荷，第 5 节含 chain_id/hop/maxHops）。\n- **已完成**：禅道 7283 根因定位（后端 401 + 前端 `noReject` 使错误进 `.then`，登录弹框只在 `.catch`）；计划 v3 PASS 且用户确认；修复已落地 `index.vue` 的 `getDetail` 三分支；单文件 eslint 通过。\n- **未完成**：build（`npm test`）→ 实机验证截图+用户确认 → 提交推送 → 回写禅道附图 → 清理收尾。\n- **下一跳**：已排程 hop1（id `schedule-67d7a992-...`，18:13:09 触发，`new_once`），新会话将读交接文档第 9 节接续，不重跑已完成项。\n\n代码修复本身已完成并通过静态检查；剩余为构建、实机验证门与提交回写，交由接续会话按文档执行。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

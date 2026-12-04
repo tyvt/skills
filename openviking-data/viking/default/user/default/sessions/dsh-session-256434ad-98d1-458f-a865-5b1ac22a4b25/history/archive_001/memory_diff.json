@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-256434ad-98d1-458f-a865-5b1ac22a4b25/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T07:53:26.497973+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/需求/requirement_1596.md",
+                "memory_type": "entities",
+                "after": "# 需求1596：业委会选举委员数三端改造\n工作链 `需求1596-业委会选举委员数三端改造` 已到第26跳且无跳数上限，覆盖两个 C 端组件改动。\n\n## 目标与流程\n- 放大两个 C 端组件中校验提示文字的字号。\n- 移除“下一步”按钮的禁用，点击下一步时调用既有 validate() 弹出提示。\n- 必做顺序：基线构建 → 方案审批 → 编辑 → 重新构建 → agent-browser 模拟截图 → 验证门禁 → 用户确认。\n\n## 约束\n- 该链路禁止插入数据库、提交、推送或回写禅道；用户此前要求暂缓这些动作。\n\n## 构建诊断（2026-12-02）\n- 基线构建因 esbuild panic 崩溃，根因是 Windows 提交限额/页面文件耗尽（fatal error: out of memory，VirtualAlloc errno=1455）。\n- 页面文件 PeakUsage 达到 20479/20420 MB，约剩 1.4 GB 可用虚拟内存；一个 2.8 GB 的 node 进程是 DSH 测试框架本身，不能杀掉。\n- 曾改过一次表单，设置 GOMAXPROCS=1 以降低 esbuild 链接器并发；之后提交压力缓解（CurrentUsage 3676 MB）。\n- 每个目标文件中 disableNext 恰好有两处引用（模板和定义），因此移除是安全的。\n\n## 工作产物\n- 会话标识：`session-256434ad-98d1-458f-a865-5b1ac22a4b25`。\n- 四段式方案已写入并提交 plan_review；提交时必须通过 plan_path（不是 plan）传入，并包含 OOM 回退说明。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

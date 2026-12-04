@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-68876fdf-4ae2-4482-9a4a-afa31d7982e0/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T01:21:58.035492+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7121.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷7121切换区域后所在房屋未更新\n物业手持端（分支 main-suzhufang）禅道缺陷 7121 的代码修复已落地并经构建通过；截至 2026-12-01 hop1 因前端验证门未通过，已按 P0 硬交接排程 hop2，未提交/推送/回写禅道。\n\n## 问题与修复\n- 缺陷：禅道 7121「物业手持端首页把物业管理区域从 A 切到 B 后，进入「我要报修/我要报事」提交页，「所在房屋」仍显示旧区域 A，应更新为新区域 B」。\n- 根因定位在 submit.vue；修复已落地 4 处 edit（submit.vue:533-565：onShow 按 loadedComplexId 判定区域变更→清空旧房屋/小区/设施字段→按新区域 getHouseList(currentComplexId) 重载；:290-307 序号防竞态）。\n- 禅道查询、附件识图、根因定位已完成不重跑；计划 approved + human_confirmed；基线及改动后构建均 BUILD_EXIT=0，本会话不重跑 build。\n\n## 验证环境与数据\n- agent-browser 原生 exe 0.43.0、token 就绪、临时目录产物齐全；登录态 key 为 localStorage `user`（整个 state，含 token/projectId/selectedComplex），Pinia 无持久化插件。\n- JWT 含 userId=2070049791839645696、userName=601117997、terminalType=B；token 有效（profile 接口 HTTP 200，用户李翠萍）。\n- 账号下 9 个可切区域；A 区昆山绿城玫瑰园（projectId=2100839270095360001）房屋 position「绿城玫瑰园-1幢-1-1室（1、2） / 绿城玫瑰园一区1幢」与禅道附件截图吻合，复现场景成立。\n- 提交页 URL 可实机渲染全页截图（已自检非空，1256×1676）但「所在房屋」为空（\"请选择您所在的房屋\"），不能作为通过证据。\n\n## 阻塞与交接\n- 受阻根因：agent-browser 的 open/改 hash 无法驱动 uni-app 页面栈 onShow；注入登录态能进提交页但房屋列表始终为空，XHR/fetch 钩子均未捕获房屋请求，属自动化工具限制非代码缺陷。\n- 前端验证门为硬门：无有效证据图且用户未确认前禁止提交/推送/回写禅道；本会话未提交、未推送、未回写，过程产物待清理。\n- 用户提示改用「真实 UI 登录 + 点击卡片/返回」路线，已备 ui-login.mjs：登录页 3 输入框（账号/密码/验证码）+ 验证码图（img[2]，data:image/jpeg;base64），CLI `node solve-captcha.mjs <图片> --json` 可识别。\n- P0 硬交接（等效成本 1.00M 触顶）：产出 hop2 文档 HANDOFF-CHAIN-bug7121切换区域后所在房屋未更新-hop2-20261201-0920.md（9 节，第 5 节 chain_id/hop=2/maxHops=10），排程 schedule-2feb57b0…（09:20:43 +08:00，target=new_once），已确认位于会话列表最顶部。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-662a5037-8073-4f98-8dd0-f2128ea23ae1/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T02:55:31.119517+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/fund投资推送技术/csi_broad_index_restore.md",
+                "memory_type": "entities",
+                "after": "# 沪深300/中证500/中证1000指数恢复与新增\nfund 投资推送仓库从 git 历史恢复了沪深300(000300)、中证1000(000852)并新增中证500(000905)，完成全量数据拉取、买点恢复与 HTML 重生成；前端验证门与提交推送留待下一跳。\n\n## 注册与架构\n- 采用历史命名 `HS300_INDEX`/`ZZ500_INDEX`/`ZZ1000_INDEX`，在 `config/indices.py` 注册三指数，模板沿用 SPX 恢复提交 `2f7738c`\n- `CN_BROAD_INDICES` → `iter_tracked_csindex_perf_codes` → `iter_all_csindex_perf_codes` 自动驱动配置、数据、信号、报告、回测覆盖\n- 阈值取 `604266c^:config.py:821-876` 历史值（用户选「恢复历史值」）；6 个已移除旧键（PE/PB 买入过滤、估值卖出）跳过，仅映射当前支持的键\n- 扩展 5 处硬编码 `000688`/`KC50` 注册点；腾讯行情符号 `000300`→`sh000300`、`000905`→`sh000905`、`000852`→`sh000852`\n- `signal_param_catalog.py:202` 参数扫描扩展到三代码；`report.py` 无需改（module 为显示标签，默认 `cn_broad`）；`validate_data_baostock.py` 不在范围\n\n## 数据与验证\n- `sync_data_cache.py` exit 0：000300 自 2004-12-31（基日）、000905 自 1990、000852 自 2007-07-31（基日），均至 2026-12-03\n- `index_meta.py` 补基日；`README.md`、`DATA_SOURCES.md` 更新覆盖表\n- `py_compile` 全过；三代码配置与买点冒烟通过，000300 当前 is_buy=True\n- `backtest_trade_signals.py` exit 0，`output/backtest/trade_inception_present.html`/`.md` 已重生成；`daily_sync_and_regen.py --dry-run` exit 0\n\n## 待办与交接\n- 计划 `session-9a91072b705d.md`（v4，审核 88 分，已人工确认）；成本触顶 1.01M 触发 P0 交接\n- 前端验证门（agent-browser 截图 + 用户确认）与提交推送未执行；交接文档 `HANDOFF-CHAIN-fund-restore-csi300-500-1000-hop1-20261204-1053.md`\n- 下一跳 `schedule-cc066085…` 10:54:17 触发；注入 P0 指令 maxHops=10 与 AGENTS.md「无最大跳数」冲突，本轮以注入指令为准"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/技术模式/市场数据同步管线与跟踪范围.md",
+                "memory_type": "entities",
+                "before": "# Market Data Sync Pipeline And Tracking Scope\nThe investment push project uses sync_market_duckdb.py as the full sync entry, advancing local caches to the latest trading day in the network → CSV → StockDB → DuckDB order.\n\n## Sync Entry And Commands\n- Recommended full entry: `python sync_market_duckdb.py`; flow is network → CSV → StockDB → DuckDB.\n- When the cache is judged fresh, a non-force sync skips old codes; add `--force` to refresh the network cache.\n- Local integrity check: `sync_data_cache.py --check-local`; exit code 0 means the index data cache is complete.\n- To backfill individual stocks, first install `stock_sdk`, then run `sync_market_duckdb.py --stockdb-only`.\n\n## Tracking Scope\n- Current sync tracking covers 4 indices: 000688, 000906, CYB, NDX.\n- H30269 is active in the backtest/HTML path as a buy-only dividend low-volatility index; on 2026-11-30 it was added to the chart dropdown with NDX/399006/000688.\n- 000300, 000905, and SPX remain old caches outside the tracked range; their stale end dates are normal.\n\n## Environment And Limits\n- StockDB→DuckDB depends on local `stock_sdk`; if missing it reports `No module named 'stock_sdk'`, which is an environment issue.\n- DuckDB stock `stock_daily` was previously 0 rows; failure in that stage does not affect this cache update.\n- Free data sources often lag the latest trading day by 1–2 days; evening runs must wait for the interface to publish same-day closing data.",
+                "after": "# Market Data Sync Pipeline And Tracking Scope\nThe investment push project uses sync_market_duckdb.py as the full sync entry, advancing local caches to the latest trading day in the network → CSV → StockDB → DuckDB order.\n\n## Sync Entry And Commands\n- Recommended full entry: `python sync_market_duckdb.py`; flow is network → CSV → StockDB → DuckDB.\n- When the cache is judged fresh, a non-force sync skips old codes; add `--force` to refresh the network cache.\n- Local integrity check: `sync_data_cache.py --check-local`; exit code 0 means the index data cache is complete.\n- To backfill individual stocks, first install `stock_sdk`, then run `sync_market_duckdb.py --stockdb-only`.\n\n## Tracking Scope\n- 截至 2026-12-03，同步跟踪覆盖 4 个指数（000688、000906、CYB、NDX）；2026-12-04 通过 `CN_BROAD_INDICES` 新增 000300、000905、000852 并已拉取全量数据至 2026-12-03。\n- H30269 is active in the backtest/HTML path as a buy-only dividend low-volatility index; on 2026-11-30 it was added to the chart dropdown with NDX/399006/000688.\n- 此前「000300/000905/SPX 为范围外旧缓存、结束日期滞后属正常」的说法自 2026-12-04 起对 000300、000905 不再适用（已全量至 2026-12-03）；SPX 已在提交 2f7738c 中恢复。\n\n## Environment And Limits\n- StockDB→DuckDB depends on local `stock_sdk`; if missing it reports `No module named 'stock_sdk'`, which is an environment issue.\n- DuckDB stock `stock_daily` was previously 0 rows; failure in that stage does not affect this cache update.\n- Free data sources often lag the latest trading day by 1–2 days; evening runs must wait for the interface to publish same-day closing data."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

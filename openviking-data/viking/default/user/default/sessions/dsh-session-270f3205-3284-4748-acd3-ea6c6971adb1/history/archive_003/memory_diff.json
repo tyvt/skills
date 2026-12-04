@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-270f3205-3284-4748-acd3-ea6c6971adb1/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T08:53:16.624634+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited/memories/events/2026/12/01/附件下载真机仍失败.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-01 用户反馈在 https://kwt.ksjzaq.com/#/ 点击附件仍不能下载。\n# 2026-12-01 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited]**: https://kwt.ksjzaq.com/#/点了还是不能下载"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited/memories/entities/技术模式/miniprogram_h5_download.md",
+                "memory_type": "entities",
+                "after": "# 小程序 H5 附件下载修复\n鹿路通微信小程序内嵌 H5（zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c）的附件下载在手机端失败、PC 端正常，经两轮修复定位为小程序环境误判导致走错下载分支。\n\n## 问题与根因\n- 访问入口 `https://kwt.ksjzaq.com/#/`；手机点击下载无反应（Android 空白标签页、iOS 跳转被拦截），PC 端小程序正常。\n- 根因：`isInMiniProgram()` 依赖 `window.wx.miniProgram.getEnv` 异步回调，手机端不回调/注入晚导致误判为 false，落入 `downloadFileViaBrowser` 的 blob `<a download>` 分支。\n- 文件端点需 Bearer token，普通 `window.open(url)` 会 401，不能直接打开。\n\n## 修复过程\n- 2026-11-11 提交 `0d3ceba`（tag `202611111650`）：`src/utils/wxJssdk.js` 桥接下载改绝对地址（`window.location.origin` + path，因 `resolveServerAssetUrl` 在 H5 返回相对路径）；`src/utils/index.js` 非小程序 PDF 改走应用内 `filePreview` 鉴权预览页。\n- 该版把下载又降级为预览，未满足用户「直接下载」诉求，也未解决手机误判根因。\n- 2026-12-01 提交 `d275817`（tag `202612011650`）：`isInMiniProgram()` 增加同步 UA 兜底（小程序 UA 含 `miniProgram`）并给 `getEnv` 加 1 秒超时；`download:true` 去掉预览降级、统一走下载。\n\n## 验证与状态\n- 两轮均 `npm run build` 通过（DONE Build complete，exit 0；warnings 为预存在）。\n- 小程序真机桥接行为无法在普通浏览器自动化复现，需真机确认；2026-12-01 用户反馈 `https://kwt.ksjzaq.com/#/` 点击仍不能下载，触发第二轮修复。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/苏住房g技术/suzhufang_g_env.md",
+                "memory_type": "entities",
+                "before": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-29T17:41:49+08:00\r\nverdict_note: 苏住房G utils/request.js-189 正是 config.headers['Authorization']='Bearer '+getToken()，端口/网关/验证码为环境事实且隐私以 ov_privacy 占位，描述一致\r\n---\r\n# 苏住房G 测试环境与登录\r\n苏住房G（zhi2-web-admin）前端由本机 nginx 8101 提供服务，浏览器实机验证需要先走带图形验证码的接口登录、再注入 token。\r\n\r\n## 部署与访问\r\n- 验证地址 `http://localhost:8101`，由 nginx 配置 `苏住房G.conf` 服务 dist 根目录 `D:/repository/苏住房G/dist`。\r\n- 部署登记表里没有苏住房条目，只能通过 nginx 配置与监听端口定位站点（nginx PID 24288 监听多个端口）。\r\n- 项目根目录没有 `.env`；测试环境取值来自 nginx 配置引用的 `.env.test` 类示例文件。\r\n- 8101 反代指向 dev 网关 `suzhou.dev.zhi.com`；测试库数据（如防汛大屏险情速报事件）在本地看不到，实机验证需临时把代理切到测试网关（备份→改→reload→验证→恢复）。\r\n\r\n## 登录与鉴权\r\n- 测试登录用户 `{{ov_privacy:ambiguous}}`，密码存放在 `%TEMP%\\e2e_pass.txt`，辅助脚本 `e2e-login-keys.cjs` 描述登录做法。\r\n- 8101 网关 `/v2.0/code` 返回 base64 验证码图片（在 `data`）与顶层 `uuid`，需 OCR；旧的 8080 网关直接返回验证码文本。\r\n- 8101 提交登录后会跳到测试网关自身的登录页 `https://180.101.184.99:8280/login`：账号与验证码已带过去但密码为空，需再填一次密码和本页验证码；网关登录接口为 `POST /api/v2.0/security/auth/userLogin`。\r\n- 登录相关 el-message 提示约 3 秒自动消失（4 秒后再查已查不到），应一次异步 eval 完成「填码→点登录→等约 1.5s→抓错误提示」。\r\n- 验证码是算式题，2026-11-24 实机出现「3+4=7」「9*2=18」「8+7=15」；整页大图 OCR 不稳，可单独取验证码小图（如 `window.__cap2`）解码放大后再识别。\r\n- 登录成功返回 `data.accessToken`；应用把它存在 `sessionStorage['Admin-Token']`，注入浏览器即可跳过手工登录进后台。\r\n- 接口调用需带请求头 `Authorization: Bearer <token>`（`request.js:189`）。\r\n\r\n## 业务路由\r\n- 隐患处置列表路由 `/safety/electrocar/hazard`，详情路由 `/safety/electrocar/hazard/:id`。\r\n- 路由由后端驱动（SYS_MENU）动态注入，只有 `router.getRoutes()` 能枚举全部路由。",
+                "after": "---\naudit_status: valid\nlast_checked: 2026-11-29T17:41:49+08:00\nverdict_note: 苏住房G utils/request.js-189 正是 config.headers['Authorization']='Bearer '+getToken()，端口/网关/验证码为环境事实且隐私以 ov_privacy 占位，描述一致\n---\n# 苏住房G 测试环境与登录\n苏住房G（zhi2-web-admin）前端由本机 nginx 8101 提供服务，浏览器实机验证需先走带图形验证码的接口登录、再注入 token。\n\n## 部署与访问\n- 验证地址 `http://localhost:8101`，由 nginx 配置 `苏住房G.conf` 服务 dist 根目录 `D:/repository/苏住房G/dist`。\n- 部署登记表无苏住房条目，只能靠 nginx 配置与监听端口定位站点（nginx PID 24288 监听多个端口）。\n- 项目根目录无 `.env`；测试环境取值来自 nginx 配置引用的 `.env.test` 类示例文件。\n- 8101 反代指向 dev 网关 `suzhou.dev.zhi.com`；测试库数据（如防汛大屏险情速报事件）本地看不到，实机验证需临时把代理切到测试网关（备份→改→reload→验证→恢复）。\n\n## 登录流程\n- 测试登录用户 `{{ov_privacy:ambiguous}}`，密码在 `%TEMP%\\e2e_pass.txt`，辅助脚本 `e2e-login-keys.cjs` 描述登录做法。\n- 8101 网关 `/v2.0/code` 返回 base64 验证码图片（在 `data`）与顶层 `uuid`，需 OCR；旧 8080 网关直接返回验证码文本。\n- 8101 提交登录会跳到测试网关登录页 `https://180.101.184.99:8280/login`：账号与验证码已带过去但密码为空，需再填一次密码和本页验证码；网关登录接口 `POST /api/v2.0/security/auth/userLogin`。\n- 验证码是算式题，2026-11-24 实机出现「3+4=7」「9*2=18」「8+7=15」；整页大图 OCR 不稳，可单独取验证码小图（如 `window.__cap2`）解码放大后再识别。\n\n## 鉴权与提示\n- 登录相关 el-message 提示约 3 秒自动消失（4 秒后再查已查不到），应一次异步 eval 完成「填码→点登录→等约 1.5s→抓错误提示」。\n- 登录成功返回 `data.accessToken`；应用存在 `sessionStorage['Admin-Token']`，注入浏览器即可跳过手工登录进后台。\n- 接口调用需带请求头 `Authorization: Bearer <token>`（`request.js:189`）。\n\n## 业务路由\n- 隐患处置列表路由 `/safety/electrocar/hazard`，详情路由 `/safety/electrocar/hazard/:id`。\n- 路由由后端驱动（SYS_MENU）动态注入，只有 `router.getRoutes()` 能枚举全部路由。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

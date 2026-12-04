@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-ca1ee551-c971-42b3-872c-930875572e38/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T03:36:36.226423+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/entities/code_repository/shimin_h5_b.md",
+                "memory_type": "entities",
+                "after": "# zhi2-mobile-shimin-h5-b-unlimited\nzhi2-mobile-shimin-h5-b-unlimited is the handheld H5 client repository involved in ZenTao 7120's portal logout redirect work.\n\n## Repository Identity\n- GitLab path: `gitlab.zhi.com/zhi-wuxi-huishan-product-fe/zhi2-mobile-shimin-h5-b-unlimited`.\n- The session peer identity corresponds to this project and was used for hop23 browser and handoff work.\n- It is distinct from the C-end repository `zhi2-mobile-shimin-h5-c-unlimited` already recorded in memory.\n\n## Relevant Code and Behavior\n- `login/index.vue:263-269` calls `savePortalReturnUrl()` only when `portalTokenByTicket(urlTicket)` returns a valid token string.\n- The ticket-source flow uses `window.open` from the portal tab with a `ticket`, then writes `portal-return-url` through the real ticket-exchange chain.\n- Logout from the handheld \"My\" page must perform a whole-page redirect to `http://localhost:8092/` for ticket-source entries.\n\n## Work State\n- Commit `ea6c0be` had been pushed for ZenTao 7120, but the DBX/ZenTao bug remained active pending writeback as of 2026-12-01.\n- Branch B verification passed in hop22; branch A verification remained the highest-priority pending task after hop23.\n- Hop23 wrote only the handoff document `HANDOFF-CHAIN-禅道7120退出登录返回门户-hop24-20261201-1132.md` and a schedule; it made no production code change or ZenTao writeback."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/entities/technical_pattern/portal_ticket_return.md",
+                "memory_type": "entities",
+                "after": "# Portal Ticket Return Gate\nThe handheld login flow persists the portal return URL only after a successful ticket exchange.\n\n## Code Behavior\n- In `login/index.vue:263-269`, `savePortalReturnUrl()` is called only after `portalTokenByTicket(urlTicket)` succeeds and returns a valid token string.\n- A fake ticket returns HTTP 400, so it does not write `portal-return-url`.\n- The chain forbids mock-token bypass; a legal token must come from a real login.\n\n## Verified Path\n- Branch A opens a new tab from the t1 portal tab with `window.open` and a `ticket`, making the portal the referrer.\n- The ticket-exchange chain then writes `portal-return-url`, which must be confirmed with eval before logout verification.\n- Branch B was already verified in hop22 and was explicitly not to be rerun in hop23.\n\n## Source Context\n- This pattern was recovered in hop23 from the bug7120 handoff, hop13 real ticket-exchange notes, hop22 handoff, and targeted code reads.\n- It applies to ZenTao 7120 in the `zhi2-mobile-shimin-h5-b-unlimited` handheld client.\n- At the time of review, t2/t4 used `user=mock-token-z7120` and lacked a legal login state."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [
+        {
+            "memory_type": "entities",
+            "page_id": 101,
+            "reason_code": "peer_not_allowed",
+            "reason": "Target peer is outside the allowed memory scope"
+        }
+    ],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 1
+    }
+}

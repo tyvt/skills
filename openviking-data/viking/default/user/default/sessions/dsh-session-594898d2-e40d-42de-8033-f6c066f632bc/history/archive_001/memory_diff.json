@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-594898d2-e40d-42de-8033-f6c066f632bc/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T06:06:43.563642+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/stale_html_product.md",
+                "memory_type": "entities",
+                "after": "# 生成HTML产物未重生成导致改动不生效\n当代码改动位于 Python 生成模板中时，已存在的 HTML 产物不会自动更新，必须重新生成产物才能生效，否则用户打开后仍看到旧行为。\n\n## 问题根因\n- 改动在 Python 生成模板（backtest_html.py）中，但实际产物是预先生成的静态 HTML\n- 相关任务 hop1 只改了模板并生成一个 TEMP 验证页，实际产物 output/backtest/trade_inception_present.html 从未重新生成\n- 产物修改时间 11:13:22 早于改码时间 13:52，确认产物先于改动生成\n- 产物 :624 仍为 setInterval(liveRefresh, 60000)、:562 仍为原始 fields[30]，是用户反馈\"并没有5s刷新\"的真正根因\n\n## 排查与修复\n- 直接检查产物文件关键代码行（setInterval 间隔）确认是否为旧代码，而非只看模板源码\n- 比对产物修改时间与代码改动时间，确认产物是否先于改动生成\n- 模板新代码已就位：:994 为 setInterval(liveRefresh, 5000)、:158 文案已改\n- 修复后必须重新生成实际产物，并 grep 核对关键行由 60000 变为 5000\n\n## 验证与归属\n- 所属项目：fund-realtime-5s-trading（回测面板实时行情 5s 刷新，仅交易时段）\n- 关联新需求：时间戳格式化为 YYYY-MM-DD HH:MM:SS（backtest_html.py:906/:966），需走 plan_review 与人工确认\n- 来源会话时间：2026-12-04"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -4,7 +4,7 @@ last_checked: 2026-11-29T03:27:35+08:00
 verdict_note: zentao-analyzer技能目录含resolvedBuild/resolution等HTTP表单回写要素
 ---
 # 禅道 Bug 回写须提交 HTTP 表单
-禅道 bug 从 active 改 resolved 并填「解决方案」时，须通过 HTTP 表单提交，不能直接 SQL UPDATE zt_bug，否则 zt_action 无记录、操作历史空白。
+禅道 bug 从 active 改 resolved 并填「解决方案」时，须通过 HTTP 表单提交；若走 DBX 直连绕行，则必须同步写 `zt_action`，不能只 SQL UPDATE `zt_bug`，否则操作历史空白。
 
 ## 根因
 - 禅道状态流转与解决方案是「动作」驱动：状态变更和备注由 zt_action 承载，直接改主表只改结果、不留动作。
@@ -17,6 +17,7 @@ verdict_note: zentao-analyzer技能目录含resolvedBuild/resolution等HTTP表�
 ## 解决方案
 - 表单提交前抓齐 uid / resolvedBuild / resolution 三项，resolution 用枚举 value。
 - 提交后回查 zt_bug（状态）与 zt_action（操作历史），两张都对才算闭环。
+- 若走 DBX 直连绕行，必须在同一事务中同步 INSERT `zt_action` 并写入 comment/files，不能只 UPDATE `zt_bug`。
 - 状态流转边界 active → resolved → closed，关闭是另一步别混做。
 - 解决方案备注用三段式：根因（机制）+ 修复（文件/接口/字段）+ 提交号。
 - 指派人 assignedTo 按「谁提单谁回归」回指提单人，汇报里写明此选择。
@@ -31,8 +32,8 @@ verdict_note: zentao-analyzer技能目录含resolvedBuild/resolution等HTTP表�
 {
   "category": "技术模式",
   "name": "zentao_http_resolve",
-  "source_extraction_id": "59460bd227de48aaac7eed677d51a6cc",
-  "version": 1,
+  "source_extraction_id": "91de78ea610d4ec8bf881ed9cada6cba",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

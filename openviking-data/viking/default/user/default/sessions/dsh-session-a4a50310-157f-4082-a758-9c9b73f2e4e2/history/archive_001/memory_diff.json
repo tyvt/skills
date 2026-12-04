@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a4a50310-157f-4082-a758-9c9b73f2e4e2/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T05:40:20.852947+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7138.md",
+                "memory_type": "entities",
+                "before": "# 禅道缺陷 7138 首页常用功能对齐工作台\n禅道缺陷 7138「首页的常用功能需要和工作台的常用功能保持一致」：2026-12-01 完成步骤/备注/两图核对、代码定位与实机复现，已写 9 节硬交接文档 hop1 并排程 hop2；计划仍为 draft，dsh-plan-gate 未过，禁止改码。\n\n## 问题与证据\n- 链接 `http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7138`；标题诉求为首页常用功能对齐工作台，但步骤写「统计概览、组织架构、我的点击提示\"网络错误，请稍后重试\"」，两者指向不同事项；用户跳过范围确认，按标题推进并留意 tab 网络错误。\n- 结果图 fileID 25175 为 `pages/home/index`，常用功能 3 项（报修工单/报事工单/设施设备）；期望图 fileID 25176 为 `pages/workbench/index`，常用功能 8 项，多出巡检记录/巡查填报/隐患上报/物业自查/汛中巡检。\n- 代码：home `commonFunctions`（`src/pages/home/index.vue:131`）3 项，工作台常用功能（`src/pages/workbench/index.vue:55-101`）8 项；统计概览/组织架构/我的为独立底部 tab 页。\n- 核心结论：首页与工作台常用功能不一致属实；tab 网络错误为后端接口加载失败，非本仓前端缺陷。\n\n## 复现过程\n- 测试端口 8182；agent-browser 实机复现，登录页图形验证码为 base64 data URL（存文件 OCR 识别），uni-app 输入框 v-model 不响应 fill，改用 type 逐字符键入后登录成功。\n- 实机证实三现象：首页常用功能 3 项、工作台 8 项、统计概览/组织架构 tab 报「网络错误，请稍后再试」。\n- 确认工作台 H5 跳转常量与映射定义位置，供首页复用跳转逻辑。\n\n## 交接与遗留\n- 收到 P0 硬交接指令并加载 session-handoff skill；12:37:21 写 9 节交接文档。\n- 交接载荷 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7138首页常用功能对齐工作台-hop1-20261201-1237.md`（9 节，chain_id=禅道7138首页常用功能对齐工作台，hop=1/10）。\n- 下一跳 hop2 已排程，12:37:58 投递到新会话 `session-a4a50310…`。\n- 未完成：计划送审→人工确认→补基线 build→实施三处改动→改后构建→验证截图入会话→用户确认→提交推送+禅道回写附图→清产物；计划仍为 draft（`session-5f43fbd2-….md`），`dsh-plan-gate` 未过，禁止改码。",
+                "after": "# 禅道缺陷 7138 首页常用功能对齐工作台\n禅道缺陷 7138「首页的常用功能需要和工作台的常用功能保持一致」于 2026-12-01 第 2 跳完成修复、实机验证、提交推送与禅道回写 resolved/fixed，链路终止。\n\n## 问题与证据\n- 链接 `http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7138`；标题诉求为首页常用功能对齐工作台，步骤却写「统计概览/组织架构/我的点击提示网络错误」，两者指向不同事项；用户跳过范围确认，按标题推进。\n- 结果图 fileID 25175（pages/home/index）常用功能 3 项（报修工单/报事工单/设施设备）；期望图 fileID 25176（pages/workbench/index）8 项，多出巡检记录/巡查填报/隐患上报/物业自查/汛中巡检。\n- home `commonFunctions`（`src/pages/home/index.vue:131`）3 项 vs 工作台（`src/pages/workbench/index.vue:55-101`）8 项；统计概览/组织架构/我的为独立底部 tab 页；tab 网络错误为后端接口失败、非本仓前端缺陷，按计划排除。\n\n## 复现与实施\n- 测试端口 8182；agent-browser 登录页图形验证码为 base64 data URL（存文件 OCR 识别），uni-app 输入框 v-model 不响应 fill，改用 click+Control+a+keyboard type 逐字符键入；实机证实首页 3 项/工作台 8 项/tab 报网络错误，确认工作台 H5 跳转常量与映射供首页复用。\n- 12:37 写 9 节硬交接文档 `D:/plan/物业手持B端/HANDOFF-CHAIN-禅道7138首页常用功能对齐工作台-hop1-20261201-1237.md`（chain_id=禅道7138首页常用功能对齐工作台，hop=1/10，本会话实为第 2 跳），排程 hop2。\n- 计划审核 pass（78 分、0 P0、3 P1），用户人工确认后实施；P1 纳入处理（核对 token/complexId 来源、openH5 空值校验与失败提示、8 key 逐项截图）。\n- 改动 `src/pages/home/index.vue` 三处：import H5_BASE、补齐 5 项（与工作台 E2 的 key/name/icon 一致）、handleCommon 前加映射表与 openH5 并扩展 handleCommon 覆盖 8 项。\n- 基线 build 与改后 build 均 EXIT=0（task-watchdog.ps1 本机未装，改用 ops_bash 后台跑存 .task-state 日志）；eslint 359 行 3 错误属原有 loadHomeData、非本次引入，未改该段。\n\n## 验证与交付\n- agent-browser 实机（test 8182、账号 601117997；旧 s7138 间隔 50 分钟失效改用新 session）：首页 8 项渲染，截图 `C:/Users/Administrator/AppData/Local/Temp/zentao-7138/home-8funcs-20261201-1336.png` 入会话经用户确认通过，按免二次问规则授权提交+回写。\n- 8 项逐项点击跳转：报修→orderType=2、报事→orderType=1、设施→facility、巡检记录→record?type=inspect、巡查填报/隐患上报/物业自查/汛中巡检→C端 H5 网关（携 token/complexId，落 login.html 属未登录态正常表现）。\n- 提交 `845b428`（main-suzhufang）已推送、远端 SHA 一致（ahead=1/behind=0）。\n- 禅道回写 resolved/fixed，assignedTo=lichandan、resolvedBy=tiany、product=36/project=141/execution=142，验证图 fileID 25187 附禅道（comment 含内嵌图）；DBX「新禅道」事务 open→begin→UPDATE→INSERT+挂图→复核→commit→close，备注无后端变更信息。\n- 过程产物（.task-state、.cap-b64.txt、`({type` 0 字节误建文件、TEMP 截图）清零、后台 open job 停止；仅余既有未跟踪 bun.lock（未纳入提交），链路终止不排下一跳。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

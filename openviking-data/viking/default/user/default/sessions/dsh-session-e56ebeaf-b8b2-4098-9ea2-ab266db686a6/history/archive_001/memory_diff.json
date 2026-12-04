@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-e56ebeaf-b8b2-4098-9ea2-ab266db686a6/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T04:06:56.533916+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/tech_doc/yuanqu_maintain_sync.md",
+                "memory_type": "entities",
+                "after": "# Yuanqu Maintain Sync Chain\nThe `园区修复同步maintain` chain migrated approved Yuanqu content fixes into the `develop/v2.6.2-suzhufang-maintain` submodule and handed off to hop6.\n\n## Goal and Scope\n- Approved plan: land 7 content migrations, skip 3 modify/delete items, leave 6980 unchanged, then verify, commit/push, ZenTao writeback, and clear artifacts.\n- chain_id `园区修复同步maintain`; hop=5 initially had no maxHops, hop6 recorded hop=6/maxHops=10.\n- Completion required all 7 content items; with 6 landed and §4 non-empty the chain continued instead of terminating; user had confirmed execution with unchanged scope and no further `ask_user_question`.\n\n## Migration Results\n- Landed 6 content items: 7173, 7056, 7003 A/B (as a pair), 7001, and 6984.\n- 7135 (`7d131ec03`) skipped with evidence: maintain lacked `listGbDeviceListPayerAccounts` API and HEAD had no payer-account block, so UI-only migration would be broken; next hop must rule on scope extension (new API + UI, re-plan-review + human confirmation) or permanent skip.\n- 7173 review-P1: HEAD observer only hid duplicate print buttons; new `canPrintDepositNotice` computed replaced `v-hasPermi` with globally mixed-in `checkPermission` (`main.js:154`), and `hideDefaultPrint` removed the duplicate structurally before deleting the observer.\n- 6984 adapted the pagination fix to HEAD's simpler client-side filter (no dynamic columns), preserving its filtering.\n\n## Verification and Delivery\n- Baseline build EXIT=0 (`gitHash=6d41333d3`); post-change and post-commit builds EXIT=0, final `version.json.gitHash=a06de42e0` matching HEAD; ESLint clean on six files, zero conflict markers, all symbols present.\n- Submodule commit `a06de42e0` and parent gitlink `23f714b` pushed; `ls-remote` confirmed consistency.\n- Five bugs were already `resolved`/`closed` on the Yuanqu side, so re-resolving was avoided; transaction-scoped `commented` actions recorded the suzhu-maintain sync and ZenTao writeback was committed.\n- E2E skipped under the \"Yuanqu already tested, code evidence is the criterion\" rule (`verify.kind=code-evidence`), reason written into the five comments.\n\n## Handoff State\n- Cleaned `.task-state`, both worktrees clean, background tasks ended.\n- Handoff doc `D:/plan/苏住房G/HANDOFF-CHAIN-园区修复同步maintain-hop6-20261203-1205.md` (9 sections; §5 chain_id/hop=6/maxHops=10, 4-item prompt).\n- Scheduled hop6 as `schedule-a5ba8949…`, `new_once` session `session-109589bb-4e2a-4628-ad41-9763de93b004`, delivered 12:05:53 (+18 seconds)."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

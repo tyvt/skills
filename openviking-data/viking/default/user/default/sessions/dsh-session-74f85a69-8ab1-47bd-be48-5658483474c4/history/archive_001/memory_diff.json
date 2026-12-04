@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-74f85a69-8ab1-47bd-be48-5658483474c4/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T07:11:34.525062+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/tech_doc/task3014_visitlog_handoff_hop12.md",
+                "memory_type": "entities",
+                "after": "# HANDOFF-CHAIN-task3014-visitlog-hop12-20261202-1507\n记录 `task3014-visitlog` 链 hop11 触顶后交接 hop12 的接续状态，写于 2026-12-02。\n\n## 位置与链路\n- 路径：`D:/plan/苏住房防汛C端/HANDOFF-CHAIN-task3014-visitlog-hop12-20261202-1507.md`。\n- chain_id=`task3014-visitlog`，本跳为 hop11→hop12；hop11 成本触顶（153k）且第 4 节未完成项非空，按 chain 规则继续交接（无 maxHops，不终止）。\n- 排程 `schedule-15c43b42`，DTSTART=2026-12-02T15:09:04+08:00（现算 +15s），target=new_once，sessionId `session-d6e891fc...`。\n- 目标：agent-browser 纯前端验证（禁止接口绕过）——G 端登录后在政策法规详情 `PolicyDetail?id=2104459757774024706&type=policy` 截图验证「阅读次数」UV 1→2；C 端同政策仅埋点不展示；禅道 #3014 / story #1558 回写。\n\n## 本跳决定性突破（勿重跑）\n- userLogin 404 根因彻底锁定：common-framework 认证服务进程未启动（9211 无 LISTENING）；网关 error.log `503 SERVICE_UNAVAILABLE \"Unable to find instance for common-framework\"`，时刻 `15:01:51.500` 与浏览器 404 请求（31536.296）精确吻合。\n- 机制：验证码猜错→filter 拦截返回 200 业务错误；猜对→放行到 `lb://common-framework`→无实例→404「服务未找到」（网关 `GlobalErrorWebExceptionHandler.java:36`）；curl 空 body 200 从未走到路由，不能证明服务可达。\n- 已排除三个旧嫌疑：验证码、nginx（`/api/v2.0/(.*)`→`/v2.0/$1` rewrite 正常）、网关路由注册。\n- 关键坑：网关连 yulin Nacos(192.168.1.110:18848)，认证服务默认 dev(192.168.1.71:8848)，两套不同；启动须注册到 yulin 那套（profile=dev、namespace=suzhou-shiqu-suzhufang-v2）。\n\n## 状态与下一步\n- 本跳纯诊断+交接，未改任何源码、未跑构建（build-gate 不适用）。\n- hop12 接续：启动认证服务注册到 yulin Nacos → G 端登录 → 纯前端 UV 1→2 截图验证门 → 用户确认 → 三分支提交推送 + 禅道 #3014 回写附图 → 清理产物。\n- 第 3 节已完成项（验证码识别已排除、userLogin 404 根因已定位、网关/nginx visitLog 200、会话可达）不重跑，以文档为准。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/task3014_visitlog_gateway_diagnosis.md",
+                "memory_type": "entities",
+                "before": "# task3014 visitLog 网关与登录诊断状态\n记录 2026-12-02 task3014-visitlog 链在 G 端取码、登录与 visitLog 计数验证中的网关诊断发现。\n\n## G端取码与登录路径\n- 2026-12-02 按计划接续 chain task3014-visitlog hop3：先读取交接文档第 9 节并核对目标与待办；hop=3 接续先核对 9610 与 count。\n- 2026-12-02 排查 G 端 `/api/v2.0/code` 登录链路；根因是网关认 `/v2.0/code` 不认 `/api/v2.0/code`，需改 nginx 反代并走 G 端登录验证。\n- 2026-12-02 nginx 仍返回 404 时需核对 rewrite 与取码接口；登录接口在 JSON 里仍报「服务未找到」，改走 agent-browser 原生登录并核对政策详情路由。\n- 2026-12-02 取码 JSON 结构已确认，正在修复登录脚本并重试；登录 POST 仍走 `/api/v2.0` 会得到 404，需对 `security/auth` 做与验证码相同的 `/v2.0` 改写。\n- 2026-12-02 用验证码 5（9−4）重试 G 端登录并打开政策详情。\n\n## 网关与visitLog验证状态\n- 本地网关 `http://127.0.0.1:8080` 是 G 端 8165 nginx 的 `backend_gateway`，把 `/api/v2.0/` rewrite 成 `/v2.0/` 直连；验证码 `/v2.0/code` 间歇 200/404，登录 POST 一直「服务未找到」。\n- 部署面板另一条：test 环境 8167 → 真实 test 网关 `unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.test.zhi.com`，验证码 200 可用。\n- visitLog 计数 `/api/v2.0/article/visitLog/count`：仅本地 9610 有数据（uv=0/pv=1），8165/8167 均 404（service-expand 未注册到网关）；8165 改 rewrite 后从 hop2 的 200 退化为 404；local 有 visitLog 但登录不通、test 能登录但没 visitLog。\n- 测试库无 `T_VISIT_LOG`（仅 6 张无 visitLog 表），dev 库有 `T_VISIT_LOG`；按用户规则改用开发环境网关，继续查 dev 网关地址与 service-expand 位置。\n- 用户硬约束：前端验证必须注册网关 + 本地代理 + agent-browser 纯前端，禁止接口绕过；已写入交接文档第 5 节，下一跳据此接续。\n\n## hop10新发现（2026-12-02）\n- 视觉模型把算式「9-7」误读为「8-7=1」，用户纠正答案 2；改用 `type` 键入修复 v-model 不响应；验证码提交后刷新，须同轮判读当前图。\n- 填入正确答案 code=11 后 `userLogin` 返回 HTTP 404「服务未找到」（请求 31536.296，nginx 1.27.0），历史 200 请求并存；失败根因从验证码升级为网关/userLogin 路由 404。\n- 下一跳诊断方向：nginx location vs 网关路由 404。",
+                "after": "# task3014 visitLog 网关与登录诊断状态\n记录 2026-12-02 task3014-visitlog 链在 G 端取码、登录与 visitLog 计数验证中的网关诊断发现及 userLogin 404 最终根因。\n\n## 取码与登录链路\n- 2026-12-02 接续 chain task3014-visitlog hop3：读交接文档第 9 节核对目标待办，先核对 9610 与 count。\n- 排查 G 端 `/api/v2.0/code`：根因是网关认 `/v2.0/code` 不认 `/api/v2.0/code`，需改 nginx 反代；取码 JSON 结构已确认，登录脚本修复重试中。\n- 登录 POST 仍走 `/api/v2.0` 会得到 404，需对 `security/auth` 做与验证码相同的 `/v2.0` 改写；nginx 仍 404 时核对 rewrite 与取码接口，登录 JSON 报「服务未找到」，改走 agent-browser 原生登录并核对政策详情路由。\n- 用验证码 5（9−4）重试登录；视觉模型把「9-7」误读为「8-7=1」，用户纠正答案 2；`fill`→`type` 修复 v-model 不响应；验证码提交后刷新，须同轮判读当前图，随后判读 code=11 并键入正确。\n\n## 网关与 visitLog 状态\n- 本地网关 `127.0.0.1:8080` 是 G 端 8165 nginx 的 backend_gateway；`suzhufang-g-local.conf:29-32` 把 `/api/v2.0/(.*)` rewrite 成 `/v2.0/$1` 转发本地网关；验证码 `/v2.0/code` 间歇 200/404，登录 POST 一直「服务未找到」。\n- 部署面板 test 8167 → 真实 test 网关 `unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.test.zhi.com`，验证码 200 可用。\n- visitLog count `/api/v2.0/article/visitLog/count`：仅本地 9610 有数据（uv=0/pv=1），8165/8167 均 404（service-expand 未注册）；8165 改 rewrite 后从 hop2 的 200 退化为 404；local 有 visitLog 但登录不通、test 能登录但没 visitLog。\n- 测试库无 `T_VISIT_LOG`（仅 6 张无 visitLog 表），dev 库有 `T_VISIT_LOG`；按用户规则改用开发环境网关，继续查 dev 网关地址与 service-expand 位置。\n- 用户硬约束：前端验证必须注册网关 + 本地代理 + agent-browser 纯前端，禁止接口绕过；已写入交接文档第 5 节。\n\n## userLogin 404 最终根因（hop11 锁定）\n- 404「服务未找到」文案来自网关 `GlobalErrorWebExceptionHandler.java:36` 的 NotFoundException，非 nginx 默认 404；所有 userLogin 请求 URL 完全相同，仅 code/uuid 不同，历史 200 请求并存。\n- 验证码错误（code=4/14/2）→ checkCapcha 抛异常、filter 拦截返回 200 业务错误；验证码正确（code=11）→ chain.filter 放行 → 网关路由 `lb://common-framework` 找不到实例 → NotFoundException → 404；curl 本地网关 `/v2.0/security/auth/userLogin` 及经 nginx 8165 的空 body 请求均返回 200「验证码不能为空」，从未走到路由转发，不能证明服务可达。\n- 网关 error.log 铁证 `503 SERVICE_UNAVAILABLE \"Unable to find instance for common-framework\"`，最新一条 `15:01:51.500` 与浏览器 404 请求（31536.296，nginx 1.27.0）精确吻合。\n- 端口 9211（common-framework）无 LISTENING，jar 存在但进程未启动；根因不是验证码、不是 nginx、不是路由注册，而是认证服务进程缺失（profile=dev、namespace=suzhou-shiqu-suzhufang-v2、Nacos=`nacos.dev.zhi.com`）。\n- 关键坑：网关连 yulin Nacos(192.168.1.110:18848)，认证服务默认 dev(192.168.1.71:8848)，两套不同；启动须注册到 yulin 那套，避免启动后注册到另一套 Nacos。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

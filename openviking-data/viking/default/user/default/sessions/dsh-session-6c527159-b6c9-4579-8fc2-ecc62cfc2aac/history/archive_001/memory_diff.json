@@ -1,0 +1,40 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-6c527159-b6c9-4579-8fc2-ecc62cfc2aac/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T01:13:44.701480+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/项目文件/交易买卖回测面板.md",
+                "memory_type": "entities",
+                "after": "# trade_inception_present.html\n投资推送项目中的买卖建议 HTML 面板，当前信号计算已接近实时，但卡片展示与筛选仍未接入实时点位和指数筛选。\n\n## 当前实现\n- `push.py` → `refresh_daily_advice` → `report.generate_reports` 会先 `fetch_live_quotes()`，再用 `maybe_apply_live` 叠加到各指数快照上计算买卖条件。\n- 有实时源时买卖条件按实时数据重算；无实时源时回退最近收盘价，卡片可能显示「当日涨跌 —」或倍率约 1.0。\n- 卡片已有从报告正文解析的当日涨跌幅（如 `实时 … +x%`），用于「越跌越买」倍率；未单独展示对应指数点位（如 `1221.19`）。\n- 当前面板把全部建议卡片列出，包括「观望」；项目的 `signal_format.filter_trade_signal_sections` 只保留「买入」「卖出」，但面板未使用。\n- 下方 K 线/折线图仍用回测写死的 `ALL_DATA`，不随盘中行情跳动。\n\n## 可接入点\n- 生成时可在 `backtest_html.render_daily_advice_block` 解析 `format_live_meta_extra` 的 `实时 价位 ±% 时间` 增加点位展示，或给 section 增加 `live_price` 字段避免只靠正则。\n- 打开页面后持续更新静态 HTML 做不到，需要前端轮询行情 API 或缩短定时运行 `push.py`。\n- 按指数联动可在生成时只写选中的指数，或在 `indexSelect` 上加 JS 用 `data-code` 隐藏非选中卡片。\n\n## 归属\n- 所属项目：投资推送；相关文件：`trade_inception_present.html`、`push.py`、`report.py`、`backtest_html.py`、`signal_format.py`。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/user/交易面板实时点位展示.md",
+                "memory_type": "preferences",
+                "after": "- `trade_inception_present.html` 的建议卡片应展示对应指数的当日实时数值或点位，而不是只显示当日涨跌幅。\n- 已有实时价位、涨跌幅和时间信息时，应在卡片中直接给出点位，便于按当前行情判断。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/user/交易建议按指数筛选.md",
+                "memory_type": "preferences",
+                "after": "- `trade_inception_present.html` 的买卖建议应按指数筛选，不要一次性展示全部指数的建议。\n- 面板展示需按指数选择联动，只保留选中指数对应的建议卡片。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/买入回测与完整策略回测分脚本约定.md",
+                "memory_type": "entities",
+                "before": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T13:27:36+08:00\r\nverdict_note: 脚本实存于 fund/ 仓（非记忆所写 投资推送/ 目录）：backtest_buy_signals.py、backtest_trade_signals.py、sell_trailing.py、inception_present 齐全，分脚本约定属实。\r\n---\r\n# 买入回测与完整策略回测分脚本约定\r\n买入择时回测与含卖出规则的完整策略回测必须分脚本，文档须标明是否含卖出，避免策略文档与回测表冲突。\r\n\r\n## 脚本分工\r\n- `backtest_buy_signals.py` 验证「买入择时 + 假设长期持有」，默认不跑 README 中的移动止盈/估值卖点\r\n- `backtest_trade_signals.py` 验证含止盈/估值卖出的完整链路\r\n- 两脚本共用数据面板与买入信号，回测产物统一输出到 `output/backtest/`（由 config 的 `BACKTEST_OUTPUT_DIR` 指定）\r\n- `backtest_buy_signals.py` 默认输出 `inception_present.md/html`；`backtest_trade_signals.py` 默认输出 `trade_inception_present.md/html`\r\n- 全量入口 `run_backtest_inception.bat` 依次运行两脚本；`sell_trailing.py` 提供移动止盈/估值卖点，`backtest_metrics.py` 负责指标统计\r\n- `backtest_buy_signals.py` 支持 `--from-inception` 输出 `output/backtest/{年}.md`（买入信号统计与定投收益）\r\n- `backtest_trade_signals.py` 默认 2015 至今按日模拟（买卖波段 vs 持有对比）\r\n- 宽基沪深300/科创50 等信号在 `cn_broad_signal.py`，创业板在 `cyb_signal.py`，价格位置卖点在 `price_position.py`\r\n- 阈值与卖出开关集中在 `config.py`；优化与卖出诊断另有 `optimize_strategy_backtest.py`、`diagnose_sell_issues.py`\r\n\r\n## 文档标注要求\r\n- 报告或 README 须明确标注：「仅买入择时」或「含卖出规则」\r\n- `inception_present.md` 卖出次数为 0 时仍可能显示较高收益率，不代表完整策略已回测\r\n\r\n## 验证与归属\r\n- 验证证据：会话 efd15316 指出 inception_present.md 与 README 止盈策略不符，中证1000/科创50/创业板指均为买入多次、卖出 0 次\r\n- 涉及文件：d:/repository/投资推送/backtest_buy_signals.py、backtest_trade_signals.py、output/backtest/inception_present.md、README.md、cn_broad_signal.py、cyb_signal.py、price_position.py、config.py、optimize_strategy_backtest.py、diagnose_sell_issues.py、run_backtest_inception.bat\r\n- 所属项目：投资推送；来源会话ID：efd15316-7993-488b-8278-c5e62b92d106\r\n- 补充验证：会话 45b1dc47 架构概览、会话 b98f272b 将 buy/trade 与 sell_trailing、backtest_metrics 分工对应到 report 与 push；验证完整卖点策略必须看 trade 管线，buy 管线仅测买入择时",
+                "after": "---\naudit_status: valid\nlast_checked: 2026-11-28T13:27:36+08:00\nverdict_note: 脚本实存于 fund/ 仓（非记忆所写 投资推送/ 目录）：backtest_buy_signals.py、backtest_trade_signals.py、sell_trailing.py、inception_present 齐全，分脚本约定属实。\n---\n# 买入回测与完整策略回测分脚本约定\n买入择时回测与含卖出规则的完整策略回测必须分脚本，文档须标明是否含卖出，避免策略文档与回测表冲突。\n\n## 脚本分工\n- `backtest_buy_signals.py` 验证「买入择时 + 假设长期持有」，默认不跑 README 的移动止盈/估值卖点；支持 `--from-inception` 输出 `output/backtest/{年}.md`（买入信号统计与定投收益），默认输出 `inception_present.md/html`。\n- `backtest_trade_signals.py` 验证含止盈/估值卖出的完整链路，默认 2015 至今按日模拟买卖波段 vs 持有对比，默认输出 `trade_inception_present.md/html`。\n- 两脚本共用数据面板与买入信号；回测产物统一输出到 `output/backtest/`（由 config 的 `BACKTEST_OUTPUT_DIR` 指定）；`run_backtest_inception.bat` 依次运行两脚本。\n- `sell_trailing.py` 提供移动止盈/估值卖点，`backtest_metrics.py` 负责指标统计；优化与卖出诊断另有 `optimize_strategy_backtest.py`、`diagnose_sell_issues.py`。\n\n## 数据入口与模块\n- 宽基沪深300/科创50 等信号在 `cn_broad_signal.py`，创业板在 `cyb_signal.py`，价格位置卖点在 `price_position.py`。\n- 阈值与卖出开关集中在 `config.py`。\n\n## 文档标注要求\n- 报告或 README 须明确标注「仅买入择时」或「含卖出规则」。\n- `inception_present.md` 卖出次数为 0 时仍可能显示较高收益率，不代表完整策略已回测。\n\n## 验证与归属\n- 会话 efd15316 指出 inception_present.md 与 README 止盈策略不符：中证1000/科创50/创业板指均买入多次、卖出 0 次。\n- 涉及文件：`d:/repository/投资推送/backtest_buy_signals.py`、`backtest_trade_signals.py`、`output/backtest/inception_present.md`、`README.md`、`cn_broad_signal.py`、`cyb_signal.py`、`price_position.py`、`config.py`、`optimize_strategy_backtest.py`、`diagnose_sell_issues.py`、`run_backtest_inception.bat`。\n- 所属项目：投资推送；来源会话ID：efd15316-7993-488b-8278-c5e62b92d106。\n- 补充验证：会话 45b1dc47 架构概览；会话 b98f272b 将 buy/trade 与 sell_trailing、backtest_metrics 分工对应到 report 与 push。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

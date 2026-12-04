@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-4e03c221-b226-474d-ba7a-553b50217a9f/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T07:17:27.801993+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/防汛c端/汛前检查五类主体拆分.md",
+                "memory_type": "entities",
+                "before": "# 防汛C端汛前检查五类主体拆分\n禅道 7252/7253 需求，将防汛C端「汛前检查」按物业/街镇/社区/区县/市住建五类主体拆分，表单按权限动态显示、历史记录改「检查记录」并加五类筛选 Tab。\n\n## 需求与范围\n- 禅道 7252/7253，链路 chain_id=bug7252-flood-five-subject，hop=1（上限 10）；将「汛前检查」按物业（property）/街镇/社区/区县/市住建五类主体拆分。\n- 表单按菜单权限动态显示；汛中/汛后固定 property，仅汛前（kind==='pre'）按主体分流。\n- 「历史记录」改名「检查记录」，汛前区加五类主体筛选 Tab：无“全部”、必须选一个、按权限“有几个显示几个”（fallback:false 空集合不显示）。\n- 计划 v4 PASS（87分/0 P0），补充2/3 已并入正文；approved_sha256=212ff16d… 与交接文档一致，frontmatter 已回填。\n- 人工确认：确认实施；实现方式对齐 G 端既有做法，但改动仓仍只限防汛C端（G端/B端/后端不动）。\n\n## 代码改动\n- 新增 `floodSubject.ts`：五类常量、白名单匹配、roleKeys 兜底、normalize；flood.ts 顶部 import normalizeSubject。\n- `store/flood.ts` 六处函数：HistoryQuery 加 subject，buildSavePayload/saveDraftRemote/submitInspection/submitInspectionRemote 透传 subject，fetchHistoryRemote/countHistory 用 query.subject，fetchTemplate 仅 pre 分流。\n- `inspection/index.vue`：五类主体选择器（segmented，仅 pre 且多类且未锁定时显示）、onLoad 解析权限与 query.subject/草稿回填、save/submit 透传 subject。\n- `history/index.vue`：五类主体筛选 Tab、query/count/onLoad 透传 subject、继续填报 open() 带 subject。\n- `pages.json` 标题与 `workbench` 文案改为「检查记录」。\n\n## 验证与交接\n- 基线 build 与改动后 build 均 exit 0（仅 Sass deprecation 警告）；vue-tsc 无新增类型错误，报错均为预存文件（utils/index.ts、store/user.ts、authInfo.ts 等）。\n- 前端验证：agent-browser 因验证码识别偏差与 CDP 挂起不稳定，改直接导航；表单页显示「物业」按钮、检查记录页阶段 Tab 正常、五类 Tab 因未登录无权限不显示（符合预期），4 张证据截图已落 `$env:TEMP`。\n- 截至交接未提交、未推送、未回写禅道（“用户确认前禁止提交”硬门）。\n- session 触顶（1.01M）已交接 hop2：文档 `D:\\plan\\门户H5\\HANDOFF-CHAIN-bug7252-flood-five-subject-hop2-20261204-1509.md`，下一跳 schedule-b51418d6… 15:12:15 投递（new_once，hop2/10）。\n- 剩余待办：前端验证正式收尾（截图自检+present+用户确认）、登录态五类账号验证、提交推送+禅道 7252/7253 附图回写。",
+                "after": "# 防汛C端汛前检查五类主体拆分\n禅道 7252/7253 需求，将防汛C端「汛前检查」按物业/街镇/社区/区县/市住建五类主体拆分，表单按权限动态显示、历史记录改「检查记录」并加五类筛选 Tab。\n\n## 需求与范围\n- 禅道 7252/7253，链路 chain_id=bug7252-flood-five-subject，hop=1（上限 10）；将「汛前检查」按物业（property）/街镇/社区/区县/市住建五类主体拆分。\n- 表单按菜单权限动态显示；汛中/汛后固定 property，仅汛前（kind==='pre'）按主体分流。\n- 「历史记录」改名「检查记录」，汛前区加五类主体筛选 Tab：无\"全部\"、必须选一个、按权限\"有几个显示几个\"（fallback:false 空集合不显示）。\n- 计划 v4 PASS（87分/0 P0），补充2/3 已并入正文；approved_sha256=212ff16d… 与交接文档一致，frontmatter 已回填。\n- 人工确认：确认实施；实现方式对齐 G 端既有做法，但改动仓仍只限防汛C端（G端/B端/后端不动）。\n\n## 代码改动\n- 新增 `floodSubject.ts`：五类常量、白名单匹配、roleKeys 兜底、normalize；flood.ts 顶部 import normalizeSubject。\n- `store/flood.ts` 六处函数：HistoryQuery 加 subject，buildSavePayload/saveDraftRemote/submitInspection/submitInspectionRemote 透传 subject，fetchHistoryRemote/countHistory 用 query.subject，fetchTemplate 仅 pre 分流。\n- `inspection/index.vue`：五类主体选择器（segmented，仅 pre 且多类且未锁定时显示）、onLoad 解析权限与 query.subject/草稿回填、save/submit 透传 subject。\n- `history/index.vue`：五类主体筛选 Tab、query/count/onLoad 透传 subject、继续填报 open() 带 subject。\n- `pages.json` 标题与 `workbench` 文案改为「检查记录」。\n\n## 验证状态\n- 基线 build 与改动后 build 均 exit 0（仅 Sass 警告）；vue-tsc 无新增类型错误，报错均为预存文件（utils/index.ts、store/user.ts、authInfo.ts 等）。\n- 页面可达、改动未破坏渲染：表单页显示「物业」主体选择器（改动生效）、检查记录页标题与汛前/汛中/汛后 Tab 正常；五类 Tab 未登录无权限不显示（符合预期）。\n- 检查记录页「很抱歉，加载失败」与表单页「当前阶段暂无检查项」为未登录态表现、非改动报错；禅道备用取证图（五类菜单/填报角色列/C端表单/C端历史）可作需求对照。\n- 登录态五类账号分查验证未完成：上跳登录失败（验证码算术识别偏差 + agent-browser open/eval 致 CDP 挂起），已按第4节失败出口如实说明，待用户判定验证是否通过与收尾。\n- 当前 cwd `门户H5` 为占位仓，实际代码仓按文档为 `D:\\repository\\苏住房防汛C端`（dev），以文档为准。\n\n## 交接与待办\n- session 触顶（1.01M）交接 hop2：文档 `D:\\plan\\门户H5\\HANDOFF-CHAIN-bug7252-flood-five-subject-hop2-20261204-1509.md`，下一跳 schedule-b51418d6… 15:12:15 投递（new_once，hop2/10）。\n- 2026-12-04 hop2 执行：4 张证据截图逐张自检非空可辨、格式自检五项通过，已正文内嵌 + present 发会话。\n- 截至 hop2 未提交、未推送、未回写禅道（\"用户确认前禁止提交\"硬门）。\n- 剩余待办：登录态五类账号验证、提交推送+禅道 7252/7253 附图回写、清理 `$env:TEMP` 图、todo 全 completed。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

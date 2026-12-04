@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0b8d794e-7afe-4704-bef8-89de16a24033/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T07:14:46.191760+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/04/观望卡片信息合并方案确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-04 用户指出观望信号不应显示买入金额、该处信息冗余，并要求设计信息合并方案；最终从三个方案中选定方案 B，将信号与正文合并为单行：买入类显示信号及基准金额乘倍率的计算结果，其余信号显示信号与理由并去掉理由尾句中重复的观望措辞。\n# 2026-12-04 (Friday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 观望就不要写买入金额，这一块信息还是有点冗余，你看看怎么设计一下，信息合并\n...\n**assistant [peer=github.com-tyvt-fund]**: I've traced the implementation. The advice card is generated in `backtest_html.py` and currently renders three stacked lines for every signal:\n\n```\nSPX 标普500   [观望]          ← title + badge (signal)\n基准 50 元 × 0.99 = 50 元       ← formatAmountLine()  ← 无条件显示\n条件未完全达标，观望            ← reason（与徽标重复\"观望\"）\n盘中 7,405.98（0.06%）· …      ← live line\n```\n\nThe redundancy is exactly where you pointed: when signal is 观望, the amount line is meaningless, and \"观望\" appears both in the badge and the reason. The relevant code is `formatAmountLine`/`renderAdviceCard` (lines 856–879), the data builder `build_advice_by_code` (line 72), and the live-refresh path (line 958) which also recomputes `amount` — so the fix needs to gate on signal in both places.\n\nHere are three ways to merge it:\n...\n**assistant [peer=github.com-tyvt-fund]**: The user chose design B. Before writing the plan, I need the full set of signal values and the complete CSS block — one targeted grep."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/04/建议卡信息合并改动提交推送.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-04 完成观望卡片信息合并改动：修改 backtest_html.py 与 tests/test_backtest_html.py，新增 BUY_INTENT_SIGNALS（买入/强买入/可买）与 statusDetail，测试由 10 例增至 12 例，重生成产品 HTML 并经浏览器实机验证通过；随后提交 de3ad00 并推送至 origin/master，远端一致、工作区干净，临时产物已清理。\n# 2026-12-04 (Friday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 观望就不要写买入金额，这一块信息还是有点冗余，你看看怎么设计一下，信息合并\n...\n**assistant [peer=github.com-tyvt-fund]**: Committed `de3ad00`. Now push to origin/master.\n**assistant [peer=github.com-tyvt-fund]**: Push succeeded. Let me verify the remote matches and check for leftover processes/artifacts."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

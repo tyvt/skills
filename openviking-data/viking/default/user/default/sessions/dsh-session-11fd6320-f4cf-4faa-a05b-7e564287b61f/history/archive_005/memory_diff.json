@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-11fd6320-f4cf-4faa-a05b-7e564287b61f/history/archive_005",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T09:07:57.389322+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/ios_bfcache_zombie.md",
+                "memory_type": "entities",
+                "after": "# iOS WKWebView bfcache 僵尸态导致跳转与 SDK 失效\n苏服办容器内 iOS WKWebView 从 bfcache 恢复或从第三方页返回时，原生 JS 桥被拆除但 lightAppJssdk 对象残留形成「僵尸态」，导致外链跳转静默失败或 SDK 加载超时。\n\n## 触发条件与现象\n- 受影响用户为 iOS 27.2；仅走过人脸识别/第三方页返回、触发 bfcache 恢复态的小部分 iOS 用户中招，Android 与普通 iOS 直接跳转正常。\n- 现象：tokenRes/urlRes 均 code 200、token 有值、URL 完整（https + `wxzj.wxwgzx.com` 命中白名单）、console 无报错，但页面停在原地、弹窗常驻、跳转静默失败。\n- 已排除：token/传参（与基线逐字一致）、URL 有效性（白名单/协议拦截）、JS 报错。\n- 两个 API 都失效：`navigation.show` 在僵尸态下挂起不回调 → 超时 false；`location.replace` 在恢复态 WKWebView 里导航静默不生效；病根在页面状态而非跳转方式。\n\n## 代码证据\n- `sfbFaceAuth.js:207-209` 注释记载：iOS WKWebView 从 bfcache 恢复（pageshow.persisted=true）或从第三方页返回时，`lightAppJssdk` 可能残留但原生 JS 桥已拆除（僵尸态）。\n- `face.vue:218-229` 有 `handleBfcachePageShow` 监听与 `tryRecoverByReload` 恢复逻辑。\n- 2026-11-04 已确认同类故障：苏服办 App 内 iPhone 第一户人脸通过、第二户报 SDK 加载超时，根因为 bfcache 僵尸态，方案为整页 reload 重建 SDK（sessionStorage 60s 闸门）。\n\n## 定位与修复方向\n- 业主决策链路：登录 → 确认弹窗 → 灵犀选屋（人脸页）→ 拉投票 url → 跳转；从人脸页/第三方页返回时极易进入 bfcache 恢复态。\n- 低成本验证：出问题前若做过人脸识别/从表决页返回，跳转前手动刷新页面再点业主决策即正常 → 确诊。\n- 修复方向：复用 11-04 已有 `tryRecoverByReload`，在业主决策跳转前检测 bfcache 恢复态并整页 reload 重建 SDK，而非在 `location.replace`/`navigation.show` 间切换。\n- 2026-12-01 状态：代码未改动（HEAD 仍为 `606626e`），作废计划已删；等用户确认方向后再动手。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default/调试方法.md",
+                "memory_type": "preferences",
+                "after": "- 遇到问题时先做条件性根因分析，先拆分再定性，避免非黑即白的二元结论。\n- 只有小部分用户复现时，不假设为全量问题；按证据逐一排除，剩下的才是真因。\n- 根因未定性前不急于改动代码，先要证据再下判断。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/代码仓库/zhi2_mobile_shimin_h5_c_unlimited.md",
+                "memory_type": "entities",
+                "before": "# zhi2-mobile-shimin-h5-c-unlimited\n苏住房 SFB 项目的 C 端 H5 前端仓库，以子模块形式由父仓 gitlink 引用。\n\n## 仓库属性\n- GitLab 项目路径：`gitlab.zhi.com/zhi-wuxi-shiqu-benefit-fe/zhi2-mobile-shimin-h5-c-unlimited`。\n- 当前开发分支 `dev_wuxi-sfb`，子模块提交推送至 `origin/dev_wuxi-sfb`。\n- 嵌套子模块结构：提交后需由父仓提升 gitlink（区别于非嵌套的 zhi2-mobile-query-h5-c-unlimited）。\n- 生产地址 `https://wygl.wxwgzx.com:8989/szh5/sfb/#/`；部署面板无 sfb 登记、未部署 SFB 容器，本地 809x 为 portal 通用端口非本项目页。\n\n## 关键代码与用法\n- H5 跳转在容器内应使用 `window.lightAppJssdk.navigation.show`（曾为全仓唯一用法、无既有参照），另有 backToApp、faceAuth 用法；容器内 `location.replace` 会静默不生效，不可用于跳转。\n- `src/utils/portal.js` 含 `navigateToExternalUrl`、`resolveWebViewUrl`；`withVoteParams` 拼装 topicvoteid 与 backUrl。\n- `usePortal.js` 含 `getOwnerDecisionToken`、`getOwnerDecisionVoteUrl`；`src/pages/home/index.vue` 挂载业主决策调试弹窗。\n\n## 近期变更与待定\n- 2026-11-30 回退把 H5 跳转从 `navigation.show` 加 8 秒超时改回 `window.location.replace(result.url)`；调试弹窗无 `import.meta.env.DEV` 守卫但按用户要求保留。\n- 2026-11-30 子模块提交 `606626e` 推送 `origin/dev_wuxi-sfb`，远端 SHA 一致。\n- 2026-11-30 父仓 `main-sfb` 提交 `c58fd72`（`chore(sfb): 更新业主决策跳转回退子模块指针`），gitlink 从 `7acd013` 提升至 `606626e`，已推送、远端 SHA 一致、工作区干净。\n- 2026-11-30 重打附注 tag `202611301544`，注释「回退业主决策H5跳转为整页跳转，修复容器传参异常（子模块 606626e）」，tag 对象 SHA `0cf46c74` 两端一致；旧 tag `202611301400`（→`6f64990`）、`202611301419`（→`baf3adc`）按用户「重打」指令保留未删，删除远程 tag 不可逆。\n- 2026-12-01 确认上述回退有误：用户日志显示 tokenRes/urlRes 均 code 200、URL 有效，域名 `wxzj.wxwgzx.com` 在 `.env.production` 的 `VITE_WEBVIEW_ALLOW_HOSTS` 白名单内，但页面不跳转、弹窗常驻且无报错；根因是容器内 `location.replace` 静默不生效（即 2026-11-27 原始 bug，当时已改用 `lightAppJssdk.navigation.show` 修复）。「navigation.show 二次处理 URL 导致传参损坏」为无证据误判；正确做法应撤销回退、恢复 `navigation.show`。",
+                "after": "# zhi2-mobile-shimin-h5-c-unlimited\n苏住房 SFB 项目的 C 端 H5 前端仓库，以子模块形式由父仓 gitlink 引用。\n\n## 仓库属性\n- GitLab 项目路径：`gitlab.zhi.com/zhi-wuxi-shiqu-benefit-fe/zhi2-mobile-shimin-h5-c-unlimited`。\n- 当前开发分支 `dev_wuxi-sfb`，子模块提交推送至 `origin/dev_wuxi-sfb`。\n- 嵌套子模块结构：提交后需由父仓提升 gitlink（区别于非嵌套的 zhi2-mobile-query-h5-c-unlimited）。\n- 生产地址 `https://wygl.wxwgzx.com:8989/szh5/sfb/#/`；部署面板无 sfb 登记、未部署 SFB 容器，本地 809x 为 portal 通用端口非本项目页。\n\n## 关键代码与用法\n- H5 跳转在容器内应使用 `window.lightAppJssdk.navigation.show`（曾为全仓唯一用法、无既有参照），另有 backToApp、faceAuth 用法；容器内 `location.replace` 会静默不生效，不可用于跳转。\n- `src/utils/portal.js` 含 `navigateToExternalUrl`、`resolveWebViewUrl`；`withVoteParams` 拼装 topicvoteid 与 backUrl。\n- `usePortal.js` 含 `getOwnerDecisionToken`、`getOwnerDecisionVoteUrl`；`src/pages/home/index.vue` 挂载业主决策调试弹窗。\n\n## 近期变更与待定\n- 2026-11-30 回退把 H5 跳转从 `navigation.show` 加 8 秒超时改回 `window.location.replace(result.url)`；调试弹窗无 `import.meta.env.DEV` 守卫但按用户要求保留。\n- 2026-11-30 子模块提交 `606626e` 推送 `origin/dev_wuxi-sfb`，远端 SHA 一致。\n- 2026-11-30 父仓 `main-sfb` 提交 `c58fd72`（`chore(sfb): 更新业主决策跳转回退子模块指针`），gitlink 从 `7acd013` 提升至 `606626e`，已推送、远端 SHA 一致、工作区干净。\n- 2026-11-30 重打附注 tag `202611301544`，注释「回退业主决策H5跳转为整页跳转，修复容器传参异常（子模块 606626e）」，tag 对象 SHA `0cf46c74` 两端一致；旧 tag `202611301400`（→`6f64990`）、`202611301419`（→`baf3adc`）按用户「重打」指令保留未删，删除远程 tag 不可逆。\n- 2026-12-01 确认上述回退有误：用户日志显示 tokenRes/urlRes 均 code 200、URL 有效，域名 `wxzj.wxwgzx.com` 在 `.env.production` 的 `VITE_WEBVIEW_ALLOW_HOSTS` 白名单内，但页面不跳转、弹窗常驻且无报错；根因是容器内 `location.replace` 静默不生效（即 2026-11-27 原始 bug，当时已改用 `lightAppJssdk.navigation.show` 修复）。「navigation.show 二次处理 URL 导致传参损坏」为无证据误判；但 2026-12-01 后续分析表明根因并非 API 选择，而是 iOS WKWebView bfcache 僵尸态（受影响用户 iOS 27.2），两个 API 在该状态下都失效，修复方向为复用 `tryRecoverByReload`（详见技术模式实体 ios_bfcache_zombie）；截至 2026-12-01 代码未改、HEAD 仍为 `606626e`，待用户确认方向后再动手。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

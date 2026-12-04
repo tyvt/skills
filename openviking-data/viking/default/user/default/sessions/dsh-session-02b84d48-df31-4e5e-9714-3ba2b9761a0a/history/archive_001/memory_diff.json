@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-02b84d48-df31-4e5e-9714-3ba2b9761a0a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-01T00:58:50.588102+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7098.md",
+                "memory_type": "entities",
+                "after": "# 禅道 7098 巡查记录新增自动带出当前登录人\n禅道 7098 是 zhi2-web-admin（苏住房G）电动车巡查记录新增页自动带出当前登录人姓名与手机号的前端缺陷；2026-12-01 已完成代码修复与构建/实机验证，交接下一跳处理提交推送与禅道回写。\n\n## 需求与工单\n- 禅道链接 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7098；DBX 连接「新禅道」，无后端评论；目标页为「电动车管理→巡查记录」新增表单。\n- 缺陷：新增态巡查人/联系电话未自动填充，占位提示「默认为当前登录人」但未生效；新增时 patrolUser/patrolPhone 传空，保存由后端填充。\n- 目标页面 `src/views/electrocar/patrol/index.vue`，表单 `detail.vue`，字段 patrolUser/patrolPhone。\n- 部署面板 project key `suzhufang-g`，仅 local/test 环境（无 uat）；test 站点登录含算术验证码。\n\n## 根因与改动\n- 现成范式 `flood/rescue/detail.vue` 用 `applyLoginContact()` 在 `created()` 中从 `user.nickName || user.name` 与 `user.phone` 预填姓名/电话，巡查页缺失该逻辑。\n- 改动落在 `zhi2-web-admin/src/views/electrocar/patrol/detail.vue:359-380`：加 `isAdd` 门控与 `applyLoginUser()`（取 store 的 nickName||name/phone，仅填空字段，emptyForm 后调用，user 缺失时守卫），未动保存载荷与后端。\n- 计划复审 94 分、0 个 P0，纳入 3 项 P1 建议（isAdd 门控、emptyForm 后调用、user 缺失守卫，并去掉 flood/common-errors 步骤因本次为 electrocar 非 flood）；用户已确认并记录 approved_sha256。\n\n## 验证与证据\n- ESLint exit=0；`npm test` 构建 exit=0（仅 Sass 弃用告警）；agent-browser 实机新增页显示巡查人=管理员%（nickName）、联系电话=18012345670（phone），与 store 一致。\n- 验证图 `C:/Users/Administrator/AppData/Local/Temp/verify-7098-20261201-085633.png` 已自检有效并内嵌。\n- 查看态回归检查（确认登录信息不覆盖存量值）在触发硬交接阈值时尚未执行完。\n\n## 交接与待办\n- 2026-12-01 因成本硬交接阈值触发（hop1/10），文档 `HANDOFF-CHAIN-bug7098-patrol-autofill-hop1-20261201-0856.md`（9 节），下一跳 `session-10085daa-0daf-4fac-ba81-01041d5caced` 于 08:57:40 投递。\n- 未完成待办：前端验证门用户确认 → 提交推送 → 禅道 resolved 附图回写 → 过程产物清零。\n- 环境坑：ops_bash 为 MSYS Bash（非 PowerShell），用 bash 语法；`TZ=` 前缀因 MSYS 缺 tzdata 失效，须用 plain date 或 UTC+8 偏移换算 DTSTART。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

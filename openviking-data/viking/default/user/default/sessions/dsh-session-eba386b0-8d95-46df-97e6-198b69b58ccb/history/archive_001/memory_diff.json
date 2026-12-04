@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-eba386b0-8d95-46df-97e6-198b69b58ccb/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T01:32:05.274625+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/zentao_task/zentao_task_3123.md",
+                "memory_type": "entities",
+                "after": "# 禅道任务 3123\n禅道任务 3123（type=devel）：昆物通小程序物业合同附件需支持单独下载；截至 2026-12-04 代码已改完、构建通过，实机双态截图与提交回写待下一跳。\n\n## 需求与来源\n- 链接 http://zentao-biz.zhi.com/index.php?m=task&f=view&id=3123；标题「【昆山物管】昆物通小程序需支持附件单独下载」，任务 desc 为空、无评论，正文全在需求 1600。\n- 需求 1600 描述在 `zt_storyspec`，含 2 张设计图；要求改造物业合同详情页：点文件名→在线预览，独立「下载」按钮→下载，按钮双态（下载 → 下载中 置灰+spinner），下载后触发本地预览。\n- 与 2026-11-11 修复不同：那次让整行点击触发下载；本次拆成预览+下载两个入口。\n- 所属项目 zhi1-mobile-shimin-h5-zhishu-c（昆山物管/昆物通），本地 nginx 8190，H5 请求 BASE_URL 为相对 `api`。\n\n## 计划与实现\n- 计划经 plan_review 通过（82 分、0 P0、3 条 P1：下载状态 try/finally 复位防永久置灰、`downloadingMap` 用文件 URL 作 key、验证时专门捕获双态截图），用户已确认实施。\n- 改动 `src/pages_contract/detail.vue`（模板：文件名 onPreview + 独立下载按钮；脚本：reactive/onShow、downloadingMap、try/finally；CSS：下载按钮+spinner，移除未用的右箭头）与 `src/utils/index.js`（options.preview：预览时跳过小程序下载桥、走应用内在线预览：图片查看器/pdfjs 页）。\n- 小程序中 `previewFileInH5` 无视 `download` 标志始终桥接下载，故在线预览需独立路径。\n- H5 构建 `npm run build` exit 0（warning 为预存）；工作区原有 6 个脏文件与本任务无关，未纳入。\n\n## 验证与交接\n- 用 agent-browser network route mock 合同详情与附件接口渲染附件行；默认态截图有效（浅蓝「下载」按钮、无 spinner，匹配设计图1）；点击后「下载中」态因 3s 内跳系统下载页截图失败。\n- 2026-12-04 01:11-01:30 成本触顶（1.00M），已写 9 节交接文档 `D:\\plan\\昆山市民\\HANDOFF-CHAIN-zentao3123-fujian-download-hop1-20261204-092958.md`。\n- 已排下一跳 schedule-024df93e（hop1/10、new_once、DTSTART 09:30:41），会话列表第一条已确认。\n- 待办：重取「下载中」态截图→双态截图入会话并经用户确认→提交推送 detail.vue 与 utils/index.js→回写禅道 3123 附图→清理过程产物；验证门前未提交、未回写。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

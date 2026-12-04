@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-79016c0c-b2d2-44c8-bd5b-2aff2ba7d47f/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-03T10:16:26.608805+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/defect_fix/dota2helper_names_wipe.md",
+                "memory_type": "entities",
+                "after": "# Dota2Helper Chinese Name Table Wipe\nThe Dota2Helper database lost its original 3710 Chinese names when `upsert_names` ran a full DELETE instead of a merge.\n\n## Root Cause\n- `upsert_names` used full DELETE semantics, removing 127 original Chinese hero names (category `hero`) and 3583 name entries (category `name`) from the database.\n- The `.bad` backup database still held the original names, confirming the wipe had occurred.\n- After the wipe, `name_map` contained only ability and item id mappings, with no Chinese hero names left.\n\n## Fix\n- Replaced the full-delete behavior in `refresh_hero_builds` with `merge_names` semantics so refreshes cannot wipe the name table again.\n- Restored names from backup to a total of 7440 entries: 3710 original plus 3730 id mappings.\n- Updated the GUI dropdown to read Chinese names from the `hero` category; `to_zh('Anti-Mage')` correctly returns `敌法师`, and the console mojibake was only an encoding artifact.\n\n## Project Context\n- Project: Dota2Helper at D:/plan/dota2-helper/, chain_id Dota2HelperHeroBuild."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/api_integration/opendota_api_notes.md",
+                "memory_type": "entities",
+                "after": "# OpenDota API Integration Notes\nPractical OpenDota API gotchas found while adding hero-build recommendations to Dota2Helper.\n\n## Match Data Fields\n- Recent match player objects do not contain `ability_upgrades`; the actual field is `ability_upgrades_arr` with numeric ability IDs.\n- The local `abilities` constant has no numeric `id` field, so ability_id-to-slug mapping must come from the dedicated `ability_ids` endpoint.\n- The `heroStats` endpoint supplies the 127-hero list used for the dropdown.\n\n## Access and Throttling\n- Supplying a User-Agent header resolves the HTTP 403 previously returned by OpenDota.\n- Per-hero throttling is required to avoid rate limits; the earlier delay only applied on retries.\n\n## Verified Outcome\n- Recommendations served from stored OpenDota tables are tagged `source=opendota_builds`; hero 1 (Anti-Mage) verified with 12 items, 6 skills, and a lane."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/user/ui_language.md",
+                "memory_type": "preferences",
+                "after": "- Prefers Chinese labels in the Dota2Helper hero dropdown; English hero names such as `Anti-Mage` should display as Chinese names such as `敌法师`."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

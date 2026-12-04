@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0f4d4ed6-cae4-4feb-91a2-6ee880fe2409/history/archive_010",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T06:19:06.610372+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/无锡市区h5技术修复/业主决策免扫脸与表决页栈污染修复.md",
+                "memory_type": "entities",
+                "after": "# 业主决策免扫脸与表决页栈污染修复（szh5/sfb）\n2026-12-02 定位并修复业主决策「没扫脸就成功」「返回先回表决页」「栈被 webView 污染」问题，已按计划改代码并提交推送。\n\n## 问题根因\n- 持久化的 `isOwnerDecisionFacePassed` 与未消费的 `portal_pending_post_action` 残留，每次 `onShow` 里 `consumeAlipayFaceResult` 又消费，人脸页未出 UI 就 toast，表现为「没扫脸就成功」\n- `portal_pending_post_action` 在 `onShow` 反复 `tryConsume` 又拉表决，导致任意页返回先回到表决页\n- `redirectTo` 叠加表决桥接页 / `webView` 页污染页面栈，表现像卡在 webView\n- 用户判断（残留状态 + 叠栈）经核对基本正确；按 plan-gate 先写计划、review 通过并经用户确认后改代码\n\n## 修复方案\n- 进 `face` 带 `_freshFace=1` 并 `clearSfbFacePending()`，不再用支付宝残留结果跳过人脸 UI\n- `tryConsume` 仅在 URL 带灵犀 `authCode`（选房回跳）时消费；去掉 `externalWebview` 里重复的 `tryConsume`\n- 开表决改用 `reLaunch`（桥接页 → `webView`），不再用 `redirectTo` 叠栈\n- 取消弹窗时 `markOwnerDecisionConsumed` + 清人脸/待跳转 URL，消除残留\n\n## 提交与验证\n- 子模块提交 `d4506c3`、父仓 `7cbdb91`、tag `202612021417`；未跑 build\n- 待用户新包复测：点业主决策应出现扫脸界面；回首页后进其它功能再返回，不应先回到表决页"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

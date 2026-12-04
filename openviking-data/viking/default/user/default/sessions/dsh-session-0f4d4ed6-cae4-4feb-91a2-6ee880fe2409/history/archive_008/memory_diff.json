@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0f4d4ed6-cae4-4feb-91a2-6ee880fe2409/history/archive_008",
+    "trace_id": null,
+    "extracted_at": "2026-12-02T05:38:16.211411+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/业务功能方案/vote_bridge_storage.md",
+                "memory_type": "entities",
+                "before": "# 业主决策表决中转页桥接\n2026-12-02 用户选择并确认门户拉 URL 后写 storage 再 redirect 的方案，用于 SFB H5 进入业主决策表决页。\n\n## 方案与代码\n- `openOwnerDecisionVoteH5` 仍先拉接口并 `withVoteParams` → 写 `sessionStorage` → `uni.redirectTo` → 新页 `src/pages/face/ownerDecisionVote.vue` 在 `onLoad` 中 H5 `location.replace`（非 H5 走 `webView` + `resolveWebViewUrl`）；门户页不再直接 `navigateToExternalUrl`。\n- `src/utils/portal.js` 新增 `setPending`/`take`/`clear` 与 `redirectToOwnerDecisionVoteBridge`；新增 `ownerDecisionVote.vue`；`src/pages.json` 注册 `ownerDecisionVote`；`src/hooks/usePortal.js` 改走 bridge。\n- 计划文档 `D:\\plan\\无锡市区小程序嵌入H5\\owner-decision-vote-bridge-storage-20261202.md` 已 approved + 人工确认，方案对齐 BDC。\n\n## 验证与后续\n- `npm run build` 与 `node tests/verify-portal-h5-nav.mjs` 通过；苏服办实机 / agent-browser 未执行，因为无部署登记。\n- 子模块当前有未提交改动；待用户在苏服办 H5 验证「灵犀回跳 / 手动进业主决策」能进表决后，再按仓库习惯提交推送，并决定是否父仓打 tag。",
+                "after": "# 业主决策表决中转页桥接\n2026-12-02 用户选择并确认门户拉 URL 后写 storage 再 redirect 的方案，用于 SFB H5 进入业主决策表决页。\n\n## 方案与代码\n- `openOwnerDecisionVoteH5` 仍先拉接口并 `withVoteParams` → 写 `sessionStorage` → `uni.redirectTo` → 新页 `src/pages/face/ownerDecisionVote.vue`；门户页不再直接 `navigateToExternalUrl`。\n- 桥接页打开方式（2026-12-02 调整后）：优先 `resolveWebViewUrl` → `redirectTo` 内嵌 `webView`，失败再 `navigateToExternalUrl` 整页打开，不再在 H5 里只靠 `location.replace` 卡住；此前版本是 `onLoad` 中 H5 `location.replace`、非 H5 走 `webView` + `resolveWebViewUrl`。\n- `src/utils/portal.js` 新增 `setPending`/`take`/`clear` 与 `redirectToOwnerDecisionVoteBridge`；新增 `ownerDecisionVote.vue`；`src/pages.json` 注册 `ownerDecisionVote`；`src/hooks/usePortal.js` 改走 bridge。\n- `portal.js` + `sfbFaceSession.js`：选房成功后 `markOwnerDecisionLingXiBound()` 持久化，`hasOwnerDecisionLingXiBinding()` 回跳后仍可通过，避免「请先完成灵犀选屋绑定」导致永远进不了表决或反复进桥接页。\n- 计划文档 `D:\\plan\\无锡市区小程序嵌入H5\\owner-decision-vote-bridge-storage-20261202.md` 已 approved + 人工确认，方案对齐 BDC。\n\n## 卡住现象与诊断（2026-12-02）\n- 用户反馈业主决策卡在「正在跳转业主决策表决…」；截图未出现「未获取到表决链接」toast，说明 sessionStorage 里链接多半有，问题在 `window.location.replace` 在微信/苏服办容器里常未真正外跳，页面一直停在 loading 文案。\n- 桥接页有表决链接却未外跳；排查聚焦 `hasOwnerDecisionLingXiBinding`、`runLingXiSelectMyHouse`，以及选房回跳是否同步 `houseBoundViaAuth`/`houseId`、桥接页在非 H5 下如何打开。\n- 曾误用 `require`，已改为顶层 `import`（Vite ESM）。\n\n## 验证与待办\n- 早前 `npm run build` 与 `node tests/verify-portal-h5-nav.mjs` 通过；苏服办实机 / agent-browser 未执行，因为无部署登记。\n- 2026-12-02 本会话未跑 `npm run build`（AGENTS build-gate），提交前建议跑一次；改动在子模块工作区，尚未 commit/push。\n- 请用户重新部署含本次改动的包后验证：业主决策 → 人脸 → 选房 → 回门户 → 应进 `webView` 表决 H5，不应长时间停在「正在跳转…」；若仍卡住需补充是纯 H5 浏览器还是微信小程序里的苏服办 H5、是否出现 toast「请先完成灵犀选屋绑定」。\n- 用户确认部署验证通过后，再提交并推送父子仓。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}
