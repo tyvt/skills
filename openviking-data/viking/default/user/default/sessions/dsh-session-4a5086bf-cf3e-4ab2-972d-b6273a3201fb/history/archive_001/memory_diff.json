@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-4a5086bf-cf3e-4ab2-972d-b6273a3201fb/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-06T09:09:50.675785+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/06/恢复买入线文案修改决定.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-06，用户质疑定投信号描述中「恢复买入线」的含义；助手核实计算（29,663.46 = 31,224.69 × 0.95，回撤 13.9%）与买入判定均正确，但指出该措辞方向易被读反——实为「低于此价才买入」的上限，而非需涨到的目标位；用户决定修改文案。\n# 2026-12-06 (Sunday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 距近252日高点 13.9%（需≥5%）；收盘 26,895.39；近252日高点 31,224.69；恢复买入线 29,663.46；当前定投\n这个描述是不是有问题？恢复买入线为什么是这个？当前已经可以买入了啊？\n**assistant [peer=github.com-tyvt-fund]**: I'll check the saved context on this metric and then verify how that \"恢复买入线\" is actually computed in the code.\n**assistant [peer=github.com-tyvt-fund]**: 数字和判定都是自洽的，问题出在**措辞方向容易读反**。\n\n**这条线怎么来的**\n\n`us_index_signal.py:70`：`recover_price = 近252日高点 × (1 − 5%)`\n\n31,224.69 × 0.95 = **29,663.46**，与描述一致。SPX 那条同理：7,818.93 × 0.95 = 7,427.98 ✓。\n\n**它是\"上限\"，不是\"要涨到的目标位\"**\n\n代码逻辑（`us_index_signal.py:58-60, 67, 85`）：\n- 收盘 **≤** 29,663.46 ⇔ 回撤 **≥5%** ⇔ 定投买入\n- 收盘 **>** 29,663.46（离高点太近）才触发熔断停投\n\n当前收盘 26,895.39 **低于** 29,663.46，回撤 13.9% ≥ 5%，所以\"当前定投 / 信号=买入\"完全正确，没有矛盾。\n\n**真正的问题**\n\n\"恢复买入线\"这个叫法会让人理解成\"价格要回升到这条线之上才恢复买入\"，和实际方向（**跌破**这条线才恢复买入）正好相反。建议改成无歧义的说法，例如：\n\n- `买入上限价 29,663.46（近252日高点×95%，低于此价方可买）`\n- 或 `恢复买入需 ≤ 29,663.46`\n\n要我把文案改掉的话说一声，那属于代码改动，我会先出计划再动。\n**user [peer=github.com-tyvt-fund]**: 文案改掉"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/06/买入上限文案修改完成.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-06，按用户要求将「恢复买入线」改为「买入上限 …（收盘≤此价方可定投）」，判定逻辑未动；改动仅 us_index_signal.py:82 一处，样例输出「买入上限 29,663.46（收盘≤此价方可定投）」且 is_buy=true，tests/test_us_trend_fuse_dca.py 改前/改后均 8 passed，未跑全量测试；本地提交 15fd283（仅提交未推送），预存 _review.json、docs/backtest_validation.md 未纳入提交；已生成的 output/backtest/trade_inception_present_advice.json / HTML 仍显示旧文案，需重跑报告生成刷新。\n# 2026-12-06 (Sunday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 文案改掉\n**assistant [peer=github.com-tyvt-fund]**: I'll make this wording change. Per the repo rules I need to put a short plan through review and get your sign-off first — let me gather the workspace state and plan template.\n...\n**assistant [peer=github.com-tyvt-fund]**: **结论**：文案歧义已消除——「恢复买入线」改为「买入上限 …（收盘≤此价方可定投）」，判定逻辑未动；已本地提交 `15fd283`（仅提交，未推送）。\n\n**关键证据**：`us_index_signal.py:82` 一处改动；样例输出 `买入上限 29,663.46（收盘≤此价方可定投）` 且 `is_buy=true`；`tests/test_us_trend_fuse_dca.py` 改前/改后均 8 passed。全量测试未执行（Python 脚本仓无 npm build，纯文案改动）。预存的 `_review.json`、`docs/backtest_validation.md` 未纳入提交。\n\n**注意**：已生成的 `output/backtest/trade_inception_present_advice.json` / HTML 仍显示旧文案，需重跑报告生成才会刷新。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/美股指数趋势熔断定投信号.md",
+                "memory_type": "entities",
+                "after": "# 美股指数趋势熔断定投信号\nus_index_signal.py 中的美股指数趋势熔断定投信号，用「买入上限」判断定投买入；判定逻辑为收盘≤买入上限即回撤≥5%时买入。\n\n## 计算与判定\n- recover_price = 近252日高点 × (1 − 5%)（us_index_signal.py:70）\n- 收盘 ≤ 买入上限 ⇔ 回撤 ≥ 5% ⇔ 定投买入；收盘 > 买入上限（离高点太近）触发熔断停投\n- 文案格式：买入上限 {价格}（收盘≤此价方可定投）；旧文案「恢复买入线」因方向易读反而弃用\n- 样例数值：收盘 26,895.39、近252日高点 31,224.69、回撤 13.9%、买入上限 29,663.46，信号=买入\n- SPX 同理：7,818.93 × 0.95 = 7,427.98\n\n## 相关文件\n- 信号脚本 us_index_signal.py（本次改动在 :82）、测试 tests/test_us_trend_fuse_dca.py\n- 回测样例报告 output/backtest/trade_inception_present_advice.json / HTML"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

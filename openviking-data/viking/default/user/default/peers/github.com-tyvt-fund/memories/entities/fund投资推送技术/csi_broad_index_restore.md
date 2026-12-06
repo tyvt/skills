@@ -1,5 +1,5 @@
 # CSI 300, CSI 500, and CSI 1000 Index Restoration
-The fund investment push repository restored CSI 300 (000300) and CSI 1000 (000852) from git history and added CSI 500 (000905), then completed full data pulling, buy-point restoration, HTML regeneration, real-device frontend verification, and commit `6e99a96` pushed to tyvt/fund master before chain termination.
+The fund investment push repository restored CSI 300 (000300) and CSI 1000 (000852) from git history and added CSI 500 (000905), then completed full data pulling, buy-point restoration, HTML regeneration, real-device frontend verification, and commit `6e99a96` pushed to tyvt/fund master before chain termination. 【已失效 / Superseded】2026-12-05 这三个指数已在提交 d0b7163 中全部移除并推送至 origin/master（详见 csi_broad_index_removal 记忆）；以下所述「已恢复/当前配置」仅为 2026-12-04 恢复工作的历史记录，不再代表项目当前状态。
 
 ## Registration And Architecture
 - Historical names `HS300_INDEX`/`ZZ500_INDEX`/`ZZ1000_INDEX` were registered in `config/indices.py`, and the template followed SPX restoration commit `2f7738c`.
@@ -26,14 +26,13 @@ The fund investment push repository restored CSI 300 (000300) and CSI 1000 (0008
 - `output/` and `cache/` were gitignored because HTML/cache are generated artifacts; `.plan/`, `.task-state/`, and root `_review.json` were cleaned, leaving 12 target files.
 - Commit `6e99a96` (12 files, 69+/6-) was pushed to tyvt/fund master; the worktree was clean, the temporary screenshot was deleted, the browser job was killed, and no task remained.
 
-
 <!-- MEMORY_FIELDS
 {
   "category": "fund投资推送技术",
   "name": "csi_broad_index_restore",
-  "source_extraction_id": "505c490d8a00483f895d12c824e69d08",
+  "source_extraction_id": "2e495099860246e1b5a89998d19ac0d0",
   "peer_id": "github.com-tyvt-fund",
-  "version": 3,
+  "version": 4,
   "memory_type": "entities"
 }
 -->

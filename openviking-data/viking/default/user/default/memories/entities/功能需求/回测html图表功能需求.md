@@ -1,28 +1,31 @@
----
-audit_status: valid
-last_checked: 2026-11-27T16:18:55+08:00
-verdict_note: fund/ 下 backtest_html.py、backtest_trade_signals.py、index_meta.py 均命中，回测图表功能文件齐备。
----
 # 回测html图表功能需求
-HTML 回测折线图需支持起止日期筛选、横轴粒度切换与全量指数下拉排序。
-## 功能要求
-- 支持起止日期时间范围筛选
-- 横轴粒度支持年/月/日，默认月
-- 指数下拉须从 index_meta/回测汇总对齐全部指数 key，解决此前仅能选创业板指的问题
-- 下拉排序按收益率从高到低
-- 买入次数列后补充买入金额
-- 全量区间默认 2015 至今
+投资推送项目的回测 HTML 折线图功能需求，当前要求固定按日展示指数回测，并只展示收益风险指标。
+
+## 展示与筛选
+- 支持起止日期时间范围筛选。
+- 横轴固定为日；年/月/日下拉已移除，因为买点都是按照日。
+- 指数下拉须从 index_meta 与回测汇总对齐全部指数 key，解决此前仅能选创业板指的问题。
+- 下拉排序按收益率从高到低。
+- 默认日期范围按既有约定为当年 1 月 1 日至今天；若行情未更新到今天，结束日取最后有数据的交易日。
+
+## 汇总指标
+- 汇总行不标注投入金额与盈亏金额，也不展示买入/卖出次数。
+- 汇总行仅展示累计收益率、年化收益率、XIRR、夏普比率、卡玛比率，并保留「样本 N 日」作为区间上下文。
+- 这些指标须按当前筛选后的日序列计算，随日期筛选实时更新。
+
 ## 验证与归属
-- 验证证据：用户反馈「指数无法下拉筛选，只有一个创业板指数」「HTML 下拉按照收益率从高到底排名」「横轴默认是月」
-- 涉及文件：backtest_html.py、backtest_trade_signals.py、index_meta.py、output/backtest/2015-01-01_present.html
+- 早期用户反馈：「指数无法下拉筛选，只有一个创业板指数」「HTML 下拉按照收益率从高到底排名」「横轴默认是月」。
+- 2026-12-05 用户反馈：横轴下拉没什么意义、买点都是按照日的；不要标明投入金额和盈亏金额；仅展示上述指标。
+- 涉及文件：backtest_html.py、backtest_trade_signals.py、index_meta.py、output/backtest/2015-01-01_present.html。
 - 所属项目：投资推送；来源会话ID：4cf2331f-e187-4795-852d-e81ba087c405, e4a2efa5-c52d-4fed-b8d8-41863346d9db
+
 
 <!-- MEMORY_FIELDS
 {
   "category": "功能需求",
   "name": "回测html图表功能需求",
-  "source_extraction_id": "e670f41e53f9457882b2af48aade4a85",
-  "version": 1,
+  "source_extraction_id": "c58f2cd62fd5446b9f3ced7f62002dec",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

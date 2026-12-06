@@ -1,0 +1,40 @@
+{
+    "archive_uri": "viking://user/default/sessions/mcp-store-78720a032dbf/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-04T19:04:22.111376+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/events/2026/12/04/前端周报定时任务重建.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-04，因原前端周报定时任务 schedule-c08b18b1-289d-43f3-9820-a1126e967d4d 绑定单个 session 且已消失，按用户要求重建为长期保留、不绑定会话的独立任务 schedule-5daa2898-941b-4687-98a8-b60c555f62df：status=active，rrule=DTSTART;TZID=Asia/Shanghai:20261211T160000 / RRULE:FREQ=WEEKLY;BYDAY=FR（每周五 16:00），target.kind=new 每次新建独立会话、cwd 为当前工作区、agentPreset=standard，prompt 含本周总结（含本人后端任务）+下周计划（未解决 Bug/未完成任务）完整口径。\n# 2026-12-04 (Friday) ChatLog:\n**user**: 前端周报自动化任务必须长期保留、不能随当前对话结束而消失，也不要绑定某个会话。每周五下午4点都要自动生成。\n**assistant**: 原周报定时任务 schedule-c08b18b1-289d-43f3-9820-a1126e967d4d 绑定在单个 session 上且已消失。已重建为独立任务 schedule-5daa2898-941b-4687-98a8-b60c555f62df：status=active，rrule=DTSTART;TZID=Asia/Shanghai:20261211T160000 / RRULE:FREQ=WEEKLY;BYDAY=FR，target.kind=new（每次新建独立会话，cwd 为当前工作区，agentPreset=standard），prompt 含本周总结（含本人后端任务）+下周计划（未解决 Bug/未完成任务）完整口径。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/agent工具/前端周报定时任务.md",
+                "memory_type": "entities",
+                "after": "# 前端周报定时任务\n前端周报定时任务是长期保留、不绑定单个会话的独立定时任务，每周五 16:00（Asia/Shanghai）自动生成前端周报。\n\n## 任务配置\n- 任务 ID：`schedule-5daa2898-941b-4687-98a8-b60c555f62df`，status=active。\n- rrule：`DTSTART;TZID=Asia/Shanghai:20261211T160000 / RRULE:FREQ=WEEKLY;BYDAY=FR`，即每周五 16:00。\n- target.kind=new：每次新建独立会话，cwd 为当前工作区，agentPreset=standard。\n\n## 生成口径\n- prompt 含本周总结（含本人后端任务）+下周计划（未解决 Bug/未完成任务）完整口径。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default/定时任务配置.md",
+                "memory_type": "preferences",
+                "after": "- 自动化/定时任务必须长期保留，不能随当前对话结束而消失，也不要绑定某个会话；应按固定频率自动执行。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/前端周报生成方法.md",
+                "memory_type": "entities",
+                "before": "# 前端周报生成方法\n前端周报按固定 Excel 模板汇总新禅道工时与会话历史，已由每周五 16:00 的定时任务自动生成。\n\n## 模板结构\n- 工作区现存 6 份历史周报 Excel，命名规范统一，最新一份为 `研发-前端-田野-本周工作总结(2026.11.30-12.04).xlsx`。\n- 工作簿含两个 sheet：「本周工作总结」与「下周工作计划」；原模板「下周工作计划」只保留表头、无明细，2026-12-04 起改为必填。\n- 每张表 12 列：序号、负责人、项目名称、分支名称、禅道ID、工作内容、起止时间、完成时长、任务类型、进度、备注；标题行与字段口径沿用模板。\n- 本地没有固化的周报生成脚本，模板就是这几份 Excel，生成方式固化在定时任务 prompt 中。\n\n## 统计口径\n- 数据源为新禅道库（account=tiany，表 zt_effort / zt_task / zt_bug）拉取本周一至周五的工时，按 `work` 标题归类禅道ID（有 `fromBug` 的记 `Bug号`，其余记 `任务号`）并合并同任务多天工时，再由会话历史补充。\n- 前端项目照常汇总，并纳入田野本人完成的后端任务（不再剔除后端工作）；负责人统一填「田野」。\n- 后端任务纳入口径（2026-12-04 用户确认，后续每周五自动生成周报的定时任务按此执行）：禅道工时日志 `work` 以「后端/【后端】」开头的不剔除；任务表 `finishedBy`/`closedBy=tiany` 但缺工时日志的后端任务也补入；后端任务类型填「功能开发」，备注写「后端开发完成并自测通过」或「后端修复完成并自测通过」。\n- 「下周工作计划」口径（2026-12-04 用户确认，必填不能留空，后续每周五定时任务按此执行）：取禅道 assignedTo=tiany 且未关闭/未解决的 Bug（类型填「BUG修复」）与未完成任务（填「功能开发」），日期为下周一至周五，预计时长任务取 estimate / Bug 填 0.5，进度按禅道状态；2026-11-30~12-04 周报据此写入 Bug7120、Bug7264、任务1736、任务3098。\n- 每周五自动生成周报的定时任务为 `schedule-c08b18b1-289d-43f3-9820-a1126e967d4d`，其 prompt 已同步上述口径（含下周工作计划必填）；2026-11-30~12-04 周报据此补入后端任务 3015、3038。\n- 输出命名 `研发-前端-田野-本周工作总结(YYYY.MM.DD-MM.DD).xlsx`，落在工作区根目录并 present；生成后用 openpyxl 回读校验 sheet 结构、合并单元格、列宽、日期格式 `yyyy/mm/dd` 与样式。\n- 本机终端把 UTF-8 按 GBK 解码会中文乱码，读取中文内容时先用 Python 写 UTF-8 临时文件再按 UTF-8 读取规避。",
+                "after": "# 前端周报生成方法\n前端周报按固定 Excel 模板汇总新禅道工时与会话历史，已由每周五 16:00 的定时任务自动生成。\n\n## 模板结构\n- 工作区现存 6 份历史周报 Excel，命名规范统一，最新一份为 `研发-前端-田野-本周工作总结(2026.11.30-12.04).xlsx`。\n- 工作簿含两个 sheet：「本周工作总结」与「下周工作计划」；原模板「下周工作计划」只保留表头、无明细，2026-12-04 起改为必填。\n- 每张表 12 列：序号、负责人、项目名称、分支名称、禅道ID、工作内容、起止时间、完成时长、任务类型、进度、备注；标题行与字段口径沿用模板。\n- 本地没有固化的周报生成脚本，模板就是这几份 Excel，生成方式固化在定时任务 prompt 中。\n\n## 统计口径\n- 数据源为新禅道库（account=tiany，表 zt_effort / zt_task / zt_bug）拉取本周一至周五的工时，按 `work` 标题归类禅道ID（有 `fromBug` 的记 `Bug号`，其余记 `任务号`）并合并同任务多天工时，再由会话历史补充。\n- 前端项目照常汇总，并纳入田野本人完成的后端任务（不再剔除后端工作）；负责人统一填「田野」。\n后端任务纳入口径（2026-12-04 确认）：\n「下周工作计划」口径（2026-12-04 确认，必填不为空）：\n- 2026-11-30~12-04 周报据上述口径补入后端任务 3015、3038。\n- 每周五自动生成周报的定时任务原为 `schedule-c08b18b1-289d-43f3-9820-a1126e967d4d`，因绑定单个会话（`target.kind=session`）随会话结束变为 `schedule_not_found`；2026-12-04 重建为不绑定当前对话的独立任务 `schedule-5daa2898-941b-4687-98a8-b60c555f62df`（状态 active）。\n- 新定时任务时间 `DTSTART;TZID=Asia/Shanghai:20261211T160000` + `RRULE:FREQ=WEEKLY;BYDAY=FR`（每周五 16:00 Asia/Shanghai），投递目标 `new`（每次自动开新会话，cwd 为当前工作区），prompt 含本周总结（含本人后端任务）+ 下周计划（禅道未解决 Bug / 未完成任务）最新口径，下次运行 2026-12-11 16:00。\n- 输出命名 `研发-前端-田野-本周工作总结(YYYY.MM.DD-MM.DD).xlsx`，落在工作区根目录并 present；生成后用 openpyxl 回读校验 sheet 结构、合并单元格、列宽、日期格式 `yyyy/mm/dd` 与样式。\n- 本机终端把 UTF-8 按 GBK 解码会中文乱码，读取中文内容时先用 Python 写 UTF-8 临时文件再按 UTF-8 读取规避。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

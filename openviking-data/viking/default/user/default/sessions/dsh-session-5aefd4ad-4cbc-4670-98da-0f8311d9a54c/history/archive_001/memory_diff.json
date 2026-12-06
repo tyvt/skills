@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-5aefd4ad-4cbc-4670-98da-0f8311d9a54c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-06T01:49:22.992716+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/project/force_html_refresh.md",
+                "memory_type": "entities",
+                "after": "# 强制生成HTML开关移除\n投资推送项目于 2026-12-06 通过交接链移除 `--no-refresh-panel` 开关，使每次回测成功都无条件刷新 `trade_inception_present.html`，仅本地提交未推送。\n\n## 需求与验收\n- 用户目标（逐字）：「`--no-refresh-panel` 这个功能去掉，每次必须生成 HTML，因为我只看 HTML」。\n- 验收：删除开关；每次回测成功无条件刷新 `trade_inception_present.html`；仅本地提交不推送。\n- 三处代码改动与全部验证沿用上一跳结果，本跳仅完成精确暂存、本地 commit 与清理 TEMP。\n- 交接链 chain_id=backtest强制生成HTML，hop=1/maxHops=10；第4节 4 项未完成全部清空后终止，不排下一跳。\n\n## 实现与提交\n- backtest.py 精确 2 hunk（1 insertion/6 deletions）：删除 flag 定义与 `if rc == 0:` 条件；README.md 1 处改动。\n- 暂存区仅 README.md(1处)+backtest.py(2 hunk)，无 break-even / backtest_html.py / 未跟踪文件混入。\n- 别人的 break-even / backtest_html.py / 未跟踪文件全部原留在工作区，未暂存未改动。\n- 本地提交 `f657ba3 移除 --no-refresh-panel 开关，每次回测成功强制刷新 HTML 面板`，中文 message 正常，未推送。\n- TEMP 的 select_bt_hunks.py / bt-selected.patch / bt-select.log 已删并复核；无遗留后台 job。\n\n## 验证与坑点\n- 沿用上跳验证（未重跑）：py_compile、`--help` 去 flag、完整回测强制刷新 HTML（时间戳 Dec 6 09:45）、指标 762/+13.8% 不变，均通过。\n- `select_bt_hunks.py` 重跑（编码已修 utf-8）：total hunks=3 selected=2，patch 内无 break-even（grep -c=0 致 exit 1 属预期）。\n- 坑点：Windows 下 Python 写 patch 默认把 `\\n` 转 `\\r\\n`（25 行全带 `\\r`）致 `git apply` 失败，转 LF 后成功，未改任何源码。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/project/fund_advice_conditions.md",
+                "memory_type": "entities",
+                "before": "# 回测面板买卖条件展示改造\n投资推送项目于 2026-12-05 启动回测面板改造：移除圈出冗余文案，改为展示每个指数对应的买入/卖出条件、是否达标与当前值；截至 2026-12-06 已补跑带刷新的面板生成并带出新条件。\n\n## 需求与范围\n- 圈出内容为页面标题「自基准日指数买卖回测」、头部 meta「固定基准金额 + 涨跌幅…」行、「当日买卖建议」小标题，以及「生成时间… 单次基准 50 元 × 越跌越买倍率 · 交易时段每5s刷新行情」行。\n- 范围决策：保留实时行情刷新与价格行（卡片下方独立功能），仅删除上述描述性文字；条件数据来自信号模型 criteria（name/passed/detail），每条含条件名、是否达标与阈值明细，已确认存在于 section 文本中，可解析而无需改信号模块。\n- 边界处理：用 split(':', 1) 解析含冒号的 detail、HTML 转义、空条件回退。\n\n## 实现状态\n- 计划经 plan_review PASS（86/100）并经用户人工确认，approved SHA 已回填计划文件；py_compile 通过，改动前基线 tests/test_backtest_html.py 12 passed。\n- backtest_html.py 已落地：新增条件解析 _parse_conditions，build_advice_by_code 携带 conditions，卡片改为逐条条件渲染并加 CSS；已删除圈出 4 处文字及 pageTitle/pageMeta/生成时间/金额倍率相关 JS。\n- 条件自动带出机制：「大盘PE分位」criterion 默认 applicable=True，渲染格式 `{mark} {name}: {detail}` 与面板 _parse_conditions 的 _CONDITION_LINE_RE 匹配，刷新面板即自动带出，无需改面板代码。\n- 坑点：`--no-refresh-panel` 只重建回测图表数据（gate60 口径），会跳过当日建议面板 DAILY_ADVICE_BY_CODE 导致新条件不进面板；须走 push.refresh_panel() 补跑。\n\n## 验证与交接\n- 截至交接时未提交、未推送；按前端任务验证门，须待下一跳验证与用户确认后才提交。\n- 成本计量触发交接：等效成本 1.01M > 1.00M（档位 mid，上限 10 跳）。\n- 载荷 D:/plan/fund/HANDOFF-CHAIN-fund-advice-conditions-hop1-20261205-1012.md，chain_id=fund-advice-conditions，hop=1/10。\n- 下一跳 schedule-89c70ccd-e57a-4ac3-89b4-bbb25c135b8c（new_once，本地 2026-12-05 10:12:30 触发），会话 session-04633890-7d46-4ecd-85cd-ce8139f1e95f。\n\n## 关联与待办\n- 项目：投资推送；主文件 backtest_html.py；生成产物 output/backtest/trade_inception_present.html（gitignored）。\n- 待办：改 :128 刷新文案断言并补 conditions 断言、跑 pytest 全绿；python push.py 重生成 HTML/sidecar；agent-browser 实机验证 + 截图入会话 + 用户确认后才提交。\n- 与 2026-12-04 文案精简（backtest_panel_cleanup）、5s 刷新（fund_5s_trading）为不同工作项。",
+                "after": "# 回测面板买卖条件展示改造\n投资推送项目于 2026-12-05 启动回测面板改造：移除圈出冗余文案，改为展示每个指数对应的买入/卖出条件、是否达标与当前值；截至 2026-12-06 已补跑带刷新的面板生成并带出新条件。\n\n## 需求与范围\n- 圈出内容为页面标题「自基准日指数买卖回测」、头部 meta「固定基准金额 + 涨跌幅…」行、「当日买卖建议」小标题，以及「生成时间… 单次基准 50 元 × 越跌越买倍率 · 交易时段每5s刷新行情」行。\n- 范围决策：保留实时行情刷新与价格行（卡片下方独立功能），仅删除上述描述性文字；条件数据来自信号模型 criteria（name/passed/detail），每条含条件名、是否达标与阈值明细，已确认存在于 section 文本中，可解析而无需改信号模块。\n- 边界处理：用 split(':', 1) 解析含冒号的 detail、HTML 转义、空条件回退。\n\n## 实现状态\n- 计划经 plan_review PASS（86/100）并经用户人工确认，approved SHA 已回填计划文件；py_compile 通过，改动前基线 tests/test_backtest_html.py 12 passed。\n- backtest_html.py 已落地：新增条件解析 _parse_conditions，build_advice_by_code 携带 conditions，卡片改为逐条条件渲染并加 CSS；已删除圈出 4 处文字及 pageTitle/pageMeta/生成时间/金额倍率相关 JS。\n- 条件自动带出机制：「大盘PE分位」criterion 默认 applicable=True，渲染格式 `{mark} {name}: {detail}` 与面板 _parse_conditions 的 _CONDITION_LINE_RE 匹配，刷新面板即自动带出，无需改面板代码。\n- 坑点：`--no-refresh-panel` 曾只重建回测图表数据（gate60 口径），会跳过当日建议面板 DAILY_ADVICE_BY_CODE 导致新条件不进面板；当时须走 push.refresh_panel() 补跑。该 flag 已于 2026-12-06 移除（见「强制生成HTML开关移除」），此后每次回测成功均强制刷新 HTML。\n\n## 验证与交接\n- 截至交接时未提交、未推送；按前端任务验证门，须待下一跳验证与用户确认后才提交。\n- 成本计量触发交接：等效成本 1.01M > 1.00M（档位 mid，上限 10 跳）。\n- 载荷 D:/plan/fund/HANDOFF-CHAIN-fund-advice-conditions-hop1-20261205-1012.md，chain_id=fund-advice-conditions，hop=1/10。\n- 下一跳 schedule-89c70ccd-e57a-4ac3-89b4-bbb25c135b8c（new_once，本地 2026-12-05 10:12:30 触发），会话 session-04633890-7d46-4ecd-85cd-ce8139f1e95f。\n\n## 关联与待办\n- 项目：投资推送；主文件 backtest_html.py；生成产物 output/backtest/trade_inception_present.html（gitignored）。\n- 待办：改 :128 刷新文案断言并补 conditions 断言、跑 pytest 全绿；python push.py 重生成 HTML/sidecar；agent-browser 实机验证 + 截图入会话 + 用户确认后才提交。\n- 与 2026-12-04 文案精简（backtest_panel_cleanup）、5s 刷新（fund_5s_trading）为不同工作项。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

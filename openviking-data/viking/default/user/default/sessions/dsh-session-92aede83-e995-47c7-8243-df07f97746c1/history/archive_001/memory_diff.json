@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-92aede83-e995-47c7-8243-df07f97746c1/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-06T02:13:42.849853+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/科创50大盘pe估值闸门.md",
+                "memory_type": "entities",
+                "before": "# 科创50大盘PE估值闸门\n科创50买入新增「大盘绝对估值」一票否决：仅当 000906 中证全指 PE 分位 ≤50% 时允许买入，防误买。\n\n## 闸门规则\n- gate50：000906 中证全指 PE 分位 ≤50% 才买，否则否决；阈值≤0 关闸（分位列仍生成但不否决）；缺值/NaN/超标否决\n- 复用创业板指 gate60 的 000906 分位 helper 与 rolling_percentile_series 口径；科创50 走 cn_broad 模块 evaluate_cn_broad_buy，与创业板 cyb 模块不同\n- 与 2026-12-05「科创50 关闭」记录不冲突：那是「股债利差分位方向对账」分支关闭（确认需≥54%方向正确），非科创50 指数停做\n\n## 阈值依据\n- 14 档扫描定阈值 50：基线(关闸) 买入369次/XIRR 12.74%/折价率 23.54%/fwdGap6 1.03%；gate50 预测 320次/14.49%/26.42%/4.05%\n- 选 50 而非 60/45：50 过滤 49 次(13%)三项指标全升(XIRR+1.75pp/折价率+2.88pp/fwdGap6+3.02pp)；50→45/40 边际骤减却继续损失买点；30 过度过滤(买次-32%)；60 力度不足\n- 口径用创业板(399006)四项基线(762/13.8%/20.36/3.76)校验吻合；属轻量过滤模拟(卖出/持仓路径未重算)，落地前需按创业板同法跑完整回测",
+                "after": "# 科创50大盘PE估值闸门\n科创50买入新增「大盘绝对估值」一票否决：仅当 000906 中证全指 PE 分位 ≤50% 时允许买入，防误买。\n\n## 闸门规则\n- gate50：000906 中证全指 PE 分位 ≤50% 才买，否则否决；阈值≤0 关闸（分位列仍生成但不否决）；缺值/NaN/超标否决\n- 复用创业板指 gate60 的 000906 分位 helper 与 rolling_percentile_series 口径；科创50 走 cn_broad 模块 evaluate_cn_broad_buy，与创业板 cyb 模块不同\n- 与 2026-12-05「科创50 关闭」记录不冲突：那是「股债利差分位方向对账」分支关闭（确认需≥54%方向正确），非科创50 指数停做\n\n## 阈值依据\n- 14 档扫描定阈值 50：基线(关闸) 买入369次/XIRR 12.74%/折价率 23.54%/fwdGap6 1.03%；gate50 预测 320次/14.49%/26.42%/4.05%\n- 选 50 而非 60/45：50 过滤 49 次(13%)三项指标全升(XIRR+1.75pp/折价率+2.88pp/fwdGap6+3.02pp)；50→45/40 边际骤减却继续损失买点；30 过度过滤(买次-32%)；60 力度不足\n- 口径用创业板(399006)四项基线(762/13.8%/20.36/3.76)校验吻合；属轻量过滤模拟(卖出/持仓路径未重算)，落地前需按创业板同法跑完整回测\n\n## 落地实现与验证\n- 2026-12-06 经交接链「科创50大盘分位闸门落地」hop=1 落地并本地提交 `534afb7`（未推送），待办清空后链路终止、无 hop2\n- unit `kc50_gate_unit.py` 11 PASS/0 FAIL；e2e `backtest.py --mode trade` exit 0：科创50 买入 320 / XIRR +14.2%（≈扫描预测 320/14.49%），创业板 762 / 13.8% 不变、回归通过\n- 修正文档标\"已完成\"的 C4 隐藏 bug：`cn_broad_data.py:144` 用 `out[\"date\"].map(mapping)`，面板 date 为 datetime64 而 key 为字符串 `'%Y-%m-%d'` → 整列 miss→NaN→全否决（首次回测科创50买入=0）；改先 strftime 再 map（对齐 `cyb_data:318`），C4 同一处修正、未扩范围、未动创业板闸门，以实测证据纠正文档判断\n- 实时快照 line 176 经 `attach_cn_broad_percentiles` 自动继承修复、`_row_snap` 用 row_field 透传无误、无跨进程缓存\n- 暂存仅 4 文件、无他人 dirty；5 个 kc50_ TEMP 产物已删、2 个后台 job 均 completed；git status 仅余他人未跟踪 `_review.json`、`docs/backtest_validation.md`\n- 冲突：文档第5节 maxHops=10 与 AGENTS.md「交接链不设最大跳数」P0 冲突，以文档为准；hop=1 未触顶、未影响结果"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-2c7f7414-cc8b-4b09-b356-37b41b3b908a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-05T03:48:09.530321+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/05/美债利率分位阈值移除回测对比.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-05，应 github.com-tyvt-fund 要求，对 SPX/NDX 用环境变量覆盖 `*_BUY_RATE_PERCENTILE_MAX=100` 等效移除 10Y 利率分位阈值条件（21 日利率升幅 ≤40bp 的斜率过滤保持不变，未改动仓库文件）做解析性 A/B 回测对比。基线复现已落盘的 trade_inception_present.md（NDX 550 次、SPX 512 次买入），A/B 干净。移除后：NDX 触发次数 550→575（+25）、XIRR 19.35%→19.32%（−0.03pp）、折价率 35.60%→35.32%（−0.29pp）；SPX 触发次数 512→551（+39）、XIRR 13.79%→13.78%（−0.02pp）、折价率 23.23%→22.94%（−0.30pp）。结论：触发次数明显增加但 XIRR 与折价率均小幅变差，新增买点质量偏低；因当前阈值本就为 99 近乎不触发，整体影响有限。如需永久删除代码需用户另行确认。\n# 2026-12-05 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 先移除SPX/NDX的10Y 利率分位阈值条件，回测对比移除前后 SPX/NDX 的触发次数、XIRR、折价率\n...\n**assistant [peer=github.com-tyvt-fund]**: 回测对比完成（用 env 覆盖 `*_BUY_RATE_PERCENTILE_MAX=100` 模拟\"移除分位条件\"，未改代码，21日利率升幅过滤保持不动）。基线与已落盘的 `trade_inception_present.md` 完全一致（NDX 550 / SPX 512 次买入），A/B 干净。\n\n| 指数 | 指标 | 移除前 | 移除后 | 变化 |\n|---|---|---:|---:|---:|\n| NDX | 触发次数 | 550 | 575 | **+25** |\n| NDX | XIRR | 19.35% | 19.32% | −0.03pp |\n| NDX | 折价率 | 35.60% | 35.32% | −0.29pp |\n| SPX | 触发次数 | 512 | 551 | **+39** |\n| SPX | XIRR | 13.79% | 13.78% | −0.02pp |\n| SPX | 折价率 | 23.23% | 22.94% | −0.30pp |\n\n结论：移除 10Y 分位阈值后触发次数明显增加（NDX +25、SPX +39），但 XIRR 与折价率均小幅变差——新增买点质量偏低。因当前阈值本就设为 99（近乎不触发），整体影响有限。\n\n说明：本次是**分析性 A/B**，没有改动仓库文件（env 覆盖等效于移除该条件）。如果你要的是**永久删除代码**（`us_index_signal.py:59-62,78-84,110` 的 `rate_ok` 逻辑、`config/us.py:23,76` 的两个阈值及配套 relax、README 描述），我可以按计划流程落地——请确认是否需要。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/fund投资推送技术/美债利率分位阈值买点条件.md",
+                "memory_type": "entities",
+                "after": "# 美债利率分位阈值买点条件\nSPX/NDX 买入信号中的 10Y 利率分位阈值条件（rate_ok）与 21 日利率斜率过滤（slope_ok）相互独立；分位阈值默认 99，近乎不触发。\n\n## 配置与代码位置\n- `config/us.py:23` `NDX_BUY_RATE_PERCENTILE_MAX` 与 `config/us.py:76` `SPX_BUY_RATE_PERCENTILE_MAX` 默认均为 99\n- `us_index_signal.py:45` `rate_pct = snapshot.get(\"us10y_percentile\")`，用于 `:79` 买入判断；`:59-62,78-84,110` 为 rate_ok 逻辑\n- 独立的 21 日 10Y 升幅 ≤40bp 斜率过滤（`RATE_MAX_SLOPE`）不属于分位条件，移除分位阈值时不得误删\n- `signal_param_catalog.py:342 ablate_value()` 是既有“移除条件”机制，但 `_BUY_OFF` 未列 `buy_rate_percentile_max`\n\n## 指标口径\n- 折价率仅在 HTML 前端计算，公式 `(区间均价 − 平均持仓成本)/区间均价×100`，可由回测图表表在 Python 中复算\n- env 覆盖 `*_BUY_RATE_PERCENTILE_MAX=100` 可等效移除分位条件，无需改代码且可逆\n\n## 回测结论与归属\n- 移除后触发次数增加（NDX +25、SPX +39）但 XIRR、折价率均小幅变差，新增买点质量偏低；因阈值本为 99 影响有限\n- 所属项目：投资推送；来源：2026-12-05 与 github.com-tyvt-fund 的分析性 A/B，未改动仓库文件"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-398b957a-8f79-4959-a959-d1fe6b5555e1/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-05T04:33:47.154685+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/05/创业板指低点窗口采纳.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户于 2026-12-05 确认采纳创业板指 L30_A6 方案：仅将 `config/cyb.py:28` 的 `CYB_BUY_LOW_LOOKBACK_DAYS` 默认值从 90 改为 30，above_low 保持 6% 不变，env 覆盖名不变；此前温和低点过滤 sweep 中该单条件变体已同时满足 gap 转正、XIRR≥13.08%、折价率≥19.48% 三条标准。本轮在未提交状态结案。\n# 2026-12-05 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 科创50 关闭；创业板指补跑一轮温和低点过滤，过就采纳、不过就退回基线；2024-01 定性为已知特性，不再调。\n...\n**assistant [peer=github.com-tyvt-fund]**: 温和低点过滤 sweep 完成。基线精确复现（556 / 13.58% / 20.48% / −1.12%），env 覆盖、未碰仓库文件。\n\n## 结果（三条通过标准：gap 转正 + XIRR≥13.08% + 折价率≥19.48%）\n\n| 变体 | 买入 | XIRR | 折价率 | fwdGap6 | 判定 |\n|---|---|---|---|---|---|\n| 基线 | 556 | 13.58% | 20.48% | −1.12% | — |\n| L90_A8（仅 6%→8%） | 629 | 13.30% | 20.63% | **+0.17%** | 过（gap Margin 薄） |\n| L90_A10（仅 6%→10%） | 696 | 13.22% | 19.87% | **+0.64%** | 过 |\n| L60_A6 | 657 | 13.38% | 20.25% | −0.31% | 不过（gap 仍负） |\n| L60_A8 | 739 | 13.27% | 20.37% | **+1.42%** | 过 |\n| **L30_A6（仅 90→30 日）** | 786 | 13.43% | 20.26% | **+3.39%** | 过（单条件、Margins 均舒适） |\n| L30_A8 | 891 | 13.46% | 20.07% | **+5.75%** | 过（双条件） |\n\n**关键发现：只动一个条件就够。** 按你「每次只动一个条件」的纪律，`L30_A6` 仅把 `CYB_BUY_LOW_LOOKBACK_DAYS` 90→30（above_low 保持 6% 不动），就同时满足三条：gap 由 −1.12% 转正到 **+3.39%**，XIRR 仅降 0.15pp（13.43%≥13.08%），折价率仅降 0.22pp（20.26%≥19.48%）。无需叠加放宽 above_low。\n\n采纳即改 `config/cyb.py:28` 的默认值 90→30。多个变体都过关，选哪个需要你定：\n**assistant [peer=github.com-tyvt-fund]**: User confirmed: set default to 30, keep above_low at 6%, then run a full backtest to confirm. Let me get the exact CLI behavior and set up the implementation plan."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/05/创业板指全量回测通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n按确认的 30 日窗口配置，`python backtest.py --mode trade --no-refresh-panel` 全量回测通过，语法检查通过，四项指标与 A/B 预测精确一致：买入 786 次（基线 556）、XIRR 13.43%（基线 13.58%，≥13.08% 门槛）、折价率 20.26%（基线 20.48%，≥19.48% 门槛）、fwdGap6 +3.39%（基线 −1.12%，由负转正）；三条通过标准同时满足。\n# 2026-12-05 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 科创50 关闭；创业板指补跑一轮温和低点过滤，过就采纳、不过就退回基线；2024-01 定性为已知特性，不再调。\n...\n**assistant [peer=github.com-tyvt-fund]**: Full backtest passed: 创业板指 786 buys, XIRR +13.4% — matches the L30_A6 projection. Now verifying the exact four metrics from the newly generated HTML to confirm they match the harness prediction.\n...\n**assistant [peer=github.com-tyvt-fund]**: Exact match (786 / 13.43% / 20.26% / +3.39%). Cleaning up temp artifacts and checking what changed in the repo.\n...\n**assistant [peer=github.com-tyvt-fund]**: ## 结案：创业板指采纳 L30_A6\n\n按你的确认，只改了一个条件：`config/cyb.py:28` 的 `CYB_BUY_LOW_LOOKBACK_DAYS` 默认 90→30，above_low 保持 6% 不变。env 覆盖名不变。\n\n**全量回测已跑**（`python backtest.py --mode trade --no-refresh-panel`，语法检查通过），从新生成的 HTML 提取四项指标，与 A/B 预测精确一致：\n\n| 指标 | 基线(90日) | 新基线(30日) | 变化 |\n|---|---|---|---|\n| 买入次数 | 556 | **786** | +230 |\n| XIRR | 13.58% | **13.43%** | −0.15pp（≥13.08% 门槛）|\n| 折价率 | 20.48% | **20.26%** | −0.22pp（≥19.48% 门槛）|\n| fwdGap6 | −1.12% | **+3.39%** | 由负转正 ✓ |\n\n三条通过标准同时满足，回测表也显示创业板指 XIRR +13.4%、买入 786 次，交叉印证一致。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/05/交易面板HTML重生成.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户于 2026-12-05 要求重新生成 `trade_inception_present.html`。因上一轮回测用 `--no-refresh-panel`，建议卡仍显示旧的「近90日低点」；本轮运行 `python backtest.py --mode trade`（带面板刷新）重生成后，创业板指建议卡更新为「近30日低点」且为买入（价格 2,354.09，PEG 1.60≤2.2，近30日低 2,183.58，买入需≤2,401.94）；红利指数 H30269/000922 仍用各自 90 日窗口，6 只指数实时行情全部拉取成功。\n# 2026-12-05 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: trade_inception_present.html重新生成\n...\n**assistant [peer=github.com-tyvt-fund]**: Confirmed the advice cards are stale — 创业板指 still shows \"近90日低点\" (old config), because last turn's run used `--no-refresh-panel`. Regenerating fully now with the panel refresh enabled so both the chart data and advice cards reflect the new 30-day config.\n...\n**assistant [peer=github.com-tyvt-fund]**: `trade_inception_present.html` 已重新生成完成，本次带面板刷新（上一轮用的是 `--no-refresh-panel`，建议卡还是旧的）。\n\n**核对结果**：\n- 图表数据：创业板指 786 次买入、XIRR +13.4%（新 30 日窗口口径，与上一轮确认的基线一致）。\n- 建议卡：创业板指 399006 = **买入**，价格 2,354.09，两条条件均通过——PEG 1.60≤2.2、**近30日低点**（近30日低 2,183.58，买入需≤2,401.94），已不再是旧的「近90日低点」。\n- 红利指数（H30269/000922）仍显示「近90日低点」，属各自独立窗口，符合预期，未受本次改动影响。\n- 面板刷新日志正常，6 只指数实时行情全部拉取成功，生成时间截至 2026-12-04 数据。\n\n命令：`python backtest.py --mode trade`（全量回测 + 自动刷新面板），语法检查此前已通过，产物落 `output/backtest/trade_inception_present.html`、`trade_inception_present.md`，以及建议旁车 `trade_inception_present_advice.json`。\n\n工作区改动仍为：`config/cyb.py:28` 一行 + 回测产物刷新（生成文件通常不提交）；`docs/backtest_validation.md` 是此前分析的未跟踪文件，未动。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/05/科创50关闭确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户于 2026-12-05 决定关闭科创50；对账确认方向为「需≥54%」、显示与代码一致、无需改动。\n# 2026-12-05 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 科创50 关闭；创业板指补跑一轮温和低点过滤，过就采纳、不过就退回基线；2024-01 定性为已知特性，不再调。\n**assistant [peer=github.com-tyvt-fund]**: 科创50 关闭、2024-01 定性为已知特性，收到。现在补跑温和低点过滤这一轮，用同样的 env 覆盖法（不碰仓库文件），看能否在保住折价率 ≥19.48% 的同时让 fwdGap6 转正。\n...\n**assistant [peer=github.com-tyvt-fund]**: ...- **科创50**：已关闭（对账确认方向为「需≥54%」、显示与代码一致、无需改）。\n- **2024-01**：定性为已知特性，未再调整。\n\n**改动范围**：仅 [config/cyb.py:28](config/cyb...."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/05/已知特性定性确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户于 2026-12-05 将 2024-01 定性为已知特性，本轮不再调整。\n# 2026-12-05 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 科创50 关闭；创业板指补跑一轮温和低点过滤，过就采纳、不过就退回基线；2024-01 定性为已知特性，不再调。\n**assistant [peer=github.com-tyvt-fund]**: 科创50 关闭、2024-01 定性为已知特性，收到。现在补跑温和低点过滤这一轮，用同样的 env 覆盖法（不碰仓库文件），看能否在保住折价率 ≥19.48% 的同时让 fwdGap6 转正。\n...\n**assistant [peer=github.com-tyvt-fund]**: ...- **科创50**：已关闭（对账确认方向为「需≥54%」、显示与代码一致、无需改）。\n- **2024-01**：定性为已知特性，未再调整。\n\n**改动范围**：仅 [config/cyb.py:28](config/cyb...."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/user/指标调参纪律.md",
+                "memory_type": "preferences",
+                "after": "- 调整买卖/止盈指标时遵循「每次只动一个条件」的纪律：优先选择只改变单一参数就能满足全部通过标准的方案，不叠加放宽多个条件。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/项目文件/交易买卖回测面板.md",
+                "memory_type": "entities",
+                "before": "# trade_inception_present.html\n投资推送项目中的买卖建议 HTML 面板，当前信号计算已接近实时，但卡片展示与筛选仍未接入实时点位和指数筛选。\n\n## 当前实现\n- `push.py` → `refresh_daily_advice` → `report.generate_reports` 会先 `fetch_live_quotes()`，再用 `maybe_apply_live` 叠加到各指数快照上计算买卖条件。\n- 有实时源时买卖条件按实时数据重算；无实时源时回退最近收盘价，卡片可能显示「当日涨跌 —」或倍率约 1.0。\n- 卡片已有从报告正文解析的当日涨跌幅（如 `实时 … +x%`），用于「越跌越买」倍率；未单独展示对应指数点位（如 `1221.19`）。\n- 当前面板把全部建议卡片列出，包括「观望」；项目的 `signal_format.filter_trade_signal_sections` 只保留「买入」「卖出」，但面板未使用。\n- 下方 K 线/折线图仍用回测写死的 `ALL_DATA`，不随盘中行情跳动。\n\n## 可接入点\n- 生成时可在 `backtest_html.render_daily_advice_block` 解析 `format_live_meta_extra` 的 `实时 价位 ±% 时间` 增加点位展示，或给 section 增加 `live_price` 字段避免只靠正则。\n- 打开页面后持续更新静态 HTML 做不到，需要前端轮询行情 API 或缩短定时运行 `push.py`。\n- 按指数联动可在生成时只写选中的指数，或在 `indexSelect` 上加 JS 用 `data-code` 隐藏非选中卡片。\n\n## 归属\n- 所属项目：投资推送；相关文件：`trade_inception_present.html`、`push.py`、`report.py`、`backtest_html.py`、`signal_format.py`。",
+                "after": "# trade_inception_present.html\n投资推送项目中的买卖建议 HTML 面板；信号计算已接近实时，卡片已展示实时点位、支持按指数筛选，创业板指低点过滤窗口当前为 30 日。\n\n## 当前实现\n- `push.py` → `refresh_daily_advice` → `report.generate_reports` 会先 `fetch_live_quotes()`，再用 `maybe_apply_live` 叠加到各指数快照上计算买卖条件。\n- 有实时源时买卖条件按实时数据重算；无实时源时回退最近收盘价，卡片可能显示「当日涨跌 —」或倍率约 1.0。\n- 卡片已从报告正文解析当日涨跌幅（如 `实时 … +x%`）并展示对应指数实时点位（如创业板指价格 2,354.09），用于「越跌越买」倍率。\n- 指数下拉切换已与建议卡联动，只显示选中指数的卡片；`signal_format.filter_trade_signal_sections` 只保留「买入」「卖出」。\n- 下方 K 线/折线图仍用回测写死的 `ALL_DATA`，不随盘中行情跳动。\n\n## 可接入点\n- 生成时可在 `backtest_html.render_daily_advice_block` 解析 `format_live_meta_extra` 的 `实时 价位 ±% 时间` 增加点位展示，或给 section 增加 `live_price` 字段避免只靠正则。\n- 打开页面后持续更新静态 HTML 做不到，需要前端轮询行情 API 或缩短定时运行 `push.py`。\n- 按指数联动可在生成时只写选中的指数，或在 `indexSelect` 上加 JS 用 `data-code` 隐藏非选中卡片。\n\n## 创业板指窗口配置\n- 创业板指（399006）买卖低点过滤窗口当前为 30 日：`config/cyb.py:28` 的 `CYB_BUY_LOW_LOOKBACK_DAYS` 默认由 90 改为 30；above_low 保持 6%，env 覆盖名不变。\n\n## 归属\n- 所属项目：投资推送；相关文件：`trade_inception_present.html`、`push.py`、`report.py`、`backtest_html.py`、`signal_format.py`。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 6,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

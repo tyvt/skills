@@ -29,13 +29,18 @@
 - 2026-12-03: T=8.5h from last git commit 18:31:16 on 苏州市房地产监测V3 (8h + 0.52h rounded to 0.1); 21 effort rows totaled 8.5h (4×0.5 + 3×0.3 + 14×0.4, all 0.1 multiples), with work set to each task title: 7163/7186/7187/7188/7189/7192/7201/7202/7209/7210/7212/7213/7215/7216/7217/7219/7236/7240/7245/7248/6774.
 - 2026-12-03: Transaction committed and rechecked: zero `提交:%` rows, all consumed values at 0.1 precision, SUM=8.5h, and all 21 bugs with toTask>0; no pending items.
 
+## 2026-12-06 No-Processing Instance
+- 2026-12-06: Target day D=2026-12-06 (Sunday), derived as the previous natural day from the 2026-12-07 00:00 Beijing scheduled run; the 新禅道 connection `4027e274…` was confirmed writable.
+- 2026-12-06: No bugs resolved by tiany on D (latest was bug7292 on 2026-12-05), no zt_effort rows for tiany, and no tasks finished or closed by tiany on D; the only git commit on D was 17:41:37 in the personal `fund` quant/fund repo by author `ty` (not tiany), before 18:00.
+- 2026-12-06: None of the three trigger conditions were met, so the task reported a no-processing result (无需处理) and performed no DB writes (no bug-to-task conversion, no effort logging, no UPDATE); the Zentao DB was left unchanged.
+
 <!-- MEMORY_FIELDS
 {
   "category": "技术模式",
   "name": "禅道bug转任务回写",
-  "source_extraction_id": "55fa72e3ed2e484e9f7c702b17fea573",
+  "source_extraction_id": "4ec518612aae4dbebcd1220a5b2587b9",
   "peer_id": "deepseek-harness-default-workspace",
-  "version": 4,
+  "version": 5,
   "memory_type": "entities"
 }
 -->

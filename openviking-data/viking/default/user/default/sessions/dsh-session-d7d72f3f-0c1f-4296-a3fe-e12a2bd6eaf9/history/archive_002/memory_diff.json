@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d7d72f3f-0c1f-4296-a3fe-e12a2bd6eaf9/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-06T01:54:11.493409+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/项目/backtest_break_even_test.md",
+                "memory_type": "entities",
+                "before": "# 回本时间极端场景测试\n投资推送项目 2026-12-06 新增回本时间极端测试，覆盖美股纳指100/标普500与红利类指数，指标写入 HTML 面板。\n\n## 目标与口径\n- 原始目标：回测系统埋时间序列追踪，输出绝对回本时间/最长水下时间/浮亏最深点时间坐标，并对比系统低位定投、无脑普通日定投、首日一次性买入（本金统一 100,000）。\n- 回本口径：一次性买入为账户市值 ≥ 初始本金；定投为账户总市值 ≥ 累计投入本金（浮动盈利 ≥ 0）。\n- 指标：绝对回本时间为首次浮亏转浮盈的交易日/自然日数并与同日一次性买入对比；最长水下时间为连续亏损天数；另记浮亏最深点时间坐标。\n- 场景：A 买在历史大顶（美股 2021-12 加息熊市前夕或 2000 初科网泡沫顶；A股红利 2015-06 股灾顶或 2018-01）；B 底部长期震荡（A股 2011-2014；美股 2000-2003，用户要求真实窗口）。\n- 表格/预期：对比三策略，导出总投入本金、回本交易日、最大水下持续时间、最深浮亏比例、最低点持仓成本并监控资金使用率；预期系统较一次性买入回本缩短 50% 以上、最大浮亏减轻 30% 以上；计划审核 84/100 无 P0，用户确认全部推荐默认值与美股磨底窗口。\n\n## 实现与数据\n- 新增 `backtest_break_even.py`；`backtest_html.py` 增加回本区块渲染与原子刷新；`backtest.py` 注册 `--mode break-even`；三文件 py_compile 通过、脚本退出码 0。\n- 数据源：FRED NASDAQ100 至 1986（覆盖 2000 顶与 2000-2003 磨底）；FRED 标普500 至 2016；akshare 自 2004；config 原裁剪至 2010/2013，长历史改为更长超时抓取并缓存。\n- 产物：`output/backtest/break_even.md`（10 组场景×指数表格）与 `trade_inception_present.html`（11 个回本对比表）；全面板重生成用占位符保留回本区块（镜像 advice 模式）。\n- Bug1 根因：`simulate()` 第 199 行 `if amount <= 0: continue` 使 lump 首日后每日跳过、仅 1 个点；已修复。\n- Bug2 根因：`compute_metrics()` 第 229–232 行以「首次 profit>0」判定，DCA 次日微浮盈即回本，造成旧报告 NDX「回本 1 日/水下 813 日」冲突；已改为「先水下、后转浮盈」并同步 Markdown/HTML 脚注。\n\n## 验证进展\n- 改动前 py_compile 基线通过；无现成测试文件；两处修复编译并重跑全量回测成功。\n- CLI 事实：`python backtest.py --mode break-even --no-refresh-panel` 当前不存在该参数，透传子模块报 unrecognized；正确命令 `python backtest.py --mode break-even`，会同时注入面板。\n- 指标报告核对：lump 策略已有真实浮亏（NDX -82.8%、水下 2456 日），不再全 0；回本日不再失真为「1 日」。\n- 精简单元断言通过；面板注入标记存在；面板注入完整，为 10 组有效表格 + 1 组无数据注明。\n- agent-browser 专属 session 打开本地面板；快照证明「回本时间极端测试」区块渲染正常，表格、指标与报告一致；快照命令残留后台 job 已先停掉再准备截图。\n\n## 交接与待办\n- 文档与上下文无实质冲突；第 9 节即新会话第一步入口；计划 approved + human_confirmed；P0 成本交接等效成本 1.00M 触顶，hop1/10；文档 `D:/plan/fund/HANDOFF-CHAIN-fund-break-even-extreme-hop1-20261206-0943.md`；下一跳 `schedule-b1ddd12c`（2026-12-06 09:43:20，hop1/10）。\n- 待办：全量重跑核对 5 指数×2 场景（未回本 NA、资金枯竭标记）仍需确认。\n- 待办：按门禁完成 `$env:TEMP` 全页带时间戳截图、自检、present、行内嵌图，用户确认后才提交。\n- 待办：补跑/说明测试基线；收尾停后台、git 核对、提交推送、清产物。",
+                "after": "# 回本时间极端场景测试\n投资推送项目 2026-12-06 新增的回本时间极端测试，需求变更为仅输出 Markdown、不再写入 HTML 面板。\n\n## 目标与口径\n- 原始目标：埋时间序列追踪，输出绝对回本时间、最长水下时间、浮亏最深点时间坐标；对比系统低位定投、无脑普通日定投、首日一次性买入三策略，本金统一 100,000。\n- 回本口径：一次性买入为账户市值 ≥ 初始本金；定投为账户总市值 ≥ 累计投入本金（浮动盈利 ≥ 0）。\n- 指标：绝对回本时间为首次浮亏转浮盈的交易日/自然日并与同日一次性买入对比；最长水下时间为连续亏损天数；另记浮亏最深点时间坐标。\n- 场景：A 买在历史大顶（美股 2021-12 加息熊市前夕或 2000 初科网泡沫顶；A股红利 2015-06 股灾顶或 2018-01）；B 底部长期震荡（A股 2011-2014，美股 2000-2003 真实窗口）。\n- 预期：系统较一次性买入回本缩短 50% 以上、最大浮亏减轻 30% 以上；计划审核 84/100 无 P0，用户确认全部推荐默认值与美股磨底窗口。\n\n## 实现与数据\n- 新增 `backtest_break_even.py`；`backtest.py` 注册 `--mode break-even`（+2 行）；`backtest_html.py` 原加的回本区块渲染与原子刷新已撤销；产物仅 `output/backtest/break_even.md`（10 组场景×指数，141 行），命令退出码 0。\n- 数据源：FRED NASDAQ100 至 1986（覆盖 2000 顶与 2000-2003 磨底）；FRED 标普500 至 2016；akshare 自 2004；config 原裁剪至 2010/2013，长历史改为更长超时抓取并缓存。\n- Bug1：`simulate()` 第 199 行 `if amount <= 0: continue` 使 lump 首日后每日跳过、仅 1 个点；已修复为逐日记录持仓市值。\n- Bug2：`compute_metrics()` 第 229–232 行以「首次 profit>0」判定，造成 NDX「回本 1 日/水下 813 日」冲突；已改为「先水下、后转浮盈」，全程未水下记 0 日，同步 Markdown 脚注与 docstring。\n- 修复后 NDX lump 真实浮亏 -82.8% / 水下 2456 日、回本日不再失真；精简单元断言通过（3 点、be_days=2、worst<0、未水下=0）。\n\n## 变更与提交\n- 用户 2026-12-06 变更需求：回本测试只写 md、不写 HTML，前端验证门取消；正确命令 `python backtest.py --mode break-even`（无 `--no-refresh-panel` 参数）。\n- 撤销 HTML 侧：整体还原 `backtest_html.py` 的 129 行 BREAK_EVEN 注入；从 `backtest_break_even.py` 移除 `build_html_tables()`、面板注入段、`--no-panel` 参数及无用导入；清理面板历史残留 BREAK_EVEN 区块（残留 0）。\n- 用户选择「重跑 HTML，仅提交」：用 `--mode trade` 正式重建干净面板替代手工清理，本地提交不推送；此前 agent-browser 验证过的回本区块渲染随需求取消。\n- 本地提交 `07fe0b7`，仅含 `backtest.py`（+2）与 `backtest_break_even.py`（新增）；`_review.json`、`docs/backtest_validation.md` 非本任务产物，保留工作区。\n- 改动前后 py_compile 三文件通过；全量测试套件未跑（仓库无回本测试文件），仅窄编译与断言；原交接文档 `D:/plan/fund/HANDOFF-CHAIN-fund-break-even-extreme-hop1-20261206-0943.md`（hop1/10，下一跳 schedule-b1ddd12c），链路已终止。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/preferences/github.com-tyvt-fund/回测产物查看方式.md",
+                "memory_type": "preferences",
+                "before": "- 只看 HTML，因此回测必须每次生成并刷新 HTML；不要提供跳过面板生成或刷新结果的开关。",
+                "after": "- 回测建议面板：只看 HTML，必须每次生成并刷新 HTML 建议面板；不要提供跳过面板生成或刷新结果的开关。\n- 回本时间极端测试：结果只写入 Markdown（`output/backtest/break_even.md`），不要写入 HTML 面板。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

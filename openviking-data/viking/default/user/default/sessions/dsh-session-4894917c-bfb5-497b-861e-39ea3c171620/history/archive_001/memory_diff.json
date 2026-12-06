@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-4894917c-bfb5-497b-861e-39ea3c171620/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-06T05:01:43.348562+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/tech_doc/dual_takeprofit_handoff.md",
+                "memory_type": "entities",
+                "after": "# Dual-Layer Take-Profit Handoff Chain\nThis entity records the hop1 handoff for the 双创双层止盈落地 chain, its agreed sell rule, unfinished TODOs, and the sell-engine wiring gap found at the cost ceiling.\n\n## Goal And Acceptance\n- chain_id=双创双层止盈落地, hop=1, maxHops=10; completion required changed-file py_compile pass, tiered unit tests pass, full backtest with no abnormal buy counts plus output comparison, and a local commit.\n- Buy side kept the existing broad-market gate unchanged; sell side changed to: own PE percentile≥85% and floating profit≥50% sell 50%, own PE≥95% or a 15% pullback from the post-trigger high liquidate all.\n- The new rule was default-enabled; the old trailing take-profit only fell back when the extreme-sell switch was off.\n- Commit method was local-only, and a full backtest verification had to run before committing.\n- The plan was already reviewed and confirmed (approved_sha256 in the handoff doc), so no new plan was to be created.\n\n## Unfinished Todos At Hop1\n- `cyb_signal.py`: integrate ExtremeSellTracker and the decision/sell functions.\n- `cn_broad_signal.py`: cache the tracker by code and integrate the sell decision.\n- `backtest_trade_signals.py`: normalize the sell result and support partial sell by fraction, including the chart column.\n- Verification: py_compile + tiered unit tests + full backtest comparison, then local commit only after checking dirty files and excluding others' artifacts.\n- Section 4 still had all 5 items unfinished, so with hop=1<10 the chain had to continue.\n\n## Wiring Gap Found\n- The trade backtest actually uses `sell_trailing.py:150 simulate_trades_trailing`, not the `simulate_trades` at `backtest_trade_signals.py:432`; its `valuation_sell_fn` parameter was never consumed, so the new rule would never fire there.\n- Changing only `backtest_trade_signals.py:432` would not trigger the new sell; the handoff doc recorded this in sections 3/8/9.\n- A gate check was flagged on whether `cn_broad_sell_enabled` would block the new extreme sell.\n\n## Hop1 Result And Handoff\n- Hop1's only code change expanded the `cyb_signal.py:35` import to multiple lines and added `ExtremeSellTracker`; other integrations were untouched, no tests/backtest were run, and nothing was committed.\n- At the cost ceiling with section 4 non-empty, hop1 wrote `D:/plan/fund/HANDOFF-CHAIN-双创双层止盈落地-hop2-20261206-1259.md` and did not terminate the chain.\n- The next hop was scheduled at 13:00:35 on 2026-12-06 as new_once with `session-3fd64bd7…`; hop2 must finish the 3 integrations plus the backtest engine mount, run py_compile/tiered unit tests/full backtest, and commit locally only.\n- If hop2 hits the ceiling again it must hand off to hop3."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}
