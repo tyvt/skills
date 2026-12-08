@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-4b2619a7-6e87-4bf9-a644-dc59f2f24fc3/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T00:33:07.508538+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/workflow/orchestrator_gate_plan.md",
+                "memory_type": "entities",
+                "after": "# Orchestrator Gate Plan-Before-Write Rule\nA global orchestrator gate blocks the first file-writing change in a session until a written plan has been produced with `todo_write`.\n\n## Rule\n- On 2026-12-08, an attempt to write `D:\\repository\\苏住房防汛C端\\.tmp-browser-repro.sh` was blocked with `[orchestrator-gate] 编码/样式改动必须先出计划，再落盘` (\"coding/style changes must produce a plan before landing\").\n- The gate requires calling `todo_write` with a `todos` list (items with `content` and `status` such as `in_progress`/`pending`) before retrying the edit; multi-step changes should mark steps in_progress/pending.\n- Scope is project-wide and cwd-independent: any project and any cwd requires a plan before the first landing change in the session.\n\n## Practice\n- The session responded by creating a 6-item todo list (6 pending, 1 in progress) before any file change.\n- Temporary artifacts should not be written inside the project tree; the blocked write targeted a `.tmp-browser-repro.sh` file in the repository root."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/technical_pattern/shell_url_ampersand.md",
+                "memory_type": "entities",
+                "after": "# Shell URL Ampersand Encoding\nAn unescaped `&` in a URL passed through the shell is treated as a shell separator and breaks browser-open commands.\n\n## Root Cause\n- The shell splits command arguments on `&`, so a detail URL query string containing `&kind=rescue` was truncated and the remainder ran as a separate command.\n\n## Workaround And Outcome\n- On 2026-12-08 the assistant retried with the encoded form `%26` (`http://localhost:8152/#/pages/detail/index?id=2129891230389207042%26kind=rescue`).\n- The encoded page opened but showed no interactive elements, and agent-browser open/snapshot commands hung and were moved to background jobs before cancellation.\n- A script-file quoting workaround was blocked by the orchestrator-gate plan-before-write rule, so browser reproduction stayed best-effort and investigation continued through code and API checks."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/08/rescue_photo_cause.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, the assistant confirmed the rescue photo display root cause: rescueRowToRecord stored attachUrl in rescue but did not populate values.photos, while the detail template rendered photos from values.photos.\n# 2026-12-08 (Tuesday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I have all evidence. The root cause is confirmed: `rescueRowToRecord` stores `attachUrl` in `rescue` but never populates `values.photos`, while the detail template renders photos from `values.photos`. Let me write the plan to the global plan directory.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: <path>D:\\plan\\苏住房防汛C端\\12e23d3c3417.md</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/08/plan_file_created.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, the assistant wrote the rescue photo display fix plan to D:\\plan\\苏住房防汛C端\\12e23d3c3417.md, and the user confirmed the file was created.\n# 2026-12-08 (Tuesday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I have all evidence. The root cause is confirmed: `rescueRowToRecord` stores `attachUrl` in `rescue` but never populates `values.photos`, while the detail template renders photos from `values.photos`. Let me write the plan to the global plan directory.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: <path>D:\\plan\\苏住房防汛C端\\12e23d3c3417.md</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

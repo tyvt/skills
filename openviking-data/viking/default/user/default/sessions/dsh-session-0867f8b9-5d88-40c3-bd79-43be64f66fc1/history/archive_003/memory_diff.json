@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0867f8b9-5d88-40c3-bd79-43be64f66fc1/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T03:35:22.412497+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/08/nginx_rewrite_added.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, D:\\nginx\\conf\\env-sites\\zz-bug7346-verify.conf was updated to rewrite /undefined/* requests to /api/v2.0/* so the zhi2-web-admin browser login flow could use the working API prefix.\n# 2026-12-08 (Tuesday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Root cause found: the test-mode build has `VITE_APP_BASE_API=undefined`, so the app calls `/undefined/code` (returns SPA HTML → captcha `undefined`). The HTTP login proves `/api/v2.0/*` works. I'll add an nginx rewrite `/undefined/* → /api/v2.0/*` in the temp conf so the app's own login flow works fully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The file D:\\nginx\\conf\\env-sites\\zz-bug7346-verify.conf has been updated successfully."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/08/captcha_login_blocked.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, after a hard reload of http://localhost:8299/#/login, /undefined/code returned SPA HTML and the captcha image src remained data:image/gif;base64,undefined.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\苏住房G\"; cwdSource=\"workingDirectory\"]\nnginx: the configuration file D:\\nginx/conf/nginx.conf syntax is ok\nnginx: configuration file D:\\nginx/conf/nginx.conf test is successful\n=== /undefined/code now ===\n<!DOCTYPE html>\n<html lang=\"zh-cn\">\n\n<head>\n  <meta charset=\"utf-8\">\n  <met\n=== reload page (hard) ===\n✓\n  http://localhost:8299/#/login\n=== captcha src ===\n\"data:image/gif;base64,undefined\"\n\n[exit code: 0]"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/project/zhi2_web_admin.md",
+                "memory_type": "entities",
+                "after": "# zhi2-web-admin\nzhi2-web-admin is a frontend project for Suzhufang web administration.\n## Verification Environment\n- The repository root used in this session was D:\\repository\\苏住房G.\n- The inspected worktree was D:\\repository\\苏住房G\\worktrees\\bug7346-readcount.\n- The local app was opened at http://localhost:8299/#/login.\n- The temporary nginx config path was D:\\nginx\\conf\\env-sites\\zz-bug7346-verify.conf.\n- The router source inspected was src/router/index.js, especially the guard logic on lines 180-254.\n## Login API\n- The login page obtains a captcha through $get('/code') and expects res.data as a base64 image and res.uuid as the matching uuid.\n- /api/v2.0/code returned code 200 with a JPEG base64 captcha through the proxy.\n- /v3/code returned 404 NOT_FOUND.\n- The login POST body uses username, AES-encrypted password, code, and uuid.\n- After login success, the app stores data.accessToken with setToken and resets roles and terminal type.\n## Observed Barriers\n- The test-mode build used an undefined base API prefix, so the app called /undefined/code.\n- An app-init-loading overlay covered the captcha element and blocked clicking it.\n- Token injection was followed by Admin-Token: null and no captured API requests.\n- The router guard calls initUserAndRoutes() when roles are empty and logs out on failure."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-48f3c26d-6054-4540-857d-a718239cfaf1/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T03:04:01.398653+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/禅道需求/zentao_story_1497.md",
+                "memory_type": "entities",
+                "after": "# 禅道需求 1497（公告已读改后端 + 预算/决算跳详情）\n禅道 1497（storyID=1497）是家园区一网通办（estate-manage v2.6.2-yuanqu-wg；前端 D:/repository/园区V2H5 dev-v2）的公示推送需求，2026-12-08 范围反转为前后端一起做，须重订计划并重审重签。\n\n## 需求范围\n- 后台公示单审核通过后触发向 C 端推送：位置为「个人中心-消息、小区公告」；推送公告至列表，并按业务推送系统消息至消息列表。筛选功能已实现但前端隐藏。\n- 公告已读未读：后端给公示公告加已读未读字段与接口，前端公告列表落地红点/筛选/批量已读。\n- 预算(1)/决算(3)公示下发的业务 ID 可能是「维修项目」：C 端仿 G 端「按项目查维修申请」新建接口，弹窗让用户选维修申请后跳「维修资金使用详情」对应预算/决算 tab（截图1=选择弹窗、截图2=三 tab 详情）。\n- 概算(15)：clickItem 增加 pathname 识别分支直跳详情 G tab（①概算降级，hop7 已落代码、npm run build 通过）。\n\n## 关键决策（2026-12-08 用户拍板）\n- 后端落点：zhi2-property 基于 origin/develop/v2.6.2-yuanqu-wg 建本地分支实施，与父仓 gitlink 对齐（9da35e3b）；切分支无 tracked 改动、无需 stash。\n- 已读实现：property 域新建公告-用户已读记录表（T_MSG_READ_RECORD + UK(USER_ID,MSG_ID)），/property/msg/page 按当前用户回填 readFlag，新增公告专用「标记已读」接口，不改消息中心 MsgRange 域。\n- 推翻旧「后端不改不提交」约束；禁止再问是否做 B、后端分支与已读方案（已拍板）。\n\n## 实施状态\n- B1 后端已读代码已落地未提交：新增 Liquibase 脚本 v2.6.2-zt1497-msg-read.sql（注册 master.xml）、MsgReadRecord.java、MsgReadRecordMapper.java、AnnouncementVo.java（extends SysMsgVo+readFlag），改 MsgService/MsgServiceImpl（page 回填 readFlag + markRead 幂等）、MsgController（GET /page 返回 AnnouncementVo + POST /read）。\n- mvn compile 因预置依赖缺失（com.zhishu.be.core.domain.BaseEntity、zhi2-property-api）在到达本次改动前失败，与本次改动无关，须补依赖后重编。\n- hop9 计划文档仍为 draft（status:draft、human_confirmed:false），须走 plan_review → ask_user_question 确认后回填 approved_sha256/status:approved/human_confirmed:true。\n- B2/B3 接口与 F1/F2/F3 前端改动待实施；前端 B 改动未开始、禅道回写未进行；B2/B3 后端分支落点（zhi2-autonomy detached 40e9e956 vs zhi2-maintenance huishan bd7278e vs 新建 yuanqu-wg）实施前 clarify-first 一次问清。\n\n## 约束与证据\n- 契约缺口：SysMsgVo（common-framework-api/.../SysMsgVo.java:27-198）无 readFlag/msgRangeId；updateReadFlag（MsgRangeServiceImpl.java:138-145）走 MsgRange 域、与公告 msgId 非同一实体，不能直接对公告用。\n- G 端接口参考：MaintenanceApplyController GET /v2.0/maintenance/maintenanceApply/listProjectApply?id=<projectId>&keyWord= 返回申请编号/名称/对象类别/对象名称；C 端无同类接口。\n- NoticeList.vue 被 6 处页面共用，禁改公共组件，B 红点只在 announcement/index.vue 局部处理。\n- build 依赖 vite-plugin-html@3.2.0（本机已 --no-save 装、未入 lockfile），新会话 node_modules 丢失需同样装回、勿改 package.json；src/pages.json 用 subpackage root+path 分开注册，全路径 grep 会 0 命中。\n- 禁重做：②③后端接口分析、SysMsgVo 字段核实、禅道 106206 全文（hop7 已取证）；交接文档 D:/plan/家园区一网通办/HANDOFF-CHAIN-zt1497公示推送实施-hop8-20261208-0912.md、session-zt1497-hop9-planB-20261208-1045.md。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -8,7 +8,7 @@ verdict_note: 本地部署站点运维记忆：端口→dist 映射、机构登�
 
 ## 端口与产物
 - 8098 端口服务「苏州市房地产综合服务平台」，root 指向 fdc-v3 最新构建 dist；2026-11-24 核对时 bundle 为 index-2cBBVt99.js，是实机验证的正确站点。
-- 8103 端口实为「昆山物业公共服务平台」（uat），不是 fdc-v3 生产；2026-11-23 会话曾误用该端口。
+- 8103 端口 2026-11-23 曾为「昆山物业公共服务平台」（uat）；2026-12-07 已部署 fdc-v3 构建产物，站点标题「苏州市房地产综合服务平台」，index.html HTTP 200（Last-Modified 2026-12-07 07:27:43），可用于实机验证登录与业务页面。
 - 8104 为部署注册表记录的 fdc-v3 prod 端口；各 fdc-v3 端口共用同一 dist 与后端 127.0.0.1:8080。
 - nginx sites-enabled 配置跨多项目共用，端口→dist 需按站点名「苏州市房地产监测V3」在配置中检索确认。
 
@@ -19,6 +19,7 @@ verdict_note: 本地部署站点运维记忆：端口→dist 映射、机构登�
 ## 复现账号与路径
 - 机构账号 911301292674345887（机构编码同号），对应「贝海壳经纪公司」，加盟品牌为「无」；为 bug 6476 的复现账号（密码见该 bug worklog）。
 - 登录后入口 /#/home/todo，含「经纪机构管理」菜单；机构可进「机构基本信息」→「变更」触发品牌原值比对场景。
+- 2026-12-07：用户登录后经「预售资金监管→资金解款→用款计划备案」进入目标页，入口 @e286、URL 为 #/spfzjjg/jgyh/cbyh/commercial；登录后有引导弹窗遮罩，须先点「关闭」按钮才能操作菜单。
 
 ## 工具注意
 - agent-browser 有 verify-loop 门禁（调用数超阈值即拦截）与 .cmd shim 特殊字符限制；可改用原生 agent-browser-win32-x64.exe 或经 ctx_execute 的 shell 批处理。
@@ -27,8 +28,8 @@ verdict_note: 本地部署站点运维记忆：端口→dist 映射、机构登�
 {
   "category": "deploy_env",
   "name": "fdc_v3_site",
-  "source_extraction_id": "93082bc8dd9a4f9e86cc8dea47253945",
-  "version": 1,
+  "source_extraction_id": "d35d711502804da0af11139cba3ef5b9",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

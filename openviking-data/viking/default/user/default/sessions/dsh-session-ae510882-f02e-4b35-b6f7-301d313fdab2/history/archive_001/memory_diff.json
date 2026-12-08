@@ -1,0 +1,45 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-ae510882-f02e-4b35-b6f7-301d313fdab2/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T06:44:56.782433+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/图表悬停显示当日建议指标口径确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户确认图表 tooltip 按当前指数显示建议卡片那套指标，每个指标一行，涨跌幅用实时值，倍投/倍数仅对双创（399006/000688）显示，红利与美股不适用。\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: ...10 | 2. 反馈纠错：「不对，每个指数指标不一样的，不是同一套标准，而且你这个涨跌幅和现在实际上的不一样吧？美股和红利类没有倍投逻辑，只有双创有」\n11 | 3. 口径确认（ask_user_question 选「显示当日建议指标（推荐）」）：hover 图表时按当前指数显示建议卡片那套指标（红利=股息分位/PE分位；科创50=三角债分位/120日低/252日高/价格位置/PE分位；创业板=PEG/30日低/PE分位/回撤加码；美股=趋势分位/趋势辅助），每个指标一行；涨跌幅用实时值；倍投只对双创显示。\n12 |..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/项目/chart_tooltip_metrics.md",
+                "memory_type": "entities",
+                "after": "# 图表提示框全指标计划\n2026-12-08 的 fund 仓库计划：为交易面板图表提示框展示全部关键指标；首次评审被否决。\n\n## 计划\n- 计划键 `fund/20261208-1417-chart-tooltip-all-metrics.md`；本地路径 `D:\\plan\\fund\\20261208-1417-chart-tooltip-all-metrics.md`。\n- 目标：在图表中显示每日买入金额和建议倍数；初版只增加了 `changes` 字段。\n- 写法基于对 `buy_amount_change.change_multiplier`、`tests/test_backtest_html.py` 和 Canvas `SelfChart` HTML 嵌入的探查。\n\n## 评审结果\n- 2026-12-08 由 auto/hy4flash-free 评审为 REJECT，得分 62/100；approved_sha256=c92647c705abf1a375c651f48908c6146a6956484d445767f09a038b00f04bf7，version=1。\n- P0 阻断：提示框必须显示每日买入金额 / 建议倍数，但 `buy_amounts` 未传给 `chart_canvas.js`，`opt`/`setOption` 无该字段，且倍数来源与计算未定义。\n- P1：verify.kind 应为 unit+e2e+ui_screenshot，并写明悬停值断言。\n- P1：缺少首日、空表、非买入日缺值、异常涨跌幅和提示框右侧溢出等边界验证。\n- 只需修复 P0 即可通过；P1/P2 可在实现阶段处理。\n\n## 修复方向\n- 将 `buyAmounts` 和建议倍数字段传入 `chart_canvas.js` 的 `day` 分支与 `setOption`，并定义非买入日行为。\n- 基于 `buy_amount_change.change_multiplier` 定义倍数来源/公式，并说明 `chart_canvas.js` 何时读取。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/代码模块/buy_amount_change.md",
+                "memory_type": "entities",
+                "after": "# 买入金额变动模块\nfund 仓库中把每日涨跌幅转换为越跌越买规则下买入金额倍数的模块。\n\n## 描述\n- 位于 fund 仓库，被 `backtest_html.py` 以 `buy_amount_change.change_multiplier` 导入。\n- 提供 `change_multiplier(daily_change_pct: float | None, *, sensitivity: float | None = None, min_mult: float | None = None, max_mult: float | None = None) -> float`。\n\n## 计算\n- 实现 `amount = base * clamp(1 - sensitivity * daily_change, min, max)`；`daily_change_pct` 为小数，例如 0.03 表示 +3%。\n- sensitivity=10 时，下跌 3% 得 1.30x，上涨 3% 得 0.70x。\n- `daily_change_pct` 为 None 或 NaN 时返回 1.0；否则 raw = 1.0 - sensitivity * daily_change_pct，并钳制到 [min_mult, max_mult]。\n- 支持每次调用覆盖 `sensitivity`、`min_mult` 和 `max_mult`。\n\n## 配置默认值\n- 默认值来自配置常量 `BUY_AMOUNT_CHANGE_SENSITIVITY`、`BUY_AMOUNT_CHANGE_MIN_MULT` 和 `BUY_AMOUNT_CHANGE_MAX_MULT`。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/编码改动前置计划流程.md",
+                "memory_type": "preferences",
+                "after": "- 编码或样式改动落盘前，必须先调用 todo_write 列出本轮要改的文件与步骤（多步改动用 in_progress/pending 标注），之后才能执行编辑。\n- “先出计划再落盘”的要求为全项目覆盖：任何项目、任何 cwd 下首次落地改动前都必须先出计划。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/software_project/fund.md",
+                "memory_type": "entities",
+                "before": "# fund\nA Python project located at D:/repository/fund used for fund signal and advice export work.\n\n## Configuration\n- `config/__init__.py` wildcard-imports `config.dividend`, making symbols from `config.dividend` available through `config`.\n- `DIVIDEND_B_GATE_INDEX_CODES` is (\"H30269\", \"000922\", \"930955\").\n- `config/buy_amount.py` calls `get_addon_ladder(\"399006\")` for the double-innovation ladder.\n\n## Ladder Behavior\n- Drawdown add-on ladders in `cn_broad_signal.py` and `cyb_signal.py` are display-only and do not participate in scoring or buy decisions.\n- The double-innovation ladder is >20% → 2x and >30% → 3x.\n- `export_advice_sqlite.py` sends the double-innovation ladder to the frontend for consistent real-time amount recalculation.",
+                "after": "# fund\nA Python project located at D:/repository/fund used for fund signal and advice export work.\n\n## Configuration\n- `config/__init__.py` wildcard-imports `config.dividend`, making symbols from `config.dividend` available through `config`.\n- `DIVIDEND_B_GATE_INDEX_CODES` is (\"H30269\", \"000922\", \"930955\").\n- `config/buy_amount.py` calls `get_addon_ladder(\"399006\")` for the double-innovation ladder.\n\n## Ladder Behavior\n- Drawdown add-on ladders in `cn_broad_signal.py` and `cyb_signal.py` are display-only and do not participate in scoring or buy decisions.\n- The double-innovation ladder is >20% → 2x and >30% → 3x.\n- `export_advice_sqlite.py` sends the double-innovation ladder to the frontend for consistent real-time amount recalculation.\n\n## 建议卡片与图表渲染\n- 实时建议卡片由 `web/advice_engine.js` 驱动：`computeCard`(L123-173) 返回 `{changePct(实时), mult, signal, conditions}`；`renderCard`(L175-202) 写 DOM；`window.AdviceEngine`(L258-264) 暴露 load/refresh/computeCard/_state；`AdviceEngine.load` 在 DOMContentLoaded 时调用。\n- 生成的 HTML 中 `DAILY_ADVICE_BY_CODE` 仅被引用未定义（typeof 检查），实际建议数据来自 `advice_engine.js` 的 `__ADVICE_INLINE__.basis`；不要往 `DAILY_ADVICE_BY_CODE` 方向排查。\n- 各指数 conditions 不同：红利=股息分位/PE分位；科创50=三角债分位/120日低/252日高/价格位置/PE分位；创业板=PEG/30日低/PE分位/回撤加码；美股=趋势分位/趋势辅助。\n- 倍投/建议倍数仅对双创（399006/000688）显示，红利与美股不适用。\n\n## 工作约束与已知坑\n- 任何 edit/write 前须有 approved + human_confirmed 计划；计划放 `D:/plan/fund/`，不写工作区 `.plan`；`plan_review` 用 `plan_path`，旧 sha `153128ccd0...` 已作废。\n- P0 前端验证门：提交/推送前须 agent-browser 实机 + 截图证据入会话（present + 内嵌正斜杠绝对路径）+ 用户确认；未确认禁止提交。\n- 禁止沿用历史日期口径（涨跌幅取上一年某日、买入金额/倍数套所有指数），用户已明确否决。\n- 避免全仓 grep / 整读大文件；`output/backtest/trade_inception_present.html` 约 1.1MB，只窄 grep 或 read offset/limit；`agent-browser screenshot` 相对路径会解析到 workdir，需先在项目内生成再 mv 到 `$env:TEMP`，或 cd 到 TEMP 用绝对路径。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

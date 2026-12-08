@@ -1,5 +1,5 @@
 # 创业板指大盘PE估值闸门
-创业板指买入此前只看自身 PEG 和自身价格；现新增「大盘绝对估值」一票否决：仅当 000906 中证全指 PE 分位 ≤60%（gate60）时允许买入，防个股/板块独跌导致的误买。
+创业板指买入此前只看自身 PEG 和自身价格；现新增「大盘绝对估值」一票否决（gate60），防个股/板块独跌导致的误买。
 
 ## 闸门规则
 - 采纳 gate60：000906 中证全指 PE 分位 ≤60% 才买，否则否决；大盘估值分位缺失时按否决处理
@@ -20,14 +20,14 @@
 - py_compile 通过；定向用例 22 项全过（59/60 放行、61/None/NaN 否决、env=0/负数关闸、criterion 口径；关闸时 applicable=False 的 criterion 被过滤、不在展示列表属正确行为）
 - 全量回测四指标与 A/B gate60 精确一致：买入 762 / XIRR +13.8% / 折价率 20.3567 / fwdGap6 +3.7576
 - TEMP 产物（含 A/B 脚本）与回测日志已删；预存 dirty 两项（_review.json、docs/backtest_validation.md）非本任务、未纳入提交
-- 与交接文档冲突一处：文档待办①未提 numpy import，实测必须补；所属项目：投资推送；来源会话：2026-12-06
+- 所属项目：投资推送；来源会话：2026-12-06
 
 <!-- MEMORY_FIELDS
 {
   "category": "技术模式",
   "name": "创业板指大盘PE估值闸门",
-  "source_extraction_id": "6c32a7a3432948b2a2118f028dd8ff8a",
-  "version": 2,
+  "source_extraction_id": "aab2d0f66d48412c8cc3d4c19db2a957",
+  "version": 4,
   "memory_type": "entities"
 }
 -->

@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-f0bf0c88-f18f-49ea-958a-6bfe2d0b246e/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T06:16:38.776308+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/trading_rules/dividend_intraday_warning.md",
+                "memory_type": "entities",
+                "after": "# Dividend Intraday Warning\nThe dividend B-gate intraday warning is a core.py feature that shows a reference-only intraday signal while keeping daily-close judgment authoritative.\n\n## Judgment Logic\n- `build_intraday_warning(buy_eval, gate)` implements the dividend B-gate intraday warning; its docstring says judgment stays based on daily close and the intraday result is reference only.\n- Spread percentile and PE percentile use T-1 daily values; price drawdown uses the real-time inferred `pct_below_high_live`, and `live_close` is copied into `close` when present.\n- The result contains rows, conclusion, note, and `price_live` (the float price drawdown when valid).\n- The conclusion is \"盘中三项同时满足，仍需收盘确认后执行\" when all three checks pass and \"盘中价格回撤未达标: {price_text}\" when price drawdown fails; the note states intraday satisfaction may fall back at close and daily close is authoritative.\n\n## Helpers And Integration\n- `drop_intraday_price_row(text, intraday_warning)` removes the duplicate intraday price row from text.\n- `format_intraday_warning(intraday_warning) -> list[str]` renders the conclusion and note as text lines.\n- `build_index_section` calls `format_intraday_warning(signal_eval.get(\"intraday_warning\"))` after `append_signal_block` and stores `section[\"intraday_warning\"]`.\n- Intraday warning text lines are conclusions/notes without ✓/✗ marks, so the panel condition parser discards them; the structured field is passed separately to card rendering.\n\n## Tests\n- `tests/test_intraday_warning.py` includes `test_conclusion_only_carries_live_price_row`, verifying the conclusion carries only the intraday-unique price drawdown because spread/PE are T-1 daily values already shown in close entries."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

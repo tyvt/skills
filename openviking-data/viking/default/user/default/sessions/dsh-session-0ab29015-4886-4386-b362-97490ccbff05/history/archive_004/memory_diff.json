@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0ab29015-4886-4386-b362-97490ccbff05/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T07:23:26.056745+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/bug_root_cause/delete_id_mismatch.md",
+                "memory_type": "entities",
+                "after": "# Delete ID Mismatch\nIn planChange, `AppropriateTable.vue` reads `planDetailId` from selected rows while the backend returns `fundPlanDetailId`, so delete sends `[null]` and the row remains.\n\n## Root Cause\n- `src/views/supervision/unblock/planChange/detail.vue:92` binds `<AppropriateTable>` with `v-bind=\"planChangeTableApis\"`.\n- `AppropriateTable.vue` builds delete IDs via `selection.map(item => item.planDetailId)` (seen in a git diff at lines 66-67); the backend field is `fundPlanDetailId` (`FundPlanDetail::getFundPlanDetailId`), so the mapped value is undefined and serialized as `[null]`.\n- `FundPlanDetailServiceImpl.deleteByIds` (line 196) returns false only for null or empty lists; a list containing null is non-empty, so `in(fundPlanDetailId, [null])` matches nothing and returns true with HTTP 200 while the row stays.\n\n## planChange Table Config\n- `planChangeTableApis` at detail.vue:210-219: buildUrl `/prefund/regBuild/selectListByFundPlanChange`, mainId `fundPlanChangeId`, saveUrl `/prefund/changedetail/update`, addTableUrl `/prefund/changedetail/add`, listUrl `/prefund/changedetail/page`.\n- Backend delete is a soft delete that sets `theState` to `DataConstants.TheState.DELETED`.\n\n## Verification Notes\n- Root cause was established statically from source; browser reproduction on UAT (http://localhost:8103) was abandoned because the agent-browser CLI hung twice for 120s.\n- A fix plan was being written from `plan/TEMPLATE.md` in session bug7312; no code fix was applied in this session."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

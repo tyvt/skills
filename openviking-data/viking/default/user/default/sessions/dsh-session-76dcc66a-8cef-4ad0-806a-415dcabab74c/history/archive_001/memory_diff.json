@@ -1,0 +1,29 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-76dcc66a-8cef-4ad0-806a-415dcabab74c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T03:18:17.089541+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_pattern/buy_amount_chain.md",
+                "memory_type": "entities",
+                "after": "# Buy Amount Chain\nThe fund investment-push codebase decides buy amounts through live and backtest resolvers that combine allocation, ranking, baseline multipliers, and budget settings.\n\n## Decision Order\n- Live `get_buy_amount_reference()` uses alloc when `BUY_AMOUNT_POSITION_ALLOC_ENABLED` is enabled, otherwise ranking when enabled, otherwise `BUY_AMOUNT_BASE_BY_CODE`.\n- Backtest `resolve_backtest_amounts()` uses position allocation when `position_alloc_mode` is enabled; it calls `compute_backtest_position_allocation(panels)` and returns by-code amounts, reference amounts, rows, and as-of metadata.\n- If position allocation is not used, backtest `return_max_mode` defaults to `BUY_AMOUNT_RETURN_MAX`; when true it calls `_static_buy_amount_by_code()` and returns `return_max=True` with matching reference amounts.\n- Backtest amount resolution is linked to `BUY_AMOUNT_RETURN_MAX`, `ANNUAL_INVESTMENT_BUDGET_ENABLED` budget scaling, and `buy_amount_tiers`.\n- The earlier verification found `get_buy_amount_reference()` and `resolve_backtest_amounts()` in `fund/buy_amount_budget.py`, `config/buy_amount.py`, and `backtest_buy_signals.py`, with the decision chain matching the description.\n\n## Constants\n- `config/buy_amount.py` imports `_env_bool`, `_env_float`, `_env_float_any`, and `_build_annual_investment_budget_by_year` from `config.env`, plus `CN_BROAD_INDICES` and `INDICES` from `config.indices`.\n- Base single-buy defaults are `CN_BROAD_BUY_AMOUNT=50`, `BACKTEST_OTHER_BUY_AMOUNT=50`, and `DIVIDEND_BUY_AMOUNT=100`.\n- Budget defaults are `REMAINING_INVESTMENT_BUDGET=50000` with fallback to `ANNUAL_INVESTMENT_BUDGET`, `ANNUAL_INVESTMENT_TARGET=0`, `ANNUAL_INVESTMENT_BUDGET=REMAINING_INVESTMENT_BUDGET`, `BUY_AMOUNT_REFERENCE_ANNUAL_BUDGET=72577`, `ANNUAL_INVESTMENT_BUDGET_ENABLED=False`, and `ANNUAL_INVESTMENT_BUDGET_BY_YEAR` from `_build_annual_investment_budget_by_year()`.\n- Change scaling is enabled by default with formula `amount = base * clamp(1 - sensitivity * daily_change_pct, min_mult, max_mult)`, sensitivity `10.0`, min multiplier `0.5`, and max multiplier `2.0`.\n- `BUY_AMOUNT_POSITION_ALLOC_ENABLED=False`, `BUY_AMOUNT_RANKING_ENABLED=False`, and `BUY_AMOUNT_RETURN_MAX=True` by default.\n\n## Overrides And Formatting\n- `BUY_AMOUNT_DEFAULT=50`, and `BUY_AMOUNT_BASE_BY_CODE` covers `NDX`, `SPX`, `399006`, `000688`, `H30269`, `000922`, and `930955`, each overridable by `{CODE}_BUY_AMOUNT`.\n- Single-index overrides use `{CODE}_BUY_AMOUNT` or `BACKTEST_{CODE}_BUY_AMOUNT`.\n- `format_backtest_amount_note()` returns a note meaning only counts are included when amounts are `None`, and otherwise appends change scaling with sensitivity and min/max multipliers.\n- When `get_addon_ladder(\"399006\")` is active, the note adds a CYB drawdown add-on: near-252-day high drawdown above 20% gives 2x, above 30% gives 3x, using strict greater-than comparisons.\n- For unified amounts it prints a per-buy yuan amount; for ranking it lists active positive codes and passes rows, excluded codes, excluded-bottom count, and as-of date to `format_ranking_note()`.\n\n## Verification\n- On 2026-12-08, `D:\\repository\\fund\\config\\buy_amount.py` was inspected from lines 1-250 of 272 at revision `b7885707b0aa2a11371006815e53508848c8293d20c3ff35f50964fd7e685706` and 11111 bytes.\n- The earlier audit marked this chain valid on 2026-11-28T04:54:16+08:00.\n- Earlier verification enumerated `config/buy_amount_*` and function responsibilities in session `d6b251df-a88c-464a-83c0-3070ff54e4e1`.\n- Relevant files include `config.py`, `buy_amount_config.py`, `buy_amount_allocation.py`, `buy_amount_ranking.py`, `buy_amount_tiers.py`, `config/buy_amount.py`, and `backtest_buy_signals.py`.\n- The project is the investment-push strategy repository."
+            }
+        ],
+        "updates": [],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/preferences/github.com-tyvt-fund/红利指标消融验证标准.md",
+                "memory_type": "preferences",
+                "deleted_content": "- 红利系防守底仓调参基调是“红利系不调参，加码边际小是特性”；验证指标有效性以找冗余、防误杀、看下行保护为核心，不追求高收益。\n- 红利指标消融遵循“一次只动一个条件”，通过 env 覆盖关闭或放宽单一条件，并对比买入次数、XIRR、折价率、最大回撤、触发-非触发后续收益差。\n- 判定条件冗余的标准是移除后买入次数增加而最大回撤未显著变差（放宽 2pp 以内）；若最大回撤超过 20% 或触发差从约 +9% 降到 +2%，则视为防守核心必须保留。\n- 若所有条件移除后买入次数仍很少（少于 100 次），认为红利指数确实太贵、系统不买是正确防守；防守底线只看最大回撤和触发-非触发后续差，不放宽底线。\n- 红利资产仍需避免明显高位接盘；高估停投和下行保护是防守核心，但 PE 分位不应单独作为死板闸门，需结合股息-国债利差判断。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

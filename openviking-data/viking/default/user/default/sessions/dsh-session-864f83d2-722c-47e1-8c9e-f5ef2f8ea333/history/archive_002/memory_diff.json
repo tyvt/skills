@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-864f83d2-722c-47e1-8c9e-f5ef2f8ea333/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T00:58:23.918715+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/events/2026/12/08/工作台守卫修复计划审核通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-08 bug7335 工作台守卫修复计划经 plan_review 审核通过（PASS，76/100，P0=0，approved_version 1，approved_sha256 40c9a0b9fbb09983967bf9da6ccc0f6e60ad7ee3f885d95140a15aa31ea26d32）；审核 P1/P2 建议纳入实现但不改计划正文以保持 sha 一致。\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: {\"plan_key\":\"物业手持B端/bug7335-workbench-guard-20261208.md\",\"approved_sha256\":\"40c9a0b9fbb09983967bf9da6ccc0f6e60ad7ee3f885d95140a15aa31ea26d32\",\"approved_version\":1,\"verdict\":\"pass\"}\n## 计划审核结果：✅ PASS（审核通过）\n- 评分：76/100\n- 审核模型：cursor/grok-4.7@256k\n\n- P0 阻断项：0 个\n\n### 问题（issues）\n1. [P1] 三入口只写「首行调用 ensureLogin 并 return」，未写明仅校验失败才 return。若实现成无条件 return，已登录用户的菜单/H5/切区域会被直接打断。（灰区，待人确认）\n2. [P1] 验证有 eslint、build 与 agent-browser 截图，但未单列已登录主路径、退出后三入口拦截、7120 仍停我的页、以及不消费 portal-return-url；守卫逻辑无 unit。属覆盖遗漏，不构成 verify 缺失或 kind 矛盾。\n3. [P2] ensureLogin 未约定 token 存储键及空值形态（null/undefined/空白）。若与 useAuthPage 不一致，退出后仍可能漏拦。\n\n### 修改建议（suggestions）\n1. 入口写成 if (!ensureLogin()) return；token 空则 reLaunch 登录页并返回 false，否则返回 true。\n2. 补四条验证：已登录三入口成功、退出后只进登录、7120 仍停我的页、portal-return-url 不被消费。\n3. token 判空复用 useAuthPage 同一读取方法，并统一处理 null、undefined 与空白串。\n\n> 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。\n\n[Tokens] Prompt: 2074, Completion: 4243\n**assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 计划审核通过（PASS，76/100，无 P0 阻断）。审核的 P1 建议我在实现中采纳且不改计划正文（保持 sha 一致）：守卫返回语义为\"通过=true/已拦截=false\"，入口写 `if (!ensureLogin()) return`；token 判空复用 `useAuthPage` 的真值判断（退出后是 `''`，形态一致）；验证补四条主路径。\n\n按流程，计划确认轮只确认\"是否实施\"，提交/推送/禅道回写按前端验证门延到实机验证后（禅道任务免二次问）。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/events/2026/12/08/工作台守卫修复实施确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-08 用户确认实施 bug7335 工作台守卫修复计划；按流程提交/推送/禅道回写延到实机验证后，禅道任务免二次问。\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: {\"answers\":[{\"id\":\"plan_confirm\",\"selected\":[\"确认实施（推荐）\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/entities/tech_doc/bug7335工作台守卫修复.md",
+                "memory_type": "entities",
+                "after": "# bug7335 工作台退出后仍可操作守卫修复\n记录禅道 bug7335「工作台退出后仍可操作」的根因、修复计划与确认状态；2026-12-08 计划审核通过并获用户确认实施，代码尚未落地。\n\n## 问题与根因\n- 现象：退出登录后经 tabBar/hash 回到工作台仍能操作。\n- 根因：工作台 `useAuthPage()` 的 onShow 守卫未拦住经 tabBar/hash 的回程；操作入口 `handleMenu`/`openH5` 无显式守卫；本地 navigateTo 分支不发请求，后端 401 也兜不住。\n- 不能用 `redirectAfterLogout()`：会一次性消费 `portal-return-url`、破坏「点击登录」语义（文档坑67 已标）。\n- `src/pages/workbench/index.vue:6` area-row 点击触发 `handleSwitchArea`；`:195-197` `handleSwitchArea` 调 `uni.navigateTo({ url: '/pages/complex-select/index' })`。\n\n## 修复计划\n- 计划文件 `D:\\plan\\物业手持B端\\bug7335-workbench-guard-20261208.md`，4 段式（事实+证据，不贴大段源码）。\n- 三个入口（菜单/H5/切区域）首行加 `ensureLogin()` 轻量守卫，写成 `if (!ensureLogin()) return`；仅校验失败才 return，避免打断已登录用户。\n- `ensureLogin()` 语义：token 空则 reLaunch 登录页并返回 false，否则返回 true；token 判空复用 `useAuthPage` 同一读取方法，统一处理 null、undefined 与空白串。\n- 不改 `handleLogout`、不改 401 拦截逻辑（沿用 7120 口径）。\n\n## 审核与状态\n- 2026-12-08 plan_review PASS（76/100，P0=0，审核模型 cursor/grok-4.7@256k），approved_sha256 `40c9a0b9fbb09983967bf9da6ccc0f6e60ad7ee3f885d95140a15aa31ea26d32`，approved_version 1。\n- 审核 P1/P2 建议纳入实现但不改计划正文（保持 sha 一致）：补四条验证（已登录三入口成功、退出后只进登录、7120 仍停我的页、`portal-return-url` 不被消费）；token 判空复用 `useAuthPage` 读取方法。\n- 2026-12-08 用户确认「确认实施」；提交/推送/禅道回写按前端验证门延到实机验证后，禅道任务免二次问。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

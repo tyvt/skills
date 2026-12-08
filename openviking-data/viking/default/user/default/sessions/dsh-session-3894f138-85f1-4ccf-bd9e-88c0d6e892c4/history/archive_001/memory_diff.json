@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-3894f138-85f1-4ccf-bd9e-88c0d6e892c4/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T08:34:05.232749+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/tech_doc/lixinger_valuation_handoff.md",
+                "memory_type": "entities",
+                "after": "# 理杏仁指数估值数据核查交接链\n记录 2026-12-07 核查理杏仁能否为 980081/980092 提供历史股息率与 PE 数据的交接链、调查发现与待办。\n\n## 链路与目标\n- chain_id=理杏仁指数估值数据核查；hop1 文档 `D:\\plan\\fund\\HANDOFF-CHAIN-理杏仁指数估值数据核查-hop1-20261207-1629.md` 共9节，hop=1/maxHops=10。\n- 原始目标逐字：「理杏仁 搜代码 980081 和 980092看看能不能拉到数据」；为两码找历史股息率+PE 支撑「利差>3个百分点且PE分位<20%」买入规则回测。\n- 完成判定：明确回答理杏仁对两码能提供哪些数据（尤其历史 dyr/PE 是否可得）并回报用户；第4节4项未完成且 hop<10，hop2 继续。\n- hop2 新会话先读§5 chain 元信息、先回报目标与待办、文档优先，不重做已完成项；本会话未改任何源码/数据，纯只读核查。\n\n## 调查发现\n- 980081/980092 在理杏仁搜索框均命中指数：`价值100 980081(指数)`、`自由现金流 980092(指数)`。\n- 详情页 URL `https://www.lixinger.com/equity/index/detail/sz/<code>/<code>`，curl 与浏览器均持续 429 限流，字段无法读取。\n- 开放平台 API 文档 `https://www.lixinger.com/open/api` 可访问；API 需用户专属 token（POST `https://open.lixinger.com/api/...`，token 必填），试用剩余 0 次。\n- 「大陆/香港/美国 > 指数接口」按钮可见但字段清单未展开；公司基本面 API 有 pe_ttm/dyr/pb 及 pe_ttm.y10.cvpos 分位，但非指数接口。\n- 官网 `hq.cnindex.com.cn/market/market/getIndexDailyData?indexCode=<code>` 对两码返回 3381 行纯价格无估值；本地 duckdb `cn_index_indicator` 仅含 000688/000906/H30269/000922/930955；akshare `stock_zh_index_value_csindex` 对两码 404。\n\n## 约束与待办\n- 买入规则口径严格只用「利差>3个百分点且PE分位<20%」两条；未获用户确认前不改代码/不落地数据。\n- token/账号属私有凭据，必须由用户提供、走 privacy_upsert 存引用，绝不硬编码或猜测。\n- 待办：展开理杏仁指数接口确认字段/URL/参数/付费；判断是否覆盖两码；若需 token 按 clarify-first 问用户后实测；回报结论。\n- 验证状态：详情页失败（429）、搜索命中通过、API 文档通过、API 实测未执行（缺 token）；未做 build/test（纯只读）。\n\n## 已知坑与禁止重做\n- 勿再直读理杏仁详情页（持续 429），改用 API 文档展开指数接口。\n- 勿用 curl 打 `push2.eastmoney.com` 取估值（返回空/CSP 拦），东财只有实时快照价。\n- 官网已枚举详情/首页全部 API 无估值端点；akshare `index_value_hist_funddb` 在 1.18.74 不存在。\n- 网页「980081 股息率4.82%/PE10.29/近5年分位10.37%」是东财股吧 AI 回帖，禁止采信。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/金融数据开放平台/理杏仁开放平台.md",
+                "memory_type": "entities",
+                "after": "# 理杏仁开放平台\n理杏仁开放平台是提供 A 股、港股、美股搜索以及股票、指数、基金、债券、宏观等金融数据查询和 API 服务的平台。\n\n## 平台功能\n- 页面导航包含首页、公司、天眼、股|基|指筛选器、行业、指数、基金、债券、制图、模型、宏观和开放平台，并支持包含 A 股、港股、美股的搜索。\n- API 页面包含 API文档、New SKILL、Api注意事项、我的Token、我的设置、我的接口、我的订单、我的发票、购买、New 推广活动、开源对接项目和更新日志等入口。\n- 大陆公司接口覆盖基础信息、公司概况、股本变动、K线数据、波动率、股东人数、高管增减持、大股东增减持、龙虎榜、大宗交易、股权质押、营收构成、经营数据、股票所属指数、股票所属行业、公告、互动易、监管信息、股东、分红送配、客户及供应商和基本面数据。\n- 财务和市场接口提供非金融、银行、证券、保险、其他金融、财务报表、热度数据、资金流向和市场数据；另有指数接口、行业接口、基金接口、香港公司接口、美国指数接口和宏观接口。\n- 宏观接口覆盖证券市场、价格指数、存款备用金、货币供应、国债、利率、社会融资、人民币存贷款、央行资产负债表、官方储备资产、国外资产、国内各类债券、国家财政、杠杆率、人口、GDP、失业率、社会消费品零售、对外贸易、国际收支平衡和交通运输。\n\n## 请求参数\n- token 是用户专属且唯一的 Token，可从“我的Token”页获取。\n- stockCodes 为必填数组，长度需大于等于 1 且小于等于 100，格式为 [\"300750\",\"600519\",\"600157\"]；传入 startDate 时只能传入一个股票代码。\n- date 为可选的北京时间日期，格式为 YYYY-MM-DD；date 与 startDate 至少需要传一个。\n- startDate 和 endDate 均为可选的北京时间日期，用于获取一定时间范围内的数据；间隔不超过 10 年，endDate 默认上周一且需与 startDate 一起使用。\n- limit 为可选数字，仅在请求数据为 date range 的情况下生效；metricsList 为必填指标数组，格式为 ['mc', 'pe_ttm', 'pb', 'dyr']；stockCodes 长度大于 1 时最多选取 48 个指标，等于 1 时最多获取 36 个指标。\n\n## 支持指标\n- 支持的估值指标包括 PE-TTM: pe_ttm、PE-TTM(扣非): d_pe_ttm、PB: pb、PB(不含商誉): pb_wo_gw、PS-TTM: ps_ttm、股息率: dyr、PCF-TTM: pcf_ttm、EV/EBIT: ev_ebit_r 和 EV/EBITDA: ev_ebitda_r。\n- 支持公司收益率: ey、股价: sp、涨跌幅: spc、股价振幅: spa、成交量: tv、成交金额: ta、换手率: to_r、总股东人数: shn、总市值: mc、A股市值: mc_om、流通市值: cmc、自由流通市值: ecmc、人均自由流通市值: ecmc_psh 和融资买入金额。\n\n## 页面示例\n- 示例 JSON 使用 date 2026-12-01、stockCodes 300750、600519、600157，以及 metricsList pe_ttm、mc、pe_ttm.y3.cvpos；页面显示当前支持部分还包括估值统计指标。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

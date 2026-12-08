@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-21b78590-7802-41b9-ad28-aa31ea7fb1c2/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T06:40:13.620951+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/service/zhi2_autonomy.md",
+                "memory_type": "entities",
+                "after": "# zhi2-autonomy\nzhi2-autonomy is a Java Spring Boot backend service in the 园区V2H5 (suzhou-yuanqu-benefit) system providing autonomy, decision, and publicity APIs.\n\n## Deployment\n- Runs on port 9606; on 2026-12-08 it registered to Nacos as `zhi2-autonomy` at `192.168.1.129:9606`.\n- Uses Nacos namespace `suzhou-yuanqu-benefit` for discovery and config, Spring profile dev, and server address `nacos.dev.zhi.com`.\n- Nacos credentials are stored at `viking://~/privacy/credential/nacos-taicang-dev`.\n\n## APIs and Dependencies\n- Endpoint `/v2.0/autonomy/publicity/owner/listProjectApply` calls maintenance via Feign client `RemoteMaintenanceOwnerService.listProjectApplyByProjectId(Long)` at `PublicityOwnerServiceImpl.java:114`.\n- Gateway 8201 requires a sign/token; direct calls without one return HTTP 401 with `令牌不能为空`."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/service/zhi2_maintenance.md",
+                "memory_type": "entities",
+                "after": "# zhi2-maintenance\nzhi2-maintenance is a Java Spring Boot backend service in the 园区V2H5 (suzhou-yuanqu-benefit) system providing maintenance and miniapp owner APIs.\n\n## Deployment\n- Runs on port 9605; on 2026-12-08 it registered to Nacos as `zhi2-maintenance` at `192.168.1.129:9605` in DEFAULT_GROUP under namespace `suzhou-yuanqu-benefit`.\n- Uses Spring profile dev; the local jar `zhi2-maintenance-server.jar` was built on 2026-12-08 14:22.\n\n## Endpoints\n- `MiniAppController.java` in `zhi2-maintenance-server` maps `/v2.0/maintenance/miniapp/` and exposes `GET /owner/listProjectApplyByProjectId` (lines 112-113) with a Long `projectId` request parameter.\n- A direct call for projectId=156 returned HTTP 400 with business error `维修项目不存在`, confirming the endpoint exists but 156 is not a valid maintenance project.\n\n## Integration Notes\n- On 2026-12-08 an autonomy Feign call initially got a Spring 404 because a stale remote maintenance instance was still registered in Nacos; it reached local 9605 once that instance deregistered."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/events/2026/12/08/owner_apply_endpoint.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, the `/owner/listProjectApplyByProjectId` endpoint was live with a business response instead of a 404; it uses owner login state without `@RequiresPermissions`, returns an empty list for null `projectId`, a nonexistent project, or missing project community permission, and reuses `listProjectApply` classification, publicity, and voting filters before mapping raw fields for the frontend.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...java:1208:            throw new ServiceException(\"维修项目不存在\");\n=== controller endpoint body ===\n     * 无需 @RequiresPermissions，走业主登录态；projectId 空、项目不存在或当前用户无该项目所属小区权限时返回空列表，\n     * 不抛异常。复用 listProjectApply 完成分类/公示/表决过滤，再映射为前端所需原始字段。\n     */\n    @ApiOperation(\"按维修项目查询可选维修申请(公告深链)\")\n    @GetMapping(\"/owner/listProjectApplyByProjectId\")\n    public JsonResult<List<OwnerProjectApplyVo>> listProjectApplyByProjectId(@RequestParam(\"projectId\") Long projectId) {\n        if (projectId == null) {\n            return JsonResult.success(Collections.emptyList());\n        }\n        // 前置查询项目：projectId 查不到时 listProjectApply 会抛异常，这里先判空返回空列表\n        MaintenanceProjectDto project = maintenanceProjectService.getById(projectId);\n        if (project == null || project.getId() == null) {\n            return JsonResult.success(Collections.emptyList());\n        }\n        // 用户范围校验：当前用户可见小区 complexCode 必须包含该项目所属小区\n        Long userId = SecurityUtils.getUserId();\n        if (userId == null || userId.equals(0L)) {\n            return JsonResult.success(Collections.emptyList());\n\n[exit code: 0]\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The endpoint is now live (business response, not 404). `projectId=156` simply isn't a valid 维修项目. Let me find a real projectId with applies via the database. First, let me discover the dbx tools."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

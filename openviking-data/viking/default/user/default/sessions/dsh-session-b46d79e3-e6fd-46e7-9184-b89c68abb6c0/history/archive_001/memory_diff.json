@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b46d79e3-e6fd-46e7-9184-b89c68abb6c0/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T03:36:55.601387+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/events/2026/12/07/苏小服上架材料准备.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-07，用户表示已在 web 管理后台创建好苏小服应用，请求助手完成上架前的工程改动，并请助手列出所需材料以便自行下载提供；助手说明上架需准备发布证书 .cer、发布 Profile .p7b、本地密钥库 .p12 及密钥别名与密码，用户随后询问证书请求文件 CSR 在哪里找。\n# 2026-12-07 (Monday) ChatLog:\n**user**: 我现在需要上架这个应用，我在web管理后台已经创建好了应用，下一步该如何做？我需要你帮我改好，你告诉我需要什么材料，我下载给你\n...\n**assistant**: 上架进度盘点：你在 AGC（AppGallery Connect）建好应用只是第 1 步，完整链路是 **建应用 ✅ → 拿发布签名材料 → 我配置签名并打正式包 → 你回 AGC 填资料提审**。我负责中间那段工程改动，先把材料清单给你。\n\n## 一、需要你准备的材料\n\n**A. 从 AGC（你已经建好应用的那个 web 后台）下载**\n\n1. **发布证书 `.cer`** —「用户与权限 → 证书管理 → 申请证书」，类型选**发布**（不是调试），下载 `.cer`\n2. **发布 Profile `.p7b`** —「HAP Provision Profile 管理 → 新增」，类型选**发布**，绑定你的应用和上面那张证书，用到的权限（定位、相册）要勾上，下载 `.p7b`\n   - ⚠️ 核对：AGC 里创建应用时填的包名必须是 `com.szzfcjj.suxiaofu`（和 [app.json5](AppScope/app.json5) 第 3 行一致），不一致的话 Profile 绑不上、上架必被拒\n\n**B. 本地用 DevEco Studio 生成（不是从 AGC 下载）**\n\n3. **密钥库 `.p12`** — DevEco → `Build → Generate Key and CSR` 生成，记下 **密钥别名(alias) / 密钥库密码 / 密钥密码** 三项。这是本地文件，AGC 没有下载入口。\n\n**C. AGC 提审要填、但不用给我**\n\n软件著作权、ICP 备案（域名 `szfmh.szzfcjj.cn`）、公网可访问的隐私政策 URL、图标/截图/介绍、定位与相册权限的使用理由。参考华为[资质审核要求](https://developer.huawei.com/consumer/cn/doc/app/80301)。另外提醒一句：纯 WebView 套壳应用（你的目标页 `szfmh.szzfcjj.cn:8999`）在华为市场有「功能单一/套壳」的拒审风险，最好网页端本身已经是完整备案的成熟服务。\n\n## 二、我拿到 A+B 后会改什么\n\n当前 [build-profile.json5](build-profile.json5) 第 3 行 `signingConfigs` 是空的 `[]`，但第 7 行又引用了 `signingConfig: \"default\"`——所以现在根本打不出正式包。我会：填入签名配置（certpath / profile / keystoreFilepath / keyAlias / 密码）→ 切 release → 打 `.app` 正式包 → 验证签名有效。\n\n密码字段按华为官方做法在 `build-profile.json5` 里就是明文存的；**如果你不想把密码发我，可以自己填那两个字段**，我只改结构和路径。\n**user**: {\"answers\":[{\"id\":\"sign_path\",\"selected\":[],\"custom\":\"选取证书请求文件(CSR)在哪里找？\"}]}"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

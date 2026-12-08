@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1a47d63c-fd06-416d-90c6-f35455ec9d16/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T03:39:34.882776+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/08/stats_permission_character.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user chose `property:monthlyReport:stats` as the permission character controlling the H5 monthly report statistics button, with superadmins (`*:*:*`) seeing it, accounts lacking the character hiding it, and getInfo failure defaulting to hidden. The logic was implemented in src/pages/monthly-report/index.vue.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...5 |\n6 | ## 原始目标\n7 | 用户原话逐字：\n8 | 1. 「统计按钮是否有加权限字符」（已答：没有）\n9 | 2. 「加一下」\n10 | 3. ask_user_question 选择：`property:monthlyReport:stats（推荐）`\n11 | 验收口径：H5 月报列表页「统计」按钮按权限字符 `property:monthlyReport:stats` 控制显隐；超管 `*:*:*` 可见，无该字符账号不可见；getInfo 失败/无权限默认隐藏。\n12 |\n13 | ## 已完成\n14 | - 定位：`src/pages/monthly-report/index.vue:71` 原按钮无条件渲染；`:20` goStats 无校验。\n15 | - 计划：`D:\\\\plan\\\\苏住房防汛C端\\\\33d07eed56bc.md`，plan_review 第二轮 verdict=pass，approved_sha256=`55652c652b71f1c1532ae05f8b1f56aa953a11ea91ccc53bb980137bcf9cdcd8`，frontmatter 已置 approved/human_confirmed true。\n16 | - 实施（已完成，代码已改）：\n17 |   - `src/pages/monthly-report/index.vue:5-6` 新增 `request` / `isExpandEncryptedResponse,decryptExpandResponse` import；\n18 |   - `:13` `const canStats = ref(false)`；\n19 |   - `:32-46` `loadPermission()` 调 getInfo（raw:true + 解包），取 `permissions` 顶层/data 兜底，命中 `*:*:*` 或 `property:monthlyReport:stats` 置 true，异常置 false；\n20 |   - `onLoad` 改为 `loadList(); loadPermission()`；\n21 |   - 模板 `:71` 按钮加 `v-if=\"canStats\"`。\n22 | - 基线构建：`npm run build:h5` 通过（job bash-bd0238911d5e4ca2，exit 0）。\n23 | - 改动后构建：`npm run build:h5` 通过（exit 0，DONE Build complete）。\n24 | - `npm run typecheck` 有预存在错误（`@/api/monthlyReport` / `@/utils/*` 别名解析、lodash 类型等），非本次引入；..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/code_module/response_decrypt.md",
+                "memory_type": "entities",
+                "after": "# response_decrypt.ts\nA TypeScript utility module in the C-end H5 repository that decrypts expand.encrypt response payloads.\n\n## Description\n- The implementation follows the server `ResponseEncryptAdvice` convention and was ported from G-end `zhi2-web-admin/src/utils/responseDecrypt.js`.\n- The module is located at `src/utils/responseDecrypt.ts` in `D:\\repository\\苏住房防汛C端`.\n\n## Cryptography\n- RSA/ECB/PKCS1Padding decrypts the AES key, and AES/CBC/PKCS5Padding with a zero IV decrypts the response body.\n- The embedded default private key can be overridden with `VITE_APP_EXPAND_ENCRYPT_PRIVATE_KEY`.\n- Base64URL ciphertext is normalized by replacing `-` with `+`, `_` with `/`, and adding `=` padding before retrying RSA decryption.\n\n## Detection\n- `isExpandEncryptedResponse` marks a response as encrypted when header `x-encrypt` is `true` or the body has string `key` and `data` fields and no `code`.\n- `decryptExpandResponse` requires string `key` and `data`, parses decrypted UTF-8 text as JSON, and throws explicit errors for missing key configuration, invalid structure, RSA failure, or AES failure.\n\n## C-end Difference\n- The C-end version uses ESM imports of `crypto-js` and `jsencrypt` instead of relying on the `index.html` global `CryptoJS`."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,34 +1,33 @@
----
-audit_status: valid
-last_checked: 2026-11-27T00:14:25+08:00
-verdict_note: 产品2.0 src/views/maintenance/accRefund/ 下 AccountRefundTable.vue、HistoryRefundNoticeDialog.vue 实存，退款功能文件结构属实。
----
-# 维修资金账户退款申请功能
-产品2.0 项目按现有规范新建维修资金退款（账户退款申请）功能，包含列表页、详情页与多个组件。
+# Maintenance Account Refund Feature
+Product 2.0 built the maintenance fund account refund application feature according to existing specifications, including a list page, a detail page, and several components.
 
-## 文件结构
-- zhi2-web-admin/src/views/maintenance/accRefund/index.vue：列表页
-- detail.vue：详情/表单页
-- components/AccountRefundTable.vue：账号退款列表（退款明细）
-- components/HistoryRefundNoticeDialog.vue：选择历史退款通知书
-- components/AccountRefundDialog.vue：编辑/查看账户退款
-- components/TradeDetailTable.vue：退款记账明细
-- components/TradeDetailDialog.vue：记账明细查看
+## File Structure
+- `zhi2-web-admin/src/views/maintenance/accRefund/index.vue` is the list page.
+- `detail.vue` is the detail/form page.
+- `components/AccountRefundTable.vue` is the account refund list/refund details table.
+- `components/HistoryRefundNoticeDialog.vue` selects a historical refund notice.
 
-## 功能说明
-- 列表页 API：GET /maintenance/accRefund/apply/page，支持关键字、退款申请类型、业务状态查询，导出 POST /maintenance/accRefund/apply/export
-- 详情页：基本信息含物业管理区域、账户类型（业主基本账户/电梯消防资金专户）、出款账号及自动带出字段；退款申请信息含退款类型
+## Components
+- `components/AccountRefundDialog.vue` edits or views an account refund.
+- `components/TradeDetailTable.vue` shows refund accounting details.
+- `components/TradeDetailDialog.vue` views accounting details.
 
-## 验证与归属
-- 验证证据：extracted source=cursor project=产品2.0
-- 涉及文件：index.vue、detail.vue、AccountRefundTable.vue、HistoryRefundNoticeDialog.vue；所属项目：产品2.0；来源会话：f23a2459-353c-41d6-93aa-1abf998360f7；代码基线：none
+## Functionality
+- The list API is GET `/maintenance/accRefund/apply/page`, supporting keyword, refund application type, and business status queries; export is POST `/maintenance/accRefund/apply/export`.
+- The detail page basic information includes the property management region, account type (owner basic account / elevator fire special fund account), disbursement account and automatically populated fields; refund application information includes refund type.
+
+## Verification And Ownership
+- Audit status was valid and last checked at 2026-11-27T00:14:25+08:00; the verdict confirmed that `AccountRefundTable.vue` and `HistoryRefundNoticeDialog.vue` exist under `src/views/maintenance/accRefund/` and that the refund file structure is true.
+- Verification evidence was extracted from cursor, project Product 2.0; the source session was f23a2459-353c-41d6-93aa-1abf998360f7 and code baseline was none.
+- Involved files are `index.vue`, `detail.vue`, `AccountRefundTable.vue`, and `HistoryRefundNoticeDialog.vue`; the project is Product 2.0.
+
 
 <!-- MEMORY_FIELDS
 {
   "category": "技术模式",
   "name": "maintenance_acc_refund_feature",
-  "source_extraction_id": "b03b5caf46e0410f892f1f3a0dcce3da",
-  "version": 1,
+  "source_extraction_id": "9c19a35e18d1466bacb3d6991e801952",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

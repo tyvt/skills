@@ -1,12 +1,13 @@
-# default
-- 当前身份为 DSH Web 上的 default，标识符 deepseek-harness-default-workspace (as of 2026-11-11)
-- 职业为程序员 (as of 2026-11-25)
-- 生日为 3 月 15 日 (as of 2026-11-02)
+# Default User
+- The current user is the default identity for DSH Web, identified as `deepseek-harness-default-workspace` (as of 2026-11-11)
+- The current user is a programmer (as of 2026-11-25)
+- The current user's date of birth is March 15 (as of 2026-11-02)
+
 
 <!-- MEMORY_FIELDS
 {
-  "source_extraction_id": "91de78ea610d4ec8bf881ed9cada6cba",
-  "version": 34,
+  "source_extraction_id": "953e34da2874495883ea2002d1bc9275",
+  "version": 71,
   "memory_type": "profile"
 }
 -->

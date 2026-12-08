@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-122b4dff-97d7-4fb6-bfcb-2af61cd37082/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T06:08:49.849427+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/tech_pattern/windows_maven_build.md",
+                "memory_type": "entities",
+                "after": "# Windows Maven Build\nOn Windows, the estate-manage Java build requires a cmd wrapper because mvn is a .cmd shim, not a Unix executable.\n\n## Failure Pattern\n- On 2026-12-08, `nohup mvn ...` in `D:\\repository\\estate-manage` wrote to `maint-build.log` (95 bytes): \"nohup: ignoring input\" then \"nohup: failed to run command 'mvn': %1 is not a valid Win32 application.\"\n- No Maven/JVM process appeared in `jps` (only sun.tools.jps.Jps), confirming the build never started.\n\n## Working Approach\n- The Maven bin directory contained `mvn`, `mvn.cmd`, `mvnDebug`, `mvnDebug.cmd`, `mvnyjp`, and `m2.conf`; use `cmd /c` or a `.cmd` batch script (`maint-build.cmd`).\n- A `cmd /c` echo test printed `HELLO_FROM_BATCH` with rc=0, confirming cmd execution works.\n- Background job `bash-10370f6e813d4a3f` (\"Run maintenance maven build in background\") ran the build with log redirection to `task-state/maint-build.log`.\n\n## Result\n- On 2026-12-08T14:04:55+08:00, `BUILD SUCCESS` with `EXIT=0` and total time 25.648 s.\n- Reactor modules all SUCCESS: common-utils, common-framework, common-framework-api, zhi2-external, zhi2-external-api, data-property, data-property-api, zhi2-maintenance, zhi2-maintenance-api, and zhi2-maintenance-server."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/tech_pattern/nacos_yml_charset.md",
+                "memory_type": "entities",
+                "after": "# Nacos Yml Charset Startup Failure\nLocal zhi2-maintenance startup fails when Nacos-loaded yml configs with Chinese comments trigger charset errors and missing datasource config.\n\n## Parse Errors\n- On 2026-12-08 14:05:25, starting zhi2-maintenance logged `YAMLException: java.nio.charset.MalformedInputException: Input length = 1` from `NacosPropertySourceBuilder.loadNacosData` for dataIds zhi2-maintenance.yml, application.yml, and shared-seata.yml (data beginning with the Chinese comment `# spring配置`).\n- Nacos property source parse errors appeared at 2026-12-08T14:05:25.585+08:00 and 14:05:25.643.\n\n## Startup Failure\n- Context initialization was cancelled with `UnsatisfiedDependencyException` for `sqlSessionUtil` -> `sqlSessionFactory` -> `dataSource`, ending in `CannotFindDataSourceException: dynamic-datasource can not find primary datasource`; \"Application run failed\" followed at 2026-12-08 14:05:31.\n- Seata's NettyClientChannelManager logged `Failed to get available servers: service.vgroupMapping.default_tx_group configuration item is required` (`ConfigNotFoundException`).\n\n## Config Checks\n- The Nacos config endpoint returned http=200; maint.yml was 2954 bytes and application.yml 2042 bytes, both valid UTF-8, no BOM, LF endings (application.yml contained Chinese comments such as sentinel and feign config notes).\n- `iconv` was unavailable (\"niu: line 1: iconv: command not found\"); maint.yml tail showed `environment: suzhou-yuanqu-homeland`.\n- A Python one-liner used to fetch Nacos configs hit `SyntaxError: unterminated string literal` from a Windows temp path.\n\n## Server Target\n- The maintenance server was started as background job `bash-245aa307f5bc456a` (\"Start zhi2-maintenance server\"), with a port-9605 check after startup."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

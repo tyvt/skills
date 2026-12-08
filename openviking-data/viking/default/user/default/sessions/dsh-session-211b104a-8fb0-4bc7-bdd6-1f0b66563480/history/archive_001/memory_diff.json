@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-211b104a-8fb0-4bc7-bdd6-1f0b66563480/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T19:03:38.439737+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/bug/settlement_blank_page.md",
+                "memory_type": "entities",
+                "after": "# Project Settlement Management Blank Page\nA blank-page defect on the 项目结算管理 route of zhi2-web-admin (苏住房G / 姑苏维修资金), fixed on 2026-12-07 by removing undefined remote-sort bindings from the table column.\n\n## Defect and Reproduction\n- Affected page: 姑苏维修资金 ST → 维修资金 → 项目结算管理, route `#/maintenance/maintainanceProject/maintenanceFinal`; the page body rendered fully blank with only sidebar and tabs visible.\n- Original URL: `http://unlimited.g.h5.admin.web.v2.maintain.gusu.suzhou.test.zhi.com/#/maintenance/maintainanceProject/maintenanceFinal`.\n- Acceptance criterion: the route must render the search form and list table normally.\n\n## Root Cause and Fix\n- Root cause: `zhi2-web-admin/src/views/maintenance/final/index.vue:9` bound `:sort-order=\"column.remoteSort ? getSortOrder(column.prop) : null\"` and `:on-sort=\"handleRemoteSort\"` on `<zs-table-column>`, but `getSortOrder`/`handleRemoteSort` are undefined in `src/mixins/table.js` and `src/mixins/listMixins.js` (no grep hit), throwing during render and blanking the page.\n- Precedent: `git show ab55da763` fixed the same cause in `src/views/maintenance/fundAudit/index.vue` by removing undefined remote-sort bindings.\n- Fix applied: the line became `<zs-table-column v-for=\"column in displayColumns\" :key=\"column.prop\" v-bind=\"column\"/>`; `git diff --stat` = 1 file changed, 1 insertion(+), 1 deletion(-).\n- User chose \"确认修复（去掉排序绑定）\" via `ask_user_question` and explicitly rejected adding `getSortOrder`/`handleRemoteSort` implementations; only the one-line change is allowed.\n- Page config in `final/index.vue`: `businessName: 'maintenanceProject'`, `pageType: PAGE_TYPE.FINAL`, `currentState: CURRENT_STATE.FINAL`; `bottomSummaryItems` depends on `summaryData` from `response.summary` and is not the blank-page cause, so do not change it.\n\n## Build and Environment\n- Build passed: under `zhi2-web-admin`, `node ../node_modules/vite/bin/vite.js build` → `✓ built in 47.65s`, `EXIT=0`, log `/tmp/final-build.log`; directory `git status --short` was clean before the change.\n- On 2026-12-07, `deploy-env` lookup gave `suzhufang-g` local=8165 and test=8167; local proxy `http://localhost:8167/` maps to the test env, returned `8167:200`, and `dist/index.html` built at 18:11 already contains the fix (no `sortOrder` in dist).\n\n## Verification Status and Constraints\n- Pending: live browser verification, user visual confirmation, commit/push (`submodule-commit`), redeploy, and ZenTao write-back (no ZenTao ticket provided); direct `*.zhi.com` access returns `net::ERR_BLOCKED_BY_CLIENT`, so the local nginx proxy must be used.\n- The frontend verification gate requires a live screenshot and user confirmation before commit/push and write-back.\n- Forbidden: agent-browser direct connection to `unlimited.g.h5.admin.web.v2.maintain.gusu.suzhou.test.zhi.com` (see `bug7192_browser_block`), and repeatedly reading all 372 lines of `final/index.vue`.\n- Chain: chain_id=项目结算管理空白页, hop=1/10, maxHops=10; handoff doc `D:/plan/苏住房G/HANDOFF-CHAIN-项目结算管理空白页-hop1-20261207-1811.md`."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/preferences/tiany/exploration_workflow.md",
+                "memory_type": "preferences",
+                "after": "- For finding/exploration tasks, dispatch a dsh-explore read-only subagent first when the root is unknown, the task crosses modules, or the batch is ≥3 items (P0-2 rule).\n- Main control should only receive conclusions of ≤30 lines and use offset/limit local reads.\n- Direct precise read/pwsh by main control is exempt when genuinely needed."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

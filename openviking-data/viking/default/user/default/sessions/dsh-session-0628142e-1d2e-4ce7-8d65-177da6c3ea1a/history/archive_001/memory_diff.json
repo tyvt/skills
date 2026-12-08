@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0628142e-1d2e-4ce7-8d65-177da6c3ea1a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T02:27:27.757846+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_6939.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷 6939\n禅道 6939 是惠山物管停车泊位列表审核报错缺陷；其隐藏「审批」按钮的临时修复于 2026-12-07 被要求回退，以恢复审批入口。\n\n## 缺陷与根因\n- 禅道 6939「【惠山物管】停车泊位审核报错」，类型 codeerror、状态 resolved，2026-11-24 15:28:55 由 zhoudongdong 提单并指派给 zhoudongdong。\n- 根因：社区角色审核后状态仍为「核准中」，导致社区角色可对同一条停车泊位重复审核，审核流程出错。\n- 禅道反馈：业务逻辑完善前需先关闭外部审核入口。\n\n## 原修复（待回退）\n- 修复提交 `e4430964e fix(parkingSpace): 停车泊位列表隐藏审批按钮(禅道6939)`。\n- 改动文件 `src/views/benefit/parkingSpace/index.vue`：从 `operationButtons` 移除「审批」按钮对象，删除仅服务于该按钮的 `isApproveDisabled` 函数。\n- 保留 `handleApproval` 与 `batchApprovalDialog`，待业务逻辑完善后恢复。\n- 禅道 resolved 备注（2026-11-24 17:20:11，actor tiany）：改动前后构建 exit 0；实机工具栏为「下载模板/导入/导出/提交/新增/删除」，无「审批/审核」按钮，验证截图 fileID=24204。\n\n## 回退请求与定位\n- 2026-12-07 用户要求回退该改动（恢复「审批」按钮）。\n- 目标文件位于 `D:\\repository\\惠山二期G\\zhi2-web-admin\\src\\views\\benefit\\parkingSpace\\index.vue`，子模块分支 develop/v2.6.2-huishan，HEAD `3a55e877b`。\n- 父仓 `D:\\repository\\惠山二期G` 近程提交含 `ed530a0 chore: 更新 zhi2-web-admin 子模块指针（#7115 维护表决结果修复）`，但 git log --grep 6939 未命中父仓直接提交。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/07/parking_approval_hidden.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-11-24, author ty committed e4430964e0dd0a6afebd95575a9c92378dcb1492 to fix ZenTao bug 6939 by hiding the approval button in the parking space list; 18 lines were removed from src/views/benefit/parkingSpace/index.vue, including the isApproveDisabled helper and the approval button configuration.\n# 2026-12-07 (Monday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\惠山二期G\"; cwdSource=\"workingDirectory\"]\ncommit e4430964e0dd0a6afebd95575a9c92378dcb1492\nAuthor: ty <example@example.com>\nDate:   Tue Nov 24 17:19:11 2026 +0800\n\n    fix(parkingSpace): 停车泊位列表隐藏审批按钮(禅道6939)\n\n src/views/benefit/parkingSpace/index.vue | 18 ------------------\n 1 file changed, 18 deletions(-)\n=====DIFF=====\ncommit e4430964e0dd0a6afebd95575a9c92378dcb1492\nAuthor: ty <example@example.com>\nDate:   Tue Nov 24 17:19:11 2026 +0800\n\n    fix(parkingSpace): 停车泊位列表隐藏审批按钮(禅道6939)\n\ndiff --git a/src/views/benefit/parkingSpace/index.vue b/src/views/benefit/parkingSpace/index.vue\nindex 973adafd1..e6d39b81c 100644\n--- a/src/views/benefit/parkingSpace/index.vue\n+++ b/src/views/benefit/parkingSpace/index.vue\n@@ -123,12 +123,6 @@ export default {\n         return !this.selection.every((item) => String(item.bizState) === '0')\n       }\n\n-      // 计算审批按钮禁用状态\n-      const isApproveDisabled = () => {\n-        if (this.selection.length === 0) return true\n-        // 检查所有选中项的 bizState 是否都等于 '1'\n-        return !this.selection.every((item) => String(item.bizState) === '1')\n-      }\n       return [\n         {\n           label: '下载模板',\n@@ -172,18 +166,6 @@ export default {\n             click: this.handleSubmit\n           }\n         },\n-        {\n-          label: '审批',\n-          attrs: {\n-            type: 'primary',\n-            icon: 'el-icon-approve',\n-            permission: [`${this.moduleName}:${this.businessName}:approval`],\n-            disabled: isApproveDisabled()\n-          },\n-          listeners: {\n-            click: this.handleApproval\n-          }\n-        },\n         this.addButton,\n\n         {\n\n[exit code: 0]"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

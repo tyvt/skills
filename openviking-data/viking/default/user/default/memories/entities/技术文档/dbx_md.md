@@ -16,13 +16,14 @@ zentao-analyzer 技能下的 DBX 查询文档，位于 D:\repository\skills\zent
 
 ## 关联
 - 属于 zentao-analyzer 技能，与 skills_repo 同仓库
+- Full operational rules were split into `dsh/skills/zentao-analyzer/references/dbx.md`, read only for DBX query or write-back work.
 
 <!-- MEMORY_FIELDS
 {
   "category": "技术文档",
   "name": "dbx_md",
-  "source_extraction_id": "c90ece93bbe24ec7a37656fc59cb0ff1",
-  "version": 1,
+  "source_extraction_id": "6709738fd64d4888b10d22c4432c9fed",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

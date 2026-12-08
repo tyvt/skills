@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c5eecd2b-d4c6-4f5c-89e8-b0f3f170ba59/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T05:55:32.259408+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/software_project/苏住房防汛c端.md",
+                "memory_type": "entities",
+                "after": "# 苏住房防汛C端 H5\n\nA Suzhou housing flood-control client-side H5 mobile query application.\n\n## Description\n- Local project path is `D:\\repository\\苏住房防汛C端`; nginx serves it on port 8150 from `D:/repository/苏住房防汛C端/dist`.\n- The nginx site config is `D:/nginx/conf/env-sites/防汛C端-local.conf` and is auto-generated, so it should not be edited by hand.\n\n## Authentication\n- H5 persists the auth token in `sessionStorage` under key `flood-token-v1`; mini-program/App still use `uni.storage`.\n- `src/utils/authStorage.ts` provides `authStorageGet`, `authStorageSet`, and `authStorageRemove`; in test mode `isH5Session()` returns false.\n- The logged-in user is stored as JSON under `LOGIN_USER_KEY`.\n- Because the token lives in `sessionStorage`, browser `eval` writes hit a SecurityError; use `storage session set` via CDP instead.\n\n## APIs And Gateway\n- Captcha is `GET /api/v2.0/code`, returning a `uuid` plus base64 image data; login is `/api/v2.0/security/auth/login` and requires a captcha.\n- nginx proxies `/api/v2.0/` and `/api/v3.0/` unchanged to gateway `unlimited.c.h5-zhishu.shimin.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com`.\n- nginx clears `X-Forwarded-For` because the gateway WAF rejects `XFF=127.0.0.1`."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/browser_job_kill.md",
+                "memory_type": "entities",
+                "before": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T03:14:13+08:00\r\nverdict_note: agent-browser job_kill 工具经验，非项目代码，属有效经验记忆\r\n---\r\n# agent-browser 后台任务勿杀进程树\r\n在 zhi2-web-admin 实机验证使用 agent-browser CLI 时，job_kill 会连带杀掉其启动的 Chrome，导致会话页反复回到 about:blank。\r\n\r\n## 根因\r\n- agent-browser 后台 job 的进程树包含它启动的 Chrome，job_kill 会杀掉整棵树\r\n- 每次 job_kill 后页面丢失回到 about:blank，易误判为会话异常、深灰空白页或登录态失效\r\n- 交接文档「不要 kill open 的后台 job」正是指此\r\n\r\n## 正确做法\r\n- 不再 kill 任何 agent-browser job，让 Chrome 持续存活；命令输出后句柄不退出转后台时只读输出\r\n- open 慢于 timeout（25s）会被掐断未生效，改用后台 job 方式并在同一 shell 内 open+等待+快照\r\n- 登录按钮文字为「登 录」（带空格），wait --text \"登录\" 命不中\r\n- 验证码为 .login-code-img（data URI），落盘后识别比截屏裁切更准\r\n\r\n## 时间要点\r\n- bash 的 TZ 未生效（date 给 UTC、实际本地 +8），现算本地时间须用 PowerShell Get-Date",
+                "after": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T03:14:13+08:00\r\nverdict_note: agent-browser job_kill 工具经验，非项目代码，属有效经验记忆\r\n---\r\n# agent-browser 后台任务勿杀进程树\r\n在 zhi2-web-admin 实机验证使用 agent-browser CLI 时，job_kill 会连带杀掉其启动的 Chrome，导致会话页反复回到 about:blank。\r\n\r\n## 根因\r\n- agent-browser 后台 job 的进程树包含它启动的 Chrome，job_kill 会杀掉整棵树\r\n- 每次 job_kill 后页面丢失回到 about:blank，易误判为会话异常、深灰空白页或登录态失效\r\n- 交接文档「不要 kill open 的后台 job」正是指此\n- job_kill generally terminates the whole process tree of a background command, including daemons it started and left attached to it, such as an adb server or dev-server watcher.\r\n\r\n## 正确做法\r\n- 不再 kill 任何 agent-browser job，让 Chrome 持续存活；命令输出后句柄不退出转后台时只读输出\r\n- open 慢于 timeout（25s）会被掐断未生效，改用后台 job 方式并在同一 shell 内 open+等待+快照\r\n- 登录按钮文字为「登 录」（带空格），wait --text \"登录\" 命不中\r\n- 验证码为 .login-code-img（data URI），落盘后识别比截屏裁切更准\n- Stop attached daemons on their own channel first, or start them detached, so a later job_kill cannot reach them.\n- Start daemon-like or long-lived work in run_in_background from the beginning.\r\n\r\n## 时间要点\r\n- bash 的 TZ 未生效（date 给 UTC、实际本地 +8），现算本地时间须用 PowerShell Get-Date"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

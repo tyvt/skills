@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-33bf0786-b49c-4bb9-878c-2f285be51278/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T08:29:37.061126+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/技术模式/国证指数官网日线接口.md",
+                "memory_type": "entities",
+                "after": "# 国证指数官网日线接口\n国证指数官网真实行情接口 `https://hq.cnindex.com.cn/market/market/getIndexDailyData?indexCode=<指数代码>` 可拉取国证体系指数的完整日线价格序列。\n\n## 接口能力\n- 请求示例：`getIndexDailyData?indexCode=980092`，返回约 3381 行日线，覆盖 2012-12-31 至 2026-12-04。\n- 字段：`timestamp / current / high / open / low / close / chg / percent / amount / volume / avg`，即开高低收、涨跌幅、成交额、成交量、均价。\n- 980081 与 980092 均可用该接口拉到 3381 行同结构价格序列。\n\n## 估值接口缺失\n- 官网 JS 中全部 API 端点已枚举，没有任何单只指数估值接口。\n- `/indexAnalysis/getIndexAnalysis`、`index-income/analysis` 均返回 `data=null、total=0`。\n- 首页 PE(静态)/PE(滚动) 是行业市盈率静态 json，不是单只指数估值。\n\n## 排错教训\n- 此前\"官网不可达\"是端点猜错所致，改用真实接口后可用。\n- 557 行 / 2024-08-16 起的短序列来自东财 fqt=1 前复权，不是官网完整序列。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/指数/国证价值100_980081.md",
+                "memory_type": "entities",
+                "after": "# 国证价值100（980081）\n国证价值100是国证体系指数，代码 980081，本次核查聚焦其行情数据的可获取范围。\n\n## 可拉取数据\n- 国证官网真实接口 `getIndexDailyData?indexCode=980081`：3381 行日线，自 2012-12-31 起，字段含开高低收、涨跌幅、成交额、成交量、均价。\n- 东财行情页在 VPN 下浏览器可打开，2026-12-07 现价 4371.96；页面请求 f164(静态PE)/f167(PB)/f92(ROE)，但仅为当前快照，非历史序列。\n\n## 不可拉取数据\n- 历史每日股息率 + PE 序列在所有免费源均拿不到。\n- akshare `stock_zh_index_value_csindex('980081')` 返回 404（只覆盖中证）；乌龟量化、legulegu 均无 980081；东财 datacenter 报表名不存在。\n- 网页流传的\"股息率 4.82%、PE 10.29、近5年分位 10.37%\"是股吧 AI（妙想）生成回帖，标\"以上内容由AI生成\"，非结构化数据，不能用于回测。\n\n## 策略影响\n- 严格两条件买入规则（利差>3个百分点 且 PE分位<20%）依赖股息率与 PE 分位两条历史序列，980081 因此无法用该规则回测。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/指数/国证自由现金流_980092.md",
+                "memory_type": "entities",
+                "after": "# 国证自由现金流指数（980092）\n国证自由现金流指数代码 980092，英文名 CNIFCF，是国证体系指数，本次核查其数据可获取范围。\n\n## 可拉取数据\n- 国证官网真实接口 `getIndexDailyData?indexCode=980092`：3381 行日线，2012-12-31 至 2026-12-04，字段含开高低收、涨跌幅、成交额、成交量、均价。\n- akshare `index_hist_cni(symbol='980092')`：242 行，自 2023-01-16 起，字段 日期/开盘/最高/最低/收盘/涨跌幅/成交量/成交额，同为纯价格且更短。\n- 东财行情页 VPN 下浏览器可见实时快照价，K 线接口命令行取不到。\n\n## 不可拉取数据\n- PE、股息率、PB、利差均无：本地 DuckDB `cn_index_indicator` 无 980092（仅有 000688/000906/H30269/000922/930955）。\n- 中证 indicator.xls 不覆盖国证体系；官网估值接口返回空；akshare 估值函数对 980092 报 404。\n\n## 策略影响\n- 基于股息率/PE 分位的买入指标无法作用于 980092，只能按价格类策略（近90日低点 + 近252日高点过滤，参考 2026-12-05 的接入口径）处理。\n- 旧记忆中\"557 行 / 2024-08-16 起\"是东财 fqt=1 年轻序列，已被官网 3381 行完整序列更正。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

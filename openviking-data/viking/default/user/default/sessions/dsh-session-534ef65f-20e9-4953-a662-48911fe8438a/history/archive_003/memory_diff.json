@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-534ef65f-20e9-4953-a662-48911fe8438a/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T07:12:31.786014+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/entities/arquitetura de avisos/announcement_publishing.md",
+                "memory_type": "entities",
+                "after": "# Publicação de Avisos no estate-manage\nO sistema estate-manage publica avisos (公告) somente pela API interna addFinishedMsg do serviço system; o MsgController do property apenas consulta e marca como lido.\n\n## Pontos de Entrada\n- O MsgController do property (`/v2.0/property/msg`) expõe só `/page` (GET, consulta) e `/read` (POST, marcar como lido); não há endpoint de escrita.\n- O SysMsgController G-end (`/v2.0/system/msg`) gerencia avisos com `@RequiresPermissions`; endpoints vistos: `/page`, `/pageByRegion`, `/getLast`, `/export`.\n- A única escrita de avisos é `addFinishedMsg` da API Feign `RemoteNoticeService` do serviço system (`@RequestMapping(\"/api/msg\")` + `@PostMapping(\"/addFinishedMsg\")`), sem anotação de permissão.\n- A API Feign é interna (chamada por nome de serviço) e não é exposta ao gateway frontend; `system/msg/page` pertence ao SysMsgController G-end, não a essa API.\n\n## Observações de Ambiente (2026-12-08)\n- `/api/v2.0/system/msg/page` responde 200 com total=2536 pelo gateway 192.168.1.30; `property/msg/page` do frontend retorna 44 avisos reais, indicando serviços remotos ativos.\n- Todas as variantes de caminho testadas para `addFinishedMsg` pelo gateway retornaram 404: `/system/msg/addFinishedMsg`, `/add`, `/publish`, `/addFinished` e `/property/msg/addFinishedMsg`.\n- `/api/v2.0/system/msg/listByStage` retornou 400 (erro de negócio) e `/api/v2.0/system/notice/list` retornou 404.\n- Localmente só os jars autonomy e maintenance estavam rodando (modelo em `run-autonomy.cmd`); property e system não estavam iniciados.\n\n## Direção de Escrita\n- `addFinishedMsg` insere uma linha em sys_msg com msgUrl; a abordagem considerada mais confiável foi chamá-la diretamente no jar do serviço system, mas ele está remoto (atrás de 192.168.1.30).\n- Alternativa levantada: usar um endpoint add/publish do SysMsgController G-end, que exige token G-end com as permissões correspondentes."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

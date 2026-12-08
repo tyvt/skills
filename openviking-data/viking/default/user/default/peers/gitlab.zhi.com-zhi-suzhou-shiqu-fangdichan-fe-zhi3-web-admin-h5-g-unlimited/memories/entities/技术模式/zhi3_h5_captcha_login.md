@@ -23,14 +23,15 @@
 ## 实测验证码
 - 本轮算式与答案：`6*0=0`、`3+2=5`、`6*9=54`、`3*8=24`、`6+7=13`、`3+3=6`、`8×7=56`。
 - 2026-12-03（8103）：验证码为 `img.login-code-img` data URL（160×60）；用脚本文件 + `eval --stdin` 规避 shell 转义，提取 data URL 落文件解码后用 vision 识别，本轮答案「2」，同轮立即提交登录成功。
+- 2026-12-07（8103）：账号密码先 fill 填好；从 `img.login-code-img` 的 base64（160×60）解码读图，算术题 `0-0=?` 答案 0，同轮提交登录成功；全新 session 打开未复现旧快照挂起，solve-captcha.mjs 网关 400 时回退直接 vision 读图。
 
 <!-- MEMORY_FIELDS
 {
   "category": "技术模式",
   "name": "zhi3_h5_captcha_login",
-  "source_extraction_id": "859f7340b8eb4f2a9121b01fa26c71c6",
+  "source_extraction_id": "d35d711502804da0af11139cba3ef5b9",
   "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
-  "version": 5,
+  "version": 6,
   "memory_type": "entities"
 }
 -->

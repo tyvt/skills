@@ -1,0 +1,53 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-71b95317-19f6-45b6-ae9f-b0d1d9665f47/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T09:38:22.252850+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/event/yuanqu_announcement_validation.md",
+                "memory_type": "entities",
+                "after": "# Yuanqu Announcement Validation on 2026-12-08\nLive frontend validation event for the park H5 announcement deep link and apply-list data.\n\n## Validation Evidence\n- On 2026-12-08, live validation used announcement `2130202032359874561` and deep-linked to `#/pages_sinking_fund/apply-list?projectId=64162&stage=Y`.\n- `GET /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=64162` returned `{\"code\":200,\"data\":[]}`, so the apply-list showed `暂无维修申请记录` (no repair application records).\n- Live frontend validation produced valid announcement and deep-link screenshots.\n\n## User Decisions\n- Commit/push and Zentao write-back stayed pending after the user chose to fix the read API 500 first.\n- Later on 2026-12-08, the user rejected the type 2/type 3 deep-link data result and asked to continue verifying that data."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/api/announcement_read_api.md",
+                "memory_type": "entities",
+                "after": "# Announcement Read API\nFinding about the park H5 `/property/msg/read` signing issue and related backend probes on 2026-12-08.\n\n## Signing Issue\n- On 2026-12-08, `announcementRead` posted an array body to `/property/msg/read`; `src/api/index.js:40-90` signed only object/string bodies, so the array was serialized as `{\"0\":\"...\"}` but signed with empty params and the gateway returned 500 `签名校验失败`.\n- Direct probes signed with flattened `0=...` changed the 500 to 404, while object-style `msgIds=...` signing still returned 500.\n\n## Backend Probes\n- Signed-token probes returned HTTP 500 \"缺少签名参数\" for `/api/v2.0/msg/addFinishedMsg`, `/api/v2.0/system/msg/addFinishedMsg` and `/api/v2.0/property/msg/addFinishedMsg`.\n- These paths reach the backend but require signature parameters before an announcement with a deep link can be constructed."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/environment/yuanqu_debug_env.md",
+                "memory_type": "entities",
+                "after": "# Yuanqu Local Debug Environment\nLocal debug setup and gateway state for 园区V2H5 on 2026-12-08.\n\n## Services and Routes\n- Panel project 园区V2H5 env local served the frontend on port 8201 and the property JAR on port 9604; on 2026-12-08 the route and local property service were restored for click-through verification and came back up.\n- On 2026-12-08, the announcement list showed 暂无公告 because the local property service (port 9604) was down and the temporary nginx route had been removed, so `/property/msg/page` hit the dev gateway instead of local SYS_MSG pushes.\n- The temporary route in `D:/nginx/conf/env-sites/园区V2H5-local.conf:25-30` was `location ^~ /api/v2.0/property/ { rewrite ^/api/(.*)$ /$1 break; proxy_pass http://127.0.0.1:9604; }`, marked TEMP-LOCAL-PROPERTY, had to be removed after testing, and was removed/restored during validation; `nginx -t` and `nginx -s reload` succeeded.\n- An in-page raw fetch of `/property/msg/page` returned 401 \"令牌不能为空\" because it lacked app auth headers (expected); the earlier 405 on `/api/msg` was because nginx did not proxy `/api/msg`; the dev gateway host `unlimited.c.h5.shimin.mobile.v2.benefit.yuanqu.suzhou.dev.zhi.com` resolved to `192.168.1.30`.\n\n## Runtime State\n- At 06:50-06:51 ports 8201, 9605 and 9606 were listening and browser sessions `tipcheck-e818a43c00ed`, `tooltips-e818a43c00ed` and `zt-login` were active.\n- No local system service existed for the local Java services."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/service/zhi2_autonomy_server.md",
+                "memory_type": "entities",
+                "after": "# zhi2 Autonomy Server\nBackend service involved in gateway routing and publicity-owner apply data for 园区V2H5.\n\n## Instances and Code Path\n- Nacos showed two healthy zhi2-autonomy instances `192.168.1.129:9606` and `172.10.12.20:9606`; the old remote instance caused gateway routing problems.\n- In zhi2-autonomy `PublicityOwnerServiceImpl.java`, `listProjectApply(Long projectId)` is at line 110 and calls `remoteMaintenanceOwnerService.listProjectApplyByProjectId(projectId)` at line 114 via `RemoteMaintenanceOwnerService` at line 73.\n- Local `zhi2-autonomy-server.jar` ran as PID 37408.\n\n## Apply Result\n- Interface B returned HTTP 200 with `data=[]`.\n- `data=[]` was due to `listProjectApply` filters: same complexCode, project sortId plus subcategories, maintenanceProjectCode null, bizState FINISHED, theState VALID; project 64162 had no matching applies."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/service/zhi2_maintenance_server.md",
+                "memory_type": "entities",
+                "after": "# zhi2 Maintenance Server\nBackend maintenance service involved in fund-usage and miniapp account checks for 园区V2H5.\n\n## Process\n- Local `zhi2-maintenance-server.jar` ran as PID 23852.\n\n## Endpoint Findings\n- hop20 corrected the maintenance problem to stale `172.10.12.20:9605` missing `listProjectApplyByProjectId`, which the user removed.\n- `maintenance/miniapp/account/dealPage` and `detail` returned 404."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/community/donghu_dajun_i.md",
+                "memory_type": "entities",
+                "after": "# Donghu Dajun Garden Phase I\nDebug community and house data for 园区V2H5 on 2026-12-08.\n\n## Community and API Results\n- Debug account community: complexId 156 (东湖大郡花园一期), regionCode 320571 工业园区, subdistrictCode 320571054 金鸡湖街道, communityCode 320571401001 东湖大郡社区居委会.\n- `GET /api/v2.0/maintenance/fundusage/owner/selectHousePage?pageNum=1&pageSize=100&complexId=156` returned HTTP 200 with house/balance data.\n- `listComplexCommunitySubdistrictByToken`, `ctUserIdentity/listByTokenAndIdentityTypeAndIdentityStatus` and `ctAuth/profile` returned 200.\n\n## House and Applications\n- `selectHousePage` data: houseId 2911802, accountId 2947026, houseInfo 49幢1单元1101室, maintenanceBalance 15368.85 元, totalNum 10, inProgressNum 6, settledNum 4, hasAccount true, showApplyBtn true.\n- `selectHousePage` had houseCode null; an earlier note recorded houseCode H320571000211980, which miniapp account endpoints used but returned 404.\n- House H320571000211980 had no maintenance projects or applications; projectId=156 was not a valid maintenance project; the announcement page showed 暂无公告.\n- Gateway 8201 `GET /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=156` returned 404 with HAR x-proxy-url `http://172.10.12.20:8080/v2.0/autonomy/publicity/owner/listProjectApply?projectId=156`."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/project/suzhufang_flood_control.md",
+                "memory_type": "entities",
+                "after": "# Suzhou Housing Flood-Control C-End\nFrontend project for the Suzhou housing flood-control C-end (苏住房防汛C端) at D:\\repository\\苏住房防汛C端, served locally at http://localhost:8187/#/.\n\n## Description\n- uni-app/Vue3 H5 plus miniprogram frontend; on 2026-12-08 the dev branch was checked out with a clean worktree.\n- The local test site depends on external 苏服办 login and gateway access.\n\n## Monthly Report Feature\n- pages.json defines four monthly-report pages: pages/monthly-report/index (物业管理信息月报), stats (统计详情), detail (详情), and form (填报).\n- src/api/monthlyReport.ts exposes property/monthlyReport/page, detail, save, saveDraft, submit and property/monthlyReportStat/page, detail; saveType='1' triggers history-accumulation recalculation, saveDraft is not declared by the backend so mobile uses local storage, and submit takes only id.\n- E2E coverage lives in tests/e2e/monthly-report-3098.spec.ts.\n\n## Verification Constraint\n- On 2026-12-08 browser reproduction on localhost:8187 was blocked because the external 苏服办 gateway POST https://ydzt.jszwfw.gov.cn/api-gateway/jpaas-jags-server/interface/gateway.do (interface_id szffluzm-yhcq) failed with Network Error (\"苏服办登录失败\", \"loadMenu error\"); DB evidence and screenshots were used instead."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 7,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

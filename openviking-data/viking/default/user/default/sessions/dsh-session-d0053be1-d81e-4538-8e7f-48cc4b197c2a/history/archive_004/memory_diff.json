@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d0053be1-d81e-4538-8e7f-48cc4b197c2a/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T08:27:59.849166+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/events/2026/12/08/补验全部公告类型后提交决定.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-08，用户在审阅禅道需求 1497 最新备注并确认此前仅部分公告类型经过验证后，通过选项「补验全部类型后再提交」决定先补齐全部公告类型的验证，再推送并回写禅道，暂不提交。\n# 2026-12-08 (Tuesday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 读完最新备注了。我先如实回答你的问题：**没有，这 5 个类型并没有全部验证。**\n\n## 需求 1497 最新备注（2026-12-07 15:20，llh，action 106206）原文要点\n\n> 本分功能已实现（筛选已实现，前端隐藏了）。未实现功能如下：\n> 1. 后台公示单审核通过后触发向 C 端推送请求（个人中心-消息、小区公告）\n> 2. 审核通过后推送公告至列表、系统消息至消息列表：① 公示公告-小区公告列表；B、公告增加已读未读设计\n> 3. C 端不同业务跳转：\n> - **⑥ 业委会选举结果** → 选举表决结果统计页面【业主自治-业委会管理-业委会选举-业委会选举表决】\n> - **⑧ 加梯申请** → 表决结果统计页面【业主表决-已结束的表决列表-结果统计页面】；园区无该业务但功能需完善\n> - **⑩ 表决结果公示** → 表决结果统计页面【业主表决-已结束的表决列表-结果统计页面】\n> - **待确定（需求提的不能实现，待产品确定方案）**：**② 预算维修资金使用公告** → 预算统计页面、**③ 决算维修资金使用公告** → 决算统计页面（对应需求 1402，开发中）\n\n## 实际验证覆盖（据交接文档与日志）\n\n| 类型 | 需求要求跳转 | 是否验证 |\n|---|---|---|\n| B 已读未读 | 红点/筛选/批量已读 | ✅ 本跳已验证（`/read` 10 条成功、红点消失） |\n| ② 预算 | **预算统计页面** | ⚠️ 仅用一条\"深链测试\"公告验证了跳 `apply-list?stage=Y`，且 `listProjectApply` 真实项目返空、未走到详情 tab |\n| ③ 决算 | **决算统计页面** | ❌ 未验证 |\n| ⑥ 业委会选举 | 选举表决结果统计页 | ❌ 未验证（代码 `announcement.js:32-40` 有 elect 分支，但无实机证据） |\n| ⑧ 加梯申请 | 表决结果统计页 | ❌ 未验证 |\n| ⑩ 表决结果公示 | 表决结果统计页 | ❌ 未验证 |\n\n## 关键冲突（必须先请你定夺，否则不该提交）\n\n1. **②③ 跳转目标不一致**：备注要求跳「预算/决算**统计页面**」且标注\"需求提的不能实现、待产品确定方案、对应需求 1402 开发中\"；但已批准计划实现的是跳 `apply-list → 选申请 → 详情预算/决算 tab`。这是两条不同的产品路径。\n2. **编号冲突**：备注里 ⑩=表决结果公示，而代码注释 `announcement.js:17` 里 ⑩=公共收益用款申请，两套编号不一致，⑧/⑩ 的表决结果统计跳转代码里没有明确对应分支。\n3. 之前所有交接文档（hop1–17）的验证门范围都只写了「预算/决算 + 已读未读」，**从未包含 ⑥⑧⑩**，所以之前的\"深链已验证\"结论覆盖不到你列的这些类型。\n\n在我提交推送、回写禅道之前，需要你明确：\n**user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: {\"answers\":[{\"id\":\"scope_decision\",\"selected\":[\"补验全部类型后再提交\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/需求/公示推送需求1497.md",
+                "memory_type": "entities",
+                "after": "# 公示推送需求 1497\n禅道需求「【园区物管】管理端公示管理推送家园区小程序公示需求说明」，要求后台公示单审核通过后向 C 端推送公告与系统消息并支持分类跳转。\n\n## 基本信息\n- 禅道 story 1497，规格表 id 1524，版本 1，标题《【园区物管】管理端公示管理推送家园区小程序公示需求说明》。\n- 后台公示单审核通过后触发向 C 端推送请求，发送位置为个人中心-消息、小区公告。\n- 审核通过后推送公告至列表、推送对应业务的系统消息至消息列表。\n- 公告增加已读未读设计（B）；筛选功能已实现但前端隐藏。\n\n## 最新备注（2026-12-07 15:20，llh，action 106206）\n- 本分功能已实现（筛选已实现、前端隐藏），其余列为未实现功能。\n- ⑥ 业委会选举结果 → 选举表决结果统计页面【业主自治-业委会管理-业委会选举-业委会选举表决】。\n- ⑧ 加梯申请 → 表决结果统计页面【业主表决-已结束的表决列表-结果统计页面】；园区无该业务但功能需完善。\n- ⑩ 表决结果公示 → 表决结果统计页面【业主表决-已结束的表决列表-结果统计页面】。\n- 待确定（需求提的不能实现、待产品确定方案）：② 预算维修资金使用公告 → 预算统计页面、③ 决算维修资金使用公告 → 决算统计页面，对应需求 1402 开发中。\n\n## 冲突与验证范围\n- ②③ 跳转目标不一致：备注要求跳预算/决算统计页面，已批准计划却实现为跳 apply-list → 选申请 → 详情预算/决算 tab。\n- 编号冲突：备注 ⑩=表决结果公示，代码 announcement.js:17 注释 ⑩=公共收益用款申请；⑧/⑩ 表决结果统计跳转无明确分支。\n- 交接文档 hop1–17 的验证门仅含预算/决算+已读未读，从未包含 ⑥⑧⑩。\n- 截至 2026-12-08：B 已读未读已验证（/read 10 条成功、红点消失）；② 仅一条深链测试公告验证跳 apply-list?stage=Y，listProjectApply 真实项目返空未到详情 tab；③⑥⑧⑩ 未验证（⑥ 代码 announcement.js:32-40 有 elect 分支但无实机证据）。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/entities/projeto e base de código/announcement_deeplink.md",
+                "memory_type": "entities",
+                "after": "# 园区V2H5 公告深链跳转\nRoteamento C-end após clique em anúncios/mensagens entre o frontend 园区V2H5 e o backend zhi2-autonomy.\n\n## Projeto e caminhos\n- Repositório frontend `D:\\repository\\园区V2H5`, tabela de rotas em `src/pages.json`\n- Repositório backend `D:\\repository\\estate-manage\\zhi2-autonomy`\n\n## Escrita de msgUrl no backend\n- Eleição do comitê de proprietários: `DecisionServiceImpl.java:1329` escreve `/pages_owner/elect/ResultStatistics?id=`; `sendDeptMsg` também define `msgUrlSource=MsgUrlSourceConstant.C`\n- Solicitação de elevador e resultado de votação: `DecisionManageServiceImpl.java:1095-1099` e `DecisionServiceImpl.java:1344-1349` escrevem `/pages_owner/decision/{common,sort,optional}/ResultStatistics?id=`\n- Publicidade de fundos de manutenção: `PublicityMaintenanceCallBackServiceImpl.java` define `sourceType=MAINTENANCE`; 概算(15) usa stage=G em `/pages_sinking_fund/detail?applyId=&stage=G`, 预算(1) e 决算(3) usam stage=Y/J em `/pages_sinking_fund/apply-list?projectId=&stage=`\n- `msgUrl` de 概算 vem de `relBusinessCode` (número da solicitação); `projectId` de 预算/决算 vem de `relBusinessId`, porque `relBusinessCode` deixou de ser o ID do projeto após 2021\n\n## Constantes de tipo\n- `PublicityCallBackBeanType`: 维修资金预算=1, 维修资金方案=2, 维修资金决算=3, 维修资金概算=15; callback `publicityMaintenanceCallbackService`\n- `PreparatoryStageConstant.java:13`: T_OWNER_COMMITTEE_VERSION deve ter SOURCE_TYPE='0'; '1' é registro de arquivamento, fora do fluxo de preparação\n\n## Landing no frontend\n- `pages.json` contém `elect/ResultStatistics`, `decision/common|multiple|optional|sort/ResultStatistics`, `publicNotice/publicityDetail`, `publicIncome/publicityDetail` e o subpacote `pages_sinking_fund`\n- `message/index.vue:193-217` clickItem converte qualquer msgUrl (ex.: /pages/ → /pages_common/) e chama goto; sem msgUrl abre `detail?id=rangeId`"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/events/2026/12/08/elevator_type_excluded.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, the user excluded the elevator (加梯) announcement type from the zt1497 budget/final-accounts deep-link verification task in the 园区V2H5 repository, stating this type did not need to be handled.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 加梯这个类型不用做\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 用户排除了加梯⑧。现在我聚焦剩余 4 类（⑥业委会选举、⑩表决结果公示、②预算、③决算）+ 已读未读。\n\n我已摸清关键代码事实。要实机验证跳转，需确认公告表与系统消息表的数据源。让我一次性查清两个表结构。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-44798785-baaf-4837-bf96-a8f0073d985c/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T03:50:05.482330+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/events/2026/12/07/bundlename_change.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-07, the user chose to change the suxiaofu HarmonyOS app's bundleName from com.szzfcjj.suxiaofu to com.zhishu.suxiaofu so it matches the release provisioning profile required for production signing.\n# 2026-12-07 (Monday) ChatLog:\n**assistant**: 已核对根目录材料。这是一套 HarmonyOS 生产签名材料，清单如下：\n\n**生产包必需材料 / 现状**\n| 材料 | 文件 | 状态 |\n|---|---|---|\n| 发布证书 .cer | `苏小服发布证书.cer` | ✓ 企业 Release 证书，华为 CA 签发，有效至 2029-12-07 |\n| 发布 Profile .p7b | `苏小服Release.p7b` | ✓ type=release / app_gallery，有效至 2029-12-07 |\n| 密钥库 .p12 | `suxiaofu.p12` | ✓ 密码 `{{ov_privacy:default:viking://~/privacy/credential/deploy_env-suzhufang-c-local#/values/password}}` 已验证，别名 `suxiaofu` |\n| CSR | `suxiaofu.csr` | ✓ |\n| 签名配置 signingConfigs | `build-profile.json5` | ✗ 当前是空数组，product 却引用了不存在的 `default` 配置 |\n| 已有产物 | `suxiaofu-signed.hap` | 11-27 旧包，releaseType=Beta1，非本次材料签出 |\n\n**两个必须先定的问题**：\n\n1. **包名冲突（阻断项）**：Profile 的 `bundle-name` 是 `com.zhishu.suxiaofu`，而 `AppScope/app.json5` 写的是 `com.szzfcjj.suxiaofu`。两者不一致，用这套 Profile 签生产包必然失败，必须二选一。\n2. **交付产物**：AppGallery 上架要 `.app`（APP Pack），单 HAP 只能直接安装/测试。需要确认你要哪种。\n\n定了我再出实施计划并补齐签名配置。\n**user**: {\"answers\":[{\"id\":\"bundlename\",\"selected\":[\"改用 com.zhishu.suxiaofu\"]},{\"id\":\"artifact\",\"selected\":[\"上架用 .app（APP Pack）\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/memories/events/2026/12/07/app_pack_target.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-07, the user chose to build a .app (APP Pack) as the delivery artifact for AppGallery listing of the suxiaofu HarmonyOS app rather than a single HAP.\n# 2026-12-07 (Monday) ChatLog:\n**assistant**: 已核对根目录材料。这是一套 HarmonyOS 生产签名材料，清单如下：\n\n**生产包必需材料 / 现状**\n| 材料 | 文件 | 状态 |\n|---|---|---|\n| 发布证书 .cer | `苏小服发布证书.cer` | ✓ 企业 Release 证书，华为 CA 签发，有效至 2029-12-07 |\n| 发布 Profile .p7b | `苏小服Release.p7b` | ✓ type=release / app_gallery，有效至 2029-12-07 |\n| 密钥库 .p12 | `suxiaofu.p12` | ✓ 密码 `{{ov_privacy:default:viking://~/privacy/credential/deploy_env-suzhufang-c-local#/values/password}}` 已验证，别名 `suxiaofu` |\n| CSR | `suxiaofu.csr` | ✓ |\n| 签名配置 signingConfigs | `build-profile.json5` | ✗ 当前是空数组，product 却引用了不存在的 `default` 配置 |\n| 已有产物 | `suxiaofu-signed.hap` | 11-27 旧包，releaseType=Beta1，非本次材料签出 |\n\n**两个必须先定的问题**：\n\n1. **包名冲突（阻断项）**：Profile 的 `bundle-name` 是 `com.zhishu.suxiaofu`，而 `AppScope/app.json5` 写的是 `com.szzfcjj.suxiaofu`。两者不一致，用这套 Profile 签生产包必然失败，必须二选一。\n2. **交付产物**：AppGallery 上架要 `.app`（APP Pack），单 HAP 只能直接安装/测试。需要确认你要哪种。\n\n定了我再出实施计划并补齐签名配置。\n**user**: {\"answers\":[{\"id\":\"bundlename\",\"selected\":[\"改用 com.zhishu.suxiaofu\"]},{\"id\":\"artifact\",\"selected\":[\"上架用 .app（APP Pack）\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/memories/events/2026/12/07/signing_plan_confirmed.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-07, the production signing plan session-44798785-baaf-4837-bf96-a8f0073d985c.md passed review at 86/100 with no P0 issues, and the user confirmed implementation to proceed with config backups and edits.\n# 2026-12-07 (Monday) ChatLog:\n**user**: {\"plan_key\":\"suxiaofu/session-44798785-baaf-4837-bf96-a8f0073d985c.md\",\"approved_sha256\":\"d1fcf1c444f27e2f715f4014e2057bbc82ffb062846228a752ac0f0acd527d40\",\"approved_version\":1,\"verdict\":\"pass\"}\n## 计划审核结果：✅ PASS（审核通过）\n- 评分：86/100\n- 审核模型：workbuddy/hy4flash-free\n\n- P0 阻断项：0 个\n\n### 问题（issues）\n1. [P1] 验证仅确认 bundleName 和签名块存在，未明确校验 p7b/cer 匹配、Profile 有效期及签名证书链，可能到上架阶段才暴露。\n2. [P1] 未搜索旧 bundleName com.szzfcjj.suxiaofu 在代码、配置、深链或推送配置中的残留，改名后可能出现运行期或运营配置不一致。\n3. [P1] 清理步骤“仅保留 .app 交付物”范围不清；非 git 仓库下可能误删源码、签名材料或配置，需限定临时产物目录。\n\n### 修改建议（suggestions）\n1. 增加签名材料校验：p7b 中证书指纹、有效期与 cer 一致。\n2. 全局搜索旧 bundleName，确认无硬编码、深链、推送或第三方配置需同步修改。\n3. 先备份两个配置文件；清理前列出 hvigor 临时产物，再按明确路径删除。\n\n> 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。\n\n[Tokens] Prompt: 1185, Completion: 5266\n...\n**user**: {\"answers\":[{\"id\":\"confirm\",\"selected\":[\"确认实施\"]}]}\n**assistant**: Confirmed. First I'll mark the plan approved with the reviewer's hash, then make the config edits."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/project/suxiaofu.md",
+                "memory_type": "entities",
+                "after": "# 苏小服\nHarmonyOS stageMode app project at D:\\repository\\suxiaofu, being prepared for AppGallery release with Huawei production signing.\n\n## Project Facts\n- Local directory D:\\repository\\suxiaofu; not a git repository; API type stageMode.\n- BundleName decided on 2026-12-07 to change from com.szzfcjj.suxiaofu to com.zhishu.suxiaofu to match the release provisioning profile.\n- App version 1.0.0 (version code 1000000), ability EntryAbility, device types phone/tablet/2in1.\n- Backend endpoint https://szfmh.szzfcjj.cn:8999 is hardcoded in entry/src/main/ets/pages/Index.ets:9 and left unchanged.\n- Older suxiaofu-signed.hap dated 2026-11-27 has releaseType Beta1 and was not produced by the current signing materials.\n\n## Signing Materials\n- 苏小服发布证书.cer: Huawei CA-issued enterprise Release certificate, valid until 2029-12-07.\n- 苏小服Release.p7b: release/app_gallery provisioning profile, valid until 2029-12-07, developer-id 890086000300304461.\n- suxiaofu.p12: keystore alias suxiaofu, SHA256withECDSA, 256-bit EC secp256r1; password kept in credential vault.\n- suxiaofu.csr: CSR with 256-bit EC secp256r1 public key and SHA256withECDSA signature.\n\n## Build Tooling\n- DevEco Studio at D:/DevEco Studio, SDK at D:/DevEco Studio/sdk, node v24.14.1.\n- hvigor CLI available at D:/DevEco Studio/tools/hvigor/bin/hvigorw; no hvigorw wrapper in project root.\n- Release artifact target is .app (APP Pack) for AppGallery upload."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

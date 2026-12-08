@@ -1,38 +1,36 @@
 # zhi2-mobile-shimin-h5-c-unlimited
-无锡市民/苏服办 C 端父仓库，包含 zhi2-mobile-admin-h5-c-unlimited 子模块，当前工作分支 main-sfb。
+The zhi2-mobile-shimin-h5-c-unlimited parent repository is the Wuxi citizen / Su Service Office C-end H5, contains the zhi2-mobile-admin-h5-c-unlimited submodule, and used branch `main-sfb`.
 
-## 打 Tag 约定
-- 父仓与子模块使用同名附注标签（annotated tag），标签名采用 `YYYYMMDDHHmm` 格式。
-- 注释用中文，并注明子模块短哈希。
-- 前一 tag `202611041456` 同为附注 tag、父仓+子模块同名成对推送，形态一致。
+## Tagging Rules
+- Parent and submodule use the same annotated tag name in `YYYYMMDDHHmm` format; comments are in Chinese and include the submodule short hash.
+- Tag `202611041456` was an earlier paired annotated parent+submodule tag with the same form.
+- Per user instruction "父模块打tag", tag `202612011800` used a parent-only annotated tag; other listed 2026-12-02 tags were parent/submodule same-name tags unless noted.
 
-## 仓库结构与近期 Tag
-- tag `202611131548`（2026-11-13）：父仓 `main-sfb` gitlink 提交 `a672d2e`（远程 `05842ff`），子模块 `zhi2-mobile-admin-h5-c-unlimited`（分支 `dev_wuxi-sfb`）提交 `9f04cb5`（远程 `30887b1`），均已推送且 `git ls-remote` 复核 `^{commit}` 指向一致；父仓 tag 注释「苏服办跳转增加链路日志（密文脱敏）+ 缺失手机号提示改为绑定指引（子模块 9f04cb5）」。
-- tag `202611301544`（2026-11-30）：父仓提交 `c58fd72` 把 gitlink 提升至 `606626e`（回退业主决策 H5 跳转为整页跳转），附注注释「回退业主决策H5跳转为整页跳转，修复容器传参异常（子模块 606626e）」，tag 对象 SHA `0cf46c74` 两端一致；旧 tag `202611301400`、`202611301419` 保留未删。
-- tag `202612011800`（2026-12-01）：父仓 `main-sfb` 提交 `7f60d6b`（`chore(submodule): … @7a9f178`，仅更新 gitlink 指向子模块 `7a9f178`）并推送；父仓附注 tag 已推送 `origin`（按用户「父模块打tag」要求仅打父仓 tag）。
-- tag `202612021339`（2026-12-02）：父仓 `main-sfb` 提交 `4596cbf`（`chore(submodule): 表决桥接webView与灵犀持久化 @e30cc4d`）并推送，gitlink 指向子模块提交 `e30cc4d`；父仓 tag 已推送 `origin`，远程核对 `origin/main-sfb`=`4596cbf`、`origin/dev_wuxi-sfb`=`e30cc4d`；未执行 `npm run build`，部署时需使用含 `e30cc4d` 的包后再测业主决策外跳。
-- tag `202612021437`（2026-12-02）：父仓 `main-sfb` 提交 `f472f2a`（gitlink @`5708a9f`）并推送，子模块 `dev_wuxi-sfb` 提交 `5708a9f`（头像连点 10 次模拟业主决策跳转）已推送；父子仓同名 tag `202612021437` 已推远端；复测首页小区头像 2 秒内连点 10 次 → 调试 JSON + 表决页；未跑 build。
-- tag `202612021453`（2026-12-02）：用户反馈连点无反应后的修复，子模块提交 `baab784`、父子仓同名 tag 已推远端（详见子模块实体）。
-- tag `202612021505`（2026-12-02）：头像连点调试/Eruda 实现回退与业主决策 mock 调整，子模块 `52121ca`、tag 已推送（详见下方「调试触发实现调整」）。
-- tag `202612021517`（2026-12-02）：修复「返回首页后进其他功能再返回先回表决页」，表决页退出改 `reLaunch` 清栈并清残留状态；子模块 `8b15d89`、父仓 `35936f4`、tag 已推送（详见「业主决策免扫脸与表决页栈污染修复」实体）。
+## Tag History
+- `202611131548` (2026-11-13): parent `main-sfb` gitlink `a672d2e` (remote `05842ff`), submodule `dev_wuxi-sfb` commit `9f04cb5` (remote `30887b1`), all pushed and `git ls-remote ^{commit}` consistent; parent tag comment `苏服办跳转增加链路日志（密文脱敏）+ 缺失手机号提示改为绑定指引（子模块 9f04cb5）`.
+- `202611301544` (2026-11-30): parent commit `c58fd72` raised gitlink to `606626e` (reverted owner-decision H5 jump to full-page jump), tag object SHA `0cf46c74` consistent on both sides, comment `回退业主决策H5跳转为整页跳转，修复容器传参异常（子模块 606626e）`; older tags `202611301400` and `202611301419` were kept.
+- `202612011800` (2026-12-01): parent `main-sfb` commit `7f60d6b` (`chore(submodule): … @7a9f178`) only updated the gitlink to submodule `7a9f178` and was pushed with the parent annotated tag.
+- `202612021339` (2026-12-02): parent commit `4596cbf` (`表决桥接webView与灵犀持久化 @e30cc4d`) set gitlink `e30cc4d`; parent tag pushed, `origin/main-sfb=4596cbf` and `origin/dev_wuxi-sfb=e30cc4d`; no `npm run build`, and deployment must use a package containing `e30cc4d` before retesting the owner-decision external jump.
+- `202612021437`, `202612021453`, `202612021505`, and `202612021517` (2026-12-02): all were pushed; `202612021437` was parent `f472f2a` with submodule `5708a9f` for two-second ten-tap homepage avatar debug JSON/vote-page simulation and no build; `202612021453` fixed no-response taps with submodule `baab784`; `202612021505` used submodule `52121ca`; `202612021517` fixed return-stack pollution with vote-page `reLaunch`, submodule `8b15d89`, and parent `35936f4`.
 
-## 相关缺陷
-- 业主决策确认后打开失败/无反应的排查与修复详见 bug/sfb_vote_open 实体；2026-12-01 复查确认回退到 `location.replace` 重新引入该 bug，应恢复 `navigation.show`。
-- 2026-12-02 用户反馈：点击业主决策仍直接提示人脸成功、未出现人脸识别过程；退回首页后进入其他功能菜单再点击返回会先回到决策页面，疑似仍停留在当前 H5 web-view 或桥接页/人脸持久标志残留；已定位并两轮修复（tag `202612021417`、`202612021517`），详见「业主决策免扫脸与表决页栈污染修复」实体。
-- 2026-12-02 用户反馈测试环境 `https://wygl.wxwgzx.com:8989/szh5/sfb/` 首页小区头像连点 10 次无反应；排查曾怀疑头像在 picker 内被遮挡、「我的」页头像未绑定，根因是 H5 `image` 的 `@click` 易失效且若线上仍是 437 之前包则功能不存在；修复见子模块实体（tag `202612021453`、子 `baab784`），需重新 build/deploy 后再测。
+## Related Defects
+- Owner-decision confirmation open failures/no responses are tracked in `sfb_vote_open`; on 2026-12-01, review confirmed reverting to `location.replace` reintroduced the bug and `navigation.show` should be restored.
+- On 2026-12-02, clicking owner decision directly showed face-success without face recognition, and returning from another menu first returned to the decision page; suspected residual H5 web-view/bridge/face flag, located and fixed in two rounds (`202612021417`, `202612021517`).
+- On 2026-12-02, ten taps on the homepage community avatar at `https://wygl.wxwgzx.com:8989/szh5/sfb/` produced no response; suspected picker occlusion and unbound "Mine" avatar, root cause was fragile H5 `image` `@click` and stale pre-`202612021437` package; fix `baab784` needed rebuild/deploy.
 
-## 调试触发实现调整（2026-12-02，tag `202612021505` / 子模块 `52121ca`）
-- 原实现由 `5241232` + `c8c0688` 引入：「我的」页（`externalWebview`）头像 `avatar-gesture-layer` + `registerAvatarTap` → Eruda，约 1.2s 窗口内满 10 次连点。
-- 核实生产包为 `aa06655`，与本次推送的业主决策提交无关，`5708a9f`/`baab784`/`52121ca` 均未上线，测试须重新 build/deploy。
-- 最终方案：恢复 `tapCounter.js`/`debugToggle.js` + `externalWebview` 手势层，去掉误加在首页小区头像的绑定；业主决策 mock 从 `usePortal` 挪到 `debugToggle`、仅在连点 10 次成功开 Eruda 后触发，撤销此前误加的 3s 窗口 + 「调试 n/10」toast + 直接表决模拟。
-- 测试路径：等 `52121ca` 部署到 `wygl…/szh5/sfb`（版本号不再是 `aa06655`）→「我的」→ 约 1.2s 内连点左上角圆形头像 10 次 → 出现「调试工具已开启」+ Eruda，随后再模拟表决跳转。
+## Debug Trigger Implementation
+- The original implementation from `5241232` + `c8c0688` added `externalWebview` avatar `avatar-gesture-layer` + `registerAvatarTap` on the "Mine" page to open Eruda within about 1.2s and ten taps.
+- Production package `aa06655` was unrelated to the pushed owner-decision commits; `5708a9f`, `baab784`, and `52121ca` were not online, so testing required rebuild/deploy.
+- Final `202612021505` scheme restored `tapCounter.js`/`debugToggle.js` and `externalWebview` gesture layer, removed the mistakenly added homepage community avatar binding, moved the vote mock from `usePortal` to `debugToggle`, and only simulated the vote after ten taps successfully opened Eruda; the earlier 3s window, "debug n/10" toast, and direct vote simulation were reverted.
+- Test path: wait for `52121ca` deployment to `wygl…/szh5/sfb` (version no longer `aa06655`), open "Mine", tap the top-left round avatar ten times within about 1.2s to see `调试工具已开启` + Eruda, then simulate the vote jump.
+
 
 <!-- MEMORY_FIELDS
 {
   "category": "项目",
   "name": "zhi2_mobile_shimin",
-  "source_extraction_id": "f22e8e2107d647e090f6f8ec698eec52",
-  "version": 13,
+  "source_extraction_id": "d261c4c8e86440f898e51cf73e0efdf9",
+  "version": 14,
   "memory_type": "entities"
 }
 -->

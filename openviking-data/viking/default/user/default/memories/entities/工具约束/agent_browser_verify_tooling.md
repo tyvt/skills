@@ -21,12 +21,15 @@ verdict_note: 工具约束记忆；$env-TEMP、~/.agent-browser/config.json、ig
 - 门禁按命令文本是否含 `agent-browser` 判定；验证码解码/识别本身可绕开，但 pwsh 整轮被拦时须改走 write + 编排器 execution 的 Python 脚本或直接走 MCP magpie-vision 识别。
 - 弹窗（如 el-message-box 的「验证码错误」提示）会遮挡按钮，可用 eval 点确定或按 ESC 关闭；登录失败后验证码已刷新，需重新抓图识别。
 
+## 工具调用参数
+- `agent_browser_click` 不接受 `element` 参数；可用参数为 `human`、`newTab`、`selector`（另有所有工具通用的 `session`、`allowedDomains`、`timeoutMs` 等共享参数）。
+
 <!-- MEMORY_FIELDS
 {
   "category": "工具约束",
   "name": "agent_browser_verify_tooling",
-  "source_extraction_id": "d98a33f388a74c3b807cab0b0ee146c8",
-  "version": 2,
+  "source_extraction_id": "df2f3dfbd3234ff8aa7d9c4e128536fb",
+  "version": 3,
   "memory_type": "entities"
 }
 -->

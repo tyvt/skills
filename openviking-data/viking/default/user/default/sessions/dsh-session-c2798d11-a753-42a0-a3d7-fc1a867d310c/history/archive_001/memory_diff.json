@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c2798d11-a753-42a0-a3d7-fc1a867d310c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T06:25:22.533121+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/投资推送回测html图表默认筛选约定.md",
+                "memory_type": "entities",
+                "before": "# 投资推送回测HTML图表默认筛选约定\nbacktest_html.py 生成的交互图表须使用固定的按日横轴与日期区间，重置操作须恢复该默认而非全回测区间。\n\n## 默认图表设置\n- 横轴固定为日；年/月/日下拉已于 2026-12-05 移除，买点均按日。\n- 默认日期范围为当年 1 月 1 日至今天；若行情未更新到今天，结束日取最后有数据的交易日。\n- 「重置」须恢复上述默认，而不是回到整个回测区间的起止日。\n\n## 生效方式\n- 修改 backtest_html.py 后须重新跑回测生成 HTML 才生效；原 run_backtest_inception.bat 截至 2026-11-30 已不存在。\n- 2026-12-05 确认重跑入口为 python backtest.py -m trade，会执行全量回测并生成自包含 HTML；无 npm build。\n\n## 验证与归属\n- 早期验证证据：会话 194c1fa9 最终结论为横轴默认日、日期默认当年 1/1 到当天、重置不再回到全区间。\n- 2026-12-05 浏览器实机确认：工具栏无横轴下拉，图例改为「横轴为日」。\n- 涉及文件：backtest_html.py；原 run_backtest_inception.bat 已不存在（2026-11-30）。\n- 所属项目：投资推送；来源会话ID：194c1fa9-e4a4-4b24-a1b6-32a7114a60a6",
+                "after": "# 投资推送回测HTML图表默认筛选约定\nbacktest_html.py 生成的交互图表须使用固定的按日横轴与日期区间，重置操作须恢复该默认而非全回测区间。\n\n## 默认图表设置\n- 横轴固定为日；年/月/日下拉已于 2026-12-05 移除，买点均按日。\n- 默认日期范围为当年 1 月 1 日至今天；若行情未更新到今天，结束日取最后有数据的交易日。\n- 「重置」须恢复上述默认，而不是回到整个回测区间的起止日。\n\n## 生效方式\n- 修改 backtest_html.py 后须重新跑回测生成 HTML 才生效；原 run_backtest_inception.bat 截至 2026-11-30 已不存在。\n- 2026-12-05 确认重跑入口为 python backtest.py -m trade，会执行全量回测并生成自包含 HTML；无 npm build。\n\n## 验证与归属\n- 早期验证证据：会话 194c1fa9 最终结论为横轴默认日、日期默认当年 1/1 到当天、重置不再回到全区间。\n- 2026-12-05 浏览器实机确认：工具栏无横轴下拉，图例改为「横轴为日」。\n- 涉及文件：backtest_html.py；原 run_backtest_inception.bat 已不存在（2026-11-30）。\n- 所属项目：投资推送；来源会话ID：194c1fa9-e4a4-4b24-a1b6-32a7114a60a6\n\n## 2026-12-07 复查与待修\n- 2026-12-07 代码复查发现 backtest_html.py 当前区间默认仍是「全量」：`DEFAULT_PERIOD = 'all'`、`all` option 带 `selected`、`default_filter_start = all_dates[0]`（全区间起点），与上述「默认当年」约定不一致；用户再次要求区间默认改为「当年」。\n- 关键代码位置：`applyPeriod` 的 ytd 分支用 `end.slice(0,4) + '-01-01'` 取当年 1/1、结束日取最后有数据的交易日；重置按钮与初始化都调用 `applyPeriod(DEFAULT_PERIOD, ...)`，改 `DEFAULT_PERIOD` 即可同时修正默认与重置。\n- `tests/test_backtest_html.py` 当前无默认区间相关断言，需补一条防回归。\n- 本次仅做代码定位与计划，未改动生产代码。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

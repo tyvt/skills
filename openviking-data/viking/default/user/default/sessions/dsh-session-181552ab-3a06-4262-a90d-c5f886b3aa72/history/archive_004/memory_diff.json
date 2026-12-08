@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-181552ab-3a06-4262-a90d-c5f886b3aa72/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T03:42:03.164341+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/zhi2_flood_mocked_e2e.md",
+                "memory_type": "entities",
+                "after": "# Suzhou Flood-Control C-End API-Mocked E2E\nAPI-mocked Playwright E2E tests for the Suzhou flood-control C-end H5 run without a real backend or login state.\n\n## Test Setup\n- `tests/e2e/monthly-report-3098.spec.ts` is the ZenTao 3098 物业管理信息月报移动端 e2e test; it mocks all APIs with `page.route` and needs no real backend or login because App.vue `onLaunch` returns directly when there is no token.\n- The site is served by local nginx on port 8150 from the built dist; no dev server is started.\n- Coverage includes entry jump, list→detail, fill/save draft, next item, submit success, and failure prompts (required-field validation plus API failure).\n\n## Mocked APIs And Fixtures\n- Mocked endpoints are `**/property/monthlyReport/page`, `/detail`, `/save`, and `/submit`, each returning `{code: 200}`.\n- LIST_ROW fixture: id `2116560838901526530`, reportName `物业管理信息月报`, reportYear `2026`, reportMonth `2026-11`, regionName `姑苏区`, submitted `0`.\n- Detail fixture has section SEC1 `物业基本情况` with leaf K1 `在管项目数` (base 100) and, unless disabled, SEC2 `人员情况` with leaf K2 `从业人员` (base 50); filled month value is `5` and history value is `base + 5`.\n\n## Token Injection Context\n- `src/utils/request.ts` persists the token under key `flood-token-v1` through `getToken`/`setToken`/`clearToken` backed by `authStorage`, and sends it as `Authorization: Bearer <token>` with a `zhi-project-id` header.\n- URL token parameters are supported: `peekUrlToken` reads `?token=xxx` or `#/...?token=xxx` after trim, tolerates failed `decodeURIComponent`, takes the first repeated token, and returns null when missing or empty; `stripUrlToken` removes it.\n- The e2e scan listed `remote.spec.ts` and `visual.spec.ts` plus `bug6956-dual-session.spec.ts`, `ios-input-zoom.spec.ts`, `monthly-report-3098.spec.ts`, `portal-richtext.spec.ts`, and `shuzhi-permission.spec.ts`."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/技术模式/zhi2_browser_route_mock_intercept.md",
+                "memory_type": "entities",
+                "before": "# 苏住房防汛C端请求被浏览器路由拦截（无真实后端请求）\n苏住房防汛C端H5（zhi2-mobile-query-h5-c-unlimited）在 2026-11-14 的调试会话中，所有接口请求均被浏览器路由层拦截，未发出任何真实后端请求。\n\n## 当前现象\n- 临时登录流程已启动，页面正在等待首页数据出现\n- 图形验证码、登录、首页、图片四类请求全部被浏览器路由拦截\n- 当前没有真实后端请求，也无对应的网络响应\n- 2026-11-14 复查：共 11 个请求全部由浏览器 fixture 拦截，页面无运行时错误\n\n## 影响\n- 无法据此验证接口存活、网关连通性或登录鉴权是否正常\n- 登录流程卡在等待首页数据阶段，无法推进到真实数据展示\n\n## 本次假登录阻塞点与修复（2026-11-14）\n- 阻塞点一：协议区点击中心落在协议链接上，改为点击复选框图标绕过\n- 阻塞点二：验证码拦截响应形状不被应用接受，改为应用实际接受的 `code: 200`\n- 两处修复后重跑纯本地假登录与首页截图\n\n## 后续排查方向\n- 确认是否处于 mock/路由拦截模式，关闭拦截后再走真实网关复测\n- 复测需结合真实网关地址与真实登录态（图形验证码 + SMS 三重校验）",
+                "after": "# Suzhou Flood-Control C-End Browser Route Mock Interception\nIn 2026-11-14 and 2026-12-07 debugging sessions, Suzhou Flood-Control C-End H5 (zhi2-mobile-query-h5-c-unlimited) had its API requests intercepted by browser routes, so no real backend requests were sent; login can be bypassed with mocked APIs like the e2e tests.\n\n## Observed Behavior\n- A temporary login flow was started and the page waited for home data to appear.\n- Captcha, login, home, and image requests were all intercepted by browser routes.\n- No real backend requests or responses were present; a 2026-11-14 recheck found all 11 requests intercepted by browser fixtures with no runtime errors.\n- On 2026-12-07, the agent-browser network route mock capability was explored: `route <url> --body <json>` responds with a custom body and `--allow-origin <origin>` lets a page read the mocked body cross-origin.\n- On 2026-12-07, `setup-browser.sh` was created to set up routes and navigate; the browser launched at http://localhost:8150/#/ with login and routes marked done, and navigation to `#/pages/monthly-report/stats` was attempted but the command timed out after 120000ms and moved to background job bash-5349bfa3e9d64571.\n\n## Impact\n- Intercepted requests cannot verify API liveness, gateway connectivity, or login/authentication.\n- The login flow stalled at waiting for home data and could not advance to real data display.\n\n## Mock Login Blockers And Fixes (2026-11-14)\n- Blocker 1: the agreement-area click center landed on the agreement link; fixed by clicking the checkbox icon instead.\n- Blocker 2: the captcha interception response shape was not accepted by the app; fixed by using the app-accepted `code: 200`.\n- After both fixes, local fake login and home screenshot were rerun.\n\n## Tooling And Follow-Up\n- agent-browser network also supports `requests` filtering (`--filter`, `--type`, `--method`, `--status`), `request <requestId>` detail view, and `har start|stop` recording/export.\n- Confirm whether mock/route-interception mode is active; disable interception and retest through the real gateway.\n- Retesting needs the real gateway address and a real login state (captcha + SMS three-factor verification)."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

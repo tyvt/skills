@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-08c8ca84-d1a6-4bdd-a7af-d643c1dd65dd/history/archive_006",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T05:59:41.211810+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/园区c端概算公示404.md",
+                "memory_type": "entities",
+                "after": "# 园区C端概算公示 listProjectApply 接口链路与 404 根因\n园区V2H5（suzhou-yuanqu-benefit）C端概算公示深链所用 listProjectApply 接口的调用链、autonomy 配置与本地返回 404 的根因。\n\n## 调用链路\n- 前端 `园区V2H5` 调用 `GET /v2.0/autonomy/publicity/owner/listProjectApply`（源码注释写 `/autonomy/publicity/owner/listProjectApply`），入参 `projectId`。\n- autonomy 服务 `PublicityOwnerController`：类映射 `/v2.0/autonomy/publicity/owner`，方法 `@GetMapping(\"/listProjectApply\")`。\n- `PublicityOwnerServiceImpl.listProjectApply` 通过 Feign `remoteMaintenanceOwnerService.listProjectApplyByProjectId(projectId)` 调 maintenance。\n- maintenance 服务 `MiniAppController`：类映射 `/v2.0/maintenance/miniapp/`，端点 `@GetMapping(\"/owner/listProjectApplyByProjectId\")`，复用 `maintenanceApplyService.listProjectApply(projectId, null)` 做分类/公示结束/表决通过过滤。\n\n## 端点行为\n- `listProjectApplyByProjectId` 无需 `@RequiresPermissions`、走业主登录态；projectId 为空、项目不存在、或当前用户可见小区 complexCode 不含项目所属小区时返回空列表且不抛异常；返回 `OwnerProjectApplyVo`（maintenanceApplyNo、maintenanceName、sortName、facilityName 等）。\n\n## 配置与 Nacos\n- 后端仓库 `D:\\repository\\estate-manage`；autonomy `bootstrap.yml`：端口 9606、应用名 zhi2-autonomy、active dev、Nacos `nacos.dev.zhi.com`、namespace `suzhou-yuanqu-benefit`（账号 nacos，密码存凭据库）。\n- Nacos 上 `zhi2-autonomy` 健康实例为 `172.10.12.20:9606`，common-gateway 为 `172.10.12.20:8080`；本机 IP 为 192.168.1.129 和 172.27.48.1，`172.10.12.20` 非本机。\n\n## 本地 404 根因\n- 本机未运行 Java 服务（jps 仅 Jps 自身），只有 node 进程；8090 为前端页面，8848 无本地 Nacos。\n- 前端路径本身正确，404 因本机未启动 autonomy 服务、请求走远程 `172.10.12.20:9606`（实测 autonomy:503）。\n- 相关提交：58b8e44（bug 6925 概算公示未做仍点入显示网络异常）、c3c8330（bug 6927 概算公示详情公示说明未显示）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

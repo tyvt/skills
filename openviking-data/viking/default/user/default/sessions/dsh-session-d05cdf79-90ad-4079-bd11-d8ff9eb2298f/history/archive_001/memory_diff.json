@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d05cdf79-90ad-4079-bd11-d8ff9eb2298f/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T07:06:23.648387+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/tech_doc/fund_chart_tooltip.md",
+                "memory_type": "entities",
+                "after": "# 图表 hover 历史当日指标交接链\n记录 fund 仓库 2026-12-08 hop4 接手的回测图表 hover 历史交易日显示「该日建议指标」交接、已批计划与待实施待办。\n\n## 链路与口径\n- chain_id=fund-chart-tooltip-daily-metrics；hop=4/maxHops=10；第4节未完成项非空且 hop<10，继续接续、不终止不排程。\n- 交接文档 `D:/plan/fund/HANDOFF-CHAIN-fund-chart-tooltip-daily-metrics-hop4-20261208-1502.md`（69行）；会话 2026-12-08 07:03，cwd=`D:\\repository\\fund`。\n- 触发：等效成本 166k（>150k，含 cache 重读）触发 session-handoff；处于「计划已批+人工确认」步骤边界，代码零改动，无半成品风险。\n- 验收口径（locked，不可再改/禁止重复问答）：hover 历史交易日 D 显示 D 日建议指标（每指标一行、截至 D 滚动窗口重算）+ D 日双创倍数（仅 399006/000688）+ D 日涨跌幅，随 hover 日期变化；各指数指标不同，红利与美股无倍数行。\n- hop1「今天实时卡片」口径已作废；禁止用 getCurrentCard()（无日期参数、显示今天值）当历史日指标。\n\n## 已批计划\n- 唯一权威计划 `D:/plan/fund/20261208-1455-chart-tooltip-historical-daily-metrics.md`：status=approved、human_confirmed=true、version=2、approved_sha256=`de53b2459df94e386589b1680040b06994ba110105200436bd31f231c9148bc4`。\n- plan_review 两轮：第1轮 reject（缺调用链传参），补「render 内部用 daily_tables + __ADVICE_INLINE__ 计算、调用方签名不改」后第2轮 pass 84/100（P0=0）；ask_user_question 用户选「确认实施」。\n- 新会话直接实施，禁止重写计划/重跑 plan_review/就口径二次 ask（ask-guard 拦）；dsh-plan-gate 应放行。\n\n## 待办与验证\n- 实施：backtest_html.py 新增 `build_advice_by_date(daily_tables, inline_by_code)` 预生成 `ADVICE_BY_DATE[code][date]`（截至 D 滚动重算 high/low/阈值/涨跌幅/倍数，仅双创倍数）；render 内部调用并注入 JS 全局（日期串为键、`json.dumps(ensure_ascii=False)` 且转义 `</`）；`buildAdviceTipLines(code,date)` 改查表；chart_canvas.js hover 透传 `labels[idx2]`、tipLines 改 `function(date){...}`。\n- 测试：tests/test_backtest_html.py 去 hop1 getCurrentCard 断言，改测 build_advice_by_date（首日/lookback不足/双创与非双创/日期键格式）；pytest 全过 + node --check（chart_canvas.js、advice_engine.js）。\n- 重生成 `python backtest.py -m trade`；agent-browser 多历史日期 hover 截图（viewport 非 --full，落 $env:TEMP 带时间戳、内嵌正斜杠绝对路径）→ read_image 自检 → present → 用户确认。\n- 收尾：先出图+用户确认→再提交推送（有禅道链接则确认即提交+回写附图；用户明示暂不提交则跳过）；清理 TEMP 证据图与过程产物；再触顶按 hop=5 交接。\n\n## 文件锚点与坑\n- backtest_html.py：_table_to_series(L304-347)、build_chart_payload(L350-360)、render_backtest_html(L396)、buildAdviceTipLines(L982-999)、setOption.tipLines(L1026)、changeMultiplierFromPct(L1035)、BUY_AMOUNT_*(L1031-1034)、save_backtest_html(L1232-1266)。\n- 调用链（签名不改）：backtest_trade_signals.py:1387 save_result(daily_tables=...) → save_result(L1294-1313) → save_backtest_html(L1232) → render_backtest_html(L396)。\n- chart_canvas.js：tipLines 存 L39、hover 块 L293-295；advice_engine.js recomputeCondition(L48) 依赖 export_advice_sqlite.py::_recompute_meta(L108-140) 固定基准日，前端无法按历史价重算，必须 Python 预生成 ADVICE_BY_DATE。\n- 坑：禁全仓 grep/整读大文件（产物 trade_inception_present.html 1.1MB）；倍数按 JS changeMultiplierFromPct 抽 Python 公共函数防冻结；PEG/分位无 recompute 项原样回显 detail；不调用 AdviceEngine 之外数据源（DAILY_ADVICE_BY_CODE 未定义是事实）；无 task-watchdog.ps1，长任务用 ops_bash run_in_background + job_output；旧证据图与旧计划 sha 均作废。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/preferences/github.com-tyvt-fund/worktree_snapshot_workflow.md",
+                "memory_type": "preferences",
+                "after": "- Uses the `worktree-snapshot` skill instead of hand-building `git status`, `git worktree list`, `@{u}`, `head`, or `tail` commands.\n- Resolves relative paths mentioned by `worktree-snapshot` against base directory `C:\\Users\\Administrator\\.`, including `dsh\\skills\\worktree-snapshot`.\n- Loads referenced resources only as needed.\n- Runs `pwsh -File D:\\repository\\skills\\worktree-snapshot\\scripts\\snapshot.ps1 -Repo <parent repo or submodule root>` once for the start-of-round snapshot.\n- Reads each line as `<worktree> | <branch or DETACHED> | dirty=<n> | <HEAD short hash>`.\n- Treats the line with a branch name as that branch's checkout location.\n- When the main checkout is `DETACHED`, makes changes in the branch's worktree, not the main checkout.\n- After the snapshot, checks only paths just changed and does not rerun full `git status`."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# 默认用户\n- 当前用户是 DSH Web 中的默认身份，标识为 `deepseek-harness-default-workspace` (as of 2026-11-11)\n- 当前用户是程序员 (as of 2026-11-25)\n- 当前用户的出生日期是 3 月 15 日 (as of 2026-11-02)",
+                "after": "# Default User\n- The current user is the default identity in DSH Web, identified as `deepseek-harness-default-workspace` (as of 2026-11-11)\n- The current user is a programmer (as of 2026-11-25)\n- The current user's birth date is March 15 (as of 2026-11-02)"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

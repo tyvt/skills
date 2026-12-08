@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0eeae4de-8b41-4812-baed-ce7318dcd3ed/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T03:28:59.748904+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/07/回测HTML改造计划审核打回.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-07，投资推送项目计划 fund/session-c34f6d7d19f8.md 第 1 轮送审被审核模型 workbuddy/hy4flash-free 判为 REJECT（58/100，sha256=e87db892fc7f4fac3ca7154a520912049683171177d8e5790080e80684716273，version=1）。P0 阻断项 1 个：步骤 6 直接删除 output/backtest/advice_history.sqlite 及 vendor 副本，无备份、无确认可再生、无回滚或 git 纳管说明，属不可逆删库。P1 两项：_build_payload 数据源链路未说明（是否依赖旧导出产物或旧 SQLite），window.__ADVICE_INLINE__ 与 advice_engine.js 初始化时序需在 e2e 覆盖。审核建议仅修 P0 即可通过，修完重新送审。\n# 2026-12-07 (Monday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: {\"plan_key\":\"fund/session-c34f6d7d19f8.md\",\"approved_sha256\":\"e87db892fc7f4fac3ca7154a520912049683171177d8e5790080e80684716273\",\"approved_version\":1,\"verdict\":\"reject\"}\n## 计划审核结果：❌ REJECT（打回修改）\n- 评分：58/100\n- 审核模型：workbuddy/hy4flash-free\n\n- P0 阻断项：1 个\n\n### 问题（issues）\n1. [P0] 步骤6直接删除 output/backtest/advice_history.sqlite（及vendor副本），无备份、无确认可再生、无回滚/git纳管说明，属删库/历史数据不可逆操作。\n2. [P1] 步骤1/5未说明 _build_payload 的数据源：若它依赖 export_advice_sqlite.py 产物或旧SQLite，删除导出调用/库后HTML会拿到空或旧基准。（灰区，待人确认）\n3. [P1] 步骤2-4未声明 window.__ADVICE_INLINE__ 与 advice_engine.js 初始化顺序；若JS先执行loadDb，读不到内联数据。需在前门e2e中覆盖初始化时序。（灰区，待人确认）\n\n### 修改建议（suggestions）\n1. 将步骤6改为先备份sqlite到TEMP，确认可再生且无引用后再删除。\n2. 补充 _build_payload 数据源链路，明确每日重生成不依赖旧导出产物。\n3. 在e2e前确认内联script先于JS初始化，并断言state来自内联对象。\n\n> 审核未通过：仅需修 P0 项即可通过，P1/P2 可在实施中处理。修完重新送审。\n\n[Tokens] Prompt: 1573, Completion: 4610"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/07/回测HTML改造计划审核通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-07，修正后的计划 fund/session-c34f6d7d19f8.md 第 2 轮送审通过（PASS，90/100，approved_sha256=359ccad88f66b82df5b94ef764fa645a12844a77a65f73d0e7f889d2d68f3942，approved_version=2），P0 清零。修正内容为步骤 6 改为先备份 sqlite 到 TEMP、确认可再生且无引用后才删否则保留，并补 _build_payload 数据源链路与 e2e 初始化时序断言。剩余 P1（无 sections 降级路径、非交易时段实时价需 mock、清理条件表述）为非阻断项，留待实施处理。\n# 2026-12-07 (Monday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: {\"plan_key\":\"fund/session-c34f6d7d19f8.md\",\"approved_sha256\":\"359ccad88f66b82df5b94ef764fa645a12844a77a65f73d0e7f889d2d68f3942\",\"approved_version\":2,\"verdict\":\"pass\"}\n## 计划审核结果：✅ PASS（审核通过）\n- 评分：90/100\n- 审核模型：workbuddy/hy4flash-free\n\n- P0 阻断项：0 个\n\n### 问题（issues）\n1. [P1] 无 sections 或内联对象缺失时的降级路径未说明；若异常生成 HTML，loadDb 可能直接报错。\n2. [P1] 实时价验证依赖盘中行情，非交易时段可能无涨跌数据，e2e 门槛需 mock 或明确跳过条件。\n3. [P2] 清理条件中“每日任务再生 sqlite”与新方案不再生成旧库不一致，可能导致清理判断含糊。\n\n### 修改建议（suggestions）\n1. 补充无 sections 时禁止生成或输出空对象，并让前端给出明确错误提示。\n2. 为实时价 e2e 增加 mock 行情；非交易时段用固定 fixture 验证渲染。\n3. 把清理条件改为确认无引用且不依赖旧库后删除，否则保留并记录。\n\n> 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。\n\n[Tokens] Prompt: 1810, Completion: 3103"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/07/用户确认实施回测HTML改造.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-07，在计划 fund/session-c34f6d7d19f8.md 审核通过后，用户通过 plan_confirm 选择「确认实施」授权开始改代码。随后回填 approved 字段，并在 D:\\repository\\fund 完成开工前基线检查，PY_EXIT=0、NODE_EXIT=0，预存在错误为零，本次改动可与既有错误区分。\n# 2026-12-07 (Monday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: {\"answers\":[{\"id\":\"plan_confirm\",\"selected\":[\"确认实施\"]}]}\n...\n**user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\fund\"; cwdSource=\"workingDirectory\"]\nPY_EXIT=0\nNODE_EXIT=0\n\n[exit code: 0]"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/technical_pattern/plan_review_gate.md",
+                "memory_type": "entities",
+                "after": "# Pre-Edit Plan Gate and Review Process\nIn the DSH harness environment, any coding or styling change must be listed in a plan with todo_write and pass review and manual confirmation before code is changed.\n\n## Hard Gate Rules\n- Coding or styling changes must be planned with todo_write before being written to disk; otherwise orchestrator-gate/build-gate blocks them.\n- The rule applies to every project and any cwd before the first change is landed.\n- Multi-step changes must mark todos as in_progress/pending and be executed step by step.\n- If only plan documents under D:\\plan are changed and project code is untouched, the build baseline may be established before implementation starts.\n\n## Review And Confirmation Process\n- Plans are submitted through plan_path instead of manually typing the body; the reviewer model is workbuddy/hy4flash-free.\n- The review returns verdict, score, issues/suggestions, and binds approved_sha256 and approved_version.\n- On REJECT, only P0 issues must be fixed for approval; P1/P2 issues may be handled during implementation, and the plan must be resubmitted after fixes.\n- After approval, manual confirmation through plan_confirm with \"Confirm Implementation\" is required before code can be changed.\n- Baseline checks before implementation require PY_EXIT=0, NODE_EXIT=0, and zero pre-existing errors.\n\n## Scope\n- This process was fully exercised on 2026-12-07 in the investment push project plan fund/session-c34f6d7d19f8.md.\n- The involved directories are D:\\plan\\fund for plan documents and D:\\repository\\fund for project code."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

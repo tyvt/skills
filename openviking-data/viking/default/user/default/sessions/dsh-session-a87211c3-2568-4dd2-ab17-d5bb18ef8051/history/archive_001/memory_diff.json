@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a87211c3-2568-4dd2-ab17-d5bb18ef8051/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T02:20:16.613576+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited/memories/events/2026/12/07/skip_list_house.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user decided that the test environment must not call the `/version/1/app/listHouse` house list API. The user then inspected environment checks (`import.meta.env.MODE == 'test'` and `VITE_APP_OUT_LOGIN`) in `src/apiV1/index.js`, which relate to the `listHouse` path used in `src/pages/index/house.vue`.\n# 2026-12-07 (Monday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 测试环境不要调用/version/1/app/listHouse\n...\n**user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ...js:46 |     const isOutLogin = import.meta.env.VITE_APP_OUT_LOGIN === 'true'\nD:\\repository\\无锡锡山业主决策H5\\src\\apiV1\\index.js:82 |         if (import.meta.env.MODE == 'test') {\nD:\\repository\\无锡锡山业主决策H5\\src\\http\\http.ts:66 |             const isOutLogin = import.meta.env.VITE_APP_OUT_LOGIN === 'true';\nD:\\repository\\无锡锡山业主决策H5\\src\\http\\http.ts:224 |           const isOutLogin = import...."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited/memories/entities/property_api/house_list_api.md",
+                "memory_type": "entities",
+                "after": "# House List API\nIn the Wuxi Xishan Owner Decision H5 (无锡锡山业主决策H5) project, `/version/1/app/listHouse` is the house list API, while `/property/complex/listComplexCommunitySubdistrictByToken` returns switchable communities.\n\n## House List Endpoint\n- `/version/1/app/listHouse` is the actual house list endpoint, wrapped by `listHouse` in `src/apiV1/auth.js`; it returns `res.rows`, is paginated through `useLoadMore`, and is rendered by `houseCard`\n- Two paths feed the same `list` in `src/pages/index/house.vue`: out-login/production (`VITE_APP_OUT_LOGIN === 'true'`) uses `listHouse`; non-out-login/dev uses `getMyHouseList` (`/property/ctUserIdentity/listByTokenAndIdentityTypeAndIdentityStatus`)\n- `getList()` maps each `res.rows` item into a card item with `projectName` and a composed `houseCode` from building/unit/room fields\n\n## Community Subdistrict Endpoint\n- `/property/complex/listComplexCommunitySubdistrictByToken` returns the current user's switchable community/subdistrict/street list for the `projectNameList` dropdown; it does not return houses\n- It is wrapped twice in `src/api/property.ts`: `listComplexCommunitySubdistrictByToken` (line 3) and `userCanChange` (line 249), both calling the same URL\n\n## Verification\n- Findings came from reading `src/pages/index/house.vue`, `src/apiV1/auth.js`, and `src/api/property.ts` on 2026-12-07"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

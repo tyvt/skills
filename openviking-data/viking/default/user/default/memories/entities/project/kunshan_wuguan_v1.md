@@ -14,7 +14,7 @@
 - 提交 `a3dd391bc` 已推送到 `main/v1.47.1`，`git ls-remote` 与本地 HEAD 一致。
 
 ## 禅道回写与交接
-- 任务回写要求：状态设为 finished、填写消耗工时、指派给 openedBy（guoqiang）、写三段式 comment（根因+修复+提交号）。
+- Task writeback requirement: set status to `done` (not `finished`), fill consumed work hours, assign to openedBy (`guoqiang`), and write a three-part comment (root cause + fix + commit hash).
 - 2026-12-04 在成本 1.01M 触发 P0 交接，写 9 节交接文档 `D:\plan\昆山G\HANDOFF-CHAIN-task1736-reject-notice-download-hop1-20261204-1700.md`。
 - 下一跳 `session-3be2c99a...` 于 16:57:43 触发（hop1/10），将独立完成禅道回写并回查两表核对。
 - 用户明示豁免浏览器验证，确认后一路做到提交推送 + 回写禅道，不再二次询问；回写禅道为交接时唯一未完成项。
@@ -23,8 +23,8 @@
 {
   "category": "project",
   "name": "kunshan_wuguan_v1",
-  "source_extraction_id": "79e0801506e04c4d98d1d0e824e9096c",
-  "version": 1,
+  "source_extraction_id": "d261c4c8e86440f898e51cf73e0efdf9",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

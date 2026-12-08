@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c2798d11-a753-42a0-a3d7-fc1a867d310c/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T06:28:47.034800+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/07/回测面板默认周期改为当年提议.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-07 用户要求把 D:\\repository\\fund 回测 HTML 面板的默认周期从全量改为当年；当时默认仍是全量（DEFAULT_PERIOD='all'、option value=\"all\" selected），生成器为 backtest_html.py（含 build_advice_by_code），产物为 output/backtest/trade_inception_present.html。该前端交互改动按规则需先出计划审批并用 agent-browser 实机验证、用户确认后才提交；截至本段对话处于计划准备阶段，尚未实施。\n# 2026-12-07 (Monday) ChatLog:\n**assistant [peer=github.com-tyvt-fund]**: 现状已明确：当前 HTML 面板默认是\"全量\"（`DEFAULT_PERIOD='all'`、`option value=\"all\" selected`），用户要求改为\"当年\"。这是前端 UI 改动，我按规则需要先确认生成/验证路径，再出计划。先查 HTML 产物位置和生成入口。\n**user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\\repository\\fund; cwdSource=workingDirectory.]\n[Notice: scanComplete=true; pageComplete=true; scannedFiles=172; skippedFiles=172; skipReasons={\"excluded\":3,\"pattern\":171}; matchedObserved=1; matchedTotal=1.]\nD:\\repository\\fund\\output\\backtest\\trade_inception_present.html\n[Notice: 1 item displayed; complete=true; TruncatedBy: none; nextOffset=1; omitted=0; failed=0.]\n**user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\\repository\\fund; cwdSource=workingDirectory.]\n=== FILE: D:\\repository\\fund\\backtest_html.py (Lines 113-142 of 1198) ===\n[Notice: revision=adc1e5242db790daa40faafba473e1056676519d3f45fa6f3d558bed9eecf35c; bytes=47337.]\n113 |\n114 |\n115 | def build_advice_by_code(sections) -> dict:\n116 |     from realtime_quote import tencent_symbol_for_index\n117 |\n118 |     by_code = {}\n119 |     for s in sections or []:\n120 |         code = str(s.get(\"code\") or \"\").strip()\n121 |         if not code:\n122 |             continue\n123 |         text = str(s.get(\"text\") or \"\")\n124 |         signal = str(s.get(\"signal_short\") or \"\")\n125 |         change_pct, mult, amount = _advice_change_and_amount(s)\n126 |         reason = _REASON_SIGNALS.get(signal, \"按信号与仓位自行决策\")\n127 |         pm = _REALTIME_PRICE_RE.search(text)\n128 |         price_display = pm.group(1) if pm else \"—\"\n129 |         name = str(s.get(\"name\") or \"\")\n130 |         by_code[code] = {\n131 |             \"code\": code,\n132 |             \"name\": name,\n133 |             \"title\": \" \".join(x for x in (code, name) if x),\n134 |             \"signal\": signal,\n135 |             \"signalClass\": _advice_signal_class(signal),\n136 |             \"changePct\": change_pct,\n137 |             \"mult\": mult,\n138 |             \"amount\": amount,\n139 |             \"reason\": reason,\n140 |             \"priceDisplay\": price_display,\n141 |             \"conditions\": _parse_conditions(text),\n142 |             \"tencentSymbol\": tencent_symbol_for_index(code),\n[Notice: 30 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=143; omitted=1056; matched=1198; failed=0.]"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/07/HTML 面板改动计划审核通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-07，github.com-tyvt-fund 的计划 fund/session-c2798d11-a753-42a0-a3d7-fc1a867d310c.md 审核通过（verdict pass，approved_version 1，approved_sha256 ba90b1a9db623f57e5cd6015bb45d4b2a181eb748084817c30dae14db00005e5），评分 88/100，审核模型 auto/hy4flash-free，P0 阻断项 0 个；仍有 3 条 P1 灰区问题（空数据边界兜底不一致、单测断言偏弱、重新生成 HTML 的前置命令与路径缺证据）需人工确认后才能置 status 为 approved、human_confirmed 为 true。\n# 2026-12-07 (Monday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: {\"plan_key\":\"fund/session-c2798d11-a753-42a0-a3d7-fc1a867d310c.md\",\"approved_sha256\":\"ba90b1a9db623f57e5cd6015bb45d4b2a181eb748084817c30dae14db00005e5\",\"approved_version\":1,\"verdict\":\"pass\"}\n## 计划审核结果：✅ PASS（审核通过）\n- 评分：88/100\n- 审核模型：auto/hy4flash-free\n\n- P0 阻断项：0 个\n\n### 问题（issues）\n1. [P1] 步骤1为起始日写了无数据兜底，但结束日仍用 all_dates[-1]；若 all_dates 为空会越界，空数据边界处理不一致（灰区，待人确认）。\n2. [P1] 单测断言未明确校验 all option 已去掉 selected，也未校验结束日仍为最后数据日；验证偏弱但不阻断。\n3. [P1] 重新生成 HTML 依赖 `python backtest.py -m trade` 及产物路径，计划未给该命令/路径已存在的前置证据（灰区，待人确认）。\n\n### 修改建议（suggestions）\n1. 为 all_dates 为空时同时定义 end 兜底，如 end=today 或跳过渲染并给明确提示。\n2. 在单测中补充 all 未 selected 与默认结束日断言，避免多 selected 回归。\n3. 执行前确认 `backtest.py -m trade` 参数和产物路径；否则直接列最小 payload 生成命令。\n\n> 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。\n\n[Tokens] Prompt: 1395, Completion: 3893"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/preferences/github.com-tyvt-fund/代码改动计划审阅流程.md",
+                "memory_type": "preferences",
+                "after": "- 代码改动前先用 plan.json 契约产出计划，并送旗舰「计划审阅官」审阅；审阅通过后才执行，HTML 面板交互改动按规则必须先出计划送审。\n- plan.json 必须包含 task、root_cause、steps、write_scopes、acceptance、open_contracts；root_cause 必须是可被某条命令或日志证伪的一句话，不接受「可能是」。\n- steps[].type 只能是 explore / decide / edit / commit；explore/edit/commit 必须给可执行 verify_with 命令；decide 必须给 resolve_by，指向已完成的 explore step id 或明确事实来源。\n- write_scopes 必须与 steps 里实际改动的文件完全一致，越界（R4）视为夹带、计划不得声称 PASS；审阅通过后 approved_scope 回填 write_scopes 与 max_files 作为执行硬边界。\n- acceptance[].expected 必填；存在既有基线错误时必须写「错误集与基线一致（新增错误数 = 0）」并在 check 里给出基线与改后两次采集命令做差集判定，不能用「typecheck 通过」。\n- commit.verify_with 必须用 git diff --name-only <base>..HEAD（或 git show --stat）与 write_scopes 做集合比对；git status --short 不足以判定只改了 scope 内文件。\n- open_contracts 的探测与回填由执行模型负责（filled_by 恒为 executor），status 初始 unverified；旗舰在汇报审阅时复核，全仓零引用保持 unverified 并按 R2 改为「先探测再使用」（REJECT 为改后重提，非终止）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

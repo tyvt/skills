@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-39720df5-ad79-4788-af53-c8f90de2183d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-07T12:48:19.442991+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/preferences/github.com-tyvt-fund/红利指标调参原则.md",
+                "memory_type": "preferences",
+                "after": "- 红利系防守底仓调参基调是「红利系不调参，加码边际小是特性」；验证指标有效性以找冗余、防误杀、看下行保护为核心，不追求高收益。\n- 红利指标消融遵循「一次只动一个条件」，通过 env 覆盖关闭或放宽单一条件，并对比买入次数、XIRR、折价率、最大回撤、触发-非触发后续收益差。\n- 判定条件冗余的标准是移除后买入次数增加而最大回撤未显著变差（放宽 2pp 以内）；若最大回撤超过 20% 或触发差从约 +9% 降到 +2%，则视为防守核心必须保留。\n- 若所有条件移除后买入次数仍很少（少于 100 次），认为红利指数确实太贵、系统不买是正确防守；防守底线只看最大回撤和触发-非触发后续差，不放宽底线。\n- 红利资产仍需避免明显高位接盘；高估停投和下行保护是防守核心，但 PE 分位不应单独作为死板闸门，需结合股息-国债利差判断。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/trading_strategy/cyb_signal_config.md",
+                "memory_type": "entities",
+                "after": "# CYB Signal Config\nConfiguration for the ChiNext Index signal thresholds in the fund repository.\n\n## Description\n- Expected growth is 0.3906; historical growth fallback is 0.1663.\n- Automatic historical growth is enabled with a 5-year window, 756 minimum days, and a 0.1663 floor; it prefers panel rolling 5-year earnings CAGR from close/PE, and the floor can be lowered to 0.10 if stricter low-growth behavior is desired.\n- ROE average is 0.1229; the historical PEG buy maximum is 2.2.\n- The 2016-2025 ChiNext Index had a low Sharpe ratio of 0.41 and large drawdown, so buy rules were tightened.\n\n## Buy Thresholds\n- The market PE percentile gate uses the 000906 CSI All Share Index with upper limit 60.0; values <=0 disable the gate.\n- Percentile settings use a 2520-day window, 1260-day dividend percentile window, and 120-day minimum.\n- Buy price rules use 0.06 max above low, 30-day low lookback, 252-day high lookback, 0.45 mid-range position, 0.06 mid-range max above low, and imported near-year-low range.\n- Trend rules use imported MA days and slope lookback, minimum MA slope -0.015, and maximum downtrend range 0.08.\n\n## Sell Thresholds\n- CYB_SELL_ENABLED defaults to True; the single coarse trailing take-profit plan A uses hardcoded 0.15/0.50/90 in cyb_signal.py:87, and the entire sell path must not be disabled.\n- Extreme sell is disabled by default for 399006; restoring old behavior requires CYB_SELL_EXTREME_ENABLED=1.\n- Extreme sell parameters are PE split percentile 85.0, PE clear percentile 95.0, minimum gain 0.50, trailing drawdown 0.15, and cost lookback 252 days.\n- CYB_SELL_STAGES has two stages: 0.50 gain and 1.00 gain, each selling one third of initial holdings.\n- 000688 follows the cn_broad branch and is not affected by CYB_SELL_EXTREME_ENABLED; in 8 endpoint sensitivity backtests, not selling was better in 6/8 cases (75%)."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_module/sell_trailing_module.md",
+                "memory_type": "entities",
+                "after": "# Sell Trailing Module\nShared module in the fund repository for cost-basis-tracked trailing take-profit sell signals.\n\n## Purpose\n- The sell_trailing.py module implements trailing take-profit sell points shared by backtesting and live trading.\n- simulate_trades_trailing simulates daily buys and uses trailing take-profit first, with optional valuation sell points.\n- It imports _cooldown_buy_fn, _filter_panel, and _resolve_buy_amount from backtest_trade_signals, and applies _cooldown_buy_fn when index_code and buy_fn are provided.\n\n## Helpers\n- row_field reads fields from both DataFrame.iterrows Series and itertuples namedtuple rows.\n- attach_buy_signal_column computes a reusable buy-signal column named _is_buy_signal using itertuples for speed.\n- compute_recent_signal_buy_avg_from_column averages closes on buy-signal days in the recent lookback window, default 252 days.\n- compute_peak_since_last_buy_from_column finds the highest close since the latest buy signal; last_buy_date_from_column and last_buy_signal_price_from_column return the latest buy details.\n- _normalize_sell_result converts None, bool, and dict outputs into (is_sell, fraction) pairs, with bool True mapping to 1.0 and None mapping to (False, 0.0).\n\n## Rebuy Rules\n- rebuy_allowed_after_take_profit defaults to max_gain_pct 0.30 and first_stage_gain_pct 0.50.\n- After staged take-profit or a peak gain reaching 0.50, rebuy is allowed only when current gain is <= max_gain_pct.\n- When cost basis is missing or nonpositive, when gate_enabled is False, or when no take-profit condition has activated, rebuy is not blocked.\n- After clearing a position, callers must clear stages to restore buying."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

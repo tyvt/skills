@@ -1,0 +1,56 @@
+# 禅道 1497 公示推送实施交接链
+禅道 1497「公示推送实施」推进到 hop9：范围已变更为前后端一起做（B 改后端给公告加已读未读），后端落点与已读表方案已由用户拍板，①概算降级已实施且 build 通过，须按新范围重订计划并重审重签后才能继续改代码。
+
+## 目标与范围决策
+- chain_id=zt1497公示推送实施；不设跳数上限（AGENTS.md P0 覆盖 skill 默认 maxHops=10）；完成判定＝未完成项清空且目标达成。
+- 原始目标：story 1497（http://zentao-biz.zhi.com/index.php?m=story&f=view&storyID=1497），后端 D:\repository\estate-manage 用 v2.6.2-yuanqu-wg 拉最新、分析剩余待办与后端支持、按建议前后端都做；验收＝禅道备注 106206 未实现清单＋用户 ask；前端落 dev-v2。后端 1497 原已全实现、用户前序确认不改不提交（f4c460ed 维修资金推送、91222031 概算、71324cee 筛选、24162909 筹备组/候选人/备案/公共收益推送）；勿切回不含 1497 主线。
+- 用户 ask 历史：hop1/2 三次确认（含 P1 灰区）、就地切分支、13 个脏子模块指针可丢弃、只做前端对齐后端 msgUrl 契约；hop3 两次明确「切到 dev-v2 实施」「先补潜在缺口再收尾」。
+- hop4/5 范围锁定：②③降级 + B 公告已读未读 + 概算 msgUrl 跳空修复，范围封闭禁止再问（ask-guard 拦）；②③降级口径只在确认轮说明，不是重问范围。
+- 2026-12-08 范围变更（覆盖旧口径，最新）：用户在 B 处理选项框自定义回答＝「改后端，给公告加已读未读功能」。B 由降级改为前后端一起做——后端给公示公告加已读未读字段与接口，前端公告列表落红点/筛选/批量已读。此推翻旧「后端不改不提交」约束，旧计划与 approved_sha256 全部失效，须重订计划重审重签。禁止再问是否做 B。
+- 禅道锚点：story 1497 / zt_action 106206（1816 字）、99676（新禅道）；spec 列 11 类业务跳转、筛选已实现但前端隐藏；106206 未实现清单＝推送链路（后端已实现）、⑥业委会选举结果/⑧加梯申请/⑩表决结果公示→统计页、②③预算/决算、B 公告已读未读。
+
+## 技术核实结论
+- 后端基线从 develop/v2.6.2（HEAD=4cec1fe，13 子模块脏）切到 develop/v2.6.2-yuanqu-wg（父仓 550b71c）、zhi2-autonomy detached 40e9e956（干净）；前端仓 glob java 0 命中（后端在兄弟仓 D:\repository\estate-manage）。
+- 表决/选举公示后端契约：DecisionServiceImpl.java:1323-1381、DecisionManageServiceImpl.java:1074-1132（hop4 现场 :1329,1344-1348 / :1080,1095-1099）下发 /pages_owner/../ResultStatistics?id= 的 msgUrl；4 类 ResultStatistics 页存在且 src/pages.json:439,451,481,499,554 注册（root=pages_owner :129），⑥⑧⑩ 已实现。
+- 维修资金公示：PublicityMaintenanceCallBackServiceImpl.java:70-79,88-92（:78）仅概算(15)挂单申请、有唯一 applyNo → 深链 /pages_sinking_fund/detail?applyId=<applyNo>&stage=G；预算(1)/决算(3)挂维修项目、多申请、无唯一编号 → 不深链、退化通用公告详情；getMaintenanceStage 仅概算返回 "G"，其余 null；DecisionVo.java:395-399 预算/决算 relBusinessCode 逗号拼接多个 applyNo，无法唯一映射单申请。
+- ②③「先选维修申请再跳转统计页」后端+前端均无支撑（hop6 核实）：APP 端仅 APPDecisionController/AppRegulationController，无「按项目查维修申请列表」/「预算决算统计页」接口；RemoteDecisionService.java:91 getMaintenanceStatistics 仅大屏按状态统计(total/items)；前端 grep pages_sinking_fund src/pages.json 0 命中、find src -type d -name sinking_fund 0 命中。②③降级＝预算/决算/概算均走通用详情，不改后端、不新增前端统计页/申请选择页，须在用户确认轮说明。
+- B 后端契约缺口（hop7 核实，结论＝需改后端）：appMsg=/property/msg/page 返回 SysMsgVo（common-framework-api/.../SysMsgVo.java:27-198 字段 msgId/msgTitle/msgType/displayLocation/publishUnit/publishTime/totalRead/totalReceive，无 readFlag、无 msgRangeId）；MsgServiceImpl.java:81-101 page() 委托 RemoteNoticeService.list/listLastest；RemoteNoticeService.java:31-60 Feign /api/msg/list、/api/msg/listLastest；updateReadFlag=common-framework-server/.../MsgRangeServiceImpl.java:138-145 操作 MsgRange 域 msgRangeIds（消息中心实体），与公告 msgId 非同一实体 → 前端单纯复用范式无法闭环。updateReadFlag 不能直接对公告 msgId 用，须后端新增公告专用能力。
+- 消息中心已读模式（勿重做）：message/index.vue:193-217 clickItem 按 msgUrl 通用跳转（含 /pages/→/pages_common/ 修正）、无 msgUrl 降级 detail?id=rangeId；:28 dot + :239 readAll + :45-51 msgChannel 已读未读与系统推送/系统消息；:20-35,120-180,193-217,235-270 完整 readFlag/筛选/readAll 范式可复用。
+- B 公告列表缺口：announcement/ 全目录 grep read|Read|未读|已读|isRead|dot 0 命中；announcement/index.vue:1-118 无 readFlag/readAll，appMsg 字段仅 msgId/displayLocation/publishTime/msgTitle/publishUnit（:76-84 映射）；接口 appMsg→src/api/property.js:261 /property/msg/page、updateReadFlag→src/api/msg.js:14 /msg/msgRange/updateReadFlag、getMsgNum→msg.js:9。公告核心已实现勿重做：announcement/index.vue:1-70 appMsg + ZsSearch + FilterPopup(typeName/startDate/endDate) + NoticeList 跳 detail?msgId；announcement/detail.vue:44-127 getByMsgId + getDetail + rich-text + 业委会报名按钮(msgType=='4')（:81,85,90,137 锚点）。
+- 概算跳空：src/pages.json 无 pages_sinking_fund 根包（仅 pages_owner root :129、pages_maint_fund root :1148，pages_maint_fund 注册 :1148,1163,1169,1175）；实际页 src/pages_maint_fund/maintenance/detail.vue:48-57 onLoad 仅接 options.id、调 getMiniappAccountDetailInfo(id)，与 applyNo 语义不同不可直接映射；修法＝识别 /pages_sinking_fund/detail 后降级通用详情，pathname 精确匹配忽略 query。
+- pages.json 用 subpackage root+path 分开注册，全路径 grep 0 命中；后端 /pages_owner/... 深链有效，唯一确认跳空是 /pages_sinking_fund/detail；pages_benefit/budget/index 是收益预算(年度预算)非维修资金预算统计，勿误认作②③目标页。
+
+## 当前状态与待办（hop9）
+- ①概算降级已实施且 build 通过（未提交、未实机验证）：message/index.vue:193-217 clickItem 在 msgUrl 规整前加 pathname 分支 `url.split('?')[0].replace(/^\//,'') === 'pages_sinking_fund/detail'` → `goto('detail?id='+data.rangeId)` + getMessageDetail + return；diff 9 insertions/1 deletion；npm run build 通过（DONE Build complete，.task-state/build-verify.log）。实机验证待全部改动完成后统一走验证门。
+- 构建环境问题已修复（非提交）：vite.config.ts:6 依赖 vite-plugin-html@3.2.0（package.json:51 已声明）本地未安装致 build 失败；npm install vite-plugin-html@3.2.0 --no-save 后 build 通过，未改 package.json/package-lock.json。若新会话 node_modules 丢失重现 `Cannot find module 'vite-plugin-html'`，同样 --no-save 装回，勿改 package.json。
+- 最高优先＝重订计划：按「B 改后端 + ①概算降级 + ②③降级」新建计划（勿复用旧 approved 文件，或修订后重审重签，approved_sha256 失效），「现状与证据」须写入 B 后端契约缺口与后端改动落点 → orchestrate op:plan_review(plan_path=.., workdir=前端仓) 至 verdict=pass → ask_user_question 用户确认 → 回填 approved_sha256/status:approved/human_confirmed=true，方可继续改代码。旧计划 D:\plan\家园区一网通办\session-zt1497-hop3-20261208-0838.md 与 approved_sha256=820be616bc5ca0dd1d732e221350cd81d0e576eea649a8253c864afa4edb8f1d 因范围变更失效；模板 D:\plan\TEMPLATE.md。
+- B 后端方案已由用户拍板（hop8 clarify-first / ask_user_question，禁止再问后端分支与方案）：后端落点＝在 zhi2-property 基于 origin/develop/v2.6.2-yuanqu-wg 建本地分支实施（与父仓对齐）；已读状态＝property 域新建公告-用户已读记录表，/property/msg/page 按当前用户回填 readFlag、新增公告专用「标记已读」接口，不改消息中心 MsgRange 域。分支事实：remotes/origin/develop/v2.6.2-yuanqu-wg 存在但本地未建，zhi2-property 无 tracked 改动（唯一未提交为既存 ?? _review.json，非本任务），切分支无需 stash；父仓 gitlink 指向 zhi2-property 9da35e3bb49dfb8b718d2bbf9db678c68385499b，子模块 HEAD 98143298 处于游离状态。
+- 建表 SQL 脚本目录（hop9 窄 glob 定位）：zhi2-property-server/src/main/resources/liquibase/dm/sql/changelog/（含 工单管理表新增.sql、知识库表新增.sql、v2.6.2-sp-03-sa-account.sql 等建表脚本）、liquibase/dm.sql.update/（版本更新 v2.6.2-*）、liquibase/dm/sql/init/V2.5.2-init.sql；「当前用户工具类 + entity/mapper/service 范式」待下跳窄 grep 定位后再写入计划。
+- B 前端待改：announcement/index.vue:1-118 落地 readFlag 红点/筛选/批量已读，复用 message/index.vue:20-35,120-180,239-254 范式，接口按后端新增契约对接（property.js appMsg 或新接口）；NoticeList.vue 被 6 处页面共用，禁止改公共组件，B 红点只在 announcement/index.vue 局部处理。后端改动需相应编译/接口验证（口径待定）。
+- 验证与收尾：前端 build（后端改动后再跑）+ 验证门（agent-browser 实机 + $env:TEMP 时间戳截图 → read_image 自检 → 会话内 present + 正斜杠内嵌 !验证证据 → ask 用户确认 → 确认后才提交推送 + 禅道 1497 回写附图 → 清理产物连目录删）；用户确认验证通过即默认提交推送+回写，不再二次问；回写 comment 必须附图，走新禅道 dbx_execute_query。禅道回写未进行。
+- 禁止重做：禁止再问是否做 B、禁止再问后端分支/已读方案（hop8 已拍板）、禁止重跑②③后端接口分析/SysMsgVo 字段核实/禅道 106206 全文/dev-v2 核心实现核对；勿在 dev-v2 用 dev-v0 关键词(CommonMessageAppList/publicity/owner/detail/useMoneyInfo)判断未实现、勿照抄 hop2 第22/23行错误结论、勿在 dev-v0 盲建公示页。
+
+## 工作树、约束与交接链
+- 分支快照（2026-12-08 worktree-snapshot）：父仓 estate-manage develop/v2.6.2-yuanqu-wg（dirty=13，550b71cfa334），estate-manage-v3 DETACHED（dirty=5，9974855d9cc2）；zhi2-autonomy DETACHED（干净，40e9e9560710）；zhi2-property develop/v2.6.2-huishan（dirty=1，98143298baf3）；common-flowable/framework/gateway/utils、data-property、service-expand、zhi2-benefit-api/server、zhi2-credit/evaluation/external/maintenance 均 develop/v2.6.2-huishan 且干净；前端 家园区一网通办 dev-v2（dirty=5，a50d085a268e）。显示分支名的行才是检出位置；主检出 DETACHED 时改到分支所在 worktree，后续只查刚改过的路径不重跑全量 git status。
+- 落点：前端 dev-v2（HEAD a50d085），① 改动已在工作树未提交；后端 zhi2-autonomy detached 40e9e956（不改不提交，用户前序口径）；zhi2-property 的 B 后端落点已拍板为切 develop/v2.6.2-yuanqu-wg（基于 origin 建本地分支，无 tracked 改动无需 stash）。merge-base HEAD origin/dev-v2 rc=1（无共同祖先），dev-v0 root=30800fa9、dev-v2 root=31260043，c38ae6a/84c0898 仅 dev-v2。stash@{0}="On dev-v0: zt1497-hop2 protect dev-v0 dirty before switch to dev-v2" 含用户 M src/pages.json 与 ?? _review.json，不可丢弃/覆盖/回滚。
+- 既存产物（非本任务，不删不提交）：src/types/auto-import.d.ts(12071B)、src/types/uni-pages.d.ts(3825B)、stats.html(495074B)、_review.json；.task-state/ 为本会话 build 日志目录，收尾清理。临时文件落 $env:TEMP 不落项目目录；DB 查询/回写走新禅道（连接名「新禅道」，工具 dbx_execute_query，禁写老禅道，先读 zt_action comment，附件落 D:\禅道附件\<类型>\<id>\）。
+- P0：任何代码改动前须 plan_review verdict=pass + ask 人工确认 + 回填 approved_sha256/status=approved/human_confirmed=true（dsh-plan-gate 硬校验），且与当前范围一致；旧 approved_sha256=820be... 因范围变更失效。验证门带禅道链接任务，确认即默认提交推送+回写不再二次问，回写必须附图。
+- skill/工具坑：worktree-snapshot 跑 snapshot.ps1（不自己拼 git status/worktree list/@{u}/head/tail）；clarify-first 一次问清分支与存储方案；plan_review 必须用 plan_path 禁手打正文；orchestrate op:full 曾报「编排失败」勿原样重试；OpenViking 慢失败 1 次即换 grep/session_search；ops_grep 大 beforeContext 在 424 行文件 spill 35k，收窄 node_limit/context；dbx 长 cell 截断 200 字符用 SUBSTRING(comment,(n-1)*200+1,200)；全仓 grep estate-manage(>10000 文件) 用 git -C <子模块> grep <pat> <commit> -- '*.java'。
+- 交接链文档（均在 D:\plan\家园区一网通办\）：hop1 ...hop1-20261207-1914.md；hop2 ...hop2-20261208-0825.md；hop3 ...hop3-20261208-0838.md（revision=e0a4aca，9467B，成本155k watchdog）；hop4 ...hop4-20261208-0842.md（revision=23c106f6，用户驳回「只修概算跳空」追问②③/B/⑥⑧⑩）；hop5 ...hop5-20261208-0852.md（revision=bb393cc1，9165B，成本159k，read_image 误读 .md 报错仅收 PNG/JPEG/WebP/GIF）；hop6 ...hop6-20261208-0855.md（revision=f4bda473，8549B，成本150k reasoning-watchdog）；hop7 HANDOFF-CHAIN-zt1497公示推送实施-hop7-20261208-0906.md（revision=ff70cc2382606f3315923a3f11f5560816115fb737cf35d362a30c25d8f4ccca，10460 字节 60 行，会话 2026-12-08 01:07，成本>150k reasoning-watchdog，已加载 worktree-snapshot/session-handoff）。hop8 读 hop7 交接、跑 worktree-snapshot 确认父仓/子模块分支不一致、clarify-first 一次问清并由用户拍板后端分支与已读表方案、orchestrate full 只读探索失败一次后改窄 glob 定位后端落点；本会话等效成本 158k 触顶（上一步未命中 27k），处于干净步骤边界按 P0 交接；hop8 文档 HANDOFF-CHAIN-zt1497公示推送实施-hop8-20261208-0912.md（revision=3ccbe1e1f2099d1641d157749a20725c12c4379b586fd97a391bed86f63d1f85，12170 字节 64 行）。hop9 已读 hop8 交接、建 todo（5 pending 1 in progress）、窄 glob 定位建表 SQL 脚本目录，下一步重订计划并重审重签。
+- 历史提交语义：c38ae6a＝候选人报名加党员证明(仅中共党员显示)+物业费结清证明+报名详情同步，改 .env.development、announcement/detail.vue、committee/application/{index,detail}.vue；84c0898＝公告样式调整，改 src/pages_owner/{community,project,subdistrict}/announcement/index.vue。
+- dev-v0 锚点：src/pages-my/project/notice.vue:30,43、noticeDetail.vue:14,25、src/pages-my/message/index.vue:40,65、src/api/common.ts:540-554、src/pages.json:121-130,187-196（已脏）。
+- 旧聚合接口 GET /v2.0/autonomy/publicity/owner/detail?publicityId= 位于 PublicityOwnerController.java:24-36、PublicityOwnerServiceImpl.java:222 + api 下 4 个 PublicityOwner*Vo.java；维修/候选人/业委会回调已在 updateOfPublicityRecord 推送(base64+addFinishedMsg)，预算/决算深链退化通用公告详情。
+- 后端勿改锚点：zhi2-autonomy-server/.../publicity/service/impl/PublicityMaintenanceCallBackServiceImpl.java:70-79,88-92、zhi2-autonomy-api/.../decision/domain/DecisionVo.java:395-399、RemoteDecisionService.java:91。
+- 前端文件锚点：message/index.vue:193-217、announcement/index.vue:1-118、announcement/detail.vue:81,85,90,137、pages_maint_fund/maintenance/detail.vue:48-57、src/pages.json:1148-1181、src/api/property.js:261、src/api/msg.js:9,14；MsgController.java:27,41-56（/v2.0/property/msg/page）。
+- 链路终止口径：范围已封闭、按未完成项清空/目标达成判定；交接 prompt 只带交接文档路径+读第9节+chain_id/hop+一句目标，禁带 maxHops，DTSTART 现算 +10~20 秒，target=new；排程后须确认新会话显示在 DSH 会话列表最顶部（AGENTS.md P0）。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "tech_doc",
+  "name": "zt1497_gongshi_tuisong",
+  "source_extraction_id": "cf3a0ce648ba4040a87e17a09114d146",
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited",
+  "version": 7,
+  "memory_type": "entities"
+}
+-->

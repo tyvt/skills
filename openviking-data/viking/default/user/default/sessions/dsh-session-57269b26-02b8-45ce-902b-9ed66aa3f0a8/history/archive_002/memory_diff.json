@@ -1,0 +1,56 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-57269b26-02b8-45ce-902b-9ed66aa3f0a8/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T07:27:43.164446+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/events/2026/12/08/login_encryption_identified.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, the G-end login password encryption for the shimin-h5 project was identified as AES-CBC with PKCS7 padding, key `A-16-Byte-keyValA-16-Byte-keyVal` and IV `A-16-Byte-String`, after pulling `passwordEncrypt-Dg0aUKjQ.js` from the live G-end into TEMP.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...bytes=277.]\n1 | function e(e){if(null==e||\"\"===e)return e;const t=window.CryptoJS,n=t.enc.Utf8.parse(\"A-16-Byte-keyValA-16-Byte-keyVal\"),r=t.enc.Utf8.parse(\"A-16-Byte-String\");return t.AES.encrypt(t.enc.Utf8.parse(String(e)),n,{iv:r,mode:t.mode.CBC,padding:t.pad.Pkcs7}).toString()}export{e};\n[Notice: 1 item displayed; complete=true; TruncatedBy: none; nextOffset=2; omitted=0; matched=1; failed=0.]\n...\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 密码加密算法确定：AES-CBC/PKCS7，key=`A-16-Byte-keyValA-16-Byte-keyVal`，iv=`A-16-Byte-String`。现在精确提取登录方法体与验证码接口调用（压缩 JS 单行，用 Python 切片避免大输出）。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/entities/technical_pattern/g_end_login.md",
+                "memory_type": "entities",
+                "after": "# G-End Login Encryption and APIs\nThe G-end login flow for the shimin-h5 (园区V2H5) H5 app uses AES password encryption and HTTP-level captcha endpoints.\n\n## Password Encryption\n- Algorithm: AES-CBC with PKCS7 padding.\n- Key: `A-16-Byte-keyValA-16-Byte-keyVal`; IV: `A-16-Byte-String`.\n- `passwordEncrypt-Dg0aUKjQ.js` exports function `e`, which calls `window.CryptoJS.AES.encrypt(...).toString()` on the password.\n- Python fallback uses `Crypto.Cipher.AES` after spawning Node failed with `OSError: [WinError 1455] page file too small`.\n\n## Login APIs\n- Account login: `POST /security/auth/userLogin` with `username`, encrypted `password`, `code`, `uuid`.\n- Phone login: `POST /security/auth/loginByPhone` with `phone`, `code`; company login: `POST /security/auth/companyLogin`.\n- Phone lookup: `POST /security/auth/getPhoneByLogin` with `username` and encrypted `password`.\n- SMS code: `POST /msg/sms/sendVerificationCode` with `phone`, picCaptcha `code`, `source: \"SMS_LOGIN\"`.\n\n## Captcha Handling\n- Image captcha: `GET /code` returns `data` (base64 image) and `uuid`.\n- The downloaded image is JPEG data despite a `.gif` temp filename.\n- The `captcha-recognizer` skill uses local magpie gateway `http://127.0.0.1:3425/v1/chat/completions`, model `auto/deepseek-v4.1-flash` (not `auto/hy3`), and supports arithmetic and text captchas."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/events/2026/12/08/captcha_quota_exceeded.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08, the solve-captcha gateway returned HTTP 429 insufficient_quota because WorkBuddy AI usage exceeded the frequency limit; the quota was due to reset at 2026-12-09 11:26:04 UTC+8, the error advised not asking again before 2026-12-09 11:26 UTC+8 and suggested switching models as an alternative.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\园区V2H5\"; cwdSource=\"workingDirectory\"]\n[solve-captcha] gateway HTTP 429: {\"error\":{\"code\":\"insufficient_quota\",\"message\":\"WorkBuddy AI: usage exceeds frequency limit, but don't worry, your usage will reset at 2026-12-09 11:26:04 UTC+8, alternatively, you can switch to the other models to continue using it. (out of its allowance: not asked again before Dec 9 11:26 UTC+8)\"\n\n[exit code: 0]"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited/memories/entities/tool/captcha_image_handling.md",
+                "memory_type": "entities",
+                "after": "# Captcha Image Handling\nCaptcha images for local login solving are saved with a misleading .gif extension but contain JPEG data, so they must be opened as .jpg.\n\n## Solver\n- Local solver script: `C:/Users/Administrator/.dsh/skills/captcha-recognizer/scripts/solve-captcha.mjs`.\n- Used on 2026-12-08 during captcha solving in the D:\\repository\\园区V2H5 workspace.\n\n## Image Format Quirk\n- The captcha was saved as `.../Temp/g-captcha.gif`, but its bytes start with JPEG magic `ffd8ffe0`, not GIF.\n- Reading the .gif directly fails with an extension/format mismatch error; copy it to `g-captcha.jpg` before viewing.\n- The observed captcha was image/jpeg, 160x60 px, about 3030 bytes, and held a math expression with visual interference."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/preferences/default user/编码改动前置计划流程.md",
+                "memory_type": "preferences",
+                "before": "- 编码或样式改动落盘前，必须先调用 todo_write 列出本轮要改的文件与步骤（多步改动用 in_progress/pending 标注），之后才能执行编辑。\n- “先出计划再落盘”的要求为全项目覆盖：任何项目、任何 cwd 下首次落地改动前都必须先出计划。",
+                "after": "- Before writing code or style changes to disk, first call todo_write to list the files and steps for the current round, marking multi-step changes with in_progress/pending, then retry the edit.\n- The \"plan before write\" rule applies project-wide: any project, any cwd, before the first change lands.\n- Plan files follow the D:\\plan\\TEMPLATE.md template structure."
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/memories/preferences/default/改动前计划流程.md",
+                "memory_type": "preferences",
+                "deleted_content": "- 落地编码或样式改动前，必须先用 todo_write 列出本轮要改的文件/步骤计划，再执行落盘。\n- 该要求全项目覆盖：任何项目、任何 cwd 下首次落地改动前都必须先出计划。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default/代码改动工作流.md",
+                "memory_type": "preferences",
+                "deleted_content": "- 编码/样式改动必须先出计划再落盘：首次落地改动前，必须用 todo_write 列出本轮要改的文件与步骤，多步改动标注 in_progress/pending，然后重试编辑。\n- 该计划先行要求全项目覆盖：任何项目、任何 cwd 下首次落地改动前均适用。\n- 计划文件遵循 D:\\plan\\TEMPLATE.md 模板结构。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 2,
+        "total_skipped": 0
+    }
+}

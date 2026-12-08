@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d8daec65-4b36-4f25-a961-193e4fe58578/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T00:52:04.673112+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/task/rescue_photo_fix.md",
+                "memory_type": "entities",
+                "after": "# Rescue Work Order Photo Count Fix (Bug 7334)\nThe Suzhou flood-control C-end H5 rescue work order detail page was fixed on 2026-12-08 so on-site photos showed 1/6 instead of 0/6.\n\n## Root Cause And Fix\n- Bug 7334 affected the rescue (求援) work order detail page in `src/pages/detail/index.vue`, where on-site photos displayed \"0/6 未上传现场照片\" because `rescueRowToRecord` did not refill `values.photos` from the record's `attachUrl`.\n- Fix: refill `photos` via `photosFromInspectionUrl(attachUrl)` in `src/stores/flood.ts`; this helper splits the URL by comma, trims and filters blanks, and maps entries to `{ id: 'remote-' + idx, source: '', url, status: 'done' }`.\n- The template binds each photo through `resolveAssetUrl(photo.url)` in `SkeletonImage` at `src/pages/detail/index.vue:209` and `:287`.\n\n## Verification\n- On 2026-12-08, verified on the 8162 test gateway with the same work order as the bug: QYGD20261207000002 (id=2129891230389207042, carrying `attachUrl`).\n- Before fix the page showed \"0/6 未上传现场照片\"; after fix it showed \"现场照片 1/6\" and rendered one photo slot.\n- Screenshot retained at `C:/Users/Administrator/AppData/Local/Temp/zentao-7334/bug7334-detail-evidence-20261208-0845.png` and presented to the user.\n- User confirmed verification (\"验证通过\") and selected \"提交推送+禅道回写附图\" (commit push plus ZenTao writeback with the image).\n\n## Placeholder Image Explanation\n- The photo slot showed a gray placeholder because local nginx on port 8162 has no `/zhi2-dev/` static-resource reverse proxy, so `/zhi2-dev/...png` returned HTTP 404.\n- `resolveAssetUrl` (`src/utils/upload.ts:100`) keeps internal paths root-relative, so the browser requested `http://127.0.0.1:8162/zhi2-dev/...`.\n- The ZenTao attachment showed the PC end rendering the same work order's thumbnail, confirming the image resource itself is valid; the 404 was a local environment config gap, not a code bug."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

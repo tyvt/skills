@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a545480e-5e3f-49d3-bcc3-0e1eac602958/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-08T03:33:50.943782+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/cn_drawdown_display.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user updated cn_broad_signal.py so evaluate_cn_broad_buy imports format_drawdown_pct, computes the current drawdown from snapshot.get(\"pct_below_high\"), and displays it with the strict >20%→2x and >30%→3x ladder in the 回撤加码 criterion, while keeping the criterion display-only and not affecting score or buy decisions.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\fund\"; cwdSource=\"workingDirectory\"]\n cn_broad_signal.py      | 11 +++++++----\n cyb_signal.py           | 11 +++++++----\n export_advice_sqlite.py |  7 ++++++-\n valuation_trend_sell.py | 11 +++++++++++\n 4 files changed, 31 insertions(+), 9 deletions(-)\n=====DIFF=====\ndiff --git a/cn_broad_signal.py b/cn_broad_signal.py\nindex 9a8fe0b..ed596f6 100644\n--- a/cn_broad_signal.py\n+++ b/cn_broad_signal.py\n@@ -277,15 +277,18 @@ def evaluate_cn_broad_buy(snapshot, *, buy_only=False):\n     # 回撤加码仅展示，不参与评分/买入判定；双创阶梯 >20%→2倍、>30%→3倍。\n     # 插在 total 计算之后，避免改变 need/base_buy/is_buy。\n     if snapshot.get(\"code\") in (\"399006\", \"000688\"):\n-        from valuation_trend_sell import drawdown_amount_multiplier\n-\n-        _dd_mult = drawdown_amount_multiplier(\n-            snapshot.get(\"pct_below_high\"), snapshot.get(\"code\")\n+        from valuation_trend_sell import (\n+            drawdown_amount_multiplier,\n+            format_drawdown_pct,\n         )\n+\n+        _dd_pct = snapshot.get(\"pct_below_high\")\n+        _dd_mult = drawdown_amount_multiplier(_dd_pct, snapshot.get(\"code\"))\n         applicable.append(\n             make_criterion(\n                 \"回撤加码\",\n                 True,\n+                f\"当前回撤 {format_drawdown_pct(_dd_pct)}；\"\n                 f\">20%→2倍、>30%→3倍（严格大于）；当前 {_dd_mult:g}倍\",..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/cyb_drawdown_display.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user updated cyb_signal.py so evaluate_cyb_signal imports format_drawdown_pct, computes the current drawdown from snapshot.get(\"pct_below_high\"), and displays it with the strict >20%→2x and >30%→3x ladder in the 回撤加码 criterion, while keeping the criterion display-only and not affecting score or buy decisions.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: ...show_if_buy=True,\n                 mark_passed=_dd_mult > 1,\ndiff --git a/cyb_signal.py b/cyb_signal.py\nindex a32ad8f..0931931 100644\n--- a/cyb_signal.py\n+++ b/cyb_signal.py\n@@ -217,15 +217,18 @@ def evaluate_cyb_signal(snapshot):\n     score = sum(1 for c in criteria if c[\"passed\"])\n     # 回撤加码仅展示，不参与评分/买入判定；双创阶梯 >20%→2倍、>30%→3倍\n     if snapshot.get(\"code\") in (\"399006\", \"000688\"):\n-        from valuation_trend_sell import drawdown_amount_multiplier\n-\n-        _dd_mult = drawdown_amount_multiplier(\n-            snapshot.get(\"pct_below_high\"), snapshot.get(\"code\")\n+        from valuation_trend_sell import (\n+            drawdown_amount_multiplier,\n+            format_drawdown_pct,\n         )\n+\n+        _dd_pct = snapshot.get(\"pct_below_high\")\n+        _dd_mult = drawdown_amount_multiplier(_dd_pct, snapshot.get(\"code\"))\n         criteria.append(\n             make_criterion(\n                 \"回撤加码\",\n                 True,\n+                f\"当前回撤 {format_drawdown_pct(_dd_pct)}；\"\n                 f\">20%→2倍、>30%→3倍（严格大于）；当前 {_dd_mult:g}倍\",..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/lookback_name_parse.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user updated export_advice_sqlite.py to import re and parse the lookback N from condition names matching 近N日低点, using that parsed value before the snapshot low_lookback_days or 90 fallback so old panels or caches cannot make details show inconsistent 90-day wording.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: ...show_if_buy=True,\n                 mark_passed=_dd_mult > 1,\ndiff --git a/export_advice_sqlite.py b/export_advice_sqlite.py\nindex 9746126..b7aa4fe 100644\n--- a/export_advice_sqlite.py\n+++ b/export_advice_sqlite.py\n@@ -14,6 +14,7 @@ from __future__ import annotations\n\n import json\n import os\n+import re\n import shutil\n import sqlite3\n import sys\n@@ -110,9 +111,13 @@ def _recompute_meta(section: dict, condition: dict) -> dict | None:\n     sn = section.get(\"snapshot\") or {}\n     cfg_meta = None\n     if name.endswith(\"日低点\"):\n+        # 条件名「近N日低点」由信号侧按 config 生成，是权威口径；快照字段可能缺失\n+        # （旧面板/缓存），此时不能兜底成 90，否则前端详情会拼出「近90日低」与名字冲突。\n+        m = re.match(r\"近(\\d+)日低点$\", name)\n+        name_lb = int(m.group(1)) if m else None\n         cfg_meta = {\n             \"kind\": \"low\",\n-            \"lookback\": int(sn.get(\"low_lookback_days\") or 90),\n+            \"lookback\": name_lb or int(sn.get(\"low_lookback_days\") or 90),\n             \"low\": _num(sn.get(\"lookback_low_price\")),\n         }..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/drawdown_formatter_added.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user added format_drawdown_pct to valuation_trend_sell.py to format 0-1 decimal drawdowns from the 252-day high as one-decimal percentages, returning — for None, missing, nonnumeric, NaN, infinite, negative, or out-of-range values, for display only rather than decisions.\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: ...elif name.endswith(\"日高点\"):\ndiff --git a/valuation_trend_sell.py b/valuation_trend_sell.py\nindex e5d07f7..f09da67 100644\n--- a/valuation_trend_sell.py\n+++ b/valuation_trend_sell.py\n@@ -21,6 +21,17 @@ def _num(value):\n     return number\n\n+def format_drawdown_pct(pct_below_high):\n+    \"\"\"把 0-1 小数的 252 日高点回撤格式化为展示百分比。\n+\n+    None/缺字段/非数值/NaN/inf/超范围统一显示「—」，仅供详情展示，不参与判定。\n+    \"\"\"\n+    value = _num(pct_below_high)\n+    if value is None or not math.isfinite(value) or value < 0 or value > 1:\n+        return \"—\"\n+    return f\"{value * 100:.1f}%\"\n+\n+..."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}
