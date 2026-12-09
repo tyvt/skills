@@ -1,29 +1,25 @@
----
-audit_status: valid
-last_checked: 2026-11-29T10:12:22+08:00
-verdict_note: 昆山市民 .git/config 远程为 gitlab.zhi.com/.../zhi1-mobile-shimin-h5-zhishu-c-unlimited，且 vConsole/pages_home/personal/build-mp 命中，项目信息属实。
----
 # zhi1-mobile-shimin-h5-zhishu-c
-昆山武港 C 端 uni-app + Vue3 H5 项目，GitLab `gitlab.zhi.com/zhi/suzhou/kunshan/wuguan/fe/zhi1-mobile-shimin-h5-zhishu-c-unlimited`，主分支 main。
+Kunshan Wugang C-end is a uni-app and Vue 3 H5 project whose GitLab path is `gitlab.zhi.com/zhi/suzhou/kunshan/wuguan/fe/zhi1-mobile-shimin-h5-zhishu-c-unlimited`, with `main` as its main branch.
 
-## 项目信息
-- 包管理器 npm；H5 构建 `npm run build`，小程序构建 `npm run build:mp`。
-- 个人中心页面为 `src/pages_home/personal.vue`，vConsole 工具在 `src/utils/vconsole.js`，`vconsole` 已是项目依赖。
-- 本地通过 nginx 独立站点部署在端口 8190。
+## Project Configuration and Audit
+- The package manager is npm; H5 builds use `npm run build` and mini-program builds use `npm run build:mp`.
+- The personal center page is `src/pages_home/personal.vue`; the vConsole utility is in `src/utils/vconsole.js`, and `vconsole` is already a project dependency.
+- Locally, the project is deployed through a standalone nginx site on port 8190.
+- A 2026-11-29T10:12:22+08:00 audit was valid: Kunshan citizen `.git/config` remote matched `gitlab.zhi.com/.../zhi1-mobile-shimin-h5-zhishu-c-unlimited`, and vConsole, `pages_home/personal`, and `build:mp` hits confirmed the project details.
 
-## 已知问题与残留
-- `npm run build:mp` 因预存的 axios 适配器解析问题（`axios/lib/core/createError`，来自 `node_modules/axios-miniprogram-adapter`）失败，与本次改动无关。
-- 工作区残留 `.npmrc`/`vite.config.js` 改动及未跟踪文件为会话前既有状态，未纳入功能提交。
+## Known Issues and Residuals
+- `npm run build:mp` fails because of a pre-existing axios adapter resolution issue (`axios/lib/core/createError`, from `node_modules/axios-miniprogram-adapter`), unrelated to the change.
+- Existing `.npmrc`/`vite.config.js` changes and untracked files in the worktree predated the session and were not included in the feature commit.
 
-## 关键提交
-- 2026-11-27 提交 `4600470`「feat: 个人中心头像连点10下唤起vConsole控制台」已推送 `origin/main`。
+## Key Commit
+- On 2026-11-27, commit `4600470` "feat: personal center avatar taps 10 times to open vConsole console" was pushed to `origin/main`.
 
 <!-- MEMORY_FIELDS
 {
   "category": "project",
   "name": "zhi1_mobile_shimin",
-  "source_extraction_id": "6fc6b8f7bebb49ca8bb89dd1f0217389",
-  "version": 1,
+  "source_extraction_id": "b1cf2e9c22244fffa24714be5957cac9",
+  "version": 6,
   "memory_type": "entities"
 }
 -->

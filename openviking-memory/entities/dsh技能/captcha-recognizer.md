@@ -1,39 +1,41 @@
----
-audit_status: valid
-last_checked: 2026-11-27T02:11:25+08:00
-verdict_note: captcha-recognizer技能真实存在于skills目录，SKILL.md含solve-captcha.mjs、deepseek-v4.1-flash、magpie网关3425端口，描述与现状一致。
----
-# captcha-recognizer 验证码识别技能
-一个放置在 D:\repository\skills\captcha-recognizer 的 DSH 技能，用于识别登录验证码并自动计算算术结果。
+# captcha-recognizer
+Skill DSH para reconhecer CAPTCHA de imagem, aritmético ou alfanumérico, usada por Playwright/E2E e login automatizado.
 
-## 功能
-- 调用本地 magpie 视觉网关识别图片验证码（算术题自动算结果，文本题原样输出）
-- 支持 `+ - * / × ÷` 算术，区分大小写文本
-- 支持文件输入与 stdin base64 输入，`--json` 输出
-- 结构：SKILL.md + scripts/solve-captcha.mjs（核心 OCR）+ scripts/fetch-captcha.mjs（可选取码）
+## Local e scripts
+- Base: `C:\Users\Administrator\.` + `dsh\skills\captcha-recognizer`; no DSH Web, junction sem reinício `C:\Users\Administrator\.dsh\skills\captcha-recognizer` → `D:\repository\skills\captcha-recognizer`.
+- `solve-captcha.mjs` é o núcleo; `fetch-captcha.mjs` tem `pickImageField` para `data`/`img`/`image`; `captcha-login.mjs` é o fluxo fechado recomendado.
+- Gateway `http://127.0.0.1:3425/v1/chat/completions`, modelo `auto/deepseek-v4.1-flash`; nunca `auto/hy3` (sem visão). `MAGPIE_GATEWAY_KEY`=`magpie`; Node ≥ 18 com `fetch`.
+- Alvo: 苏州市房地产综合服务平台 (商品房); `/api/v3.0/code` retorna `{ code, data: base64图片, captchaOnOff:true, uuid }`; CAPTCHA `a+b=?` exige resultado e `uuid`.
+- Em Node/Windows, MSYS `/tmp` ≠ `C:\tmp`: `readFileSync('/tmp/ab-dom.txt')` deu ENOENT em 2026-12-09; usar caminho nativo Windows (ex.: `D:/repository/物业手持B端/.cap8182.jpg`) ou base64 via stdin.
 
-## 接入方式
-- 通过 junction 链 `C:\Users\Administrator\.dsh\skills\captcha-recognizer` → `D:\repository\skills\captcha-recognizer` 接入 DSH Web，无需重启实时生效
-- 依赖 magpie 视觉网关 `127.0.0.1:3425/v1/chat/completions`，模型 `auto/hy3`，key=`magpie`
+## Reconhecimento
+- Aritmética (`5+4=?`, `12-3=?`, `6×7=?`) e texto alfanumérico; operadores `+ - * / × ÷`; texto sensível a caixa.
+- Entrada: arquivo, stdin base64 com `data:` opcional ou captura seletor+jpeg (ex.: `1×7=?`).
+- `--json`: `answer`, `raw`, `confidence` (`high` calcula expressão; `medium` resultado/texto; `low` valor absurdo, `answer` pode vazio); exit 0 sucesso, 1 falha com motivo no stderr.
+- Padrões `--vote=3`, `--upscale=2`; K votos escolhem maioria, `temperature=0.3` se K>1, empate por `confidence`; upscale aplica `vote=max(vote,N)`; `--model=NAME` substitui modelo.
 
-## 关键注意事项
-- `/api/v3.0/code` 仅在 Playwright 页面上下文取到 JSON，服务端直连会返回 SPA 的 index.html
-- 取码 uuid 必须同一会话复用
-- 提交按钮需用原生 DOM click（`.login-button` 会被底部浮层拦截）
+## Login
+- `captcha-login.mjs`: coleta→reconhecimento→login→verificação de token→saída num comando; uuid/imagem do mesmo `/code`, uuid reusado, base64 por stdin sem disco, resposta vazia troca imagem; detecta `data`/`img`/`image`.
+- Prefira HTTP a formulário agent-browser; em uni-app use `type`, não `fill` (`v-model` não reage); se inevitável, clique DOM nativo porque `.login-button` pode ser coberto.
+- Variáveis: `CAPTCHA_VISION_MODEL` (`auto/deepseek-v4.1-flash`), `CAPTCHA_GATEWAY_URL` (`http://127.0.0.1:3425/v1/chat/completions`), `MAGPIE_GATEWAY_KEY` (`magpie`).
+- Credenciais exigem URI owner-bound completo; forma curta dá `INVALID_ARGUMENT` (2026-12-01). Handoff §8: curl no gateway, `normalizeAnswer` ou patch temporário do guard da CLI.
 
-## 评测与优化（2026-11-14）
-- 2026-11-14 实测根因：默认模型 `auto/hy3` 早在 2026-11-09 被确认不支持图像识别（已剔除全部视觉基准），却为 solve-captcha.mjs 第21行默认模型，SKILL.md 亦误写"hy3 支持识图"
-- 本地 magpie 网关实测：正常噪声 24 张 `auto/hy3`=70.8%（17/24）、`auto/deepseek-v4.1-flash`=100%（24/24）；极端噪声 30 张两者均降至约 53-57%，叠加多数投票(K=5)可回升至 73.3%
-- 优化杠杆：P0 换默认模型为 `auto/deepseek-v4.1-flash`（零成本 70.8%→100%）；P1 多数投票(K=3)+合法性校验+可选 2-3×上采样；P2 识别失败刷新验证码重试+多模型 fallback
-- 评估报告存于 `D:
-epository\skills\.tmp_cap\captcha-evaluation.md`，纯评估未改代码，落地改代码需走计划→送审→确认流程
+## Avaliação e incidentes
+- 2026-11-14: `auto/hy3` confirmado em 2026-11-09 sem visão, mas ainda default na linha 21 de `solve-captcha.mjs`; SKILL.md dizia o contrário.
+- Teste magpie: ruído normal 24 imagens, hy3 70,8% (17/24), deepseek 100% (24/24); ruído extremo 30 imagens, ambos ~53-57%; K=5 maioria 73,3%.
+- Alavancas: P0 default deepseek (70,8%→100% sem custo); P1 maioria K=3, validação e upscale 2-3×; P2 nova imagem e fallback multi-modelo. Relatório `D:\nepository\skills\.tmp_cap\captcha-evaluation.md`; só avaliação, mudança exige plano→revisão→confirmação.
+- 2026-12-01: lista de modelos incluiu `auto/hy4flash-free`; solver manteve `auto/deepseek-v4.1-flash`.
+- 2026-12-01: `solve-captcha.mjs` saiu sem output (exit=0) após hop16; suspeita de guard final da CLI em caminho Windows.
+- 2026-12-09: causa confirmada — o guard de CLI `import.meta.url === new URL('file://${process.argv[1]}').href` falha com caminho Windows, então `main()` nunca executa (exit=0, sem output) mesmo com gateway HTTP 200; o script exporta `normalizeAnswer`/`parseArgs`; contorno: chamar o gateway de visão diretamente ou importar essas funções.
+- 2026-12-09: visão direta reconheceu CAPTCHA `6-6=?` como `0` no H5 de teste 8182 após o solver falhar; formulário uni-app preenchido com `type` (não `fill`).
+- 2026-12-07: `solve-captcha.mjs` teve HTTP 400 do gateway (`invalid_request_error`/fornecedor `400101`); visão direta da imagem funcionou.
 
 <!-- MEMORY_FIELDS
 {
   "category": "DSH技能",
   "name": "captcha-recognizer",
-  "source_extraction_id": "c439850a573546f29b3f2658258f1979",
-  "version": 2,
+  "source_extraction_id": "65e4187c547a4546a61e3a4a3b19d331",
+  "version": 6,
   "memory_type": "entities"
 }
 -->

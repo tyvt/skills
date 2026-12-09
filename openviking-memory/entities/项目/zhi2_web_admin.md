@@ -1,35 +1,27 @@
----
-audit_status: valid
-last_checked: 2026-11-28T01:45:11+08:00
-verdict_note: 项目知识记忆：version.json/returnRawResponse/LEASE_CHANGE_FLOW_BUS_CODE/common-errors.md 等命中，子模块提交流程与仓库结构属实。
----
-# zhi2-web-admin
-房地产综合服务平台门户，主仓 `苏州市房地产监测V3`（`D:\repository\苏州市房地产监测V3\`）的 git 子模块，路径 `D:\repository\门户\zhi2-web-admin`。
+# zhi2-web-admin 门户项目
+无锡/苏州住房门户 H5 项目，本地路径为 `d:/repository/门户/zhi2-web-admin`，曾被视为手持端免登与退出回跳链路的上游，但 2026-12-03 确认不是本次 `unlimited.b` 门户 H5 部署。
 
-## 仓库与流程
-- 提交顺序固定：先推子模块，再提交父仓 gitlink 并推送；子模块 `version.json` 构建后须回退保干净；主仓未跟踪产物与被改 `env/.env` 不动（2026-11-09 父仓 gitlink `77a7e6dee` 与 HEAD 一致）。
-- 错误台账 `docs/frontend/common-errors.md` 只改 worktree 副本、禁改主仓库：2026-11-09 加 E-046、2026-11-13 加 E-052。
-- `suzhufang-li` checkout 于 `bug5897` worktree（主检出 detached HEAD），提交后同步主检出并刷父仓 gitlink（2026-11-10）；子模块目录空或 `.git` 缺失可 `git submodule update` 恢复（2026-11-09）；`.git` 指针含中文路径误报 "modified content" 实为正确 UTF-8。
-- 2026-11-14 基线核对：父仓保留 3 项原有改动、子模块干净；候选 worktree 基线、test 与生产构建通过，产物标记/分支哈希 `b48629cd4`，产物在其 `dist`；待产物扫描、站点 root 核验与截图交互检查。
+## 物业掌通跳转
+- “物业掌通”入口在 `home/index.vue:270-292` 的 `gotoApp`，用 `window.open(url.toString(), '_blank')` 打开手持端。
+- URL 带 `ticket`/`appId`/`timestamp`/`nonce`，但不带门户回跳地址参数。
+- 该 `window.open` 未显式设置 `noreferrer`；跨域默认 referrer policy 只传 origin，目标为 uni-app H5 时 history 路由二次导航会污染 referrer。
 
-## 提交与改动
-- 2026-11-13 删三个注册页附件区重复 uploadTip：子模块 `26282982b` 推 develop/v3.0.0，父仓 gitlink `26ae481b`（新增 E-052）。
-- 关键数据导航内容纵向撑满卡片底部：提交 `50d3a8961`（style(home-v2)），仅改 KeyDataNav.vue、SectionCard.vue，lint 通过已推分支。
-- `src/views/benefit/pubAllotNotice/detail.vue` 既有改动未暂存未提交，有意保留。
-- 任务 2468（顶部导航）需求、验收标准与进展见卡片「任务2468顶部导航平铺」。
+## 登录与回跳相关
+- `UnifiedLogin.vue:536` 对其他 http(s) 外链用 `window.open(path, '_blank', 'noopener,noreferrer')`，非“物业掌通”入口。
+- 2026-12-03 定位：因跳转无回跳参数，手持端只能靠 `document.referrer` 猜门户地址并在真实链路失效。
+- 修复方向为门户显式传 `returnUrl` + 手持端白名单校验；用户此前授权双端改动，2026-12-03 最新确认此次在门户H5修复、旧提交暂不动。
 
-## 问题与缺陷
-- companyRecord.js 缺 `LEASE_CHANGE_FLOW_BUS_CODE` 导出致 `AgencyBasicInfoDetail.vue` 编译中断；`0049c14e3` 定为 `'zljgbgxq'`（租赁机构），待补导出（2026-11-11）。
-- `utils/request.js:215` 的 `returnRawResponse` 支持透传原始响应。
-- develop/v2.6.2-suzhufang 已合入 bug6369、bug6540、bug6568、bug6577、bug6576、bug5819、bug6582（根因/提交/禅道状态见同名卡片）；develop/v3.0.0 已修复 bug6563（经纪机构基本信息变更表单补机构类型字段，见 bug6563 卡片）。
-- bug6559：惠山 `6fc3bb94d`、苏住房 `4a32dc38f` 均仅改 detail.vue（pubAllotNotice 漏 noticeAmount、金额无兜底）；禅道 resolved/fixed（zt_action 92984），目视验证未完成，后端 Dameng 表缺合同列待补，详见 zentao_bug_6559。
+## 处置状态
+- 交接文档记录的改动位于 `src/views/home/index.vue:284`，commit `7f89f9575`，对应 `g.h5.admin.web...zhi.com` 部署。
+- 该部署与用户给出的 `unlimited.b.h5.admin.mobile.v2...dev.zhishusz.com` 不是同一个部署；2026-12-03 确认此次在门户H5修复，旧提交暂不动。
+- 真正跳转起点后确认在 `D:/repository/门户H5`，另记为门户H5实体。
 
 <!-- MEMORY_FIELDS
 {
   "category": "项目",
   "name": "zhi2_web_admin",
-  "source_extraction_id": "5f080cbb99a24b8daf71e98dcc0b4aee",
-  "version": 43,
+  "source_extraction_id": "47dc0407e5434d61a85b7340d2da520a",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

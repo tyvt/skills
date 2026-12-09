@@ -1,44 +1,35 @@
----
-audit_status: valid
-last_checked: 2026-11-28T20:22:22+08:00
-verdict_note: menuRouteMap/propose-new 命中苏住房C/szffluzm 与 zhi2-mobile-shimin，项目结构与迁移描述属实
----
 # zhi2-mobile-shimin
-uni-app Vue3 H5 project for Suzhou Housing mobile C-end (owner initiative/signing), frontend dir D:\repository\苏住房C\zhi2-mobile-shimin, connects to backend transaction services, pushed to origin (gitlab.zhi.com).
+Su Housing owners' H5/uni-app Vue3 app for initiatives and signatures at D:\repository\苏住房C\zhi2-mobile-shimin, with backend transaction/push services on gitlab.zhi.com.
 
-## Branches
-- Submodule branches: main-v2.1, mp, sfb, each matched by a parent repo branch of same name holding gitlink.
-- Commits: main-v2.1 -> 2a8d1eb7 (parent f5212d5), mp -> e3635bf3 (parent 4ddde2c), sfb -> b5ab9af6 (parent b43c13b).
+## Identity And Origin
+- Submodules main-v2.1/mp/sfb had gitlinks 2a8d1eb7 (parent f5212d5), e3635bf3 (parent 4ddde2c), and b5ab9af6 (parent b43c13b); parent repo is 苏住房C with GitLab path zhi2-mobile-shimin-h5-zhishu-c-unlimited and gitlinks suzhou-shiqu-suzhufang-main-v2.1, suzhou-shiqu-suzhufang-main-v2.1-mp, and dev-sfb.
+- It covered second-hand houses, new houses, loan guides, and policy pages; there was no baseline; origins included Cursor session fd000b83-ec69-43c3-8313-394ae8ba40c3; verification was in 苏住房C with evidence `extracted source=cursor project=苏住房C`.
+- On 2026-11-09, flood-control C-end suzhufang-fe/zhi2-mobile-query-h5 referenced it for home/Mine pages; the 2026-11-28T20:22:22+08:00 valid audit confirmed menuRouteMap/propose-new points to Su Housing C/szffluzm and zhi2-mobile-shimin and the structure/migration description.
 
-## Migration Scope
-- Added propose-new module (Yulin version owner initiative): list/create/proposal-item-detail/detail/detailResponse + components SignBoard/CancelPopup/DecisionList/utils.js.
-- Wired 4 signing steps: addAppSuggest (top-level signatureUrl), cancelSuggestV2 (revocationSignatureUrl), appSuggestResponse (suggestResponseStatus 1/2, signatureUrl).
-- Replaced old propose pages; updated menuRouteMap.js and pages.json to point to propose-new.
-- Migrated work order module from Yulin miniprogram: property.js switched to /property/workOrder/app/ APIs; involves index, add, submit and 5 pages plus RepairCard component (source session fd000b83).
+## Migration And Environment
+- Added propose-new for Yulin owner initiatives: list, create, proposal-item-detail, detail, detailResponse, SignBoard, CancelPopup, DecisionList, and utils.js.
+- A report described four signature steps: addAppSuggest with top-level `signatureUrl`, cancelSuggestV2 with revocation `signatureUrl`, and appSuggestResponse with `suggestResponseStatus` 1/2 plus `signatureUrl`.
+- Old propose pages were replaced; menuRouteMap.js/pages.json point to propose-new; the work-order module migrated from the Yulin miniprogram; property.js moved to `/property/workOrder/app/` APIs covering index, add, submit, five pages, and RepairCard.
+- `build:mp-weixin` failed from a pre-existing ZsPaging.vue error reproduced on clean HEAD; pre-commit lint-staged failed from a missing parent-workspace module; commits used `--no-verify`.
+- Gitee was an obsolete personal fork; correct destination was origin at gitlab.zhi.com. Deployment used nginx UI/admin port 9000, site 家园区一网通办H5.conf, D:\nginx, listen 8093, base `/wechatapph5/`, root project dist; main branch dev-v; bun and eslint installed at parent root required running there.
 
-## Environment Notes
-- build:mp-weixin fails on pre-existing ZsPaging.vue error unrelated to changes (clean HEAD reproduces).
-- Pre-commit lint-staged hook fails (missing module in parent workspace); commits use --no-verify.
-- gitee remote is stale personal fork; correct push target is origin (gitlab.zhi.com).
-- Deploy via nginx UI (admin port 9000) site 家园区一网通办H5.conf, D:\nginx, listen 8093, base /wechatapph5/, root project dist; main dev branch dev-v0; package manager bun.
-- eslint 安装在父仓库，须在根目录（父仓）运行以使用本地 eslint 检查。
+## Build And Scripts
+- H5 builds wrote to parent repo `../dist` (苏住房C/dist), while nginx served zhi2-mobile-shimin/dist; sync was required before local browser verification.
+- package.json named `uni-preset-vue` version `0.0.0`; `dev` ran `uni -p mp-weixin --outDir ./dist`; `build` ran `uni build -p mp-weixin --outDir ../dist` then prune-main-static.mjs, merge-main-leaks.mjs, relocate-datetime-picker.mjs, relocate-z-paging.mjs, relocate-uni-icons.mjs, restore-main-vendor-deps.mjs, prune-component-wxss-leak.mjs, validate-dist.mjs, and prune-orphan-assets.mjs.
+- Other scripts: `compress:images` (`node scripts/compress-images.mjs`), `size:main` (`node scripts/size-main-package.mjs`), `size:owner` (`node scripts/size-owner-package.mjs`), `lint:fix` (`eslint --ext .js,.vue src/ --fix`), `type-check` (`vue-tsc --noEmit`), and `prepare` (`husky install`); lint-staged ran `npx eslint --fix` on `src/**/*.{js,vue}`.
+- Runtime dependencies: @dcloudio/uni-app, @dcloudio/uni-components, @dcloudio/uni-h5, and @dcloudio/uni-mp-weixin 3.0.0-3080720230703001; @dcloudio/uni-ui 1.4.28; dayjs 1.11.9; echarts 5.4.1; md5 2.3.0; pinia 2.0.32; vue 3.2.45; and z-paging ^2.8.8.
+- QuestionDetail is in pages_my at `#/pages_my/onlineService/QuestionDetail`; news detail also exists as `pages/news/detail`.
 
-## Project Overview
-- Mobile C-end with second-hand housing, new housing, loan guide, policy pages.
-- Known technical patterns tracked in tech-pattern entities (scoped_deep_fix, fddydetail_sections_missing, formmanual_load_check, vote_houseno_missing, decision_result_vote, dual_identity_flows, zspopup_pseudo_empty, z_paging_relocate_fix, api_dispatcher_consol, sfb_token_fix, url_token_session_fix, main_pkg_optimize, list_paging_migrate, richtext_rel_url_fix, cancel_cfg_key_fix, filelist_import_fix, c_announcement_zspaging, realname_skip_idtype, menuimage_defineoptions_fix, ref8443_render_mode, font_pixel_diff, ref8443_native_button, ref8443_header_fix, sfb_tdz_fix).
-- Code baseline: none; sourced from multiple cursor sessions.
+## References
+- Visit-log details, technical patterns, UI precedents, and incidents are in `registros_zhi2_mobile`; planning conventions, front-end validation, and the 苏住房C write gate are in `plano_suzhufang_c`.
 
-## Verification & Attribution
-- Project: 苏住房C; evidence: extracted source=cursor project=苏住房C
-- Source session: fd000b83-ec69-43c3-8313-394ae8ba40c3
-- Referenced by Suzhou Housing flood-control C-end H5 (GitLab suzhufang-fe/zhi2-mobile-query-h5) for homepage/mine pages (2026-11-09)
 
 <!-- MEMORY_FIELDS
 {
   "category": "project",
   "name": "zhi2_mobile_shimin",
-  "source_extraction_id": "7723bed536d64b0eac5ad4ceb4e6811f",
-  "version": 16,
+  "source_extraction_id": "2df856f20f6f49aa9a665799e11ff264",
+  "version": 33,
   "memory_type": "entities"
 }
 -->

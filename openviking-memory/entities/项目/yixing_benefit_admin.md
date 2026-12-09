@@ -7,7 +7,8 @@ verdict_note: VoteQrcodeDialog.vue 实机使用 VITE_APP_OWNER_DECISION_DETAIL_U
 宜兴公共收益后台项目使用 GitLab `gitlab.zhi.com-zhi-wuxi-yixing-benefit-fe-zhi2-web-admin-h5-g-unlimited`，主仓含 `zhi2-web-admin` 子模块，分支 `develop/v2.6.1-yixing`。
 
 ## 构建与配置
-- 生产构建命令为 `npm run build`（`vite build --logLevel error`），Vite 从主仓 `env/` 目录加载 `.env.production`，产物输出到主仓 `dist/`。
+- 生产构建命令为 `npm run build`（`vite build --logLevel error`），Vite 从主仓 `env/` 目录加载 `.env.production`，产物输出到主仓 `dist/`；2026-12-04 会话中因缺 `cross-env` 改用 `vite` 直跑绕过。
+- 本地验证环境：部署面板 `宜兴公共收益/local` 为 `http://localhost:8089`，`dist_root=D:/repository/宜兴公共收益/dist`；子模块 build 产物落到父仓 `dist`，8089 站点可直接访问。该站点需登录（验证码），面板 `login_user` 为空且无 `secret_ref`，历史记忆与 OpenViking 均无凭据，实机验证需用户提供账号密码。
 - `VoteQrcodeDialog` 用 `VITE_APP_OWNER_DECISION_DETAIL_URL` 加 `?id=${decisionId}` 生成表决二维码，选举二维码用 `VITE_APP_OWNER_ELECT_DETAIL_URL`。
 - 2026-11-05 修复后的生产配置为 `VITE_APP_OWNER_DECISION_DETAIL_URL = "http://61.177.132.131:3080/#/pages_owner/decision/detail"` 与 `VITE_APP_OWNER_ELECT_DETAIL_URL = "http://61.177.132.131:3080/#/pages_owner/elect/detail"`。
 - 生产 env 未定义 `VITE_APP_MOBILE_NAME`，会影响 `appName`「XX扫一扫」文案显示（当时判定为表面问题）。
@@ -26,8 +27,8 @@ verdict_note: VoteQrcodeDialog.vue 实机使用 VITE_APP_OWNER_DECISION_DETAIL_U
 {
   "category": "项目",
   "name": "yixing_benefit_admin",
-  "source_extraction_id": "49213c6f3b7c44fda78dc446b7199b48",
-  "version": 1,
+  "source_extraction_id": "397294d39bc84970bb3fd6564cc4e1c2",
+  "version": 2,
   "memory_type": "entities"
 }
 -->
