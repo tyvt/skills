@@ -1,29 +1,35 @@
----
-audit_status: valid
-last_checked: 2026-11-30T08:06:16+08:00
-verdict_note: 实机核对提交 21766e33(6组修复)与 4e25406e 均存在：.gitignore 补 _bak_/tool-error-today.json/zentao_file_21、README 对齐 skill 列表并含 dsh-explore/agent-cost-hygiene、plan-gate fail-open→block、agent-cost-hygiene 阈值改指 dsh-token-policy、token-models selftest 文件在；zentao_fetch.py/zentao_resolve.py/validate-offtask.ps1 已删。与工作记录一致。
----
-# tyvt_skills 2026-11-14 工作记录
-tyvt_skills 仓库在 2026-11-14 的修复实施与工具裁剪事件。
+# tyvt_skills 2026-11-14 Work Record
+The tyvt_skills repository had a 2026-11-14 fix implementation and tool-trimming event.
 
-## 修复实施
-- 6 组修复（13 文件 selftest 全绿）提 21766e33 推 origin/main：仓库卫生（.gitignore 补 _bak_*/tool-error-today.json/zentao_file_21*）、文档漂移（README 对齐 17 skill，dsh-explore hook 改名）、注释配置（plan-gate fail-open→block，headless 停 cursor 三模型）、硬编码路径改 env/相对、去重（agent-cost-hygiene 阈值改指 dsh-token-policy）、测试（token-models selftest 21/21）。
-- 第二轮提 4e25406e 推 origin/main：删 zentao_fetch.py、zentao_resolve.py、validate-offtask.ps1 并修正引用。
-- 审计于 2026-11-28T04:19:55+08:00 判为有效：git cat-file 确认提交 21766e33、4e25406e 均存在，README 提及 dsh-explore/agent-cost-hygiene，与工作记录一致。
+## Audit Metadata
+- Audit status: valid; last checked at 2026-11-30T08:06:16+08:00.
+- The 2026-11-30 verdict said a real-machine check confirmed commits `21766e33` (six fix groups) and `4e25406e` existed.
+- The verdict noted `.gitignore` additions for `_bak_`, `tool-error-today.json`, and `zentao_file_21`; README aligned the skill list and included `dsh-explore` and `agent-cost-hygiene`.
+- The verdict noted `plan-gate` changed from fail-open to block, `agent-cost-hygiene` thresholds pointed to `dsh-token-policy`, and the `token-models` selftest file existed.
+- The verdict noted `zentao_fetch.py`, `zentao_resolve.py`, and `validate-offtask.ps1` were deleted, and the work record was consistent.
 
-## 工具裁剪
-- 2026-11-14 工具裁剪批 2 草案 .plan/p1a-batch2-session-workflow-20261114.md（session_query + workflow，待用户拍板）。
+## Fix Implementation
+- Six fix groups touched 13 files with selftests all green and were committed as `21766e33` and pushed to `origin/main`.
+- The fix groups covered repository hygiene (`.gitignore` for `_bak_*`, `tool-error-today.json`, `zentao_file_21*`), documentation drift (README aligned to 17 skills and `dsh-explore` hook renamed), and configuration/comments (`plan-gate` fail-open to block; headless stopped the three Cursor models).
+- The fix groups also changed hardcoded paths to env/relative paths, deduplicated `agent-cost-hygiene` thresholds to point to `dsh-token-policy`, and added tests (`token-models` selftest 21/21).
+- A second commit `4e25406e` was pushed to `origin/main`, deleting `zentao_fetch.py`, `zentao_resolve.py`, and `validate-offtask.ps1` and fixing references.
+- An audit at 2026-11-28T04:19:55+08:00 judged the record valid by using `git cat-file` to confirm both commits, README mentions of `dsh-explore` and `agent-cost-hygiene`, and consistency with the work record.
+
+## Tool Trimming
+- The 2026-11-14 tool-trimming batch 2 draft was `.plan/p1a-batch2-session-workflow-20261114.md` and covered `session_query` plus workflow.
+- The draft was pending the user's decision.
+
 
 <!-- MEMORY_FIELDS
 {
   "category": "事件",
   "name": "tyvt_skills_20261114",
+  "source_extraction_id": "624cfc720b04467c8385c3ef3c911067",
   "source_extraction_ids": [
     "06401e30356f44b7931a89723cf979f0",
     "56afe6d268ed4224b7de33d546af5e42"
   ],
-  "version": 2,
-  "source_extraction_id": "740ddadc5e6c460e9a7fc67c705b5237",
+  "version": 3,
   "memory_type": "entities"
 }
 -->

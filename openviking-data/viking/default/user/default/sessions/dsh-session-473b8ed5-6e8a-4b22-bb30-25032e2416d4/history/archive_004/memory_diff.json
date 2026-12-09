@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-473b8ed5-6e8a-4b22-bb30-25032e2416d4/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T02:14:22.262430+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/tech_doc/date_point_addon.md",
+                "memory_type": "entities",
+                "after": "# Fund chart tooltip date point addon handoff\nThis entity records the fund repository chart tooltip date-point multiplier change handoff at 2026-12-09, including implementation, verification, next-hop scheduling, and pending closeout.\n\n## Chain State\n- chain_id=fund-chart-tooltip-date-point-addon; hop=1/maxHops=10; P0 hard handoff executed after equivalent cost reached 1.01M>1.00M, session stopped at a clean step boundary.\n- Handoff doc `D:/plan/fund/HANDOFF-CHAIN-fund-chart-tooltip-date-point-addon-hop1-20261209-1001.md` (9 sections); new session reads §9 first, reports goal/todos first, does not rerun completed items, and treats the document as authoritative on conflicts.\n- Continue rule: if §4 unfinished and cost ceiling is hit again, continue to hop=2; if §4 empty or hop>=10, report chain termination and do not schedule.\n- Next hop scheduled `schedule-10ce4daa-7f4c-402b-9f76-e782a9532fad` (title \"接续图表tooltip日期点位倍投改动（成本交接·hop1/10）\", RRULE FREQ=DAILY COUNT=1, DTSTART Asia/Shanghai 2026-12-09T10:02:03), target=new_once to session `session-f67bf05a-7e7d-4ea3-83ac-7c5c0bbe2cec`, cwd=`D:\\repository\\fund`, agentPreset=standard, status=active.\n\n## Goal and Implementation\n- Goal: add date+point into tooltip; remove decimal \"建议倍数\"; 双创 (399006/000688) show \"倍投 2倍/3倍\" only when drawdown >20%/30%; 红利 and 美股 have no multiplier logic.\n- Code fully landed and verified but NOT committed.\n\n## Verification Evidence\n- `py_compile` OK; `node --check` OK; `pytest` 23 passed; `backtest.py -m trade` EXIT=0 regenerated HTML (13.35MB, grep found new fields, old decimal rows 0).\n- Browser eval: tooltip text contains 日期/点位; NDX has no multiplier row; 创业板 0.9% drawdown day has no multiplier row; all match the spec.\n\n## Pending Todos\n- Frontend verification gate: hover a 双创 drawdown>20% buy day and screenshot to confirm \"倍投 2倍/3倍\" appears; screenshot 红利/美股 to confirm no multiplier.\n- Screenshot self-check → present + inline in body → user confirmation; only then commit/push this chain's 4 files (14 unrelated dirty files excluded; no Zentao writeback).\n- Clean `$TEMP` probe/log artifacts; background task `bash-17d3404d48ea4dde` (open blank page) ended normally with no action needed."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/程序/fund.md",
+                "memory_type": "entities",
+                "before": "# 指数定投策略（fund 仓库）\nD:\\repository\\fund 中的指数定投策略项目，基于估值分位、股债利差、价格位置等指标生成买入/观望/卖出信号，支持本地报告、微信定时推送与回测；\"定投\"指估值与价格条件驱动的分批投入，不是固定日期扣款。\n\n## 项目范围与入口\n- 覆盖 5 只指数（宽基 2 + 创业板 1 + 美股 2）；README 表格列出 000688 科创50、399006 创业板指、NDX 纳斯达克100、SPX 标普500\n- 环境要求 Python 3.10+，依赖 pandas、akshare、requests、beautifulsoup4、curl_cffi、lxml、duckdb、pyarrow\n- 主要入口：report.py（本地报告）、push.py（微信推送）、setup_task.bat（工作日 14:00 定时任务）、backtest_trade_signals.py（买卖口径回测）\n- 微信推送用 Server酱，密钥配置在 push.env 的 SERVERCHAN_SENDKEY\n\n## 数据源与同步\n- 完整数据源清单见 DATA_SOURCES.md；URL 注册表见 data_sources.py（中证、东财、FRED、新浪等）\n- sync_data_cache.py 拉取六只指数及估值所需历史数据到 cache/，支持 --check-local 检查与 FUND_OFFLINE 只读本地缓存模式\n- sync_market_duckdb.py 负责 DuckDB 数据同步；scripts/validate_data_baostock.py 做数据源交叉验证（baostock/国债/ETF/美股 PE）\n- 美股估值：指数价格取 FRED + akshare 新浪美股指数，10Y 美债取 FRED DGS10 + akshare 备用\n\n## 估值与回测架构\n- PE/PB 分位窗口约 10 年（2520 交易日）；买入侧用近 252 交易日价格位置过滤\n- 美股用 Forward PE，配 PEG 回退逻辑（显式配置→隐含增速→5 年历史增速→兜底 NDX 19%）\n- VectorBT 向量化回测用独立 .venv-vectorbt，固定 vectorbt==0.28.5，结果输出到 output/vectorbt/\n- 本地 Parquet 数据湖合并 StockDB 日 K/估值与 RQAlpha bundle 的交易日历、涨跌停、分红送转等元数据，不依赖 market.duckdb",
+                "after": "# 指数定投策略（fund 仓库）\nD:\\repository\\fund 中的指数定投策略项目，基于估值分位、股债利差、价格位置等指标生成买入/观望/卖出信号，支持本地报告、微信定时推送与回测；\"定投\"指估值与价格条件驱动的分批投入，不是固定日期扣款。\n\n## 项目范围与入口\n- 覆盖 5 只指数（宽基 2 + 创业板 1 + 美股 2）；README 表格列出 000688 科创50、399006 创业板指、NDX 纳斯达克100、SPX 标普500\n- 环境要求 Python 3.10+，依赖 pandas、akshare、requests、beautifulsoup4、curl_cffi、lxml、duckdb、pyarrow\n- 主要入口：report.py（本地报告）、push.py（微信推送）、setup_task.bat（工作日 14:00 定时任务）、backtest_trade_signals.py（买卖口径回测）\n- 微信推送用 Server酱，密钥配置在 push.env 的 SERVERCHAN_SENDKEY\n\n## 数据源与同步\n- 完整数据源清单见 DATA_SOURCES.md；URL 注册表见 data_sources.py（中证、东财、FRED、新浪等）\n- sync_data_cache.py 拉取六只指数及估值所需历史数据到 cache/，支持 --check-local 检查与 FUND_OFFLINE 只读本地缓存模式\n- sync_market_duckdb.py 负责 DuckDB 数据同步；scripts/validate_data_baostock.py 做数据源交叉验证（baostock/国债/ETF/美股 PE）\n- 美股估值：指数价格取 FRED + akshare 新浪美股指数，10Y 美债取 FRED DGS10 + akshare 备用\n\n## 估值与回测架构\n- PE/PB 分位窗口约 10 年（2520 交易日）；买入侧用近 252 交易日价格位置过滤\n- 美股用 Forward PE，配 PEG 回退逻辑（显式配置→隐含增速→5 年历史增速→兜底 NDX 19%）\n- VectorBT 向量化回测用独立 .venv-vectorbt，固定 vectorbt==0.28.5，结果输出到 output/vectorbt/\n- 本地 Parquet 数据湖合并 StockDB 日 K/估值与 RQAlpha bundle 的交易日历、涨跌停、分红送转等元数据，不依赖 market.duckdb\n\n## 买点条件阈值\n- 回测 HTML tooltip 显示买点条件阈值：美股（NDX）趋势熔断需≥5%，收盘≤买入上限方可定投\n- A 股（创业板指）买点阈值：PEG(近5年增速)需≤2.2、大盘PE分位需≤60、近30日低点买入需≤该低点×1.06（较该低点涨幅≤6%）；回撤加码严格大于20%→2倍、>30%→3倍"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

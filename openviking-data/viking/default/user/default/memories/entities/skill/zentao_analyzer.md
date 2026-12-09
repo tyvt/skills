@@ -21,6 +21,7 @@ The zentao-analyzer skill supports ZenTao defect root-cause analysis, evidence c
 - `getTrueInfo.fieldName` is a backend mapping name (`idNumber→legalPersonIdNumber`, `phone→contactPhone`); when mapping is unknown, confirm `companyRecordId` is actually in the detail response (grep/print) before calling `getCompanyRecordDetail(companyRecordId)`, otherwise the fix is a no-op.
 - If information is insufficient, query parent tasks (`parent`) and `zt_storyspec.spec`; use `git log --grep` for cross-project history; credentials live in `credentials.py` and must not be requested from the user, used via bare `Invoke-WebRequest`, or read with vision from internal URLs.
 - Describe `zt_action`/`zt_bug` before querying because column names differ from expectations; on 2026-12-01 bug7153 reference paths were restricted, but the known DBX flow still queried bug/comments/steps and long steps were read in chunks.
+- The `新禅道` DB behaves as MySQL (ERROR 1146), not Dameng: `ALL_TAB_COLUMNS` is unavailable, so use `DESCRIBE <table>` instead. `zt_story` has `title` not `name`, and story spec text is in `zt_storyspec`.
 
 ## Workflow And Writeback
 - User-specified landing locations are hard constraints; temporary files go outside the project; the 2026-11-26 full task flow is plan file, todo check gate, plan-review score, user confirmation (`approved_sha256`), implementation, build, timestamped screenshot-based frontend validation, and ZenTao writeback.
@@ -29,13 +30,12 @@ The zentao-analyzer skill supports ZenTao defect root-cause analysis, evidence c
 - For tasks, set `zt_task.status='done'` (real enum `wait/doing/done/closed/cancel/pause`; not `finished`), write `finishedBy`/`finishedDate`, set `left=0` and consumed hours, write `zt_taskestimate(task,date,left,consumed,account,work,order)` with action `recordworkhour`, and explicitly set `assignedTo=openedBy` with `assignedDate`; use `zt_action` objectType `task` actions `finished`, `recordworkhour`, and `assigned`, then SELECT-verify `status/consumed/left/assignedTo` before commit.
 - ZenTao link mappings are `m=bug&f=view&bugID=` → `zt_bug`, `m=task&f=view&id=` → `zt_task`, and `m=story&f=view&storyID=` → `zt_story` + `zt_storyspec`; bugs use `resolvedBuild` (not `build`), `INSERT zt_action` strictly uses 14 columns with `files` NULL (bug6369/bug6401 column-count failures), mcp_gateway prevalidates INSERT column/value counts and common omissions (`files` NULL, `extra` resolution, backticked `read`, vision `'rnd'`, seq 614), and path-restricted grep failures mean links/reparse points/special objects were not traversed so the real target path must be inspected with `realpath` without bypassing no-follow protection.
 
-
 <!-- MEMORY_FIELDS
 {
   "category": "skill",
   "name": "zentao_analyzer",
-  "source_extraction_id": "d261c4c8e86440f898e51cf73e0efdf9",
-  "version": 21,
+  "source_extraction_id": "abf7c0aaa7384de8921316f5abeb82c4",
+  "version": 22,
   "memory_type": "entities"
 }
 -->

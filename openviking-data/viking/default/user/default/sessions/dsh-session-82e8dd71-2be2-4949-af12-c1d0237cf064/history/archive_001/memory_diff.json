@@ -1,7 +1,7 @@
 {
     "archive_uri": "viking://user/default/sessions/dsh-session-82e8dd71-2be2-4949-af12-c1d0237cf064/history/archive_001",
     "trace_id": null,
-    "extracted_at": "2026-12-08T07:55:01.103786+00:00",
+    "extracted_at": "2026-12-08T19:13:20.891286+00:00",
     "operations": {
         "adds": [
             {
@@ -18,6 +18,21 @@
                 "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/preferences/tiany/zentao_workflow.md",
                 "memory_type": "preferences",
                 "after": "- Only operate on new ZenTao at http://zentao-biz.zhi.com; use DBX connection \"新禅道\" for query and write.\n- Never write to the old ZenTao database because its ID space overlaps with the new one.\n- Read zt_action comments first before any work; backend interface changes are recorded in comments, not in steps.\n- Download attachments to D:\\禅道附件\\<类型>\\<id>\\ and reuse the local cache; never store them in the project directory.\n- Use magpie-vision analyze_image text descriptions for screenshots, not read_image or vision on internal URLs.\n- Reproduce browser-observable bugs with agent-browser before writing a fix plan.\n- Query real data (table schema or a sample row) before reading business code when field names, enums, or API returns are uncertain.\n- Put temporary files outside the project: $env:TEMP\\zentao-<id>\\ on Windows or ${TMPDIR:-/tmp}/zentao-<id>/ elsewhere."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/tool/dbx.md",
+                "memory_type": "entities",
+                "after": "# DBX\nDBX is the database query and write-back tool used by the zentao-analyzer skill.\n## Invocation\n- In mcp_gateway, server \"dbx\" only lists tools; execution requires tool and arguments, with SQL passed as the sql parameter.\n- Use the fixed mcp_gateway template with tool \"dbx_execute_query\", connection_name \"新禅道\", and sql; tool \"query\" returns tool not found.\n- Every dbx_execute_query call must include connection_name or connection_id; omitting it causes CONNECTION_NOT_FOUND.\n## Queries\n- For Dameng table discovery, use \"SELECT OWNER, TABLE_NAME FROM ALL_TABLES WHERE TABLE_NAME LIKE '%<keyword>%'\" instead of dbx_list_tables; for bug6369 and bug6401 the pattern is ignored, and querying business tables without schema reports an invalid table name.\n- After finding the schema, use \"SELECT COLUMN_NAME, DATA_TYPE FROM ALL_TAB_COLUMNS WHERE OWNER='<schema>' AND TABLE_NAME='<table>'\"; prefer ALL_TAB_COLUMNS over dbx_describe_table, which needs an explicit owner or returns No columns found.\n- Long steps/comment cells truncate at about 200 characters and SUBSTRING segmentation is incomplete; use UNION ALL rows or dbx_execute_and_show, then git log if still incomplete.\n- Merge multiple queries for the same connection and object into one semicolon-separated multi-statement SQL call.\n## Transactions\n- Read-only connections reject writes; use dbx_open_session(enable_transactions=true), dbx_begin_transaction, write, recheck, then dbx_commit_transaction or rollback.\n- During transactions, include the same session_id and connection for UPDATE and INSERT, and SELECT-recheck status, consumed, left, and assignedTo before commit.\n- After commit, recheck once without a session and close the session.\n## Debugging\n- Each prohibition may be retried once; after the second failure, switch SQL or tool.\n- Root-cause order is symptoms, then real data, then code; uncertainty about field names, enums, or return structures is a blocker, not a suggestion.\n- Read commented actions before modifying a bug because they may contain requirement changes or backend notes; later comments override steps, and API paths, input parameters, and field names should be copied verbatim before checking code."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/skill/zentao_analyzer.md",
+                "memory_type": "entities",
+                "after": "# zentao-analyzer\nThe zentao-analyzer skill is a local toolkit for Zentao analysis, DBX querying, file inspection, and upload helpers.\n## Location\n- The workspace root shown was D:\\repository\\苏住房G, and the skill directory was D:\\repository\\skills\\zentao-analyzer.\n- Reference files listed were CASES.md, DBX.md, and SKILL.md.\n## Files\n- Listed helper files were _review.json, credentials.py, yapi_fetch.py, zentao-resolve.mjs, zentao_file.py, zentao_gif.py, zentao_html.py, and zentao_upload.py.\n- DBX.md was described as split from SKILL.md.\n## Usage\n- DBX.md is intended to be read only when performing DBX queries or write-backs, not together with the entry skill."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/schema/zentao_database.md",
+                "memory_type": "entities",
+                "after": "# Zentao Database\nThe Zentao database reference describes status enums, action records, and detail-query paths used by the analyzer.\n## Bug Records\n- zt_bug columns include id, title, status, severity, openedBy, openedDate, resolvedBy, resolvedDate, resolution, resolvedBuild, assignedTo, product, project, and execution.\n- zt_bug uses resolvedBuild, not build.\n- Bug status flow is active to resolved to closed.\n- resolution values are bydesign, duplicate, external, fixed, notrepro, postponed, willnotfix, and productized.\n## Task Records\n- zt_task completion status is done; real enums are wait, doing, done, closed, cancel, and pause, so completion is done, not finished.\n- Completing a task writes finishedBy and finishedDate, sets left to 0, and requires consumed to be filled.\n- Work hours are stored in zt_task.consumed, zt_task.left, and zt_task.estimate; task estimate details use zt_taskestimate(task,date,left,consumed,account,work,order), where account is the operator and work is the work content.\n- Assignment to the creator uses assignedTo = openedBy even when already equal, and assignedDate is updated.\n## Action Records\n- zt_action(objectType='task') actions are finished, recordworkhour, and assigned; commented cannot replace those elements.\n- INSERT zt_action strictly uses 14 columns and files must be NULL.\n- For resolved bugs, extra stores the resolution, vision is 'rnd', `read` must be backtick-quoted, product can be a plain number or comma-wrapped value consistent with other bugs from the same product, and comment is HTML with root cause, fix, and verification evidence such as build time, deployment site, and commit number.\n## Detail Queries\n- Bug detail URL m=bug&f=view&bugID= maps to zt_bug; task detail URL m=task&f=view&id= maps to zt_task; story detail URL m=story&f=view&storyID= maps to zt_story plus zt_storyspec.\n- For subtasks where parent > 0 or the body is empty, query the parent task and zt_storyspec.spec.\n- For cross-project reuse, search git history with git log --grep=<keyword>."
             }
         ],
         "updates": [],
@@ -25,7 +40,7 @@
     },
     "skipped_operations": [],
     "summary": {
-        "total_adds": 3,
+        "total_adds": 6,
         "total_updates": 0,
         "total_deletes": 0,
         "total_skipped": 0

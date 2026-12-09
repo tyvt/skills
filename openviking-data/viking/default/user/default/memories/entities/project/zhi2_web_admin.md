@@ -1,38 +1,29 @@
-# zhi2-web-admin
-zhi2-web-admin is an integrated real-estate service platform portal and a git submodule of the main 苏州市房地产监测V3 repository at `D:\repository\门户\zhi2-web-admin`.
+# zhi2_web_admin
+zhi2-web-admin é um portal de plataforma integrada de serviços imobiliários e um submódulo Git do repositório principal Suzhou Real Estate Monitoring V3 em `D:\repository\门户\zhi2-web-admin`.
 
-## Repository Workflow
-- At `2026-11-28T01:45:11+08:00`, version.json, returnRawResponse, LEASE_CHANGE_FLOW_BUS_CODE, common-errors.md, and repository structure were validated; `utils/request.js:215` allows raw response passthrough.
-- Push order was submodule first, then parent gitlink commit/push; after build version.json was restored; untracked build outputs and modified `env/.env` in the parent remained unchanged; on 2026-11-09 parent gitlink `77a7e6dee` matched HEAD.
-- On 2026-12-01 ZenTao 3034 husky pre-commit/pre-push failed because of permissions; `git -c core.hooksPath=/dev/null` bypassed hooks without content changes; `docs/frontend/common-errors.md` was changed only in the working copy; E-046 was added on 2026-11-09 and E-052 on 2026-11-13.
-- suzhufang-li was on the bug5897 worktree and the main checkout was detached HEAD; after commit it was necessary to sync the main checkout and update the parent gitlink (2026-11-10).
-- Empty submodule directories or missing `.git` could be restored with `git submodule update` (2026-11-09); in Chinese paths, the `.git` pointer could falsely show `modified content` even though UTF-8 was correct.
+## Fluxo de repositório
+- Em 2026-11-28T01:45:11+08:00, `version.json`, `returnRawResponse`, `LEASE_CHANGE_FLOW_BUS_CODE`, `common-errors.md` e a estrutura do repositório foram validados; `utils/request.js:215` permite passagem bruta da resposta.
+- A ordem de push era submódulo primeiro, depois commit/push do gitlink pai; após build, `version.json` era restaurado; saídas de build não rastreadas e `env/.env` modificado no pai permaneciam inalterados; em 2026-11-09 o gitlink pai `77a7e6dee` correspondia ao HEAD.
+- Em 2026-12-01, ZenTao 3034 teve falha de hooks husky pre-commit/pre-push por permissões; `git -c core.hooksPath=/dev/null` contornou hooks sem mudanças de conteúdo; `docs/frontend/common-errors.md` foi alterado apenas na cópia de trabalho; E-046 foi adicionado em 2026-11-09 e E-052 em 2026-11-13.
+- `suzhufang-li` estava na worktree `bug5897` e o checkout principal em HEAD destacado; após commit foi preciso sincronizar o checkout principal e atualizar o gitlink pai em 2026-11-10.
+- Diretórios vazios de submódulo ou `.git` ausente podiam ser restaurados com `git submodule update` em 2026-11-09; em caminhos chineses, o ponteiro `.git` podia mostrar modificado falsamente embora UTF-8 estivesse correto.
 
-## Baseline and Cautions
-- Baseline on 2026-11-14: parent had 3 changes, submodule was clean, baseline/test/production builds in worktrees passed, marker/artifact branch hash was `b48629cd4`, artifacts were in dist, and artifact scan, site-root check, and screenshot interaction check remained pending.
-- `companyRecord.js` without `LEASE_CHANGE_FLOW_BUS_CODE` made `AgencyBasicInfoDetail.vue` fail; `0049c14e3` defined `'zljgbgxq'` (租赁代理), but export was still pending (2026-11-11); `develop/v2.6.2-suzhufang` incorporated bug6369, bug6540, bug6568, bug6577, bug6576, bug5819, bug6582, while `develop/v3.0.0` fixed bug6563 by adding an institution type field to the agency personnel change form.
-- `src/views/benefit/pubAllotNotice/detail.vue` had a previous unstaged/uncommitted change that had to be preserved; task 2468 top navigation and ZenTao 3004 large-screen top bar background/icon had separate cards.
-- On 2026-11-13, 3 duplicate `uploadTip` blocks were removed from the registration page; the footer key-data navigation commit was `50d3a8961` (`style(home-v2)`), changed only `KeyDataNav.vue` and `SectionCard.vue`, passed lint and push; submodule `26282982b` went to `develop/v3.0.0` and parent gitlink was `26ae481b`.
+## Linha de base e cautelas
+- Linha de base em 2026-11-14: pai com 3 alterações, submódulo limpo, builds baseline/test/production em worktrees passaram, hash do branch de marcador/artefato `b48629cd4`, artefatos em `dist`, e varredura de artefatos, checagem da raiz do site e checagem de interação por screenshot ainda pendentes.
+- `companyRecord.js` sem `LEASE_CHANGE_FLOW_BUS_CODE` fazia `AgencyBasicInfoDetail.vue` falhar; `0049c14e3` definiu `zljgbgxq` para agência de locação, mas exportação ainda pendia em 2026-11-11; `develop/v2.6.2-suzhufang` incorporou bug6369, bug6540, bug6568, bug6577, bug6576, bug5819 e bug6582; `develop/v3.0.0` corrigiu bug6563 adicionando campo de tipo de instituição ao formulário de alteração de pessoal da agência.
+- `src/views/benefit/pubAllotNotice/detail.vue` tinha alteração prévia não preparada/não confirmada que devia ser preservada; tarefa 2468 da navegação superior e ZenTao 3004 da barra superior/ícone de tela grande tinham cartões separados.
+- Em 2026-11-13, 3 blocos duplicados `uploadTip` foram removidos da página de registro; o commit da navegação de dados-chave do rodapé foi `50d3a8961` (`style(home-v2)`), alterando só `KeyDataNav.vue` e `SectionCard.vue`, com lint e push aprovados; submódulo `26282982b` foi para `develop/v3.0.0` e gitlink pai `26ae481b`.
+- Em 2026-12-09, o build serial G começou às 09:15:40+08:00 e terminou às 09:17:36+08:00 com exitCode 0 e 116s; gerou 410 símbolos sprite e `version.json` versão 2.6.1, buildTime `2026/12/9 09:15:44`, gitHash `4bf71aee1`, branch `develop/v2.6.2-suzhufang`, env production, confirmando que falhas anteriores eram contenção concorrente de recursos.
 
-## Task and Bug Results
-- ZenTao 3034 on 2026-12-01 removed "业务状态" from the lease contract entry detail header while keeping entry number and registration date; `src/views/presale/leaseContractEntry/detail.vue` was changed in `headTitleList`, with `bizStateOptions` and `getDicts(bizState)` cleaned; submodule `6f67c7894`, parent `ed3c092f`, pushed to `develop/v3.0.0`; route `/leaseContract/leaseContractRegister/:tableid`.
-- ZenTao 3033 on 2026-12-01 changed the "项目名称" filter in the sales contract signing list to match the building table; related files were changed, commit `07fc988224fc24d2b206aacc029a1cab820ff82a`, parent gitlink `715b63f`.
-- ZenTao 3021 on 2026-12-01 unified floorplan/P0-P1/UAT五进 codes; in hop8 on 2026-12-02, submodule `5024fe51f` (unified floorplan) and `18064861e` (version.json) were pushed to origin/develop/v3.0.0 with parent `71cb495`; in floorplan-hop8-ui-align on 2026-12-03, list border and padding were set at the 21st jump, submodule `867e7c4ef` and parent `5b41c43` were pushed to origin/develop/v3.0.0, and parent rebase resolved conflict using the gitlink descendant `867e7c4` with remote `c5a9d34`; writeback and closure were left to related cards.
-- bug6559: 惠山 `6fc3bb94d` and Suzhou Housing `4a32dc38f` changed only detail.vue because pubAllotNotice had no noticeAmount and the value had no fallback; ZenTao resolved/fixed at `zt_action 92984`, visual verification was pending, and the backend Dameng table needed the contract column.
-- ZenTao 7153 on 2026-12-01: agencyPersonnel approval repeatedly called detail/listAppendixPackage; after the fix, browser verification confirmed one POST per refresh and the user accepted; ZenTao resolved/fixed with fileID 25267; submodule `3cb1421c0`, parent gitlink `1175f54`, pushed to `develop/v3.0.0`.
-
-## Monthly Report and Later Fixes
-- On 2026-12-08, `src/views/publicQuery/monthlyReport/detail.vue` had Headline "基本信息" with DetailTemplate contentInfo, ReportItemsTable (`v-if="form.id"`, items/leafValueMap/editable/loading, `@import="handleOpenImport"`), ReportAttachment (`v-if="form.id"`, bus-id String(form.id), attachments, disabled `!editable`, `@refresh="getDetail"`), and operation-btn-group with moduleName/businessName/form/primaryKey/bizState/showEdit for bizState 0 plus save/update/refresh handlers; its "暂存" button was visible when editable with loading `draftLoading` and `handleSaveDraft`, and saved without required-field completeness validation; export was available in any document state, controlled only by `property:monthlyReport:export`, with `exportLoading` and `handleExport`; ReportImportDialog used `visible.sync="importVisible"`, mode, report-id String(form.id||''), and `@imported="handleImported"`; data had primaryKey id, moduleName property, businessName monthlyReport, apiMethod post, items/leafValueMap/attachments empty, `monthSnapshot` for detecting manual current-month changes and recalculating two cumulative columns, `importVisible false`, importMode 'month'/'all', saveType '1' for normal/import current month with backend recalculation and '2' for import all without recalculation, draft/export loading flags, and form fields id/reportName/reportYear/reportMonth/regionCode/regionName/submitted/bizState/approveState/submitTime; editable required formMode 'edit' and bizState 0; contentInfo labels were 填报月份 and 行政区域.
-- `src/views/publicQuery/monthlyReport/components/ReportItemsTable.vue` had title 月报信息, buttons 导入本月 and 导入全部 (`property:monthlyReport:importall`) emitting import 'month'/'all', columns 工作内容 spanning 3, 本月新增, 历史累计, 备注, 填写说明, rows via `buildReportTableRows(items)`, `rowValues` from `leafValueMap[row.itemKey]`, '/' for non-monthEditable rows, `zs-input-number` bound to `monthValue` with `getInputProps(unitAttr)` and a required mark, `displayValue` blank for null/undefined/empty string, `getInputProps` using `getUnitAttrInputProps` with min 0, precision, step, controls false, and CSS with overflow auto, min-width 1200px, fixed layout, bordered padded cells, and styled header/hierarchy/data/remark/instruction/required/align cells.
-- ZenTao 7210 on 2026-12-03: excluding the template in `OpenDetailDialog.vue` removed "是否结息/结息类型" from view/edit modes in owner account "开户详情"; view was validated without fields, edit was not tested due business state and replaced by static check plus user confirmation; submodule `7c752d5f` was pushed to `develop/v2.6.2-suzhufang-maintain`, parent pointer was not updated, ZenTao resolved/fixed fileID 25560. ZenTao 7264 on 2026-12-04: line-break normalization in plain text and rich-text passing in `src/utils/agreementContent.js` fixed agreement line breaks on the institution registration page; submodule `0e1a9e34` and parent `0ca0cad8` were pushed, client injection test confirmed brCount 0→10 and the user accepted, ZenTao resolved/fixed fileID 25857.
-
+## Registros separados
+- Registros detalhados de relatório mensal e itens de trabalho ficam em entidades separadas `monthly_report_detail`, `report_items_table`, `zentao_3034`, `zentao_3033`, `zentao_3021`, `bug6559`, `zentao_7153`, `zentao_7210` e `zentao_7264`.
 
 <!-- MEMORY_FIELDS
 {
   "category": "project",
   "name": "zhi2_web_admin",
-  "source_extraction_id": "5407f838e75c4ddeb78c44d11ac6b723",
-  "version": 69,
+  "source_extraction_id": "f5af9c6245ef43b59d8e6cdd32f167a7",
+  "version": 72,
   "memory_type": "entities"
 }
 -->

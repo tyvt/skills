@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-dda20436-b6af-4f1e-8a9a-76b986af8afc/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T01:06:27.523622+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/memories/entities/苏住房后端技术/访问记录接口biztype参数报错.md",
+                "memory_type": "entities",
+                "after": "# 苏住房后端访问记录接口 bizType 参数报错\n苏住房后端 `/v2.0/article/visitLog/record` 接口用 `@RequestParam` 接收 bizType/bizId，前端用 JSON body 传参导致报「bizType不能为空」。\n\n## 问题现象\n- 前端以 `Content-Type: application/json` 和 `--data-raw '{\"bizType\":3,\"bizId\":\"1916383459998818306\"}'` 调用 POST 接口\n- 后端返回 `{code: 1105, msg: \"bizType不能为空\", data: null}`，body 中已带 bizType=3 仍报空\n- 排查于 2026-12-09，历史记忆无此接口报错记录\n\n## 根因与接口约定\n- `VisitLogController.record` 用 `@RequestParam(\"bizType\") Integer bizType`、`@RequestParam(\"bizId\") Long bizId`，只绑定 query 参数或表单，不解析 JSON body\n- 需改用 query 参数或 `application/x-www-form-urlencoded` 传参，或后端改 `@RequestBody` DTO\n- `VisitBizType` 枚举：1新闻公告、2政策法规、3流程指南、4在线课堂(视频)、5经典案例、6常见问题；本次 bizType=3 为流程指南\n\n## 验证与归属\n- 涉及文件：`VisitLogController.java`、`VisitBizType.java`（service-expand-server 的 `com/zhishu/article/visitLog` 包）\n- 后端仓库：`D:\\repository\\苏住房后端`；查询接口 `GET /v2.0/article/visitLog/count` 同样用 `@RequestParam`"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/tecnologia de backend imobiliário/visit_log_backend.md",
+                "memory_type": "entities",
+                "after": "# VisitLogServiceImpl\n\nImplementação das estatísticas de visitas no backend 苏住房 (service-expand), com inserção síncrona na tabela principal e Redis apenas para contagem PV/UV.\n\n## Arquitetura\n- Arquivo: `D:\\repository\\苏住房后端\\service-expand\\service-expand-server\\src\\main\\java\\com\\zhishu\\article\\visitLog\\service\\impl\\VisitLogServiceImpl.java`; classe `VisitLogServiceImpl implements VisitLogService`.\n- Desenho declarado: INSERT síncrono na tabela principal + Redis apenas para contagem PV/UV + reconstrução preguiçosa quando a chave falta + deduplicação de UV no banco + renovação de TTL de 1 dia.\n- Sem fila, worker, reconciliação agendada nem Bloom filter; todas as operações usam try-catch e não lançam erro.\n- Constantes: `PV_KEY = \"visit:pv:%s:%s\"`, `UV_KEY = \"visit:uv:%s:%s\"`, `GATE_KEY = \"visit:pv:gate:%s:%s:%s\"`, `REBUILD_LOCK = \"visit:rebuild:lock:%s:%s\"`, `GATE_SECONDS = 60L`.\n- Configuração: `${visit.stat.enabled:true}` controla a estatística e `${visit.count.ttl.seconds:86400}` define o TTL padrão em segundos.\n\n## Comportamento\n- `rebuildIfMissing(Integer bizType, Long bizId)`: verifica EXISTS das chaves PV e UV, usa lock Redisson em `REBUILD_LOCK`, repete a verificação dentro do lock, consulta `visitLogMapper.countByBiz` e grava pv/uv no Redis com TTL.\n- `insertOnce(Integer bizType, Long bizId, Integer userType, Long userId)`: gera `traceId` UUID sem hífens, deduplica via `countByTrace` e insere linha `VisitLog` com `visitTime` atual.\n- `resolveUserFromAccessToken()`: obtém o usuário do JWT em `Authorization` como fallback no caminho 8165→9610, quando a requisição não passa pelo gateway e o HeaderInterceptor não tem sessão Redis.\n- Injeções: `VisitLogMapper`, `RedisService`, `StringRedisTemplate` e `RedissonClient` opcional (`@Autowired(required = false)`)."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,15 +1,26 @@
 {
     "archive_uri": "viking://user/default/sessions/dsh-session-b675969c-194b-4a4c-a796-f89f0b7f3d07/history/archive_001",
     "trace_id": null,
-    "extracted_at": "2026-12-07T10:15:53.069743+00:00",
+    "extracted_at": "2026-12-08T19:02:37.680973+00:00",
     "operations": {
-        "adds": [],
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/memories/preferences/gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/禅道回写工作流.md",
+                "memory_type": "preferences",
+                "after": "- task 工单回写不能只留 commented 备注，必须同时完成（status='done'，写 finishedBy/finishedDate、left=0、consumed 已填）、填工时（consumed/left/estimate 并写 zt_taskestimate 明细，动作 recordworkhour）、指派创建人（assignedTo=openedBy，assignedDate 同步）。\n- 前端任务（UI/页面/样式/交互）回写 comment 必须附 agent-browser 验证截图/GIF，禁止无证据空回写；多帧可截 PNG 后用 zentao_gif.py 合成 GIF。\n- 只写新禅道，老禅道库禁止写；回写后复核 resolvedBy/resolvedDate/resolution 已落库。\n- bug 回写用 zentao-resolve.mjs 打印的 mcp_gateway 序列照抄执行，禁止手工拼 INSERT；comment 含引号/换行/HTML 时用 --comment-file 或 --comment-b64，禁止位置参数；脚本内部已把单引号转义为两个单引号。\n- 回写时序：会话展示证据 → 用户确认 → 上传+回写落库 → 最后清理本地产物；上传失败（ERR）必须停下说明，禁止静默略过。\n- 附件上传用 zentao_upload.py（POST /api.php/v1/files，multipart 字段 imgFile + uid，Token header，返回 {id,url}），把 id:ext 列表传给 --attach。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/memories/preferences/gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/dbx 查询规范.md",
+                "memory_type": "preferences",
+                "after": "- 每次 dbx_execute_query 都带 connection_name（或 connection_id），否则 CONNECTION_NOT_FOUND；不能只在有 session_id 时才带。\n- Dameng 找表直接查目录 SQL（SELECT OWNER, TABLE_NAME FROM ALL_TABLES WHERE TABLE_NAME LIKE '%关键词%'），不用 dbx_list_tables（pattern 被忽略）；不带 schema 查业务表会报「无效表名」。\n- dbx_describe_table 必须显式 owner，否则 No columns found；优先 ALL_TAB_COLUMNS 查列。新禅道 MariaDB/MySQL 查列用 information_schema.COLUMNS（无 ALL_TAB_COLUMNS）。\n- 根因顺序：症状 → 先查真实数据（表结构 SELECT COLUMN_NAME ... ORDER BY COLUMN_ID + 样本行 SELECT * WHERE ROWNUM=1 或 LIMIT 1）→ 再读代码；字段名/枚举/返回结构不确定时，先跑出表结构与样本行再读业务代码。\n- 长文本（steps/comment）按 cell 约 200 字截断、SUBSTRING 分段也拿不全时改 UNION ALL 每段一行或 dbx_execute_and_show，仍不全改 git log，不要连续分段试。\n- 每条禁忌最多重试一次，第二次直接换 SQL/换工具；调 mcp_gateway 时 server:\"dbx\" 只用来列工具，执行要带 tool 与 arguments，SQL 参数名是 sql。\n- 取详情按链接映射：m=bug&f=view&bugID=→zt_bug，m=task&f=view&id=→zt_task，m=story&f=view&storyID=→zt_story+zt_storyspec；子任务（parent>0）或正文为空时查父任务与 zt_storyspec.spec；晚于 opening 的 commented 评论优先于 steps，接口路径/入参/字段名原文抄下来再对代码。"
+            }
+        ],
         "updates": [],
         "deletes": []
     },
     "skipped_operations": [],
     "summary": {
-        "total_adds": 0,
+        "total_adds": 2,
         "total_updates": 0,
         "total_deletes": 0,
         "total_skipped": 0

@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-96788e59-8411-43fa-83b7-2bdbb7763f0c/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T07:06:47.161110+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/禅道缺陷/bug7312.md",
+                "memory_type": "entities",
+                "after": "# bug7312 楼幢删除后无法重选\n待提交用款计划详情中删除楼幢后无法重新选择同一楼幢的缺陷，2026-12-09 已修复并端到端验证通过。\n\n## 复现与定位\n- 在待提交（draft）用款计划详情中删除某楼幢后重选同一楼幢即可复现；2026-12-09 编辑态打开草稿可见 2 个表格、无 tabs 与新增按钮。\n- 楼幢子表列：序号、楼幢号、正负零节点-v2、主体结构封顶-v2，节点名「自动化节点版本1021」。\n- 早期 2026-12-09 诊断：jar 与 mapper 均含 the_state='0' 修复，但 selectListByFundPlan 曾返回 total=0、直连本地 9214 返回 500「服务器异常」，根因未定位。\n\n## 修复\n- 后端修复位于 zhi3-prefund 的 RegulatorProjectBuildMapper.xml：selectListByFundPlan（:186）与 selectListByFundPlanChange（:209）的 NOT IN 子查询分别加入 fpd.the_state = '0' 与 fpcd.the_state = '0'，使软删 detail 的 building_no 不再被排除、楼幢可重选。\n\n## 验证与证据\n- 2026-12-09 端到端验证通过：粥粥2幢 删除后重选→确定→保存，页面切到 view 模式（编辑/提交/流程查看）；reload 后粥粥2幢仍在（序号 1），URL formMode=view、id=2130550332687302658。全页截图 `C:/Users/Administrator/AppData/Local/Temp/bug7312-endtoend-20261209-150041.png`（1256×581，225929 bytes，自检有效非空）。\n- 用户要求补拍两张证据：删除后空列表 `C:/Users/Administrator/AppData/Local/Temp/bug7312-empty-after-delete-20261209-150332.png`；选择弹窗中粥粥2幢可选（checkbox 未勾选，监管面积 6100、建筑面积 6800）`C:/Users/Administrator/AppData/Local/Temp/bug7312-selectable-after-delete-20261209-150342.png`；取证后需重选保存复原落地态。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/软件项目/苏州市房地产监测v3.md",
+                "memory_type": "entities",
+                "before": "# 苏州市房地产监测V3\n一个面向房地产监管资金监测的 Web 管理端项目，仓库位于 `D:\\repository\\苏州市房地产监测V3`。\n\n## 项目概况\n- 项目是\"苏州市房地产监测V3\"房地产监管资金监测 Web 管理端（h5-g-unlimited）。\n- 本地仓库路径为 `D:\\repository\\苏州市房地产监测V3`。\n\n## 功能模块\n- 监管协议：监管协议管理、监管标准管理、监管协议签署、监管协议终止、监管账户销户。\n- 资金存入：网签合同、合同网签备案比例变更、合同换房、定金缴款/退款、合同缴款/退款、其他缴款、缴款通知书补录/冲正。\n- 工程与风险：解款节点管理、进度节点变更、不动产首次登记、工程合同备案、风险项目登记/解除。\n- 资金解款：监管解除申请/审核、楼幢售罄申请/管理、用款计划备案/变更、保函备案/替换资金申请/变更、非监管资金申请、非监管用款申请撤销、重点用款申请、监管资金申请/撤销、用款通知书/撤销、托管划拨通知书、监管账户资金调拨。\n- 其他：账务管理（业务对账、账务对账）、信息报送（备案、变更）、待办事项与用款计划入口。\n\n## 用款计划详情与楼幢子表\n- 用款计划详情源码在 `zhi2-web-admin/src/views/supervision/unblock/plan/detail.vue`，楼幢子表组件为同目录 `components/AppropriateTable.vue`。\n- 楼幢子表 `AppropriateTable` 位于 `zs-tabs` 内，仅当 `tabList` 经 `getTable()`（`listNode({versionState:1})`）加载后渲染；`getTable()` 仅在 `getDetail()`（查看/编辑态）调用，新增态不渲染。\n- bug7312 涉及该楼幢子表：在待提交（draft）用款计划详情中删除某楼幢后重新选择同一楼幢即可复现；2026-12-09 编辑态打开草稿可见 2 个表格、无 tabs 与新增按钮。\n- 后端修复位于 zhi3-prefund 的 RegulatorProjectBuildMapper.xml：selectListByFundPlan（:186）与 selectListByFundPlanChange（:209）的 NOT IN 子查询分别加入 fpd.the_state = '0' 与 fpcd.the_state = '0'，使软删 detail 的 building_no 不再被排除、楼幢可重选。\n- 2026-12-09 验证：jar 与 mapper 均含 the_state='0' 修复，但 selectListByFundPlan 仍返回 total=0（粥粥2幢删除后无法重选，症状已复现）；直连本地 9214 返回 500「服务器异常」，根因未定位。\n\n## 本地联调环境\n- 本地 nginx 代理端口 8098，proxy_pass 指向 `http://unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.dev.zhi.com`。\n- 2026-12-09 已修复代理：本地 8098 的 POST 不再 405，保留 `/api` 前缀，登录与接口链路端到端通。",
+                "after": "# 苏州市房地产监测V3\n面向房地产监管资金监测的 Web 管理端项目（h5-g-unlimited），本地仓库位于 `D:\\repository\\苏州市房地产监测V3`。\n\n## 功能模块\n- 监管协议：监管协议管理、监管标准管理、监管协议签署、监管协议终止、监管账户销户。\n- 资金存入：网签合同、合同网签备案比例变更、合同换房、定金缴款/退款、合同缴款/退款、其他缴款、缴款通知书补录/冲正。\n- 工程与风险：解款节点管理、进度节点变更、不动产首次登记、工程合同备案、风险项目登记/解除。\n- 资金解款：监管解除申请/审核、楼幢售罄申请/管理、用款计划备案/变更、保函备案/替换资金申请/变更、非监管资金申请、非监管用款申请撤销、重点用款申请、监管资金申请/撤销、用款通知书/撤销、托管划拨通知书、监管账户资金调拨。\n- 其他：账务管理（业务对账、账务对账）、信息报送（备案、变更）、待办事项与用款计划入口。\n\n## 用款计划详情与楼幢子表\n- 用款计划详情源码在 `zhi2-web-admin/src/views/supervision/unblock/plan/detail.vue`，楼幢子表组件为同目录 `components/AppropriateTable.vue`。\n- 楼幢子表 `AppropriateTable` 位于 `zs-tabs` 内，仅当 `tabList` 经 `getTable()`（`listNode({versionState:1})`）加载后渲染；`getTable()` 仅在 `getDetail()`（查看/编辑态）调用，新增态不渲染。\n- bug7312（楼幢删除后无法重选）的复现、修复、验证与证据见独立实体 bug7312。\n\n## 本地联调环境\n- 本地 nginx 代理端口 8098，proxy_pass 指向 `http://unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.dev.zhi.com`。\n- 2026-12-09 已修复代理：本地 8098 的 POST 不再 405，保留 `/api` 前缀，登录与接口链路端到端通。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

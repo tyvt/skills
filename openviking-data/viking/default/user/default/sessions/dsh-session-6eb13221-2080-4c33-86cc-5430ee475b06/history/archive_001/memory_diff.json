@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-6eb13221-2080-4c33-86cc-5430ee475b06/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T06:47:41.296122+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/cend_lease_pitfalls.md",
+                "memory_type": "entities",
+                "after": "# C端租赁前端与后端构建约束\nstory1546 C端租赁（苏州市房地产检测V3后端仓库 + 苏州市区租赁一件事H5）开发与构建中已验证的坑与固定做法，供后续会话避免重复踩坑。\n\n## 前端 uni-app 构建约束\n- uni-app@8002 内部依赖 uni-push@8002（官方从未发布，vue3 tag=8001）会 ETARGET；在 package.json 用 `overrides: {\"@dcloudio/uni-push\":\"3.0.0-5030920261208001\"}` 单点重定向，勿把主版本整体降到 8001。\n- main.js 不要 `import 'uni-ui/uni.scss'`（包根无此文件，Rollup 解析失败）；uni-app 自动编译 src/uni.scss，uni-ui 组件样式自带。\n- npm 版 @dcloudio/uni-ui 无自动 easycom；pages.json 需加 `\"^uni-(.*)\": \"@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue\"`，`<uni-*>` 才可用；组件源在 node_modules/@dcloudio/uni-ui/lib/uni-<name>/uni-<name>.vue。\n- 设计稿 code.html 本身 UTF-8，bash 输出中文乱码仅显示层；用 python encoding='utf-8' 读取，去 script/style 后正则提文本；_7 约402KB 勿整读正文。\n\n## 后端编译与数据库约束\n- 后端编译必须 JDK21 + 清 target：`export JAVA_HOME=D:/sdk/apps/temurin21-jdk/21.0.13-9.0`，先 `rm -rf zhi3-presale/target` 再 `mvn -pl zhi3-presale compile`；默认 JDK8 必失败。\n- master.xml changelog 部分未注册；新增脚本须自己在 master 加 changeSet + columnExists 守卫。\n- dbx 达梦 USER_COL_COMMENTS 无 DATA_TYPE 列，查列用 USER_TAB_COLUMNS。\n\n## 工作边界与已否决项\n- 改动一律在 worktree 内；_review.json、RegulatorProjectBuildMapper.xml 是前序产物，勿动。\n- orchestrate op:full 的 planner 无文件工具，不能真读盘；定位类探索直接用用户给的路径或窄 glob。\n- 不重做已否决项：单位承租/出租、统一社会信用代码、房屋归属发起人校验、企业档案分支、管理端接口改动。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/项目/c端租赁一件事h5.md",
+                "memory_type": "entities",
+                "after": "# C端租赁一件事H5（story1546）\n苏州市房地产检测V3后端仓库的 C 端租赁前后端同步开发任务（交接链 story1546-fe-be-dev），前端新仓为 苏州市区租赁一件事H5，后端分支 feature/story1546-cend 基于 dev。\n\n## 目标与确认\n- 用户原始目标：同步开始前后端开发；验收口径为后端 B1–B5 编译通过、前端 17 页工程建成并经前端验证门、3.1–3.11 接口联调。\n- 四项确认：scope=前后端同步推进；后端分支 feature/story1546-cend 基于 dev；applicantType 先查库；SSO 先 mock。\n- 计划 plan_review pass（approved_version=2）并人工确认；批准计划 D:/plan/苏州市房地产检测V3后端仓库/session-20261209-fe-be-dev.md。\n\n## 路径与契约\n- 后端 worktree：D:/repository/苏州市房地产检测V3后端仓库-wt-story1546-cend（分支 feature/story1546-cend）。\n- 前端新仓：D:/repository/苏州市区租赁一件事H5（原为空、非 git，hop2 已 git init）。\n- 设计稿根目录：C:\\Users\\Administrator\\Downloads\\C端租赁\\C端租赁，17 目录（1–5、_1–_12）各含 code.html；提取文本 C:/Users/Administrator/AppData/Local/Temp/story1546-design-text.txt。\n- 前端契约：src/api/leaseContract.js（9 方法 + lessee/lessor/coOwner 子对象，对应 3.1–3.11）、src/stores/{identity,draft,attachment}.js；identity state=applicantType/token/userId/userName。\n\n## 页面路由映射\n- 13 路由↔设计稿：index←_1（首页 tab+列表）、selectIdentity←_11（选择身份弹窗）、propertyVerify←1/_2（产权核验，_2 草稿态）、stepHouseInfo←2（房源信息）、stepLeaser←3（租赁信息）、stepTenantry←4（双方信息）、stepAnnex←5（附件提交）。\n- detailLeaser/detailTenantry←_3/_4/_5（详情三态：审核中/驳回/已备案）、certificate←_7（备案证明）、addPersonInfo←_8（新增承租方个人）、repeatRecord←_10（重复备案弹窗）。\n- _6=提交成功弹窗、_12=暂存确认弹窗、_9=新增承租方单位（不实现，苏服办仅个人）。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/preferences/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/禅道任务提交流程.md",
+                "memory_type": "preferences",
+                "after": "- 带禅道链接的任务，在用户验证门确认通过后默认提交并推送代码、回写禅道，不再弹二次确认问询。\n- 唯一例外：用户明示暂不提交时，不提交、不推送。\n- 一般提交顺序：用户确认后才提交/回写，最后清理临时产物。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

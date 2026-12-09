@@ -1,13 +1,33 @@
 {
     "archive_uri": "viking://user/default/sessions/dsh-session-9eabb492-c2ad-4f74-ad09-9dcab303aeaa/history/archive_001",
     "trace_id": null,
-    "extracted_at": "2026-12-08T03:28:04.554283+00:00",
+    "extracted_at": "2026-12-08T19:03:45.295437+00:00",
     "operations": {
         "adds": [
             {
                 "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/zentao_bug/zentao_bug_7346.md",
                 "memory_type": "entities",
                 "after": "# ZenTao Bug 7346\nBug 7346 is a Learning Garden field-name and placement mismatch in the Suzhufang project.\n\n## Basic Information\n- ZenTao link: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7346; title: 【苏住房】学习园地：增加字段名和需求不一致.\n- Status active, severity 4, type Page; openedBy lichandan, assignedTo tiany; openedDate 2026-12-08 10:11:21.\n- product=50, project=141, execution=142.\n- zt_action has only opened and assigned actions by lichandan at 2026-12-08 10:11:21 and 10:11:22; no comments or backend-change notes.\n\n## Requirement\n- In Learning Garden module detail pages, the added field currently sits last, named 阅读次数（共阅读人数）, with content 0（0）.\n- Required change: move the field to immediately after the title, rename it to 阅读人次, and show content 0次（共0人）.\n\n## Attachments\n- Two attachments are linked to bug 7346: fileID 26154 and fileID 26156, both titled image.png."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/08/禅道上传契约实测.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-11-19，用户在新禅道实例实测附件上传契约：先通过 `POST /api.php/v1/tokens` 取 token，再用 `POST /api.php/v1/files` 上传，multipart 字段名必须为 `imgFile` 而不是 `file`，并带 `uid` 和 Header `Token`；示例返回 `{\"id\":\"23497\",\"url\":\"/index.php?m=file&f=read&t=png&fileID=23497\"}`。通道 A 失败且指定对象时回退 `POST /api.php/v1/attachments`；PNG/GIF 均上传成功，上传后 DB `zt_file` 生成 `objectType='' objectID=0` 的行。\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ...```\n实测契约（2026-11-19，新禅道实例）：\n- `POST /api.php/v1/tokens` 取 token（复用 `credentials.py`，不问用户）。\n- `POST /api.php/v1/files`：multipart 字段名 **`imgFile`**（**不是 `file`**——用 `file` 会 400「文件格式不在规定范围内」）+ `uid`，Header `Token`。返回 `{\"id\":\"23497\",\"url\":\"/index.php?m=file&f=read&t=png&fileID=23497\"}`。\n- 通道 A 失败且带了 `--object-type/--object-id` 时回退 `POST /api.php/v1/attachments`。\n- PNG/GIF 均实测上传成功；上传后在 DB `zt_file` 生成 `objectType='' objectID=0` 的行。\n\n**comment 内嵌格式（DB 实证 4398 条，0 条直链）**：..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/preferences/tiany/禅道截图查看偏好.md",
+                "memory_type": "preferences",
+                "after": "- 查看禅道截图时默认只用 `mcp__magpie-vision__analyze_image` 生成文字描述，不用 `read_image`；图片附件会打穿 prefix cache，后续步骤全价计费，bug6401 一张截图约 43k。\n- 文字描述不足时再读原图，一次只读一张。\n- 判断列宽、截断、显隐或单字段时不用截图，按 `grep \"label: '<列名>'\"` → 带 offset/limit 的 read → edit 处理。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/preferences/tiany/禅道附件下载与缓存偏好.md",
+                "memory_type": "preferences",
+                "after": "- Web 登录任何请求都会被 302 到“修改密码”，所以取二进制附件用禅道 REST v1 Token。\n- 禅道附件不再保存到项目目录，统一保存到 `D:\\禅道附件\\<类型>\\<id>\\`；非 Windows 保存到 `~/禅道附件`，可用环境变量 `ZENTAO_ATTACH_ROOT` 覆盖。\n- 每个对象目录保留一份 `_index.json`，记录 `sha1/size/title`；重复下载先查本地，size+sha1 命中则不发 HTTP、直接复用。\n- 目录映射：`bug→bug\\`、`task→task\\`、`story`/`requirement→story\\`，其余（空/comment/epic…）→`_other\\<type或unknown>\\<id>\\`。\n- 二进制附件下载先用 `SELECT id,title,pathname,size FROM zt_file WHERE objectType='bug' AND objectID=<bugID> ORDER BY id;` 查清单，再用 `python zentao-analyzer/zentao_file.py --object-type bug --object-id 6576 --titles \"22802:修复01.gif,22805:x.png\" 22802 22805` 或 `--sync-object 22802,22805` 下载。\n- `--titles \"id:title,...\"` 传 DBX 查到的 title；拿不到 title 时也按文件头 magic 补扩展名。`--fast` 只按 size 校验，默认按 size+sha1 校验。\n- 脚本 stdout 使用 `OK <abs>`、`CACHE_HIT <abs>`、`ERR <reason>`；拿到绝对路径后直接交给 `analyze_image`。\n- 旧形态 `python zentao_file.py <fileID> <out_path>` 仍可用，但不推荐，因为裸路径不缓存。\n- 凭据在 `credentials.py` 的 `resolve()`/`base()` 中读取，脚本内读取且不进入会话；不问用户、不裸用 `Invoke-WebRequest`、不用 vision 读内部 URL。\n- Token 获取用 `POST http://zentao-biz.zhi.com/api.php/v1/tokens`，body 为 `{account,password}`，取 HTTP 201 的 `token`；下载用 `GET /api.php/v1/files/<fileID>`，Header 名为 `Token`，不要用带 `/download` 的端点；PNG/GIF 魔数校验在脚本内做。\n- 库里 `zt_user.password` 是 `md5(明文)`；只有 hash 时换有明文的账号，不猜密码，也不在 DB 容器用 `LOAD_FILE`（DB 与 Web 是两个容器）。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/preferences/tiany/禅道附件上传与gif证据偏好.md",
+                "memory_type": "preferences",
+                "after": "- 展示操作过程时，agent-browser 没有原生录屏或 GIF，只能截静态 PNG；多帧用 `python zentao-analyzer/zentao_gif.py <帧目录> <out.gif> --fps 5 --width 900` 合成，stdout 为 `OK <abs>` 或 `ERR <reason>`。\n- ffmpeg 路径取 `$ZENTAO_FFMPEG` 或 `D:\\ffmpeg-8.0.1-essentials_build\\bin\\ffmpeg.exe`；GIF 按图片内嵌 `{id.gif}` 并自动循环播放，禅道评论没有 `<video>` 先例，优先用 GIF。\n- 上传附件取 fileID 用 `python zentao-analyzer/zentao_upload.py <本地png/gif>`，stdout 为 `OK <fileID> <ext>`；需要回退通道直挂时加 `--object-type bug --object-id 6576`。\n- 上传 token 复用 `credentials.py`，不问用户；上传文件用 `POST /api.php/v1/files`，multipart 字段名必须是 `imgFile` 而不是 `file`，并带 `uid` 和 Header `Token`；通道 A 失败且带对象参数时回退 `POST /api.php/v1/attachments`。\n- PNG/GIF 均可上传成功；上传后 DB `zt_file` 会生成 `objectType='' objectID=0` 的行。\n- 评论内嵌证据用 `<img src=\"{<fileID>.<ext>}\" alt=\"index.php?m=file&amp;f=read&amp;t=<ext>&amp;fileID=<fileID>\" />`；禅道 DB 实证 4398 条内嵌格式、0 条直链。\n- 把 `fileID:ext` 传给 `zentao-resolve.mjs <bugId> --attach \"23494:png,23178:gif\"`，脚本生成标签、把 `files` 列写成逗号分隔 fileID，并 `UPDATE zt_file SET objectType='bug',objectID=<bugId>` 挂到 bug；files 列格式 DB 实证如 `22907,22908,22909`。"
             }
         ],
         "updates": [],
@@ -15,7 +35,7 @@
     },
     "skipped_operations": [],
     "summary": {
-        "total_adds": 1,
+        "total_adds": 5,
         "total_updates": 0,
         "total_deletes": 0,
         "total_skipped": 0

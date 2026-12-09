@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-86571fb5-6794-469c-9d9a-f1f51ff75c4c/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T06:35:45.772070+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/09/cyb_tighten_decision.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-09, a multi-arm A/B backtest of ChiNext Index (399006) buy-point tightening was completed via a TEMP harness without changing repo files. Baseline: 881 buys, XIRR 10.73%, discount rate 23.09%, fwdGap6 3.05%. PEG<=2.0: 771 buys (-110, -12.5%), XIRR 11.07% (+0.34pp), discount rate 24.09% (+1.00pp), fwdGap6 4.03% (+0.98pp), the only arm passing all three criteria. Gate 60 to 50: 824 buys (-57), XIRR 10.83%, discount rate 24.16%, fwdGap6 3.75%, passed but with limited buy reduction. Near-low 6% to 4%: 746 buys, XIRR 11.20%, discount rate 20.56% (-2.53pp), fwdGap6 1.82% (-1.22pp), failed two criteria. Conclusion: recommend tightening PEG 2.2 to 2.0 by changing config/cyb.py:23, pending plan approval; not yet applied. Absolute values differ from the 12-06 record (762 buys, 13.82% XIRR) because of pre-existing uncommitted workspace changes (config/cyb.py CYB_SELL_EXTREME_ENABLED True to False, backtest_html.py 12 lines deleted) and use of the inception window with Python-computed fwdGap6, so only within-harness comparisons are valid.\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: case            buy   dBuy     XIRR   dXIRR     disc   dDisc   fwdGap6    dGap\nbaseline        881     +0    10.73   +0.00    23.09   +0.00      3.05   +0.00\npeg_2_0         771   -110    11.07   +0.34    24.09   +1.00      4.03   +0.98\nnear_low_4      746   -135    11.20   +0.47    20.56   -2.53      1.82   -1.22\ngate_50         824    -57    10.83   +0.11    24.16   +1.07      3.75   +0.70\n[status: completed, exit code: 0]\n...\n**assistant [peer=github.com-tyvt-fund]**: ## 结论：可以收紧，旋钮是 **PEG 2.2 → 2.0**（唯一三标准全过且明显减少买点）\n\n多臂 A/B（env 覆盖、不碰仓库、同 harness 同基线）结果，399006 全历史：\n\n| 臂 | 买入次数 | XIRR | 折价率 | fwdGap6 | 判定 |\n|---|---|---|---|---|---|\n| 基线 | 881 | 10.73% | 23.09% | +3.05% | — |\n| **PEG≤2.0** | **771 (−110)** | **11.07% (+0.34)** | **24.09% (+1.00)** | **4.03% (+0.98)** | **✅ 三标准全过** |\n| 闸门60→50 | 824 (−57) | 10.83% (+0.11) | 24.16% (+1.07) | 3.75% (+0.70) | ✅ 过但减买入有限（−6.5%） |\n| 距低点6%→4% | 746 (−135) | 11.20% (+0.47) | 20.56% (**−2.53**) | 1.82% (**−1.22**) | ❌ 折价率与 gap 双破线 |\n\n**关键点**\n- PEG 2.0 把买点砍掉 **12.5%**，同时 XIRR/折价率/fwdGap6 三项同步改善——证据最扎实，且不动你 12-05/12-06 已验证有效的低点与闸门结构。\n- **价格位置收紧（6%→4%）明确不成立**：折价率掉 2.53pp、gap 转差 1.22pp，与 12-05「低点过滤对折价率有保护作用」的结论一致——再收紧买点贴近度反而伤质量。\n- 闸门 60→50 虽过线，但只否决 57 次（−6.5%），印证 12-06「闸门边际有限」。\n\n**口径说明**：本轮绝对数值（基线 881 次 / XIRR 10.73%）与 12-06 记录（762 / 13.82%）不同，原因是工作区有**预存的未提交改动**（`config/cyb.py` 把 `CYB_SELL_EXTREME_ENABLED` 由 True 改为 False、`backtest_html.py` 删了 12 行）且本次用 inception 全窗口 + Python 自算 fwdGap6。因此**只在同一 harness 内做横向对比**，绝对值不与历史直接比较。仓库源码未改动，TEMP 脚本已删。\n\n下一步若要落地 PEG 2.0，需走计划审批（改 `config/cyb.py:23`）；要我出计划就说一声。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/09/cyb_proximity_rejected.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-09, the 6% to 4% price-proximity tightening arm of the CYB (399006) buy-point A/B backtest was rejected: it cut buys to 746 but dropped the discount rate by 2.53pp to 20.56% and worsened fwdGap6 by 1.22pp to 1.82%, breaking two pass criteria. This reinforced the 12-05 finding that low-point filtering protects the discount rate, showing that tightening buy-point proximity further hurts quality.\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: ...peg_2_0         771   -110    11.07   +0.34    24.09   +1.00      4.03   +0.98\nnear_low_4      746   -135    11.20   +0.47    20.56   -2.53      1.82   -1.22...\n...\n**assistant [peer=github.com-tyvt-fund]**: ...| 闸门60→50 | 824 (−57) | 10.83% (+0.11) | 24.16% (+1.07) | 3.75% (+0.70) | ✅ 过但减买入有限（−6.5%） |\n| 距低点6%→4% | 746 (−135) | 11.20% (+0.47) | 20.56% (**−2.53**) | 1.82% (**−1.22**) | ❌ 折价率与 gap 双破线 |...\n...\n**assistant [peer=github.com-tyvt-fund]**: ...- **价格位置收紧（6%→4%）明确不成立**：折价率掉 2.53pp、gap 转差 1.22pp，与 12-05「低点过滤对折价率有保护作用」的结论一致——再收紧买点贴近度反而伤质量。\n- 闸门 60→50 虽过线，但只否决 57 次（−6.5%），印证 12-06「闸门边际有限」。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/09/PEG 落地任务.md",
+                "memory_type": "events",
+                "after": "# Summary\ngithub.com-tyvt-fund 提出落地 PEG 2.0 的任务。\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: 落地 PEG 2.0"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

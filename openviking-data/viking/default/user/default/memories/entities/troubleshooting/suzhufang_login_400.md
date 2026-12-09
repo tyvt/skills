@@ -5,6 +5,9 @@ This troubleshooting record covers Property Handheld B-End (物业手持B端) lo
 - The real login page is `src/pages/login/index.vue`, with submit logic around lines 200-240; around lines 237-238, login errors cleared the code and refreshed the captcha.
 - `validate()` required `form.code` and `form.uuid`; uuid came from `ImgCode` via `@get-code`; the only `uni-button` labeled "立即登录" was the login button.
 - Native `fill` put values into three DOM inputs but did not trigger uni-app v-model `input` events, so Vue data stayed empty, login stayed at `#/`, and the page prompted for username; this stage was judged a v-model event issue rather than captcha recognition, then cost topped out and the work was handed off at hop6.
+- 2026-12-09 code scan: `src/api/security.js` defines `userLogin(data)` POST `/security/auth/userLogin`, `portalTokenByTicket(ticket)` GET `/security/auth/portal/token` with `params {ticket}, silent: true, noAuth: true`, and `getPicture()` GET `/code`.
+- 2026-12-09 code scan: `src/components/ImgCode/index.vue` `refresh()` calls `getPicture()`, disables captcha when `captchaOnOff === false` or `'false'`, uses `response.data` as the image and emits `getCode` with `response.uuid`; `resolveImageSource()` wraps base64 as data URIs, using `image/jpeg` for `/9j/` prefixes and `image/png` otherwise.
+- 2026-12-09 code scan: `src/pages/login/index.vue` imports `encryptPassword` from `@/utils/passwordEncrypt`; `handleLogin()` calls `userLogin()` with `code`/`uuid`, accepts `accessToken || token`, calls `userStore.setLoginSession()`, then on success `uni.reLaunch` to `/pages/complex-select/index?from=login`.
 
 ## 2026-11-26 Request Evidence
 - Both panel accounts returned HTTP 400 "username or password error"; netlog had only hop9's old captcha `6*6=36` `userLogin` with code=36 and HTTP 400, inconsistent with entered captcha 1; clicking produced no new request and the password field contained ciphertext `NE3Cqwy3nFw3Nna6VXxScQ==`, but later investigation overturned this stage's conclusion.
@@ -18,12 +21,12 @@ This troubleshooting record covers Property Handheld B-End (物业手持B端) lo
 {
   "category": "troubleshooting",
   "name": "suzhufang_login_400",
+  "source_extraction_id": "90468cc9973e4cbc9147a82a81f00d6d",
   "source_extraction_ids": [
     "c8bbf425d48247e496d0f81cbbf93354",
     "d8e6401ac0de4bcda940b88f5e81ecbf"
   ],
-  "version": 2,
-  "source_extraction_id": "e5ab8d1b29dd44369ced7084111a6476",
+  "version": 3,
   "memory_type": "entities"
 }
 -->

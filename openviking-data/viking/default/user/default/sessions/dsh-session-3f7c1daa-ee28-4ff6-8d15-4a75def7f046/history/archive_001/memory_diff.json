@@ -1,0 +1,101 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-3f7c1daa-ee28-4ff6-8d15-4a75def7f046/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T10:18:01.548200+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/tech_doc/story1546_handoff_hop35.md",
+                "memory_type": "entities",
+                "after": "# HANDOFF-CHAIN-story1546-fe-be-dev-hop35\n2026-12-09 读取的 story1546 C 端租赁前后端同步任务 hop35 九节交接文档，核心是证伪 token 卡点并定位 3.3/3.5/3.10 的 500 为 DB 缺列。\n\n## 链路与触发\n- 路径 `D:/plan/苏州市房地产检测V3后端仓库/HANDOFF-CHAIN-story1546-fe-be-dev-hop35-20261209-1812.md`，revision=2c546e7a1fb514deef40761250e1accb3e10c79d64271c63891449091b14862f、15517 字节、90 行；前序 hop34；本文件自包含续接信息。\n- chain_id=story1546-fe-be-dev、hop=35；成本交接（会话等效成本 162k>150k，含 cache 重读，另有 0 步没有用量；上跳另有单步未命中 11k 极高提示）；hop35 全程只读诊断（curl 实调 + 日志 grep + 源码 read），无进行中 commit/build/验证门/ask。\n- 不设 maxHops（AGENTS.md P0 + hop14–34 沿用）：终止只看第 4 节清空 + 第 9 节目标达成，再次触顶照排 hop36；交接 prompt 禁带 maxHops。\n- 原始目标（用户原话逐字）：同步开始前后端开发；验收＝后端 7 项编译通过 ✅ + 前端 12 页验证门 ✅（hop24 已过，相似度 95/97/98、navbar 默认栏）+ 3.1–3.11 联调通；残余＝跑通 3.1–3.11 实测 + 提交 + 回写。\n\n## hop35 关键结论（勿重做）\n- 证伪「token 卡点」：hop34「必须先拿合法 token 才能联调」错误；`src/api/request.js:8-30` 只带 Content-Type 不带 Authorization，C 端 controller 不校验登录（仅 `LeaseContractCendController.java:64-71 currentUserId()` 读登录态，3.1 loginByTicket 是桩、:83 TODO）；直连 9213 的 3.1/3.6/3.9 均 HTTP 200/code 200。结论：不要再找 auth 服务/token。\n- 3.1–3.11 全端点直连实测（均到达 controller，服务/路由/部署全通）：200＝3.1 loginByTicket、3.6 mine、3.9 coOwner/list；400 业务校验（正常，非空壳）＝3.2 请选择行政区域、3.4 主数据ID不能为空请先完成产权核验、3.7 请选择一条备案单据、3.8 lessee/lessor 租赁合同信息ID不能为空(code 1101)、3.11 延续登记来源单据不能为空；500＝3.3 verificationInfo、3.5 detail、3.10 certificate。\n- 500 根因＝DB 缺列（非 token/代码逻辑）：日志 `D:/root/logs/zhi2/zhi3-presale/application.log:1116-1126` 报 DataIntegrityViolationException / `dm.jdbc.driver.DMException: 第1 行附近出现错误: 无效的列名[APPLICANT_TYPE]`；出错 SQL 为 `LeaseContractMapper.selectById` 查 `t_lease_contract`（:1120-1122 SELECT 含 applicant_type），调用链 `LeaseContractServiceImpl.getDetail(LeaseContractServiceImpl.java:1218)` 为 3.3/3.5/3.10 共用；story1546 代码已加 applicant_type 映射，但达梦表 `t_lease_contract` 未加 APPLICANT_TYPE 列。\n- 服务存活复核：netstat 9213(PID 21976 presale)/8080(PID 29508 gateway)/8202(PID 30760 nginx)/8848(Nacos) 全 LISTENING；presale 命令行 `java -jar zhi3-presale/target/zhi3-presale-3.0.0-SNAPSHOT.jar`。\n- jar 分布取证：主仓有 `common-framework/target/common-framework-3.0.0-SNAPSHOT.jar`（含 CommonFrameworkApplication + AuthController，可独立跑 auth 服务），worktree 仅 common-api/common-utils/zhi3-presale 三个 jar；已证无需 token，此方向仅备查勿再投入。\n\n## 未完成（按优先级）\n- P0 补达梦列打通 3.3/3.5/3.10 的 500：先用 DBX 只读查 `t_lease_contract` 列（USER_TAB_COLUMNS）确认 APPLICANT_TYPE 缺失及类型；再定 DDL 加列（`ALTER TABLE t_lease_contract ADD applicant_type VARCHAR2(...)`）还是修映射（LeaseContractVo/Mapper XML 的 applicant_type）；用户四项确认含 applicantType=先查库；改 DB 越权/高风险，动手前 ask_user_question 确认，修后带真实合同 id 重测到 200。\n- P1 真实 payload 跑通 3.1–3.11：400 是空 payload 的业务校验非缺陷；需真实数据串（3.2 产权核验拿 id → 3.4 save → 3.5 detail → … → 3.11）解 index「请求失败」；3.2 需行政区域等必填参数（见 DTO 与 `story1546-C端接口设计.md`）。\n- P2 C 端 mine/进度节点深化 + 提交 + 回写禅道附图：后端 worktree `feature/story1546-cend` + 前端新仓 `D:/repository/苏州市区租赁一件事H5`；禅道任务免二次问（用户确认通过＝提交推送+回写都做，除非明示暂不提交）；若新增 UI 接线按验证门出图→用户确认→提交/回写→最后清产物；未完成非空且再触顶则交接 hop36。\n\n## 约束、锚点与坑\n- 用户四项确认（不可推翻）：scope=前后端同步；后端分支=feature/story1546-cend 基于 dev HEAD 3fa8caf0a1ef；applicantType=先查库；SSO=先 mock 后补。用户返工确认：全 12 页、设计稿 100% 还原、截图相似度对比、逐页重做后重验；已否决骨架方案；navbar 用 uni-app 默认栏（hop17 已删净）。\n- 验证/部署：视口 390×844（hop19）、mock 相似度 hop24 已过；前端验证门 P0＝截图→自检→正文 present+正斜杠内嵌→用户确认→才提交/回写→最后清产物，图确认前禁删；port 8202、C 端后端直连 9213（.env VITE_BASE_API），禁绕过面板直改 nginx；dsh-plan-gate 代码落地前先 todo_write，计划已 approved+human_confirmed 无需重审。\n- 文件锚点：前端 API `D:/repository/苏州市区租赁一件事H5/src/api/leaseContract.js`（:7 `const P='/leaseContract/c'`、:9-17 各接口、:19-34 lessee/lessor/coOwner）、`src/api/request.js:6`；500 锚点 `LeaseContractServiceImpl.java:1217-1218 getDetail`；表字段 `t_lease_contract.applicant_type`（达梦缺列，查列用 USER_TAB_COLUMNS）；登录控制器 `AuthController.java:28 @RequestMapping(\"/security/auth\")`（worktree 未打进 presale jar，仅备查）；网关路由 Nacos data-id `common-gateway.yml` namespace `suzhou-shiqu-fangchanzonghe` presale route 44–49 行 Path=/v3.0/presale/**+StripPrefix=1（未改）。\n- 12 页路由：index/selectIdentity/propertyVerify/stepHouseInfo/stepLeaser/stepTenantry/stepAnnex/detailLeaser/detailTenantry/certificate/addPersonInfo/repeatRecord；hash `http://127.0.0.1:8202/#/pages/leaseContract/<page>`；设计稿根 `C:/Users/Administrator/Downloads/C端租赁/C端租赁/{1,2,3,4,5,_1.._12}/code.html`（`_7` 412KB 勿整读）。\n- 坑（勿重做）：勿再找 auth 服务/token；500 日志真凶在 application.log（非 worktree LOG_PATH_IS_UNDEFINED 空文件），error.log 多为 2026-10-25 seata 连不上 192.168.1.110:18091 旧噪声忽略；空 payload 400 勿判缺陷/勿改代码，联调用真实 payload；grep 定位+read offset/limit 勿全仓整读；勿重跑 hop35 token 证伪/全端点实测/500 定位、hop34 build/服务/token 诊断、hop33 重编重启/env 改 9213、hop32 网关与 C 端控制器、hop31 服务/build、hop30 面板/Nacos、hop29/28 接线、验证门用户确认、后端编译、G1/G2、hop10–13、hop18–24；否决项：单位承租/出租、统一社会信用代码、房屋归属发起人校验、企业档案分支、管理端接口改动、`_9` 单位页。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/老禅道.md",
+                "memory_type": "entities",
+                "after": "# 老禅道\n老禅道 é uma instância de banco de dados MySQL.\n\n## Identificação\n- ID: e04d6343-852e-40cb-b822-b205b071f6a6\n- Tipo: mysql\n\n## Conexão\n- Host: mysql.zhi.com\n- Porta: 3306\n- Banco de dados: zentao"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/房地产监测v3.md",
+                "memory_type": "entities",
+                "after": "# 房地产监测V3\n房地产监测V3 é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: d4e4e9b7-06e4-4487-b8bf-4c4270255c61\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.fangchanzonghe.shiqu.suzhou.dev.zhi.com\n- Porta: 5236\n- Banco de dados: não especificado"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/新禅道.md",
+                "memory_type": "entities",
+                "after": "# 新禅道\n新禅道 é uma instância de banco de dados MySQL.\n\n## Identificação\n- ID: 4027e274-2f63-49e6-8a8d-5f25eb1e6c5e\n- Tipo: mysql\n\n## Conexão\n- Host: 192.168.1.87\n- Porta: 13306\n- Banco de dados: zentao"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/苏住房测试.md",
+                "memory_type": "entities",
+                "after": "# 苏住房测试\n苏住房测试 é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: 70d787c5-043c-41eb-9721-e4538276e305\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.suzhufang.shiqu.suzhou.test.zhi.com\n- Porta: 5236\n- Banco de dados: não especificado"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/门户dameng-dev.md",
+                "memory_type": "entities",
+                "after": "# 门户Dameng-dev\n门户Dameng-dev é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: cd09bd70-ae23-44a9-8aaa-540f5e1c3318\n- Tipo: dameng\n\n## Conexão\n- Host: 192.168.1.101\n- Porta: 15236\n- Banco de dados: ZHISHU_PORTAL"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/门户dameng-dev2.md",
+                "memory_type": "entities",
+                "after": "# 门户Dameng-dev2\n门户Dameng-dev2 é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: b88a0070-0b16-4e5a-bf22-82392b8e7e70\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.fangchanzonghe.shiqu.suzhou.dev.zhi.com\n- Porta: 5236\n- Banco de dados: ZHISHU_PORTAL"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/榆林g-物管后端(dameng).md",
+                "memory_type": "entities",
+                "after": "# 榆林G-物管后端(Dameng)\n榆林G-物管后端(Dameng) é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: b08963ef-5200-44d7-bb17-b251dcd9d525\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.wuguan.all.yulin.test.zhi.com\n- Porta: 5236\n- Banco de dados: COMMON_FRAMEWORK"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/惠山dev-自治模块(dameng).md",
+                "memory_type": "entities",
+                "after": "# 惠山dev-自治模块(Dameng)\n惠山dev-自治模块(Dameng) é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: 6b8a0640-2a7e-412c-b69c-48ba9266c846\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.product.huishan.wuxi.dev.zhi.com\n- Porta: 5236\n- Banco de dados: não especificado"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/苏住房dev.md",
+                "memory_type": "entities",
+                "after": "# 苏住房dev\n苏住房dev é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: 131f47ca-1268-433d-9e81-c9fc32831b86\n- Tipo: dameng\n\n## Conexão\n- Host: 172.9.1.1\n- Porta: 5236\n- Banco de dados: não especificado"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/园区benefit-dev-dameng.md",
+                "memory_type": "entities",
+                "after": "# 园区benefit-dev-Dameng\n园区benefit-dev-Dameng é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: dcdf34d5-33ef-4308-951c-968aed384b1c\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.benefit.yuanqu.suzhou.dev.zhi.com\n- Porta: 5236\n- Banco de dados: ZHISHU_MAINTENANCE"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/园区benefit-dev-dameng-auth.md",
+                "memory_type": "entities",
+                "after": "# 园区benefit-dev-Dameng-auth\n园区benefit-dev-Dameng-auth é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: ced4af6e-997b-47af-aee0-3e1729b188b8\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.benefit.yuanqu.suzhou.dev.zhi.com\n- Porta: 5236\n- Banco de dados: ZHISHU_MAINTENANCE"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/自治-test-192.168.1.110.md",
+                "memory_type": "entities",
+                "after": "# 自治-test-192.168.1.110\n自治-test-192.168.1.110 é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: 4907c1ed-c7fd-4aa8-b9d7-f4b580022631\n- Tipo: dameng\n\n## Conexão\n- Host: 192.168.1.110\n- Porta: 15236\n- Banco de dados: ZHISHU_AUTONOMY"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/banco de dados/自治-惠山dev-5236.md",
+                "memory_type": "entities",
+                "after": "# 自治-惠山dev-5236\n自治-惠山dev-5236 é uma instância de banco de dados Dameng.\n\n## Identificação\n- ID: 317db4b2-9855-41f6-83aa-b6910d6e107a\n- Tipo: dameng\n\n## Conexão\n- Host: dameng.v2.benefit.xishan.wuxi.dev.zhi.com\n- Porta: 5236\n- Banco de dados: ZHISHU_AUTONOMY"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/开发链/story1546_fe_be_dev.md",
+                "memory_type": "entities",
+                "before": "# story1546-fe-be-dev 前后端开发链\n苏州市房地产检测 V3 后端仓库的 story1546 前后端同步开发链，当前交接处于 hop31。\n\n## 基本信息\n- 链路标识为 `chain_id=story1546-fe-be-dev`，当前 `hop=24`，不设 maxHops（AGENTS.md P0）。\n- 原始目标是同步开始前后端开发；完成判定为后端编译通过、前端十二页经验证门通过并完成相关接口联调。\n\n## 代码位置\n- 后端主仓当前工作目录为 `D:/repository/苏州市房地产检测V3后端仓库`；改动在 worktree `D:/repository/苏州市房地产检测V3后端仓库-wt-story1546-cend`。\n- 前端新仓为 `D:/repository/苏州市区租赁一件事H5`，git init 未提交；前端操作使用绝对路径。\n- 前端关键文件包括 `src/pages.json`、`src/pages/leaseContract/*.vue`、`index.html`、`src/App.vue`、`src/api/request.js`；`index.html` 的 G1 勿重注，`App.vue` 的 G2 勿重做；nginx 根目录为 `dist/build/h5`。\n\n## 页面与路由\n- 全部页面为 index、selectIdentity、propertyVerify、stepHouseInfo、stepLeaser、stepTenantry、stepAnnex、detailLeaser、detailTenantry、certificate、addPersonInfo、repeatRecord。\n- 哈希路由格式为 `http://127.0.0.1:8202/#/pages/leaseContract/<page>`。\n- 设计稿根目录为 `C:/Users/Administrator/Downloads/C端租赁/C端租赁/{1,2,3,4,5,_1.._12}/code.html`，可用 URL 编码后的 `file://` 直接渲染对比；设计稿 body 从行号 150 起。\n\n## 验证与部署\n- 部署端口为 8202；前端地址为 `http://localhost:8202/`，后端地址为 `http://127.0.0.1:8080`；禁止绕过面板直改 nginx。\n- 增量返工计划文件为 `D:/plan/苏州市房地产检测V3后端仓库/session-b77071f3-9e4c-4487-9180-0e198721c3c4.md`，状态为 approved+human_confirmed，sha 为 `465a6a91f167144571274f3b97d460b40461d7463e295d165457e181fec9c40b` v1。",
+                "after": "# story1546-fe-be-dev 前后端开发链\nThe story1546 front-end/back-end development chain for the Suzhou Real Estate Detection V3 backend repository is currently at hop35.\n\n## 基本信息\n- The chain identifier is `chain_id=story1546-fe-be-dev`, the current hop is `hop=35`, and maxHops is unset (AGENTS.md P0).\n- 原始目标是同步开始前后端开发；完成判定为后端编译通过、前端十二页经验证门通过并完成相关接口联调。\n\n## 代码位置\n- 后端主仓当前工作目录为 `D:/repository/苏州市房地产检测V3后端仓库`；改动在 worktree `D:/repository/苏州市房地产检测V3后端仓库-wt-story1546-cend`。\n- 前端新仓为 `D:/repository/苏州市区租赁一件事H5`，git init 未提交；前端操作使用绝对路径。\n- 前端关键文件包括 `src/pages.json`、`src/pages/leaseContract/*.vue`、`index.html`、`src/App.vue`、`src/api/request.js`；`index.html` 的 G1 勿重注，`App.vue` 的 G2 勿重做；nginx 根目录为 `dist/build/h5`。\n\n## 页面与路由\n- 全部页面为 index、selectIdentity、propertyVerify、stepHouseInfo、stepLeaser、stepTenantry、stepAnnex、detailLeaser、detailTenantry、certificate、addPersonInfo、repeatRecord。\n- 哈希路由格式为 `http://127.0.0.1:8202/#/pages/leaseContract/<page>`。\n- 设计稿根目录为 `C:/Users/Administrator/Downloads/C端租赁/C端租赁/{1,2,3,4,5,_1.._12}/code.html`，可用 URL 编码后的 `file://` 直接渲染对比；设计稿 body 从行号 150 起。\n\n## 验证与部署\n- 部署端口为 8202；前端地址为 `http://localhost:8202/`；C 端后端自 hop34 起直连 `http://127.0.0.1:9213`（原 8080 网关把 `/leaseContract/c/*` 当静态资源返回 404）；禁止绕过面板直改 nginx。\n- 增量返工计划文件为 `D:/plan/苏州市房地产检测V3后端仓库/session-b77071f3-9e4c-4487-9180-0e198721c3c4.md`，状态为 approved+human_confirmed，sha 为 `465a6a91f167144571274f3b97d460b40461d7463e295d165457e181fec9c40b` v1。\n\n## 当前状态（hop35）\n- hop35 已证伪「token 卡点」：3.1–3.11 无需 token，直连 9213 即可；真正阻塞是达梦表 `t_lease_contract` 缺 `APPLICANT_TYPE` 列，致 3.3/3.5/3.10 返回 500。\n- 接口实测：3.1/3.6/3.9=200；3.2/3.4/3.7/3.8/3.11=400（空 payload 的业务校验，非缺陷）；3.3/3.5/3.10=500（DB 缺列，待修）；服务 9213/8080/8202/8848 全存活。\n- 当前待办：P0 用 DBX 只读查列确认缺列 → 用户确认后补列/修映射 → 真实合同 id 重测到 200；P1 真实 payload 串跑 3.1–3.11；P2 C 端 mine 深化 + 提交 + 回写禅道附图。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/tech_doc/story1546_handoff_hop34.md",
+                "memory_type": "entities",
+                "before": "# HANDOFF-CHAIN-story1546-fe-be-dev-hop34\nSessão de continuação em 2026-12-09 que leu o handoff hop33, trocou a base da API para 9213 e reexecutou o build do frontend.\n\n## Continuidade da cadeia\n- chain_id=story1546-fe-be-dev; a sessão leu `D:/plan/苏州市房地产检测V3后端仓库/HANDOFF-CHAIN-story1546-fe-be-dev-hop33-20261209-1806.md` (a tentativa de ler .md como imagem falhou; usar leitor de texto).\n- Sem maxHops por P0/AGENTS.md: término apenas com §4 vazia e §9 atingido; ao tornar a esgotar o limite, agendar o próximo salto sem incluir maxHops no prompt.\n- Objetivo original (palavras literais do usuário): 同步开始前后端开发; aceitação: 7 compilações do backend, 12 páginas do frontend no portão de validação e integração das interfaces 3.1–3.11.\n\n## Mudança de base e build\n- `.env` em `D:/repository/苏州市区租赁一件事H5/.env` passou a `VITE_BASE_API=http://127.0.0.1:9213` (painel confirmou backend_gateway), substituindo o 8080 registrado no hop31.\n- build:h5 reexecutado no job bash-ece06e79d60c44df (\"重跑前端 build:h5 固化 9213 基址\"), EXIT=0; bundle `dist/build/h5/assets/leaseContract.BjUby4RC.js` contém 127.0.0.1:9213 (grep count=1), substituindo leaseContract.L4AlWXrv.js (8080).\n- Isso contorna o bloqueio do hop31: em 8080 o gateway devolvia 404 para `/leaseContract/c/*` por tratar o prefixo como recurso estático; a base agora aponta direto ao presale 9213.\n\n## Estado dos serviços\n- presale PID 21976 escuta 9213; gateway (common-gateway-3.0.0-SNAPSHOT.jar) PID 29508 escuta 8080; nginx PID 30760 escuta 8202 — todos ativos.\n- PIDs 12368/33816/37696 são agentes dameng do DBX (agent.jar), não serviços de negócio; não encerrar.\n- Não reiniciar nem job_kill; confirmar sobrevivência com `curl -w \"%{http_code}\"` ou wmic; reiniciar apenas se a porta virar 000.\n\n## API e armadilhas\n- `src/api/leaseContract.js` (34 linhas): prefixo `/leaseContract/c`, dados isolados por login, frontend não envia userId; funções loginByTicket, propertyRightVerification, verificationInfo, save, detail, mine, submit, certificate, extensionSave, lessee(list/add/update/delete), lessor(list/add/update/delete), coOwner(save/list).\n- grep amplo de login/captcha no worktree gerou 609 correspondências e foi truncado — preferir caminhos diretos em vez de varredura ampla.\n- token-guard truncou o skill colado em 2500 caracteres; seguir os passos já exibidos sem reler o documento inteiro.",
+                "after": "# HANDOFF-CHAIN-story1546-fe-be-dev-hop34\n2026-12-09 的续接会话读取 hop33 交接文档，将 API 基址改为 9213 并重跑前端构建。\n\n## 链路续接\n- chain_id=story1546-fe-be-dev；本会话读取 `D:/plan/苏州市房地产检测V3后端仓库/HANDOFF-CHAIN-story1546-fe-be-dev-hop33-20261209-1806.md`（曾误把 .md 当图片读取失败，应使用文本读取器）。\n- 无 maxHops（AGENTS.md P0）：仅当第 4 节清空且第 9 节目标达成才终止；再次触顶时排下一跳，prompt 禁带 maxHops。\n- 原始目标（用户原话逐字）：同步开始前后端开发；验收＝后端 7 项编译、前端 12 页验证门、3.1–3.11 接口联调。\n\n## 基址变更与构建\n- `.env`（`D:/repository/苏州市区租赁一件事H5/.env`）改为 `VITE_BASE_API=http://127.0.0.1:9213`（面板确认 backend_gateway），取代 hop31 登记的 8080。\n- build:h5 重跑（job bash-ece06e79d60c44df「重跑前端 build:h5 固化 9213 基址」）EXIT=0；bundle `dist/build/h5/assets/leaseContract.BjUby4RC.js` 含 127.0.0.1:9213（grep count=1），取代 leaseContract.L4AlWXrv.js（8080）。\n- 这绕过 hop31 阻断：8080 网关对 `/leaseContract/c/*` 返回 404（把前缀当静态资源），基址现直连 presale 9213。\n\n## 服务状态\n- presale PID 21976 监听 9213；gateway（common-gateway-3.0.0-SNAPSHOT.jar）PID 29508 监听 8080；nginx PID 30760 监听 8202——全部存活。\n- PID 12368/33816/37696 是 DBX 的达梦 agent（agent.jar），非业务服务；勿终止。\n- 勿重启、勿 job_kill；用 `curl -w \"%{http_code}\"` 或 wmic 确认存活；仅端口变 000 时按命令重启。\n\n## API 与坑\n- `src/api/leaseContract.js`（34 行）：前缀 `/leaseContract/c`，数据按登录隔离，前端不发 userId；函数 loginByTicket、propertyRightVerification、verificationInfo、save、detail、mine、submit、certificate、extensionSave、lessee(list/add/update/delete)、lessor(list/add/update/delete)、coOwner(save/list)。\n- worktree 内对 login/captcha 的宽泛 grep 得 609 条并被截断——优先直接路径而非全仓扫描。\n- token-guard 把粘贴的 skill 截断到 2500 字符；按已显示步骤继续，勿重读整份文档。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 14,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

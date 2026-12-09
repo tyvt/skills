@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-ed501fa5-da12-4273-a330-e015b52d329c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T09:54:41.821348+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/preferences/user/禅道任务提交回写流程.md",
+                "memory_type": "preferences",
+                "after": "- 禅道任务在用户确认验证通过后，默认直接提交推送并回写禅道，无需二次询问；除非用户明示暂不提交。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/技能_部署工具/deploy_env.md",
+                "memory_type": "entities",
+                "after": "# deploy-env\ndeploy-env 是用于多环境部署查询与登录的技能，按项目与环境从注册表提供连接信息、端口规则和密码解析流程。\n\n## 核心机制\n- 一份 dist 按访问端口切接口目标，采用同源访问且前端零环境感知。\n- 系统为项目×环境二维模型，每个项目独占端口段；切换环境等于换端口，零代码改动、零 nginx 重启。\n- 端口规则为 port = port_base + env_index，其中 local=0、dev=1、test=2、uat=3、prod=4。\n- portal 的 port_base=8090，对应端口 8090/8091/8092/8093/8094。\n- fdc-v3 的 port_base=8100，对应端口 8100/8101/8102/8103/8104。\n\n## 数据与目录\n- 基目录为 C:\\Users\\Administrator\\，相对路径 dsh\\skills\\deploy-env 需先按基目录解析，并且只按需加载引用资源。\n- registry.sqlite 的 projects 表字段为 key/display_name/aliases/status，是项目身份唯一来源；display_name 是治理后的干净显示名，看板分组和标题只读它。\n- env_registry 表字段为 project_key/display_name/project/env/port/port_base/dist_root/backend_gateway/frontend_url/login_user/login_selector/secret_ref/status/updated_at，约束为 UNIQUE(project_key,env) 和 port 唯一索引，project_key 指向 projects.key。\n- env_accounts 表字段为 project_key/env/role/role_label/username/secret_ref/login_selector/sort_order，约束为 UNIQUE(project_key,env,role)，支持一环境多角色。\n- fdc-v3 显示名为苏州市房地产监测V3且含 6 个 env；8098 原苏州市房地产监测V3/local 改挂 fdc-v3/local-8098 保留站点；榆林G bug6220 归并为榆林G，key=yulin-g。\n\n## 生成与查询\n- D:\\nginx\\conf\\env-sites\\*.conf 由 gen_nginx_sites.ps1 按注册表生成，每个 project×env 一个 server{}；顶层 include 写入 D:\\nginx\\conf\\nginx.conf，配置不放在本仓项目目录内；归档片段在 D:\\nginx\\conf\\sites-archive\\。\n- 迁移脚本 migrate_projects.py 具备幂等、备份和审计能力。\n- 查询命令先设置 $env:PYTHONIOENCODING='utf-8'，再用 C:\\Program Files\\Python310\\python.exe 执行 D:\\repository\\skills\\deploy-env\\query_env.py <project> <env>。\n- query_env.py 只读注册表并按 project+env 精确取一行；查不到返回 {\"error\": ...} 且退出码 1。\n- 查询后端返回 UTF-8 JSON，包含 port/frontend_url/backend_gateway/login_user/secret_ref/secret_ref_path/password_resolved/password。\n\n## 登录与密码\n- 凡 bug 复现需要地址、账号或密码，第一步必须查面板，使用 query_env.py <project> <env> 或看板 /api/state 获取连接信息，禁止猜地址、账号或密码。\n- 密码绝不入库，secret_ref 只存占位符；单环境账号占位符为 {{ov_privacy:deploy_env/<project>/<env>/password}}，多角色账号占位符为 {{ov_privacy:deploy_env/<project_key>/<env>/<role>/password}}。\n- 真实密码由 agent 经 ov_privacy 解析后通过 POST /api/secrets/inject 注入看板进程内存，采用本地+token+白名单鉴权且不落盘。\n- 看板默认显示 ****，点击显示经 POST /api/account/reveal 获取明文，未注入时返回 need_reload。\n- resolve_password() 仅从 secret_ref 解析隐私路径 deploy_env/<project>/<env>/password；本次 login_user 为空时 password_resolved=false、password=null，不返回假密码。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

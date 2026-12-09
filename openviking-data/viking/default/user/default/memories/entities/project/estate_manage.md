@@ -1,10 +1,17 @@
 # estate-manage
 后端仓库，禅道需求 1596 业委会选举委员数三端改造的后端工作区与业委会自治模块所在。
 
-## 分支与子模块
-- 主工作区已从 develop/v2.6.2-yulin 切到 develop/v2.6.2（HEAD 5856096）；此前有 14-15 个脏文件，14 个子模块停在 develop/v2.6.2-huishan。
-- 远程确有 develop/v2.6.2，但本地 fetch refspec 原被限制为只拉 -yulin，需显式补拉后才能创建本地分支并切换。
-- zhi2-autonomy 子模块已从 develop/v2.6.2-huishan 切到 develop/v2.6.2（c1e2b9f6，与父仓 gitlink 一致）。
+## 分支与子模块（2026-12-09 快照）
+- 主工作区 `D:/repository/estate-manage` 在 `develop/v2.6.2`，HEAD `a4179221dfe9`，dirty=14（仅为 14 个子模块的 gitlink 漂移，父仓无实质源码改动）；另有 worktree `D:/repository/estate-manage-v3` 处于 DETACHED、dirty=5、HEAD `9974855d9cc2`。
+- 父仓 `develop/v2.6.2` 未配置 upstream，`git pull` 需显式指定远程分支；远程确有该分支，早期本地 fetch refspec 被限制为只拉 -yulin，需显式补拉。
+- 根 pom 含 14 个模块：zhi2-autonomy、zhi2-credit、zhi2-evaluation、zhi2-external、zhi2-maintenance、zhi2-property、zhi2-benefit-api、zhi2-benefit-server、common-utils、common-flowable、common-gateway、common-framework、data-property、service-expand。
+- 12 个子模块在 `develop/v2.6.2-yuanqu-wg`；zhi2-autonomy 当前在 `develop/v2.6.2-huishan`（HEAD `7f2fbaed9e18`）。7418 修复在 `develop/v2.6.2` 的 `38d71a9b`，huishan 上为 revert。
+- 2026-12-09 已 fetch 父仓与全部 14 个子模块（均成功）；yuanqu-wg 各模块落后 1 个提交，zhi2-maintenance 落后 5、zhi2-property 落后 3，zhi2-autonomy 与上游持平；父仓无 upstream 无法比对 ahead/behind。
+
+## 未提交改动与构建决策（2026-12-09）
+- 用户决策：zhi2-autonomy 切到 `develop/v2.6.2` 后再构建；构建用 `mvn clean install` 全模块；先排查两个脏子模块改了什么代码。
+- zhi2-maintenance：MiniAppController.java +68 行，新增 C 端（业主端）「按维修项目查询可选维修申请」接口（预算/决算公告深链选申请入口），无 @RequiresPermissions、走业主登录态，projectId 空/项目不存在/用户无该项目所属小区权限时返回空列表；新增文件 RemoteMaintenanceOwnerService.java、OwnerProjectApplyVo.java。
+- zhi2-property：消息已读改动（changelog `v2.6.2-zt1497-msg-read.sql`），涉及 MsgController/MsgService/MsgServiceImpl（约 +140/-31）、RemotePropertyContractService 与 FallbackFactory、liquibase master.xml；新增文件 AnnouncementVo.java、MsgReadRecord.java、MsgReadRecordMapper.java、_review.json。
 
 ## 业委会选举字段
 - 实体 OwnerCommitteeElection 有 mixOptionNum（前端标签“拟选举委员数”，注解“最多选择项数”）与 minOptionNum（最少选择项数）；需求 1596 要把单字段拆为“最少/最多选举委员数”。
@@ -20,8 +27,8 @@
 {
   "category": "project",
   "name": "estate_manage",
-  "source_extraction_id": "0d6622c7cc574ed7bd71497b42557fde",
-  "version": 1,
+  "source_extraction_id": "f1592d7e1f7a43079434c91673e7c134",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

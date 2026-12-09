@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-26016128-e75b-4296-97bf-050d5e802cd1/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T04:28:59.636708+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/项目/bug7312.md",
+                "memory_type": "entities",
+                "after": "# bug7312\n禅道缺陷「删除成功后同一楼幢无法再次选择 / 选了不落地」，需 zhi3-prefund 后端与 zhi2-web-admin 前端一起修复，并通过真机端到端验证后才可闭环。\n\n## 症状与修复\n- 症状：删除成功后同一楼幢无法再次选择 / 选了不落地。\n- 后端已改勿重做：`苏州市房地产检测V3后端仓库/zhi3-prefund/../mapper/capital/regulatorprojectbuild/RegulatorProjectBuildMapper.xml:186`（fpd.the_state='0'）、`:209`（fpcd.the_state='0'），两处 NOT IN 子查询补 the_state='0'；已 edit + 回读，XML 良构 OK。\n- 前端已改勿重做：`zhi2-web-admin/src/views/supervision/unblock/plan/components/AppropriateTable.vue:243-249`（兜底修复）。\n- 旧 jar `D:/maven-repo/com/zhishu/zhi3-prefund/3.0.0-SNAPSHOT/zhi3-prefund-3.0.0-SNAPSHOT.jar`（2026-11-02）不含修复；新 jar 需解压确认 mapper XML 含 the_state='0'。\n- 计划 `D:\\plan\\苏州市房地产监测V3\\bug7312-rebuild-select-hop3-20261209.md` 已批准（approved_version=1，approved_sha256=cb70f2c02d2520e7a33b759b68bfd6153905a8fd3b9c7546a90c9742738290f2，human_confirmed），勿重写勿重审；chain_id=bug7312-rebuild-select，终止只看待办清空、与跳数无关、禁标「最后一跳」。\n\n## 验证门槛（硬门）\n- 用户已否决「代码级验证 + 标注未实测」捷径，必须按新指令走真机端到端；勿再弹旧二选一。\n- 端到端截图证据入会话且用户确认前，禁止提交 / 推送 / 禅道回写。\n- 旧截图 `bug7312-verify-20261209-120926.png`（仅 add 页渲染，非核心症状）在 TEMP，确认前禁删、不作确认依据。\n- 真机核对未备案 draft 项目走「选楼幢→删除→重选同一楼幢」；有数据则实机跑通并截图入验证门，无数据则报告用户请测试人员建数据（用户已明示此出口），不反复试全已备案账号；本地服务注册成功后先通知用户下线服务器对应服务，等用户确认后再进真机验证。\n- 测试 nacos 是否等同 dev（nacos.dev.zhi.com / suzhou-shiqu-fangchanzonghe，密码明文仅本地启动用）代码与记忆均拿不到，须用 clarify-first 问用户勿猜：①直接用 bootstrap.yml dev 现值 ②用户提供 custom 地址/namespace。\n\n## 回写与提交\n- 禅道任务标记「验证通过」即默认提交并推送 + 回写（禅道任务免二次问），除非用户明示暂不；回写 bug7312 comment 用新禅道连接、附图，老禅道库禁写。\n- 提交顺序：后端仓独立提交（仅 :186/:209 两行）→ 前端子模块 zhi2-web-admin 提交（仅 AppropriateTable.vue:243-249）→ 父仓 gitlink（子模块先、父仓后，GIT_EDITOR=true）。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/events/2026/12/09/Instalação offline do common-api iniciada.md",
+                "memory_type": "events",
+                "after": "# Summary\nFoi iniciado em 2026-12-09 o job em segundo plano bash-aef0eb58807347bb, denominado 'JDK21 离线安装 common-api 到本地仓', para instalar o common-api no repositório Maven local usando JDK21 em modo offline com registro em log. A ação foi anunciada pelo assistente e confirmada pelo usuário.\n# 2026-12-09 (Wednesday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 源码里缺类基本齐全（`VersionController` 不在 common-api，稍后单独看，不阻塞），common-utils 本地有 3.0.0-SNAPSHOT。现在启动 `common-api install`（JDK21、离线），后台跑并记日志。同时前台确认根 pom 对 common-utils 的钉版版本。\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\苏州市房地产监测V3\"; cwdSource=\"workingDirectory\"]\nstarted background job bash-aef0eb58807347bb (\"JDK21 离线安装 common-api 到本地仓\")"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/技术模式/zhi3_prefund_startup.md",
+                "memory_type": "entities",
+                "before": "# zhi3-prefund 后端本地启动与验证\n苏州市房地产监测V3 的预售资金后端服务，bug7312 复现时本地启动并注册测试环境 Nacos 的目标服务。\n\n## 仓库与配置\n- 后端仓库位于 `D:\\repository\\苏州市房地产检测V3后端仓库\\zhi3-prefund`（目录名为「检测」，区别于前端项目的「监测」），是 Maven 多模块项目中的 zhi3-prefund 子模块。\n- bootstrap.yml：server.port=9214，spring.application.name=zhi3-prefund，profiles.active=dev，启动类 `com.zhishu.prefund.ZhishuPrefundApplication`。\n- Nacos：username=nacos，密码走 `{{ov_privacy:default:viking://~/privacy/credential/nacos-taicang-dev#/values/password}}`；discovery 与 config 的 server-addr 均为 `nacos.dev.zhi.com`，namespace 均为 `suzhou-shiqu-fangchanzonghe`。\n- shared-configs 依次加载 application.yml、shared-druid.yml、shared-redis.yml、shared-seata.yml、frontend-config.yml、zhi3-prefund.yml（后缀取 file-extension=yml）。\n\n## 验证相关\n- springdoc 标题「预售资金业务接口文档（zhi3-prefund）」，knife4j.enable=true；multipart max-file-size=100MB、max-request-size=1000MB；日志写 logs/zhi3-prefund/debug.log。\n- fdc-v3 test 环境查询：port=8102，frontend_url=http://localhost:8102，backend_gateway=http://127.0.0.1:8080，login_user 为空、secret_ref 非法未解析，status=enabled。",
+                "after": "# zhi3-prefund 后端本地启动与验证\n苏州市房地产监测V3 的预售资金后端服务，bug7312 复现时本地启动并注册测试环境 Nacos 的目标服务。\n\n## 仓库与配置\n- 后端仓库位于 `D:\\repository\\苏州市房地产检测V3后端仓库\\zhi3-prefund`（目录名为「检测」，区别于前端项目的「监测」），是 Maven 多模块项目中的 zhi3-prefund 子模块。\n- bootstrap.yml：server.port=9214，spring.application.name=zhi3-prefund，profiles.active=dev，启动类 `com.zhishu.prefund.ZhishuPrefundApplication`。\n- Nacos：username=nacos，密码走 `{{ov_privacy:default:viking://~/privacy/credential/nacos-taicang-dev#/values/password}}`；discovery 与 config 的 server-addr 均为 `nacos.dev.zhi.com`，namespace 均为 `suzhou-shiqu-fangchanzonghe`。\n- shared-configs 依次加载 application.yml、shared-druid.yml、shared-redis.yml、shared-seata.yml、frontend-config.yml、zhi3-prefund.yml（后缀取 file-extension=yml）。\n\n## 验证相关\n- springdoc 标题「预售资金业务接口文档（zhi3-prefund）」，knife4j.enable=true；multipart max-file-size=100MB、max-request-size=1000MB；日志写 logs/zhi3-prefund/debug.log。\n- fdc-v3 test 环境查询：port=8102，frontend_url=http://localhost:8102，backend_gateway=http://127.0.0.1:8080，login_user 为空、secret_ref 非法未解析，status=enabled。\n\n## 构建与 common-api\n- 后端仓库根 `D:\\repository\\苏州市房地产检测V3后端仓库`，根 pom java.version=21、version 3.0.0；本地 Maven 仓库 `D:/maven-repo`，机器默认 JAVA_HOME 为 JDK8，v3 构建须显式 JDK21（`D:\\sdk\\apps\\temurin21-jdk\\current`，21.0.13）。\n- common-api 源码模块在仓库根 `common-api/`，唯一内部依赖 common-utils（版本由根 pom 钉版）；需先在 JDK21 下 `mvn -o -pl common-api -am install -DskipTests` 装入 `D:/maven-repo`，再 `mvn -o -pl zhi3-prefund package -DskipTests`。\n- 本地 common-api jar 是 2026-04-07 旧快照，缺最新类导致 zhi3-prefund 编译 `cannot find symbol`（hop12 JDK21 单模块 exit=1，真因非本次改动）；修复待执行。\n- 勿重跑全量 `-am`：失败点在无关兄弟模块 common-flowable / data-property / service-expand 的 2.6.1-SNAPSHOT vs 3.0.0-SNAPSHOT 版本错配；若 common-api 自身编译也因版本错配失败，缩到只装 common-api 及其 api 依赖，不碰 flowable/data-property/service-expand server。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-e9a2fc34-a700-4528-8885-fcd682af5e50/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T03:03:57.647914+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/technical_pattern/backtest_mdd_issue.md",
+                "memory_type": "entities",
+                "after": "# Backtest Max Drawdown Caliber Issue\nThe maximum-drawdown formula is correct, but it is fed an account-market-value NAV that includes deposits, so reported MDD is systematically underestimated and the production path remains unfixed as of 2026-12-09.\n\n## Calculation and NAV Simulation\n- Python max drawdown: backtest_metrics.py:184-192 uses peak=nav.cummax(), dd=(nav-peak)/peak, then dd.min()*100\n- HTML JS max drawdown: backtest_html.py:903-913 tracks a daily peak and takes the minimum dd times 100; duration uses backtest_html.py:917-925 with mddPeakIdx/mddTroughIdx and a recovery day\n- NAV simulation: backtest_metrics.py:246-253 and backtest_html.py:852-869 add units += amount/price on buys without decrementing cash\n- Sharpe already excludes cash flows via (nav - cf - prev)/prev in backtest_metrics.py:151-159 and backtest_html.py:897-902\n\n## Root Cause and Impact\n- Buys add units but do not reduce cash, so each deposit makes NAV jump by amount; nav is account market value, not strategy NAV\n- Deposits are treated as returns, raising the peak and systematically underestimating MDD\n- Sharpe excludes cash flows while drawdown uses raw NAV, so one dataset is measured with two inconsistent calibers\n- backtest_trade_signals.py:1239 defines MDD as \"the maximum decline of strategy holding market value versus its peak\" (策略持仓市值相对峰值的最大跌幅), self-consistent literally but unsuitable as a strategy risk metric\n\n## Prior Fix and Current Status\n- On 2026-12-07 the issue was found and fixed only in a one-off temp script using cashflow-adjusted unitized NAV plus CapitalTracker.record_buy alignment, giving 399006 baseline MDD -81.87% and 000688 -17.98%\n- As of 2026-12-09 production max_drawdown_pct(nav) is still unchanged\n- A production fix (cashflow-adjusted unitized NAV plus corrected duration recovery) was proposed on 2026-12-09 but not yet accepted\n\n## Drawdown-Duration Problems\n- Recovery uses strict >, so an exact return to the peak is not counted as recovered\n- New deposits can push NAV past the old peak and falsely mark the drawdown as recovered\n- navs are indexed per trading day but displayed as \"days\", easily mistaken for calendar days\n- The Python report (backtest_trade_signals.py) shows only max drawdown and has no drawdown duration"
+            }
+        ],
+        "updates": [],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/preferences/github.com-tyvt-fund/code_change_planning.md",
+                "memory_type": "preferences",
+                "deleted_content": "- Before any encoding or style code change is applied, first produce a plan using todo_write with todos listing the files/steps to change; then retry the edit.\n- For multi-step changes, mark todos in_progress/pending. This planning gate applies across all projects and any cwd before the first change lands."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/preferences/github.com-tyvt-fund/编码改动前置计划流程.md",
+                "memory_type": "preferences",
+                "deleted_content": "- 编码/样式改动必须先通过 todo_write 列出计划（列出本轮要改的文件/步骤，多步改动标注 in_progress/pending），再落盘写入。\n- 该前置计划要求全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 2,
+        "total_skipped": 0
+    }
+}

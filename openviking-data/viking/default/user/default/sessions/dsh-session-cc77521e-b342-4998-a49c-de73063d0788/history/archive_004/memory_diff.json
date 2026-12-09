@@ -1,7 +1,7 @@
 {
     "archive_uri": "viking://user/default/sessions/dsh-session-cc77521e-b342-4998-a49c-de73063d0788/history/archive_004",
     "trace_id": null,
-    "extracted_at": "2026-12-08T05:59:39.112162+00:00",
+    "extracted_at": "2026-12-08T19:04:24.877989+00:00",
     "operations": {
         "adds": [
             {
@@ -83,6 +83,21 @@
                 "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/价格位置闸门生产落地.md",
                 "memory_type": "events",
                 "after": "# Summary\n2026-12-08，用户查看生产代码 dividend_data.py，确认红利三指数 B 闸门已写入价格位置条件：距252日高点回撤不足10%（pct_below_high<10%）时停投，与股息-国债利差分位<20%、PE分位>90%共同构成三重停投确认；分位为 NaN 时不触发停投、价格为 NaN 时停投（与消融回测口径一致）。该实现完成了 2026-12-07 提出的价格位置闸门写入请求。\n# 2026-12-08 (Tuesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\\repository\\fund; cwdSource=workingDirectory.]\n=== FILE: D:\\repository\\fund\\dividend_data.py (Lines 130-249 of 484) ===\n[Notice: revision=05efb39bfd1a83fdddc176d028471ee4d69d6d0a3adf0171935f5ab9995e5840; bytes=17387.]\n130 |     panel[\"spread\"] = panel[\"dividend_yield\"] - panel[\"bond_yield\"]\n131 |\n132 |     panel[\"pe_percentile\"] = rolling_percentile_series(\n133 |         panel[\"pe\"],\n134 |         DIVIDEND_SPREAD_PERCENTILE_WINDOW,\n135 |         DIVIDEND_SPREAD_PERCENTILE_MIN_DAYS,\n136 |     )\n137 |     panel[\"spread_percentile\"] = rolling_percentile_series(\n138 |         panel[\"spread\"],\n139 |         DIVIDEND_SPREAD_PERCENTILE_WINDOW,\n140 |         DIVIDEND_SPREAD_PERCENTILE_MIN_DAYS,\n141 |     )\n142 |     spread_10y_mins, spread_10y_maxs, spread_10y_pcts, spread_10y_samples = (\n143 |         rolling_window_stats(\n144 |             panel[\"spread\"],\n145 |             DIVIDEND_SPREAD_10Y_WINDOW,\n146 |             DIVIDEND_SPREAD_10Y_MIN_DAYS,\n147 |         )\n148 |     )\n149 |     panel[\"spread_10y_min\"] = spread_10y_mins\n150 |     panel[\"spread_10y_max\"] = spread_10y_maxs\n151 |     panel[\"spread_10y_percentile\"] = spread_10y_pcts\n152 |     panel[\"spread_10y_sample_days\"] = spread_10y_samples\n153 |     drop_cols = [c for c in (\"date_dt\", \"official_pe\", \"official_div\") if c in panel.columns]\n154 |     if drop_cols:\n155 |         panel = panel.drop(columns=drop_cols)\n156 |\n157 |     cfg = get_dividend_signal_config(index_code)\n158 |     panel = attach_pct_above_low(\n159 |         panel,\n160 |         lookback_days=cfg.get(\"buy_low_lookback_days\", 60),\n161 |     )\n162 |     panel = attach_pct_below_high(\n163 |         panel,\n164 |         lookback_days=cfg.get(\"buy_high_lookback_days\", 252),\n165 |     )\n166 |     panel = attach_year_range_position(panel, lookback_days=BUY_RANGE_LOOKBACK_DAYS)\n167 |     panel = attach_dividend_sustainability(panel)\n168 |     panel = attach_total_return_close(panel, index_code)\n169 |     return panel\n170 |\n171 |\n172 | def attach_dividend_sustainability(panel):\n\n[... tool result middle pruned ...]\n\ne,\n232 |     pe=None,\n233 |     div_yield_spike=None,\n234 | ):\n235 |     \"\"\"买入条件须全部满足（阈值按指数读取）。\n236 |\n237 |     B 闸门仅对红利三指数生效：spread_percentile<20 或 pe_percentile>90 停投，\n238 |     pct_below_high<10% 停投；分位 NaN 不触发，价格 NaN 停投（与消融回测口径一致）。\n239 |     其余指数/模式走 veto 旧逻辑。\n240 |     \"\"\"\n241 |     gate = describe_dividend_b_gate(index_code)\n242 |     if gate[\"mode\"] == \"B\":\n243 |         sp_stop = (\n244 |             spread_percentile is not None\n245 |             and not pd.isna(spread_percentile)\n246 |             and spread_percentile < gate[\"spread_floor\"]\n247 |         )\n248 |         pe_stop = (\n249 |             pe_percentile is not None\n[Notice: 120 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=250; omitted=235; matched=484; failed=0.]"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/conclusion_row_display.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user selected the recommended conclusion-row-only display option for the final panel.\n# 2026-12-08 (Tuesday) ChatLog:\n**assistant [peer=github.com-tyvt-fund]**: 现在我已经弄清面板的生成链路了。在重新生成之前，有两件事需要你决定，因为它们会决定最终面板的呈现形态。\n**user [peer=github.com-tyvt-fund]**: {\"answers\":[{\"id\":\"display\",\"selected\":[\"只显结论行（推荐）\"]},{\"id\":\"regen\",\"selected\":[\"全页重生成（推荐）\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/08/full_page_regeneration.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe user selected the recommended full-page regeneration option for the final panel.\n# 2026-12-08 (Tuesday) ChatLog:\n**assistant [peer=github.com-tyvt-fund]**: 现在我已经弄清面板的生成链路了。在重新生成之前，有两件事需要你决定，因为它们会决定最终面板的呈现形态。\n**user [peer=github.com-tyvt-fund]**: {\"answers\":[{\"id\":\"display\",\"selected\":[\"只显结论行（推荐）\"]},{\"id\":\"regen\",\"selected\":[\"全页重生成（推荐）\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/software_workflow/advice_panel_generation.md",
+                "memory_type": "entities",
+                "after": "# Advice Panel Generation\nThe fund repository's advice panel generation chain embeds report basis in backtest HTML and can refresh only the daily advice section.\n\n## Description\n- The working repository is `D:\\repository\\fund`, used for fund index backtesting and reporting.\n- `live_snapshot.py` overlays live quotes onto daily snapshots and recalculates price-related indicators.\n- `price_position.py` provides price-position fields such as `pct_above_low` and `year_range_position`, used by backtesting and signal code.\n- `report.py` fetches live quotes with `realtime_quote.fetch_live_quotes` and passes them to CN broad, CYB, and US report generators.\n\n## Advice Data\n- `backtest_html.py` builds by-code advice data from report sections, including signal class, reason, parsed conditions, price display, and Tencent symbol.\n- `export_advice_sqlite.py` builds inline HTML payloads from in-memory sections and does not read SQLite.\n- When sections come from backtest memory, `export_advice_sqlite.py` skips `generate_reports` to avoid a second full backtest.\n- Generated HTML stores `window.__ADVICE_INLINE__` with generated time, schema version, basis, and config.\n\n## Refresh\n- `refresh_daily_advice` refreshes only the daily advice block in backtest HTML, preserves chart data, and writes atomically.\n- `write_advice_sidecar` writes a JSON sidecar containing `generatedAt` and `byCode`."
             }
         ],
         "updates": [
@@ -97,14 +112,20 @@
                 "memory_type": "preferences",
                 "before": "- 偏好红利买入判断以股息率和股息-国债利差为主闸门，不把死板 PE 分位当作唯一核心；绝对利差足够大（例如 >3%）且利差分位不在极低区时可买。\n- 偏好「高位停投、越跌越买、长期不卖」的低位吸筹框架；在股息-国债利差分位跌破 20% 或 PE 分位超过 90% 时停投，否则倾向保持基础日定投。\n- 偏好按指数波动差异化加码：红利低波100触发线更浅，近252日回撤 >8% 即加倍；红利低波与中证红利按 >10% 加码1倍、>20% 加码2倍的网格。\n- 偏好红利低波100以日常定投为主力（可占70%），加码资金约30%，因为它最稳、可能等不到大回撤。\n- 偏好红利规则验证覆盖 H30269、000922、930955 三只指数并逐个回测，931446 不在列；验证重点是能买进、压低成本且回撤可控。\n- 偏好在停投/低买窗用「货基蓄水+触发日申购」替代无脑每日定投以避免不限额资金闲置：按月规划额度（示例每月 5000 元），买入日从货币基金申购，停止日留在货币基金/短债吃息（年化约 2%）。",
                 "after": "- 偏好红利买入判断以股息率和股息-国债利差为主闸门，不把死板 PE 分位当作唯一核心；绝对利差足够大（例如 >3%）且利差分位不在极低区时可买。\n- 偏好「高位停投、越跌越买、长期不卖」的低位吸筹框架；在股息-国债利差分位跌破 20%、PE 分位超过 90%、或距252日高点回撤不足 10% 时停投，否则倾向保持基础日定投。\n- 偏好按指数波动差异化加码：红利低波100触发线更浅，近252日回撤 >8% 即加倍；红利低波与中证红利按 >10% 加码1倍、>20% 加码2倍的网格。\n- 偏好红利低波100以日常定投为主力（可占70%），加码资金约30%，因为它最稳、可能等不到大回撤。\n- 偏好红利规则验证覆盖 H30269、000922、930955 三只指数并逐个回测，931446 不在列；验证重点是能买进、压低成本且回撤可控。\n- 偏好在停投/低买窗用「货基蓄水+触发日申购」替代无脑每日定投以避免不限额资金闲置：按月规划额度（示例每月 5000 元），买入日从货币基金申购，停止日留在货币基金/短债吃息（年化约 2%）。"
+            },
+            {
+                "uri": "viking://user/default/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# 默认用户\n- 当前用户是 DSH Web 的默认身份，标识为 `deepseek-harness-default-workspace` (as of 2026-11-11)\n- 当前用户是程序员 (as of 2026-11-25)\n- 当前用户的出生日期是 3 月 15 日 (as of 2026-11-02)",
+                "after": "# Default User\n- The current user is the default identity for DSH Web, identified as `deepseek-harness-default-workspace` (as of 2026-11-11)\n- The current user is a programmer (as of 2026-11-25)\n- The current user's birth date is March 15 (as of 2026-11-02)"
             }
         ],
         "deletes": []
     },
     "skipped_operations": [],
     "summary": {
-        "total_adds": 16,
-        "total_updates": 2,
+        "total_adds": 19,
+        "total_updates": 3,
         "total_deletes": 0,
         "total_skipped": 0
     }

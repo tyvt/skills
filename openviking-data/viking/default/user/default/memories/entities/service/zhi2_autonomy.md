@@ -1,35 +1,38 @@
 # zhi2-autonomy
-zhi2-autonomy is a Java Spring Boot backend service in the 园区V2H5 (suzhou-yuanqu-benefit) system providing autonomy, decision, and publicity APIs.
+zhi2-autonomy is the Java Spring Boot backend for the suzhou-yuanqu-benefit V2H5 property-management system, providing autonomy, decision, and publicity APIs.
 
-## Implantação
-- Em 2026-12-08, o serviço rodava na porta 9606 e registrou-se no Nacos como `zhi2-autonomy` em `192.168.1.129:9606`.
-- Usa o namespace Nacos `suzhou-yuanqu-benefit` para descoberta e configuração, o perfil Spring dev e o endereço `nacos.dev.zhi.com`.
-- As credenciais do Nacos ficam em `viking://~/privacy/credential/nacos-taicang-dev`.
-- Em 2026-12-08, após a recompilação, o zhi2-autonomy na porta 9606 reiniciou com sucesso em 18,7s e registrou-se no namespace `suzhou-yuanqu-benefit`; o zhi2-maintenance na porta 9605 permaneceu normal.
-- Em 2026-12-08, o Nacos mostrava duas instâncias saudáveis: `192.168.1.129:9606` e a instância antiga `172.10.12.20:9606`; segundo o handoff, o usuário era responsável por tirar instâncias de outros ambientes do ar.
+## Deployment and Nacos
+- It runs on port 9606 and registers to Nacos as `zhi2-autonomy` at `192.168.1.129:9606`.
+- It uses Nacos namespace `suzhou-yuanqu-benefit` for discovery and configuration, Spring dev profile, and `nacos.dev.zhi.com`.
+- Nacos credentials are referenced at `viking://~/privacy/credential/nacos-taicang-dev`.
+- On 2026-12-08, after recompilation, 9606 restarted successfully in 18.7s and registered to `suzhou-yuanqu-benefit`; 9605 zhi2-maintenance stayed normal.
+- On 2026-12-08, Nacos showed healthy instances `192.168.1.129:9606` and old `172.10.12.20:9606`; per handover, the user was responsible for taking other environments' instances offline.
+
+## Local Startup and Redis
+- A 2026-12-09 goal was to start locally on 9606, register to `wuxi-xishan-benefit` (`nacos.dev.zhi.com:8848`), and test visibility of `decisionId=2130548898501509120` to diagnose "deployed but still wrong".
+- Nacos `shared-redis.yml` forced `spring.redis.port=6379`; `--spring.redis.port`, `-Dspring.redis.port`, and `SPRING_APPLICATION_JSON` overrides failed; `192.168.1.100:6379` was unreachable while `16379` was open.
+- A portproxy `127.0.0.1:6379 -> 192.168.1.100:16379` was added and verified on 2026-12-09; hosts `redis` was pointed to `127.0.0.1`.
+- A curl response was HTTP 200 with `decisionRangeIds:[]`; suspicion was old dev logic/instance, requiring checks of jar restart and gateway routing to old 9606.
+- The earlier constraint was not to change shared Nacos config because `wuxi-xishan-benefit` is shared dev; no local redis-server/docker was available; hosts `192.168.1.100 redis` was to be rolled back if unused.
 
 ## Publicity Deep Links
-- `PublicityMaintenanceCallBackServiceImpl.java` pushes finished messages with `sourceType=MAINTENANCE`, `sourceId=publicityInfo.publicityId`, and a stage from `getMaintenanceStage(publicityType)`.
-- For stage G (概算), the msgUrl is `/pages_sinking_fund/detail?applyId={applyNo}&stage=G`, where applyNo is `relBusinessCode` (the application number).
-- For budget/final stages, the msgUrl is `/pages_sinking_fund/apply-list?projectId={projectId}&stage={stage}` (set at `PublicityMaintenanceCallBackServiceImpl.java:85`); projectId comes from `relBusinessId` because `relBusinessCode` stopped being the project ID after 2021 (see `PublicityApiImpl#listByStage`).
+- `PublicityMaintenanceCallBackServiceImpl.java` sends completion messages with `sourceType=MAINTENANCE`, `sourceId=publicityInfo.publicityId`, and stage from `getMaintenanceStage(publicityType)`.
+- G-stage (budget estimate) msgUrl is `/pages_sinking_fund/detail?applyId={applyNo}&stage=G`; `applyNo` is `relBusinessCode` (application number).
+- Budget/final-account msgUrl is `/pages_sinking_fund/apply-list?projectId={projectId}&stage={stage}` (`PublicityMaintenanceCallBackServiceImpl.java:85`); `projectId` is `relBusinessId` because after 2021 `relBusinessCode` was no longer a project ID (`PublicityApiImpl#listByStage`).
 
-## APIs e dependências
-- Em 2026-12-08, o endpoint `/v2.0/autonomy/publicity/owner/listProjectApply` chamava a manutenção pelo cliente Feign `RemoteMaintenanceOwnerService.listProjectApplyByProjectId(Long)` em `PublicityOwnerServiceImpl.java:114`.
-- O gateway 8201 exige assinatura/token; chamadas diretas sem esses dados retornam HTTP 401 com `令牌不能为空`.
-- Em 2026-12-08, uma chamada direta à porta 9606 para `listProjectApply?projectId=156` mudou de 404 nativo do Spring para HTTP 400 com resposta de negócio `{"code":500,"msg":"服务器异常","data":null}`.
-- Em 2026-12-08, o HAR no gateway 8201 mostrou `x-proxy-url` para `http://172.10.12.20:8080/v2.0/autonomy/publicity/owner/listProjectApply?projectId=156`; o gateway fazia rodízio para a instância remota antiga e devolvia 404, enquanto tentativas repetidas devolviam `{"code":500,"msg":"内部服务器错误"}`.
-
-## Correção de compilação
-- Em 2026-12-08, o commit `f1624174` (tarefa 1641) adicionou em `OwnerCommitteeVersionServiceImpl.java:1307` a chamada `remotePropertyContractService.getById()`, mas a interface Feign `RemotePropertyContractService` não tinha esse método; o erro era preexistente no branch 园区.
-- A correção mínima adicionou `getById` em `RemotePropertyContractService.java`, alinhada ao endpoint existente `GET /v2.0/property/propertyContract/{id}`, e adicionou o fallback correspondente em `RemotePropertyContractFallbackFactory.java`, sem alterar chamadores.
-- Em 2026-12-08, `mvn -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests` terminou em `BUILD SUCCESS` com 18 módulos aprovados, e o jar foi reconstruído às 14:33.
+## API and Build Fixes
+- `/v2.0/autonomy/publicity/owner/listProjectApply` is called through Feign client `RemoteMaintenanceOwnerService.listProjectApplyByProjectId(Long)` at `PublicityOwnerServiceImpl.java:114`; gateway 8201 requires signature/token, and tokenless direct access returned HTTP 401 `令牌不能为空`.
+- On 2026-12-08, direct 9606 `listProjectApply?projectId=156` changed from native 404 to HTTP 400 business response `{"code":500,"msg":"服务器异常","data":null}`; gateway 8201 HAR showed `x-proxy-url` to `http://172.10.12.20:8080/v2.0/autonomy/publicity/owner/listProjectApply?projectId=156`, routing to an old remote instance that returned 404, and repeated requests returned `{"code":500,"msg":"内部服务器错误"}`.
+- On 2026-12-08, commit `f1624174` (task 1641) added `remotePropertyContractService.getById()` at `OwnerCommitteeVersionServiceImpl.java:1307`, but Feign interface `RemotePropertyContractService` lacked that method; the error was pre-existing on the `yuanqu` branch.
+- Minimal fix: add `getById` to `RemotePropertyContractService.java`, aligned with `GET /v2.0/property/propertyContract/{id}`, and add matching fallback in `RemotePropertyContractFallbackFactory.java` without changing the caller.
+- On 2026-12-08, `mvn -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests` achieved `BUILD SUCCESS` (18 modules), and the jar was rebuilt at 14:33.
 
 <!-- MEMORY_FIELDS
 {
   "category": "service",
   "name": "zhi2_autonomy",
-  "source_extraction_id": "b1e208621baf45149e284589d8013ae4",
-  "version": 3,
+  "source_extraction_id": "ef3c0d627df648048cda27ad0dfa0f23",
+  "version": 5,
   "memory_type": "entities"
 }
 -->

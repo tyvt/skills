@@ -1,0 +1,81 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b5ae4392-a322-4c1b-aef6-bb8cc205de12/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T06:47:23.347392+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/09/chart_price_index_switch.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-07, the user required keeping backtest computation data unchanged while switching the HTML chart to live price-index data aligned with intraday real-time prices; because Tencent/market feeds provide no real-time total-return level, only the chart side could be switched to the price index.\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: ...- On 2026-12-07 the user required that backtest computation data stay unchanged while the HTML chart must use live price-index data aligned with intraday real-time prices; because Tencent/market feeds provide no real-time total-return level, only the chart side can be switched to the price index."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/backtest_panel_alignment.md",
+                "memory_type": "preferences",
+                "after": "- Requires backtest and live-decision HTML panels to align their displayed criteria strictly with production gates and add-position logic, preferably generated from the same config/data source to avoid stale display distorting validation.\n- Only reads HTML results; considers testing wasted if the panel displays incorrectly, even when production logic is correct."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/09/stat_lines_removed.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-09, a local diff showed that backtest_html.py had 12 lines deleted in the stat area compared with HEAD.\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\fund\"; cwdSource=\"workingDirectory\"]\n=== diff backtest_html.py vs HEAD (stat area) ===\n backtest_html.py | 12 ------------\n 1 file changed, 12 deletions(-)\n=== diff hunk hints ===\n\n[exit code: 0]"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/events/2026/12/09/verification_script_created.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-09, after the assistant proposed a focused verification script, the user created D:\\repository\\fund\\_verify_html_vs_backtest.py.\n# 2026-12-09 (Wednesday) ChatLog:\n**assistant [peer=github.com-tyvt-fund]**: Cost is elevated, so I'll switch to a single decisive check. The cleanest verification: extract the embedded `ALL_DATA` from the HTML (the data it actually renders), aggregate per index, and compare against the backtest report's canonical trade stats (`买入次/卖出次/总投入`). Let me write one focused script.\n**user [peer=github.com-tyvt-fund]**: <path>D:\\repository\\fund\\_verify_html_vs_backtest.py</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/metric_concept/html_stats_row.md",
+                "memory_type": "entities",
+                "after": "# HTML Stats Row\nThe HTML stats row is the client-side metric summary in generated backtest pages that summarizes simulated trades from embedded data.\n\n## Confirmed Definitions\n- On 2026-12-09 the user confirmed absolute return NAV as terminal market value ÷ cumulative invested, corresponding to the user's \"NAV 1.82\" basis.\n- On 2026-12-09 the user confirmed capital utilization as average holding market value ÷ cumulative invested; this resolved the earlier ambiguity that an unlimited-budget model had no denominator.\n- On 2026-12-09 the user confirmed holding-period maximum loss as maximum(cost − market value) during the holding period, in yuan.\n\n## Computation\n- The stats row is built client-side by JS in `simulateTradeStats()` and `buildStatsText()` (`backtest_html.py:1025`); no Python twin produces those exact numbers.\n- Matching the backtest therefore requires verifying that embedded trade data equals backtest output and that the JS stats logic matches Python metric definitions.\n- `vAmt` is the actual buy amount, including about 50 yuan base × change coefficient × dual-innovation multiplier (2×/3×), so amount metrics can reuse `vAmt`.\n- `simulateTradeStats(filtered)` computes `sampleDays` from filtered close days, `buyCount` from buys, and tracks `totalBought`, `costBasis`, `maxFloatLoss`, `cash`, `units`, `navs`, `holdings`, `flows`, and `flowDates`.\n- Each qualifying buy adds `amt / c` units, `totalBought`, `costBasis`, and cash flow `amt`; each sell with positive units converts all units to cash and resets `costBasis` to 0; with terminal value `cash + units * lastClose`, `returnPct=(terminal-totalBought)/totalBought*100`, `navMultiple=terminal/totalBought`, `capitalUtilPct=average holdings/totalBought*100`, and `maxFloatLoss` is assigned from tracked float losses."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/metric_concept/html_drawdown_metric.md",
+                "memory_type": "entities",
+                "after": "# HTML Drawdown Metric\nThe HTML drawdown metric is the client-side maximum drawdown and recovery calculation in the generated backtest page.\n\n## Calculation\n- JS calculates max drawdown by tracking the rolling peak of `navs`; `mdd` is the minimum of `(nav - peak) / peak`, and `maxDrawdownPct = mdd * 100`.\n- `navs` are built as `cash + units * c`, so injected buy capital is included in the drawdown series.\n\n## Recovery And Display\n- Recovery duration uses the first later `navs` index above the peak after the max-drawdown trough: `drawdownDays = recoverIdx - mddPeakIdx`.\n- If the peak is never recovered, `drawdownUnrecovered` is true and `drawdownDaysToEnd = navs.length - 1 - mddPeakIdx`.\n- The report displays maximum drawdown (\"最大回撤\") and drawdown duration (\"回撤持续\"), including unrecovered status and days to end when applicable."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_file/verify_backtest_py.md",
+                "memory_type": "entities",
+                "after": "# _verify_html_vs_backtest.py\n_verify_html_vs_backtest.py is a fund repository verification script for comparing generated HTML backtest data with canonical backtest results.\n\n## Purpose\n- Path: `D:\\repository\\fund\\_verify_html_vs_backtest.py`.\n- It was planned to extract embedded `ALL_DATA` from the generated HTML, aggregate per index, and compare buy count, sell count, and total investment with the backtest report.\n- It supports checking that rendered HTML data matches the backtest output rather than recomputing the strategy.\n\n## Scope\n- The comparison targets client-side stats consistency and JS/Python metric-definition alignment.\n- It focuses on trade-stat fields rather than UI styling or chart rendering."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_file/break_even_py.md",
+                "memory_type": "entities",
+                "after": "# backtest_break_even.py\nbacktest_break_even.py is a fund repository Python file for break-even and worst-cost calculations.\n\n## Average Cost\n- Defines an `avg_cost: float` field (line 72).\n- Computes `avg_cost = invested / shares` (line 204).\n\n## Outputs\n- Returns `worst_cost` using `avg_cost` (line 261)."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_file/trade_signals_py.md",
+                "memory_type": "entities",
+                "after": "# backtest_trade_signals.py\nbacktest_trade_signals.py is a fund repository Python file defining optional trade-signal metric fields.\n\n## Metric Fields\n- Defines `capital_utilization_pct: float | None = None` (line 68).\n\n## Relevance\n- Capital utilization is represented as an optional float on trade-signal results."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_file/sell_trailing_py.md",
+                "memory_type": "entities",
+                "after": "# sell_trailing.py\nsell_trailing.py is a fund repository Python file implementing trailing-sell logic with average-cost tracking.\n\n## Average Cost\n- Computes `avg_cost = cost_basis / units` when units > 0, otherwise None (line 246).\n- Uses `avg_cost` for `val_cost` (line 253) and for `gain = (price - avg_cost) / avg_cost` only when `avg_cost > 0` (line 267).\n\n## Cost Basis Handoff\n- Passes `cost_basis=avg_cost` on partial sells when units are exhausted and trailing is enabled and avg_cost exists (lines 293-296).\n- Passes `cost_basis=avg_cost` on a buy when units > 0 and avg_cost exists (lines 304-307)."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_file/backtest_html_py.md",
+                "memory_type": "entities",
+                "before": "# backtest_html.py\nbacktest_html.py 是基金仓库中生成回测 HTML 页面及内嵌建议快照的 Python 文件。\n\n## 实现\n- 路径：`D:\\repository\\fund\\backtest_html.py`。\n- `build_advice_by_date(chart_payload: dict, inline_by_code: dict)` 按代码和日期预生成建议快照，含 `changePct`、`conditions`、`addonMult`。\n- 生成的 HTML 将内联数据嵌为 `window.__ADVICE_INLINE__`，将生成的建议快照嵌为 `const ADVICE_BY_DATE`。\n- `buildAdviceTipLines(code, date, close)` 读取 `ADVICE_BY_DATE[code][date]` 渲染日期、point、`changePct`、条件行和倍投行。\n- 代码 399006 和 000688 仅在 D日“回撤加码”条件明细得出大于 1 的倍率时保存 `addonMult`；>20% 映射为 2，>30% 映射为 3。\n\n## 渲染与选项\n- 倍投仅对 399006 和 000688 显示，且 `addonMult` 必须为有限数并大于 1。\n- 整数倍率按整数显示；非整数倍率保留两位小数。\n- 倍投路径中的小数倍率建议逻辑已移除。\n- 指数选项包括创业板指(399006)、科创50(000688)、纳斯达克100(NDX)、标普500(SPX)、中证红利低波动(H30269)、中证红利(000922)、红利低波100(930955)。\n- 区间选项包括全量、当年、近一年、近三年、近五年、近十年、自定义。\n\n## 回撤指标\n- 内嵌 JS 通过跟踪 navs 的滚动峰值计算最大回撤：mdd 为 `(nav - peak) / peak` 的最小值，`maxDrawdownPct = mdd * 100`。\n- `navs` 按 `cash + units * c` 构建，因此注入的买入资金包含在回撤序列中。\n- 回撤持续时间取最大回撤谷底后首个 `navs` 超过峰值的索引，`drawdownDays = recoverIdx - mddPeakIdx`。\n- 若峰值从未收复，`drawdownUnrecovered` 为 true，`drawdownDaysToEnd = navs.length - 1 - mddPeakIdx`。\n- 报告显示“最大回撤”和“回撤持续”（未收复时显示未收复及距结束天数）。\n\n## 回测统计行口径\n- 绝对收益净值 = 期末市值 ÷ 累计投入（2026-12-09 用户确认，对应用户所说的“净值 1.82”口径）。\n- 资金使用率 = 平均持仓市值 ÷ 累计投入（2026-12-09 用户确认）；此前未决问题为“无限预算下资金利用率没有分母、需明确预算模型”，本次由用户选定此口径。\n- 持仓期最大亏损 = 持仓期内最大(成本 − 市值)，单位为元（2026-12-09 用户确认）。\n- 统计行由 JS `simulateTradeStats()` 内的 `buildStatsText()`（`backtest_html.py:1025`）构建；`vAmt` 是实际每次买入金额，已包含约 50 元基数 × 涨跌系数 × 双创回撤倍投（2×/3×），金额类指标可直接复用 `vAmt`。",
+                "after": "# backtest_html.py\nbacktest_html.py is the fund repository Python file at D:\\repository\\fund\\backtest_html.py that generates backtest HTML pages with embedded advice snapshots.\n\n## Advice And Rendering\n- `build_advice_by_date(chart_payload: dict, inline_by_code: dict)` pre-generates snapshots by code/date containing `changePct`, `conditions`, and `addonMult`; HTML embeds data as `window.__ADVICE_INLINE__` and snapshots as `const ADVICE_BY_DATE`.\n- `buildAdviceTipLines(code, date, close)` reads `ADVICE_BY_DATE[code][date]` and renders date, point, `changePct`, condition lines, and add-on line.\n- Codes 399006 and 000688 save `addonMult` only when the D-day \"drawdown add-on\"/\"回撤加码\" condition detail yields a multiplier >1; >20% maps to 2, >30% maps to 3.\n- Multipliers are displayed only for 399006/000688 when `addonMult` is finite and >1; integer multipliers show as integers, non-integers with two decimals; decimal multiplier suggestion logic in the add-on path was removed.\n- Index options are ChiNext Index/创业板指 (399006), STAR 50/科创50 (000688), Nasdaq-100 (NDX), S&P 500 (SPX), CSI Dividend Low Volatility/中证红利低波动 (H30269), CSI Dividend/中证红利 (000922), and Dividend Low Volatility 100/红利低波100 (930955); period options are all, ytd, 1y, 3y, 5y, 10y, custom; granularity labels are year/month/day.\n\n## Chart And Filters\n- The generated chart uses `<div id=\"chart\"></div>`; the legend says blue line is closing price, green dots are buys, red dots are sells, x-axis is days, and users can wheel-zoom, drag-pan, or filter by date.\n- Defaults are `DEFAULT_GRANULARITY='day'` and `DEFAULT_PERIOD='ytd'`; `getSeriesStartDate` uses the first date or `DEFAULT_START`, `getSeriesEndDate` uses the last date or `DEFAULT_END`; ytd sets start to the end year plus `-01-01`, while 1y/3y/5y/10y call `shiftYears`.\n- `_table_to_series(table)` returns `dates`, `closes`, `buys`, `sells`, `buy_amounts`, `ma200`, and `cond_by_date`; empty tables return empty lists and `{}`.\n- It parses `cond_json` when present and ignores TypeError/ValueError, converts `close` to float or None, marks buys as `buy == \"买入\"`, marks sells as `sell in (\"卖出\", True)`, and records buy amounts only for actual buys.\n- 200-day MA uses `rolling(200, min_periods=200).mean()`, so the first 199 values are None; `build_chart_payload(daily_tables)` keys each payload by `code` and adds `name`, `code`, and the series; `_ADVICE_CEIL_RE` matches `买入需≤` followed by a numeric amount."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-fund/memories/entities/code_file/backtest_metrics_py.md",
+                "memory_type": "entities",
+                "before": "# backtest_metrics.py\nbacktest_metrics.py is a Python module in the fund repository that computes backtest risk and return metrics.\n\n## Purpose\n- Path: D:\\repository\\fund\\backtest_metrics.py.\n- Computes Sharpe ratio, max drawdown, annualized return, capital time utilization, and XIRR for backtests.\n- Uses BACKTEST_RISK_FREE_RATE and BACKTEST_TRADING_DAYS_PER_YEAR from config.\n\n## Drawdown Calculation\n- max_drawdown_pct(nav) computes peak = nav.cummax(), dd = (nav - peak) / peak, and returns dd.min() * 100, with negative values indicating drawdown.\n- compute_strategy_metrics calls max_drawdown_pct on the nav series returned by simulate_nav_series.\n- simulate_nav_series builds each day's nav as cash + units * price, so injected buy capital is included in the series used for max drawdown.\n- _daily_returns_with_cash_flows strips cash flows for Sharpe using returns = (nav - cf - prev) / prev.",
+                "after": "# backtest_metrics.py\nbacktest_metrics.py is a Python module in the fund repository that computes backtest risk and return metrics.\n\n## Purpose\n- Path: D:\\repository\\fund\\backtest_metrics.py.\n- Computes Sharpe ratio, max drawdown, annualized return, capital time utilization, and XIRR for backtests.\n- Defines `capital_utilization_pct` as None by default and, when computable, as `avg_deployed / total_bought * 100`; it is returned under the key `\"capital_utilization_pct\"`.\n- Defines `unitized_nav(nav, cash_flows: pd.Series | None = None)` and computes strategy metrics with it when `cash_flows` is not None.\n- Uses BACKTEST_RISK_FREE_RATE and BACKTEST_TRADING_DAYS_PER_YEAR from config.\n\n## Drawdown Calculation\n- max_drawdown_pct(nav) computes peak = nav.cummax(), dd = (nav - peak) / peak, and returns dd.min() * 100, with negative values indicating drawdown.\n- compute_strategy_metrics calls max_drawdown_pct on the nav series returned by simulate_nav_series.\n- simulate_nav_series builds each day's nav as cash + units * price, so injected buy capital is included in the series used for max drawdown.\n- _daily_returns_with_cash_flows strips cash flows for Sharpe using returns = (nav - cf - prev) / prev."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 10,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

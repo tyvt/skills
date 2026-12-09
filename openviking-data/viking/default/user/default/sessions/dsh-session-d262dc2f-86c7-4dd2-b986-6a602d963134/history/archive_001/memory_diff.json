@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d262dc2f-86c7-4dd2-b986-6a602d963134/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T08:41:42.189004+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited/memories/events/2026/12/09/决策结果页空态修复.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-09，决策结果页空数据时显示两个「暂无数据」。根因是 CardList.vue 内部已有 ZsEmpty，7 个结果页又在外部重复放置 ZsEmpty。用户确认「全部修复」范围后，外部 ZsEmpty 已从 7 个相关文件中删除，CardList 内部空态保留，grep 核验通过。\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ...6 | - 另有 `[handoff-required]` 明示不可跳过、不可只收尾。\n7 |\n8 | ## 二、原始目标\n9 | - 用户原话（截图反馈）：「显示了  两个  暂无数据」——决策结果页空列表时显示两个「暂无数据」，需修复为只显示一个。\n10 | - 用户确认范围：`ask_user_question` 选「全部修复（推荐）」——common/optional/sort 决策结果页及 detail 页共 7 个文件一次删掉外部重复的 ZsEmpty。\n11 | - 用户后续补充：提供代理网关 `http://unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com/` 与账号 `{{ov_privacy:default:viking://~/privacy/credential/deploy_env-xishan-owner-h5-local#/values/username}}/{{ov_privacy:default:viking://~/privacy/credential/deploy_env-xishan-owner-h5-local#/values/password}}` 用于实机登录验证。\n12 | - 验收口径：空数据下决策结果页只显示一个「暂无数据」；前端验证门产出截图证据+用户确认后才提交推送（本任务非禅道工单，无禅道回写）。\n13 |\n14 | ## 三、已完成\n15 | - 根因定位：`src/components/CardList/CardList.vue:8` 内部已 `<ZsEmpty v-show=\"!list || !list.length\" />`，各决策结果页又在外部重复放一个，空列表时两者同时渲染。外部 ZsEmpty 条件与 CardList 的 `list` 为同一变量、条件等价，删外部不丢空态。\n16 | - 计划：`D:\\\\plan\\\\无锡锡山业主决策H5\\\\session-9f1b1acd-a7bc-49e8-a7e5-0ebb65013f43.md`，plan_review verdict=pass（score 78），approved_sha256=e25e7772d8333235e57cecf98de95b042d9a7a1e402299b4f763c7486cbf40ee，approved_version=1，已回填 status:approved / human_confirmed:true。\n17 | - 代码修复（7 个文件的外部 ZsEmpty 行已删除，CardList 保留）：\n18 |   - `src/pages_ownerV2/decision/common/DecisionResult.vue`（原 17 行）\n19 |   - `src/pages_owner/decision/common/DecisionResult.vue`（原 17 行）\n20 |   - `src/pages_ownerV2/decision/optional/DecisionResult.vue`（原 21 行）\n21 |   - `src/pages_owner/decision/optional/DecisionResult.vue`（原 21 行）\n22 |   - `src/pages_owner/decision/sort/DecisionResult.vue`（原 17 行）\n23 |   - `src/pages_ownerV2/decision/optional/detail.vue`（原 8 行）\n24 |   - `src/pages_owner/decision/optional/detail.vue`（原 8 行）\n25 | - 未动（本就正常）：`src/pages_ownerV2/decision/sort/DecisionResult.vue:26`（仅 CardList）、`src/pages_ownerV2/decision/index.vue:12`、`src/pages_owner/decision/index.vue:4`、`src/pages_owner/decision/sort/DecisionRecord.vue:11`（用非 CardList 列表，单空态）。..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited/memories/events/2026/12/09/实机验证受阻.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-09，agent-browser 实机验证决策结果页空态受阻：每条命令重新 launch browser、会话不保持，打开后命令挂起 120 秒转后台，默认会话反复跳到 msn.cn，账号密码登录页 snapshot 返回无可交互元素，直连网关 ERR_BLOCKED_BY_CLIENT。未产生有效截图证据，按前端验证门规则不得提交推送。\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ...51 | - user store `src/store/user.js:197-211`（storage key='user'，$subscribe 持久化）。\n52 |\n53 | ## 七、验证状态\n54 | - build：通过（基线+改动后均 EXIT=0）。\n55 | - 实机验证：未通过——被环境阻断。具体失败：`agent-browser` 在本会话每条命令都重新 launch browser、会话无法保持；open 后命令挂 120s 转后台；默认会话反复跳到 msn.cn（Edge 新标签页/隐私弹窗）；账号密码登录页 snapshot 返回 `(no interactive elements)` 渲染不出表单；直连网关 `ERR_BLOCKED_BY_CLIENT`。\n56 | - 站点 `http://localhost:8194/` 可达（nginx 8194，dist 根 `D:/repository/无锡锡山业主决策H5/dist`）；新网关 HTTP 200。\n57 | - 无有效截图证据产生。按 skill 规则：验证门只管是否允许提交/回写，不阻止如实交接。\n58 |\n59 | ## 八、已知坑与禁止重做\n60 | - 禁止重复：在 bash 里用 `&` 拼 URL（MSYS 把 `&` 当后台符截断，用 `%26` 或脚本文件也失败）；反复 open/snapshot 同一 agent-browser 会话（会话不保持、每次重新 launch、卡 120s）。\n61 | - 禁止：无截图/用户未确认就提交推送。\n62 | - 生成 nginx 片段必须用 `pwsh -File`（Windows PowerShell 5.1 会因中文注释乱码解析失败），脚本在 `D:\\\\repository\\\\skills\\\\deploy-env\\\\gen_nginx_sites.ps1`。\n63 | - 登录页 `pages/common/login` 走灵犀 SDK（ls.userAuth）自动登录，桌面浏览器难完成；账号密码登录走 `pages/login/index.vue`（justLogin）。\n64 | - `agent-browser session list` 会列出其他 agent 会话并卡住；`timeout` 命令会吞掉 agent-browser 输出。\n65 |\n66 | ## 九、新会话第一步..."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c484a818-c970-4da9-920d-7cbedbe210d2/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T07:09:51.821730+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/investigação técnica/visit_log_body_migration.md",
+                "memory_type": "entities",
+                "after": "# Migração do record de log de visitas para parâmetros no body\n\nEm 2026-12-09, uma investigação confirmou que a troca do endpoint `/article/visitLog/record` de parâmetros na query para parâmetros no body só foi aplicada no G-end; o C-end e o flood-prevention C-end continuam enviando a query.\n\n## G-end (suzhufang-g)\n- O submodule G contém o commit `b7cbadd45` (2026-12-09 09:22:00 +0800, \"feat(visitLog): record埋点由query传参改body传参\"), já enviado para `origin/develop/v2.6.2-suzhufang`.\n- O repo pai G `4b61da1a` tem o gitlink apontando para `b7cbadd45` e foi enviado.\n- O site online `unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.test.zhi.com` já carrega a versão nova: `assets/visitLogMixin-BYOVNqwp.js` chama `e(\"/article/visitLog/record\",{bizType:t,bizId:i})` com `P = Zn = He.post`, ou seja, envia os parâmetros no body.\n- O build local em `D:/repository/苏住房G/dist` ainda é antigo: `version.json` indica version 2.6.1, buildTime 2026/12/9 09:19:40, gitHash `4bf71aee1`, gitBranch `develop/v2.6.2-suzhufang`, env production — compilado antes do commit da mudança (09:22:00), então a porta 8167 mostra o comportamento antigo.\n- O nginx de teste `D:\\nginx\\conf\\env-sites\\suzhufang-g-test.conf` escuta na porta 8167, com root `D:/repository/苏住房G/dist` e gateway `http://unlimited.g.h5.admin.web.v2.maintain.gusu.suzhou.test.zhi.com/`.\n\n## C-end (苏住房C)\n- A janela do DevTools na captura de tela era o C-end (`unlimited.h5...`, sem `.g.`); a requisição `record?bizType=1&bizId=...` retornava `code:110` porque o backend já exige body e o frontend ainda enviava query.\n- O submodule C está em `suzhou-shiqu-suzhufang-main-v2.1-mp@b5771c6a`, que não contém o commit de body `b859e834`.\n- O commit `b859e834` está no branch `suzhou-shiqu-suzhufang-main-v2.1` e foi enviado para `origin/suzhou-shiqu-suzhufang-main-v2.1`, mas não é ancestral do HEAD atual.\n- É preciso recompilar o deploy do C-end a partir de um branch que contenha `b859e834`; o domínio C devolveu HTTP 404 no acesso direto deste ambiente, impedindo confirmar o pacote online.\n\n## Flood-prevention C-end (苏住房防汛C端)\n- Em `D:\\repository\\苏住房防汛C端\\src\\api\\portal.ts:154-157`, `recordVisit` ainda monta a query: `request(\"/v2.0/article/visitLog/record${queryString({ bizType, bizId })}\", { method: \"POST\" })`, com comentário dizendo que o backend usa `@RequestParam` e os parâmetros vão na query string.\n- `src/pages/portal/detail/index.vue:9,80` importa `recordVisit` de `../../api/portal` e chama `void recordVisit(2, routeId.value).catch(() => {})`.\n- Portanto o flood-prevention C-end ainda não foi alterado nem enviado para body, confirmando em 2026-12-09 a suspeita do usuário de que não tinha sido mudado nem enviado."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/memories/events/2026/12/09/Confirmação de ausência de alterações no cliente C de controle de cheias.md",
+                "memory_type": "events",
+                "after": "# Summary\nEm 2026-12-09, uma verificação confirmou que o cliente C de controle de cheias não foi alterado nem teve commits e, portanto, não estava no escopo confirmado da cadeia backend+cliente C+cliente G. `src/api/portal.ts:154-156` permanecia usando `queryString({ bizType, bizId })`, o ponto de chamada `src/pages/portal/detail/index.vue:80` não mudou, a área de trabalho estava limpa e `HEAD=c735e695906a708e9d577f24e7ea971df4913392` era igual ao remote/origin/dev.\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\苏住房C\"; cwdSource=\"workingDirectory\"]\nHEAD=c735e695906a708e9d577f24e7ea971df4913392\nremote=c735e695906a708e9d577f24e7ea971df4913392\n--- portal.ts 12-09 以来提交 ---\n--- 工作区改动 ---\n\n[exit code: 0]\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: **结论**：防汛 C 端确实没改、也没提交。它不在本链已确认的「后端+C端+G端」范围内。\n\n**证据**：\n- `src/api/portal.ts:154-156` 仍是 query 传参：注释写「后端 @RequestParam，参数走 query string」，实现为 `/v2.0/article/visitLog/record${queryString({ bizType, bizId })}`。\n- 调用点 `src/pages/portal/detail/index.vue:80` 未变；12-09 以来 `portal.ts` 无任何提交。\n- 工作区干净，`HEAD=c735e69` 与 `origin/dev` 一致（远端同 SHA）。\n\n需要改的话告诉我，我按计划确认流程另起任务处理。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# Default User\n- The current user is the default DSH Web identity, identified as `deepseek-harness-default-workspace` (as of 2026-11-11)\n- The current user is a programmer (as of 2026-11-25)\n- The current user's date of birth is March 15 (as of 2026-11-02)",
+                "after": "# Usuário Padrão\n- A pessoa usuária atual é a identidade padrão DSH Web, identificada como `deepseek-harness-default-workspace` (as of 2026-11-11)\n- A pessoa usuária atual é programadora (as of 2026-11-25)\n- A data de nascimento da pessoa usuária atual é 15 de março (as of 2026-11-02)"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

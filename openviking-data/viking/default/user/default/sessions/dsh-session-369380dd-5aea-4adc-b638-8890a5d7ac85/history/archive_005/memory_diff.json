@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-369380dd-5aea-4adc-b638-8890a5d7ac85/history/archive_005",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T08:11:25.433415+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/entities/code_repository/suzhufang_flood_h5.md",
+                "memory_type": "entities",
+                "after": "# 苏住房防汛C端\n苏住房防汛C端是苏州住房防汛业务的 H5 前端项目，本地代码路径为 `D:\\repository\\苏住房防汛C端`，与物业手持B端通过 `from=handheld` 和 returnUrl 互跳。\n\n## 登录与角色分流\n- `src/pages/login/index.vue` 为主登录页（参考站 8443 版），含用户登录/机构登录两 tab，均为账号密码登录；验证码登录（身份证后四位）与子系统选择页已迁移至门户 H5 仓库。\n- 登录身份 `tab` 默认 `user`；用户登录用 username/userPwd，机构登录用统一社会信用代码 orgCode/orgPwd；验证码入口仅用户登录 tab 提供。\n- 图形验证码始终请求后端（同源 /api 反代），点击可刷新；`refreshCaptcha()` 调用 `fetchLoginCaptcha()` 读取 `payload.enabled`。\n- `src/pages/home/index.vue:51`：角色分流按 roles[].roleKey 命中 wyqy/wyqygly 判 B 端，roles 为空/未登录默认 G 端。\n\n## 手持端回跳与 returnUrl\n- `src/pages/inspection/index.vue:412-419`：关闭填报页时，手持端来源带可信 returnUrl 则整页回跳其工作台，否则保留原返回/兜底逻辑。\n- bug7216：手持端入口显式携带指向手持端工作台 tab 的 returnUrl，提交后由 `peekUrlReturnUrl()` 读取并以 `window.location.href = returnUrl` 整页回跳。\n- `src/utils/request.ts:148-164`：returnUrl 做可信域名白名单校验以防开放重定向。\n- bug7292：只有来源标记 `from=handheld` 与 returnUrl 处于同一个 query 容器（search 或 hash query）时才消费；门户 H5 跳转在 outer search 自带的登录回跳 returnUrl 不得当作提交后回跳地址。\n\n## 相关模块\n- `src/pages/login/index.vue` 从 `../../utils/portalTicketGate` 引入 `checkingPortalTicket`，从 `../../utils/request` 引入 `fetchLoginCaptcha`/`getToken`。\n- `src/utils/request.ts:412` 存在 `win.location.href = objectUrl` 的跳转逻辑。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/编码改动计划流程.md",
+                "memory_type": "preferences",
+                "after": "- 编码/样式改动必须先出计划再落盘（orchestrator-gate 硬门），全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要先出计划。\n- 首次改动前必须先用 todo_write 列出本轮要改的文件/步骤（多步改动标 in_progress/pending），否则写盘会被 gate 拒绝。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/events/2026/12/09/物业手持B端计划审核打回.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-09，auto/hy4flash-free 对「物业手持B端」计划（plan_key：物业手持B端/session-369380dd-5aea-4adc-b638-8890a5d7ac85.md，approved_version：1，approved_sha256：72064ad0c8db116d7a40c6e1c311211f82caf41d827f0c69f03ee7abd828c8fc）给出 REJECT 审核结果，评分 55/100。P0 阻断项：实机验证依赖 agent-browser 登录，但背景已明确 8180 登录页有图形验证码且自动化识别失败(failure-exit)，计划未给出人工介入/预置登录态/绕过方案，提交门又要求截图确认，验收会卡死。P1 问题：门户回跳仅写“可信地址”，未定义白名单/同源/一次性字段来源与失效规则，存在开放跳转或直接登录用户误跳门户风险；退出与清本地副本未说明接口失败、token为空、重复点击、onShow竞态等异常处理，未登录态可能不稳定。修改建议：补充验证码处理方案（人工输入会话、免验证码测试账号、预置合法登录态或可复用 cookie，并明确截图方式）；细化门户回跳校验（白名单域名/同源判断、一次性标记清除时机、直接登录用户隔离逻辑）；为跳转与状态清理补 unit/e2e 边界用例（token为空、signOut失败、重复点击、onShow竞态）。结论：仅需修 P0 项即可通过，P1/P2 可在实施中处理，修完重新送审。\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: {\"plan_key\":\"物业手持B端/session-369380dd-5aea-4adc-b638-8890a5d7ac85.md\",\"approved_sha256\":\"72064ad0c8db116d7a40c6e1c311211f82caf41d827f0c69f03ee7abd828c8fc\",\"approved_version\":1,\"verdict\":\"reject\"}\n## 计划审核结果：❌ REJECT（打回修改）\n- 评分：55/100\n- 审核模型：auto/hy4flash-free\n\n- P0 阻断项：1 个\n\n### 问题（issues）\n1. [P0] 实机验证依赖 agent-browser 登录，但背景已明确8180登录页有图形验证码、自动化识别失败(failure-exit)，计划未给人工介入/预置登录态/绕过方案；提交门又要求截图确认，验收会卡死。\n2. [P1] 门户回跳仅写“可信地址”，未定义白名单/同源/一次性字段来源与失效规则；存在开放跳转或直接登录用户误跳门户风险。\n3. [P1] 退出与清本地副本未说明接口失败、token为空、重复点击、onShow竞态等异常处理，未登录态可能不稳定。\n\n### 修改建议（suggestions）\n1. 补充验证码处理方案：人工输入会话、免验证码测试账号、预置合法登录态或可复用 cookie，并明确截图方式。\n2. 细化门户回跳校验：白名单域名/同源判断、一次性标记清除时机、直接登录用户隔离逻辑。\n3. 为跳转与状态清理补 unit/e2e 边界用例：token为空、signOut失败、重复点击、onShow竞态。\n\n> 审核未通过：仅需修 P0 项即可通过，P1/P2 可在实施中处理。修完重新送审。\n\n[Tokens] Prompt: 1940, Completion: 4431"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited/memories/events/2026/12/09/计划文档修改完成.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-09，在计划因 P0 验证码问题被打回后，D:\\plan\\物业手持B端\\session-369380dd-5aea-4adc-b638-8890a5d7ac85.md 文件被更新成功。\n# 2026-12-09 (Wednesday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Plan rejected on P0 (verification blocked by captcha). Let me fix that with a concrete captcha/verification strategy plus the P1 details, then resubmit.\n**user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\\plan\\物业手持B端\\session-369380dd-5aea-4adc-b638-8890a5d7ac85.md has been updated successfully."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

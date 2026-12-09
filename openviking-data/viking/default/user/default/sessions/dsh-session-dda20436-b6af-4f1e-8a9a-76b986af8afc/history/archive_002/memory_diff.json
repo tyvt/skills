@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-dda20436-b6af-4f1e-8a9a-76b986af8afc/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-09T01:10:07.908945+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/memories/events/2026/12/09/post_body_switch.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-09, the user decided that all POST APIs should pass parameters in a JSON request body via @RequestBody rather than in the URL query string, and asked to apply the change to both the Su Housing C-end and G-end visitLog endpoints.\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: post接口一律放在body里面，苏住房G端也要改掉"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/memories/entities/su_housing_c_tech/visitlog_requestparam_check.md",
+                "memory_type": "entities",
+                "after": "# VisitLog RequestParam Check\nThe 2026-12-09 bizType validation error on POST /article/visitLog/record was caused by sending parameters in a JSON body when the backend expected query or form parameters.\n\n## Root Cause\n- Backend `VisitLogController.java:31` declares `@RequestParam(\"bizType\") Integer bizType, @RequestParam(\"bizId\") Long bizId`, so it reads only from the URL query string or form data, not a JSON body.\n- The failing curl put `bizType`/`bizId` in a `--data-raw` JSON body with `Content-Type: application/json`, so the backend read bizType as null and returned a \"bizType cannot be empty\" validation error (code 1105, a global message built from the parameter name rather than a fixed string in backend source).\n- `bizType=3` is valid: backend `VisitBizType.PROCESS_GUIDE = 3` (process guide).\n- Visit endpoints are gateway-whitelisted in `AuthFilter.java:43/60` (GET count/details, POST record anonymous-allowed), so the error came from downstream business validation, not sign or auth.\n\n## Client Calls And Change\n- C-end `zhi2-mobile-shimin/src/api/visitLog.js:7` calls `api.post('/article/visitLog/record', null, { params: { bizType, bizId }, ...silentReq })` with a null body and query params; dist `syncVisitStat.0d89fd5b.js` matches.\n- G-end visitLog code was located only in worktree `D:/repository/苏住房G/worktrees/bug7346-readcount` on branch `fix/bug7346-readcount-label`, file `src/api/article/visitLog.js:7` using `POST(`${BASE}/record`, null, { params: { bizType, bizId } })`; the main checkout `zhi2-web-admin` was on `develop/v2.6.2-suzhufang-maintain` (clean) and was not changed.\n- On 2026-12-09 the user directed that POST APIs pass parameters in the JSON body instead and that both C-end and G-end be changed; no code was changed in this session."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/memories/preferences/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited/post_params_style.md",
+                "memory_type": "preferences",
+                "after": "- Prefers POST APIs to pass parameters in a JSON request body via @RequestBody, not in the URL query string.\n- Applies this convention uniformly across Su Housing projects and asked to change both the C-end and G-end visitLog endpoints accordingly."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}
