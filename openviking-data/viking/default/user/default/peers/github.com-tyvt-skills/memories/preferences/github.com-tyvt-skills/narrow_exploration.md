@@ -7,15 +7,16 @@
 - When agent-guard rejects grep because the path is 缺失 or points to a protected workspace root such as `D:/repository/skills`, 窄化 directly: use grep with path `src/views/<module>`, pattern `<keyword>`, and include `*.{ts,vue}` with only one glob.
 - If the 目标 directory cannot be determined, first use `mcp__openviking__search` with mode=context and detail=abstract to locate 文件 instead of grepping or globbing the whole repository.
 - When agent-guard rejects glob because the path is 缺失 or points to a protected workspace root, 窄化 directly: set the path to a concrete subdirectory such as `src/views/<module>`, pattern to an extension such as `**/*.vue`, and never scan the workspace root.
-
+- 按 P0-2，找东西的探索须先派 dsh-explore 只读子代理（未知根、跨模块、批量≥3 一律先派），主控只收 ≤30 行结论并用 offset/limit 局部读；确需主控直探的精确 read/pwsh 豁免；已派子代理则忽略。
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "user": "github.com-tyvt-skills",
   "topic": "窄化_探索",
+  "source_extraction_id": "6997188b129b4456961a4b9e58aa9683",
+  "peer_id": "github.com-tyvt-skills",
   "source_抽取ion_id": "c2199faad5d74e5f812f40fbd8298135",
-  "version": 1,
+  "version": 2,
   "memory_type": "preferences"
 }
 -->

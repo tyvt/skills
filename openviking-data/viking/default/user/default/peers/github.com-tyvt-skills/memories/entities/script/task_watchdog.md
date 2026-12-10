@@ -1,4 +1,4 @@
-# task-watchdog.ps1
+# task-watchdog.ps1（实体记录）
 Long-task watchdog in the skills repository that wraps commands with forced logging and a heartbeat state file.
 ## Description
 - Located at `D:\repository\skills\dsh\scripts\task-watchdog.ps1`.
@@ -10,6 +10,7 @@ Long-task watchdog in the skills repository that wraps commands with forced logg
 ## Parameters And Issue
 - Parameters include Name, Command, LogPath, StatePath, IntervalSeconds, and StallSeconds.
 - A background launch on 2026-12-10 failed with "A parameter cannot be found that matches parameter name 'Workdir'" because the script defines no Workdir parameter.
+
 
 <!-- MEMORY_FIELDS
 {

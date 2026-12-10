@@ -1,11 +1,11 @@
-# extract_decisions.py
+# extract decisions.py（实体记录）
 Phase 2 script in scripts/memory-pipeline that extracts decision and category memory candidates from Git commits and writes verified records through the ov CLI into memory storage.
 
 ## Identity And Setup
 - Located at D:\repository\skills\scripts\memory-pipeline\extract_decisions.py; argparse description is "Phase 2 decision-memory extraction"; reads git commit messages and changed files and emits frontmatter memory markdown.
 - Implements git log keyword recall, structured draft generation, ov semantic deduplication, and deterministic writes by reusing write_memory.py's ov()/check()/URI_PREFIX and config.yaml's keywords/dedup/incremental sections.
 - Imports argparse, hashlib, json, re, subprocess, sys, tempfile, time, pathlib.Path, yaml, plus ov/check/URI_PREFIX from write_memory; requires PyYAML and exits 2 if missing.
-- On 2026-12-10 the user selected three categories for extension while decision paths/keys remain completely unchanged.
+- 于 2026-12-10 the user selected three categories for extension while decision paths/keys remain completely unchanged.
 
 ## CLI And Execution
 - Flags are --check, --selftest, --only, --dry-run, --wait, --limit (default MAX_PER_REPO=20), --cat; invalid --cat exits 2.
@@ -26,7 +26,8 @@ Phase 2 script in scripts/memory-pipeline that extracts decision and category me
 - check() rejects plaintext sensitive values such as passwords; secrets must use ov_privacy references.
 - State keys are done_sha, decisions, category_done, category_keys; decision keys are unchanged, category state uses independent keys so historical decision idempotency is not polluted, and category_done entries are f"{sha}:{cat}" so each sha is written once per category.
 - process_repo reads up to 200 git commits per repository, skips SHAs in extract_state.json, writes via `ov write --from-file --wait`, records done_sha and dedup keys, and saves state only when not dry-run.
-- On 2026-12-10 category wiring was completed, verified, committed as c93b060cf, and pushed to origin/main; `--cat config --dry-run` was skipped because the ov search embedding service (LiteLLM/Ollama) was unavailable; offline selftest dual-path assertions covered filtering.
+- 于 2026-12-10 category wiring was completed, verified, committed as c93b060cf, and pushed to origin/main; `--cat config --dry-run` was skipped because the ov search embedding service (LiteLLM/Ollama) was unavailable; offline selftest dual-path assertions covered filtering.
+
 
 <!-- MEMORY_FIELDS
 {

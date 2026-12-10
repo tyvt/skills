@@ -1,4 +1,4 @@
-# changed_files_ab.py
+# changed files ab.py（实体记录）
 Offline A/B script in the skills memory-pipeline that compares the `ov find` baseline with changed_files path-word-weighted reranking.
 ## Description
 - Located at `D:\repository\skills\scripts\memory-pipeline\changed_files_ab.py`.
@@ -10,6 +10,7 @@ Offline A/B script in the skills memory-pipeline that compares the `ov find` bas
 ## Validation
 - Used with 6 samples; the zs-table case improved from rank #6 to #2 in the title plus changed-files simulation.
 - Pushed in commit `9286d0212` together with `rerank_memories.py`.
+
 
 <!-- MEMORY_FIELDS
 {
