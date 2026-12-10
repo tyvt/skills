@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-25 用户要求按参考 HTML（file:///C:/Users/Administrator/Downloads/index.html）将选择子系统页面 100% UI 还原，图标改为圆角正方形。助手完成 3 文件改动（systems/index.vue：固定头/Fluent 3D 插画/脉动胶囊提示/圆角方块图标卡片；theme.css：卡片 16px 圆角、24px 内边距、168px 最小高，56px 圆角正方形四色图标容器；system-hero.svg：插画复刻），npm run build:h5 通过。经 mock 四应用和真实登录（网关+手机号+短信验证码，真实列表为物业手持/测试）两次实机截图验证，用户确认后提交 f466345 并推送 origin/main，本地与远端 SHA 一致。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-mobile-admin-h5-b-unlimited]**: 选择子系统的页面 换成这个
@@ -79,6 +79,7 @@ file:///C:/Users/Administrator/Downloads/index.html
 - 临时代理、token、截图、服务进程已全部清理
 
 无待定项。
+
 
 <!-- MEMORY_FIELDS
 {

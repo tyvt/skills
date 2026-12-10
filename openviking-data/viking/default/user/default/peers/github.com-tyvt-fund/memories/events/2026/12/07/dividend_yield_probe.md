@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a data-source investigation concluded that free/open sources cannot provide historical dividend yield for CNI indices 980081 and 980092, so the dividend-yield minus treasury-yield spread >3pp buy rule cannot be implemented without paid data. baostock's index K-line API (query_history_k_data_plus) has peTTM/pbMRQ/psTTM/pcfNcfTTM but no dyr field and mainly covers 000xxx.SH/399xxx.SZ core indices, not the CNI 98 series; this baostock judgment relied on prior knowledge because network checks timed out and the baostock page was empty. Lixinger's paid index fundamental API supports pe_ttm, dyr, and pe_ttm.y10.mcw.cvpos 10-year percentile, includes CNI indices (source=cni), and both codes matched in search, but required a dedicated token (0 trials), which the user did not provide. akshare returned 404 for both codes. free-stockdb was ruled out after its official README was verified as describing a local quant engine, not a data source. Handoff-chain item 4 was reported, the chain was terminated with no next hop, and breaking through requires Lixinger or another paid terminal plus a token.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 成本已 153k，须立即收窄。web_search 超时、OpenViking 无命中，改形态用单次 web_fetch 直取 baostock 官方文档核实：
@@ -301,6 +301,7 @@ OK 7203
 - 回到既有判断：**980081/980092 目前只有价格数据，股息率-国债利差>3pp 的买入规则无法作用**；要突破只能接入理杏仁等付费终端并拿到 token。
 
 （说明：baostock/stockdb 字段判断基于已知 + 网络查询超时未能逐条实测；free-stockdb 结论来自其官方 README 实读。）
+
 
 <!-- MEMORY_FIELDS
 {

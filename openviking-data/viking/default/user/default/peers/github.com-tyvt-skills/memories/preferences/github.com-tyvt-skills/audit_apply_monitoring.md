@@ -1,5 +1,7 @@
-- Expect apply to take about three OpenViking operations per item, frontmatter read, write, and read-back verification with embedding; monitor the audit log by item index, at roughly 11–12 seconds per item.
-- If apply runs long because embedding rebuilds disconnect, collect the background job before computing final coverage stats.
+
+- 预计 apply 每项约需三次 OpenViking 操作：读取 frontmatter、写入、以及带 embedding 的回读验证；按条目索引监控审计日志，每项约 11–12 秒。
+- 如果因 embedding 重建断连导致 apply 运行时间过长，在计算最终覆盖率统计前先收集后台任务。
+
 
 <!-- MEMORY_FIELDS
 {

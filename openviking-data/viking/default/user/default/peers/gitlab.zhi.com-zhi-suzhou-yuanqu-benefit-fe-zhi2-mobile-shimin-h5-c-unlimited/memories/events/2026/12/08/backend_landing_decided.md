@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the handoff recorded that the approved external landing point would remain in zhi2-autonomy PublicityOwnerController and PublicityOwnerServiceImpl, backed by an independent Feign client and a new maintenance endpoint; the plan required a shared VO, owner endpoint calls, and user-scope validation, and changing the landing point required plan_review plus renewed user confirmation.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...40 | - **落点决策（hop2 已定，勿反复权衡）**：approved 计划第 3 步对外落点=`zhi2-autonomy` 的 `PublicityOwnerController`/`PublicityOwnerServiceImpl`，内部用 Feign 取数。保持落点免重新 plan_review+用户确认。推荐 5 步（VO 字段按事实 8 修正）：
@@ -8,6 +8,7 @@ On 2026-12-08, the handoff recorded that the approved external landing point wou
 44 |   4. `PublicityOwnerServiceImpl` 注入 Feign，新增 `listProjectApply(projectId)`；Service 接口加签名；Controller 加 `@GetMapping("/listProjectApply")` 返回 `JsonResult<List<VO>>`（业主登录态，无 @RequiresPermissions）。
 45 |   5. 用户范围校验：优先复用 maintenance 侧按 idNumber/complexCode 过滤；或 endpoint 用 `maintenanceProjectService.getById(projectId).getComplexCode()` 与当前用户可见 complexCode 比对，无权返回空列表。
 46 | - 若判定必须改落点到 zhi2-maintenance：属偏离 approved 计划，须先 plan_review + 用户确认，不可静默改。...
+
 
 <!-- MEMORY_FIELDS
 {

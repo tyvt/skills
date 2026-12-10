@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user reported that a gateway curl to `/v2.0/autonomy/AppDecision/getMaintainResult` for `decisionId=2130548898501509120` reached their service but still returned an empty `decisionRangeIds` result.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: 连到我的服务了，查出来还是空的。curl 'http://unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com/api/v2.0/autonomy/AppDecision/getMaintainResult' \
@@ -30,6 +30,7 @@ On 2026-12-09, the user reported that a gateway curl to `/v2.0/autonomy/AppDecis
   --data-raw '{"decisionId":"2130548898501509120","idNumber":"320205199001010015"}' \
   --insecure
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 用户反馈是核心问题：请求连到服务了，但 `decisionRangeIds` 仍是空。先确认本机服务状态与这次请求是否真的落到本机新 jar（上一条启动命令被中断，需先核实）。
+
 
 <!-- MEMORY_FIELDS
 {

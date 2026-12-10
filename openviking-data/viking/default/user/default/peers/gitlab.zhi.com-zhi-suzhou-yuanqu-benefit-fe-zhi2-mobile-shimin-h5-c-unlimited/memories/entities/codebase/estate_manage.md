@@ -1,4 +1,4 @@
-# estate-manage
+# estate-manage（实体记录）
 Backend monorepo used by the zt1497 deep-link chain, including autonomy, maintenance, property, and G-end push tooling.
 
 ## Branches and Builds

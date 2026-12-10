@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, /leaseContract/c/detail returned HTTP 400 with body code 500 and msg '服务器异常' for a minimal request and for id values 0, 2, 10, and 100. Related 500 responses appeared for /leaseContract/c/verificationInfo and /leaseContract/c/certificate. application.log recorded GlobalExceptionHandler handleRuntimeException entries for /leaseContract/c/detail at 18:11:31 and repeatedly at 18:12:26, but the stack-trace root cause was not pinned before the assistant prepared the hop35 handoff.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
@@ -104,6 +104,7 @@ domain.LeaseContractLesseePageVo>> com.zhishu.presale.leaseContract.contract.con
 
 (Omitted 956 bytes. Full formatted result stored at: C:\Users\ADMINI~1\AppData\Local\Temp\dsh-spill-6CAIQG\session-0e216f023dbc\ccc9417d5b32-ops_bash.txt. Use read with offset/limit, or grep this path to search within it.)
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: Let me read the actual stacktrace following the detail 500 to pin the root cause.
+
 
 <!-- MEMORY_FIELDS
 {

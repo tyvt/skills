@@ -1,4 +1,4 @@
-# concise_report
+# concise report（实体记录）
 用于任务收尾总结极简化的 DSH skill，默认极简、要点式，不丢失信息。
 
 ## Description
@@ -15,6 +15,17 @@
 ## Integration
 - `dsh/AGENTS.md:94`「提问与收尾」节加一行指针使其生效
 - 新 skill 在下一个新会话才出现在可加载列表；AGENTS 指针当前会话已生效
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH技能",
+  "name": "concise_report",
+  "source_extraction_id": "71d915e019e04d9bbdbdaa7a2c3c71b3",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

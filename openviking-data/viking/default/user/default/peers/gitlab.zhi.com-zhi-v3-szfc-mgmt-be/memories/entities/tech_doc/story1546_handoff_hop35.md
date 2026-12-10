@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-story1546-fe-be-dev-hop35
+# HANDOFF-CHAIN-story1546-fe-be-dev-hop35（实体记录）
 2026-12-09 读取的 story1546 C 端租赁前后端同步任务 hop35 九节交接文档，核心是证伪 token 卡点并定位 3.3/3.5/3.10 的 500 为 DB 缺列。
 
 ## 链路与触发

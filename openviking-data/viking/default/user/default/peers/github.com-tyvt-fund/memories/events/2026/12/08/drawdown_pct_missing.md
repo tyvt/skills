@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user reported that the drawdown add-on criterion showed the ladder and current 3x multiplier but did not show the current intraday drawdown percentage.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ✓
@@ -14,6 +14,7 @@ PEG(近5年增速)
 回撤加码
 >20%→2倍、>30%→3倍（严格大于）；当前 3倍
 近30日和近90日冲突了，到底是什么，回撤加码，当前盘中点位回撤百分之是多少没展示
+
 
 <!-- MEMORY_FIELDS
 {

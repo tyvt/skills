@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, the fix was pushed to `origin/dev` as commit `f1e52cd` ('fix: isConfigured 运行时读取 VITE_API_BASE_URL 以修复 CI 单测'), updating the branch from `828c261` to `f1e52cd`. Re-running the GitLab pipeline should let `tests/flood.test.ts` pass.
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...[41m[1m FAIL [22m[49m tests/flood.test.ts[2m > [22m选择真实模式但尚未接入接口时明确拒绝本地模拟提交
@@ -36,6 +36,7 @@ section_end:1793694560:step_script
 | 远程 | `origin/dev`（`828c261..f1e52cd`） |
 
 重新跑 GitLab 流水线后，`tests/flood.test.ts` 应能通过，后续 `uni build -m test` 与 `tar dist/*` 可继续执行。
+
 
 <!-- MEMORY_FIELDS
 {

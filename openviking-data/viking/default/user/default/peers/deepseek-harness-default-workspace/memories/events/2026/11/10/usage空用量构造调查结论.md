@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户要求仅调查（不改）usage 三键全 0 的构造位置。助手结论：可改目录 D:\repository\skills\dsh 中同时构造 inputTokens/outputTokens/totalTokens 三键的仅刚改的 cost-meter；安装包中 pi-ai 的 parseChunkUsage 会写 cacheRead（非三键 0）、dsh-agent-loop 只转发 live.usage、dsh-llm 仅有 TokenUsage 类型声明无构造、BlockAssembler 引入 dsh-llm 但搜不到三键构造。三键 0 的构造点不在可改层，也无插件 hook 能在落盘前改 assistant/message.usage，判定不可覆盖。结论：不进入改 usage 记账（null + usageSource 方案不实施）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...已排除：`@earendil-works/pi-ai` 的 `parseChunkUsage`（会写 cacheRead 缺省 0），
@@ -22,6 +22,7 @@
 安装包里：`pi-ai` 的 `parseChunkUsage` 会写 `cacheRead`；`dsh-agent-loop` 只转发 `live.usage`；`dsh-llm` 只有 `TokenUsage` 类型声明，没有构造这三键。`BlockAssembler` 从 `@deepseek-ai/dsh-llm` 引入，但该包的 `lib/index.js` 里搜不到 `inputTokens`。三键 0 的构造点不在可改层，也没有插件 hook 能在落盘前改 `assistant/message.usage`。
 
 结论：不可覆盖。不进入改 usage 记账。
+
 
 <!-- MEMORY_FIELDS
 {

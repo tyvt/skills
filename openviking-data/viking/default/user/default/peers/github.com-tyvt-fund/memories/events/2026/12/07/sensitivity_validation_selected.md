@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the user selected the recommended first step of sell-strategy sensitivity validation, with alternative end dates such as the 2021 and 2022 bear-market ends, to test the assistant's warning that the no-sell advantage could reflect endpoint bias and a small sample of 2-4 sells.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 核实完毕。你的诊断方向大部分正确，但有几条**基于消融数据得出的结论，会被消融测试本身的结构性缺陷误导**，直接实施会亏钱。我先说必须纠正的，再说可以直接落地的。
@@ -30,6 +30,7 @@ On 2026-12-07, the user selected the recommended first step of sell-strategy sen
 
 ## 需要你定的一件事
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"next_step","selected":["先做卖出策略敏感性验证（推荐）","把“不卖”终点偏差写进报告并补充多终点表","做双创双层止盈 SOP 的可行性评估"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

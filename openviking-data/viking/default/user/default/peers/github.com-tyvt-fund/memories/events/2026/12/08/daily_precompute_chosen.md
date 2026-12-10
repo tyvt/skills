@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the approved plan selected Python-side pregeneration of advice_by_date from daily_tables and inline condition metadata, because the frontend cannot recompute historical rolling windows from live values.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...用户要求 hover 历史某交易日 D 时，tooltip 显示 **D 那一天**的建议指标（每指标一行）+ D 日双创倍数 + D 日涨跌幅，随 hover 日期变化。hop1 已交付「今天实时卡片」口径（无日期参数，所有日期都显示今天的值），被用户明确否决；...
@@ -16,6 +16,7 @@ On 2026-12-08, the approved plan selected Python-side pregeneration of advice_by
 24 | 3. `buildAdviceTipLines(code, date)` 改为查 `ADVICE_BY_DATE[code][date]`：第 1 行涨跌幅（带符号两位小数），随后每条件一行 `✓/✗ 名称  detail`，仅双创追加 `建议倍数 X×`；无数据回退空数组。
 25 | 4. `web/chart_canvas.js` hover 块 L293 改为 `this.tipLines(labels[idx2])` 透传 hover 日期；`setOption.tipLines` 改为 `function(date){ return buildAdviceTipLines(code, date); }`。
 26 | 5. 测试：直接调 `build_advice_by_date` 造逐日样本断言（首日/lookback 不足/双创与非双创/日期键格式一致）；...
+
 
 <!-- MEMORY_FIELDS
 {

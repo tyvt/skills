@@ -1,5 +1,6 @@
-- Inspect legacy repositories read-only with `git -C <repo> show origin/<branch>:<path>` or `git grep`.
-- Do not checkout, switch branches, or modify legacy repositories.
+
+- 以只读方式检查旧仓库：使用 `git -C <repo> show origin/<branch>:<path>` 或 `git grep`。
+- 不要 checkout、切换分支或修改旧仓库。
 
 
 <!-- MEMORY_FIELDS

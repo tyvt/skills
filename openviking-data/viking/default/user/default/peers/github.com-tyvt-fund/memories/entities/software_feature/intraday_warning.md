@@ -1,4 +1,4 @@
-# Intraday Warning
+# Intraday Warning（记录）
 The intraday warning is the dividend B-gate feature that shows why an intraday signal did not meet its buying thresholds.
 
 ## Behavior
@@ -15,7 +15,6 @@ The intraday warning is the dividend B-gate feature that shows why an intraday s
 ## Code Anchors and Plans
 - Anchors: `core.py` `build_intraday_warning` (`:36`, conclusion `:95-103`), `section["intraday_warning"]` (`:470`), `_div_buy_eval_fn` (`:430`); `backtest_html.py` `_advice_intraday` (`:110`), `build_advice_by_code` `intraday` (`:138`), inline `renderAdviceCard` `intradayBlock` (`:1040`), CSS `.advice-intraday` (`:41`); `export_advice_sqlite.py` `_build_payload` `"intraday"` (`:180`); `web/advice_engine.js` `computeCard` `intraday` (`:170`), `renderCard` `intradayHtml` (`:193`).
 - Plan `D:\plan\fund\session-intraday-warning-fix-20261208.md` (plan_review 82/100, `approved_sha256=1c5f53616960534eb8834be5f0f44e162ec20e2dbef3657fb5f00f4da3c4547d`); prior handoff `D:\plan\fund\session-intraday-warning-handoff-20261208.md`.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 On 2026-12-07, the user selected getMyHouseList as the recommended replacement for the test-environment house list API, replacing the prior getHouse/listHouse call.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: {"answers":[{"id":"test_env_house_list","selected":["改用 getMyHouseList（推荐）"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

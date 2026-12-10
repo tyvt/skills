@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-07，为验证新增卖出规则未改变原行为，临时用 HEAD 原版代码跑基线并与开关关闭输出逐字段对比（排除生成时间戳），结果完全一致，强断言通过；随后确认 trap 已恢复改动，临时脚本与产物已清理。
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: HEAD_BASELINE_DONE
@@ -25,6 +25,7 @@ TEMP_CLEANED
 === no stray task-state/tmp in project ===
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

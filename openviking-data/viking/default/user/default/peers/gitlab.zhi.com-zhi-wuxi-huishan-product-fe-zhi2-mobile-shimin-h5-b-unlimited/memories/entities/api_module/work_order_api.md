@@ -1,12 +1,15 @@
+# work order api（实体记录）
+
+
 # work_order_api
-The work-order API module exposes app and back-office endpoints for property work orders in zhi2-mobile-shimin-h5-b-unlimited.
+工单 API 模块为 zhi2-mobile-shimin-h5-b-unlimited 中的物业工单提供 app 端和后台端接口。
 
-## Property Endpoints
-- `src/api/property.js` exposes work-order API calls including `GET /property/workOrder/app/orders/page`, `POST /property/workOrder/order/{id}/reject`, `/urge`, `/transfer`, `/accept`, `/reply`, `/feedback`, `/complete`, `POST /property/workOrder/knowledge/transferToKB`, `GET /property/workOrder/order/{eventReportId}`, `POST /property/workOrder/app/orders/withdraw`, `POST /property/workOrder/satisfaction/app/evaluate`, `GET /property/workOrder/satisfaction/app/metrics/{workOrderId}`, `POST /property/workOrder/app/orders`, `POST /property/workOrder/order`, `GET /property/workOrder/app/categories`, and `GET /property/workOrder/order/page`.
+## 物业端接口
+- `src/api/property.js` 暴露了工单 API 调用，包括 `GET /property/workOrder/app/orders/page`、`POST /property/workOrder/order/{id}/reject`、`/urge`、`/transfer`、`/accept`、`/reply`、`/feedback`、`/complete`、`POST /property/workOrder/knowledge/transferToKB`、`GET /property/workOrder/order/{eventReportId}`、`POST /property/workOrder/app/orders/withdraw`、`POST /property/workOrder/satisfaction/app/evaluate`、`GET /property/workOrder/satisfaction/app/metrics/{workOrderId}`、`POST /property/workOrder/app/orders`、`POST /property/workOrder/order`、`GET /property/workOrder/app/categories`，以及 `GET /property/workOrder/order/page`。
 
-## Related Calls
-- `src/api/home.js:42` also calls `/property/workOrder/order/page`.
-- `src/api/knowledge.js:34` calls `/property/workOrder/knowledge/search`.
+## 相关调用
+- `src/api/home.js:42` 也调用了 `/property/workOrder/order/page`。
+- `src/api/knowledge.js:34` 调用了 `/property/workOrder/knowledge/search`。
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户提出方案三：将 SVG 图标改为 public 目录静态 sprite 引用（<use href>），以解决 vite-plugin-svg-icons 内联 410 图标导致构建约150秒的问题。助手核实已提交 sprite.svg 过期（仅408 symbol、硬写 48x48 变形4个非标图标），重新生成完整410个正确 viewBox 的 sprite 并改造 SvgIcon/main.js/vite.config.js/build 脚本，移除 virtual:svg-icons-register。2026-11-13 真实构建验证：exit 0，42.4秒（原约150秒，-72%），module-main 2817KB→977KB，bundle 内 <symbol> 数=0。提交推送至 develop/v2.6.2-suzhufang（子模块 0e14875de、根仓 e6d5c70d）。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 方案三：把 sprite 文件放到 public 目录，用 <use href="/sprite.svg#icon-xxx"> 引用
@@ -56,6 +56,7 @@
 ## 完成总结
 
 **打包慢已排查并优化到位：构建 ~150s → 42.4s（-72%）。**...
+
 
 <!-- MEMORY_FIELDS
 {

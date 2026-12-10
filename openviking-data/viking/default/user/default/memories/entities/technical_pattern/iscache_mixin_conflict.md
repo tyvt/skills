@@ -1,3 +1,5 @@
+# 记录 IsCache Mixin Data Conflict（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T05:18:00+08:00

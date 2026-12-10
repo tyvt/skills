@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户在 ~/.dsh/AGENTS.md（实际 D:\repository\skills\dsh\AGENTS.md）的「重活不进主模型」章节后追加「### 阈值与回退」小节（4条规则），助手于 2026-11-10 完成并提交 7b3a8023（仅提交未推送），写入位置 AGENTS.md:25-30。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 落点 1：~/.dsh/AGENTS.md —— 补「重活不进主模型」的阈值与回退条件
@@ -28,6 +28,7 @@ md
 | 未提交的其他脏文件 | cost-meter/lib/index.js、cost-meter/selftest.mjs、tool-call-hygiene/SKILL.md、zentao-analyzer/SKILL.md（未纳入本次提交） |
 
 **未验证项**：无后台任务需要清理。
+
 
 <!-- MEMORY_FIELDS
 {

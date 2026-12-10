@@ -3,10 +3,11 @@ audit_status: valid
 last_checked: 2026-11-29T09:41:26+08:00
 verdict_note: 产品2.0/保障房G public/assets/js/element-ui.js 命中 el-dialog、ImageViewer、handleClose、showViewer、v-dialogDrag 实现，图片预览与拖拽吞点击关闭机制在代码中存在。
 ---
-# custom-image-viewer
+
+# custom-image-viewer 组件
 Element UI `el-dialog`-based image preview component used in the zhi2-web-admin project.
 
-## Description
+## 说明
 - Globally mounted as `<image-viewer />` overlay; the dev-company page triggers preview via `AnnexUpload`/`ZsImg` → `preview/openPreview`.
 - Provides image preview with an X close button and a thumbnail-triggered open path.
 
@@ -27,6 +28,7 @@ Element UI `el-dialog`-based image preview component used in the zhi2-web-admin 
 - Fix applied (2026-11-09): added a guard in `drag.js` so a mousedown on the close button never starts a drag; build on `fix/bug-6373-preview-close` succeeded and lint passed (exit 0).
 - Fix verified (2026-11-09): against a temporary nginx 8099 site serving the fixed `dist`, Playwright repro showed dialog closes (`after: false`, `posAfter: "NO_DIALOG"`), close-button `click` fires (`diag.click: 1`, was `0` on buggy build), no console errors.
 - Open issue (2026-11-09): after the fix, `git status` in the submodule worktree showed hundreds of deletions because its `.git` file pointed to a mojibake (garbled) path of `苏州市房地产监测V3`; the linked-worktree `commondir`/registration also appears affected and was still under investigation.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, zhunan opened ZenTao task 3230 in project 200, execution 201, about changing the record status of real-estate certificates and building construction permit lists to business status in project certificate management, and assigned it to tiany with status wait as a development task.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ### Statement 1
@@ -12,6 +12,7 @@ On 2026-12-09, zhunan opened ZenTao task 3230 in project 200, execution 201, abo
 | 107768 | zhunan | opened | 2026-12-09 10:14:23 |  |
 | 107769 | zhunan | assigned | 2026-12-09 10:14:23 |  |
 (2 rows, 0ms)
+
 
 <!-- MEMORY_FIELDS
 {

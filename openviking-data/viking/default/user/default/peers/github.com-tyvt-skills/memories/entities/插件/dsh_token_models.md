@@ -1,4 +1,4 @@
-# dsh-token-models
+# dsh-token-models（实体记录）
 DSH 独立本地客户端插件，在 Web GUI 会话视图新增「Models」标签页渲染逐模型 token 清单。
 
 ## 目的
@@ -16,6 +16,17 @@ DSH 独立本地客户端插件，在 Web GUI 会话视图新增「Models」标�
 ## 部署状态
 - 2026-11-12 创建并部署；已加入 ~/.dsh/profiles/web/package.json 的 dependencies 与 bundles，dsh --dump-config 确认入组合树。
 - 需重启 web 服务（PID 3860）加载新 bundle 方可生效。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "插件",
+  "name": "dsh_token_models",
+  "source_extraction_id": "272c5dd7adf14815800ef32b6612dbdd",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

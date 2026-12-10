@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-03 用户指令跳过实机验证后，子模块 zhi2-autonomy 的 DecisionRangeMapper.xml L133/L321 精确匹配改为 like concat，提交 a3c6c6ee 并推送 origin/develop/v2.6.2；父仓 estate-manage gitlink 更新提交 4cec1fe6 推送成功，两端远端 SHA 均一致。
 # 2026-12-03 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 收到，按你的指令跳过实机验证，直接提交推送后端代码。这是子模块改动，先加载提交规范并核对状态（限定目标路径，禁裸 git status）：
@@ -31,6 +31,7 @@
 - 后端编译：沿用本会话既有基线（改后 compile rc=0），未重跑；mapper 为资源文件，无需重编译。
 
 **收尾**：本跳临时产物（jar 修补脚本/启动脚本/日志）已删，本地后端 job 已停。
+
 
 <!-- MEMORY_FIELDS
 {

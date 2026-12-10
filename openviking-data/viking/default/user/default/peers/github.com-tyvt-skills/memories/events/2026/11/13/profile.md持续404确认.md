@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 复查确认 content/read 对 peers/github.com-tyvt-skills/memories/profile.md 仍稳定 404，近期又 7 次；turn 开头免检索注入虽有效但含此固定失效路径。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 检查openviking在最近的会话中实际的作用，并给出优化建议
@@ -30,6 +30,7 @@
 4. **运维卫生**：恢复 server 运行日志按天落地（现停在 11-02）；watchdog.log 轮转；usage_audit WAL 定期 checkpoint（本次又见 4.2MB）。
 
 本轮为只读分析，未改动任何配置/代码（临时查询脚本已清理）。1、3、4 属配置/插件改动，若要落地我会先出计划送审。
+
 
 <!-- MEMORY_FIELDS
 {

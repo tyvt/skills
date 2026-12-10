@@ -1,3 +1,5 @@
+# dsh-token-models（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T02:26:08+08:00
@@ -19,6 +21,16 @@ DSH 的 token 模型展示插件，在 Models 面板（含编排器区块）展�
 ## 提交状态
 - 计划经 grok-4.7 审核 approve 并人工确认（.plan/token-models-elapsed.md）
 - 已提交 D:\repository\skills main 分支（feat(token-models): 编排器面板新增每模型累计耗时列），未推送 (as of 2026-11-12)
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "dsh_token_models",
+  "source_extraction_id": "945cecf51a1c40d0899dd8c18bb5144f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

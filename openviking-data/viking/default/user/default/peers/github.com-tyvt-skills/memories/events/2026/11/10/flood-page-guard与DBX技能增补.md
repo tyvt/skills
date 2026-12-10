@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10 助手按工单 C 增补技能：flood-page-guard 的 SKILL.md 插入 8 步修复类 bug 标准流水线（定位落点→确认未修→改代码同更新台账→窄验证→构建→提交→推送→禅道回写）及 bug 6435 示例；zentao-analyzer/DBX.md 正文只留 zentao-resolve.mjs 脚本路径、手工 SQL 降级挪到附录 A 并标注禁止跳过脚本；token-optimizer 开头加收尾自查清单。随 skills main 提交 d747b47c（仅提交未推送）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: # 结论先行
@@ -175,6 +175,7 @@ node zentao-resolve.mjs <bugId> <commentHTML>
 
 - skills `main`：`d747b47c`（DBX、token-optimizer、cost-meter）
 - 子模块：**detached HEAD** `564c448dd`（pre-commit + flood-page-guard）。这次提交时钩子已跑过（lint-staged 没有匹配文件，提交本身成功）。这个提交不在任何分支上，切走之前先建分支或 cherry-pick，否则容易丢。
+
 
 <!-- MEMORY_FIELDS
 {

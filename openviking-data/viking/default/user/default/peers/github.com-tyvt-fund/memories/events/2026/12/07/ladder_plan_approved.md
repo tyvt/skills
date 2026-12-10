@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 the plan D:\plan\fund\session-e583b83f-b2b9-4e2c-8346-ff14b72d07ee.md for the drawdown add-on ladder passed review at 86/100 with P0=0, was approved at version 1 with sha256 30a1597f1348bff41ddbd8d68139e219c98c0f0966660130e92314a7dbe1239e, and the user confirmed implementation.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/session-e583b83f-b2b9-4e2c-8346-ff14b72d07ee.md","approved_sha256":"30a1597f1348bff41ddbd8d68139e219c98c0f0966660130e92314a7dbe1239e","approved_version":1,"verdict":"pass"}
@@ -23,6 +23,7 @@ On 2026-12-07 the plan D:\plan\fund\session-e583b83f-b2b9-4e2c-8346-ff14b72d07ee
 [Tokens] Prompt: 1910, Completion: 3697
 **assistant [peer=github.com-tyvt-fund]**: 计划已通过审核（86分，P0=0）。按规则提交终稿人工确认。
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"plan_confirm","selected":["确认实施 (Recommended)"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

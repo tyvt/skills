@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 15:24:36 创建的 standard 新会话 0f322b0c（38 工具）验证通过：会话内无 workflow；toolsTokens 由 8025 降至 7177（−848，正好等于 workflow 848 token）；与批 1 基线逐工具对比唯一差异为 workflow，session_search、session_event_*、team_task_*、spawn_teammate、orchestrate 全部保留，断言 A/B/B'/E 闭环。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 发了，验证
@@ -58,6 +58,7 @@
 已完成 5/6 断言，核心目标（裁掉 workflow、−848 token、无回归）已确认。
 
 **请定 D 怎么验**：
+
 
 <!-- MEMORY_FIELDS
 {

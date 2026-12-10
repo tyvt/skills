@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, read-only verification of the generated HTML output/backtest/trade_inception_present.html found no "回撤加码" criterion in the advice cards for 399006 or 000688, no addon_ladder in cn_broad:000688 or cyb config, and no amount-note line, contradicting handoff doc lines 17/19/22 that claimed these were present; the conclusion is pending a read-only check of whether the code changes are actually on disk.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -56,6 +56,7 @@ niu: -c: line 1: unexpected EOF while looking for matching `''
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: The rendered HTML does **not** contain the expected dual-innovation addon content: no "回撤加码" criterion in the advice cards, no `addon_ladder` in the `cn_broad:000688`/`cyb` config payload, and no amount-note line — contradicting handoff lines 17/19/22. Before concluding verification fails, I'll check whether the code changes are actually present on disk (read-only).
+
 
 <!-- MEMORY_FIELDS
 {

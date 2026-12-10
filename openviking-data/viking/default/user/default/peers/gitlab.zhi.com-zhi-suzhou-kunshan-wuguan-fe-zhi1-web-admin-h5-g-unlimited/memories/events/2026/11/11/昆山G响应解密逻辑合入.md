@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 参考太仓G项目，在昆山G（wuguan-fe-zhi1-web-admin-h5-g）的 src/request/index.js 与 src/utils/request.js 两个响应拦截器中补充响应解密逻辑：响应头 x-encrypt:true 时用平台 RSA 私钥解密 res.data.key 得到 AES 密钥，再以 AES-CBC/PKCS7、全 0 IV 解密 res.data.data 并替换 res.data。2026-11-11 提交 890bb7784 并推送至 origin main/v1.47.1。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 参考太仓G项目，补充响应解密相关逻辑
@@ -43,6 +43,7 @@ Following the `submodule-commit` checklist: step 0 is `fetch` + check ahead/behi
 **未执行项**（需你知晓）：
 - 本 checkout 未安装 ESLint，仅做了 `node --check` 语法校验（通过），未跑项目 Lint。
 - 未执行构建。请在联调环境用启用了响应加密的接口（响应头 `x-encrypt: true`）验证一次解密效果。
+
 
 <!-- MEMORY_FIELDS
 {

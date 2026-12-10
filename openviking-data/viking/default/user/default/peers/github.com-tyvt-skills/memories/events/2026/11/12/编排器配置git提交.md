@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 将本轮 6 个文件（dsh/langgraph-orchestrator/config.yaml、src/graph.py 与 dsh/token-models/ 下 README.md、cordis.patch.yml、lib/client.js、lib/index.js）提交至单仓库 D:\repository\skills 分支 main，commit bef58a39 推送 82a41b92..bef58a39，+339/−20。备份文件 .bak-20261112-modelpool 被 .gitignore 忽略，历史脏文件未动。
 # 2026-11-12 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 你说得对，我该先查清楚而不是脑内假设。让我实际看这两个目录的 git 归属。
@@ -50,6 +50,7 @@
 - 全仓仍有一批历史未提交脏文件（agent-guard/cost-meter/mcp-gateway 等），按约定我没碰。
 
 需要我接着处理这两个遗留项，或把本轮根因/改动补记进 OpenViking 吗？
+
 
 <!-- MEMORY_FIELDS
 {

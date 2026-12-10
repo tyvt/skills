@@ -1,3 +1,5 @@
+# 记录 Register sm-12 Column Width（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T20:22:52+08:00

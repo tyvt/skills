@@ -1,3 +1,5 @@
+# Cashsale Transfer yszxs Code（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T20:52:32+08:00
@@ -20,6 +22,16 @@ verdict_note: cashsaleConstants.js 含 TRANSFER_APPENDIX_BUS_CODE(yszxs)，Cashs
 - 验证证据: src=苏州市房地产监测V3-rest/070.md
 - 涉及文件: presale/cashsale/components/CashsaleDetail.vue, permit/components/PermitAppendixPanel.vue, components/AnnexUpload/index.vue, e2e/presale/cashsale-transfer-real-api-flow.spec.js, e2e/fixtures/cashsale-transfer-helpers.js, presale/permit/components/detail.vue, permitConstants.js, cashsaleConstants.js
 - 所属项目: 苏州市房地产监测V3; 会话: b682e5d0-7ff0-4125-961e-04c9a7ebb147; Base: none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "cashsale_transfer_yszxs",
+  "source_extraction_id": "871325fa12334107afbf4d507d0400dd",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

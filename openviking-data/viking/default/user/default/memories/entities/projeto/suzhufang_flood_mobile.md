@@ -1,4 +1,4 @@
-# Suzhufang Flood Mobile
+# Suzhufang Flood Mobile（记录）
 Suzhufang Flood Mobile é o projeto H5/mobile da Su Housing para prevenção a enchentes, em D:\repository\苏住房防汛C端, com API via gateway `/api` e caminhos `/v2.0/...`.
 
 ## Identidade e build

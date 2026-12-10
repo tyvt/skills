@@ -1,0 +1,41 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-96956cc5-1e10-46cd-bfef-7a76b20aadd6/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T02:55:24.246456+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/Confirmação dos pontos pendentes do plano de extração de memória.md",
+                "memory_type": "events",
+                "after": "# Summary\nEm 2026-12-10, o usuário confirmou os pontos pendentes do plano de extração de memória multirrepositório: reenviar o plano para revisão (retry), usar o repositório skills atual como raiz do pipeline e adotar plataformas múltiplas mistas. O plano, gravado em D:\\plan\\skills\\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md, contém quatro fases: piloto de baixo nível, pipeline de recursos, extração inicial e modo incremental. A revisão anterior falhou duas vezes com erro de corrida no backend, sem veredito; a implementação não foi iniciada.\n# 2026-12-10 (Thursday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: `plan_review` 接口连续两次返回同一竞态错误（`review state changed during review`），属后端故障而非审核拒绝。按 P0-1「同形态失败即改形态」，不再原样重试。计划文件已落盘，本轮只交付计划、未改任何项目代码，审批硬门尚未触发。\n\n**交付状态**\n- 计划：`D:\\plan\\skills\\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md`（4 段式骨架，含 4 阶段分步表 + 验收口径）\n- 送审：`plan_review` 两次因后端状态竞态失败，未拿到 verdict\n- 实施：未启动；`status: draft`，改代码前仍需审核通过 + 人工确认\n\n**计划的 4 个阶段**（评审修订版）\n1. Phase0 单仓试点：验证 `write` 写入 + frontmatter + 脱敏 + 抽检接入\n2. Phase1 资源管道：批量 `add_resource`，定 `to` 覆盖策略\n3. Phase2 一次性提取：中英关键词 + PR/issue 抓取 + 语义去重 + 证据字段\n4. Phase3 增量：平台 webhook + SHA 幂等 + decision 版本链 + 确定性 write\n\n计划里 P0 待定项（管道落点项目、托管平台、仓库清单来源）我无法从代码推断，需要你定。\n**user [peer=github.com-tyvt-skills]**: {\"answers\":[{\"id\":\"review_path\",\"selected\":[],\"custom\":\"重试\"},{\"id\":\"pipeline_root\",\"selected\":[\"当前 skills 仓库\"]},{\"id\":\"host_platform\",\"selected\":[\"多平台混合\"]}]}\n**assistant [peer=github.com-tyvt-skills]**: 用户已定：重试送审、落点当前 skills 仓库、多平台混合。新规则明确 `op:\"plan_review\"` 包装层正是竞态根源，改用直连桥接。先把待定项结论写进计划，同时定位桥接器目录。\n**user [peer=github.com-tyvt-skills]**: The file D:\\plan\\skills\\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md has been updated successfully."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/tool/langgraph_orchestrator.md",
+                "memory_type": "entities",
+                "after": "# langgraph-orchestrator\nA DSH skill for LangGraph-based orchestration used in this workspace.\n\n## Description\n- Installed as a DSH skill named `langgraph-orchestrator`\n- Located within the DSH skills directory `D:\\repository\\skills\\dsh\\`\n- Related DSH skills include `orchestrator` and `orchestrator-gate`\n\n## Local Paths\n- Skill directory: `D:\\repository\\skills\\dsh\\langgraph-orchestrator`\n- Plan directory: `D:\\plan\\langgraph-orchestrator`\n- DSH configuration: `C:\\Users\\Administrator\\.dsh`"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/agent降本操作纪律.md",
+                "memory_type": "preferences",
+                "before": "- 源文件读取只用 read 工具并带 offset/limit，禁止用 pwsh Get-Content 读源文件（绕过 read 剪枝与 spill 会灌满上下文）\n- HTML/JSON 用 grep 定位关键标签，spill 文件用 read 续读，不要 pwsh 二次搬运\n- 未知路径先 glob（如 **/.env*、**/permission.js）一次定位，禁止连续 3 次以上 Get-ChildItem 猜目录\n- 读 env 应排最前（baseURL 唯一真源）；PowerShell 构造 -Headers 一次性写好字典或用 curl.exe\n- 编排器审小改动时将 diff/关键片段内联进 request，不让编排器自己读盘；小任务不走 op:\"full\" 的 decompose→dispatch\n- eslint --fix 只修自己新增行，改完先 git diff 看是否误伤历史行；新增代码从一开始就写成项目风格免 --fix\n- 用户已表态的方案选择不再重复问（合并交互确认）\n- 方案 plan_review 连续多轮 grok PASS（0 P0）后主动停止循环并置 review_override: true 交用户确认，避免验证路径 token 浪费\n- 浏览器验证优先用 agent-browser 内置 wait 条件而非 Start-Sleep；verify-loop 按 session 累计 sleep 会拦截 pwsh，此时改走 mcp_gateway 的 agent-browser 通道\n- 源文件关键行被工具脱敏（token/密码等）时不据掩码构造 edit 的 old_string，改用按行号脚本重建并用断言校验锚点\n- 启动常驻服务用 run_in_background: true；pwsh 每次调用是独立进程，前台启动会在调用结束后退出、端口无监听。\n- 服务启动慢（如 get_state 探测 34 行）时按预估延长等待并反复探测端口，不凭输出缓冲或超时误判崩溃。\n- 精确路径读取被探索门禁拦截时，按「确需主控直探的精确读取」豁免把形式从 read 改为 pwsh 精确读取该文件，不整目录探索、也不放弃读文档。",
+                "after": "- 源文件读取只用 read 工具并带 offset/limit，禁止用 pwsh Get-Content 读源文件（绕过 read 剪枝与 spill 会灌满上下文）\n- HTML/JSON 用 grep 定位关键标签，spill 文件用 read 续读，不要 pwsh 二次搬运\n- 未知路径先 glob（如 **/.env*、**/permission.js）一次定位，禁止连续 3 次以上 Get-ChildItem 猜目录\n- 读 env 应排最前（baseURL 唯一真源）；PowerShell 构造 -Headers 一次性写好字典或用 curl.exe\n- 编排器审小改动时将 diff/关键片段内联进 request，不让编排器自己读盘；小任务不走 op:\"full\" 的 decompose→dispatch\n- eslint --fix 只修自己新增行，改完先 git diff 看是否误伤历史行；新增代码从一开始就写成项目风格免 --fix\n- 用户已表态的方案选择不再重复问（合并交互确认）\n- 方案 plan_review 连续多轮 grok PASS（0 P0）后主动停止循环并置 review_override: true 交用户确认，避免验证路径 token 浪费\n- 浏览器验证优先用 agent-browser 内置 wait 条件而非 Start-Sleep；verify-loop 按 session 累计 sleep 会拦截 pwsh，此时改走 mcp_gateway 的 agent-browser 通道\n- 源文件关键行被工具脱敏（token/密码等）时不据掩码构造 edit 的 old_string，改用按行号脚本重建并用断言校验锚点\n- 启动常驻服务用 run_in_background: true；pwsh 每次调用是独立进程，前台启动会在调用结束后退出、端口无监听。\n- 服务启动慢（如 get_state 探测 34 行）时按预估延长等待并反复探测端口，不凭输出缓冲或超时误判崩溃。\n- 精确路径读取被探索门禁拦截时，按「确需主控直探的精确读取」豁免把形式从 read 改为 pwsh 精确读取该文件，不整目录探索、也不放弃读文档。\n- Quando o glob é rejeitado pelo guard em raízes de contêiner protegido (como `D:\\repository` ou `C:\\Users\\Administrator\\.dsh`), mudar a forma para pwsh com busca estreita por nome de diretório e profundidade limitada, sem varrer a raiz da área de trabalho."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/plan_review 送审边界偏好.md",
+                "memory_type": "preferences",
+                "before": "- 仅当计划含 `edit`/`write` 代码改动时才送 plan_review；纯文档交付、纯分析、纯复盘直接交用户，不送 review\n- 送审粒度：首轮整篇 ≤4k chars；被打回后只发「变更段 + 新增证据」，禁止整篇重发（r3 的 1.5k 摘要送审为正确默认形态）\n- 轮次上限：>2 轮给提示（不阻断），>3 轮硬拒（`review_override: true` 解锁）；原 >4 硬拒阈值过松，本次跑到 5 轮才拦\n- 送审的计划路径必须放在 `plan_path` 参数，不能塞进 `plan`（正文）参数，否则审核器报「正文不可读取」被打回（2026-11-25 连踩两次）\n- 计划 PASS 且用户确认后，成本交接的下一跳实施前无需重审，frontmatter 的 status: approved / approved_sha256 继续有效",
+                "after": "- 仅当计划含 `edit`/`write` 代码改动时才送 plan_review；纯文档交付、纯分析、纯复盘直接交用户，不送 review\n- 送审粒度：首轮整篇 ≤4k chars；被打回后只发「变更段 + 新增证据」，禁止整篇重发（r3 的 1.5k 摘要送审为正确默认形态）\n- 轮次上限：>2 轮给提示（不阻断），>3 轮硬拒（`review_override: true` 解锁）；原 >4 硬拒阈值过松，本次跑到 5 轮才拦\n- 送审的计划路径必须放在 `plan_path` 参数，不能塞进 `plan`（正文）参数，否则审核器报「正文不可读取」被打回（2026-11-25 连踩两次）\n- 计划 PASS 且用户确认后，成本交接的下一跳实施前无需重审，frontmatter 的 status: approved / approved_sha256 继续有效\n- Quando `plan_review` retorna repetidamente `review state changed during review; retry`, trata-se de falha de corrida no backend, não de rejeição da revisão; não repetir a mesma forma, usar bridge direto em vez do wrapper `op:\"plan_review\"`, origem da corrida."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

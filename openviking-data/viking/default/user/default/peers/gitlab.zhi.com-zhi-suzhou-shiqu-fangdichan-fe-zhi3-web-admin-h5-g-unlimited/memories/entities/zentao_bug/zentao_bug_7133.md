@@ -1,4 +1,4 @@
-# ZenTao Bug 7133
+# 禅道 Bug 7133
 Frontend defect where floor height in building change maintenance (UAT) showed 3 decimals; fully closed on 2026-12-01 after real-device verification, code push, and ZenTao write-back.
 
 ## Problem and Root Cause

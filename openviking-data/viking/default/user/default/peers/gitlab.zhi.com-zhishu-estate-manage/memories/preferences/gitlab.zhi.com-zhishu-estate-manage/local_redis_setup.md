@@ -1,7 +1,8 @@
-- For local startup, the user does not want any local Redis-related setup or workarounds.
-- Keep the `127.0.0.1 redis` hosts line and the portproxy rule forwarding `6379` to `192.168.1.100:16379` deleted; do not restore them.
-- The user chose to update the shared Nacos `wuxi-xishan-benefit` `shared-redis.yml` instead of changing local Redis, and that change should not be reverted.
-- Apart from the Nacos Redis configuration the user already changed, do not modify other shared Nacos configuration.
+
+- 本地启动时，用户不希望有任何本地 Redis 相关的设置或变通做法。
+- 保留 `127.0.0.1 redis` 这行 hosts 配置，但删除将 `6379` 转发到 `192.168.1.100:16379` 的 portproxy 规则；不要恢复它们。
+- 用户选择更新共享的 Nacos `wuxi-xishan-benefit` `shared-redis.yml`，而不是改动本地 Redis，该改动不应被回退。
+- 除了用户已经改过的 Nacos Redis 配置外，不要修改其他共享 Nacos 配置。
 
 
 <!-- MEMORY_FIELDS

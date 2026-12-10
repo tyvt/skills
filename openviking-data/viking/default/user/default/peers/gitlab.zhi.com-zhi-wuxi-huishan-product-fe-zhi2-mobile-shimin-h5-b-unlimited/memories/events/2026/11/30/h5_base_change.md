@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-30 the user requested changing the H5 jump URL; `H5_BASE` in `src/env/mp.js` was set to `http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhishusz.com` (trailing slash removed because `index.vue:221` appends '/' itself), committed as `0bc7609` after rebasing onto the newer `origin/main-suzhufang`, and pushed successfully (`5ad195d..0bc7609`). The user chose to commit and push; `npm run build` passed before and after the change.
 # 2026-11-30 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: H5跳转地址改为http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhishusz.com/
@@ -32,6 +32,7 @@ On 2026-11-30 the user requested changing the H5 jump URL; `H5_BASE` in `src/env
 - **Git**：提交 `0bc7609`，因远端有新提交先 rebase 后推送成功，本地与 `origin/main-suzhufang` 已同步。预存的未跟踪 `bun.lock` 未纳入提交。
 
 待定项：无。
+
 
 <!-- MEMORY_FIELDS
 {

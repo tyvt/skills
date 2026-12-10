@@ -1,4 +1,4 @@
-# AppropriateTable.vue
+# AppropriateTable.vue（实体记录）
 AppropriateTable.vue is a Vue component in zhi2-web-admin for selecting, adding, listing, editing, and deleting building detail rows in unblock plan pages.
 
 ## Location
@@ -14,7 +14,6 @@ AppropriateTable.vue is a Vue component in zhi2-web-admin for selecting, adding,
 - handleUpdate(row) sets dialogFormMode to edit and dialogForm to row.
 - handleSelectionChange(selection) stores item[detailIdKey] values in ids and sets multiple to true when no rows are selected.
 - handleDelete(row) uses row[detailIdKey] or ids, returns when no ids are available, confirms, POSTs a normalized id array to deleteUrl, refreshes the list, shows '删除成功', and clears table selection; init() is empty.
-
 
 <!-- MEMORY_FIELDS
 {

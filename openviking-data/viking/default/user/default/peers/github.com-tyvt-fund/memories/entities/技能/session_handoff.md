@@ -1,4 +1,4 @@
-# session-handoff
+# session-handoff（实体记录）
 session-handoff 是“成本超预算自动交接”技能：预算触顶前落盘状态并排定新会话接续，只交接，不替新会话干活。
 
 ## 描述与资源
@@ -23,6 +23,17 @@ session-handoff 是“成本超预算自动交接”技能：预算触顶前落�
 - 九节固定标题：交接原因与阈值证据、原始目标、已完成、未完成、关键决策与约束、文件锚点、验证状态、已知坑与禁止重做、新会话第一步；`chain_id` 为任务名稳定串（去空格、保留中文与字母数字、同链各跳共用，首次 hop=1、之后读取并 +1），`maxHops` 默认 10（取 cost-meter `maxHandoffHops`）。
 - 第 5 节首行必填 `chain_id=<稳定串>`、`hop=<N>`、`maxHops=<M>`、原始目标逐字和完成判定（可客观核验的收尾条件）；新会话第一步 ≤3 条可执行动作且先回报目标与待办，首动作读第 5 节 chain 元信息；第 4 节为空或 hop≥maxHops 则报链路终止且不排下一跳。
 - 写完载荷调用 `schedule_create`：prompt、title、rrule、target="new_once" 不得缺省；prompt 要按第 9 节接续、读 HANDOFF 绝对路径、先报目标与待办、不重跑已完成、冲突以文档为准并说明、含 chain_id/第 N 跳/上限 M、按未完成项与跳数决定 hop+1 或终止；title 为 `接续 <任务名>（成本交接·hop<N>/<M>）`；`DTSTART` 用 `Get-Date -Format 'yyyyMMddTHHmmss'` 现算本地时刻加约 10–20 秒（`TZID=Asia/Shanghai`，总计 ≤30 秒），并设 `RRULE:FREQ=DAILY;COUNT=1`。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技能",
+  "name": "session_handoff",
+  "source_extraction_id": "b3538503255141b890627072a37f9726",
+  "peer_id": "github.com-tyvt-fund",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

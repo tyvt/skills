@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the Su Housing G fund audit page at the local route rendered blank while API and chunk requests succeeded, and Vue repeatedly threw TypeError: t.getSortOrder is not a function. Source checks established that the inline template calls undefined getSortOrder and handleRemoteSort while the component only uses listMixins, remoteSort columns are enabled, and queryParams lacks orderBy and sort.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ...[error] {stack: "TypeError: t.getSortOrder is not a function
@@ -264,6 +264,7 @@ D:\repository\苏住房G\zhi2-web-admin\src\views\maintenance\fundAudit\index.vu
 D:\repository\苏住房G\zhi2-web-admin\src\views\maintenance\maintenanceProject\index.vue:198 |       const { pageNum, pageSize, orderByColumn, isAsc, ...filters } = params
 [Notice: 7 items displayed; complete=true; TruncatedBy: none; nextOffset=7; omitted=0; total=7; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Investigation complete. Let me clean up the process artifacts in TEMP.
+
 
 <!-- MEMORY_FIELDS
 {

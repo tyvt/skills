@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a compact inventory script was created at `C:\Users\Administrator\AppData\Local\Temp\scan3229.js` and run with cwd resolved from `D:\repository\惠山二期G`. It reported total=432, listMixins=422, sharedTemplate=253, hasConfigButton=4, hasDisplayColumns=31, rendersColumns=75, hasOpButtons=253, listMixinsNoConfigButton=418, inlineNoConfigButton=168, inlineRendersColumns=70, noConfigButtonAndNoOpButtons=169, noModuleOrBusiness=21, and sharedTemplateWithOwnConfigButton=3. Shared-template pages with their own configButton were `D:\repository\惠山二期G\zhi2-web-admin\src\views\autonomy\regulation\change\index.vue`, `D:\repository\惠山二期G\zhi2-web-admin\src\views\autonomy\regulation\components\index.vue`, and `D:\repository\惠山二期G\zhi2-web-admin\src\views\autonomy\regulation\record\index.vue`. The first 15 inline pages without opButtons included `autonomy/candidateCollect/components/index.vue`, `autonomy/change/industry/index.vue`, `autonomy/change/property/index.vue`, `autonomy/change/supervisory/index.vue`, `autonomy/election/components/apply/index.vue`, `autonomy/election/components/vote/index.vue`, `autonomy/general/index.vue`, `autonomy/multiply/index.vue`, `autonomy/option/index.vue`, `autonomy/ownerCommitteeWorker/index.vue`, `autonomy/preparatoryApply/index.vue`, `autonomy/preparatoryGroup/index.vue`, `autonomy/repair/index.vue`, `autonomy/report/decisionStatistics/index.vue`, and `autonomy/sort/index.vue` under `D:\repository\惠山二期G\zhi2-web-admin\src\views`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: <path>C:\Users\Administrator\AppData\Local\Temp\scan3229.js</path>
@@ -45,6 +45,7 @@ D:\repository\惠山二期G\zhi2-web-admin\src\views\autonomy\report\decisionSta
 D:\repository\惠山二期G\zhi2-web-admin\src\views\autonomy\sort\index.vue
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

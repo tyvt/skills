@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a getMaintainResult request for decisionId 2130548898501509120 returned empty decisionRangeIds even when called directly against local port 9606. A DB query of T_DECISION_PLAYER for that decisionId returned 0 rows, leading to the conclusion that the self-check fallback found no matching participation or vote records.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...Address:  192.168.1.30
@@ -73,6 +73,7 @@ HTTP=200 TIME=0.024060
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: | PLATFORM_TENANT_ID | DEPT_ID | DECISION_PLAYER_ID | DECISION_PLAYER_NAME | DECISION_ID | DECISION_RANGE_ID | ID_NUMBER | PHONE | APPROVE_STATE | BIZ_STATE | THE_STATE | CREATE_USER | CREATE_TIME | UPDATE_USER | UPDATE_TIME | RECORD_USER | RECORD_TIME | REVISION | EXTERNAL_ID | REMARK | FROM_FLAG | ID_NUMBER2 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 (0 rows, 4ms)
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, mine/index.vue in the flood consumer app was updated to add isLoggedOut state, guard loadMine, keep the user on the page after logout, and toggle the UI to show not-logged-in and click-to-login labels.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Now update `mine/index.vue` — add logged-out state, guard `loadMine`, change logout to stay on page, and toggle UI.
@@ -28,6 +28,7 @@ D:\repository\苏住房防汛C端\src\pages\mine\index.vue:156 |             <te
 D:\repository\苏住房防汛C端\src\pages\mine\index.vue:187 |       <button class="logout-btn" @click="isLoggedOut ? onRelogin() : onLogout()">
 D:\repository\苏住房防汛C端\src\pages\mine\index.vue:188 |         <text class="logout-text">{{ isLoggedOut ? '点击登录' : '退出登录' }}</text>
 [Notice: 9 items displayed; complete=true; TruncatedBy: none; nextOffset=9; omitted=0; total=9; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

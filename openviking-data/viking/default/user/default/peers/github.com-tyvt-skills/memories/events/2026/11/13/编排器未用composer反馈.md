@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 用户反馈新执行的任务即使使用了编排器，依然没有使用 composer 模型。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 新执行的任务即使用了编排器，依然没有使用composer模型
+
 
 <!-- MEMORY_FIELDS
 {

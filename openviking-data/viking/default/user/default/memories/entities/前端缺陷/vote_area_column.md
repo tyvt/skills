@@ -1,3 +1,5 @@
+# 记录 Vote Area Column Center Fix（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T22:41:07+08:00
@@ -27,6 +29,26 @@ Fix for voting tables' building area column not centered, unified width 130 and 
 - 所属项目：淮安物管
 - 验证证据：extracted source=cursor project=淮安物管
 - 来源会话：51317350-fbe8-4ba5-8ad7-1e8ca1e088d0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端缺陷",
+  "name": "vote_area_column",
+  "source_extraction_id": "c54ea1fc0b874b5fb77122b39e78f660",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端缺陷",
+  "name": "vote_area_column",
+  "source_extraction_id": "c54ea1fc0b874b5fb77122b39e78f660",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

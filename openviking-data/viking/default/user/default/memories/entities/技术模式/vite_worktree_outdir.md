@@ -1,3 +1,5 @@
+# Vite Build Worktree OutDir & Tee-Object Masking（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T10:46:23+08:00
@@ -23,6 +25,16 @@ The zhi2-web-admin vite build writes dist outside the worktree, and PowerShell T
 ## Verification & Attribution
 - Verified on 2026-11-09: direct vite build with info logging transformed 5514 modules and emitted to `../dist/assets/`, confirming success outside the worktree
 - Project: 门户 / zhi2-web-admin; source: gitlab agent debug session 2026-11-09
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "vite_worktree_outdir",
+  "source_extraction_id": "c84f619bfe814f09a4f747b0e5e53a99",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

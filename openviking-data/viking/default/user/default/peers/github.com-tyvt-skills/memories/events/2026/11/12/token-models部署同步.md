@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 助手于 2026-11-12 确认 repo 源码、~/.dsh/token-models、node_modules/dsh-token-models 三处 lib/*.js 哈希一致（此前为旧快照未部署），部署完成；config dump 确认 sessionsDir 生效。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 真正把编排器模型用量也显示到面板
@@ -9,6 +9,7 @@ Deploy = copy repo → `~/.dsh/token-models`, and node_modules is a copy of that
 **assistant [peer=github.com-tyvt-skills]**: The stderr reveals that **`node_modules/dsh-token-models` IS actually the same directory as `~/.dsh/token-models`** (junction resolved — copy-to-self error). So they're one entity; my earlier hash check saw them equal because they're the same path. Deployment is done: all three hashes match.
 
 Now verify config validity via `dsh --dump-config` (no restart needed), then restart to load new code.
+
 
 <!-- MEMORY_FIELDS
 {

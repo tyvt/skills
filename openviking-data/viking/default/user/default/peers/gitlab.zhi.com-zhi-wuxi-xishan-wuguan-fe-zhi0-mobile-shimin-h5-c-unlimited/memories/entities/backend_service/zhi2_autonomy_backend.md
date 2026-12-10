@@ -1,20 +1,22 @@
-# zhi2-autonomy Backend
-The local `D:/repository/estate-manage/zhi2-autonomy/zhi2-autonomy-server` backend service provides decision result endpoints used by the Wuxi Xishan owner H5.
 
-## Decision Endpoints
-- `APPDecisionController.java` exposes `POST /autonomy/AppDecision/getMaintainResult`, which returns `JsonResult.success(appDecisionService.getMaintainResult(decisionView))`.
-- The `APPDecisionService` interface declares `DecisionView getMaintainResult(DecisionView decisionView)`.
-- A search also located a `/manage/getMaintainResult` mapping near `APPDecisionController.java:311`.
+# zhi2-autonomy 后端
+本地的 D:/repository/estate-manage/zhi2-autonomy/zhi2-autonomy-server 后端服务提供了供无锡西山业主 H5 使用的决策结果接口。
 
-## getMaintainResult Flow
-- `APPDecisionServiceImpl.getMaintainResult` reads `decisionId`, loads the `Decision` through `decisionMapper.selectTMfOwnerDecisionByDecisionId`, and copies its properties into the returned `DecisionView`.
-- When `decisionWeightCalculateVersion.equals("v2")`, the method calls `selectOptionH5V2`; otherwise it calls `selectOptionH5` to populate previously selected option IDs.
-- The method then calls `maskPlayerNames(decisionView)` before returning the view.
+## 决策接口
+- APPDecisionController.java 暴露了 POST /autonomy/AppDecision/getMaintainResult，它返回 JsonResult.success(appDecisionService.getMaintainResult(decisionView))。
+- APPDecisionService 接口声明了 DecisionView getMaintainResult(DecisionView decisionView)。
+- 检索还发现 APPDecisionController.java:311 附近存在 /manage/getMaintainResult 的映射。
 
-## Related Result Code
-- Search located `selectOptionH5` setting `decisionOptionResponseAllList` around `APPDecisionServiceImpl.java:518`, `selectOptionH5V2` beginning around line 522 and setting that list around line 609, and `maskPlayerNames` around line 623.
-- `getSortResult` derives `idNumber` from the request or logged-in user, reads `decisionRangeId`, clears signatures for responses not belonging to the current player IDs, sets `decisionResponseList`, sets `decisionOptionResponseList` via `listLastDecisionOptionResponse`, and calls `setMyOptionList`.
-- `DecisionView.java` is under `D:/repository/estate-manage/zhi2-autonomy/zhi2-autonomy-server/src/main/java/com/zhishu/autonomy/app/domain/appDto/DecisionView.java`.
+## getMaintainResult 流程
+- APPDecisionServiceImpl.getMaintainResult 读取 decisionId，通过 decisionMapper.selectTMfOwnerDecisionByDecisionId 加载 Decision，并把它的属性复制到返回的 DecisionView 中。
+- 当 decisionWeightCalculateVersion.equals("v2") 时，该方法调用 selectOptionH5V2；否则调用 selectOptionH5 来填充此前已选择的选项 ID。
+- 方法在返回视图前还会调用 maskPlayerNames(decisionView)。
+
+## 相关结果代码
+- 检索定位到：selectOptionH5 在 APPDecisionServiceImpl.java:518 附近设置 decisionOptionResponseAllList；selectOptionH5V2 大约从第 522 行开始，并在第 609 行左右设置该列表；maskPlayerNames 位于第 623 行左右。
+- getSortResult 从请求或当前登录用户派生 idNumber，读取 decisionRangeId，清除不属于当前玩家 ID 的响应签名，设置 decisionResponseList，通过 listLastDecisionOptionResponse 设置 decisionOptionResponseList，并调用 setMyOptionList。
+- DecisionView.java 位于 D:/repository/estate-manage/zhi2-autonomy/zhi2-autonomy-server/src/main/java/com/zhishu/autonomy/app/domain/appDto/DecisionView.java 下。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# audit-models.mjs
+# audit-models.mjs（实体记录）
 token-frugal 技能目录下的只读审计脚本，输出逐会话逐模型 token 清单。
 
 ## Description
@@ -13,6 +13,17 @@ token-frugal 技能目录下的只读审计脚本，输出逐会话逐模型 tok
 
 ## 验证
 - 三种模式均跑通；成功暴露旧审计掩盖的多模型消耗（如 grok-4.7@256k 69% 命中率、AsyncOpenAI/hy3 仅 12% 命中率）。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "程序",
+  "name": "audit_models_mjs",
+  "source_extraction_id": "ae76bd46a6014816b3c48c3262f07956",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户复盘指出主控盲搜/整读复发，根因为 agent-guard exploration 默认 enabled:false/mode:'off'（AGENTS.md 失实称 warn 灰度）。2026-11-14 修复：config.js 改为 enabled:true/mode:'warn'（dsh 子模块提交 ba1fadce），AGENTS.md 第16行删失实表述并新增子代理行号锚点规则，父仓提交计划文件 f161097a。selftest 110/0、integration 16/0 通过。用户确认实施前两项+第4项（子代理锚点），不加第3项。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 探索一律先派 dsh-explore，主控不碰 glob/grep 根目录。 本轮 4 次 glob 拒绝 + 2 次 grep 拒绝，全部可以避免。主控只做 read offset/limit 和 edit。
@@ -35,6 +35,7 @@ skill 按需加载，不要一次性全读：dsh-token-policy 被截断、tool-c
 ## 待定
 
 - 当前是 **warn**（仅告警）。观察一段无误伤后，可评估升级到 `block` 硬拦截——那才是完全"靠机制"而非"靠自觉"。需要时可再出一版升级计划。
+
 
 <!-- MEMORY_FIELDS
 {

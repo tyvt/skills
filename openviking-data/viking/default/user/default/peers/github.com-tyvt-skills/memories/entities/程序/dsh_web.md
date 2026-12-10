@@ -1,4 +1,4 @@
-# DSH Web
+# DSH Web（记录）
 DSH Web 是部署在本机的 Web 服务，承载编排器、MCP 工具服务器与插件体系，升级后需重启进程才会加载新插件。
 
 ## 用途
@@ -15,6 +15,17 @@ DSH Web 是部署在本机的 Web 服务，承载编排器、MCP 工具服务器
 - 2026-11-24 升级后由 PID 27060 于当日 08:38 启动并加载新插件，插件生效以实机行为判定。
 - context-mode 仍为 v1.0.169，v2.2.2 已可用；doctor 全项通过（FTS5/SQLite/hooks），属版本建议而非故障。
 - 日志 C:\Users\Administrator\.dsh\web-restart.log 仅记录 channel/model 事件、无独立插件凭证行，并被 llm-deepseek-account 的 “model listing loaded” 重复刷屏 129+ 条，仅影响可读性。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "程序",
+  "name": "dsh_web",
+  "source_extraction_id": "435b97bdbd9947cb9a199631d6442ff3",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

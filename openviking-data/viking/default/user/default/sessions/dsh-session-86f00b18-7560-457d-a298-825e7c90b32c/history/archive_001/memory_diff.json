@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-86f00b18-7560-457d-a298-825e7c90b32c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T03:54:30.257983+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/software_project/memory_extraction_pipeline.md",
+                "memory_type": "entities",
+                "after": "# Multi-Repository Layered Memory Extraction Pipeline (Phase0)\nA Phase0 configuration and extraction script that discovers repositories and extracts architecture decisions into OpenViking memory.\n\n## Configuration\n- Version 0.1; pipeline_root is D:/repository/skills.\n- Discovery root is D:/repository; resource_parent is viking://~/resources/repos; submodule_first true because the actual code lives in submodules (user's stated rationale).\n- Exclude dirs: .task-state, OpenViking, skills, all, fund, homeland-android; exclude pattern *-wt-*.\n- import_no_submodule_repo true; include_ext null (all extensions); ignore_dirs node_modules, dist, build, target, __pycache__.\n- repositories empty means discover and import all repos; 85 repos were found under root and the user selected all.\n\n## Keyword Rules\n- Keyword screening is bilingual (English and Chinese), used only for candidate recall, not a hard gate (review comment P1-3).\n- Decision signals include because, instead of, workaround, don't retry, trade-off, decided to, reverted to, idempotent and Chinese equivalents such as 因为, 改为, 规避, 不要重试, 权衡, 决定, 回退到, 幂等.\n- Skip patterns: ^chore\\(version\\), ^docs?, ^(style|format):.\n\n## Write And Dedup\n- Write URI prefix viking://user/default/memories/entities/decisions/; required frontmatter decision_id, source_repo, commit_sha, created; processing_mode semantic_and_vectors.\n- Dedup uses semantic key topic+conclusion normalized via ov search; AST function hash is auxiliary only (review revision).\n- Incremental uses idempotency_key commit_sha, version_chain_field decision_id, supersedes_field supersedes, debounce_seconds 300 (review comment P1-2).\n\n## Script\n- extract_decisions.py arguments: --check (config/keyword self-check, no write), --selftest (pure function unit tests), --only (repo name or group/name), --dry-run (print write commands), --wait (execute writes), --limit (max decisions per repo).\n- Anchors include ROOT=Path(__file__).resolve().parent, CFG loaded from config.yaml, STATE=ROOT/extract_state.json, functions _state_save, ov search of dedup key, and ov write to URI_PREFIX.\n- Example commands: python extract_decisions.py --only <repo> --dry-run; python extract_decisions.py --wait --limit 20."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

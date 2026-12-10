@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the mark-read signature failure was diagnosed as a frontend sign mismatch: the delivered interceptor signed only object or string bodies, announcementRead's array msgIds body fell through as params={}, and the gateway signed body key 0.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...D:\repository\园区V2H5\src\api\property.js:266 | export function announcementRead(msgIds) {
@@ -131,6 +131,7 @@ D:\repository\园区V2H5\src\api\property.js:268 | }...
 102 | }
 [Notice: 102 items displayed; complete=true; TruncatedBy: none; nextOffset=103; omitted=0; matched=102; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The mark-read signature fails because the POST body is an **array** (`["2130202032359874561"]` → `{"0":"..."}`), but the interceptor only signs `object` or `string` bodies — arrays fall through with `params={}`, so sign excludes the body key. Let me check the backend controller's expected param shape to determine the correct fix.
+
 
 <!-- MEMORY_FIELDS
 {

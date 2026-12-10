@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the assistant moved the intraday warning into B-gate signal evaluation and report rendering, and the user reported successive successful updates to D:\repository\fund\core.py.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\core.py has been updated successfully.
@@ -11,6 +11,7 @@ D:\repository\fund\core.py:446 |     append_signal_block(lines, signal_eval, "di
 [Notice: 1 item displayed; complete=true; TruncatedBy: none; nextOffset=1; omitted=0; total=1; failed=0.]
 ...
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\core.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

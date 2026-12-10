@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, build-verify-be started at 09:17:43+08:00 and finished at 09:18:44+08:00 with BUILD SUCCESS, exit code 0, elapsed 62s, total time 58.981s, and 1295 source files compiled, one more than baseline because of the new DTO.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [watchdog] build-verify-be started at 2026-12-09T09:17:43.7670018+08:00 (pid=32184, log=D:\repository\苏住房后端\.task-state\build-verify-be.log)
@@ -67,6 +67,7 @@ Downloaded from nexus-zs: http://nexus.zhi.com/repository/maven-public/com/zhish
 
 (Omitted 37303 bytes. Full formatted result stored at: C:\Users\ADMINI~1\AppData\Local\Temp\dsh-spill-6CAIQG\session-e9bc8421c80b\4bf08509a491-job_output.txt. Use read with offset/limit, or grep this path to search within it.)
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 后端改动后编译 BUILD SUCCESS(1295 源文件,比基线多 1 个 = 新增 DTO)。现在串行跑两个前端构建验证改动。先 C 端。
+
 
 <!-- MEMORY_FIELDS
 {

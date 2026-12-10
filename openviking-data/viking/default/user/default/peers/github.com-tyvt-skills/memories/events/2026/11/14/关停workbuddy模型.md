@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-14 关停 workbuddy/glm-5.3-flash、workbuddy/deepseek-v4-pro、workbuddy/glm-5.3 三个模型（网关不再暴露），并要求在编排器 config.yaml 中将已关停模型替换掉。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我关闭了其余模型，你拉一下workbuddy最新提供的清单，调整一下编排器，把关闭的模型换掉吧
@@ -41,6 +41,7 @@
 - **code_edit_with_signal**：主选是 composer-2.5（cursor 暂缓、网关仍在）——**不动**（不属于 workbuddy 关闭范围）
 
 先建 todo 并写计划文件。
+
 
 <!-- MEMORY_FIELDS
 {

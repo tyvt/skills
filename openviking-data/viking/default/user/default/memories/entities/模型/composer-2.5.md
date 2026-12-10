@@ -1,3 +1,5 @@
+# composer-2.5（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T03:18:50+08:00
@@ -25,6 +27,16 @@ composer-2.5 是 cursor-model-routing 编排器中使用的模型之一，存在
 - 调用低概率为结构性：P(用到 composer) = P(请求是代码生成+验证类) × P(路由到 signal 工具) × P(composer 未降级)，三因子均不高
 - 需区分两维度：被调用概率低（结构性、正常）与调用后输出坍缩 ~1/3（T3 复现发现的间歇模板坍缩，属质量维度，与调用概率无关）
 - 若想提高 composer 命中：在请求中显式点名「由 code_edit_with_signal 生成代码」，或将其池扩到 code_editor 主选
+
+<!-- MEMORY_FIELDS
+{
+  "category": "模型",
+  "name": "composer-2.5",
+  "source_extraction_id": "62f7acbd2a274e848d0024218a785980",
+  "version": 3,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

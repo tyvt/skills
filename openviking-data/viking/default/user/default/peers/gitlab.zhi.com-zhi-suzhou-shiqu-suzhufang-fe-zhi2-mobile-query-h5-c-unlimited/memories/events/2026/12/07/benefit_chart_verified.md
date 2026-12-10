@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, after the H5 page was loaded with cache-buster v=7303e and bundle index-P5Q76_0m.js, the public benefit chart was verified: x-axis labels were 7月, 8月, 9月, 10月, 11月, 12月; y-axis labels were 0, 64, 127; four legend swatches were blue, orange, purple, and green for 开户主体数, 监管账户数, 已签约专户数, and 资金总额. The cache-buster bypassed an old chunk that still showed 2026-07.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...v=7303e#/pages/home/index"
@@ -49,6 +49,7 @@ http://localhost:8150/?v=7303e#/pages/home/index
 - **图表走势（报事报修）**：x=`7月…12月`、y=`0/2/3`、3 个彩色图例（蓝/绿/橙）
 
 构建 `npm run build:h5` EXIT=0；本次用了新缓存参数 `v=7303e` 绕过旧 bundle（旧 chunk 曾导致 x 仍显示 2026-07）。nginx 中途掉线已重新拉起。
+
 
 <!-- MEMORY_FIELDS
 {

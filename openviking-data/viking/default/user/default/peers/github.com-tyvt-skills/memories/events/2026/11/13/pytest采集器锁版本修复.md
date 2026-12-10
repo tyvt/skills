@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 pytest 9.2.0 与 anyio 4.12.1、langsmith 0.14.17、pluggy 1.7.0 插件不兼容，采集期在 FixtureDef.__init__ → NodeId.__str__ 抛 '_str_cache' 缺失致全量 pytest 起不来；降级锁定 pytest 8.4.2（requirements.txt 锁 pytest>=8,<9），全量 43 passed，方案文档第6节改为「已修复 + 全量 pytest 回归」，未将模块直接运行固化为流程债（2026-11-13）。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 能修就先修（锁插件版本，成本最低、顺手还债）——修好后第 6 节改成"已修复 + 全量 pytest 回归"最干净。
@@ -49,6 +49,7 @@ cd dsh/langgraph-orchestrator; $env:PYTHONPATH='.'; python -m pytest -q
 - `.plan/plan-review-p0-only.md`（方案 + 实施记录）
 
 是否要我提交这批改动？（仅提交 / 提交并推送 / 暂不处理）
+
 
 <!-- MEMORY_FIELDS
 {

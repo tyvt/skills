@@ -1,20 +1,22 @@
-# Task 3127 Handoff State
-The task 3127 handoff tracked the second cost-limited iteration for verifying and shipping the Huishan V1 vote-date fix.
 
-## Handoff Chain
-- P0 cost handoff at 1.00M was triggered.
-- Prior hop1 document was `D:\plan\惠山物管V1\HANDOFF-CHAIN-task3127-vote-date-hop1-20261204-1352.md` with schedule `schedule-5d05b31b-8e11-449a-849c-5fbbc1789e37` at 13:52:50 target=new; it was superseded by hop2 document `D:/plan/惠山物管V1/HANDOFF-CHAIN-task3127-vote-date-hop2-20261204-1408.md` (9 sections).
-- Current chain is `chain_id=task3127-vote-date`, `hop=2`, document `maxHops=10`; the document's maxHops rule takes precedence over the newer AGENTS.md no-max rule.
-- Hop2 schedule is `schedule-59839b8a-70ce-43aa-9a1f-a0543c25c6f9`, `target=new_once`, delivered at 2026-12-04 14:09:39 (+08).
+# Task 3127 交接状态
+task 3127 交接记录了第二次受成本限制的迭代，用于验证并交付惠山 V1 的投票日期修复。
 
-## Pending Work
-- Recheck `cardValue=1` in a new tab or with a cache-buster.
-- Capture a new screenshot and obtain fresh user confirmation because the source changed after the prior confirmation.
-- Commit/push parent plus submodule using submodule-commit, write back to Zentao 3127 with the screenshot, and clear artifacts.
+## 交接链
+- 在 1.00M 处触发了 P0 成本交接。
+- 此前的 hop1 文档为 `D:\plan\惠山物管V1\HANDOFF-CHAIN-task3127-vote-date-hop1-20261204-1352.md`，排程为 `schedule-5d05b31b-8e11-449a-849c-5fbbc1789e37`，于 13:52:50 target=new；它被 hop2 文档 `D:/plan/惠山物管V1/HANDOFF-CHAIN-task3127-vote-date-hop2-20261204-1408.md`（9 节）取代。
+- 当前链为 `chain_id=task3127-vote-date`、`hop=2`、文档 `maxHops=10`；文档的 maxHops 规则优先于较新的 AGENTS.md 无上限规则。
+- hop2 排程为 `schedule-59839b8a-70ce-43aa-9a1f-a0543c25c6f9`、`target=new_once`，投递于 2026-12-04 14:09:39 (+08)。
 
-## Git State
-- Before handoff, the submodule had exactly the one intended `detail.vue` change.
-- The parent had two pre-existing dirty files plus the submodule gitlink and four untracked junk files at repo root, all to be cleaned at the end while preserving pre-existing work.
+## 待办工作
+- 在新标签页或用 cache-buster 重新检查 `cardValue=1`。
+- 重新抓取截图并取得用户新确认，因为源在先前确认之后发生了改动。
+- 用 submodule-commit 提交/推送父仓加子模块，带截图回写禅道 3127，并清理过程产物。
+
+## Git 状态
+- 交接前，子模块恰好只有一处预期的 `detail.vue` 改动。
+- 父仓有两个既有的脏文件，加上子模块 gitlink 和仓库根目录下四个未跟踪的垃圾文件，均须在最后清理，同时保留既有工作。
+
 
 <!-- MEMORY_FIELDS
 {

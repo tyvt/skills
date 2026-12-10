@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, browser verification was blocked because eval localStorage.setItem(...) threw SecurityError: Access is denied for this document; token injection into flood-token-v1 was not completed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...setItem(...)` 报 `SecurityError: Access is denied for this document`；需改用 `agent-browser` 支持的方式（如 `open` 站点原点后再 eval、`addInitScript` 等价机制、或用 E2E/Playwright 注入 token）注入 `flood-token-v1`，进入月报 4 个页面并取证。
@@ -10,6 +10,7 @@ On 2026-12-08, browser verification was blocked because eval localStorage.setIte
 49 |
 50 | ## 已知坑与禁止重做
 51 | - 禁止再全仓 grep 找月报页面：真实代码在 `src/pages/monthly-report/`（连字符），不在 `苏住房G/zhi2-web-admin/src/views/publicQuery/monthlyReport/`。...
+
 
 <!-- MEMORY_FIELDS
 {

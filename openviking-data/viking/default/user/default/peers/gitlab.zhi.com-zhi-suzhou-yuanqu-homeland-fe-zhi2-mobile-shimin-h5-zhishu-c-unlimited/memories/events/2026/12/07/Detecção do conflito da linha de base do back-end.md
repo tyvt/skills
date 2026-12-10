@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-07, o instantâneo mostrou que o repositório back-end estava em develop/v2.6.2 (HEAD=4cec1fe, 13 ponteiros de submódulos sujos), enquanto a linha de base documentada era develop/v2.6.2-yuanqu-wg (HEAD=550b71c, autonomy=40e9e956, com as alterações da tarefa 1497).
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\家园区一网通办"; cwdSource="workingDirectory"]

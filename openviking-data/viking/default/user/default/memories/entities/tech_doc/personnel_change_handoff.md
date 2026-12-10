@@ -1,3 +1,5 @@
+# 记录 HANDOFF-CHAIN-zentao6891-personnel-change-ui-hop8（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T22:17:39+08:00

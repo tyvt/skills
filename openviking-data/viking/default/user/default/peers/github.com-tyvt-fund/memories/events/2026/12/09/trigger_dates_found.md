@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a JavaScript probe reported TOTAL=1926 addon multiplier trigger dates for index codes 399006 and 000688, and the assistant noted that the 2026 current-year range already contained trigger days, so switching to full range was unnecessary.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -12,6 +12,7 @@ On 2026-12-09, a JavaScript probe reported TOTAL=1926 addon multiplier trigger d
 
 (Omitted 34851 bytes. Full formatted result stored at: C:\Users\ADMINI~1\AppData\Local\Temp\dsh-spill-6CAIQG\session-586a5334ac25\fab799d625b2-ops_bash.txt. Use read with offset/limit, or grep this path to search within it.)
 **assistant [peer=github.com-tyvt-fund]**: 触发日很多。当前「当年」区间内也有触发日，无需切全量。我需要把目标日期映射到 canvas 像素坐标。先筛 399006 的 2026 触发日，并读 hover 映射逻辑。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 The user confirmed that the cleanup scope is the entire backtest-panel chain: keep all Python that generates or refreshes trade_inception_present.html, including data sync, signals, and backtest, and clean up only unrelated files.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"scope_target","selected":["整个回测面板链路"]},{"id":"cleanup_mode","selected":["逐个列出候选由我确认"]}]}
 **assistant [peer=github.com-tyvt-fund]**: Understood — keep the entire backtest-panel chain (all Python that generates/refreshes `trade_inception_present.html`, including data sync, signals, backtest), and clean up only what's unrelated. I'll build an import-dependency map first so the candidates I present are accurate, then confirm each one with you.
+
 
 <!-- MEMORY_FIELDS
 {

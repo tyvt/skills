@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-07 助手确认参考站为 Downloads 文件夹 React 源码，通过 vite build 构建并内联为单文件 HTML，补丁门户 #/market-monitor 路由指向该页；对齐前相似度 83.29%，对齐后 E2E 5/5 PASS（确定性 100%、真实字体 99.974%、file:// 100%、交互 100%、路由 100%），多视口 ≥99.996%；worktree 合回 develop/v2.6.2-portal 提交 b1cf316，单文件 HTML 暂不提交。
 # 2026-11-07 (Saturday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 参考http://localhost:3000/
@@ -38,6 +38,7 @@
 在独立 worktree `D:\repository\门户-wt-mmalign`（分支 `align/market-monitor-latest`）开发验证，通过后 fast-forward 合并回 `develop/v2.6.2-portal`（本地提交 `b1cf316`：4 个文件/352 行），worktree 已删除、临时分支已清理，子模块未改动。单文件 HTML 沿用上次「暂不提交」保持未跟踪。**提交/推送的问题卡片两次超时未获答复，因此未推送远程**，本地提交原样保留，你后续说一声即可推送。
 
 两点说明：单文件保留 Google Fonts 外链以与参考站字体一致，离线 `file://` 打开回退本地字体但布局/功能不受影响；最新版「返回首页」语义为重置全域（非跳转门户首页），本实现保持一致。
+
 
 <!-- MEMORY_FIELDS
 {

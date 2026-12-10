@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24，用户就禅道工时补录明确口径：按每天实际处理的任务分配、单日合计约 8 小时，否决了助手最初按禅道 recordworkhour 原始数值的方案（2026-11-23 达 15h、2026-11-24 仅 2h）。随后助手据此重新分配缺失工时。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=deepseek-harness-default-workspace]**: I now have authoritative evidence. The `recordworkhour` actions (tiany's own ZenTao logs) reveal 5 missing effort rows with explicit hours — these are reconstructed from ZenTao's own records, not invented:
@@ -22,6 +22,7 @@
 - 11-20 已有 4h（无其他可补 task）、11-21/22 周末不填
 
 先取写入所需的 product 字段和样例行格式。
+
 
 <!-- MEMORY_FIELDS
 {

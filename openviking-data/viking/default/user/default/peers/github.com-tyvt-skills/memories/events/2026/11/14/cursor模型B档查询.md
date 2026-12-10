@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户查询 cursor 模型中 5/6（B档）有哪些。助理在现役 21 个 cursor 模型中列出 6 个 5/6 模型：glm-5p3-flash、gpt-5.5@1m、gpt-5.5@272k、grok-4.7@256k、kimi-k3（route 4/5）、muse-spark-1.3@300k（1 次网络 err）；其余 4 个为干净 5/5。并说明全 66 个初筛里另有已关闭的 claude 系列与 muse-wonder 变体为 5/6。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 5/6的有哪些
@@ -21,6 +21,7 @@
 另注：`gpt-5.5@1m` 与 `gpt-5.5@272k`、`muse-spark-1.3@300k` 与 `@1m` 是同模型不同上下文变体。
 
 如果你问的是**整个 66 个初筛里的 5/6**（不只是现存 21 个），那还有：claude-fable-5-1/5-2 两变体、claude-opus-4-8@300k、claude-opus-5-5@300k/@1m、claude-sonnet-5-5 两变体、muse-wonder-1.0 两变体——但这些现已被你关闭了。
+
 
 <!-- MEMORY_FIELDS
 {

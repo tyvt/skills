@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，用户在八审中指出 §3.4 的 currentPath 初始化取 repoRoot or exec.cwd 会导致相对 cd 解析错误，建议改为 exec.cwd ?? repoRoot ?? undefined 并处理 cd 无参数与 Set-Location -Path。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...py" .sessions` 应被 (d) 拦。
@@ -23,6 +23,7 @@ currentPath = repoRoot or exec.cwd          # 初始工作目录
 更典型的 `cd sub` 从 `repo/sub` 出发，正确是 `repo/sub/sub`，按 repoRoot 是 `repo/sub`，可能误判。
 
 **建议**：`currentPath = exec.cwd ?? repoRoot ?? undefined`；两者都无时，cd 相对路径不可靠，保守置 `inSessions=true` 或禁用 cd 跟踪并拦读取类，不要 undefined。...
+
 
 <!-- MEMORY_FIELDS
 {

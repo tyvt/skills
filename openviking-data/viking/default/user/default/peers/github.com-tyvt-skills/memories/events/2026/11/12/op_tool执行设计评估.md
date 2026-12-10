@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-12 提出 P3 评估：若要让 op:"tool" 真执行，须复用 op:"full" 同一条审查执行链而非绕开。助手撰写 langgraph-orchestrator/docs/op-tool-execute-design.md，核心结论为 op:"tool" 必须复用 generate_command → security_guard_fast → (escalate) security_guard → _run_pwsh 链；推荐方案 A（api.run_tool 构造单步 plan 复用 node_security_guard+node_execute）；列六条红线；建议先用 P0 观察再决定是否实施。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...P3 评估：如果要让 op:"tool" 真执行，需要单独设计“安全审查 + 子进程执行”的路径。security_guard 已经在 op:"full" 里了，op:"tool" 若要执行，必须复用同一套审查，不能绕开。...
@@ -23,6 +23,7 @@
 - **核心结论**：`op:"tool"` 若要真执行，必须**复用 `op:"full"` 同一条 `generate_command → security_guard_fast → (escalate) security_guard → _run_pwsh` 链**，绝不开绕过审查的旁路。
 - **推荐方案 A**：`api.run_tool` 对 guarded_tool 构造单步 plan、复用 `node_security_guard`+`node_execute`，等于"op:full 只跑一步"，审查链零重复。
 - **六条红线**：不可绕过 security_guard、mock 开关一致、guarded_tools 一致、deny_regex/白名单一致、超时用 `pwsh_timeout`、执行必须写 `....
+
 
 <!-- MEMORY_FIELDS
 {

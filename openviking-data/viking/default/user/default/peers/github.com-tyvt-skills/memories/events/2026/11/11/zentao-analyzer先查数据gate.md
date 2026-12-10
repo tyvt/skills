@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，zentao-analyzer 第5条改为阻塞项，references/dbx.md 给出 ALL_TAB_COLUMNS 和一行样本固定SQL，要求先查真实数据再读代码。源于用户建议5。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...建议 grep 后 read offset/limit」提示。可避免 step 10 的 6k 整读。
@@ -8,6 +8,7 @@
 ...
 **assistant [peer=github.com-tyvt-skills]**: ...grep 先缩到已读模块，超 20 条只留文件列表 |
 | 先查一条再读代码 | `zentao-analyzer` 第 5 条改为阻塞项；`references/dbx.md` 给了 `ALL_TAB_COLUMNS` 和一行样本的固定 SQL |...
+
 
 <!-- MEMORY_FIELDS
 {

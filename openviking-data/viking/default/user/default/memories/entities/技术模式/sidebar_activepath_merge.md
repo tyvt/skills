@@ -1,3 +1,5 @@
+# sidebar activepath merge（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T17:52:23+08:00
@@ -20,6 +22,16 @@ verdict_note: 苏住房G RecursiveMenu.vue-66 import getSidebarActivePath、-105
 - 验证：会话 a19337fd（基线 315702f）审查指出 getSidebarActivePath 导出后全库无消费方；仓库 HEAD ee0d915a7 最终解法：src/utils/sidebarActivePath.js 导出，RecursiveMenu.vue:66 import、:105 activePath 消费，matchMenuPath(:364-390) 双分支，canonicalizeHomePath(isHomeMenuRoute) 首页特判短路。
 - 涉及文件：zhi2-web-admin/src/utils/sidebarActivePath.js、zhi2-web-admin/src/layout/components/Sidebar/RecursiveMenu.vue、zhi2-web-admin/src/utils/homeRoute.js、zhi2-web-admin/src/utils/ruoyi.js
 - 所属项目：苏住房G；来源会话：a19337fd-e97d-478d-a10f-deee6d572a15；代码基线：315702f
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "sidebar_activepath_merge",
+  "source_extraction_id": "3a85eaede4c4445db42f39130147b4c2",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,4 @@
+# 摘要
 # RegisterPageHeader
 RegisterPageHeader is the shared component that renders registration top banners in zhi2-web-admin.
 ## Usage
@@ -8,6 +9,9 @@ RegisterPageHeader is the shared component that renders registration top banners
 - The current register-page-banner.png replaced portal_city_banner.png, is 3840×322, shows a Suzhou city skyline plus platform title, and has the same SHA256 as the source.
 - Post-deploy cropping must be checked at 1366-pixel and ultrawide screens; the dev server was not started.
 
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

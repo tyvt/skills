@@ -1,0 +1,45 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-350d0084-b248-482e-967d-54c89c479836/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T08:46:14.762806+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/正文中文化批次写回完成.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10，OpenViking 全量记忆中文化链 hop23 完成正文 batch18（idx 345–364，共 20 条）中文化写回：noCJK=[]、lostTokens={}，APPLY=True（ok=20/fail=0/skip=0），trans_status 增至 365 行（UNIQUE=365）；API 用 GET+querystring 抽查 idx 345/350/358/360/364 均 CJK=True。初版误删 `ov search` token 触发 assert lostTokens，修正逐字保留后重跑通过。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...<content>\n1: ## 交接原因与阈值证据\n2: - `[cost-meter]` 本会话等效成本 >150k（含 cache 重读），hop23 完成 batch18 写回并验证后按步骤边界交接。\n3: - hop23 接续 hop22 未完成项：正文 idx 345–364（batch18）20 条中文化写回成功（noCJK=[] lostTokens={} → APPLY=True ok=20/fail=0/skip=0），trans_status 345→365 行。\n4:\n5: ## 原始目标\n6: 用户原话：「全量文件（含所有 peer 副本、标题、abstract）重新扫一遍再写回，注意实际生效的空间和 skills 目录里面的记忆备份问题，两边要同步」。\n7: 确认选项：翻译范围=全部（含 events/peer preferences）；不改文件名/URI slug；快照同步后提交并推送。\n8:\n9: ## 已完成\n10: - hop1-18（不重做）：磁盘全量扫描/备份/写回形态验证/恢复演练；5683 篇 Summary 标题中文化；2536/2536 sidecar 中文化；vectors_only reindex 不覆盖中文验证；hook5 分类精化 4 清单；端到端流水线+试点；正文 idx 0–264 逐批写回（batch1-13）。\n11: - hop19-22（不重做）：正文 idx 265–344（batch14-17）逐批写回+验证，trans_status 达 345 行。\n12: - **hop23 新增**：正文 idx 345–364（batch18）20 条中文化写回。脚本 `%TEMP%\\ov_write_b18.py`（复用 b17 直接逐字保留法；对日志行/mojibake 行/含 `ov search` 等 token 用 nat().replace 保真，保留反引号 token 逐字）。流程：`python ov_export_nat.py 345 20` → `python ov_write_b18.py`（assert noCJK=[] lostTokens={}）→ `python ov_assemble_batch.py <abs>\\translations_batch18.json assembled_batch18.json` → `python ov_apply_trans.py <abs>\\assembled_batch18.json --apply`，`APPLY=True {'ok':20,'fail':0,'skip':0}`。trans_status 现 365 行（全 ok）。\n13: - hop23 验证：STATUS_LINES=365/UNIQUE=365；API read（GET+querystring）抽查 idx 345/350/358/360/364，CJK=True（len 623/774/919/775/746）。残余英文扫描仅 1 行代码标签 `===== _ov_search_dup / make_memory =====`（应原样保留）。\n14: - 修复记录：初版 358 条把 `` `ov search` `` token 误删触发 assert lostTokens，已在 ov_write_b18.py 修正保留该 token 后重跑通过。\n15:\n16: ## 未完成\n17: 1. **剩余正文中文化**：clean_english_todo.json 532 篇，已完成前 365（idx 0–364）；剩余 idx 365–531（167 篇）按流水线 ≤20/批继续（下一批 `python ov_export_nat...."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/剩余正文中文化待办.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10，hop24 交接文档排定剩余正文中文化：clean_english_todo.json 共 532 篇，已完成 idx 0–364（365 篇），剩余 idx 365–531（167 篇）按 ≤20/批继续；下一批先执行 `python ov_export_nat.py 365 20` 生成 batch19，沿用逐字保留 token 的翻译法并 assert noCJK/lostTokens 为空。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...py 365 20` → batch19）。\n18: 2. **剩余标题中文化**：titles_todo.json 1121 条；产品名/标识符/代码/路径/命令/分支名/版本号原样保留，只译自然语言。≤20/批，复用 assemble + apply（标题批量脚本 `ov_bulk_title.py` 可参考）。\n19: 3. **reindex**：全部写回后对 affected URI 跑 `/api/v1/content/reindex`（mode=vectors_only, wait=true）分批。...\n...\n**user [peer=github.com-tyvt-skills]**: ...json idx 365 起，用流水线（`python ov_export_nat.py 365 20` → 主模型直译(仿 ov_write_b18.py 逐字保留 token, assert noCJK/lostTokens 为空) → `python ov_assemble_batch.py <abs> assembled_batch19.json` → `python ov_apply_trans.py <abs> --apply`）批量翻译写回正文；再做 titles_todo 标题（产品名/标识符原样）→ reindex → 复扫验收（live store 为准）→ snapshot-data/memory 同步 → git 提交推送（GIT_EDITOR=true）→ 清理 TEMP。\n49: 3. 中文 sidecar 2536/2536 + Summary 标题 5683 已完成，不要重做；只处理剩余标题/正文 + 收尾。\n\n(End of file - total 49 lines)\n</content>"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/剩余标题中文化待办.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10，hop24 交接文档排定剩余标题中文化：titles_todo.json 共 1121 条待译，按 ≤20/批复用 assemble + apply 流水线（可参考 `ov_bulk_title.py`）；产品名/标识符/代码/路径/命令/分支名/版本号原样保留，只译自然语言。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...≤20/批，复用 assemble + apply（标题批量脚本 `ov_bulk_title.py` 可参考）。\n19: 3. **reindex**：全部写回后对 affected URI 跑 `/api/v1/content/reindex`（mode=vectors_only, wait=true）分批。\n20: 4. **复扫验收**：重跑 `%TEMP%\\ov_disk_scan.py`，确认 CANDIDATES/SIDECAR_FOREIGN 降到 0 或仅剩白名单；分层抽样 API read。...\n...\n**user [peer=github.com-tyvt-skills]**: ...py <abs> assembled_batch19.json` → `python ov_apply_trans.py <abs> --apply`）批量翻译写回正文；再做 titles_todo 标题（产品名/标识符原样）→ reindex → 复扫验收（live store 为准）→ snapshot-data/memory 同步 → git 提交推送（GIT_EDITOR=true）→ 清理 TEMP。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/快照同步与提交推送待办.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10，hop24 交接文档排定写回完成后的收尾承诺：own space 用 `scripts/snapshot-openviking-memory.mjs`、peers 用 `scripts/snapshot-openviking-data.mjs`（输出 skills/openviking-data/，覆盖 user/default 整树含 peers）做双侧快照同步；随后 git 提交并推送（GIT_EDITOR=true），最后清理 TEMP 下 ov_* 脚本/logs/ov_disk_scan/（删前校验路径前缀）。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...mjs`；peers 用 `scripts/snapshot-openviking-data.mjs`（输出 skills/openviking-data/，覆盖 user/default 整树含 peers）。\n22: 6. **提交推送**：git 提交并推送（GIT_EDITOR=true）。\n23: 7. **清理 TEMP**：`ov_*` 脚本/logs/`ov_disk_scan/`，删前校验路径前缀。\n24:\n25: ## 关键决策与约束\n26: `chain_id=OpenViking全量记忆中文化并同步快照`；`hop=23`（本文件，下一跳 hop24）；`原始目标`=见第 2 节逐字；`完成判定`=磁盘复扫 CANDIDATES=0 且 SIDECAR_FOREIGN=0（产品名/标识符/mojibake 白名单除外）+ 双侧快照同步 + git 提交推送。\n27: - 按 AGENTS.md P0：链式 prompt **不设 maxHops**，链路终止只看第「未完成」节是否清空，与跳数无关；任何一跳不得因到达跳数上限 / 标「最后一跳」主动终止。...\n...\n**user [peer=github.com-tyvt-skills]**: ...py <abs> assembled_batch19.json` → `python ov_apply_trans.py <abs> --apply`）批量翻译写回正文；再做 titles_todo 标题（产品名/标识符原样）→ reindex → 复扫验收（live store 为准）→ snapshot-data/memory 同步 → git 提交推送（GIT_EDITOR=true）→ 清理 TEMP。..."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/script/ov_apply_trans.md",
+                "memory_type": "entities",
+                "before": "# ov_apply_trans.py\nApplies batch translations from a JSON file of {uri: full_content}, using API or disk writes and resumable status logging.\n\n## Inputs And Modes\n- Accepts a translations file by argument, defaulting to `translations_pilot.json` in `TEMP/ov_disk_scan`.\n- Uses `--apply` to perform writes; without it, items are counted as `skip`.\n- The API base URL is `http://127.0.0.1:1933`.\n- `STATUS` is `TEMP/ov_disk_scan/trans_status.jsonl`.\n\n## Write Paths\n- API writes send the body without MEMORY_FIELDS using `mode=replace` and `wait=False`.\n- Disk mode applies to paths containing `sessions/` or non-ASCII URIs and writes directly to the live store.\n- `ROOT` points to `USERPROFILE/.openviking/data/viking/default/user/default`.\n- Before the first disk write, creates a backup under `TEMP/ov_disk_scan/trans_backup/`.\n\n## Resume And Reporting\n- Reads already processed URIs from `trans_status.jsonl` to avoid repeat writes.\n- Logs `uri`, success, and mode in the status file.\n- Counts `ok`, `fail`, and `skip` and prints a final summary.",
+                "after": "# ov_apply_trans.py\nApplies batch translations from a JSON file of {uri: full_content}, using API or disk writes and resumable status logging.\n\n## Inputs And Modes\n- Accepts a translations file by argument, defaulting to `translations_pilot.json` in `TEMP/ov_disk_scan`.\n- Uses `--apply` to perform writes; without it, items are counted as `skip`.\n- The API base URL is `http://127.0.0.1:1933`.\n- `STATUS` is `TEMP/ov_disk_scan/trans_status.jsonl`.\n\n## Write Paths\n- API writes send the body without MEMORY_FIELDS using `mode=replace` and `wait=False` with a 60-second request timeout; the body is rstripped and ends with a newline, and success requires response status `ok` with no error.\n- Disk mode applies to paths containing `sessions/` or non-ASCII URIs and writes directly to the live store.\n- `ROOT` points to `USERPROFILE/.openviking/data/viking/default/user/default`.\n- Before the first disk write, creates a backup under `TEMP/ov_disk_scan/trans_backup/`.\n\n## Resume And Reporting\n- Reads already processed URIs from `trans_status.jsonl` to avoid repeat writes.\n- Logs `uri`, success, and mode in the status file; error text is truncated to 200 characters.\n- Counts `ok`, `fail`, and `skip` and prints a final summary."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

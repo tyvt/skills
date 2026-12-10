@@ -1,4 +1,4 @@
-# toolcall-bench
+# toolcall-bench（实体记录）
 工具调用（Function Calling）多模型评测流水线，通过 UnifiedToolHub 统一格式层接入 magpie 网关，对多个模型做多阶段评测。
 
 ## 项目结构
@@ -22,6 +22,17 @@
 - BFCL 数据来自 HuggingFace gorilla-llm/Berkeley-Function-Calling-Leaderboard（经 hf-mirror 拉取）
 - 中文基准数据来自 GitHub raw 的 zh-function-calling-bench data/bench.jsonl（300 样本）
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "deepseek-harness-default-workspace",
+  "category": "程序",
+  "name": "toolcall_bench",
+  "source_extraction_id": "e7b74ac4168e40e29d142120b3eace0a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

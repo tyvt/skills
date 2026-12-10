@@ -1,15 +1,17 @@
-# Yuanqu G-Side Gateway
-The Yuanqu benefit G-side dev gateway domain used for G-side API access.
 
-## Access
-- Domain: unlimited.g.h5.admin.web.v2.benefit.yuanqu.suzhou.dev.zhi.com.
-- On 2026-12-08 it was reachable but returned HTTP 401, requiring login.
-- A variant without "benefit", unlimited.g.h5.admin.web.v2.yuanqu.suzhou.dev.zhi.com, returned HTTP 404.
+# 圆曲 G 侧网关
+用于 G 侧 API 访问的圆曲福利 G 侧开发网关域名。
 
-## Login Endpoints Checked
-- /api/v2.0/system/auth/login returned HTTP 401 "token cannot be empty".
-- /api/v2.0/system/login returned HTTP 401 "token cannot be empty".
-- /api/v2.0/login and /api/login returned HTTP 404.
+## 访问
+- 域名：unlimited.g.h5.admin.web.v2.benefit.yuanqu.suzhou.dev.zhi.com.
+- 2026-12-08 可访问，但返回 HTTP 401，需要登录。
+- 不带 "benefit" 的变体 unlimited.g.h5.admin.web.v2.yuanqu.suzhou.dev.zhi.com 返回 HTTP 404。
+
+## 已检查的登录端点
+- /api/v2.0/system/auth/login 返回 HTTP 401 "token cannot be empty"。
+- /api/v2.0/system/login 返回 HTTP 401 "token cannot be empty"。
+- /api/v2.0/login 和 /api/login 返回 HTTP 404。
+
 
 <!-- MEMORY_FIELDS
 {

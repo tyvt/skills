@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-28 from 12:34-13:00, total memories were 6720, eligible pool 1742, sampled 45 never-checked items, remaining unchecked 1697, verdicts VALID 41 and INVALID 4 for invalid #6, #10, #33, #44, all because descriptions did not match current source code or appeared only in archives. Apply succeeded for 43 writebacks with readback verification (40 valid and 3 invalid, all verify ok) and 2 were skipped due URI space normalization (#33 invalid, #42 valid, body unchanged), treated as skips rather than failures or concurrent changes. Handoff doc HANDOFF-CHAIN-memory-audit-20261128-hop1-20261128-2059.md was written and the chain terminated because the unfinished-items section was empty and no next hop was scheduled.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ On 2026-11-28 from 12:34-13:00, total memories were 6720, eligible pool 1742, sa
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

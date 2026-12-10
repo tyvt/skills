@@ -1,14 +1,16 @@
-# Orchestrator Gate Plan-Before-Write Rule
-A global orchestrator gate blocks the first file-writing change in a session until a written plan has been produced with `todo_write`.
 
-## Rule
-- On 2026-12-08, an attempt to write `D:\repository\苏住房防汛C端\.tmp-browser-repro.sh` was blocked with `[orchestrator-gate] 编码/样式改动必须先出计划，再落盘` ("coding/style changes must produce a plan before landing").
-- The gate requires calling `todo_write` with a `todos` list (items with `content` and `status` such as `in_progress`/`pending`) before retrying the edit; multi-step changes should mark steps in_progress/pending.
-- Scope is project-wide and cwd-independent: any project and any cwd requires a plan before the first landing change in the session.
+# Orchestrator Gate 先出计划再落盘规则
+全局编排器门禁（orchestrator gate）会阻止会话中的第一次文件写入改动，直到先通过 todo_write 产出书面计划。
 
-## Practice
-- The session responded by creating a 6-item todo list (6 pending, 1 in progress) before any file change.
-- Temporary artifacts should not be written inside the project tree; the blocked write targeted a `.tmp-browser-repro.sh` file in the repository root.
+## 规则
+- 2026-12-08，一次尝试写入 D:\repository\苏住房防汛C端\.tmp-browser-repro.sh 的操作被拦截，提示 [orchestrator-gate] 编码/样式改动必须先出计划，再落盘（"coding/style changes must produce a plan before landing"）。
+- 该门禁要求在重试编辑前先调用 todo_write，传入一个 todos 列表（每项的 content 与 status 取值如 in_progress/pending）；多步骤改动应把各步骤标为 in_progress/pending。
+- 作用范围是全项目且与 cwd 无关：任何项目、任何 cwd 都需要在会话中第一次落盘改动前先出计划。
+
+## 实践
+- 该会话的应对是在任何文件改动前先创建一个 6 项待办清单（6 项 pending、1 项 in_progress）。
+- 临时产物不应写进项目树内；被拦截的写入目标就是仓库根目录下的 .tmp-browser-repro.sh 文件。
+
 
 <!-- MEMORY_FIELDS
 {

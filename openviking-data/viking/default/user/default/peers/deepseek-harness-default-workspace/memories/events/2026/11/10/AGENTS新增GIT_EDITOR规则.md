@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户建议、助手在 D:\repository\skills\dsh\AGENTS.md 收尾条7新增规则：自动化环境跑 rebase --continue/commit 前必须设 GIT_EDITOR=true，并附 merge-base --is-ancestor 禁止脑内推演。已随本地提交 e2414c3b 落地。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...glob 对这个路径失效，agent 连试 2 次才换 pwsh。
@@ -19,6 +19,7 @@ AGENTS.md 收尾条加：rebase --continue / commit 前先设 GIT_EDITOR=true（
 | version.json 归属 | ✅ | AGENTS.md 收尾条 8：build 产物禁止提交，脏了 `git checkout --` 还原 |
 
 提交：按你的选择仅本地提交 `e2414c3b`（只含 AGENTS.md、DBX.md 两个文件，未推送）。`selftest.mjs` 与 `tool-call-hygiene/SKILL.md` 的遗留改动仍留在工作区。...
+
 
 <!-- MEMORY_FIELDS
 {

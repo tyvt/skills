@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户驳回静态服务加HTTP访问的验证方式，确认基金买卖建议卡片的基准数据改为由 Python 直接内联写入 HTML（约7.4KB的JS对象），取消 SQLite 数据源及 sql-wasm.js/.wasm 依赖；前端继续读取内联数据并结合腾讯实时价重算，展示行为不变，仅数据载体从 SQLite 换成 HTML 内联对象。
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...处于步骤边界（刚核实完数据源与定时任务事实），可交接。
@@ -11,6 +11,7 @@
 11 |   2. 计算归属：`保留前端重算`——Python 把基准数据内联进 HTML，前端 JS 读内联数据 + 实时价重算，展示行为与现状一致，仅数据载体从 SQLite 换成 HTML 内联对象。
 12 |   3. 定时任务：用户指出「现在有一个每日的定时任务是拉取数据，重新生成HTML的」——即 `schedule-5d62b849-f834-4898-bd0c-36a2a585a6bc`（`每日拉交易数据并重生成HTML`，active，每日 00:00 跑 `python daily_sync_and_regen.py`），**保留不动**。此前删除的盘中建议刷新任务 `schedule-bd88c4df-7b28-4d55-9ead-748f0a10bcf4` **不重建**。
 13 | - 完成判定：7 张建议卡双击 HTML 即读内联基准 + 实时价前端重算；...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10 助手按工单 B 将看门狗写入现有 dsh-cost-meter 插件（无新插件）：每个 assistant message 结束时，若 outputTokens>1500 且无 tool-call，注入 [reasoning-watchdog] 提醒停止自我辩论；turn/end 且 reason 为 completed 时，若本 turn 出现过 git commit 但未调 token-optimizer，注入 [closing-check]。原 3000 token 熔断保留。插件改动需重启 Web 后新会话生效。随 skills main 提交 d747b47c（仅提交未推送）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: # 结论先行
@@ -175,6 +175,7 @@ node zentao-resolve.mjs <bugId> <commentHTML>
 
 - skills `main`：`d747b47c`（DBX、token-optimizer、cost-meter）
 - 子模块：**detached HEAD** `564c448dd`（pre-commit + flood-page-guard）。这次提交时钩子已跑过（lint-staged 没有匹配文件，提交本身成功）。这个提交不在任何分支上，切走之前先建分支或 cherry-pick，否则容易丢。
+
 
 <!-- MEMORY_FIELDS
 {

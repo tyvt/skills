@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，核查后端仓库 zhishu/portal 的 dev/main 及远端分支，确认 APP 登录文档（禅道 1431）要求的 4 个接口 /v3.0/portal/appLogin/{captcha,sms,login,apps} 均未实现（无任何控制器），仅 /v3.0/portal/sso/jump 已实现（入参 {token, appId, targetUrl?}，返回 redirectUrl）；现有登录仅 /v3.0/portal/login/login 账号密码。后端未就绪，无法做完整 e2e 联调。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=D--repository---H5]**: 看下本地的后端仓库，拉下最新代码，如果后端代码就绪了，本地e2e联调一下
@@ -49,6 +49,7 @@ So the SSO jump side is ready. What's missing is `/v3.0/portal/appLogin/{captcha
 后端**只完成了 SSO 跳转这一半**，APP 三重登录（图形码/短信/三重校验/子系统列表）的 4 个接口在 `dev`/`main` 均不存在——`禅道 1431` 的后端代码还没合入或还没写。因此**现在无法做完整 e2e 联调**（登录第一步 captcha 就会 404）。
 
 请确认下一步怎么走：
+
 
 <!-- MEMORY_FIELDS
 {

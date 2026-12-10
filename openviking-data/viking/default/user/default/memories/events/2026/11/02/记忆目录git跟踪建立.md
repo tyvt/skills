@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户询问记忆存储位置并希望建立 git 跟踪。助手核查 ~/.openviking 存储布局后，从零初始化 git 仓库（此前不在任何 git 仓库中），添加 .gitignore（排除 vectordb、_system、sessions、_system/tasks）与 .gitattributes（强制 eol=lf 防止 Windows CRLF 污染记忆文件换行符），于 2026-11-02 完成基线提交 4f822ff（95KB），跟踪 42 个 .md 记忆文件（约 54KB）、4 个配置文件与 23 个目录索引。助手同时提议将仓库推到远程做异地备份，但因记忆含公司项目名需评估是否适合远程托管，待用户确认。
 # 2026-11-02 (Monday) ChatLog:
 **user**: 记忆存在哪里，我需要先建立git跟踪
@@ -70,6 +70,7 @@ git add -A && git commit -m "memory: 新增 xxx 记忆"
 注意：OpenViking 会根据内容重新生成 `.overview.md`，所以几乎每次记忆变动都会伴随几行索引文件的改动，这是正常现象。
 
 是否需要我把这个仓库推到远程做异地备份？跨机器或重装前建议做，但要先确认**记忆里有公司项目名等信息，是否适合放到远程托管**。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 agent-guard 新增 repairPwshAtBrace 规则：检测 pwsh 命令中未加引号的 @{...}（如 git rev-parse @{u}）自动补单引号，修复 PowerShell 将 @{u} 当哈希字面量的 ParserError。对应审计 P1 三·工具参数错误自愈。selftest 新增 3 用例，agent-guard 总计 51/51 通过。改动随提交 db769807 落地（仅提交未推送）。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 下面按「日志证据 → DSH 可落地的改进」组织。证据都取自你这份 `session.v4.json` 的 seq 与 token 计数。
@@ -134,6 +134,7 @@ Let me add the pwsh `@{` repair rule to `rules.js`.
 | **P0 二·读前守卫/压缩保留** | `agent-cost-hygiene`「读前守卫」节：>150 行先 grep、被 edit 文件优先保留、二次读只读变更段 | 规则 |
 | P1 三·工具错误自愈 | `agent-guard` 新增 `repairPwshAtBrace`：pwsh 命令未加引号的 `@{...}` 自动补单引号（bug6401 类） | selftest +3 用例，51/51 |
 | P1 四·增量注入 / tools 懒注册 | **平台不可行/宿主层**：已标注 + 规避规则（少加载 skill/少触发 MCP） | — |...
+
 
 <!-- MEMORY_FIELDS
 {

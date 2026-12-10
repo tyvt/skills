@@ -1,4 +1,4 @@
-# Remove US Scaling Handoff
+# Remove US Scaling 交接
 This entity records the 2026-12-09 fund repository handoff (hop 1) to remove US daily up/down scaling and align NDX/SPX backtest totals with the generated HTML.
 
 ## Chain And Goal
@@ -26,7 +26,6 @@ This entity records the 2026-12-09 fund repository handoff (hop 1) to remove US 
 - Commit only `buy_amount_config.py` and regenerated artifacts; exclude existing dirty files `README.md`, `tests/test_sell_a_plan.py`, `backtest_html.py` changes, and untracked scripts/directories.
 - `backtest_html.py` has an unrelated uncommitted change deleting the fwdGap6m statistics row; do not include it and do not roll it back.
 - Before pushing, confirm submodule/branch state; file anchors are `buy_amount_config.py:47-49`, `backtest_buy_signals.py:689/716`, `backtest_trade_signals.py:709/725`, and `output/backtest/trade_inception_present.html/.md/_advice.json`.
-
 
 <!-- MEMORY_FIELDS
 {

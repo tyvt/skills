@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-16 用 zsbase / ZS001Aa! 在惠山 dev 管理端 `/security/auth/login` 经 Playwright 实测登录成功（code:200），并修正 2026-11-13 的旧结论：此前记录的“1300异常”属门户系统，不适用于物管管理端。
 # 2026-11-16 (Monday) ChatLog:
 **user**: ...dataId=&tenant=wuxi-huishan-product 拉配置；gateway 路由在 zhi2-gateway.yml。

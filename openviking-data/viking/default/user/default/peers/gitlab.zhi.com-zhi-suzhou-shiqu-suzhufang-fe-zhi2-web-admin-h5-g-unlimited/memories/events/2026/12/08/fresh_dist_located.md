@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the bug7346 build output was found at D:/repository/苏住房G/worktrees/dist rather than the worktree's own dist; its index.html was modified at 2026-12-08 11:04:52 +0800, contained the new reading-count label (阅读人次), and no longer contained the old label.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Build succeeded but where did output land? Let me check the build script's outDir and locate the fresh dist.
@@ -25,6 +25,7 @@ worktrees/dist/assets/detail-zp2JYoey.js
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Fresh dist at `worktrees/dist` has our change (「阅读人次」present, old label gone), but no nginx route serves it — 8167 serves the old `main/dist`. I'll create an isolated temp nginx route on a free port pointing to `worktrees/dist` with the same gateway proxy. Let me check nginx.conf includes and pick a free port.
+
 
 <!-- MEMORY_FIELDS
 {

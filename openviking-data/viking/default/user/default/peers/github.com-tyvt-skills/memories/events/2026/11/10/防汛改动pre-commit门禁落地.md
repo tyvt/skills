@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10 助手按工单 A 在子模块 zhi2-web-admin 的 .husky/pre-commit 中加入门禁：在 lint-staged 之前检查，若暂存 src/views/flood/ 或 src/api/flood/ 但未暂存 docs/flood/common-errors.md 则提交失败并打印提示。纯文本用例已验证（漏台账拦截、带台账放行、非防汛放行）。提交为子模块 detached HEAD 564c448dd（含 pre-commit + flood-page-guard），不在任何分支，切走前需建分支或 cherry-pick 以免丢失；仅提交未推送。此门禁消灭本会话最贵返工（代码先提交推送后才发现漏台账，多一轮 commit/push/父仓同步）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: # 结论先行
@@ -175,6 +175,7 @@ node zentao-resolve.mjs <bugId> <commentHTML>
 
 - skills `main`：`d747b47c`（DBX、token-optimizer、cost-meter）
 - 子模块：**detached HEAD** `564c448dd`（pre-commit + flood-page-guard）。这次提交时钩子已跑过（lint-staged 没有匹配文件，提交本身成功）。这个提交不在任何分支上，切走之前先建分支或 cherry-pick，否则容易丢。
+
 
 <!-- MEMORY_FIELDS
 {

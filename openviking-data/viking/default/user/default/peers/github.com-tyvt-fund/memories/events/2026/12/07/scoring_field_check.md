@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, code scans found `ma_slope_pct` in `signal_scoring.py:97` `_trend_component` and included in `compute_signal_strength` at :129, while `signal_enrich.py:26` imports `compute_signal_strength` and `detect_near_buy`; the assistant flagged that `ma_slope_pct` may affect scoring and needed an `is_buy` impact check before display cleanup.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -75,6 +75,7 @@ D:\repository\fund\signal_enrich.py:26 | from signal_scoring import compute_sign
 D:\repository\fund\signal_scoring.py:95 | def _trend_component(snapshot: dict) -> float:
 D:\repository\fund\signal_scoring.py:129 |         + _trend_component(snapshot)
 [Notice: 3 items displayed; complete=true; TruncatedBy: none; nextOffset=3; omitted=0; total=3; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

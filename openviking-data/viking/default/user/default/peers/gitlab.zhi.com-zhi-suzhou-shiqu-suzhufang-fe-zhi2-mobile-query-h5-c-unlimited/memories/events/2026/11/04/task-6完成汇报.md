@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04 Agent 将 task-6 标记 complete，向 Lead 发送改动文件清单、typecheck 结果、横幅消失与 toast 出现截图；代码未提交交 Lead 处置。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 你是 Team 的「错误提示改 toast」专职成员。先 team_task_list 拿 task-6（subject 含“全局移除内联错误横幅”），team_task_get 读完整描述，claim（expected_revision 取最新）后按描述执行，完成 typecheck 后 complete。

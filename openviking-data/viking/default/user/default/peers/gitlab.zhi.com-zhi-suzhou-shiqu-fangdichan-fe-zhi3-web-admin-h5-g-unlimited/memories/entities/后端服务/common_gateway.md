@@ -1,4 +1,4 @@
-# Common Gateway
+# Common 网关
 统一入口网关，基于 Spring Cloud Gateway（WebFlux 响应式）实现，独立部署且不依赖内部模块，仅依赖 Nacos 和 Redis。
 
 ## 技术栈
@@ -19,6 +19,17 @@
 - 自定义 GatewayFilterFactory 在路由配置中按类名去后缀引用，例如 CacheRequest、CaptchaValidate、BlackList。
 - 示例路由 id 为 business-route，uri 为 lb://data-property，predicate 为 Path=/building/**，filters 包含 CacheRequest 与 CaptchaValidate。
 - README 源文件路径为 D:\repository\苏州市房地产检测V3后端仓库\common-gateway\README.md。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
+  "category": "后端服务",
+  "name": "common_gateway",
+  "source_extraction_id": "14f926d229004d5aad44830685efbb3a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

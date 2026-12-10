@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-07，启用创业板双PE清仓卖出规则开关后回测显示：创业板指策略收益由 +28.4% 升至 +87.7%（年化 2.2%→5.6%，夏普 0.18→0.52，最大回撤 −48.2%→−20.1%），卖出次数由 0 增至 2 次（卖出日期 2020-07-09、2026-05-11）；科创50 由 +56.5% 升至 +65.7%，卖出仍为 2 次但日期由 2025-11-21 提前至 2025-09-24；总投入不变，无收益回退。
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...47c47
@@ -105,6 +105,7 @@
 [exit code: 0]
 
 (Omitted 22207 bytes. Full formatted result stored at: C:\Users\ADMINI~1\AppData\Local\Temp\dsh-spill-wIkcJq\session-f6d3675215a5\c4a0b4580d15-ops_bash.txt. Use read with offset/limit, or grep this path to search within it.)
+
 
 <!-- MEMORY_FIELDS
 {

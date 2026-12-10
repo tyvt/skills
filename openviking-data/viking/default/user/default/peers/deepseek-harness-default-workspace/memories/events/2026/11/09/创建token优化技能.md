@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 基于用户2026-11-09的代码级优化需求，助手创建 token-optimizer 技能（SKILL.md+analyze.mjs），读取 dsh-context 同源投影缓存输出优化清单，并注册符号链接使运行时可发现，已提交 git（e60f028d）。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 我需要除了操作习惯之外的一些可以落地到代码的优化，给我一些建议。看看能不能做什么skill或者插件
@@ -10,6 +10,7 @@
 **assistant [peer=deepseek-harness-default-workspace]**: Skill `token-optimizer` 已被运行时识别（出现在可用技能目录中）。第一项完成。现在做第二项：改 `cordis.patch.yml` 配置。
 
 先精确定位要改的三处：`spill-policy.maxInlineTokens`（316-321）、`compaction retainTokens`（多处 20000）、`repeat-tool-reminder`（是否存在）。
+
 
 <!-- MEMORY_FIELDS
 {

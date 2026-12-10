@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant investigated real-time data timestamps in the fund backtest HTML and initially concluded that all displayed timestamps were already in YYYY-MM-DD HH:MM:SS format and needed no change. parseTencentLine in backtest_html.py:1034-1037 (introduced in commit 2072715 on 2026-12-04) converts Tencent A-share 14-digit compact strings such as 20261207140453 into readable format, while US stock timestamps such as 2026-12-04 16:45:25 are already formatted. After the user provided a screenshot, the assistant corrected the conclusion: A-share index 930955 displayed an unconverted 14-digit compact string 20261207140633, because earlier tests had only covered the default NDX (US stock) with already-formatted timestamps and never exercised the conversion regex. The assistant then proceeded to inspect the regex raw bytes directly.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -16,6 +16,7 @@ On 2026-12-07, the assistant investigated real-time data timestamps in the fund 
 
 （本轮未改动文件；验证用浏览器会话已关闭。）
 **assistant [peer=github.com-tyvt-fund]**: 截图推翻了我之前的结论——你看到的是 **930955（A 股）** 的 14 位紧凑串 `20261207140633` 未被转换。我之前实测的是默认 NDX（美股，返回的就是带分隔符格式），根本没走到正则转换分支，这是漏检。现在直接核对正则原始字节。
+
 
 <!-- MEMORY_FIELDS
 {

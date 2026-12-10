@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, a build de 宿迁交易平台G terminou em 55 segundos, mas o empacotamento tar ... dist/* falhou porque não há diretório dist na raiz do repositório. O usuário exigiu que o dist empacotado vá para a raiz. A saída da build fica em apps/transaction/dist conforme vue.config.js (outputDir 'dist'), enquanto o tar roda na raiz.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suqian-shiqu-cunliangfang-fe-zhi1-web-admin-h5-g-unlimited]**: Build success in 55 seconds.
@@ -158,6 +158,7 @@ tar: Exiting with failure status due to previous errors
 [Notice: 2 rendered line(s) use reversible escapes; ops_edit_file matches oldText as raw bytes first, then as this displayed form decoded.]
 [Notice: 145 items displayed; complete=true; TruncatedBy: none; nextOffset=146; omitted=0; matched=145; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-suqian-shiqu-cunliangfang-fe-zhi1-web-admin-h5-g-unlimited]**: The build outputs to `apps/transaction/dist` (vue.config.js:20), but the packaging `tar ... dist/*` runs from repo root where no `dist` exists. Let me check git state and whether any build/copy script exists.
+
 
 <!-- MEMORY_FIELDS
 {

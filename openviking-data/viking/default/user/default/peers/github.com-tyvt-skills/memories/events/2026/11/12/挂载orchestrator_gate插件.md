@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12助手将orchestrator-gate通过符号链接放入C:\Users\Administrator\.dsh，向web profile的package.json添加依赖dsh-orchestrator-gate并pnpm install，恢复cordis.patch.yml只读拒绝权限，使插件可被加载（需再次重启生效）。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我重启过了
@@ -14,6 +14,7 @@
 - `cordis.patch.yml` 的只读拒绝权限已重新加上。安装时它挡住了 pnpm 遍历，装完后恢复了。
 
 当前这个会话是在安装之前启动的，还是读不到新插件。需要再重启一次 Web，然后同样三条命令才会走到 `orchestrator-gate`。重启后根级 grep 的拒绝文案应以 `[orchestrator-gate]` 开头。深度不小于 2 的 grep 和 `npm run build` 仍应放行。
+
 
 <!-- MEMORY_FIELDS
 {

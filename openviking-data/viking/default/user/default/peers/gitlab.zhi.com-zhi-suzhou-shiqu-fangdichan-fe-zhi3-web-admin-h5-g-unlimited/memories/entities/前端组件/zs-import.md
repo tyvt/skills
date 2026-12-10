@@ -1,4 +1,4 @@
-# zs-import
+# zs-import（实体记录）
 项目全局统一注册的导入组件。
 
 ## Description
@@ -12,6 +12,17 @@
 ## Relations
 - 在 BuildingsTable.vue 中替换了原生 this.$alert 弹窗（bug 6049 修复）
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
+  "category": "前端组件",
+  "name": "zs-import",
+  "source_extraction_id": "ac62c34549714f5cb784c70d04a72110",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

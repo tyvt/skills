@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, six donut-segment circles in `src/pages/home/index.vue` gained `v-if` guards: `revenue.share[0].pc > 0`, `revenue.share[1].pc > 0`, `revenue.share[2].pc > 0`, `repair.parts[0].pc > 0`, `repair.parts[1].pc > 0`, and `r.pct > 0`; the diff showed one file changed with 6 insertions and 6 deletions.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: User confirmed. Let me backfill the plan frontmatter and apply the fix to all 6 segments.
@@ -65,6 +65,7 @@ warning: in the working copy of 'src/pages/home/index.vue', LF will be replaced 
 warning: in the working copy of 'src/pages/home/index.vue', LF will be replaced by CRLF the next time Git touches it
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

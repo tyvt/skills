@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The pwsh git-command classification gate implementation was completed and delivered for user review without commit on 2026-11-14. Three files modified: dsh/plan-gate/lib/index.js (added pwsh to guardTools, classifyGitCommand three-state write/not-git/unknown, sha256Content matching Python compute_content_sha), cordis.patch.yml (pwsh in guardTools), selftest.mjs (49 new git-gate cases). All verifications passed: selftest 70/70, pytest 159, JS versus Python hash cross-check match.
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: All verification green:
@@ -35,6 +35,7 @@ The user explicitly said: "落完交我复核，不自动提交" — deliver for
 按你的要求：哈希对拍**一致**（无 mismatch，故未触发「停下报告」）；改动受 git 管理，`git revert` 即可回滚。
 
 当前 `git status` 仅这 3 个文件被改动（`M`），**未提交、未推送**。待你复核确认后我再按「仅提交」处理（本轮你已说明不自动提交）。
+
 
 <!-- MEMORY_FIELDS
 {

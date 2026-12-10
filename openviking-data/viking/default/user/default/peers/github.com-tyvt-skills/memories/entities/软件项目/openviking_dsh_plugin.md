@@ -1,4 +1,4 @@
-# @openviking/dsh-memory-plugin
+# 文档：@openviking/dsh-memory-plugin
 OpenViking 记忆插件（registry 版本 0.5.33，pnpm hoisted），为 DSH 提供 OpenViking MCP 工具与记忆能力。
 
 ## 描述
@@ -20,6 +20,17 @@ OpenViking 记忆插件（registry 版本 0.5.33，pnpm hoisted），为 DSH 提
 - 2026-11-13 经 pnpm patch 改 index.mjs：mountOpenVikingMcp 改受原始 input.toolSurface 控制（默认 direct 向后兼容；off 时不挂载改走 mcp-gateway）
 - 补丁记录于 pnpm-workspace.yaml patchedDependencies 与 patches/@openviking__dsh-memory-plugin@0.5.33.patch
 - A-1 阶段 toolSurface 合法值仅 direct|off；gateway 为 A-2 预留
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "软件项目",
+  "name": "openviking_dsh_plugin",
+  "source_extraction_id": "ef9f0cb5ce064fa8b070ffe80682fc15",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

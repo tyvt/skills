@@ -1,4 +1,4 @@
-# session-handoff
+# session-handoff（实体记录）
 该技能用于成本超预算自动交接：在预算触顶前把状态落成本地文档，并排定新会话接续，避免上下文丢失导致任务中断；只交接，不替新会话干活。
 ## 用途与产物
 - 落盘路径为 `D:\plan\<工作区目录名>\HANDOFF-CHAIN-<chain_id>-hop<N>-<yyyyMMdd-HHmm>.md`，新建文件不覆盖同名人，目录不存在先建。
@@ -19,6 +19,17 @@
 - 未进入可验证态的阶段可正常交接，但须在第 7 节携带当前验证状态与失败原因；已进入可验证态时前端验证门禁止交接。
 - 一会话只交接待办进行一次，排程已建则不重复建。
 - 写完载荷后调用 `schedule_create` 排定 `new_once`：prompt 要求读取 HANDOFF 绝对路径、先回报目标与待办、冲突以文档为准，并按未完成项和 hop 上限决定是否继续；DTSTART 用 `TZID=Asia/Shanghai` 且取本地当前时刻后约 10–20 秒，RRULE 为 `FREQ=DAILY;COUNT=1`。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited",
+  "category": "会话交接技能",
+  "name": "session_handoff",
+  "source_extraction_id": "9cf498f9874a4959a390798605ce5b74",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

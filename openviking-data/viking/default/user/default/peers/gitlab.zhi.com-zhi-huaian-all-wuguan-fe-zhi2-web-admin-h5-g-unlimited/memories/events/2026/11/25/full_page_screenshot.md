@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25 the user asked for a full-page screenshot instead of the viewport-only image; `--full` still produced 1256x581 because the page scrolls inside `.app-main` (scrollHeight 1961 / clientHeight 477), so the agent enlarged that container and captured a 1256x2300 full-page image at `C:/Users/Administrator/AppData/Local/Temp/zentao-6522/detail-full-20261125-103300.png` showing 决策分析 → 表决明细 (single) → 基本信息.
 # 2026-11-25 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 用户要求完整页面截图。当前是视口截图。让我查全页截图选项。
@@ -9,6 +9,7 @@ On 2026-11-25 the user asked for a full-page screenshot instead of the viewport-
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 完整页面截图已生成（1256×2300），可见：决策分析 → **表决明细（仅一个）** → 基本信息。格式自检五项全过。
 
 ![完整页面验证证据](<C:/Users/Administrator/AppData/Local/Temp/zentao-6522/detail-full-20261125-103300.png>)
+
 
 <!-- MEMORY_FIELDS
 {

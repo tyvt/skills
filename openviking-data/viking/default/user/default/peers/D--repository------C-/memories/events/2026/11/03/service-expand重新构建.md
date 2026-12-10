@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-03 停止旧进程后，助理开始用 Maven 重建 service-expand-server 模块（mvn -q -pl service-expand/service-expand-server -am -DskipTests package，加 -Dfile.encoding=UTF-8），以将 dev profile 打入 jar 替代原 test。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=D--repository------C-]**: ...2. 用 Maven 只重建受影响的模块并 reload。命令在 D:\repository\苏住房后端 下执行，例如：
@@ -7,6 +7,7 @@
    若 -am 触发大量依赖重建太慢，可先确认依赖已在本地 ....
 ...
 **assistant [peer=D--repository------C-]**: Old service-expand (14220) is stopped. Now rebuild service-expand.
+
 
 <!-- MEMORY_FIELDS
 {

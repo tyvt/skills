@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, direct probes contradicted the earlier token-blocker assumption: frontend request.js attached no token, controller endpoints 3.2-3.11 had no login gate, and only 3.1 called a currentUserId() stub returning null. /leaseContract/c/user/loginByTicket returned HTTP 200/code 200 with token, userId, userName, and idNumberMask all null; /leaseContract/c/mine returned HTTP 200/code 200 with zero counts and an empty list; /leaseContract/c/coOwner/list returned HTTP 200/code 200 with an empty list.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: The controller endpoints 3.2–3.11 don't gate on login at all — only 3.1 calls `currentUserId()` (a stub that returns null anyway). Let me check the frontend API paths and then directly test the running presale endpoint to find the real cause of "请求失败".
@@ -122,6 +122,7 @@ Connection: close
 [3.11 extensionSave] {"code":500,"msg":"延续登记来源单据不能为空","data":null}|HTTP:400
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

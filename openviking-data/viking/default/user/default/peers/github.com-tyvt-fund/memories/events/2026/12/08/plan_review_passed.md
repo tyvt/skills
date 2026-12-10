@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the plan fund/c73da9c5b898.md passed review with score 86/100, P0 blockers 0, approved_sha256 c9b5fcf70d660cd822a818b9af37bb285cadd9f1688bad33fa054112cace412c, and approved_version 1; review by workbuddy/hy4flash-free raised P1 issues about full-repository scan results, export assertions, and weights/e2e assertions.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/c73da9c5b898.md","approved_sha256":"c9b5fcf70d660cd822a818b9af37bb285cadd9f1688bad33fa054112cace412c","approved_version":1,"verdict":"pass"}
@@ -22,6 +22,7 @@ On 2026-12-08, the plan fund/c73da9c5b898.md passed review with score 86/100, P0
 
 [Tokens] Prompt: 1487, Completion: 2692
 **assistant [peer=github.com-tyvt-fund]**: 审核通过（86/100，P0=0），基线单测 54 passed。审核的 P1 建议要求实施前做全仓引用扫描——先拿到这个事实，避免删错共享符号：
+
 
 <!-- MEMORY_FIELDS
 {

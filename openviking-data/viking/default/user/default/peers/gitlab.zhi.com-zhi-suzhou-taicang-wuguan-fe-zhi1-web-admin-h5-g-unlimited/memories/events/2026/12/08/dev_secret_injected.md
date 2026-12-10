@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the password for project 2334-registration, env dev, role admin was injected into the running deploy-env dashboard on 127.0.0.1:18098 via POST /api/secrets/inject, and the dashboard returned ok and injected=true.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-taicang-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: The inject endpoint requires the dashboard token and a running dashboard. Let me resolve the password via the privacy reference, read the token, and check which port the dashboard is on.
@@ -17,6 +17,7 @@ port 18099 -> 000
 EXIT=0
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

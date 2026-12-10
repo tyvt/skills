@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-25 用户要求 OpenViking 全部改用 hy4 flash 模型、免费优先且额度不足时用积分版；将 ~/.openviking/ov.conf 的 vlm 与 query_planner 两段由 deepseek-v4.1-flash 改为主 auto/hy4flash-free（免费）+ credentials 兜底 auto/hy4flash（积分版），备份为 ov.conf.bak-20261125-hy4flash。JSON 与 VLMConfig 解析通过、两模型直连网关正常；热重载未生效故重启服务（杀监听 1933 的 python.exe 进程后用 start-ovserver-hidden.vbs 拉起），重启后 ov status 显示 VLM=auto/hy4flash-free、Embedding=ollama/bge-m3-ov，ov search 冒烟通过；未做生产故障注入，兜底可用性以直连验证覆盖。本地提交 da4bf09（仅 ov.conf）；~/.openviking 无 git remote 无法推送，用户选择暂不推送，本地 ahead 1。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 全部改为hy4 flash模型，优先用免费的，额度不足了用积分的
@@ -52,6 +52,7 @@
 - 计划：`D:/plan/skills/8eb9f9a92f36.md`，审核 PASS（88/100），sha256 已回填、`human_confirmed: true`。
 
 **待定项**：推送——待你配置 `~/.openviking` 的 git remote 后再 push `master`（当前本地 ahead 1）。
+
 
 <!-- MEMORY_FIELDS
 {

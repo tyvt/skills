@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, ZenTao bug 7357's blank page in src/views/maintenance/dispatch/index.vue was confirmed to share the same root cause: zs-table-column binds getSortOrder and handleRemoteSort, which are undefined in the mixin (including listMixins), causing a render-time error; remoteSort columns include surveyObjectNum, totalAmount, STAY_DAYS_PROP, and dispatchTime.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The root cause pattern is confirmed: `getSortOrder`/`handleRemoteSort` bindings that don't exist in the mixin cause render errors → blank page. The dispatch page has the exact same pattern. Let me verify these are undefined and find all files with this pattern globally (the user's "全局排查").
@@ -27,6 +27,7 @@ src/views/maintenance/dispatch/index.vue
 - **Global screen**: `budget/index.vue` has the identical broken binding. `BankAccountTable.vue` defines both methods legitimately → not affected.
 
 Let me set up the work plan and attempt browser reproduction (required before writing the fix plan).
+
 
 <!-- MEMORY_FIELDS
 {

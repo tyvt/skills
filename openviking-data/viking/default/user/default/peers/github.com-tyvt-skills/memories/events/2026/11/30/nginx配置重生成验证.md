@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-30 助手发现 nginx 片段仍代理到旧域名后，从修正后的注册表用 PowerShell 7 重生成配置（GENERATED=23），验证防汛C端-local.conf 旧域名计数为 0、http://127.0.0.1:8080 计数为 6，且 nginx -t 通过。
 # 2026-11-30 (Monday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 都修复，本地后端肯定是我本机启动的jar服务，这种域名的网关，本质上是公司环境的前端地址。相当于通过那些环境的前端转发了接口请求到对应的部署环境的后端。所以这些域名的其实都是不同环境的部署的前端地址。本地网关肯定是端口8080的
@@ -16,6 +16,7 @@
 **assistant [peer=github.com-tyvt-skills]**: ...SQL 复核 7 行均 = `127.0.0.1:8080`，local 中残留 test/dev 远程网关 = 0。
 - nginx 片段由注册表重生成（PowerShell 7，GENERATED=23），`防汛C端-local.conf` 内旧域名计数 0、`127.0.0.1:8080` 计数 6；`nginx -t` 通过。
 - 审计复跑：C2 保持 3（无新增 gateway_mismatch），目标项目不再有网关错填项。...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Dividend Intraday Warning
+# Dividend Intraday Warning（记录）
 The dividend B-gate intraday warning is a core.py feature that shows a reference-only intraday signal while keeping daily-close judgment authoritative.
 
 ## Judgment Logic

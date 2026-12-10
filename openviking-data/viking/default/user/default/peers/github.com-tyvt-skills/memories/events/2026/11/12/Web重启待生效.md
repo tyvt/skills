@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，dsh-token-models 插件需重启 web 服务（PID 3860，dsh web）才能加载新 bundle，重启会中断当前会话，待用户手动重启后生效。全量 dsh plugin install 因 orchestrator-gate/cordis.patch.yml 访问拒绝（os error 5，预存问题）失败，改为手动按 deploy 约定放置文件已验证三处一致。
 # 2026-11-12 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Both plain directories yet copy says "with itself" — that means one is a junction/hardlink at the NTFS level (LinkType blank for junctions created via `mklink /J`). Either way, files are in place. Lockfile unchanged (9:50, old) — good, failed install didn't corrupt it.
@@ -71,6 +71,7 @@ The only remaining step is **restarting the web server (PID 3860)** so it loads 
 2. 若重启后没看到「Models」页签，多半是 bundle 没被 host 扫到——把 `.plugin-manager/logs` 里最新一次启动日志发我，我据此修。
 
 重启完成后告诉我结果（或截图），我确认面板正常渲染。改动落在 Git 仓库 `dsh/token-models`（新目录），要**仅提交 / 提交并推送 / 暂不处理**？
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Suzhou Housing C Local nginx Deployment
+# Suzhou Housing C Local nginx 部署
 The Suzhou Housing C (zhi2-mobile-shimin) local H5 is served by nginx on port 8185, and nginx must be started with D:/nginx as its prefix so the config loads correctly.
 
 ## Deployment Registry
@@ -16,7 +16,6 @@ The Suzhou Housing C (zhi2-mobile-shimin) local H5 is served by nginx on port 81
 - Running the config test from `D:\repository\苏住房C` failed because nginx could not open `logs/error.log` and `D:\repository\苏住房C\conf\nginx.conf`; run with `-p D:/nginx` from the nginx directory instead.
 - With that prefix, `D:/nginx/conf/nginx.conf` syntax test succeeded.
 - Foreground start blocked; after 120000ms it was moved to background job `bash-4c7b051874904c2c` ("用正确prefix启动nginx并测端口").
-
 
 <!-- MEMORY_FIELDS
 {

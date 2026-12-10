@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, MsgServiceImpl.java was updated so page() returns PageResult<AnnouncementVo>, withReadFlag maps SysMsgVo to AnnouncementVo and fills readFlag from MsgReadRecord records, and markRead requires login, deduplicates message IDs, limits them to 200, and creates read records for missing IDs.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: Now I'll replace the rest of `page()` and add the two helper methods:
@@ -123,6 +123,7 @@ On 2026-12-08, MsgServiceImpl.java was updated so page() returns PageResult<Anno
 182 |             MsgReadRecord record = new MsgReadRecord();
 183 |             record.setUserId(userId);
 [Notice: 115 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=184; omitted=93; matched=276; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

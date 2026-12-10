@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，github.com-tyvt-skills 要求「仅提交，验证一下效果」。在本地仓库 D:\repository\skills 的 main 分支提交 17e6da19（feat(skills): 新增 clarify-first skill，凭据/地址类信息不确定先问），仅按显式路径暂存本次两个交付物 clarify-first/SKILL.md 与 .plan/clarify-before-act-20261114.md，未夹带工作区其它既有改动；按用户要求仅提交、未推送。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 仅提交，验证一下效果
@@ -15,6 +15,7 @@
 - 已提交到 `D:\repository\skills` 的 `main` 分支：`17e6da19 feat(skills): 新增 clarify-first skill，凭据/地址类信息不确定先问`
 - 只暂存了本次两个文件（`clarify-first/SKILL.md`、`.plan/clarify-before-act-20261114.md`），仓库里其它一堆既有改动**未夹带**。
 - 按你说的**仅提交、未推送**。...
+
 
 <!-- MEMORY_FIELDS
 {

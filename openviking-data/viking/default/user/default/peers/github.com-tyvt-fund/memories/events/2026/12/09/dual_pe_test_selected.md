@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the peer selected Direction A to empirically test changing the dual-PE clear-sell rule for STAR 50, with options including raising the 90% threshold to 95% or changing the OR condition to AND; the assistant acknowledged and planned to inspect the backtest entry, parameter override mechanism, and per-index support.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 分析完了。基于当前代码和历史回测记录，可以给你一个有依据的判断。
@@ -26,6 +26,7 @@ On 2026-12-09, the peer selected Direction A to empirically test changing the du
 要不要我实测？测哪个方向：
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"sell_opt","selected":["实测方向A（推荐）"]}]}
 **assistant [peer=github.com-tyvt-fund]**: 收到，执行方向A。先拿事实：回测入口、参数覆盖机制、双PE清仓是否支持按指数覆盖。
+
 
 <!-- MEMORY_FIELDS
 {

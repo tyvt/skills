@@ -1,4 +1,4 @@
-# OpenViking Agent
+# OpenViking Agent（记录）
 OpenViking 本地 agent，基于 DSH Web 运行，具备主动检索（search）与记忆注入能力。
 
 ## 问题描述
@@ -23,6 +23,17 @@ OpenViking 本地 agent，基于 DSH Web 运行，具备主动检索（search）
 - usage_audit 数据库位于 C:\Users\Administrator\.openviking\data\_system\usage_audit\usage_audit.sqlite3
 - request_audit 表含 caller 字段（auto-recall/probe-test/user）
 - retrieval_hourly 表记录插件自动注入的检索（6-38次/小时，含无人时段）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "OpenViking系统",
+  "name": "openviking_agent",
+  "source_extraction_id": "5a1bdecf0086456ba96bc0a7cf696695",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 5,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, cashflow-adjusted unit NAV validation found that PE sell-rule thresholds could not reduce drawdown to -15%. CYB/399006: baseline -81.87% MDD, 879 buys, 0 sells, XIRR 7.50; no-sell -81.87%/7.50; or_85 -78.45%/9.79 with 3 sells; or_90 -81.87%/10.75 with 3 sells; or_95 -81.87%/7.47 with 2 sells. KC/000688: baseline -17.98%, 320 buys, 2 sells, XIRR 15.72; no-sell -45.58%/16.07; or_85 -17.98%/17.25; or_90 -17.98%/18.40; or_95 -19.27%/21.05, each with 1 sell. The interpretation was that CYB PE rules triggered only 2-3 times near highs, so -15% was unattainable; KC's drawdown defense came from the existing sell rule, not the new PE rule. Threshold 90 improved returns but did not reduce drawdown, and earlier constant -60%/-46% results were `sell_fn` measurement artifacts.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -38,6 +38,7 @@ cleaned
 - 所以之前回测里恒定的 −60%/−46% 是 `sell_fn` 口径的假象；真实单位净值回撤是 −81.87%/−17.98%，且对这条规则不敏感。
 
 **净判断**：阈值 90 仍是收益最优（两指数 XIRR 都高于基线），但它**只提收益、不降回撤**。如果你加这条规则的初衷是「收窄回撤到 −15%」，那应当放弃这个预期；若初衷只是「高位保住利润、多赚一点」，90 成立。
+
 
 <!-- MEMORY_FIELDS
 {

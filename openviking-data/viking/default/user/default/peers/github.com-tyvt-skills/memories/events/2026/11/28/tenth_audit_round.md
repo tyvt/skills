@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 10 on 2026-11-28 from 06:04-06:22 sampled 45; total 6712, eligible 2319, remaining 2274, valid 41, invalid 4; apply had 43 applied and 2 skipped, with 43 written with frontmatter and readback verified. Skips were Vite Sass 配置.md and label-left 折叠区底部留白样式未覆盖.md, normalized by ov write to Vite_Sass_配置.md and label-left_折叠区底部留白样式未覆盖.md; bodies were unchanged, frontmatter landed on copies, original space-named URIs remained untagged, and this was accepted as skipped. Invalid: 严格分位波段过滤致绩效未达预期 (investment push project absent, ablation.py missing repo-wide, wave function at signal_generators.py:216 not :47, Q1/Q5 prohibitions and annualized 6.51%/Sharpe 0.37 unproven), 禅道 Bug 6502 登录状态 (App.vue only had onLaunch/reLaunch/clearToken and portal/token?ticket= flow; isTokenAlive/getInfo/401·403 check and isDemoDataMode absent), 选项表决"我的决策"页空白修复 (optional/DecisionResult.vue exists but pickResponseId/fetchRecordDetail/enrichRecordList absent, only decisionResponseId), cursor 开发环境配置偏好 (jsconfig.json checkJs:true contradicts checkJs:false, hybridMode not found). No body semantics changed, no memories deleted, no git commit, and intermediates stayed in cache.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 10 on 2026-11-28 from 06:04-06:22 sampled 45; total 6712, eligible 2319, r
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

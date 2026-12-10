@@ -1,4 +1,4 @@
-# Home Dashboard Page
+# Home Dashboard Page（记录）
 The home dashboard page of the Suzhou housing flood-control C-end mobile H5 shows revenue, repair, benefit, and property-management evaluation panels.
 
 ## Tabs

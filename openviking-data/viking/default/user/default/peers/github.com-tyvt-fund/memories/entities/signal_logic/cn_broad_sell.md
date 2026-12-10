@@ -1,4 +1,4 @@
-# CN Broad Sell Logic
+# CN Broad Sell Logic（记录）
 The CN broad sell logic in the fund repository routes valuation take-profit checks through configurable sell-extreme trackers and the shared backtest simulation path.
 
 ## Sell Dispatch

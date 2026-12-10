@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 In config/cyb.py, the CYB_SELL_EXTREME_ENABLED default was changed from True to False for 399006: an 8-endpoint sensitivity backtest found 'no sell' better in 6 of 8 cases (75%) and valuation-extreme sell points hurt returns. After disabling, trading falls back to the cyb_signal.py:87 trailing(0.15/0.50/90) stop; CYB_SELL_ENABLED stays True and must not be turned off entirely. 000688 uses the cn_broad branch and is unaffected; the old behavior can be restored with CYB_SELL_EXTREME_ENABLED=1.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...CYB_SELL_ENABLED = _env_bool("CYB_SELL_ENABLED", True)
@@ -15,6 +15,7 @@ In config/cyb.py, the CYB_SELL_EXTREME_ENABLED default was changed from True to 
 === submodule? ===
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

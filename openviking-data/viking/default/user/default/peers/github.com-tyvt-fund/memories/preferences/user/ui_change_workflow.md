@@ -1,7 +1,8 @@
-- For UI changes, require real-browser verification with agent-browser, a full-page verification screenshot embedded in the present step, and explicit ask_user_question confirmation before committing or pushing.
-- Do not commit UI changes without that confirmation.
-- When no task tracker link exists, explicit confirmation is authorization to commit and push without a second question.
-- Verify hover effects directly; source-code presence or native `title` attributes are not sufficient evidence.
+
+- UI 改动要求用 `agent-browser` 做真机浏览器验证，在 present 步骤嵌入整页验证截图，并在提交或推送前用 `ask_user_question` 显式确认。
+- 没有该确认就不要提交 UI 改动。
+- 当没有任务追踪链接时，显式确认即授权提交并推送，无需二次询问。
+- 直接验证 hover 效果；源码中存在或原生 `title` 属性都不足以作为证据。
 
 
 <!-- MEMORY_FIELDS

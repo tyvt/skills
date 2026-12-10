@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 在 dsh/AGENTS.md（实际路径 D:\repository\skills\dsh\AGENTS.md，经 ~/.dsh junction）落地四条规则文本：④-2 定位节（未知目录先 pwsh 列目录再 glob 带 path）、④-1/④-4 文档写作节（合并/拆分 edit、instructions 批量改禁逐条）、④-6 收尾节（提交前一次性校验）、④-5/④-2 禁止节（git status 限定子模块路径 + R5 hook 说明）。均经锚点文本定点 edit 落地。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 1. T3 证据行把「模型回复 44.5s」误挂到「工具参数」上
@@ -57,6 +57,7 @@ step 46/47 的 input 从 ~460/600 跳到 3,356/3,370；2 次 edit 触发 3 次�
 **assistant [peer=github.com-tyvt-skills]**: All 4 AGENTS.md edits landed (all visible in the refreshed instructions). Now the integration verification: restart dsh web + check log. But restarting the web server mid-session is disruptive — the AGENTS.md rule says confirm before one-shot risky ops. Since the hook is loaded at plugin boot, a restart is needed for it to take effect. However, I should NOT restart the server the user is actively using without asking — that would drop their session.
 
 Let me verify what I can without disrupting: confirm the plugin will pick up the change (it's a source file loaded at boot), and do a final review of the diff. The user experience is what matters. Let me check git diff to present the final state.
+
 
 <!-- MEMORY_FIELDS
 {

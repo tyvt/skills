@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 On 2026-12-07, daily_sync_and_regen.py was updated to delete the export_advice_sqlite.py call block from the post-backtest flow.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 改 `daily_sync_and_regen.py`：删除导出调用块。
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\daily_sync_and_regen.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

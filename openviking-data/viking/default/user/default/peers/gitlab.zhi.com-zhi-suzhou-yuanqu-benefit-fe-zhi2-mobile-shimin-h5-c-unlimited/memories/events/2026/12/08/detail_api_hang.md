@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, selectMaintenanceApplyDetail was observed without a status response while loading detail, leaving only the title 维修资金使用详情; the browser request was id 33364.2061 with URL selectMaintenanceApplyDetail.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 跳到了 detail 页，但 URL 丢了 `&stage=Y`（只到 applyId），DOM 只有标题说明详情数据还在加载。看详情接口是否调用、页面是否渲染。
@@ -8,6 +8,7 @@ On 2026-12-08, selectMaintenanceApplyDetail was observed without a status respon
 {"id":"33364.2061","url":"selectMaintenanceApplyDetail"}
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

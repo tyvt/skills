@@ -1,4 +1,4 @@
-# ZenTao Bug 7346
+# 禅道 Bug 7346
 Bug 7346 is a Learning Garden field-name and placement mismatch in the Suzhufang project.
 
 ## Basic Information
@@ -13,7 +13,6 @@ Bug 7346 is a Learning Garden field-name and placement mismatch in the Suzhufang
 
 ## Attachments
 - Two attachments are linked to bug 7346: fileID 26154 and fileID 26156, both titled image.png.
-
 
 <!-- MEMORY_FIELDS
 {

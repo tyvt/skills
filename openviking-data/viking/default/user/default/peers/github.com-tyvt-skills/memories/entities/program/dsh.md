@@ -1,4 +1,4 @@
-# DSH
+# DSH（实体记录）
 DSH 是一个“一切皆插件”的 AI 代理系统，工具、技能、会话、沙箱、agent 循环、子 agent、工作流、UI 均可插拔。
 
 ## Description

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user requested local startup of the zhi2-autonomy service and registration to Nacos so they could test decision record visibility; they later reported that deployment was still not correct.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...当前处于步骤边界（用户刚改完 nacos redis 配置、待重启验证），非 build/commit 进行中，可交接。
@@ -19,6 +19,7 @@ On 2026-12-09, the user requested local startup of the zhi2-autonomy service and
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 按 task490「企业端 B、G 分离调整」（2026-07-08）设计，B 端分企业管理员与从业人员两类：企业管理员登录不弹物业管理区域选择框且右上角不显示区域名；从业人员关联多区域时才弹且显示可切换。判断逻辑在 terminalUser.js 的 isBTerminalPractitioner 与 isGTerminalLike 函数。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】cbfb89e8-705e-429a-96b7-fa329df51e3e
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

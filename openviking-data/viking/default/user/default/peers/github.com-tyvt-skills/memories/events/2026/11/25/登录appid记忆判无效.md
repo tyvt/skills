@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-25 抽检中，uni_login_appid_missing 记忆所述 pages/home/new/index.vue 等文件全库不存在，代码证据不匹配，被判为 invalid。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 继续用已有脚本抽检openviking记忆10条
@@ -7,6 +7,7 @@
 
 **收尾**
 - 覆盖率 0.4%（total 6585 / checked 25：valid 18 / invalid 7），较上轮 +10。...
+
 
 <!-- MEMORY_FIELDS
 {

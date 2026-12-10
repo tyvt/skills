@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户要求修复 orchestrator/lib/index.js 中 op=full 调用 callPython 时的 session_id 传递，确保宿主捕获的会话 ID 传入 payload 而非落到 anonymous。助手定位根因：op=full 仅从 exec.sessionId 取值，而宿主实际将会话 ID 挂在 exec.agent.id 上，导致一直为空，随后补上该取值路径（2026-11-10）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 这份账单非常完美，彻底看清了成本分布。请帮我做最后的收尾：
@@ -10,6 +10,7 @@
 落盘权限说明：我想了解一下，目前编排器的 code_editor 是不是默认只输出文本、不直接写磁盘？...
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: `op=full` 已经把 `session_id` 放进 payload，但只从 `exec.sessionId` 取，宿主实际挂在 `exec.agent.id` 上，所以一直是空的。我补上这条取值。
+
 
 <!-- MEMORY_FIELDS
 {

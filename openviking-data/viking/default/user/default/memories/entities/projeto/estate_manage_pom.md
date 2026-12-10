@@ -27,6 +27,8 @@ O repositório Maven estate-manage teve em 2026-12-09 um build falsamente verde 
 - `zhi2-autonomy/pom.xml` usa `relativePath=../zhi2-be-parent/pom.xml` (sem esse diretório localmente), mas as coordenadas coincidem com o POM raiz e o Maven resolve via reactor/Nexus; os demais submódulos usam `relativePath=../pom.xml`.
 - A conclusão foi por checagem estática de coordenadas; nenhuma compilação foi executada na sessão.
 
+
+
 <!-- MEMORY_FIELDS
 {
   "category": "projeto",

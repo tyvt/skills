@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24 完成看板 API（api.py 语法校验通过）与 index.html 看板页，并据生成脚本确认站点片段命名为 `<project>-<env>.conf`、模板仅 portal/fdc 两种。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我的本地前端部署到数据库能做一个看板吗，现在很多项目的部署有问题，agent找不到正确的地址，或者反复改代理，有没有什么好办法
@@ -7,6 +7,7 @@
 **assistant [peer=github.com-tyvt-skills]**: api.py 语法通过。写看板页 index.html：
 **assistant [peer=github.com-tyvt-skills]**: 看板页完成。读 gen 脚本其余部分确认片段命名，再写收录与收敛脚本：
 **assistant [peer=github.com-tyvt-skills]**: 生成脚本确认：片段命名 `<project>-<env>.conf`，模板仅 portal/fdc 两种。写现状收录脚本：
+
 
 <!-- MEMORY_FIELDS
 {

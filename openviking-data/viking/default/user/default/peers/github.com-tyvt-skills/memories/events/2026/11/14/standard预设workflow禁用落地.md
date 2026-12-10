@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 用户授权重启 dsh web 验证后，先备份 cordis.patch.yml，再在 preset-standard 块的 tool-workflow 条目（原文件 L291-293）新增 `disabled: true`（12 空格缩进，与 name 同级）；因 standard/ptc/cordis 三处缩进与相邻内容相同导致文本匹配多次命中，最终按行号精确修改，diff 显示仅新增这一行。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 选方案 B（只裁 workflow，认掉 session_query 994 token）——8.8% 使用率且无现成切换兜底，风险不划算，先拿低风险的 848 token 落地，session_query 待后续有可切预设机制再议。
@@ -21,6 +21,7 @@ standard 在 L291 是**第一个**。若用 replace_all 会改所有 3 个 sp=10
 
 用 Python 按行号精确改最稳（避免文本歧义）。
 **assistant [peer=github.com-tyvt-skills]**: 改到位了：standard 块 L291 workflow 现在有 `disabled: true`（L293，12 空格缩进，与 name 同级）。现在 `--dump-config` 校验（断言 F 的静态部分）：无 entry not found、standard workflow=disabled、其余 4 处启用。
+
 
 <!-- MEMORY_FIELDS
 {

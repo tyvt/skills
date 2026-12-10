@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user requested that ZenTao requirement 1497 be annotated with which backend modules need updating and whether any database tables need updating. The assistant started by querying story 1497 (active, product 16, version 1524) and its action history to establish the facts before writing the note.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 后端需要更新哪些模块，有没有表更新，备注到需求里面
@@ -32,6 +32,7 @@ Server error: `ERROR 1054 (42S22): Unknown column 'project' in 'SELECT''
 | 106206 | commented | llh | 2026-12-07 15:20:29 | <p><span>本分功能已实现（筛选已实现，前端隐藏了）  未实现功能如下</span></p><p>1、后台管理端公示单审核通过后触发向C端推送的请求；发送的位置：个人中心-消息、小区公告</p><p>2、后台管理端公示单审核通过后，推送公告至列表、推送对应业务的系统消息至消息列表，具体业务跳转见第3点描述</p><p><span>① 公示公告-小区公告列表</span></p><p><spa... [chars 0..200; next cell_char_offset=200] |
 (9 rows, 22ms)
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 需求 1497 有多条长备注（含 2026-12-07 的最新未完成清单和深链逻辑确认）。我需要读全文并查历史记录，确认后端模块与表更新的事实后再写备注。
+
 
 <!-- MEMORY_FIELDS
 {

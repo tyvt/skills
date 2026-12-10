@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 用户指出 KeyDataNav 组件红色圈出的子数据框高度不一致（左行1=40px、左行2计费框=49px、右卡=40px 且因标题换行下移18px），要求这些框改成一样高度。助手测量后计划将所有 .kd__box 统一固定高度 50px（≥49px 避免两行文字裁剪）并 overflow:hidden，放弃 nowrap 截断或拉高头部等会引发溢出方案。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 红色圈出要一样高度
@@ -126,6 +126,7 @@ Actually — to also visually align AND keep it safe, I can reduce the head diff
 Decision: **uniform fixed height 50px on all sub-boxes** (`height:50px; min-height:50px`), overflow:hidden. Keep label unchanged (no nowrap → no truncation, no overflow). This directly delivers "一样高度". Verify heights all 50.
 
 Let me confirm the box label already has title (line 26/32: `:title="row.label"` yes). Good. Let me implement. Finalize plan status approved (user must confirm — but user already explicitly asked "要一样高度", which is the confirmation of intent). Per rules I must get human confirmation via ask_user_question after review. Given the user's message IS the request, but the flow requires confirmation before code. Let me quickly confirm.
+
 
 <!-- MEMORY_FIELDS
 {

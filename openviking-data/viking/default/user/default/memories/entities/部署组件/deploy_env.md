@@ -1,3 +1,5 @@
+# deploy-env（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T15:22:17+08:00
@@ -28,6 +30,16 @@ deploy-env 是 D:\repository\skills 中的部署环境相关组件，涉及仪�
 - 密码绝不入库：secret_ref 只存占位符，单环境 `{{ov_privacy:deploy_env/<project>/<env>/password}}`、多角色 `{{ov_privacy:deploy_env/<project_key>/<env>/<role>/password}}`；真实密码由 agent 经 ov_privacy 解析后经 `POST /api/secrets/inject`（本地+token+白名单鉴权）注入看板进程内存，不落盘。
 - 看板默认显示 ****，点「显示」经 `POST /api/account/reveal` 取明文；未注入返回 `need_reload`。
 - bug 复现需要地址/账号/密码时第一步必查面板：`query_env.py <project> <env>` 或看板 `/api/state` 取 frontend_url/backend_gateway/login_user 等，禁猜地址/账号/密码。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "部署组件",
+  "name": "deploy_env",
+  "source_extraction_id": "9cacf4720f0f45f1a41d17e3e0e86fd7",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

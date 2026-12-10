@@ -1,4 +1,4 @@
-# vite-build-profiler
+# vite-build-profiler（实体记录）
 DSH 新增的构建性能分析 skill，作为 agent-guard 坏账四修复的 Fix4 随 commit ce99ed19 落地（8 文件，仅提交未推送）。
 
 ## Description

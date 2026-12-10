@@ -1,3 +1,5 @@
+# paginator overflow fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T14:21:28+08:00
@@ -32,6 +34,16 @@ verdict_note: 园区公共收益 zs-pagination.vue 命中 pager-count 与 prev,p
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：f087205d-f215-464e-b55c-d86410257745
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "paginator_overflow_fix",
+  "source_extraction_id": "ccbd39c039a14bdfb4f33ad7c92e7d5f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

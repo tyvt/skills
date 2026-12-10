@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-28 from 13:04-13:22, total memories were 6720, 45 never-checked items were sampled, remaining unchecked was 1655, coverage was 75.4%, and verdicts were VALID 35 and INVALID 10: #2 echarts_axis_mid, #3 leek-fund, #5 ct_media_sz, #6 红利指数独立脚本, #8 stepchoose_border_box, #15 echarts_series_fix, #18 check_label_width_conflict, #20 refund_dialog_layout, #25 zhi2_orgworker_btrevert, #41 zs_table_link_fix. 44 writebacks were written and verified and 1 was skipped due URI filename normalization caused by a space; readback confirmed audit_status valid. result.json was generated with a separate UTF-8 JSON data file for verdicts and notes after apostrophes broke Python string literals.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ On 2026-11-28 from 13:04-13:22, total memories were 6720, 45 never-checked items
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# ZenTao Bug 6373
+# 禅道 Bug 6373
 ZenTao defect 6373: the attachment preview dialog on the 开发企业→企业基本信息 page cannot be closed by clicking the X button, under analysis on 2026-11-09.
 
 ## Description

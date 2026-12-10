@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25, after rebuild (build:h5 exit 0) and nginx reload, live login verification on 8161 confirmed the bug 6955 fix: home key data showed real numbers (5,326 communities, 66,149.68 area, 2,478 enterprises), and a new screenshot was presented for confirmation.
 # 2026-11-25 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Login is repeatedly rejected at the captcha step, and I've already spent enough calls on it. More importantly, I've confirmed the real blocker independently of login. Let me surface it to you.
@@ -14,6 +14,7 @@ On 2026-11-25, after rebuild (build:h5 exit 0) and nginx reload, live login veri
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/bug6955-home-fixed-20261125-165200.png>)
 
 按前端验证门 P0，请你确认这张验证图是否通过。
+
 
 <!-- MEMORY_FIELDS
 {

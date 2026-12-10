@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-03，用户要求开发本地模拟的 Dota2 加速模式辅助工具；助手完成开发，代码落在 D:\repository\dota2-helper，含服务端、模拟器、离线缓存与配置文件；编译、selftest、端到端与 TTS mock 验证均通过，TTS_ENABLED=0 可关播报；工作区非 git 仓库未提交。
 # 2026-12-03 (Thursday) ChatLog:
 **user**: 你现在是我的 coding agent，按下面需求开发，不要启动 Dota2、不要依赖真实 GSI 服务，全部本地模拟。
@@ -62,6 +62,7 @@
 **待定项**
 - 工作区非 git 仓库，本轮未提交/推送。
 - 本机缺 `edge_tts`/`sounddevice`/`pygame`，实际出声需先 `pip install -r requirements.txt`；关闭播报用 `TTS_ENABLED=0`，只打日志。
+
 
 <!-- MEMORY_FIELDS
 {

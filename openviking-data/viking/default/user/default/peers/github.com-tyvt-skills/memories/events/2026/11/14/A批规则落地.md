@@ -1,5 +1,6 @@
-# Summary
-2026-11-14，用户指示将 A 批 4 段规则文本一次性合并插入 `~/.dsh/AGENTS.md`（实为 `D:epository\skills\dsh\AGENTS.md` junction），包括 A1 小文件禁整写（第47行）、A2 脱敏视图不可作 edit 依据（第18行）、A3 测试不得反向扩生产 API（第48行）、A4 一次问清（第80行）；落地后自检格式/去重/无乱码均通过，未跑构建（纯规则文本无代码改动）。
+# 摘要
+2026-11-14，用户指示将 A 批 4 段规则文本一次性合并插入 `~/.dsh/AGENTS.md`（实为 `D:
+epository\skills\dsh\AGENTS.md` junction），包括 A1 小文件禁整写（第47行）、A2 脱敏视图不可作 edit 依据（第18行）、A3 测试不得反向扩生产 API（第48行）、A4 一次问清（第80行）；落地后自检格式/去重/无乱码均通过，未跑构建（纯规则文本无代码改动）。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 现在落 A 批，但一次只落 4 段、合并为一次 edit，落完自检文本。
 
@@ -85,6 +86,7 @@ Let me capture the actual diff for the user to review (only +4 lines).
 4 段全在文档写作/局部改动/提问三处就近插入，未触碰既有条目。
 
 按 AGENTS.md 收尾——改动在 Git 仓库（`D:\repository\skills`），这笔提交怎么处理？
+
 
 <!-- MEMORY_FIELDS
 {

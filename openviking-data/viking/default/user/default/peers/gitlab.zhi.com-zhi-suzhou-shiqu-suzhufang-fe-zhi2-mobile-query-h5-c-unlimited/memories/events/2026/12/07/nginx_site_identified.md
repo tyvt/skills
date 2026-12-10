@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the peer identified `D:/nginx/conf/env-sites/防汛C端-local.conf` as the local nginx site for 防汛C端, listening on port 8150 and serving `D:/repository/苏住房防汛C端/dist`, with dev-gateway proxy routes, static caching, SPA fallback, and hidden-file denial.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房防汛C端"; cwdSource="workingDirectory"]
@@ -87,6 +87,7 @@ listen 8150
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Site is at `http://localhost:8150`. Let me check the route for the stats page and verify it's reachable.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-23, commit 089b59e61 applied the verified ZenTao bug 7254 fix for the maintenance-fund refund interest dialog style issue, porting Yuanqu property management bug6839 verified fix 2b61e11d2 to the suzhufang-maintain branch by cherry-picking the verified diff. RefundInterestDialog.vue changed zs-dialog to class refund-interest-dialog, header Refund Interest Calculation, zs-size=common, fit-content, @open reset, and @close close; content was wrapped in refund-interest-content, the form used refund-interest-form with label-position=top and disabled loading or saving, settlement date and annual rate percent inputs and the Calculate Interest button were retained, the table retained account, balance, interest, and post-interest balance columns, and the footer retained Cancel and Confirm Interest. Scoped CSS limited the dialog width to calc(100vw - 32px) and added flex-wrap form layout with 240px items and 16px gap, eliminating stretched footer buttons and unbalanced column widths.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -119,6 +119,7 @@ index 5233b0304..bde4a1ae7 100644
 +</style>
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-12-07, the approved cleanup deleted confirmed factor research and VectorBT files across six clusters; the final staged summary showed 91 files changed and 16,935 deletions.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Backup done. Now deleting all six clusters.
@@ -129,6 +130,7 @@ D  vbt/strategies/signal_generators.py
  5 files changed, 4 insertions(+), 146 deletions(-)
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, review of `fund/1fb867e188a5.md` passed with score 73/100, approved_sha256 `21dfff602a37b65763af27b6da07bd41fa24ef391308451c957d9e9731390b2e`, approved_version 1, and no P0 blockers; P1 warnings concerned buy-cap value source for display_rows, export_advice_sqlite.py duplicate 收盘 text and trend_aux JS, and missing assertions for NDX/SPX caps, threshold boundaries, ⓘ rule text, and all-index consistency.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/1fb867e188a5.md","approved_sha256":"21dfff602a37b65763af27b6da07bd41fa24ef391308451c957d9e9731390b2e","approved_version":1,"verdict":"pass"}
@@ -23,6 +23,7 @@ On 2026-12-07, review of `fund/1fb867e188a5.md` passed with score 73/100, approv
 [Tokens] Prompt: 1632, Completion: 6652
 **assistant [peer=github.com-tyvt-fund]**: Plan passed review. The user already chose "按精简方案改（推荐）" with this exact scope, so I'll bind the approval and proceed without re-asking (scope unchanged).
 **user [peer=github.com-tyvt-fund]**: The file D:\plan\fund\1fb867e188a5.md has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 As of 2026-12-08, the release gate required agent-browser real-device verification, screenshots embedded and confirmed by the user before commit/push, then ZenTao 1497 writeback with a screenshot and cleanup; no second confirmation question was allowed after validation.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...18 |
@@ -18,6 +18,7 @@ As of 2026-12-08, the release gate required agent-browser real-device verificati
 28 | - 计划已 approved/human_confirmed，用户三项已确认，**禁止再问**；禅道任务验证通过即默认提交推送+回写，禁止二次问。
 29 | - 前端验证门 P0：实机截图+内嵌+用户确认前禁止提交/推送/回写；回写 comment 必须附图。
 30 | - G 端前端零改；概算深链逐字不变；relBusinessCode 不作 projectId（预算/决算用 relBusinessId）；公共 NoticeList 禁改。...
+
 
 <!-- MEMORY_FIELDS
 {

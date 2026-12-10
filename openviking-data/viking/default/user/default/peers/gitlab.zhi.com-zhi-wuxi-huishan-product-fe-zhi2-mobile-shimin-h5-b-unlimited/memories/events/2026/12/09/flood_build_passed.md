@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the 苏住房防汛C端 build was verified. The watchdog `uni build -m test` run failed in 5 seconds; a direct `npx uni` run failed because it pulled a wrong global `uni` package (TypeError: Cannot assign to read only property 'name'), and the local bun `uni` bin was corrupted ('could not open bin metadata file', suggesting `bun install --force`). Running `npm run build` succeeded with only Sass deprecation warnings and completed the build, so both repositories now build.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]
@@ -92,6 +92,7 @@ More info: https://sass-lang.com/d/color-functions
 DONE  Build complete.
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

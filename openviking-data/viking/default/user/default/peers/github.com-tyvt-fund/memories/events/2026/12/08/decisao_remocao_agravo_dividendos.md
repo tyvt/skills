@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, o usuário decidiu, após análise de sensibilidade, remover a lógica de investimento dobrado ou agravo por retração dos índices de dividendos H30269/000922/930955. O plano aprovado prevê remoção integral da multiplicação do valor de compra, da linha "agravo por retração" em painel e relatório, do drawdownMult no frontend e do agravo independente em backtest_break_even.py, preservando o agravo dos índices de inovação dual 399006/000688 e o legacy 25%/35%. O plano correspondente estava aprovado, com human_confirmed=true, risk=low e review_override=false.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -35,6 +35,7 @@ Em 2026-12-08, o usuário decidiu, após análise de sensibilidade, remover a l�
 29 | - E10 `backtest_break_even.py:26-29,186-187`：`LOW_BUY_TRIGGER`/`LOW_BUY_SENSITIVITY` 独立回本测试加码（weights=1+SENS*boost）。
 30 | - E11 `tests/test_valuation_trend_sell.py:28-41` 红利阶梯单测；`:17-25` 双创（保留）；`:11-15` legacy（保留）。
 [Notice: 30 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=31; omitted=20; matched=50; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

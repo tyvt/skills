@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the handoff recorded a P0 verification gate: real-device verification, screenshots, embedded evidence, and user confirmation were required before submission, push, or ZenTao writeback, and the ZenTao comment had to include screenshots.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...md P0，链路终止只看第 4 节清空，与跳数无关，禁标最后一跳）。
@@ -8,6 +8,7 @@ On 2026-12-08, the handoff recorded a P0 verification gate: real-device verifica
 39 | - G 端前端零改；概算深链逐字不变；relBusinessCode 不作 projectId（预算/决算用 relBusinessId）；公共 NoticeList 禁改。
 40 | - **落点决策（hop2 已定，勿反复权衡）**：approved 计划第 3 步对外落点=`zhi2-autonomy` 的 `PublicityOwnerController`/`PublicityOwnerServiceImpl`，内部用 Feign 取数。保持落点免重新 plan_review+用户确认。推荐 5 步（VO 字段按事实 8 修正）：
 41 |   1. `zhi2-maintenance-api` 新增共享 VO（如 `api/maintenance/domain/OwnerProjectApplyVo`）：字段**用原始名** maintenanceApplyNo/applyName 或 maintenanceName/sortName/facilityName/displayState/applyTime；...
+
 
 <!-- MEMORY_FIELDS
 {

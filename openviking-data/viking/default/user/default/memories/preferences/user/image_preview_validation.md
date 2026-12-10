@@ -3,9 +3,11 @@ audit_status: valid
 last_checked: 2026-11-28T03:17:18+08:00
 verdict_note: 园区物管2.0 ImageGrid.vue 与 checkRequiredAppendix 命中，代码一致
 ---
-- Prefers ImageGrid.vue to use dictValue==='0' to detect image type and fix the index, avoiding undefined elem.remark access that broke preview.
-- Prefers AgencyBranchDetail save to validate required attachments via new utils/appendix.js checkRequiredAppendix in handleSave and before cancellation or logout.
-- Prefers FileList.vue extended to support additional file formats.
+
+- 倾向于让 ImageGrid.vue 使用 dictValue==='0' 来检测图片类型并修正索引，避免出现导致预览失败的 undefined elem.remark 访问。
+- 倾向于让 AgencyBranchDetail 的 save 通过新增的 utils/appendix.js checkRequiredAppendix 在 handleSave 中校验必填附件，并在取消或退出登录前也校验。
+- 倾向于扩展 FileList.vue 以支持更多文件格式。
+
 
 <!-- MEMORY_FIELDS
 {

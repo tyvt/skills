@@ -1,14 +1,16 @@
+# Bdc验证Client
+
+
 # BdcVerificationClient
-Java class identified as a reusable API in the zhi3-presale module.
+在 zhi3-presale 模块中被识别为可复用 API 的 Java 类。
 
-## Description
-- Located at zhi3-presale/src/main/java/com/zhishu/presale/leaseContract/contract/third/BdcVerificationClient.java.
-- Declared as public class BdcVerificationClient.
+## 描述
+- 位于 zhi3-presale/src/main/java/com/zhishu/presale/leaseContract/contract/third/BdcVerificationClient.java。
+- 声明为 public class BdcVerificationClient。
 
-## Context
-- Located under the com.zhishu.presale.leaseContract.contract.third package path.
-- Identified by the repository search as one of five reusable API hits.
-
+## 上下文
+- 位于 com.zhishu.presale.leaseContract.contract.third 包路径下。
+- 被仓库搜索识别为五个可复用 API 命中之一。
 
 <!-- MEMORY_FIELDS
 {

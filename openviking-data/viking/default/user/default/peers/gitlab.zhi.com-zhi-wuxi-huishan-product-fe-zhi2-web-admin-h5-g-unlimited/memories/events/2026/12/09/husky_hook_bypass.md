@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, broken husky hooks in zhi2-web-admin (Permission denied on pre-commit and prepare-commit-msg) blocked commits; --no-verify failed to help, so the agent bypassed all hooks by running git with -c core.hooksPath pointed at a nonexistent path, allowing commit d344540ed to land.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: ...husky/_/pre-commit': Permission denied
@@ -24,6 +24,7 @@ d344540ed
 d344540ed feat(列表): 所有列表页接入自定义列表显示按钮
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -19,6 +19,8 @@ Backend estate-manage da plataforma de gestão imobiliária de benefícios de Wu
 - Sem token retorna `令牌不能为空`; token falso retorna 500.
 - A validação ocorre em `SecurityUtils.getLoginInfo()` (SecurityUtils.java:68), com login injetado por `HeaderInterceptor.java:34`.
 
+
+
 <!-- MEMORY_FIELDS
 {
   "category": "Projeto",

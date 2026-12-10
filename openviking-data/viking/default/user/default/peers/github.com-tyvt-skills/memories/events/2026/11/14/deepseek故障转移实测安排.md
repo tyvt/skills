@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-14 指示下一轮联调时实测 deepseek failover：临时打断 cursor 主选跑一次 verify，确认落 workbuddy/deepseek-v4.1-flash 且返回合法 JSON。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 确认本地提交（Commit），不推送。但在 commit 前请确保：
@@ -14,6 +14,7 @@ _review.json 没有污染现有工作区的 git status（确认已被忽略或�
 2. **deepseek failover 实测**：联调时临时打断 cursor 主选跑一次 verify，确认落 `workbuddy/deepseek-v4.1-flash` 且返回合法 JSON。
 
 这两项在新一轮会话直接开工即可。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# 记录 Unregistered local page jump causes navigateTo failure（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T23:44:31+08:00

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a background pytest baseline for the fund repository was captured before cleanup and showed five collection errors: scripts/incremental_capital_test.py, tests/test_alphapurify_bridge.py, tests/test_factor_quantile_diagnosis.py, tests/test_vectorbt_workbench.py, and tests/test_volatility_quantile_backtest.py; missing dependencies included vectorbt, nbformat, and data.parquet_loader, and the job completed with exit code 0.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: I have a reliable dependency map now. Before deleting anything, let me capture a test baseline in the background (so I can distinguish pre-existing failures), then walk you through the candidates group by group.
@@ -78,6 +78,7 @@ ERROR tests/test_volatility_quantile_backtest.py
 **assistant [peer=github.com-tyvt-fund]**: Baseline captured — it already fails on exactly the clusters you're deleting (vectorbt, alphapurify, factor-diagnosis, volatility-quantile, incremental-capital: missing `vectorbt`/`nbformat`/`data.parquet_loader`). So cleanup will remove pre-existing collection errors, not create new ones.
 
 Per the workspace rule, destructive changes need an approved plan on record before I delete. Let me set that up.
+
 
 <!-- MEMORY_FIELDS
 {

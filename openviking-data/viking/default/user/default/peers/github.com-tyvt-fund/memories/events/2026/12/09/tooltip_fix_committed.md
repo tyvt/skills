@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, after the user verified that the fund chart tooltip showed the drawdown multiplier only inside the 回撤加码 detail row as "当前 N倍" with no standalone 倍投 line, the fix was committed as d4823b1 with message "fix(backtest): 去除 tooltip 中与回撤加码明细重复的独立倍投行" and pushed to origin/master.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"verify-confirm","selected":["验证通过，提交并推送"]}]}
@@ -14,6 +14,7 @@ To https://github.com/tyvt/fund
 d4823b1 fix(backtest): 去除 tooltip 中与回撤加码明细重复的独立倍投行
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

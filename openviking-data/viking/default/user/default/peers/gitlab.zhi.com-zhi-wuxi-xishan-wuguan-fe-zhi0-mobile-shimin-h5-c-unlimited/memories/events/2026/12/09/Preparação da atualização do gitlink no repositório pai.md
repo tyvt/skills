@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-09, o repositório pai foi mudado de yuanqu-wg para develop/v2.6.2, com o HEAD de zhi2-autonomy em 38d71a9b. Verificou-se que o repositório local estava à frente do remoto em um commit preexistente, 4cec1fe6 (chore: 更新zhi2-autonomy指针(表决详情楼幢号模糊搜索)), tendo c3c553c3 como ancestral. Planejou-se adicionar apenas zhi2-autonomy e registrar a atualização do gitlink para 38d71a9b, sem misturar o commit preexistente.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 编译干净通过（`MVN_EXIT=0`，class 已生成——develop/v2.6.2 没有 huishan 那 4 个预存在错误）。子模块已推送。现在处理父仓 gitlink：父仓主检出在 yuanqu-wg 带脏（zhi2-maintenance/zhi2-property 子模块内部脏属他人改动、.task-state/ 过程产物）。切到 develop/v2.6.2 前先 dry-run 式确认切换不会丢改动——直接试 checkout，失败即停。

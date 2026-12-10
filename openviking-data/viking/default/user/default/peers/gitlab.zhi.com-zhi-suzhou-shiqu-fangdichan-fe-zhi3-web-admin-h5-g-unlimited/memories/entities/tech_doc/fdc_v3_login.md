@@ -1,19 +1,19 @@
-# FDC V3 Backend And Login
 
-Technical setup discovered for real-machine verification and HTTP login against the fdc-v3 admin V3 build.
+# FDC V3 后端与登录
+针对 fdc-v3 admin V3 构建进行实机验证和 HTTP 登录时发现的技术配置。
 
-## Gateways
-- The dead local backend gateway was `127.0.0.1:8080`; a customer-test gateway `58.210.252.230:9001` requires `Host 58.210.252.230`.
-- The nginx generator derives the `Host` header from the gateway URI host, so repointing fdc-v3 uat automatically produces the required Host.
-- Production gateway `https://fdc.zfcjj.suzhou.gov.cn:8089/sys/fdc/prod-api/` serves v2 only and returns 404 for `/api/v3.0/code`, so it cannot support V3 login.
-- The real V3 backend came from `.env`: `http://unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.dev.zhi.com` with base `/api/v3.0`; `/api/v3.0/code` returned 200 with a base64 JPEG captcha.
+## 网关
+- 失效的本地后端网关是 `127.0.0.1:8080`；客户测试网关 `58.210.252.230:9001` 需要 `Host 58.210.252.230`。
+- nginx 生成器从网关 URI 的主机派生 `Host` 头，因此把 fdc-v3 uat 重新指向该网关会自动生成所需的 Host。
+- 生产网关 `https://fdc.zfcjj.suzhou.gov.cn:8089/sys/fdc/prod-api/` 只服务 v2，对 `/api/v3.0/code` 返回 404，因此无法支持 V3 登录。
+- 真正的 V3 后端来自 `.env`：`http://unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.dev.zhi.com`，base 为 `/api/v3.0`；`/api/v3.0/code` 返回 200 并给出一张 base64 JPEG 验证码。
 
-## Login Flow
-- V3 uses `/api/v3.0/code` and `/api/v3.0/security/auth/userLogin`, not the v2 paths that `captcha-login.mjs` defaults to.
-- The dev `/api/v3.0/code` response includes `captcha` (the answer), `uuid`, and the image together.
-- V3 uses a custom `encryptPassword`, not the G-end AES key used by the captcha-login script.
-- Auth token key is `Admin-Token` (243-character token); `getInfo` returned admin with `*:*:*` permissions.
-- The login page stores the token in sessionStorage; setting the token alone is not enough because the route guard removes it unless the app's own login flow also sets the Vuex state.
+## 登录流程
+- V3 使用 `/api/v3.0/code` 和 `/api/v3.0/security/auth/userLogin`，而不是 `captcha-login.mjs` 默认使用的 v2 路径。
+- 开发环境 `/api/v3.0/code` 的响应同时包含 `captcha`（答案）、`uuid` 和图片。
+- V3 使用自定义的 `encryptPassword`，而不是验证码登录脚本使用的 G 端 AES 密钥。
+- 认证 token 键为 `Admin-Token`（243 字符的 token）；`getInfo` 返回 admin，权限为 `*:*:*`。
+- 登录页把 token 存入 sessionStorage；仅设置 token 不够，因为除非应用自身的登录流程也设置 Vuex 状态，否则路由守卫会移除它。
 
 
 <!-- MEMORY_FIELDS

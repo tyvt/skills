@@ -1,12 +1,14 @@
-# Summary
-On 2026-12-07, the file `D:\plan\fund\20261207-1147-inline-advice-cdn.md` was created after the todo gate, and the assistant sent it for review.
-# 2026-12-07 (Monday) ChatLog:
+
+# 摘要
+2026-12-07，在 todo 门禁之后创建了文件 `D:\plan\fund\20261207-1147-inline-advice-cdn.md`，助手将其送审。
+# 2026-12-07（星期一）聊天记录：
 **user [peer=github.com-tyvt-fund]**: <path>D:\plan\fund\20261207-1147-inline-advice-cdn.md</path>
 <type>file</type>
 <content>
-Created file
+已创建文件
 </content>
-**assistant [peer=github.com-tyvt-fund]**: Now I'll send the plan for review.
+**assistant [peer=github.com-tyvt-fund]**: 现在将计划送审。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-07，用户要求核对Cursor导入是否遗漏；助理核实99个Cursor项目（sessions.jsonl 99项↔out/distilled-local/cursor 99目录）、5677条会话、2586个不重复标题，missingTitles=0无标题缺口，done文件99个齐备；27个项目0条草稿属预期去重/无抽取，非导入失败。历史噪音苏州市房地产监测V3-rest（failedZero:13）现无distill目录，主项目V3的602个title已全部在done，不算现行遗漏。
 # 2026-11-07 (Saturday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 暂停定时任务，再次核对是否所有对话都已经导入成功，有没有遗漏。如果没有就开始进行质量检查
@@ -25,6 +25,7 @@
 **关于「每一通对话都有一条记忆」**：管线按 **会话 → bundle/distill → 记忆条目** 工作，**不是 1 会话 = 1 条 OV 记忆**；27 个项目 0 条草稿属预期（会话已走过 distill，只是没产出新事实）。
 
 **历史噪音（不影响当前缺口）**：日志里曾有 **`苏州市房地产监测V3-rest`**（`failedZero: 13`），现 **无对应 distill 目录**；主项目 **V3 的 602 个 title 已全部在 done**，**不算现行遗漏**。...
+
 
 <!-- MEMORY_FIELDS
 {

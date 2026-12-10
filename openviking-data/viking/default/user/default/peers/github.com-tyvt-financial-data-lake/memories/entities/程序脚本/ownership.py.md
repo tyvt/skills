@@ -1,4 +1,4 @@
-# ownership.py
+# ownership.py（实体记录）
 数据湖选股模块中的实控人归属判定脚本，加载国资白名单/黑名单并供 screen_sz.py、screen_sh.py 调用。
 
 ## 功能
@@ -16,6 +16,17 @@
 - 被 screen_sz.py、screen_sh.py import 复用
 - 治理核查流程见实体「governance_check」
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-financial-data-lake",
+  "category": "程序脚本",
+  "name": "ownership.py",
+  "source_extraction_id": "2571d6307e8e4e6f99943d20ceca54c3",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

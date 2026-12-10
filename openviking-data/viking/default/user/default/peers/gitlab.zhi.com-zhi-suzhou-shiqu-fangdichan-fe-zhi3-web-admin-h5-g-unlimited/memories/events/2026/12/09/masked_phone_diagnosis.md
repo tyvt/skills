@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, investigation traced bug7389's blocked save to zhi2-web-admin/src/views/company/companyRecordAgency/change/detail.vue:184, which applied the contactPhone regex to legalPersonPhone; the change-detail API returns that field desensitized (for example 136****5155), and the asterisk characters fail the regex. Browser reproduction was blocked because the UAT site was unreachable (connection refused, no nginx process), so diagnosis relied on code and screenshot evidence. Codebase convention in formatters/index.js:17 and maskPersonName.js:11 treats values containing * as already desensitized.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom=D:\repository\苏州市房地产监测V3; cwdSource=workingDirectory.]
@@ -63,6 +63,7 @@ On 2026-12-09, investigation traced bug7389's blocked save to zhi2-web-admin/src
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Root cause confirmed: `companyRecordAgency/change/detail.vue:184` applies `contactPhone` regex to `legalPersonPhone`, but the change-detail API returns it desensitized (`136****5155`). The regex rejects `*`, blocking save. Codebase convention (`formatters/index.js:17`, `maskPersonName.js:11`) treats `*` as "already desensitized, skip".
 
 Let me check whether I can bring up the site for the later verification gate.
+
 
 <!-- MEMORY_FIELDS
 {

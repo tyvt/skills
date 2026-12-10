@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the workspace switched from dev-v0 to dev-v2 at `a50d085`, and the branch was confirmed up to date with `origin/dev-v2`.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: stash 已保护你的改动（本地 dev-v2 与远端一致 a50d085）。现在切到 dev-v2 并只读盘点其公告/消息页结构，定位 1497 前端落点：
@@ -23,6 +23,7 @@ src/static/images/ai/notice.png
 App.vue api components env.d.ts env hooks main.ts manifest.json pages-suggest pages.json pages pages_benefit pages_common pages_facility pages_maint_fund pages_maintain_project pages_my pages_owner pages_poll pages_property pages_publicIncome shime-uni.d.ts static store styles uni.scss utils
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

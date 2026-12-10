@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08 17:10:32.620+08:00, uma chamada Feign de `zhi2-autonomy` para `zhi2-maintenance` em `GET http://zhi2-maintenance/v2.0/maintenance/miniapp/owner/listProjectApplyByProjectId?projectId=64162` retornou 404; a exceção foi registrada em `autonomy-run2.log`, passou por `PublicityOwnerServiceImpl.java:114` e `PublicityOwnerController.java:43`, e autonomy retornou `{"code":500,"msg":"系统异常"}`.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -30,6 +30,7 @@ feign.FeignException$NotFound: [404] during [GET] to [http://zhi2-maintenance/v2
 `GET http://zhi2-maintenance/v2.0/maintenance/miniapp/owner/listProjectApplyByProjectId?projectId=64162` → 404 → autonomy wraps as `{"code":500,"msg":"系统异常"}`.
 
 Let me check whether local maintenance has this mapping or Feign routed to a stale remote instance.
+
 
 <!-- MEMORY_FIELDS
 {

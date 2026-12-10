@@ -1,9 +1,11 @@
-# Summary
-github.com-tyvt-skills captured the test baseline on 2026-11-14 before any source edits: selftest 21 passed and pytest 159 passed for the langgraph-orchestrator project.
-# 2026-11-14 (Saturday) ChatLog:
-**assistant [peer=github.com-tyvt-skills]**: The orchestrator-gate wants a todo list before editing. I have one but need to refresh it as in_progress. Baseline is already captured (selftest 21 pass, pytest 159 pass) — I'll note that. Let me update the todo list.
+
+# 摘要
+github.com-tyvt-skills 于 2026-11-14 在任何源码改动前采集了测试基线：langgraph-orchestrator 项目 selftest 21 项通过、pytest 159 项通过。
+# 2026-11-14（星期六）ChatLog：
+**assistant [peer=github.com-tyvt-skills]**：orchestrator-gate 要求编辑前先有 todo 列表。我已有但需刷新为 in_progress。基线已采集（selftest 21 通过、pytest 159 通过）——我会注明。现在更新 todo 列表。
 ...
-**assistant [peer=github.com-tyvt-skills]**: Baseline already captured this session (selftest 21 pass, pytest 159 pass — before any source edits). Now retry the edit.
+**assistant [peer=github.com-tyvt-skills]**：本次会话已采集基线（selftest 21 通过、pytest 159 通过——在任何源码改动前）。现在重试编辑。
+
 
 <!-- MEMORY_FIELDS
 {

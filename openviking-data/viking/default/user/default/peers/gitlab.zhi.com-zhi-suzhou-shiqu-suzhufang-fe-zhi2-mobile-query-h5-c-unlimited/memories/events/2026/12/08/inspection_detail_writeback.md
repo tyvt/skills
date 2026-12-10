@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user confirmed the fix for bug 7333 (missing detail content in mid-flood inspection and post-flood inspection work orders) and requested submission and ZenTao writeback. The code fix was verified as already committed in HEAD (25ec2dd fix(bug7333/bug7334): 汛中巡检表头字段展示 + 救援详情现场照片回填) and pushed, with dev showing ahead=0 behind=0 and a clean worktree. The fix restored header-level fields dropped by inspectionRowToRecord in stores/flood.ts and added display blocks in detail/index.vue: 抢险处置情况/险情处置结果 for mid-flood and 整改与复盘 for post-flood. For the writeback, two verification screenshots were uploaded (fileID 26141 for mid-flood, 26142 for post-flood); bug 7333 details were queried (status active, openedBy lichandan, assignedTo tiany, product 79, project 141, execution 142, only opened/assigned/edited actions and no prior comments); and a database transaction session was opened to mark it resolved with resolution fixed, resolvedBy tiany, and assignedTo lichandan.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: {"answers":[{"id":"verify","selected":["确认通过，提交并回写"]}]}
@@ -68,6 +68,7 @@ database: zentao
 transactions: enabled
 
 Pass session_id to dbx_execute_query to run every query on the same pinned connection. Close with dbx_close_session when done.
+
 
 <!-- MEMORY_FIELDS
 {

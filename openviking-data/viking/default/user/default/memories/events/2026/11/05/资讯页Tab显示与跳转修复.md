@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 修复行业资讯页两处UI问题：1) Tab 竖排因 ul/li 在微信小程序中 flex 布局失效，改为 scroll-view+view 横向 tab 并修正切换逻辑避免清空选中态；2) 列表项点击无法进详情因自定义组件 base-card 用 @click，改为外层 view 包裹加 @tap 触发 goDetail，内部 div 改 view。修改 pages_main/news/index.vue 与 components/article/ListIndex.vue。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】81595210-d77b-4b6b-b35b-a2d8a5bf4a14
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

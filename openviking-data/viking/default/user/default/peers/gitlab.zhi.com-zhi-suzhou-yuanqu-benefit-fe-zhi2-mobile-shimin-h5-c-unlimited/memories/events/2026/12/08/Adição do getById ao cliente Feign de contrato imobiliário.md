@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, foram aplicadas duas edições no submódulo zhi2-property: `getById(Long)` retornando `JsonResult<PropertyContractVo>` foi adicionado à interface Feign `RemotePropertyContractService` e o override correspondente à `RemotePropertyContractFallbackFactory`. Isso corrigiu o erro de compilação preexistente em `OwnerCommitteeVersionServiceImpl.java:1307`, introduzido pelo commit f1624174 (task 1641, 2026-12-07), que chamava `getById` sem que o submódulo fornecesse o método correspondente.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Root cause confirmed: commit f1624174 (task 1641) added the caller `getById` but the `zhi2-property` submodule was never given the matching Feign method. The server already exposes exactly `GET /v2.0/property/propertyContract/{propertyContractId}` → `JsonResult<PropertyContractVo>`. Minimal fix: add that one method to the Feign interface + its fallback. No caller logic change, no semantic drift.

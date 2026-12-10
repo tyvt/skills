@@ -1,10 +1,11 @@
-# Summary
+# 摘要
 On 2026-12-09, request.ts in the flood consumer app was updated so handleUnauthorized uses the portal-aware redirect from usePortalNav.ts.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Now update request.ts `handleUnauthorized` to use the portal-aware redirect (no cycle: usePortalNav doesn't import request).
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\repository\苏住房防汛C端\src\utils\request.ts has been updated successfully.
 ...
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\repository\苏住房防汛C端\src\utils\request.ts has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

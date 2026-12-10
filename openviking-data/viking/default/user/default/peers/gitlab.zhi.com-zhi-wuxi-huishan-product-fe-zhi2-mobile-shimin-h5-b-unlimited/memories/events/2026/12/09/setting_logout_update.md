@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, pages/portal/setting/index.vue in the flood consumer app was updated with the same logged-out pattern and template changes for name, loginName, phone, verified status rows, and the logout button.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Now the setting page. Let me apply the same pattern.
@@ -17,6 +17,7 @@ On 2026-12-09, pages/portal/setting/index.vue in the flood consumer app was upda
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\repository\苏住房防汛C端\src\pages\portal\setting\index.vue has been updated successfully.
 ...
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\repository\苏住房防汛C端\src\pages\portal\setting\index.vue has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

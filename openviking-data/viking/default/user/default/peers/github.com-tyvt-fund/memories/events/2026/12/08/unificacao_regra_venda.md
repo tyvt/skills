@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, o código backtest_trade_signals.py mostrava a venda trailing unificada para três índices, com ganho não realizado mínimo de 50%, retração mínima de 15% desde o pico e permanência mínima de 90 dias. A lógica antiga de venda por faixa de valuation, spread, MA200, PEG e TTM-PE foi removida, restando apenas essa regra.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -40,6 +40,7 @@ Em 2026-12-08, o código backtest_trade_signals.py mostrava a venda trailing uni
 178 |     buy_fn,
 179 |     index_code,
 [Notice: 35 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=180; omitted=1233; matched=1412; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

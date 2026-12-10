@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the four-group smoke run of the dividend B-gate dual-indicator ablation verified that environment overrides took effect: H30269 buy counts fell from 1988 to 1410 when spread_floor increased from 0 to 50 and from 1938 to 1660 when pe_ceil decreased from 100 to 70.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -26,6 +26,7 @@ On 2026-12-07, the four-group smoke run of the dividend B-gate dual-indicator ab
 20 | | pe=70 | spread=20/pe=70 | 930955 | 1589 | -13.60% | 8.79% | — | 0.57% |
 [Notice: 20 items displayed; complete=true; TruncatedBy: none; nextOffset=21; omitted=0; matched=20; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: 冒烟验证通过：env 覆盖确实生效——买入次数随阈值单调变化（H30269 spread 0→50：1988→1410；pe 100→70：1938→1660）。现在跑全量消融（8 组），后台 + 等待。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,6 @@
-- Prefers removing low-value texts and corresponding logic from the trading panel, specifically the triggered-vs-non-triggered subsequent gap and valid-count display.
+
+- 偏好从交易面板移除低价值文案及对应逻辑，尤其是「已触发 vs 未触发」后续缺口与有效计数显示。
+
 
 <!-- MEMORY_FIELDS
 {

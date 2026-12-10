@@ -1,4 +1,4 @@
-# ZenTao Bug 7172
+# 禅道 Bug 7172
 ZenTao bug 7172, "repair report uploads one image but shows two", had its fix landed and built by 2026-12-02; hop2 advanced real-device validation from the login captcha blocker to single-image success, then reached the 1.00M handoff threshold and scheduled hop3 without changing code.
 
 ## Bug and fix baseline

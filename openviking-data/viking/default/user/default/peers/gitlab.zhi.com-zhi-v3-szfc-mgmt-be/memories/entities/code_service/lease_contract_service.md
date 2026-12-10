@@ -1,4 +1,4 @@
-# LeaseContractServiceImpl
+# LeaseContractServiceImpl（实体记录）
 LeaseContractServiceImpl.java is the lease-contract filing service implementation in the zhi3-presale module.
 
 ## Location And Imports
@@ -14,7 +14,6 @@ LeaseContractServiceImpl.java is the lease-contract filing service implementatio
 ## BDC Verification Data
 - The service checks whether entity.getBdcVerifyData() is blank and formats entity.getBdcVerifyTime() with DateUtils.YYYY_MM_DD_HH_MM_SS.
 - It parses entity.getBdcVerifyData() into JSONObject, handles a null bdcData, and reads JSONArray fwArray from key fwlist.
-
 
 <!-- MEMORY_FIELDS
 {

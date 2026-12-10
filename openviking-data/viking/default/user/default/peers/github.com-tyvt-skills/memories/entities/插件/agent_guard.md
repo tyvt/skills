@@ -1,4 +1,4 @@
-# agent-guard
+# agent-guard（实体记录）
 dsh 仓库中用于拦截代理探索漂移与坏账行为的防护插件。
 ## 规则与修复
 - 探索漂移三规则原在 config.js 中默认 enabled:false / mode:'off'（失实），2026-11-14 修复为 enabled:true / mode:'warn'（commit ba1fadce）
@@ -12,6 +12,17 @@ dsh 仓库中用于拦截代理探索漂移与坏账行为的防护插件。
 ## 相关技能与规范
 - 配套 dsh-explore 探索外包 skill，把探索任务外包给子代理执行
 - AGENTS.md 扇出节规定：派发子代理必须带行号锚点
+
+<!-- MEMORY_FIELDS
+{
+  "category": "插件",
+  "name": "agent_guard",
+  "source_extraction_id": "3e8b95a025e44ab28fec18bb12842733",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

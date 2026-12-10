@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-13 对助手提出的 openviking-autostart skill 方案提出 7 项修正意见：先确认未知启动命令、明确后台启动语义、收紧 context 缺失误报、加端口监听幂等防并发、改 event memory 字段与措辞、区分 auth_mode 与健康、补 skill description 可发现性；结论要求先确认启动命令与幂等逻辑再落文件。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 需要修正的问题
@@ -41,6 +41,7 @@ openviking-context 缺失可能是首次会话、记忆为空、该轮不需要�
 补"启动前检查端口是否已监听"的幂等逻辑（解决并发冲突）。
 
 这两点确定后，其余是措辞和字段细化，可以直接送 plan_review 并落文件。当前状态送 review 大概率会被打回"启动命令未定义"。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, after stopping service 9606, the clean baseline rebuild for estate-manage completed with EXIT=0, confirming the earlier failure was environmental rather than a compile error.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -14,6 +14,7 @@ EXIT=0
     private List<Long> selfDecisionRangeIds(Long decisionId) {
         try {
             CtUserLoginInfo ctUser = SecurityUtils....
+
 
 <!-- MEMORY_FIELDS
 {

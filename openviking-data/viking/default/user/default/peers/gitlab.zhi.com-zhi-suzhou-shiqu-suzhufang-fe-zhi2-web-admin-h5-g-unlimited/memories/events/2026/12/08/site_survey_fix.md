@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, tiany requested switching the main checkout and zhi2-web-admin submodule to the maintenance fund branch develop/v2.6.2-suzhufang-maintain, fixing ZenTao bug 7357 where site survey management opened a blank page, and globally checking for similar problems.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 主子模块切到维修资金分支，然后修复bug，全局排查；类似问题
@@ -47,6 +47,7 @@ http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7357
   task/2468-top-nav
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

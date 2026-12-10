@@ -1,4 +1,4 @@
-# agent_cost_hygiene
+# agent cost hygiene（实体记录）
 agent-cost-hygiene 是 DSH 技能仓库中的场景 skill，用于封装成本管控的会话纪律，避免污染全局 AGENTS.md。
 
 ## 用途
@@ -12,6 +12,17 @@ agent-cost-hygiene 是 DSH 技能仓库中的场景 skill，用于封装成本�
 ## 关系
 - 位于 D:\repository\skills\agent-cost-hygiene\SKILL.md，与 tool-call-hygiene 等同级。
 - 2026-11-10 由落点 4 新建，提交 1c1c0e16（仅提交未推送）。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "deepseek-harness-default-workspace",
+  "category": "技能",
+  "name": "agent_cost_hygiene",
+  "source_extraction_id": "78d1d5d60eff40019d7ad19085125622",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

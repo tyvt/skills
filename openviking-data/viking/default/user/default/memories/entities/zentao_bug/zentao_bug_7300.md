@@ -1,4 +1,4 @@
-# Bug 7300
+# Bug 7300（记录）
 Bug 7300 is an active ZenTao code error reported on 2026-12-07: in maintenance fund refund details, selecting the refund scope and clicking the Refund Interest Calculation button did not open the refund interest dialog.
 
 ## Basic Information
@@ -23,7 +23,6 @@ Bug 7300 is an active ZenTao code error reported on 2026-12-07: in maintenance f
 - Observed mismatch: the receiving bank was labeled “中国工商银行股份有限公司俄罗斯人民币业务清算行” while the payee name was “中国工商银行”, suggesting a data mismatch.
 - Refund applicant name/phone, refund reason, and remarks were all “-”.
 - In read-only mode, Edit, Submit, + Add, and Refund Interest Calculation remained visible/enabled; Delete was greyed out.
-
 
 <!-- MEMORY_FIELDS
 {

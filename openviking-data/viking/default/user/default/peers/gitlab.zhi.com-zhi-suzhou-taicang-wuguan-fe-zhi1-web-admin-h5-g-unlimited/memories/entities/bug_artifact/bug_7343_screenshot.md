@@ -1,4 +1,4 @@
-# Bug 7343 screenshot
+# Bug 7343 screenshot（记录）
 The PNG attachment for bug 7343 shows the application's blue top navbar and white navigation bar.
 ## File
 - Path: `D:\禅道附件\bug\7343\file26144_image.png`.
@@ -10,7 +10,6 @@ The PNG attachment for bug 7343 shows the application's blue top navbar and whit
 ## Visual Details
 - The red-boxed area contained no visible text; the navbar height was estimated at about 50-60 pixels.
 - A very thin, near-white or light-gray semitransparent horizontal line, about 1 pixel thick, crosses the middle of the blue top bar as decoration; it is not a text underline or menu container border.
-
 
 <!-- MEMORY_FIELDS
 {

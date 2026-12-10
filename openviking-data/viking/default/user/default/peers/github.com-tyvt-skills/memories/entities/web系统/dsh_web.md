@@ -1,4 +1,4 @@
-# DSH Web
+# DSH Web（记录）
 DSH Web 是 dsh 的 Web 编排系统，使用 LangGraph 与 Magpie 进行多模型编排。
 
 ## 模型编排与路由
@@ -12,6 +12,17 @@ DSH Web 是 dsh 的 Web 编排系统，使用 LangGraph 与 Magpie 进行多模�
 - 截至 2026-11-14，skill 目录 40 项，其中 `dsh-harness-dev-context` 禁用。
 - 截至 2026-11-14，每步固定上下文约 14.6k token。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "Web系统",
+  "name": "dsh_web",
+  "source_extraction_id": "19f1674e77c6444a9ef773adf8d7b926",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

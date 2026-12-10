@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25, the misplaced maintenance migration was reverted from develop/v2.6.2-suzhufang using a reversible revert instead of force-pushing; after the remote advanced to 3e67b686 with teammates' commits, the revert was rebased on top and pushed as cleaned tip 0536eb883.
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: e0015f8a650f826c9811cc545bb550d2ea2d8e05
@@ -38,6 +38,7 @@ On 2026-11-25, the misplaced maintenance migration was reverted from develop/v2.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Remote suzhufang advanced to `3e67b686` (others' commits on top of the migration). My revert must be rebased onto it — never force-push, since teammates built on `e0015f8a6`. Need a clean tree for rebase, so stash the unrelated flood/screen dirt first.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Rebase clean: revert now sits on top of all teammates' commits, migration removed, others' work preserved. Push suzhufang (fast-forward now), then handle parent gitlink.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Submodule done: both branches pushed, migration removed from suzhufang (`0536eb883`), preserved teammates' work, feature branch intact. Now the parent: it's behind 3, must integrate those first, then bump gitlink to the **cleaned** suzhufang tip (`0536eb883`) — never the feature commit. Fetching parent origin first since it may also have advanced.
+
 
 <!-- MEMORY_FIELDS
 {

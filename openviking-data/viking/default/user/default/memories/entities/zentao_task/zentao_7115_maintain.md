@@ -1,4 +1,4 @@
-# Zentao 7115 Multi-Issue Vote Result Maintenance Fix
+# 禅道 7115 Multi-Issue Vote Result Maintenance Fix
 Zentao task 7115 fixed the `this.$parent.getList is not a function` error when maintaining results on completed multi-issue vote records in Huishan Phase 2G zhi2-web-admin.
 
 ## Fix Scope
@@ -21,7 +21,6 @@ Zentao task 7115 fixed the `this.$parent.getList is not a function` error when m
 - A `[handoff-required]` P0 fired at the 1.00M auto-handoff threshold; per the established AGENTS.md P0 (2026-11-23) no-maxHops rule, the agent wrote a handoff doc, scheduled the next hop, and stopped rather than finishing in this session.
 - Handoff doc `D:/plan/惠山二期G/HANDOFF-CHAIN-禅道7115多议题表决维护结果修复-hop29-20261201-1003.md` has 9 sections with 2 unfinished items; hop30 was scheduled for 2026-12-01 10:03:37 in a new session.
 - Pending for hop30: write back to Zentao 7115 with the verification image attached, then clean TEMP artifacts and report chain termination; the image was retained in TEMP until writeback.
-
 
 <!-- MEMORY_FIELDS
 {

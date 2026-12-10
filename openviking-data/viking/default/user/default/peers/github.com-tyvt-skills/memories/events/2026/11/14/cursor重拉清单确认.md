@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 用户要求重新拉取 cursor 清单确认剩余模型是否优秀（除 composer 外）。重拉后剩 21 个 cursor 模型（用户已关停部分），对照初筛结果：13个A档(6/6)、6个B档(5/6)、2个C档（composer-2.5 4/6、gemini-4-carbon 4/6+1err）。除 composer-2.5 与 gemini-4-carbon 外，其余 19 个均初筛优秀（A/B档）。初筛仅验 JSON 顺从+关键路由，不等于全量质量排名。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 再拉一下清单，现在cursor剩下的是不是都是优秀的，除了composer之外
@@ -28,6 +28,7 @@
 ⚠️ 口径：这是 **6 题初筛**（工具选择/依赖/坏工具/直答/安全），只验 JSON 顺从 + 关键路由，**"优秀"=初筛过关，不等于全量 35 题质量排名**。B 档里有几个带 1 次网络 err（muse-spark-1.3@300k、kimi-k3 route4）属偶发，可全量复核。
 
 要不要我对这 19 个（或去掉重复变体后）跑全量 35 题，给真实质量排名？还是先把 gemini-4-carbon / composer-2.5 也关掉？
+
 
 <!-- MEMORY_FIELDS
 {

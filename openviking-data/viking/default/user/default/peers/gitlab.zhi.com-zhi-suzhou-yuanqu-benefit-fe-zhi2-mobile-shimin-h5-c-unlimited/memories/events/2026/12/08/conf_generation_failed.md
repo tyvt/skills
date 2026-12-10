@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, nginx site conf generation for 园区V2H5 failed because gen_nginx_sites.ps1 produced PowerShell parse errors involving unexpected closing braces, the `*.conf` filter, `rewrite` tokens, and a missing string terminator; the assistant attributed the failure to PowerShell 5.1 ANSI/UTF-8 handling of Chinese comments.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -55,6 +55,7 @@ EXIT=1
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The gen script is broken by PowerShell 5.1 ANSI/UTF-8 encoding on Chinese comments. I'll bypass it and write the site conf directly from an existing C-end template.
+
 
 <!-- MEMORY_FIELDS
 {

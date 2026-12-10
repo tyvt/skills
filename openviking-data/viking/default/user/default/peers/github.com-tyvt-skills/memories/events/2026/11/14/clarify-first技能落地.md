@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户提出需求：模型在不确定时应先向用户确认（账号密码/仓库地址/部署地址等仅用户可提供的信息），而非自行检索或猜测。助手于 2026-11-14 创建 clarify-first skill（仓库唯一源 D:\repository\skills\clarify-first\SKILL.md），复制安装到 C:\Users\Administrator\.dsh\skills\clarify-first\SKILL.md（SHA256 A7D6E5C6… 两份哈希一致，本会话已生效），在 AGENTS.md「提问与收尾」加「不确定先问（clarify-first）」指针，计划文件 .plan\clarify-before-act-20261114.md 置 approved + human_confirmed。是否提交 git 待用户确认。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我需要做一个skill，或者设置，让模型不确定的时候多问我问题，比如账号密码这种的，肯定只能问我。还有仓库地址啊，部署地址啊，都可以问我一下，这样省很多自己检索确认的工作，给我一个方案，也可以不是skill。
@@ -28,6 +28,7 @@
 下次会话起，遇到账号密码/仓库地址/部署地址这类只能你提供的信息，模型会先弹选项问你，而不是自己去翻找或猜。
 
 要提交到 git 仓库吗？仅提交 / 提交并推送 / 暂不处理——你说了我再动。
+
 
 <!-- MEMORY_FIELDS
 {

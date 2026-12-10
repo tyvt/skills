@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13，助理发现 route_miss 白名单（第182行）漏掉 pwsh，导致 pwsh 误选未被记为 MISS；pwsh 会真的执行命令而非生成代码。修复后矩阵复测 pwsh 误选被正确记为 miss=True。提交 f8dec839。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 三态设计和 MISS 去向做得对，但 n=1 的 100% MISS 已经足够强到“先修 prompt 再观察”，不需要等 30 条；批量重放脚本脱离会话上下文、需要新增 replay 态、且成本不为零，应该在“修 prompt + 真实流量”验证无效后再做。比批量数据更优先的，是先查 op:full vs op:tool 的比例——它决定分流到底跑没跑，而这个答案比 30 条 MISS 数据更根本。
@@ -18,6 +18,7 @@
 但那两条请求仍然选 `pwsh`，说明 prompt 对“修报错”这类仍然不够。我加一条针对性的约束。
 
 先看那两条为什么选 pwsh，检查具体 trace。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the assistant reported that the initial C-end and G-end baseline runs exited with Windows NTSTATUS codes -2147483645 and -1073740791 rather than compile errors, attributed them to concurrent build resource contention, and chose to rerun frontend baselines serially while backend changes proceeded.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: ...(Omitted 37347 bytes. Full formatted result stored at: C:\Users\ADMINI~1\AppData\Local\Temp\dsh-spill-6CAIQG\session-e9bc8421c80b\2e569f1efee2-job_output.txt. Use read with offset/limit, or grep this path to search within it.)
@@ -11,6 +11,7 @@ On 2026-12-09, the assistant reported that the initial C-end and G-end baseline 
 先起 G 端基线重跑,同时改后端(DTO + Controller):
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房C"; cwdSource="workingDirectory"]
 started background job bash-1f42e67fa207403a ("串行重跑 G 端基线构建")
+
 
 <!-- MEMORY_FIELDS
 {

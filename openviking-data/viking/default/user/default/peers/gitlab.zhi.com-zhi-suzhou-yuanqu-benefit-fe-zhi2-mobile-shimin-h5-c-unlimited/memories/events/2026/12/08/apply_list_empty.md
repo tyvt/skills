@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the deep-linked repair application page for `projectId=64162&stage=Y` showed the placeholder "Please select a repair application to view budget information" and an empty-state message meaning "No repair application records"; `GET /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=64162` returned `{"code":200,"data":[]}`, so no repair application was available for selection and the flow could not continue to the detail budget tab.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...alibaba.nacos.common.remote.client [printIfInfoEnabled,60] - [36d3f35d-bdae-4c56-bafb-9249e7865e86] Ack server push request, request = NotifySubscriberRequest, requestId = 222686
@@ -98,6 +98,7 @@ TRY 2 OK
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The page lands correctly but shows no apply items — "请选择维修申请查看预算信息". Let me capture the actual successful API response body with proper settle time to confirm whether project 64162 has applies.
+
 
 <!-- MEMORY_FIELDS
 {

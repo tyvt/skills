@@ -1,4 +1,4 @@
-# OpenViking Memory Audit
+# OpenViking Memory Audit（记录）
 A recurring read-only OpenViking memory audit run by github.com-tyvt-skills with 45-item samples and a 7-day cooldown.
 
 ## Scope and Workflow

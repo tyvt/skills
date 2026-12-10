@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09 during Pipeline #25047, after a cp missing file operand error, the build script listed 26 api/server jars under target/lib, created develop-v2.6.2.tar.gz containing target/lib/ and ./bootstraps.lst, and uploaded it to devops.zhi.com with response code 0, deploymentId 1097, and size 171.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...apache.org/confluence/display/MAVEN/UnresolvableModelException
@@ -42,6 +42,7 @@ upload zs devops result: {"code":0,"data":{"deploymentId":1097,"size":171}}
 Build End.
 Uploading artifacts...
 Runtime platform                                    arch=amd64 os=linux pid=32713 revision=656c1943 version=16.9.0...
+
 
 <!-- MEMORY_FIELDS
 {

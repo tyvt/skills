@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, applying stash zt1497-hop10-miniapp to develop/v2.6.2-yuanqu-wg left a UU conflict in MiniAppController lines 83-89; the stash entry was kept. The assistant found mfAccountAuthHelper still referenced at lines 127-128 and to be kept, while remoteCompanyRecordService had no references, and the resolution was still open.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -92,6 +92,7 @@ import com.zhishu.property.api.house.domain.HouseCertVo;
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: `mfAccountAuthHelper` 在 127-128 行有实际引用，因此必须保留；`remoteCompanyRecordService` 没有引用。核对园区分支是否有 MfAccountAuthHelper 类：
+
 
 <!-- MEMORY_FIELDS
 {

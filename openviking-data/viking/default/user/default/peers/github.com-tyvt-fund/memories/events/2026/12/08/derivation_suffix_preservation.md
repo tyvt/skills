@@ -1,11 +1,13 @@
-# Summary
-Four edits to D:\repository\fund\web\advice_engine.js added derivation-suffix extraction and preserved that suffix when recomputing low, high, and range details on 2026-12-08.
-# 2026-12-08 (Tuesday) ChatLog:
-**assistant [peer=github.com-tyvt-fund]**: Now the JS recompute path — add a derivation-suffix extractor and preserve it in the three rebuilt details.
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\web\advice_engine.js has been updated successfully.
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\web\advice_engine.js has been updated successfully.
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\web\advice_engine.js has been updated successfully.
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\web\advice_engine.js has been updated successfully.
+
+# 摘要
+2026-12-08，对 D:\repository\fund\web\advice_engine.js 的四处编辑加入了派生后缀提取，并在重算 low、high、range 详情时保留了该后缀。
+# 2026-12-08（星期二）聊天记录：
+**assistant [peer=github.com-tyvt-fund]**：现在处理 JS 重算路径——加入派生后缀提取器，并在三个重建的详情中保留它。
+**user [peer=github.com-tyvt-fund]**：文件 D:\repository\fund\web\advice_engine.js 已成功更新。
+**user [peer=github.com-tyvt-fund]**：文件 D:\repository\fund\web\advice_engine.js 已成功更新。
+**user [peer=github.com-tyvt-fund]**：文件 D:\repository\fund\web\advice_engine.js 已成功更新。
+**user [peer=github.com-tyvt-fund]**：文件 D:\repository\fund\web\advice_engine.js 已成功更新。
+
 
 <!-- MEMORY_FIELDS
 {

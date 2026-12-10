@@ -3,10 +3,12 @@ audit_status: valid
 last_checked: 2026-11-26T19:42:23+08:00
 verdict_note: 真实代码中存在 serachPoi（苏住房C newHouse/detail.vue）、onCategoryChange、clearBefore（无锡市区 facility/index.vue），加载态约定有据。
 ---
-- When switching list categories, in `onCategoryChange` first clear the list data (e.g. `facilityList`) then set `listLoading=true`; write the list back after the request finishes to avoid flashing old data.
-- When `listLoading` is true, render only the loading component (e.g. `<uni-load-more status="loading" />`) instead of the list content.
-- On first `onLoad`, call the data request (e.g. `serachPoi(..., { clearBefore: false })`) also through the loading state to avoid a blank screen.
-- Remove unused redundant code such as `nextTick` and `onShow`.
+
+- 切换列表分类时，在 `onCategoryChange` 中先清空列表数据（如 `facilityList`），再设置 `listLoading=true`；请求完成后再写回列表，避免闪现旧数据。
+- 当 `listLoading` 为 true 时，只渲染加载组件（如 `<uni-load-more status="loading" />`），而不渲染列表内容。
+- 首次 `onLoad` 时，也通过加载态调用数据请求（如 `serachPoi(..., { clearBefore: false })`），避免出现空白屏。
+- 移除未使用的冗余代码，例如 `nextTick` 和 `onShow`。
+
 
 <!-- MEMORY_FIELDS
 {

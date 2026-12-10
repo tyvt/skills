@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，完成 dsh-token-models 插件开发：手写 lib/client.js（ESM factory，会话视图新增 Models 标签页渲染 contextTimeline.cost 每模型分桶）、最小 lib/index.js、package.json（dsh.client 声明）、cordis.patch.yml。文件部署至 D:\repository\skills\dsh\token-models、~/.dsh/token-models、node_modules/dsh-token-models 三处一致；加入 ~/.dsh/profiles/web/package.json 的 dependencies 与 bundles，dsh --dump-config 确认入组合树。
 # 2026-11-12 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Now the client bundle — hand-authored ESM factory that registers a new `conversation.view` tab "Models" rendering per-model tokens from `useProjection('contextTimeline').cost`.
@@ -102,6 +102,7 @@ The only remaining step is **restarting the web server (PID 3860)** so it loads 
 - [lib/client.js](D:\repository\skills\dsh\token-models\lib\client.js) —「Models」标签页组件（手写 ESM factory）
 - [lib/index.js](D:\repository\skills\dsh\token-models\lib\index.js) — server 挂载点
 - [package.json](D:\repository\skills\dsh\token-models\package.json) · [cordis.patch.yml](D:\repository\skills\dsh\token-models\cordis.patch.yml) · [README.md](D:\repository\skills\dsh\token-models\README....
+
 
 <!-- MEMORY_FIELDS
 {

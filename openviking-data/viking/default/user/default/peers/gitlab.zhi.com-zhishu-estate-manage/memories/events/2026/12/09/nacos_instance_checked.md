@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, Nacos namespace `wuxi-xishan-benefit` listed zhi2-autonomy instance `192.168.1.129:9606` as healthy and enabled with weight 1.0 and metadata `register.source=SPRING_CLOUD`; local logs showed Nacos connections and registration finished at 16:36:46.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 接受你的判断，从我这边查起——不再归因远程环境。先拿一个关键事实：nacos 上 `wuxi-xishan-benefit` 里 zhi2-autonomy 的实例列表，看网关实际路由到的实例和我启动的实例是否一致。
@@ -13,6 +13,7 @@ ip=192.168.1.129 port=9606 healthy=True enabled=True weight=1.0 metadata={'prese
 321:2026-12-09 16:36:46.512  INFO 5072 --- [           main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP zhi2-autonomy 192.168.1.129:9606 register finished
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

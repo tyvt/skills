@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-09, o usuário executou a compilação basal em segundo plano, identificada como tarefa bash-40d698d0feaa49ee, para distinguir erros pré-existentes; a execução terminou com código de saída 0, mas o log mostrou falhas em OwnerCommitteeUserServiceImpl.java:144, 145 e 247 e AppDecisionChartServiceImpl.java:725. Os erros foram classificados como decorrentes de incompatibilidade de versão de jars de dependência remota e não relacionados às alterações feitas na sessão.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]

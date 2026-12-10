@@ -1,3 +1,5 @@
+# zs advanced query（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T02:16:38+08:00
@@ -17,6 +19,16 @@ verdict_note: 苏住房G zs-advanced-query.vue 命中 placeholder=请选择 与 
 - 验证：用户要求公共查询-物业管理区域查询操作符下拉默认占位「请选择」、禁用时不显示；结论占位按启用/禁用区分，多操作符不再自动选中，仅固定操作符字段自动选中。
 - 涉及文件：zhi2-web-admin/src/components/zs-advanced-query/zs-advanced-query.vue、src/views/publicQuery/complex/index.vue
 - 所属项目：苏住房G；来源会话：429acee0-eca5-4450-8610-60939deb48d6；代码基线：5ccda28
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "zs_advanced_query",
+  "source_extraction_id": "fa60d003d05a4982a4ab7a431b2de4be",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# 记录 Expenditure Contract Dialog Area Columns Lack Dictionary Formatter（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T23:40:27+08:00

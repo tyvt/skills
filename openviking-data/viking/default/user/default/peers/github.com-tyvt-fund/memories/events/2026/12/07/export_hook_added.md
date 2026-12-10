@@ -1,8 +1,10 @@
-# Summary
-On 2026-12-07, D:\repository\fund\daily_sync_and_regen.py was updated successfully to hook the export after successful backtest regeneration; export failures are warning-only, per handoff item 2.
-# 2026-12-07 (Monday) ChatLog:
-**assistant [peer=github.com-tyvt-fund]**: Hooking the export after successful backtest regen (warning-only on failure, per handoff item 2):
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\daily_sync_and_regen.py has been updated successfully.
+
+# 摘要
+2026-12-07，D:\repository\fund\daily_sync_and_regen.py 被成功更新，在回测重新生成成功后挂载导出；按交接项 2，导出失败仅告警。
+# 2026-12-07（周一）聊天记录：
+**assistant [peer=github.com-tyvt-fund]**：在回测重新生成成功后挂载导出（失败仅告警，按交接项 2）：
+**user [peer=github.com-tyvt-fund]**：文件 D:\repository\fund\daily_sync_and_regen.py 已成功更新。
+
 
 <!-- MEMORY_FIELDS
 {

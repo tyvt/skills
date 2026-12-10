@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 用户发布对一次 9 条 UI 微调任务的成本复盘：实际仅约 60 行纯 CSS 单值 + 1 个静态页改动，却消耗 1M 等效 token、经历 4 次 plan_review 打回、50 次编排器调用、耗时 21 分钟。根因为证据后补、plan 全文重写、逐条命令执行三者的叠加；并量化了四大浪费点（plan 全文重写、大文件重复整读、逐类 grep、逐张图 vision）与主要时间块（plan_review 往返、ask_user_question 分散、编排器三层 guard）。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 复盘：9 条 UI 微调 → 1M token / 4 轮审 / 21 分钟
@@ -34,6 +34,7 @@ cost-meter 告警未响应	150k、1.01M 两次告警后仍做全量 plan 重写/
 编排器 summarize 二次开销	每个 execute 后再 summarize 一次	窄只读命令直接回 stdout，不需要 summarize 层
 四、编排器配置建议（省 30-40% 子进程开销）
 只读命令白名单：Get-Content / Select-String / Test-Path / Get-ChildItem（非递归）/ git status|log|diff 直接放行，跳过 flash→defer→final 三层 guard。...
+
 
 <!-- MEMORY_FIELDS
 {

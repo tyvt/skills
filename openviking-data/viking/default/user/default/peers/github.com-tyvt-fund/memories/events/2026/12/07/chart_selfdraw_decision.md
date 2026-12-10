@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 the user decided to replace the ECharts-based backtest chart with a self-drawn Canvas/SVG implementation: no zoom slider because the date filters above the chart suffice, while keeping the other functions (crosshair tooltip, buy/sell scatter points, resize). The assistant had found the current chart is a hard ECharts dependency with no fallback: `backtest_html.py:487` calls `echarts.init(...)` at top level, so a CDN load failure raises `ReferenceError` and disables the whole inline script including stats text and filter/reset/period controls, while advice cards are a separate script block and remain unaffected. The assistant proposed three routes (inline ECharts, a lightweight library such as uPlot, or self-drawing) before the user chose self-drawing.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 有可能。当前是**硬依赖、无降级**：`backtest_html.py:487` 顶层直接 `echarts.init(...)`，CDN 一旦加载失败，`ReferenceError` 会中断整段内联脚本——不仅图表空白，统计文本和「筛选/重置/区间切换」也全部失效（建议卡片是独立脚本块，不受影响）。
@@ -11,6 +11,7 @@ On 2026-12-07 the user decided to replace the ECharts-based backtest chart with 
 
 如果你的目标是「面板拷走也能离线跑」，路线 1 最划算——只是上次内联 `advice_engine.js` 的同样动作再对 echarts 做一次。要我按路线 1 改吗？
 **user [peer=github.com-tyvt-fund]**: 自绘吧，滑块不需要，我可以在上面用日期筛选，其余功能保留
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 按用户确认范围（A层+C-a，按节就近多次 edit）落地 dsh/AGENTS.md 六处通用规则整改：P0-1 编排器选型节加『拒绝/失败即改形态，同形态最多再试0次』；P0-2 计划审批节强制 plan_path 送审+回填 approved_sha256 禁提前写 approved；P0-4 长任务节长命令不走 orchestrate execution 改 pwsh 后台+watchdog；P1-2 落地节单步推理超1.5k无工具即发一条窄命令；P1-3 提问与收尾节一次问清显式含提交方式、计划确认轮合并问；P2-1 并行扇出节被拒不 abort 整 turn 改窄化重试；C-a 禁止节加 OpenViking 失败/超时1次即换 session_search/grep 且排除 profile.md 固定404已知路径。B层代码熔断未做（依赖未订阅的 post-execute 钩子，钩子名需真机核对）。
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: User feedback:
@@ -39,6 +39,7 @@ The truncated tail hides A3/A4/A5/C-a in the diff view but the re-injected file 
 
 I'll stage surgically: `dsh/AGENTS.md` and `.plan/general-issues-remediation-20261114.md`.
 **assistant [peer=github.com-tyvt-skills]**: Only the two intended files are staged. Commit.
+
 
 <!-- MEMORY_FIELDS
 {

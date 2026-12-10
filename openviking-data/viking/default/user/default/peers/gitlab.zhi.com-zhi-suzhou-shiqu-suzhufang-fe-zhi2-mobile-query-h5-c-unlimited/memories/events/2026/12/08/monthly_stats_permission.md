@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user asked whether the monthly-report 统计 (statistics) button had permission-character control; the assistant found it did not, and the user then requested that permission-character control be added to the 统计 button. Supporting findings: the button at src/pages/monthly-report/index.vue:71 was rendered unconditionally with no permission directive, goStats() at line 20 navigated to /pages/monthly-report/stats without a permission check, and the module's permission characters were list/query/edit/submit/approval/import/generate/cancelSubmit/export with no stats character.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 统计按钮是否有加权限字符
@@ -205,6 +205,7 @@ D:\repository\苏住房防汛C端\src\pages\monthly-report\stats.vue:79 |       
 
 如需按权限字符控制该按钮，需在后台菜单配置新增统计权限字符，并在前端按钮上加对应的权限判断（与列表操作按钮同一套机制）。
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 加一下
+
 
 <!-- MEMORY_FIELDS
 {

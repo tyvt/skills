@@ -1,4 +1,4 @@
-# backtest_html.py
+# backtest html.py（实体记录）
 backtest_html.py is the fund repository Python file at D:\repository\fund\backtest_html.py that generates backtest HTML pages with embedded advice snapshots.
 
 ## Advice And Rendering

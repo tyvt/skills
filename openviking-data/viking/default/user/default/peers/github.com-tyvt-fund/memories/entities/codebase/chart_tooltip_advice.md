@@ -1,4 +1,4 @@
-# Chart Tooltip Advice
+# Chart Tooltip Advice（记录）
 The fund chart tooltip implementation uses SelfChart hover handling in `web/chart_canvas.js` and advice-card builders in `backtest_html.py`.
 
 ## Canvas Hover Rendering

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04 苏住房防汛C端nginx 8095的/api/代理目标由test网关改为http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com（配置位于D:\nginx\conf\sites-available\防汛C端，sites-enabled为符号链接）。proxy_pass保留完整URI（/api/v2.0/...透传）。nginx -t通过并已reload。验证GET /api/v2.0/code经新dev网关返回HTTP 200图形验证码。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: api-flood/v2.0/code怎么还有这种前缀，一律改为/api，进入系统如果没有缓存登录状态，进入登录页面，缓存了进入子系统选择页，本地8095接口代理到http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com/这个地址
@@ -22,6 +22,7 @@ Let me update the nginx conf: change host to dev address. Keep `/api/` location 
 http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com
 ```
 `nginx -t` 通过，已 `reload`。...
+
 
 <!-- MEMORY_FIELDS
 {

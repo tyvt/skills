@@ -1,4 +1,4 @@
-# Property Handheld B-end
+# Property Handheld B-end（记录）
 The Property Handheld B-end repository is a property management handheld application codebase located at D:\repository\物业手持B端.
 
 ## API And Signing
@@ -15,7 +15,6 @@ The Property Handheld B-end repository is a property management handheld applica
 - identityLastFour is taken from possible ID-card fields and is used only for page watermarks.
 - Last selected projects are stored under last-selected-projects, keyed by id:<userId> or username:<username>, and saveLastSelectedProject uses complexId or projectId.
 - The app store holds dictList, location, and qqLocation and returns true from isSuZhuFang; app and user stores persist through uni storage, with H5 app state also in sessionStorage.
-
 
 <!-- MEMORY_FIELDS
 {

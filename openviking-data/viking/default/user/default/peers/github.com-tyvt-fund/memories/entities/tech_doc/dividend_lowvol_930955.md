@@ -1,4 +1,4 @@
-# Dividend Low-Volatility 100 Registration
+# Dividend Low-Volatility 100 Registration（记录）
 The 2026-12-05 fund chain registered 红利低波100 (930955/H20955) for the dividend indicator backtest panel and closed without pushing.
 
 ## Scope
@@ -19,7 +19,6 @@ The 2026-12-05 fund chain registered 红利低波100 (930955/H20955) for the div
 - The backtest used `python backtest.py --mode trade` because the plan's `--start 2015-01-01` flag was unsupported; the configured backtest already started on 2015-01-01.
 - Backtest succeeded: 930955/红利低波100 showed +73.8% and XIRR +9.8%, live quotes were fetched, and 930955 appeared in the dropdown, advice card, ALL_DATA, and backtest table row in the companion `.md` because HTML was chart-based with no static table.
 - Workspace closeout left only pre-existing `M config/cyb.py` and `?? docs/backtest_validation.md` untouched; generated HTML was not committed; no background jobs remained.
-
 
 <!-- MEMORY_FIELDS
 {

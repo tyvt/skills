@@ -1,4 +1,4 @@
-# G-End Login Encryption and APIs
+# G-End Login Encryption and APIs（记录）
 The G-end login flow for the shimin-h5 (园区V2H5) H5 app uses AES password encryption and HTTP-level captcha endpoints.
 
 ## Password Encryption

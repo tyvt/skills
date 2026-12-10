@@ -1,13 +1,15 @@
+# SysUserLoginAlias（实体记录）
+
+
 # SysUserLoginAlias
-Java domain class for system user login aliases identified in common-api.
+在 common-api 中发现的、用于系统用户登录别名的 Java 领域类。
 
-## Description
-- Located at common-api/src/main/java/com/zhishu/commonApi/system/api/userCompany/domain/SysUserLoginAlias.java.
-- Declared as public class SysUserLoginAlias implements Serializable.
+## 描述
+- 位于 common-api/src/main/java/com/zhishu/commonApi/system/api/userCompany/domain/SysUserLoginAlias.java。
+- 声明为 public class SysUserLoginAlias implements Serializable。
 
-## Context
-- Found during the current repository search for reusable user-related APIs.
-
+## 上下文
+- 在当前仓库搜索可复用的用户相关 API 时发现。
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, opening http://localhost:8150/#/pages/monthly-report/stats displayed the user/institution login screen with username, password, captcha, refresh, and login controls, so the monthly-report statistics page could not be verified without credentials.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...[agent-browser] launched browser
@@ -17,6 +17,7 @@ On 2026-12-07, opening http://localhost:8150/#/pages/monthly-report/stats displa
 [still running after 120000ms; moved to background job bash-775f1da9386542e6 ("Open stats page in browser and snapshot")]
 Collect output with job_output, or stop the command with job_kill. job_kill terminates the whole process tree, including daemons this command started and left attached to it (an adb server, a dev-server watcher); stop such daemons on their own channel first, or start them detached, so a job kill cannot reach them. Daemon-like or long-lived work belongs in run_in_background from the start.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The page requires login. Let me check the deploy panel for credentials.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，起草 P1(A) 计划(p1a-trim-heavy-tools-20261114.md)裁剪重型低频工具组。核实六组工具真实落点后的关键结构约束：schedule/goal/workflow/session_query 可纯配置 disabled:true 关闭（有 plugin-manager 先例）；team_task_* 与 spawn_teammate/send_message 同在 tool-agent-team 插件内（spawn 使用率 25%，不能整插件关）；session_query/team_task 来自顶层 bundle（非预设内）需顶层覆盖。可达路径用「full-tools 预设切换」兜底。文档末尾留三待定项：①team_task 走 X(不动) 或 Y(等上游开关) ②可达路径用预设切换还是接受无该能力 ③批1/批2 是否一起。未送 plan_review，待用户定。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: P0 先落地闭环 → P1 走 A + 补可达路径 → 两个独立 plan 分别评审
@@ -78,6 +78,7 @@ I have enough to draft the P1(A) plan. Let me write it. Per the user's directive
 - `session_query`/`team_task` 来自**顶层 bundle**（非预设内），需顶层覆盖
 
 草案里我把 team_task 给了 X（不动，认掉 1.5k）/ Y（等上游加开关）两选，可达路径用「full-tools 预设切换」兜底。**三个待定**写在文档末尾，请你先定：①team_task 走 X 还是 Y ②可达路径用预设切换还是接受无该能力 ③批1/批2 是否一起。定了我再改稿送 plan_review。
+
 
 <!-- MEMORY_FIELDS
 {

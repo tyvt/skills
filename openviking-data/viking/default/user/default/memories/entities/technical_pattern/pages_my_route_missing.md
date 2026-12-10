@@ -1,3 +1,5 @@
+# 记录 pages_my subpackage route missing causes page not found（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T14:03:11+08:00

@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-12-10T15:08:51+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # G 端代理登录与 userLogin 404 根因
 task3014-visitlog 链中苏住房 G 端代理登录结果，以及 userLogin「服务未找到」404 的根因分析。
 

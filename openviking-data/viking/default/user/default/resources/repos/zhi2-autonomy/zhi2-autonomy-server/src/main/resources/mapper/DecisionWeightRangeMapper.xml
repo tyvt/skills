@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.decisionWeightRange.mapper.DecisionWeightRangeMapper">
+
+    <resultMap type="com.zhishu.autonomy.decisionWeightRange.domain.DecisionWeightRange"
+               id="TMfDecisionWeightRangeResult">
+        <result property="decisionWeightId" column="decision_weight_id"/>
+        <result property="decisionId" column="decision_id"/>
+        <result property="decisionResponseId" column="decision_response_id"/>
+        <result property="decisionRangeIds" column="decision_range_ids"/>
+        <result property="decisionPlayerNames" column="decision_player_names"/>
+        <result property="voteState" column="vote_state"/>
+        <result property="voteMethod" column="vote_method"/>
+        <result property="voteResult" column="vote_result"/>
+        <result property="voteSource" column="vote_source"/>
+        <result property="remark" column="remark"/>
+        <result property="theState" column="the_state"/>
+        <result property="createUser" column="create_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="recordUser" column="record_user"/>
+        <result property="recordTime" column="record_time"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="platformTenantId" column="platform_tenant_id"/>
+        <result property="bizState" column="biz_state"/>
+        <result property="approveState" column="approve_state"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="externalId" column="external_id"/>
+        <result property="revision" column="revision"/>
+    </resultMap>
+
+    <sql id="selectTMfDecisionWeightRangeVo">
+        select decision_weight_id,
+               decision_id,
+               decision_response_id,
+               decision_range_ids,
+               decision_player_names,
+               vote_state,
+               vote_method,
+               vote_result,
+               vote_source,
+               remark,
+               the_state,
+               create_user,
+               create_time,
+               record_user,
+               record_time,
+               dept_id,
+               platform_tenant_id,
+               biz_state,
+               approve_state,
+               update_user,
+               update_time,
+               external_id,
+               revision
+        from t_decision_weight_range
+    </sql>
+
+    <select id="selectTMfDecisionWeightRangeList"
+            parameterType="com.zhishu.autonomy.decisionWeightRange.domain.DecisionWeightRange"
+            resultMap="TMfDecisionWeightRangeResult">
+        <include refid="selectTMfDecisionWeightRangeVo"/>
+        <where>
+            <if test="decisionId != null ">
+                and decision_id = #{decisionId}
+            </if>
+            <if test="decisionResponseId != null ">
+                and decision_response_id = #{decisionResponseId}
+            </if>
+            <if test="decisionRangeIds != null  and decisionRangeIds != ''">
+                and upper(decision_range_ids) = upper(#{decisionRangeIds
+                            })
+            </if>
+            <if test="decisionPlayerNames != null  and decisionPlayerNames != ''">
+                and upper(decision_player_names) like concat(concat('%',
+                upper(#{decisionPlayerNames})), '%')
+            </if>
+            <if test="voteState != null  and voteState != ''">
+                and upper(vote_state) = upper(#{voteState
+                            })
+            </if>
+            <if test="voteMethod != null  and voteMethod != ''">
+                and upper(vote_method) = upper(#{voteMethod
+                            })
+            </if>
+            <if test="voteResult != null  and voteResult != ''">
+                and upper(vote_result) = upper(#{voteResult
+                            })
+            </if>
+            <if test="voteSource != null  and voteSource != ''">
+                and upper(vote_source) = upper(#{voteSource
+                            })
+            </if>
+            <if test="theState != null  and theState != ''">
+                and upper(the_state) = upper(#{theState
+                            })
+            </if>
+            <if test="createUser != null  and createUser != ''">
+                and upper(create_user) = upper(#{createUser
+                            })
+            </if>
+            <if test="recordUser != null  and recordUser != ''">
+                and upper(record_user) = upper(#{recordUser
+                            })
+            </if>
+            <if test="recordTime != null ">
+                and record_time = #{recordTime}
+            </if>
+            <if test="deptId != null ">
+                and dept_id = #{deptId}
+            </if>
+            <if test="platformTenantId != null ">
+                and platform_tenant_id = #{platformTenantId}
+            </if>
+            <if test="bizState != null  and bizState != ''">
+                and upper(biz_state) = upper(#{bizState
+                            })
+            </if>
+            <if test="approveState != null  and approveState != ''">
+                and upper(approve_state) = upper(#{approveState
+                            })
+            </if>
+            <if test="updateUser != null  and updateUser != ''">
+                and upper(update_user) = upper(#{updateUser
+                            })
+            </if>
+            <if test="externalId != null  and externalId != ''">
+                and upper(external_id) = upper(#{externalId
+                            })
+            </if>
+            <if test="revision != null ">
+                and revision = #{revision}
+            </if>
+            <if test="decisionWeightList != null and decisionWeightList.size >0">
+                and (decision_weight_id in
+                <foreach close=")" collection="decisionWeightList" index="index" item="item" open="(" separator=",">
+                    <if test="(index % 999) == 998">NULL ) OR decision_weight_id in (</if>#{item}
+                </foreach>
+                )
+            </if>
+        </where>
+    </select>
+
+    <select id="selectTMfDecisionWeightRangeByDecisionWeight" parameterType="Long"
+            resultMap="TMfDecisionWeightRangeResult">
+        <include refid="selectTMfDecisionWeightRangeVo"/>
+        where decision_weight_id = #{decisionWeightId}
+    </select>
+
+    <insert id="insertTMfDecisionWeightRange"
+            parameterType="com.zhishu.autonomy.decisionWeightRange.domain.DecisionWeightRange" useGeneratedKeys="true" keyProperty="decisionWeightId" keyColumn="decision_weight_id">
+        insert into t_decision_weight_range
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="decisionWeightId != null">decision_weight_id,
+            </if>
+            <if test="decisionId != null">decision_id,
+            </if>
+            <if test="decisionResponseId != null">decision_response_id,
+            </if>
+            <if test="decisionRangeIds != null">decision_range_ids,
+            </if>
+            <if test="decisionPlayerNames != null">decision_player_names,
+            </if>
+            <if test="voteState != null">vote_state,
+            </if>
+            <if test="voteMethod != null">vote_method,
+            </if>
+            <if test="voteResult != null">vote_result,
+            </if>
+            <if test="voteSource != null">vote_source,
+            </if>
+            <if test="remark != null">remark,
+            </if>
+            <if test="theState != null">the_state,
+            </if>
+            <if test="createUser != null">create_user,
+            </if>
+            <if test="createTime != null">create_time,
+            </if>
+            <if test="recordUser != null">record_user,
+            </if>
+            <if test="recordTime != null">record_time,
+            </if>
+            <if test="deptId != null">dept_id,
+            </if>
+            <if test="platformTenantId != null">platform_tenant_id,
+            </if>
+            <if test="bizState != null">biz_state,
+            </if>
+            <if test="approveState != null">approve_state,
+            </if>
+            <if test="updateUser != null">update_user,
+            </if>
+            <if test="updateTime != null">update_time,
+            </if>
+            <if test="externalId != null">external_id,
+            </if>
+            <if test="revision != null">revision,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="decisionWeightId != null">#{decisionWeightId},
+            </if>
+            <if test="decisionId != null">#{decisionId},
+            </if>
+            <if test="decisionResponseId != null">#{decisionResponseId},
+            </if>
+            <if test="decisionRangeIds != null">#{decisionRangeIds},
+            </if>
+            <if test="decisionPlayerNames != null">#{decisionPlayerNames},
+            </if>
+            <if test="voteState != null">#{voteState},
+            </if>
+            <if test="voteMethod != null">#{voteMethod},
+            </if>
+            <if test="voteResult != null">#{voteResult},
+            </if>
+            <if test="voteSource != null">#{voteSource},
+            </if>
+            <if test="remark != null">#{remark},
+            </if>
+            <if test="theState != null">#{theState},
+            </if>
+            <if test="createUser != null">#{createUser},
+            </if>
+            <if test="createTime != null">#{createTime},
+            </if>
+            <if test="recordUser != null">#{recordUser},
+            </if>
+            <if test="recordTime != null">#{recordTime},
+            </if>
+            <if test="deptId != null">#{deptId},
+            </if>
+            <if test="platformTenantId != null">#{platformTenantId},
+            </if>
+            <if test="bizState != null">#{bizState},
+            </if>
+            <if test="approveState != null">#{approveState},
+            </if>
+            <if test="updateUser != null">#{updateUser},
+            </if>
+            <if test="updateTime != null">#{updateTime},
+            </if>
+            <if test="externalId != null">#{externalId},
+            </if>
+            <if test="revision != null">#{revision},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateTMfDecisionWeightRange"
+            parameterType="com.zhishu.autonomy.decisionWeightRange.domain.DecisionWeightRange">
+        update t_decision_weight_range
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="decisionId != null">decision_id =
+                #{decisionId},
+            </if>
+            <if test="decisionResponseId != null">decision_response_id =
+                #{decisionResponseId},
+            </if>
+            <if test="decisionRangeIds != null">decision_range_ids =
+                #{decisionRangeIds},
+            </if>
+            <if test="decisionPlayerNames != null">decision_player_names =
+                #{decisionPlayerNames},
+            </if>
+            <if test="voteState != null">vote_state =
+                #{voteState},
+            </if>
+            <if test="voteMethod != null">vote_method =
+                #{voteMethod},
+            </if>
+            <if test="voteResult != null">vote_result =
+                #{voteResult},
+            </if>
+            <if test="voteSource != null">vote_source =
+                #{voteSource},
+            </if>
+            <if test="remark != null">remark =
+                #{remark},
+            </if>
+            <if test="theState != null">the_state =
+                #{theState},
+            </if>
+            <if test="createUser != null">create_user =
+                #{createUser},
+            </if>
+            <if test="createTime != null">create_time =
+                #{createTime},
+            </if>
+            <if test="recordUser != null">record_user =
+                #{recordUser},
+            </if>
+            <if test="recordTime != null">record_time =
+                #{recordTime},
+            </if>
+            <if test="deptId != null">dept_id =
+                #{deptId},
+            </if>
+            <if test="platformTenantId != null">platform_tenant_id =
+                #{platformTenantId},
+            </if>
+            <if test="bizState != null">biz_state =
+                #{bizState},
+            </if>
+            <if test="approveState != null">approve_state =
+                #{approveState},
+            </if>
+            <if test="updateUser != null">update_user =
+                #{updateUser},
+            </if>
+            <if test="updateTime != null">update_time =
+                #{updateTime},
+            </if>
+            <if test="externalId != null">external_id =
+                #{externalId},
+            </if>
+            <if test="revision != null">revision = #{revision},
+            </if>
+        </trim>
+        where decision_weight_id = #{decisionWeightId}
+    </update>
+
+    <delete id="deleteTMfDecisionWeightRangeByDecisionWeight" parameterType="Long">
+        update t_decision_weight_range
+        set the_state = '1'
+        where decision_weight_id = #{decisionWeightId}
+    </delete>
+    
+    <delete id="deleteTMfDecisionWeightRangeByDecisionWeights" parameterType="String">
+        update t_decision_weight_range set the_state = '1' where decision_weight_id in
+        <foreach item="decisionWeightId" collection="array" open="(" separator="," close=")">
+            #{decisionWeightId}
+        </foreach>
+    </delete>
+    
+    <insert id="batchInsertObject" parameterType="java.util.List" keyProperty="decisionWeightId" keyColumn="decision_weight_id">
+
+            insert into
+        t_decision_weight_range(
+            decision_weight_id,
+            decision_id,
+            decision_response_id,
+            decision_range_ids,
+            decision_player_names,
+            vote_state,
+            vote_method,
+            vote_result,
+            vote_source,
+            remark,
+            the_state,
+            create_user,
+            create_time,
+            record_user,
+            record_time,
+            dept_id,
+            platform_tenant_id,
+            biz_state,
+            approve_state,
+            update_user,
+            update_time,
+            external_id,
+            revision
+            ) values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.decisionWeightId},
+            #{item.decisionId,jdbcType=BIGINT},
+            #{item.decisionResponseId,jdbcType=BIGINT},
+            #{item.decisionRangeIds,jdbcType=VARCHAR},
+            #{item.decisionPlayerNames,jdbcType=VARCHAR},
+            #{item.voteState,jdbcType=VARCHAR},
+            #{item.voteMethod,jdbcType=VARCHAR},
+            #{item.voteResult,jdbcType=VARCHAR},
+            #{item.voteSource,jdbcType=VARCHAR},
+            #{item.remark,jdbcType=VARCHAR},
+            #{item.theState,jdbcType=VARCHAR},
+            #{item.createUser,jdbcType=VARCHAR},
+            #{item.createTime,jdbcType=DATE},
+            #{item.recordUser,jdbcType=VARCHAR},
+            #{item.recordTime,jdbcType=DATE},
+            #{item.deptId,jdbcType=INTEGER},
+            #{item.platformTenantId,jdbcType=BIGINT},
+            #{item.bizState,jdbcType=VARCHAR},
+            #{item.approveState,jdbcType=VARCHAR},
+            #{item.updateUser,jdbcType=VARCHAR},
+            #{item.updateTime,jdbcType=DATE},
+            #{item.externalId,jdbcType=VARCHAR},
+            #{item.revision,jdbcType=BIGINT}
+            )
+        </foreach>
+
+    </insert>
+    
+    <select id="selectCountByDecisionId" resultType="java.lang.Integer">
+        select count(0)
+        from t_decision_weight_range
+        where decision_id = #{decisionId}
+          and the_state = '0'
+    </select>
+    
+    <update id="deleteByDecisionId">
+        update t_decision_weight_range
+        set the_state = '1'
+        where the_state = '0' and decision_id = #{decisionId}
+    </update>
+    
+    <update id="batchUpdateObject" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index"  separator=";">
+            update t_decision_weight_range
+            <trim prefix="SET" suffixOverrides=",">
+                <if test="item.decisionId != null">decision_id =
+                    #{item.decisionId},
+                </if>
+                <if test="item.decisionResponseId != null">decision_response_id =
+                    #{item.decisionResponseId},
+                </if>
+                <if test="item.decisionRangeIds != null">decision_range_ids =
+                    #{item.decisionRangeIds},
+                </if>
+                <if test="item.decisionPlayerNames != null">decision_player_names =
+                    #{item.decisionPlayerNames},
+                </if>
+                <if test="item.voteState != null">vote_state =
+                    #{item.voteState},
+                </if>
+                <if test="item.voteMethod != null">vote_method =
+                    #{item.voteMethod},
+                </if>
+                <if test="item.voteResult != null">vote_result =
+                    #{item.voteResult},
+                </if>
+                <if test="item.voteSource != null">vote_source =
+                    #{item.voteSource},
+                </if>
+                <if test="item.remark != null">remark =
+                    #{item.remark},
+                </if>
+                <if test="item.theState != null">the_state =
+                    #{item.theState},
+                </if>
+                <if test="item.createUser != null">create_user =
+                    #{item.createUser},
+                </if>
+                <if test="item.createTime != null">create_time =
+                    #{item.createTime},
+                </if>
+                <if test="item.recordUser != null">record_user =
+                    #{item.recordUser},
+                </if>
+                <if test="item.recordTime != null">record_time =
+                    #{item.recordTime},
+                </if>
+                <if test="item.deptId != null">dept_id =
+                    #{item.deptId},
+                </if>
+                <if test="item.platformTenantId != null">platform_tenant_id =
+                    #{item.platformTenantId},
+                </if>
+                <if test="item.bizState != null">biz_state =
+                    #{item.bizState},
+                </if>
+                <if test="item.approveState != null">approve_state =
+                    #{item.approveState},
+                </if>
+                <if test="item.updateUser != null">update_user =
+                    #{item.updateUser},
+                </if>
+                <if test="item.updateTime != null">update_time =
+                    #{item.updateTime},
+                </if>
+                <if test="item.externalId != null">external_id =
+                    #{item.externalId},
+                </if>
+                <if test="item.revision != null">revision = #{item.revision},
+                </if>
+            </trim>
+            where decision_weight_id = #{item.decisionWeightId}
+        
+        </foreach>
+    </update>
+    
+    <select id="queryWeightRangByDecisId" resultType="com.zhishu.autonomy.decisionWeightRange.domain.DecisionWeightRange">
+        select decision_Id decisionId,decision_range_ids decisionRangeIds,decision_weight_id decisionWeightId from t_decision_weight_range
+        <where>
+            the_state = '0'
+            <if test="decisionId != null ">
+                and decision_id = #{decisionId}
+            </if>
+            <if test="decisionResponseId != null ">
+                and decision_response_id = #{decisionResponseId}
+            </if>
+            <if test="decisionRangeIds != null  and decisionRangeIds != ''">
+                and upper(decision_range_ids) = upper(#{decisionRangeIds})
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectTMfDecisionWeightRangeIdList"
+            parameterType="com.zhishu.autonomy.decisionWeightRange.domain.DecisionWeightRange" resultType="java.lang.Long">
+        select decision_weight_id from t_decision_weight_range
+        <where>
+            the_state = '0'
+            <if test="decisionId != null ">
+                and decision_id = #{decisionId}
+            </if>
+        </where>
+    </select>
+</mapper>

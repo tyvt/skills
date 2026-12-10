@@ -1,4 +1,4 @@
-# AGENTS.md P0
+# AGENTS.md P0（记录）
 AGENTS.md 中的 P0 强制规则，规定交接链路的跳数与终止条件。
 
 ## 规则要点
@@ -11,6 +11,17 @@ AGENTS.md 中的 P0 强制规则，规定交接链路的跳数与终止条件。
 - 当 reminder prompt 带有“上限 10 / hop≥10 终止”时，以 AGENTS.md P0 为准。
 - 文档与规则为准时，在回报中说明该冲突及处理依据。
 - 交接文档照常排定 hop，不标记为“最后一跳”，不写 maxHops。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-v3-szfc-mgmt-be",
+  "category": "项目规则",
+  "name": "agents_md_p0",
+  "source_extraction_id": "42a75e9a68cf4abcab9c0ef230cfe6ec",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

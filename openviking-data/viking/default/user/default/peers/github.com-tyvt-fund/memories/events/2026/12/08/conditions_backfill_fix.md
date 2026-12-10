@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, backtest_html.py was updated so save_backtest_html builds the chart payload with build_chart_payload(daily_tables), extracts the basis from the retained __ADVICE_INLINE__ daily block, and passes that basis into render_backtest_html, preserving existing daily advice conditions when the HTML is rewritten.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
@@ -38,6 +38,7 @@ On 2026-12-08, backtest_html.py was updated so save_backtest_html builds the cha
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
 **assistant [peer=github.com-tyvt-fund]**: 注意：`payload` 在 `save_backtest_html` 中未定义。需要在函数内构造。修正——用 `build_chart_payload(daily_tables)`。
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

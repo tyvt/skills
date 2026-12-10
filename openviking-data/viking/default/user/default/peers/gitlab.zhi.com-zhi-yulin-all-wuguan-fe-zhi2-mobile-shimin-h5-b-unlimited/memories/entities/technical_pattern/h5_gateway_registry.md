@@ -1,4 +1,4 @@
-# Local H5 Gateway Registry Authority
+# Local H5 网关 Registry Authority
 The local nginx env-sites configuration for the 物业手持B端 (zhi2-mobile-shimin-h5-b-unlimited) H5 must take its gateway from the panel registry, not from stale conf files or code constants.
 
 ## Authority Rule

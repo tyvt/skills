@@ -1,3 +1,5 @@
+# 记录 Route Name Mismatch and Empty route.name Cause White Screen（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T18:14:08+08:00

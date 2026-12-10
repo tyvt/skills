@@ -1,4 +1,4 @@
-# Agent Browser Call Limit And Forced Handoff
+# Agent 浏览器 Call Limit And Forced 交接
 Frontend real-device verification depends on agent-browser; its session call quota and cost threshold can interrupt work and force handoff.
 
 ## Constraints
@@ -12,7 +12,6 @@ Frontend real-device verification depends on agent-browser; its session call quo
 ## Response
 - Plan browser call counts in advance so verification does not exhaust the quota.
 - Handoff documents must state landed changes, build/ESLint results, unverified reasons, and next-hop todos.
-
 
 <!-- MEMORY_FIELDS
 {

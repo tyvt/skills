@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the developer confirmed that `getAnnouncementJumpUrl` returns `msgUrl` unchanged when it contains `/pages_sinking_fund/`, so enabled backend links such as `/pages_sinking_fund/apply-list?projectId=..&stage=Y` become the landing page.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -61,6 +61,7 @@ export const getAnnouncementJumpUrl = (msg = {}) => {
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 深链逻辑已经确认：`msgUrl.indexOf('/pages_sinking_fund/') > -1` 时直接透传 msgUrl。也就是说，后端写入类似 `/pages_sinking_fund/apply-list?projectId=..&stage=Y` 的地址，它就会成为落地页。
 
 下面我抓取真实公告数据，找一个带 sinking_fund 深链的公告。
+
 
 <!-- MEMORY_FIELDS
 {

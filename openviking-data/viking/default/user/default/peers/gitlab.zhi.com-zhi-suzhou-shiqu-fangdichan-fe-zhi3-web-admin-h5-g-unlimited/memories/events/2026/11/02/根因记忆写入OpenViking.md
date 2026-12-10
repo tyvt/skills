@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-02因OpenViking MCP断开改用ov CLI，通过ov write --mode create将根因写入viking://user/default/memories/events/2026/11/02/cursor封批重传导致整轮失败.md(2635字节，向量完成，检索得分0.890排首位)。
 # 2026-11-02 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 本轮运行失败native call arrived after its batch was sealed这个问题为什么每次都触发，先彻底解决
@@ -19,6 +19,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: `ov write --mode create` 能让我把内容直接写到指定 URI。我就用这个。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 已写入 2635 字节，向量已完成。我来确认它是否可以被检索到。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 这条记忆现在可以检索到了，相关性得分 0.890，排在首位。接下来我来清理临时辅助文件，并确认提交处于干净状态。
+
 
 <!-- MEMORY_FIELDS
 {

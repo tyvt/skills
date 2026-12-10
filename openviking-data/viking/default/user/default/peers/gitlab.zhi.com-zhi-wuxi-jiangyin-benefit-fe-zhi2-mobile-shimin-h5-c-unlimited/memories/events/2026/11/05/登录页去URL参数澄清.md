@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，用户指出代码已不再从 URL 读取参数、之前写死了 Option 值，纠正了助手关于登录页读参的假设；助手核实登录页 src/pages/login/index.vue 已改为账号密码+图形验证码表单，但 src/main.ts 第26行与 src/http/interceptor.ts 第52行仍残留对 token 的 URL 读取。
 # 2026-11-05 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 我记得代码里面已经没有从url读参数的逻辑，之前写死了一个Option的值
@@ -28,6 +28,7 @@
 ## 请确认一个关键点，好把方向定死
 
 现在有两条互斥的路径，取决于你这次打开的是哪个环境/入口，直接决定我往哪查：
+
 
 <!-- MEMORY_FIELDS
 {

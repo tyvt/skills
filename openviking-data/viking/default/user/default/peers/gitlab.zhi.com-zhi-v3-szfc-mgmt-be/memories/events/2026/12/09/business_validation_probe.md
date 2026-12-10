@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, empty-payload probes of Story1546 C-end endpoints produced expected business validation responses: propertyRightVerification asked to select an administrative area, save asked for the main data ID, submit asked for a filing record, lessee/list and lessor/list asked for the lease contract ID, and extensionSave asked for a source record. These HTTP 400 responses were treated as correct validation rather than authentication failures.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
@@ -17,6 +17,7 @@ On 2026-12-09, empty-payload probes of Story1546 C-end endpoints produced expect
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: Major clarification: the endpoints **are all live and responding** — no token needed. The 400s are correct business validation (empty payloads I sent); the 500s (3.3/3.5/3.10) call service DB methods. The handoff's "token blocker" is a **false premise**. Let me find the 500 root cause via presale logs and check DB reachability.
+
 
 <!-- MEMORY_FIELDS
 {

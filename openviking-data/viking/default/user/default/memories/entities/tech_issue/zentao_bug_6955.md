@@ -1,3 +1,5 @@
+# 记录 禅道 Bug 6955 Home Data Not Displaying
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T09:22:47+08:00

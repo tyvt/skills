@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-02，负责人请求在 G 开发环境网关用测试账号 15190562801 验证文章、问题、视频的埋点。助手完成接口级实测：在 G 域名网关 http://unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.dev.zhi.com 上，文章资讯（bizType=1）、政策文章（bizType=2）、常见问题（bizType=6）在 record 后 PV/UV 均由 0/0 变为 1/1，在线课堂视频（bizType=4）由 1/0 变为 2/1；未发布内容、不存在的 id 记录后仍为 0/0，无 token 游客 record 返回 200，bizType 与 bizId 组合独立计数。结论为埋点接口可用，C 端调用逻辑与 G 端展示口径一致。因 agent-browser 访问 *.zhi.com 与 *.zhishusz.com 被 ERR_BLOCKED_BY_CLIENT 拦截，端到端页面点击验证未能完成，改用接口级验证。助手未改动任何代码，也未清理工作区中他人未提交的改动（ImageGrid.vue、ZsUploader.vue 等）与仓库根残留空文件。
 # 2026-12-02 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 测试文章、问题、视频的埋点，连到http://unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.dev.zhi.com/开发环境网关，用15190562801/{{ov_privacy:default:viking://~/privacy/credential/deploy_env-suzhufang-c-local#/values/password}}这个用户测试
@@ -25,6 +25,7 @@
 **两点待定**
 1. 网页自动化本次无法完成端到端页面点击验证：本机会话里 `agent-browser` 访问 `*.zhi.com` / `*.zhishusz.com` 一律 `ERR_BLOCKED_BY_CLIENT`（公网可访问、`127.0.0.1` 可访问，属域名策略拦截），所以改用接口级验证。需要点页面复验时得放开该域名或换机器。
 2. 当前工作区有他人未提交的改动（`ImageGrid.vue`、`ZsUploader.vue` 等）与仓库根残留空文件（`i.outerHTML.slice(0`、`k+'` 等），本次未触碰，也没清理——是否清理由你决定。
+
 
 <!-- MEMORY_FIELDS
 {

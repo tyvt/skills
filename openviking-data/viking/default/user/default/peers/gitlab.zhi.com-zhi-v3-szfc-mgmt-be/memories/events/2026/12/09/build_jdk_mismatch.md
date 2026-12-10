@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the Maven build of zhi3-presale failed; investigation showed a PluginContainerException caused by spring-boot-maven-plugin:3.2.4 build-info mojo requiring Java 17 (class 61.0) while Maven ran on JDK 8 (class 52.0), a pre-existing environment issue unrelated to the B3d field changes.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 编译失败是 `PluginContainerException`（Maven 插件容器异常），与 B3d 加字段无关，属预存在构建环境问题。定位具体出错 plugin 行。
@@ -12,6 +12,7 @@ On 2026-12-09, the Maven build of zhi3-presale failed; investigation showed a Pl
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 根因定位：当前 Maven 跑在 JDK 8（class 52.0），而 `spring-boot-maven-plugin:3.2.4` 的 `build-info` mojo 是 Java 17 编译（class 61.0）→ `UnsupportedClassVersionError`。这是**预存在环境问题**，与 B3d 加字段无关。查本机 JDK 17 路径以重跑编译。
+
 
 <!-- MEMORY_FIELDS
 {

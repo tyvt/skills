@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, `AppropriateTable.vue` was updated to add a `detailIdKey` prop defaulting to `fundPlanDetailId`, use it instead of hardcoded `planDetailId` for the table row key, selection ID mapping, and delete ID lookup, and return early for falsy single IDs or empty ID arrays. `planChange/detail.vue` supplied `detailIdKey: 'fundPlanChangeDetailId'`.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Now the edits. Let me read the exact current content of the two target regions before editing.
@@ -27,6 +27,7 @@ On 2026-12-07, `AppropriateTable.vue` was updated to add a `detailIdKey` prop de
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The file D:\repository\苏州市房地产监测V3\zhi2-web-admin\src\views\supervision\unblock\plan\components\AppropriateTable.vue has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The file D:\repository\苏州市房地产监测V3\zhi2-web-admin\src\views\supervision\unblock\plan\components\AppropriateTable.vue has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The file D:\repository\苏州市房地产监测V3\zhi2-web-admin\src\views\supervision\unblock\planChange\detail.vue has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

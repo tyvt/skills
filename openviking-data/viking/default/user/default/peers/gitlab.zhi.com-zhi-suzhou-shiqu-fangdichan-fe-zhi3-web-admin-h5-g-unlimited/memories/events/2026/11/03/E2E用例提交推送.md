@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 助手将 navbar-back-home.spec.js 提交至子模块 zhi2-web-admin（提交 2eadb163c），并更新父仓库 gitlink（f147fcc），均推送至 origin/develop/v3.0.0（2026-11-03）。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 我点了没反应，你本地e2e测试一下
@@ -33,6 +33,7 @@
 - dev server 已停（8081 释放），临时诊断文件与日志已清理，无残留后台任务。
 
 ⚠️ 说明：为跑本地 E2E，按 Playwright 配置临时起了本地 dev server（8081），跑完已关闭；产物验证此前已用 `npm run build` 通过。
+
 
 <!-- MEMORY_FIELDS
 {

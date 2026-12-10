@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04，助手将 task 1497 专用的 nginx 8093 站点配置从 sites-enabled 移回 sites-available 保留备查，nginx 配置校验通过并已 reload；8093 不再监听，共享 nginx（2 进程）保持运行，其它站点（如 8092）不受影响。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 服务停了吧
@@ -12,6 +12,7 @@
 - **共享 nginx 保持运行**（2 个进程），其它任务/站点的 8092 等不受影响。
 
 代码（子模块 `develop/v2.6.2-portal` @9e980b57b + 父仓库 @aaddc1d）已提交推送，禅道任务 1497 已回写为 done，均不受停服影响。如需再次验证，按 [E2E-EXTERNALINFO.md](<zhi2-web-admin/E2E-EXTERNALINFO.md>) 重新构建启动即可。
+
 
 <!-- MEMORY_FIELDS
 {

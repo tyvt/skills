@@ -1,15 +1,16 @@
-# story1546 Backend Design Document
-The design document records the backend design decisions and adjustment plan for Zentao story1546.
 
-## Structure
-- Chapter 9 was appended on 2026-12-09.
-- Before the Chapter 9 edit, the document had 175 lines.
-- Anchors: section 1 at line 7, section 2 at 14, section 3 at 27 (3.1 at 29, 3.2 at 38, 3.3 at 51, 3.4 at 58), section 4 ER at 62, section 5 at 84, section 6 at 92, and section 8 validation plan at 170.
+# story1546 后端设计文档
+本设计文档记录禅道 story1546 的后端设计决策与调整方案.
 
-## Finalized Decisions
-- Chapter 9 finalized five decisions: property verification can be staged, C-end interfaces are implemented separately, housing information is backfilled from external interfaces, applicantType is added, and SUFB users are individuals only.
-- Seven backend adjustment items with evidence line numbers needed new work: C-end Controller and login, applicantType propagation, verification-info backfill by id, fixed individual-rights-holder branch, and progress-node mapping.
-- On 2026-12-09, the user asked for a design document for new and changed interfaces that clearly states purpose, inputs, and outputs; the assistant first read the frontend lease API panorama and backend detail Vo fields.
+## 结构
+- 第 9 章于 2026-12-09 追加.
+- 在第 9 章编辑之前，文档有 175 行.
+- 锚点：第 1 节在第 7 行，第 2 节在 14，第 3 节在 27（3.1 在 29、3.2 在 38、3.3 在 51、3.4 在 58），第 4 节 ER 在 62，第 5 节在 84，第 6 节在 92，第 8 节验证方案在 170.
+
+## 已定稿决策
+- 第 9 章敲定五项决策：房产核验可分期进行、C 端接口单独实现、房屋信息从外部接口回填、新增 applicantType、苏服办用户仅限个人.
+- 七项带证据行号的后端调整项需要新工作：C 端 Controller 与登录、applicantType 传递、按 id 回填核验信息、固定的个人权利人分支，以及进度节点映射.
+- 2026-12-09，用户要求为新增和变更的接口编写设计文档，清楚说明用途、输入与输出；助手先阅读了前端租赁 API 全景与后端 detail Vo 字段.
 
 
 <!-- MEMORY_FIELDS

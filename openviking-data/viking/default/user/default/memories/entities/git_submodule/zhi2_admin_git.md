@@ -1,4 +1,4 @@
-# zhi2-web-admin Git Submodule
+# zhi2-web-admin Git Submodule（记录）
 O submódulo git zhi2-web-admin é um submódulo independente do repositório pai portal; as mudanças chegam pela área de trabalho do submódulo.
 
 ## Fluxo, Auditoria E Casos

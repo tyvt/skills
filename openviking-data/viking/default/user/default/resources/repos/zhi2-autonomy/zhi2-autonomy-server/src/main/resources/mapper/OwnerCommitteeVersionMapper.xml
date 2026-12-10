@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.ownerCommitteeVersion.mapper.OwnerCommitteeVersionMapper">
+
+    <select id="selectPreviousSession"
+            resultType="com.zhishu.autonomy.ownerCommitteeVersion.domain.OwnerCommitteeVersionVo">
+        select *
+        FROM t_owner_committee_version
+        WHERE term_end_date &lt; curdate()
+          AND complex_id = #{propertyId}
+          AND biz_state = 2
+          AND current_flag = 1
+        ORDER BY term_end_date desc
+    </select>
+
+    <select id="selectCurrentSession"
+            resultType="com.zhishu.autonomy.ownerCommitteeVersion.domain.OwnerCommitteeVersionVo">
+        select *
+        FROM t_owner_committee_version
+        WHERE term_start_date &lt;= CURDATE()
+          AND term_end_date >= CURDATE()
+          AND complex_id = #{propertyId}
+            /*已备案的*/
+          AND biz_state = '2'
+            /*启用状态*/
+          AND committee_state = '1'
+            /*业委会*/
+          AND business_type = '2'
+          AND current_flag = 1
+    </select>
+
+    <select id="selectSerialNumber" resultType="java.lang.Long">
+        SELECT
+            CASE
+                WHEN COUNT(*) = 0 THEN 1
+                ELSE MAX(
+                         CAST(SUBSTR(registration_code, LENGTH(concat(#{prefix}, date_format(now(), '%Y/%m/%d'))) + 1) AS INT)
+                         ) + 1
+            END AS serialNumber
+        FROM
+            t_owner_committee_version
+        WHERE
+            date_format(CREATE_TIME, '%Y/%m/%d') = date_format(now(), '%Y/%m/%d')
+    </select>
+
+    <select id="countActiveInTerm" resultType="java.lang.Integer">
+        select count(1)
+        from t_owner_committee_version
+        where
+        the_state = '0'
+        and committee_state <![CDATA[ <> ]]> '0'
+        and biz_state in ('1','2')
+        and complex_id = #{complexId}
+        and (
+        (term_start_date <![CDATA[ >= ]]> #{termStartDate} and term_start_date <![CDATA[ <= ]]> #{termEndDate} )
+        or (term_end_date <![CDATA[ >= ]]> #{termStartDate} and term_end_date <![CDATA[ <= ]]> #{termEndDate} )
+        or (term_start_date <![CDATA[ <= ]]> #{termStartDate} and term_end_date <![CDATA[ >= ]]> #{termEndDate} )
+        )
+        <choose>
+            <when test="businessType != null  and businessType != ''">
+                <choose>
+                    <when test="businessType =='2' or businessType ==2">
+                        and (business_type=#{businessType} or business_type is null)
+                    </when>
+                    <otherwise>
+                        and business_type=#{businessType}
+                    </otherwise>
+                </choose>
+            </when>
+            <otherwise>
+                and (business_type is null or business_type='')
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

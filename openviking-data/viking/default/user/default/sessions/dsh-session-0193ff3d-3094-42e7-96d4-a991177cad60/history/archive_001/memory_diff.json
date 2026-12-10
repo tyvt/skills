@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0193ff3d-3094-42e7-96d4-a991177cad60/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T00:47:33.310123+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/project/story1546_lease_contract.md",
+                "memory_type": "entities",
+                "after": "# Story1546 C-End Lease Contract\nC-end rental filing interfaces and backend/frontend development for the story1546-fe-be-dev handoff chain.\n\n## Goal And Scope\n- Original user goal: \"同步开始前后端开发\" (synchronously start frontend and backend development).\n- Acceptance: backend 7 compilation checks, frontend 12-page verification gate, and 3.1–3.11 interface integration.\n- Remaining: deepen the C-end mine() endpoint, commit, and write results back to ZenTao with screenshots (no second ZenTao confirmation needed); new code changes still require the dsh-plan-gate workflow.\n\n## Repositories And Deployment\n- Main repo `D:/repository/苏州市房地产检测V3后端仓库` on `dev` (dirty=4, HEAD `0eb59b39e556`); backend worktree `D:/repository/苏州市房地产检测V3后端仓库-wt-story1546-cend` on `feature/story1546-cend` based on dev HEAD `3fa8caf0a1ef` (dirty=9).\n- Frontend H5 repo `D:/repository/苏州市区租赁一件事H5`; handoff docs under `D:/plan/苏州市房地产检测V3后端仓库/`.\n- Chain id `story1546-fe-be-dev` at hop44 with no maxHops; deployment uses nginx 8202, gateway 8080, and presale/C-end 9213 (do not change nginx outside the panel).\n\n## Isolation-Key Decision\n- Never use `CREATE_USER` as the C-end isolation key: `DefaultFieldAutoFillHandler.java:36-40` fills the userName string, not userId, and is null without login.\n- `LeaseContractCendController.currentUserId()` depends on `SecurityUtils.isLogin()` and is null without a token; `loginByTicket` is still a TODO mock (SSO not implemented).\n- Use `APPLICANT_USER_ID` (needs a column via the hop38 JDBC precedent) or first ship \"null means no filter, return all four-state statistics\" so SSO can add isolation later.\n- Design doc `story1546-C端接口设计.md:83/103/161` requires APPLICANT_USER_ID isolation and NOT_FOUND for no-permission cases.\n\n## Data And Pitfalls\n- DBX `d4e4e9b7-06e4-4487-b8bf-4c4270255c61`, schema `ZHISHU_PRESALE`, table `T_LEASE_CONTRACT` has APPLICANT_TYPE but no APPLICANT_USER_ID; samples: id `2109628820558536706` (BIZ_STATE=2), draft `2130823810067054593` (BIZ_STATE=0).\n- `LeaseContract.java:225` has applicantType but needs applicantUserId; `mine()` at `LeaseContractCendController.java:137-149` is still an empty stub.\n- Never run DDL via dbx_query/dbx_execute_batch/dbx_execute_and_show (all SQL_BLOCKED); add columns via JDBC with DmJdbcDriver18-8.1.3.62.jar and Nacos credentials; APPLICANT_TYPE was added in hop38, do not re-add.\n- Do not search for auth/token (hop35 disproved) or retry the 3.4/3.11 1320 case (confirmed a non-defect); there is no disql and no Nacos on 8848."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# 默认用户\n- 当前用户使用 DSH Web 默认身份 `deepseek-harness-default-workspace` (as of 2026-11-11)\n- 当前用户是程序员 (as of 2026-11-25)\n- 当前用户的生日是 3 月 15 日 (as of 2026-11-02)",
+                "after": "# Usuário padrão\n- O usuário atual usa a identidade padrão do DSH Web `deepseek-harness-default-workspace` (as of 2026-11-11)\n- O usuário atual é programador (as of 2026-11-25)\n- O aniversário do usuário atual é 15 de março (as of 2026-11-02)"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,4 +1,4 @@
-# ReportItemsTable
+# ReportItemsTable（实体记录）
 ReportItemsTable.vue is the monthly report item table component in zhi2-web-admin.
 ## Table Layout
 - The component title was 月报信息.
@@ -11,7 +11,6 @@ ReportItemsTable.vue is the monthly report item table component in zhi2-web-admi
 - getInputProps used getUnitAttrInputProps with min 0, precision, step, and controls false.
 ## Styling
 - CSS used overflow auto, min-width 1200px, fixed layout, bordered padded cells, and styled header, hierarchy, data, remark, instruction, required, and align cells.
-
 
 <!-- MEMORY_FIELDS
 {

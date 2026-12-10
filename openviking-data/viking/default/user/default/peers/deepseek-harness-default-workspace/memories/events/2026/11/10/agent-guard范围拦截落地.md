@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10 助手在 D:\repository\skills 落地 agent-guard lib/scope.js：仓库根/受保护容器/工作区根的 grep、glob 直接拒绝并回缩范围提示；git 仓库根探测。同时修复 openviking search 别名 queries→query（数组自动解包成字符串）。agent-guard selftest 48/48 PASS（新增 13 例：12 例范围拦截 + 1 例 queries 别名）。属 bug6369 机制落地一部分。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...---
@@ -42,6 +42,7 @@
 
 改动落在 `D:\repository\skills`（12 个文件，其中 2 个是本次之前的遗留改动：`cost-meter/selftest.mjs`、`tool-call-hygiene/SKILL.md`，提交时会排除）。
 **assistant [peer=deepseek-harness-default-workspace]**: 提交完成：`86279dd0`（10 文件，+245/−12），两个遗留改动文件未夹带。存档本次落地记忆后收尾：
+
 
 <!-- MEMORY_FIELDS
 {

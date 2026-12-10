@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the pre-change baseline Maven build for estate-manage failed with EXIT=1 in zhi2-autonomy-server during maven-dependency-plugin copy-dependencies. The cause was a file lock on common-flowable-api-2.6.1-SNAPSHOT.jar in target/lib held by service 9606, not a compile error, so the service had to be stopped before rebuilding.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -26,6 +26,7 @@ EXIT=1
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 基线失败是**文件占用**（9606 服务锁住 target/lib 的 jar），不是编译错误——正好也要停服务重建。先停服务、把计划置 approved，再干净重跑基线。
+
 
 <!-- MEMORY_FIELDS
 {

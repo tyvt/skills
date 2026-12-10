@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the first review of `fund/session-96def449-0a7b-4562-a695-0498238905f9.md` scored 0/100 and was rejected with P0 because only a local path was provided, so the reviewer requested the plan body, changed files, dependencies, edge handling, and per-step verification; the assistant identified the wrong parameter and retried with `plan_path`.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/session-96def449-0a7b-4562-a695-0498238905f9.md","approved_sha256":"fcb9dfbd38efafddbd63f3f2ebdbe94f96194a7efdbdf3e28dc0bb90490f2dd5","approved_version":1,"verdict":"reject"}
@@ -20,6 +20,7 @@ On 2026-12-07, the first review of `fund/session-96def449-0a7b-4562-a695-0498238
 
 [Tokens] Prompt: 700, Completion: 972
 **assistant [peer=github.com-tyvt-fund]**: Reviewer couldn't read it — I passed the path in the wrong parameter. Retrying with `plan_path`.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a611202b-6e64-402d-9e46-4a75236e43b1/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T08:26:43.102009+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhishu-estate-manage/memories/events/2026/12/09/决策记录自查口径变更确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-09，用户决定采用改查询口径而非回滚来修复决策记录不可见问题：将 APPDecisionServiceImpl.selfDecisionRangeIds 从仅查 t_decision_player 且查空即 fail-closed，改为 player 查空时回退按 t_decision_response 反查 decision_range_id；目标是让 decisionId=2130548898501509120 的决策记录重新可见（自查范围应返回 2130548907108220989），用户确认实施并选择提交并推送。\n# 2026-12-09 (Wednesday) ChatLog:\n**user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...5 |\n6 | ## 原始目标\n7 | 用户原话：「决策记录咋没了，之前表决的记录也没有了」→ 诊断确认根因后，用户选择「改查询口径」：「能连数据库吗？」→ 提供账号 {{ov_privacy:default:viking://~/privacy/credential/deploy_env-xishan-owner-h5-local#/values/username}}/{{ov_privacy:default:viking://~/privacy/credential/deploy_env-xishan-owner-h5-local#/values/password}}、证件号 320205199001010015、decisionId=2130548898501509120。...\n...\n**user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...25 | - 用户已确认「改查询口径」（非回滚），「提交并推送」。\n26 | - P0：任何 edit 前须有已审核已确认计划（本会话已备，见第6节）；后端改动无前端验证门。\n27 | - 不撤销「不信任前端 rangeId」安全口径；...\n...\n**assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: I've received the handoff. Let me report what I picked up before touching anything.\n\n**接到的目标**：用户反馈「决策记录咋没了，之前表决的记录也没有了」，已确认根因（`zhi2-autonomy` 新增 `selfDecisionRangeIds` 只查 `t_decision_player`，查空即 fail-closed），用户选择**改查询口径**（非回滚），验收标准为 `decisionId=2130548898501509120` 的决策记录重新可见，提交方式=提交并推送。\n\n**链路状态**：chain_id=决策记录自查范围回退，hop=1，maxHops=10；第 4 节未完成项非空（4 项），hop<maxHops → 继续，不终止。\n\n**待办（未完成项，不重跑已完成）**：\n1. 落 edit：`APPDecisionServiceImpl.java:999-1015` player 查空时回退 `t_decision_response` 反查 `decision_range_id`；更新 `:993-997` 注释。\n2. 编译验证：`mvn -q -pl zhi2-autonomy/zhi2-autonomy-server -am -DskipTests compile`。\n3. 数据验收：自查范围应返回 `[2130548907108220989]`。\n4. 提交并推送：先在 detached HEAD `38d71a9b` 上确认目标分支，再 commit+push。\n\n文档与我的上下文无冲突。现在按第 6 节锚点先读计划与代码确认精确改动点。\n...\n**user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...28 | | 1 | `APPDecisionServiceImpl.java:999` `selfDecisionRangeIds` | player 列表查空时，不再直接返回空；改用 `decisionResponseMapper` + LambdaQueryWrapper 按 `theState=VALID` + `decisionId` + `decisionPlayerIdNumber=ctUser....\n...\n**user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...33 | - 数据验收：对 `decisionId=2130548898501509120`/证件号 `320205199001010015`，自查范围应返回 `[2130548907108220989]`，`getMaintainResult` 不再走 fail-closed，决策记录可见。..."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhishu-estate-manage/memories/entities/software_component/zhi2_decision_logic.md",
+                "memory_type": "entities",
+                "before": "# Zhi2 决策逻辑\nzhi2-autonomy 模块中的 getMaintainResult 决策详情逻辑。\n## 实现\n- 位于 com.zhishu.autonomy.app.service.impl 下的 APPDecisionServiceImpl.java。\n- getMaintainResult 仅根据 selfDecisionRangeIds(decisionId) 设置 decisionRangeIds，不取前端参数。\n- selfDecisionRangeIds 使用来自 SecurityUtils.getCtUserLoginInfo() 的登录用户 idNumber 作为可信键。\n- 它先按 idNumber 与 decisionId 查询 t_decision_player，为空时再回退到按 theState=VALID、decisionId 和 decisionPlayerIdNumber 过滤的 t_decision_response。\n## 失败即关闭行为\n- 未认证用户、空白 idNumber、回退结果为空以及异常，都会产生空的 decisionRangeIds 列表。\n- 该设计刻意不信任前端提供的 idNumber 或 rangeId 值。\n## 相关表\n- T_DECISION_PLAYER 与 T_DECISION_RESPONSE 在开发库中存储决策参与和投票记录。",
+                "after": "# Zhi2 Decision Logic\nThe zhi2-autonomy module's decision detail logic in APPDecisionServiceImpl derives trusted decision ranges and latest multiple-issue result data.\n\n## Implementation\n- Located in `com.zhishu.autonomy.app.service.impl.APPDecisionServiceImpl` at `D:\\repository\\estate-manage\\zhi2-autonomy\\zhi2-autonomy-server\\src\\main\\java\\com\\zhishu\\autonomy\\app\\service\\impl\\APPDecisionServiceImpl.java`.\n- `getMaintainResult` sets `decisionRangeIds` only through `selfDecisionRangeIds(decisionId)` and does not use frontend-supplied range IDs.\n- `selfDecisionRangeIds` uses the login user's `idNumber` from `SecurityUtils.getCtUserLoginInfo()` as the trusted key.\n- It first queries `t_decision_player` by `idNumber` and `decisionId`; if empty, it falls back to `t_decision_response` filtered by `theState=VALID`, `decisionId`, and `decisionPlayerIdNumber`.\n\n## Fail-Closed Behavior\n- Unauthenticated users, blank `idNumber`, empty fallback results, and exceptions all produce an empty `decisionRangeIds` list.\n- The design deliberately does not trust frontend-provided `idNumber` or `rangeId` values.\n\n## Multiple-Issue Result Lookup\n- For multiple-issue decisions, it queries `DecisionEntity` records by `decisionManageId`, `decisionType=MULTIPLE_ISSUES`, `theState=VALID`, and `bizState=FINISHED`, ordered by `decisionSort` descending.\n- When decision entities exist, it selects `DecisionResponse` records with `theState=VALID`, `decisionPlayerIdNumber=decisionView.getIdNumber()`, and `decisionId` in the queried decision IDs.\n- It groups the responses by `decisionId` to obtain the latest result data for each sub-issue.\n- Within each group, it sorts by `decisionTime` descending and uses the first response's `decisionResponseId` as the latest response.\n- It then queries `DecisionOptionResponse` records by that `decisionResponseId`.\n\n## Related Tables\n- `T_DECISION_PLAYER` and `T_DECISION_RESPONSE` in the development database store decision participation and voting records.\n- `DecisionEntity`, `DecisionResponse`, and `DecisionOptionResponse` are used to resolve finished sub-issue decisions, latest responses, and option responses."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

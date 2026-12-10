@@ -1,4 +1,4 @@
-# Fund chart tooltip date point addon handoff
+# Fund chart tooltip date point addon handoff（记录）
 This entity records the fund repository chart tooltip date-point multiplier change handoff at 2026-12-09, including implementation, verification, next-hop scheduling, and pending closeout.
 
 ## Chain State

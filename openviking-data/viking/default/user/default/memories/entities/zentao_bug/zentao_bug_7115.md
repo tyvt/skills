@@ -1,3 +1,10 @@
+# 记录 禅道 Bug 7115
+
+---
+audit_status: valid
+last_checked: 2026-12-10T15:05:50+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # Zentao Bug 7115
 Zentao bug 7115 "多议题表决维护结果修复" (multi-issue voting maintenance result fix) was written back as resolved/fixed with an embedded verification image on 2026-12-01, ending the 禅道7115多议题表决维护结果修复 chain.
 

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-14 the cost-meter B批 B1 (removed inspectSize from lib/index.js + selftest LRU behavioral assertions) and B2 (tools.guard enforcement: bigMissStreak>=2 soft-blocks whole read/grep/pwsh-dump, whitelists edit/write/paged read/path grep/verify/glob/bash; config enforceBigMiss + env DSH_COST_METER_ENFORCE=0 + enforceLedgerPath) were implemented and verified. Verification: node --check exit 0, inspectSize 0 occurrences in js/mjs, selftest all blocks green. Timing edge verified absent (dsh-agent-loop lib/index.js:949 before :961). Changes limited to dsh/cost-meter/lib/index.js + selftest.mjs (+149/-8); cordis.patch.yml excluded as legacy dirty. NOT committed per user instruction.
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: B1 verified:
@@ -49,6 +49,7 @@ Let me get the diff summary and update todos.
 ### 验证汇总（全绿）
 - `node --check lib` / `selftest` 均 exit 0
 - selftest：`LRU eviction PASS` → `B2 enforcement whitelist PASS` → `ALL PASS (log fixture missing, skipped)`，exit 0...
+
 
 <!-- MEMORY_FIELDS
 {

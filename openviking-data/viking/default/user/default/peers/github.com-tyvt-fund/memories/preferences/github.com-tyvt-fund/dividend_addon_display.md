@@ -1,4 +1,6 @@
-- Prefers the dividend drawdown add-on status row to show a passed check mark only when an actual add-on multiplier is active; a current multiplier of 1x is base investing and should not count as an add-on.
+
+- 偏好分红回撤加仓状态行仅在真实加仓倍数生效时显示通过勾选；当前倍数为 1x 属基础投资，不应算作加仓。
+
 
 <!-- MEMORY_FIELDS
 {

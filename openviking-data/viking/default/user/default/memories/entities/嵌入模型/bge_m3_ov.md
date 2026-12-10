@@ -1,3 +1,5 @@
+# 记录 bge-m3-ov（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T15:13:02+08:00
@@ -12,6 +14,26 @@ bge-m3-ov 是 OpenViking 本地使用的 embedding 模型，由本地 Ollama 运
 
 ## 关系
 - 由本地 Ollama 运行，为 OpenViking 提供 embedding
+
+<!-- MEMORY_FIELDS
+{
+  "category": "嵌入模型",
+  "name": "bge_m3_ov",
+  "source_extraction_id": "ca1b4cb0635f4bb9a375cf3998105289",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "嵌入模型",
+  "name": "bge_m3_ov",
+  "source_extraction_id": "ca1b4cb0635f4bb9a375cf3998105289",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

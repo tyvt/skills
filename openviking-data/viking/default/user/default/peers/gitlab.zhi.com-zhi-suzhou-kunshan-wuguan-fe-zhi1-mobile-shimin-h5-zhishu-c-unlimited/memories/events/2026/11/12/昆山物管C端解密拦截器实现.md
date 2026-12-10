@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，基于禅道任务 #2430【昆山物管】C端支持前后端加解密，在昆山物管 C端 uni-app 项目（zhi1-mobile-shimin-h5-zhishu-c-unlimited）参照昆山G端新增响应解密拦截器：响应拦截器开头调用 decryptResponseData(res)，当响应头 x-encrypt 为 true 时用平台 RSA 私钥解密 AES 密钥并 AES-CBC/PKCS7（全 0 IV）解密 res.data.data，替换 res.data 为解析后 JSON；新增 jsencrypt-polyfill.js 垫片以支持小程序构建；bun 安装 crypto-js@4.1.1 与 jsencrypt@3.0.0-rc.1。Node 冒烟测试通过，但完整 uni build 未执行（构建未执行），建议 bun run build / bun run build:mp。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited]**: http://zentao-biz.zhi.com/index.php?m=task&f=view&id=2430
@@ -37,6 +37,7 @@ Implementation summary:
 - Verified by Node smoke test: jsencrypt loads with the shim, the platform RSA private key parses, and AES‑CBC/PKCS7 with an all‑zero IV round‑trips. Full `uni build` could not be executed here (build is routed through the orchestrator, which didn't run it) — **构建未执行**, recommend `bun run build` / `bun run build:mp`.
 
 Before I wrap up, two decisions:
+
 
 <!-- MEMORY_FIELDS
 {

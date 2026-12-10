@@ -1,4 +1,4 @@
-# Zentao Bug 5239
+# 禅道 Bug 5239
 Suzhou housing G owner-autonomy committee election voting detail page bug where "administrative region" displayed "-"; fixed, accepted, pushed, and written back as resolved/fixed on 2026-11-25.
 
 ## Problem
@@ -27,7 +27,6 @@ Suzhou housing G owner-autonomy committee election voting detail page bug where 
 - Temporary logs and two screenshots were cleaned; agent-browser had no `session close` subcommand, so the old session remained but no process artifacts were left in the project directory.
 - 2026-11-25 hop1 was a P0 handoff with doc `D:/plan/苏住房G/HANDOFF-CHAIN-禅道bug5239-业委会选举表决详情页行政区域-hop1-20261125-0949.md` and chain_id=禅道bug5239-业委会选举表决详情页行政区域; hop2 finished remaining todos and ended.
 - hop2 schedule/doc wrote `maxHops=10`, while workspace AGENTS.md required no maximum hop limit; at hop=1 both rules led to continuation.
-
 
 <!-- MEMORY_FIELDS
 {

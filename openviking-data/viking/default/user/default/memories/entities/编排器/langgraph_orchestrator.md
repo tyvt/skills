@@ -1,3 +1,5 @@
+# langgraph-orchestrator（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T07:52:05+08:00
@@ -29,6 +31,16 @@ DSH 本地 Python/LangGraph 编排器项目，由 dsh-orchestrator 插件经 orc
 - orchestrator 新增 op:plan_review：reviewer 池首选 cursor/grok-4.7@256k，由 src/api.py 的 run_plan_review + jsonbridge 分支实现
 - plan_review 与 dsh/plan-gate 插件配合：欠完整计划→reject/46，完整计划→pass/78（grok-4.7 实测）
 - 2026-11-13 改造：plan_review 改为 P0/P1/P2 分级制，仅 P0（阻断落地）reject，P1/P2 仅提示；score 不参与判定；灰度区按 P1 待人确认；security_guard 独立兜底。改动 src/api.py 的 _PLAN_REVIEW_SYSTEM 与 _normalize_review、dsh/orchestrator/lib/index.js 的 renderPlanReview，新增 tests/test_plan_review_p0.py（6/6 通过）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "编排器",
+  "name": "langgraph_orchestrator",
+  "source_extraction_id": "6b0a58e666ef4ee4baf5867a9f5038bb",
+  "version": 7,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

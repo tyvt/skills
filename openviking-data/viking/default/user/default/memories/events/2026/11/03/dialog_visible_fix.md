@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, a bug was fixed where `mountSelectDialogComponent` used `propsData: { visible: true }` to mount dialogs, but old dialogs like `superviseDialog` did not declare the `visible` prop, causing Vue 2 to discard it and hide the dialog. The fix changed `mountDialog.js` to use Shell `render` and pass `visible` via both `props` and `attrs`; `superviseDialog.vue` added `visible`/`syncVisible` props and removed the problematic `before-close`. Verification source: 苏州市房地产监测V3-rest/013.md.
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug

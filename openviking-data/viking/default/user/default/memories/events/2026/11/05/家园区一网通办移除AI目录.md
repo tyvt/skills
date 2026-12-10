@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，在 家园区一网通办（分支 dev-v2），删除未跟踪的 .trae/ 并追加 .gitignore 屏蔽块，提交 a50d085 并推送（保留 mock-server/）。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 检查一下D:\repository所有的前端项目仓库，如果有.workbuddy相关的目录，全部移除，并补充在git ignore里面，.cursor和其他类似的，都要处理，遇到不确认的和我确认
@@ -23,6 +23,7 @@ Let me track this and execute.
 
 **按你的两个选择保留未动的：**
 - `苏住房后端`（后端仓库，你选「仅清理前端仓库」）— 仍保留其 `....
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-12-09 during Pipeline #25047, /home/gitlab-runner/scripts/maven-v2.0.1-build.sh ran with PROFILE zs, NEXUS_DEPLOY_ENABLED, and git submodule foreach git checkout develop/v2.6.2 and pull; Maven could not read 13 projects because com.zhishu:common-parent:pom:2.6.1-SNAPSHOT was absent and module POMs pointed at com.zhishu:zhi2-be-parent, and it warned about a duplicate org.liquibase:liquibase-core:jar declaration; the affected projects were zhi2-credit, zhi2-evaluation, zhi2-external, zhi2-maintenance, zhi2-property, zhi2-benefit-api, zhi2-benefit-server, common-utils, common-flowable, common-gateway, common-framework, data-property, and service-expand; the same error block appeared twice while the overall pipeline status remained success.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...[INFO] Scanning for projects...
@@ -65,6 +66,7 @@ On 2026-12-09 during Pipeline #25047, /home/gitlab-runner/scripts/maven-v2.0.1-b
 [WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.liquibase:liquibase-core:jar -> duplicate declaration of version (?) @ line 172, column 21
  @
 [ERROR] The build could not read 13 projects -> [Help 1]...
+
 
 <!-- MEMORY_FIELDS
 {

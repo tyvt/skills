@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-24, while diagnosing ZenTao task 2768, the decisionType logic of the Huishan zhi2-web-admin voting page was traced to commit `ae02888b2` dated 2026-08-03, which changed the route-name check from `'owner'` to `'maintain'` and is the likely regression source; route names are generated dynamically from backend menu configuration, so the actual menu route name still needed verification.
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=task&f=view&id=2768

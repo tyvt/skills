@@ -1,4 +1,4 @@
-# token-guard
+# token-guard（实体记录）
 DSH host plane 前置守卫，位于 agent-guard 的 explore-drift 之前，属 waterfall 拦截链的上游层。
 
 ## Description
@@ -12,6 +12,17 @@ DSH host plane 前置守卫，位于 agent-guard 的 explore-drift 之前，属 
 
 ## Significance
 - 2026-11-13 重启实测确认其先于 agent-guard 触发，压缩了 explore-drift 规则1 的实战空间
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "程序",
+  "name": "token_guard",
+  "source_extraction_id": "b460b60b945241d1b49f1dec884d4327",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a multi-arm A/B backtest of ChiNext Index (399006) buy-point tightening was completed via a TEMP harness without changing repo files. Baseline: 881 buys, XIRR 10.73%, discount rate 23.09%, fwdGap6 3.05%. PEG<=2.0: 771 buys (-110, -12.5%), XIRR 11.07% (+0.34pp), discount rate 24.09% (+1.00pp), fwdGap6 4.03% (+0.98pp), the only arm passing all three criteria. Gate 60 to 50: 824 buys (-57), XIRR 10.83%, discount rate 24.16%, fwdGap6 3.75%, passed but with limited buy reduction. Near-low 6% to 4%: 746 buys, XIRR 11.20%, discount rate 20.56% (-2.53pp), fwdGap6 1.82% (-1.22pp), failed two criteria. Conclusion: recommend tightening PEG 2.2 to 2.0 by changing config/cyb.py:23, pending plan approval; not yet applied. Absolute values differ from the 12-06 record (762 buys, 13.82% XIRR) because of pre-existing uncommitted workspace changes (config/cyb.py CYB_SELL_EXTREME_ENABLED True to False, backtest_html.py 12 lines deleted) and use of the inception window with Python-computed fwdGap6, so only within-harness comparisons are valid.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: case            buy   dBuy     XIRR   dXIRR     disc   dDisc   fwdGap6    dGap
@@ -27,6 +27,7 @@ gate_50         824    -57    10.83   +0.11    24.16   +1.07      3.75   +0.70
 **口径说明**：本轮绝对数值（基线 881 次 / XIRR 10.73%）与 12-06 记录（762 / 13.82%）不同，原因是工作区有**预存的未提交改动**（`config/cyb.py` 把 `CYB_SELL_EXTREME_ENABLED` 由 True 改为 False、`backtest_html.py` 删了 12 行）且本次用 inception 全窗口 + Python 自算 fwdGap6。因此**只在同一 harness 内做横向对比**，绝对值不与历史直接比较。仓库源码未改动，TEMP 脚本已删。
 
 下一步若要落地 PEG 2.0，需走计划审批（改 `config/cyb.py:23`）；要我出计划就说一声。
+
 
 <!-- MEMORY_FIELDS
 {

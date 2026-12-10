@@ -1,3 +1,5 @@
+# missing subaccount options（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T06:52:00+08:00
@@ -31,6 +33,16 @@ verdict_note: 产品2.0 dictFormatter 与 hasSubAccountOptions/depositNotice 均
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：7e4c18c0-5ce0-41ce-b4dd-d28988df5d00
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "missing_subaccount_options",
+  "source_extraction_id": "ccbd39c039a14bdfb4f33ad7c92e7d5f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

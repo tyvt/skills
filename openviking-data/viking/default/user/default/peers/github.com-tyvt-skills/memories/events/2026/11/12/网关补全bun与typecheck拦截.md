@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户审计文档指出 bun run typecheck 未被 orchestrator-gate 拦截（bun 不在 BINS）。助手在 dsh/orchestrator-gate/lib/index.js 将 bun/bunx 纳入 BINS，peelBin 支持 bunx/bun x，classifyBuild 把 bun 与 npm/pnpm/yarn 同等处理，FULL_SCRIPTS 新增 typecheck/type-check/tsc/vue-tsc（此前 npm run typecheck 也不拦）；selftest.mjs 新增 23 条用例，总数由 76 增至 99，随 commit 82f4e405 于 2026-11-12 提交（仅 4 文件，未推送）。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...}
@@ -112,6 +112,7 @@ I will **not** stage any of the pre-existing dirty files. Let me verify status o
 工作区存在大量**与本次无关的既有改动**（别人/在途）：`agent-guard`、`cost-meter`、`mcp-gateway`、`token-guard`、`zentao-analyzer` 的多处修改，以及 `dsh-token-policy/SKILL.md`（别人对守卫说明的重写——我特意没动、没 stage），还有未跟踪的 `mcp-gateway/lib/precheck.js`、`dsh/reports/optimization-landing-2026-11-11-v2.md`。全部原样保留、未提交。
 
 > 提醒：gate 是硬编码开关，**需重启 Web 才生效**于我后面的任何一次实际拦截。
+
 
 <!-- MEMORY_FIELDS
 {

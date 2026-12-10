@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the plan fund/20261208-1417-chart-tooltip-all-metrics.md was reviewed and rejected with verdict reject and score 62/100 by auto/hy4flash-free; the P0 blocker was that the chart tooltip must show daily buy amount and suggested multiplier but the plan only added a changes field, did not pass buy_amounts to chart_canvas.js or setOption, and left the multiplier source/calculation undefined. Only the P0 item must be fixed to pass; P1 items cover verification coverage and boundary validation.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/20261208-1417-chart-tooltip-all-metrics.md","approved_sha256":"c92647c705abf1a375c651f48908c6146a6956484d445767f09a038b00f04bf7","approved_version":1,"verdict":"reject"}
@@ -21,6 +21,7 @@ On 2026-12-08, the plan fund/20261208-1417-chart-tooltip-all-metrics.md was revi
 > 审核未通过：仅需修 P0 项即可通过，P1/P2 可在实施中处理。修完重新送审。
 
 [Tokens] Prompt: 1432, Completion: 4096
+
 
 <!-- MEMORY_FIELDS
 {

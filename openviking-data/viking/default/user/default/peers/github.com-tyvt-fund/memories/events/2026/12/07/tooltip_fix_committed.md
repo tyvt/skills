@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the fix was committed locally as `a01bad9` with message `fix(backtest): 美股建议卡片去重并将 C3 说明改为 CSS hover tooltip`; three task files changed with 30 insertions and 15 deletions, while unrelated untracked `_review.json` and `docs/backtest_validation.md` were excluded.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -60,6 +60,7 @@ ahead=0 behind=0 upstream=origin/master raw=0	0
 warning: in the working copy of 'tests/test_us_trend_fuse_dca.py', LF will be replaced by CRLF the next time Git touches it
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

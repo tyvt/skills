@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the handoff set hard constraints: for Zentao tasks, the user's verification-gate confirmation means commit/push and Zentao write-back proceed by default with no further question about the submission method; the frontend gate order must be screenshot self-check, embedded display, user confirmation, commit/push, Zentao image write-back, then artifact cleanup.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...32 | - 前端验证门顺序硬约束：出图自检 → 内嵌展示 → 用户确认 → 提交推送 → 禅道附图 → 最后删产物。
@@ -11,6 +11,7 @@ On 2026-12-08, the handoff set hard constraints: for Zentao tasks, the user's ve
 31 | - 禅道任务免二次问：用户验证门确认通过＝默认提交推送 + 回写，禁再弹提交方式询问。
 32 | - 前端验证门顺序硬约束：出图自检 → 内嵌展示 → 用户确认 → 提交推送 → 禅道附图 → 最后删产物。
 33 | - 计划 `D:/plan/园区V2H5/zt1497-msgurl-select-apply-20261208-1115.md` 已 approved/human_confirmed（approved_sha256 `a52cb1b4c87ab69bb44e287f7fbceb7b4036a26de82d018bdea0da64b646d077`），勿重读全文/plan_review。...
+
 
 <!-- MEMORY_FIELDS
 {

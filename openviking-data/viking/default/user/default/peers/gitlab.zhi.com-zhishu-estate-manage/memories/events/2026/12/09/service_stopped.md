@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 At handoff on 2026-12-09, PID 5072 had been killed and no process was listening on 9606, so the local zhi2-autonomy service was stopped.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...用户已改 nacos `shared-redis.yml`（wuxi-xishan-benefit）为 `host: 192.168.1.12`、`port: 6379`、空密码（原 `host: redis`/有密码）；已验证 `192.168.1.12:6379` OPEN。用第 6 节命令重启，验证 `Started` + `nacos registry ... register finished` + 9606 LISTENING。...
@@ -20,6 +20,7 @@ At handoff on 2026-12-09, PID 5072 had been killed and no process was listening 
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

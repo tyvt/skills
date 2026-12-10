@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 `--dump-config` 静态校验通过：首行 `# == @deepseek-ai/dsh-base`、无 `entry not found`、standard workflow 为 disabled:true，full-tools 与 cordis 仍 enabled（兜底成立）；并查明 dump 中 ptc（L1391）的 disabled:true 在备份里已存在、顶层（L650）的 disabled 来自 dsh-web-app 的 base 块，二者均为改动前既有配置，非本次编辑造成。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 选方案 B（只裁 workflow，认掉 session_query 994 token）——8.8% 使用率且无现成切换兜底，风险不划算，先拿低风险的 848 token 落地，session_query 待后续有可切预设机制再议。
@@ -41,6 +41,7 @@
 现在进入 **live 验证**：需重启 dsh web → 开新会话。先确认重启方式与当前 web 进程，并采集改前基线需要"重启前"——但配置是启动读取，当前运行的是旧配置，改前基线本可直接从当前会话读（批 1 数据 standard ~8,025 已是改后基线）。
 
 用户授权我重启。先看 web 进程与启动方式。
+
 
 <!-- MEMORY_FIELDS
 {

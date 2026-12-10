@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-04, the portal-return branch of acceptance check 3 was still being reproduced: after injecting the portal-return-url key, relogin failed repeatedly and the user was investigating console errors and login API responses. The test account was 601117997, the password was to be sourced from deploy_env's fdc-v3-test-biz environment variable, and the browser session was z7120b.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...- 验收①②已实机验证通过（a11y 佐证，姓名「李翠萍」旁 StaticText「未登录」），不重跑
@@ -8,6 +8,7 @@ On 2026-12-04, the portal-return branch of acceptance check 3 was still being re
 
 ## 约束与待办
 - 约束：验证门未过禁止提交/回写；...
+
 
 <!-- MEMORY_FIELDS
 {

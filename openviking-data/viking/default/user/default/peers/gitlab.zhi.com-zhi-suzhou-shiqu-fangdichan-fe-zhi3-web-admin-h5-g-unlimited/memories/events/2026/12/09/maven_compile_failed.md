@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a Maven compile of zhi3-prefund using OpenJDK 21.0.13 LTS Temurin-21.0.13+9 failed at maven-compiler-plugin:3.11.0 after finishing at 2026-12-09 11:56:55 +08:00; the error was "Error reading old mojo status D:\repository\苏州市房地产监测V3\zhi3-prefund\target\maven-status\maven-compiler-plugin\compile\default-compile\inputFiles.lst: Input length = 1", and MVN_JDK21_EXIT=1.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: openjdk version "21.0.13" 2026-10-20 LTS
@@ -32,6 +32,7 @@ OpenJDK 64-Bit Server VM Temurin-21.0.13+9 (build 21.0.13+9-LTS, mixed mode, sha
 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
 MVN_JDK21_EXIT=1
 [status: completed, exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

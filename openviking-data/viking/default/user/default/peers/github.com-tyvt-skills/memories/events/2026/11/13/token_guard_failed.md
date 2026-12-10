@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 User reported `dsh: warning: 1 entry did not activate: token-guard` with error `cannot set property "p0LogReader" without provide` from token-guard/lib/index.js:393 on 2026-11-13, indicating the plugin failed to activate in the current DSH Web session and its token truncation guards were inactive.
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: dsh: warning: 1 entry did not activate
@@ -9,6 +9,7 @@ token-guard (dsh-token-guard): Error: cannot set property "p0LogReader" without 
     at file:///C:/Users/Administrator/.dsh/profiles/web/#token-guard
     at file:///C:/Users/Administrator/.dsh/profiles/web/#include
 这是什么问题
+
 
 <!-- MEMORY_FIELDS
 {

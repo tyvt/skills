@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-12 手动重启 DSH Web 进程，旧 PID 21876 退出，新 PID 15188 于 10:23:17 监听 127.0.0.1:3080，助手确认重启发生。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...- **未提交**（按你选择，改动留在工作区；整个 `dsh/orchestrator-gate/` 目前仍是未跟踪状态）。
@@ -8,6 +8,7 @@
 重启了，验证一下
 ...
 **assistant [peer=github.com-tyvt-skills]**: PID 21876 is gone; port 3080 is now held by PID 15188 — a new process, so the restart happened. Let me confirm it's the DSH web process and check plugin activation.
+
 
 <!-- MEMORY_FIELDS
 {

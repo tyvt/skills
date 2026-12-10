@@ -1,3 +1,4 @@
+# 摘要
 # APPDecisionServiceImpl
 Classe Java do zhi2-autonomy que consulta opções, resultados e faixas de decisão para H5.
 
@@ -20,6 +21,9 @@ Classe Java do zhi2-autonomy que consulta opções, resultados e faixas de decis
 - Na revisão 2fd5980b274f7419528170444a951abb9d72be999749c6b0ab181ec505d036fa, APPDecisionServiceImpl.java tinha 1703 linhas.
 - Métodos localizados: selectOptionH5 na linha 513, selectOptionH5V2 na 614, getMaintainResult na 1191, listDecisionRangeId na 1553 e listDecisionRangeIdByManageId na 1579.
 
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

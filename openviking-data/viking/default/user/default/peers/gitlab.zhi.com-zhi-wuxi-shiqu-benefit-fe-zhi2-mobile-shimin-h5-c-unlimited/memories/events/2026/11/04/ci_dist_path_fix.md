@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-04, the GitLab CI pipeline for zhi2-mobile-shimin-h5-c-unlimited failed at the tar step (tar: dist/*: Cannot stat). Root cause: commit d778f9f (2026-11-04 10:40) changed the submodule zhi2-mobile-admin-h5-c-unlimited build script --outDir from ../dist to ./dist, moving uni build output into the submodule dir instead of the repo root where CI runs tar dist/*. The agent reverted --outDir to ../dist (submodule commit 620919a on dev_wuxi-sfb), updated the parent gitlink (parent commit d2a039b on main-sfb), and pushed annotated tag 202611041456 on both repos.
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-shiqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...Build success in 43 seconds.
@@ -146,6 +146,7 @@ Let me verify the tag name doesn't exist and create it.
 - 自底向上推送（先子模块 tag，后父仓 tag），本地与远程 tag 对象哈希一致。
 
 现在可以拿这个 tag（父仓 `202611041456` → `d2a039b` / 子模块 `620919a`）触发流水线，`tar dist/*` 应能正常找到仓库根 `dist/`。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，PowerShell 7.6.9 安装至 C:\Program Files\PowerShell\7\pwsh.exe，从镜像下载官方 zip 解压（非 MSI 注册）并写入系统 PATH；winget 的 MSIX 安装卡在暂存阶段、GitHub 直连下不动。5.1 保留于 C:\Windows\System32\WindowsPowerShell\v1.0 未动。DSH 解析顺序为 pwshPath（未设）→ 7 路径 → PATH pwsh → 5.1，新会话自动用 7.6.9，当前会话仍走 5.1。升级消除 694 次 NativeCommandError 与 GBK 写文件问题。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 给出修改方案，需要升级你可以直接帮我升级好
@@ -27,6 +27,7 @@ DSH 的解析顺序是：配置里的 `pwshPath`（当前没设）→ `C:\Progra
 - 15 次空参数 `INVALID_ARGS`：长会话退化，连续两次就收尾换会话，不是 shell 问题。
 
 调用约定已经写在 `tool-call-hygiene` 自愈表里，没有再改规则文件。
+
 
 <!-- MEMORY_FIELDS
 {

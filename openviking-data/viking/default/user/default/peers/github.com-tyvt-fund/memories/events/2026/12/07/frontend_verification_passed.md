@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, browser verification of the HTML at D:/repository/fund/output/backtest/trade_inception_present.html passed: window.__ADVICE_INLINE__ existed with basis=7 and config=8, the engine loaded from inline data, the seven-index dropdown contained NDX, SPX, H30269, 000922, 930955, 000688, and 399006, switching to 399006 rendered PEG 1.60 (limit <=2.2, growth 16.6%), 30-day low close 2,318.08 (90-day low 2,183.58, buy limit <=2,401.94), market PE percentile 48.6 (limit <=60), and live price 2,318.08 (-1.53%), switching back to NDX worked, and a full-page screenshot was saved at C:/Users/Administrator/AppData/Local/Temp/advice-inline-verify-20261207-113713.png as a 1256x952 PNG of 111581 bytes.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 打开 `file://` HTML。路径：`D:/repository/fund/output/backtest/trade_inception_present.html`。
@@ -122,6 +122,7 @@ image/png image, 1256x952 px, 111581 bytes
 - 静态基线 `py_compile` + `node --check` 全通过；`backtest.py --mode trade` exit 0
 
 按验证门要求，请你确认截图与验证结果。
+
 
 <!-- MEMORY_FIELDS
 {

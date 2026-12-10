@@ -1,4 +1,4 @@
-# Huishan Phase II G frontend project
+# Huishan Phase II G frontend project（记录）
 Huishan Phase II G is an internal property and funds management frontend project whose main repository manages web-admin-h5 as a frontend submodule.
 
 ## Description

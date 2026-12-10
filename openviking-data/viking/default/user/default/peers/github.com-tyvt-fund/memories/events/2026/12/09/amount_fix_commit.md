@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, local commit f7a10fb ('fix:keep_NDX_SPG_backtest_amount_fixed') was created in D:\repository\fund with 4 insertions in buy_amount_config.py, adding an early return so NDX and SPX use fixed base amounts and skip change scaling and annual-budget handling.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -25,6 +25,7 @@ index c353a00..16dbe93 100644
  1 file changed, 4 insertions(+)
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

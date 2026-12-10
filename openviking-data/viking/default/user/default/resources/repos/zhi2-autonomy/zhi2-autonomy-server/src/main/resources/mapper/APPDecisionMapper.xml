@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.app.mapper.APPDecisionMapper">
+
+    <resultMap type="com.zhishu.autonomy.app.domain.appDto.DecisionView" id="AppTMfOwnerDecisionResult">
+        <result property="decisionId" column="decision_id"/>
+        <result property="decisionCode" column="decision_code"/>
+        <result property="complexId" column="complex_id"/>
+        <result property="complexName" column="complex_name"/>
+        <result property="decisionTitle" column="decision_title"/>
+        <result property="decisionMatter" column="decision_matter"/>
+        <result property="decisionBusinessType" column="decision_business_type"/>
+        <result property="decisionType" column="decision_type"/>
+        <result property="decisionState" column="decision_state"/>
+        <result property="decisionStartTime" column="decision_start_time"/>
+        <result property="decisionEndTime" column="decision_end_time"/>
+        <result property="decisionPlayerId" column="decision_player_id"/>
+        <result property="idNumber" column="id_number"/>
+        <result property="decisionRangeId" column="decision_range_id"/>
+        <result property="decisionWay" column="decision_way"/>
+        <result property="createTime" column="create_Time"/>
+    </resultMap>
+
+    <sql id="selectAppDecisionVo">
+        select a.decision_id,
+               a.decision_code,
+               a.complex_id,
+               a.complex_name,
+               a.decision_title,
+               a.decision_matter,
+               a.decision_business_type,
+               a.decision_type,
+               a.decision_state,
+               a.decision_way,
+               a.decision_start_time,
+               a.decision_end_time,
+               a.result,
+               b.decision_player_id,
+               b.id_number,
+               d.decision_range_id,
+               a.create_Time,
+               (case
+                    when d.vote_state = '1' then '1'
+                    when (select count(1)
+                          from t_decision_range
+                          where the_state = 0
+                            and house_id = d.house_id
+                            and decision_id = d.decision_id
+                            and vote_state = 1) > 0 then '0'
+                    else '0' end
+                   ) as filterChar
+        FROM t_decision a
+                 INNER JOIN t_decision_player b ON a.DECISION_ID = b.DECISION_ID
+                 INNER JOIN t_decision_range d ON d.DECISION_RANGE_ID = b.DECISION_RANGE_ID
+    </sql>
+
+    <select id="selectAppDecisionList" parameterType="com.zhishu.autonomy.app.domain.appDto.DecisionView"
+            resultMap="AppTMfOwnerDecisionResult">
+        <include refid="selectAppDecisionVo"/>
+        <where>
+            <if test="idNumber != null ">
+                and b.id_number = #{idNumber}
+            </if>
+            <if test="complexId != null ">
+                and a.complex_id = #{complexId}
+            </if>
+            <if test="filterChar != null and filterChar == '0'.toString() ">
+                AND ( SELECT DISTINCT c.DECISION_ID FROM t_decision_response c WHERE c.DECISION_PLAYER_ID =
+                b.DECISION_PLAYER_ID
+                and c.DECISION_ID = a.DECISION_ID
+                ) IS NULL
+                AND a.decision_state not in ('1', '3','4')
+            </if>
+            <if test="filterChar != null and filterChar == '1'.toString() ">
+                AND ( SELECT DISTINCT c.DECISION_ID FROM t_decision_response c WHERE c.DECISION_PLAYER_ID =
+                b.DECISION_PLAYER_ID
+                and c.DECISION_ID = a.DECISION_ID
+                ) IS NOT NULL
+                AND a.decision_state not in ('1','3','4')
+            </if>
+            <if test="filterChar != null and filterChar == '2'.toString() ">
+                and a.decision_state in ('3','4')
+            </if>
+            <!--            <if test="decisionTypeBS =='MAINTAIN'.toString() and businessTypeList != null and businessTypeList.size() != 0">-->
+            <!--                and a.business_type in-->
+            <!--                <foreach collection="businessTypeList" separator="," open="(" close=")" item="item">-->
+            <!--                    #{item}-->
+            <!--                </foreach>-->
+            <!--            </if>-->
+            <if test="businessTypeList != null and businessTypeList.size() != 0">
+                and COALESCE ( a.decision_business_type, '' ) in
+                <foreach collection="businessTypeList" separator="," open="(" close=")" item="item">
+                    #{item}
+                </foreach>
+            </if>
+            <!--            <choose>-->
+            <!--                <when test="decisionType=='OWNERS'">-->
+            <!--                    <choose>-->
+            <!--                        <when test="businessType != null  and businessType != ''">-->
+            <!--                            and  business_type = #{businessType}-->
+            <!--                        </when>-->
+            <!--                        <otherwise>-->
+            <!--                            and business_type is null-->
+            <!--                        </otherwise>-->
+            <!--                    </choose>-->
+            <!--                </when>-->
+            <!--                <otherwise>-->
+            <!--                    <if test="businessType != null  and businessType != ''">-->
+            <!--                        and  business_type = #{businessType}-->
+            <!--                    </if>-->
+            <!--                </otherwise>-->
+            <!--            </choose>-->
+            <if test="decisionTypeList != null and decisionTypeList.size() != 0">
+                and a.decision_type in
+                <foreach collection="decisionTypeList" separator="," open="(" close=")" item="item">
+                    #{item}
+                </foreach>
+            </if>
+            /*根据已结束和进行中就行筛选*/
+            <if test="isDoing != null and isDoing">
+                and a.decision_start_time &lt;= now()
+                and a.decision_end_time >= now()
+                and a.decision_state != '4'
+            </if>
+            <if test="isDoing != null and !isDoing">
+                and a.decision_end_time &lt; now()
+                and a.decision_state != '4'
+            </if>
+            AND a.THE_STATE = '0'
+            AND b.THE_STATE = '0'
+            AND d.THE_STATE = '0'
+            and a.BIZ_STATE = '2'
+            ORDER BY
+            <if test="isDoing != null and isDoing">
+                filterChar asc,
+            </if>
+            a.decision_start_time desc,
+            a.decision_end_time desc,
+            a.create_time DESC
+        </where>
+    </select>
+
+
+    <select id="selectDecisionPlayer" resultType="com.zhishu.autonomy.app.domain.RangeIdNumVo">
+        select decision_range_id as decisionRangeId, max(id_number) as pjIdNumber
+        from t_decision_player
+        <where>
+            <if test="list != null and list.size>0">
+                AND (decision_range_id in
+                <foreach collection="list" item="item" close=")" open="(" separator=","
+                         index="index">
+                    <if test="(index % 999) == 998">NULL ) OR decision_range_id IN (</if>
+                    #{item}
+                </foreach>
+                )
+            </if>
+            and the_state = '0'
+        </where>
+        group by decision_range_id
+    </select>
+
+
+</mapper>

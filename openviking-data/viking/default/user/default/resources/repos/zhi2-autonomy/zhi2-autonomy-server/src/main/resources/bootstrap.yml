@@ -1,0 +1,40 @@
+# Tomcat
+server:
+  port: 9606
+
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: zhi2-autonomy
+  profiles:
+    # 环境配置
+    active: test
+  cloud:
+    nacos:
+      username: nacos
+      password: Nacos_qSMhGU8iktWi2TZx
+      discovery:
+        # 服务注册地址
+        server-addr: 192.168.1.110:18848
+        # 服务的命名空间（实施现场不配置）
+        namespace: zscloud
+      config:
+        # 配置中心地址
+        server-addr: 192.168.1.110:18848
+        # 配置的命名空间（实施现场不配置）
+        namespace: zscloud
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - data-id: application.${spring.cloud.nacos.config.file-extension}
+          - data-id: shared-druid.${spring.cloud.nacos.config.file-extension}
+          - data-id: shared-redis.${spring.cloud.nacos.config.file-extension}
+          - data-id: shared-seata.${spring.cloud.nacos.config.file-extension}
+  main:
+    allow-bean-definition-overriding: true
+logging:
+  file:
+    name: logs/${spring.application.name}/debug.log

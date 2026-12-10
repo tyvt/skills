@@ -15,6 +15,8 @@ The 2026-12-09 bizType validation error on POST /article/visitLog/record was cau
 - O DTO de registro deve ficar em `visitLog/domain/VisitLogRecordDto.java`, no mesmo pacote de `VisitLog.java`.
 - O plano da mudança está em `苏住房C/visitlog-post-body-session.md`; a implementação permanece pendente até o baseline.
 
+
+
 <!-- MEMORY_FIELDS
 {
   "category": "su_housing_c_tech",

@@ -1,4 +1,4 @@
-# session_projcache
+# session projcache（实体记录）
 DSH 的会话统计数据存储，位于 ~/.dsh/storages/session_projcache，含逐会话真实计时字段。
 
 ## Description
@@ -23,6 +23,17 @@ DSH 的会话统计数据存储，位于 ~/.dsh/storages/session_projcache，含
 - orchestrate 慢但成功（300s 且有部分结果轨迹，不算浪费）：03b85096、2b06b6fa、83dc76df×2、961f43eb、e86ca4e5 各 1；其中 03b85096 的 1431s 是多次串跑累计，非单次 300s 超时。
 - ask_user 总等待 87.7min/83 次（含并发打点，早前口径 80 次）；P50=27s、P90=126s（早前审计）；≥300s 长尾 = 2 次（dde42845=11.3min、ec65ff86=17.6min），合计 28.9min，占 ask 总等待 33%，为高影响长尾。
 - job_output 与 ask_user_question 为宿主内置工具（host 级），不在 dsh 插件 checkout 内，其等待已含于 toolMs 内不可单列，插件层无法直接修改其逻辑。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "数据存储",
+  "name": "session_projcache",
+  "source_extraction_id": "662ed593c73847fa9a354249db78103e",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

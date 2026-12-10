@@ -1,3 +1,5 @@
+# 记录 Ollama（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T08:13:48+08:00
@@ -33,6 +35,36 @@ verdict_note: 本机实机核对：ollama 0.40.16在跑(记忆记11-02装的0.40
 - 日志显示 n_ctx_slot=4096、物理批 2048，输入超 2048/2409 token 报 too large to process
 - 40 并发嵌入压测：avg 128.66s / max 315.26s、wait_ms 达 145891ms，随后读超时断连
 - 并发是瓶颈：OpenViking 侧 max_concurrent 由 10 降到 2 后 16 并发 0 断连、最大 103.85s
+
+<!-- MEMORY_FIELDS
+{
+  "category": "AI服务程序",
+  "name": "ollama",
+  "source_extraction_id": "6918e6043fcc4daa9872921ea3761dca",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "AI服务程序",
+  "name": "ollama",
+  "source_extraction_id": "6918e6043fcc4daa9872921ea3761dca",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "AI服务程序",
+  "name": "ollama",
+  "source_extraction_id": "6918e6043fcc4daa9872921ea3761dca",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

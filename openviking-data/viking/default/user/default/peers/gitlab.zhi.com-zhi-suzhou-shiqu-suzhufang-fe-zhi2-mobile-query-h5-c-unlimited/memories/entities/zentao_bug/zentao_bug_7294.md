@@ -1,20 +1,21 @@
-# Zentao Bug 7294
-Management APP inspection-item role mismatch bug in the Su Housing Flood C-end mobile query H5; the user proposed removing the `subject=property` query parameter for mid-flood/post-flood inspection template URLs.
 
-## Ticket And Symptom
-- Link: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7294; opened by lichandan at 2026-12-04 18:46:50; type codeerror; status active.
-- Title: management APP, when a community role opens mid-flood inspection or post-flood check pages, inspection items display property-role items configured in warning matters; items should display according to the role in warning management.
-- Street, community, district/county, and municipal housing-bureau roles all show this behavior.
-- `zt_action` had no comments; actions were opened and assigned at 2026-12-04 18:46:50, then edited at 2026-12-04 18:49:29 and 2026-12-04 18:50:08.
+# 禅道 Bug 7294
+苏住房防汛 C 端移动查询 H5 中管理 APP 巡查项角色不匹配 bug；用户建议对汛中/汛后巡查模板 URL 去掉 `subject=property` 查询参数。
 
-## Proposed Fix
-- The user stated that for mid-flood/post-flood, `v2.0/safety/flood/inspection/template?eventId=2128790155313672193&inspectionStage=3&subject=property` should simply drop the `subject=property` query parameter.
-- Target URL after the proposed fix keeps `eventId` and `inspectionStage` while omitting `subject=property`.
-- No fix had been committed in the observed session; investigation was still locating URL construction and subject handling.
+## 工单与现象
+- 链接： http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7294；由 lichandan 于 2026-12-04 18:46:50 提出；类型 codeerror；状态 active。
+- 标题：管理 APP 中，当社区角色打开汛中巡查或汛后检查页面时，巡查项显示了预警事项中配置的物业角色项；巡查项应按预警管理中的角色显示。
+- 街道、社区、区/县和市级住建局角色均出现此现象。
+- `zt_action` 无评论；在 2026-12-04 18:46:50 有提出和指派操作，随后在 2026-12-04 18:49:29 和 2026-12-04 18:50:08 编辑。
 
-## Investigation Context
-- The relevant code area was `src/pages/inspection/index.vue`, where subject lock/default logic, URL parts including `eventId`, and submit draft values are handled.
-- Work started from repository `D:/repository/苏住房防汛C端` on branch `dev`, with a clean worktree at HEAD `3337165af6bd` during the 2026-12-07 session snapshot.
+## 建议修复
+- 用户表示，对汛中/汛后， `v2.0/safety/flood/inspection/template?eventId=2128790155313672193&inspectionStage=3&subject=property` 应直接去掉 `subject=property` 查询参数。
+- 建议修复后的目标 URL 保留 `eventId` 和 `inspectionStage`，同时省略 `subject=property`。
+- 所观察会话中尚未提交修复；排查仍在进行 URL 构造与 subject 处理。
+
+## 排查上下文
+- 相关代码区域为 `src/pages/inspection/index.vue`，此处处理 subject 锁定/默认逻辑、包含 `eventId`, 的 URL 片段以及提交草稿值。
+- 工作从仓库 `D:/repository/苏住房防汛C端` 的分支 `dev` 开始，2026-12-07 会话快照时 worktree 干净，HEAD 为 `3337165af6bd`。
 
 
 <!-- MEMORY_FIELDS

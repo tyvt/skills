@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the env file at worktrees/bug7346-readcount/env was inspected showing spaces around '=' for all six variables and quotes for five values, then rewritten to 17 LF lines without those spaces or quotes; VITE_APP_BASE_API became 8 characters as api/v2.0 and VITE_APP_EXPAND_ENCRYPT_PRIVATE_KEY remained 1624 characters.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -24,6 +24,7 @@ WROTE 17 lines
 'VITE_APP_EXPAND_ENCRYPT_PRIVATE_KEY' vlen=1624 OK
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.decisionResponse.mapper.DecisionResponseMapper">
+
+    <resultMap type="com.zhishu.autonomy.decisionResponse.domain.DecisionResponse" id="TMfDecisionRecordResult">
+        <result property="decisionResponseId" column="decision_response_id"/>
+        <result property="decisionPlayerId" column="decision_player_id"/>
+        <result property="decisionPlayerName" column="decision_player_name"/>
+        <result property="decisionPlayerIdNumber" column="decision_player_id_number"/>
+        <result property="decisionPlayerPhone" column="decision_player_phone"/>
+        <result property="decisionResult" column="decision_result"/>
+        <result property="decisionTime" column="decision_time"/>
+        <result property="remark" column="remark"/>
+        <result property="theState" column="the_state"/>
+        <result property="createUser" column="create_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="recordUser" column="record_user"/>
+        <result property="recordTime" column="record_time"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="platformTenantId" column="platform_tenant_id"/>
+        <result property="bizState" column="biz_state"/>
+        <result property="approveState" column="approve_state"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="externalId" column="external_id"/>
+        <result property="revision" column="revision"/>
+        <result property="decisionId" column="decision_id"/>
+        <result property="decisionRangeId" column="decision_range_id"/>
+        <result property="signature" column="signature"/>
+        <result property="decisionPlayerIdType" column="decision_player_id_type"/>
+        <result property="faceRecognition" column="face_Recognition"/>
+    </resultMap>
+
+    <sql id="selectTMfDecisionRecordVo">
+        select decision_response_id,
+               decision_player_id,
+               decision_player_name,
+               decision_player_id_number,
+               decision_player_phone,
+               decision_result,
+               decision_time,
+               remark,
+               the_state,
+               create_user,
+               create_time,
+               record_user,
+               record_time,
+               dept_id,
+               platform_tenant_id,
+               biz_state,
+               approve_state,
+               update_user,
+               update_time,
+               external_id,
+               revision,
+               decision_id,
+               decision_range_id,
+               signature,
+               decision_player_id_type,
+               face_recognition
+        from t_decision_response
+    </sql>
+
+    <select id="selectTMfDecisionRecordList"
+            parameterType="com.zhishu.autonomy.decisionResponse.domain.DecisionResponse"
+            resultMap="TMfDecisionRecordResult">
+        <include refid="selectTMfDecisionRecordVo"/>
+        <where>
+            the_state = '0'
+            <if test="decisionPlayerId != null ">
+                and decision_player_id = #{decisionPlayerId}
+            </if>
+            <if test="decisionPlayerIdList != null and decisionPlayerIdList.size > 0">
+                and decision_player_id in
+                <foreach collection="decisionPlayerIdList" separator="," open="(" close=")" item="item">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="decisionPlayerName != null  and decisionPlayerName != ''">
+                and upper(decision_player_name) = upper(#{decisionPlayerName
+                            })
+            </if>
+            <if test="decisionPlayerIdNumber != null  and decisionPlayerIdNumber != ''">
+                and IDCARD18TO15(upper(decision_player_id_number)) = IDCARD18TO15(upper(#{decisionPlayerIdNumber
+                            }))
+            </if>
+            <if test="decisionPlayerPhone != null  and decisionPlayerPhone != ''">
+                and upper(decision_player_phone) = upper(#{decisionPlayerPhone
+                            })
+            </if>
+            <if test="decisionResult != null  and decisionResult != ''">
+                and upper(decision_result) = upper(#{decisionResult
+                            })
+            </if>
+            <if test="decisionTime != null ">
+                and decision_time = #{decisionTime}
+            </if>
+            <if test="theState != null  and theState != ''">
+                and upper(the_state) = upper(#{theState
+                            })
+            </if>
+            <if test="createUser != null  and createUser != ''">
+                and upper(create_user) = upper(#{createUser
+                            })
+            </if>
+            <if test="recordUser != null  and recordUser != ''">
+                and upper(record_user) = upper(#{recordUser
+                            })
+            </if>
+            <if test="recordTime != null ">
+                and record_time = #{recordTime}
+            </if>
+            <if test="deptId != null ">
+                and dept_id = #{deptId}
+            </if>
+            <if test="platformTenantId != null ">
+                and platform_tenant_id = #{platformTenantId}
+            </if>
+            <if test="bizState != null  and bizState != ''">
+                and upper(biz_state) = upper(#{bizState
+                            })
+            </if>
+            <if test="approveState != null  and approveState != ''">
+                and upper(approve_state) = upper(#{approveState
+                            })
+            </if>
+            <if test="updateUser != null  and updateUser != ''">
+                and upper(update_user) = upper(#{updateUser
+                            })
+            </if>
+            <if test="externalId != null  and externalId != ''">
+                and upper(external_id) = upper(#{externalId
+                            })
+            </if>
+            <if test="revision != null ">
+                and revision = #{revision}
+            </if>
+            <if test="decisionId != null ">
+                and decision_id = #{decisionId}
+            </if>
+            <if test="decisionRangeId != null ">
+                and decision_range_id = #{decisionRangeId}
+            </if>
+            <if test="faceRecognition != null ">
+                and face_recognition = #{faceRecognition}
+            </if>
+            <if test="idNumberList != null and idNumberList.size>0">
+                and decision_player_id_number in
+                <foreach collection="idNumberList" open="(" separator="," close=")" item="item">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="decisionRangeIds != null and decisionRangeIds.size >0">
+                and (decision_range_id in
+                <foreach close=")" collection="decisionRangeIds" index="index" item="item" open="(" separator=",">
+                    <if test="(index % 999) == 998">NULL ) OR decision_range_id in (</if>#{item}
+                </foreach>
+                )
+            </if>
+            <if test="decisionResponseIds != null and decisionResponseIds.size >0">
+                and (decision_response_id in
+                <foreach close=")" collection="decisionResponseIds" index="index" item="item" open="(" separator=",">
+                    <if test="(index % 999) == 998">NULL ) OR decision_response_id in (</if>#{item}
+                </foreach>
+                )
+            </if>
+            ORDER BY create_time DESC
+        </where>
+    </select>
+
+    <select id="selectTMfDecisionRecordByDecisionRecordId" parameterType="Long"
+            resultMap="TMfDecisionRecordResult">
+        <include refid="selectTMfDecisionRecordVo"/>
+        where decision_response_id = #{decisionResponseId}
+    </select>
+
+    <insert id="insertTMfDecisionRecord" parameterType="com.zhishu.autonomy.decisionResponse.domain.DecisionResponse" useGeneratedKeys="true" keyProperty="decisionResponseId" keyColumn="decision_response_id">
+        insert into t_decision_response
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="decisionResponseId != null">decision_response_id,
+            </if>
+            <if test="decisionPlayerId != null">decision_player_id,
+            </if>
+            <if test="decisionPlayerName != null">decision_player_name,
+            </if>
+            <if test="decisionPlayerIdNumber != null">decision_player_id_number,
+            </if>
+            <if test="decisionPlayerPhone != null">decision_player_phone,
+            </if>
+            <if test="decisionResult != null">decision_result,
+            </if>
+            <if test="decisionTime != null">decision_time,
+            </if>
+            <if test="remark != null">remark,
+            </if>
+            <if test="theState != null">the_state,
+            </if>
+            <if test="createUser != null">create_user,
+            </if>
+            <if test="createTime != null">create_time,
+            </if>
+            <if test="recordUser != null">record_user,
+            </if>
+            <if test="recordTime != null">record_time,
+            </if>
+            <if test="deptId != null">dept_id,
+            </if>
+            <if test="platformTenantId != null">platform_tenant_id,
+            </if>
+            <if test="bizState != null">biz_state,
+            </if>
+            <if test="approveState != null">approve_state,
+            </if>
+            <if test="updateUser != null">update_user,
+            </if>
+            <if test="updateTime != null">update_time,
+            </if>
+            <if test="externalId != null">external_id,
+            </if>
+            <if test="revision != null">revision,
+            </if>
+            <if test="decisionId != null">decision_id,
+            </if>
+            <if test="decisionRangeId != null">decision_range_id,
+            </if>
+            <if test="signature != null">signature,
+            </if>
+            <if test="decisionPlayerIdType != null">decision_player_id_type,
+            </if>
+            <if test="faceRecognition != null">face_recognition,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="decisionResponseId != null">#{decisionResponseId},
+            </if>
+            <if test="decisionPlayerId != null">#{decisionPlayerId},
+            </if>
+            <if test="decisionPlayerName != null">#{decisionPlayerName},
+            </if>
+            <if test="decisionPlayerIdNumber != null">#{decisionPlayerIdNumber},
+            </if>
+            <if test="decisionPlayerPhone != null">#{decisionPlayerPhone},
+            </if>
+            <if test="decisionResult != null">#{decisionResult},
+            </if>
+            <if test="decisionTime != null">#{decisionTime},
+            </if>
+            <if test="remark != null">#{remark},
+            </if>
+            <if test="theState != null">#{theState},
+            </if>
+            <if test="createUser != null">#{createUser},
+            </if>
+            <if test="createTime != null">#{createTime},
+            </if>
+            <if test="recordUser != null">#{recordUser},
+            </if>
+            <if test="recordTime != null">#{recordTime},
+            </if>
+            <if test="deptId != null">#{deptId},
+            </if>
+            <if test="platformTenantId != null">#{platformTenantId},
+            </if>
+            <if test="bizState != null">#{bizState},
+            </if>
+            <if test="approveState != null">#{approveState},
+            </if>
+            <if test="updateUser != null">#{updateUser},
+            </if>
+            <if test="updateTime != null">#{updateTime},
+            </if>
+            <if test="externalId != null">#{externalId},
+            </if>
+            <if test="revision != null">#{revision},
+            </if>
+            <if test="decisionId != null">#{decisionId},
+            </if>
+            <if test="decisionRangeId != null">#{decisionRangeId},
+            </if>
+            <if test="signature != null">#{signature},
+            </if>
+            <if test="decisionPlayerIdType != null">#{decisionPlayerIdType},
+            </if>
+            <if test="faceRecognition != null">#{faceRecognition},
+            </if>
+
+        </trim>
+    </insert>
+
+    <update id="updateTMfDecisionRecord" parameterType="com.zhishu.autonomy.decisionResponse.domain.DecisionResponse">
+        update t_decision_response
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="decisionPlayerId != null">decision_player_id =
+                #{decisionPlayerId},
+            </if>
+            <if test="decisionPlayerName != null">decision_player_name =
+                #{decisionPlayerName},
+            </if>
+            <if test="decisionPlayerIdNumber != null">decision_player_id_number =
+                #{decisionPlayerIdNumber},
+            </if>
+            <if test="decisionPlayerPhone != null">decision_player_phone =
+                #{decisionPlayerPhone},
+            </if>
+            <if test="decisionResult != null">decision_result =
+                #{decisionResult},
+            </if>
+            <if test="decisionTime != null">decision_time =
+                #{decisionTime},
+            </if>
+            <if test="remark != null">remark =
+                #{remark},
+            </if>
+            <if test="theState != null">the_state =
+                #{theState},
+            </if>
+            <if test="createUser != null">create_user =
+                #{createUser},
+            </if>
+            <if test="createTime != null">create_time =
+                #{createTime},
+            </if>
+            <if test="recordUser != null">record_user =
+                #{recordUser},
+            </if>
+            <if test="recordTime != null">record_time =
+                #{recordTime},
+            </if>
+            <if test="deptId != null">dept_id =
+                #{deptId},
+            </if>
+            <if test="platformTenantId != null">platform_tenant_id =
+                #{platformTenantId},
+            </if>
+            <if test="bizState != null">biz_state =
+                #{bizState},
+            </if>
+            <if test="approveState != null">approve_state =
+                #{approveState},
+            </if>
+            <if test="updateUser != null">update_user =
+                #{updateUser},
+            </if>
+            <if test="updateTime != null">update_time =
+                #{updateTime},
+            </if>
+            <if test="externalId != null">external_id =
+                #{externalId},
+            </if>
+            <if test="revision != null">revision =
+                #{revision},
+            </if>
+            <if test="decisionId != null">decision_id =
+                #{decisionId},
+            </if>
+            <if test="decisionRangeId != null">decision_range_id =
+                #{decisionRangeId},
+            </if>
+            <if test="signature != null">signature =
+                #{signature},
+            </if>
+            <if test="decisionPlayerIdType != null">decision_player_id_type =
+                #{decisionPlayerIdType},
+            </if>
+            <if test="faceRecognition != null">face_recognition =
+                #{faceRecognition},
+            </if>
+        </trim>
+        where decision_response_id = #{decisionResponseId}
+    </update>
+
+    <delete id="deleteTMfDecisionRecordByDecisionRecordId" parameterType="Long">
+        update t_decision_response
+        set the_state = '1'
+        where decision_response_id = #{decisionResponseId}
+    </delete>
+    
+    <delete id="deleteTMfDecisionRecordByDecisionRecordIds" parameterType="String">
+        update t_decision_response set the_state = '1' where decision_response_id in
+        <foreach item="decisionResponseId" collection="array" open="(" separator="," close=")">
+            #{decisionResponseId}
+        </foreach>
+    </delete>
+    
+    <update id="updateTMfDecisionRecordByDecisionRangeId" parameterType="Long">
+        update t_decision_response
+        set biz_state = '1'
+        where decision_range_id = #{decisionRangeId}
+    </update>
+
+    <update id="batchUpdateObject" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index"  separator=";">
+            update t_decision_response
+            <trim prefix="SET" suffixOverrides=",">
+                <if test="item.decisionPlayerId != null">decision_player_id =
+                    #{item.decisionPlayerId},
+                </if>
+                <if test="item.decisionPlayerName != null">decision_player_name =
+                    #{item.decisionPlayerName},
+                </if>
+                <if test="item.decisionPlayerIdNumber != null">decision_player_id_number =
+                    #{item.decisionPlayerIdNumber},
+                </if>
+                <if test="item.decisionPlayerPhone != null">decision_player_phone =
+                    #{item.decisionPlayerPhone},
+                </if>
+                <if test="item.decisionResult != null">decision_result =
+                    #{item.decisionResult},
+                </if>
+                <if test="item.decisionTime != null">decision_time =
+                    #{item.decisionTime},
+                </if>
+                <if test="item.remark != null">remark =
+                    #{item.remark},
+                </if>
+                <if test="item.theState != null">the_state =
+                    #{item.theState},
+                </if>
+                <if test="item.createUser != null">create_user =
+                    #{item.createUser},
+                </if>
+                <if test="item.createTime != null">create_time =
+                    #{item.createTime},
+                </if>
+                <if test="item.recordUser != null">record_user =
+                    #{item.recordUser},
+                </if>
+                <if test="item.recordTime != null">record_time =
+                    #{item.recordTime},
+                </if>
+                <if test="item.deptId != null">dept_id =
+                    #{item.deptId},
+                </if>
+                <if test="item.platformTenantId != null">platform_tenant_id =
+                    #{item.platformTenantId},
+                </if>
+                <if test="item.bizState != null">biz_state =
+                    #{item.bizState},
+                </if>
+                <if test="item.approveState != null">approve_state =
+                    #{item.approveState},
+                </if>
+                <if test="item.updateUser != null">update_user =
+                    #{item.updateUser},
+                </if>
+                <if test="item.updateTime != null">update_time =
+                    #{item.updateTime},
+                </if>
+                <if test="item.externalId != null">external_id =
+                    #{item.externalId},
+                </if>
+                <if test="item.revision != null">revision =
+                    #{item.revision},
+                </if>
+                <if test="item.decisionId != null">decision_id =
+                    #{item.decisionId},
+                </if>
+                <if test="item.decisionRangeId != null">decision_range_id =
+                    #{item.decisionRangeId},
+                </if>
+                <if test="item.signature != null">signature =
+                    #{item.signature},
+                </if>
+                <if test="item.decisionPlayerIdType != null">decision_player_id_type =
+                    #{item.decisionPlayerIdType},
+                </if>
+                <if test="item.faceRecognition != null">face_recognition =
+                    #{item.faceRecognition},
+                </if>
+            </trim>
+            where decision_response_id = #{item.decisionResponseId}
+
+        </foreach>
+    </update>
+    
+    <select id="selectTMfDecisionRecordIdList"
+        parameterType="com.zhishu.autonomy.decisionResponse.domain.DecisionResponse"
+        resultType="java.lang.Long">
+        select decision_response_id from t_decision_response
+        <where>
+            the_state = '0'
+            <if test="decisionRangeIds != null and decisionRangeIds.size >0">
+                and (decision_range_id in
+                <foreach close=")" collection="decisionRangeIds" index="index" item="item" open="(" separator=",">
+                    <if test="(index % 999) == 998">NULL ) OR decision_range_id in (</if>#{item}
+                </foreach>
+                )
+            </if>
+            ORDER BY create_time DESC
+        </where>
+    </select>
+</mapper>

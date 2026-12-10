@@ -1,4 +1,4 @@
-# ZenTao Bug 6991
+# 禅道 Bug 6991
 ZenTao bug 6991 is the "选择历史退款通知书" dialog on the account refund application detail page; on 2026-11-25 its attribute and layout fixes were verified, pushed in submodule and parent, written back to ZenTao with a screenshot, cleaned up, and the chain terminated.
 
 ## Audit and Ticket
@@ -26,7 +26,6 @@ ZenTao bug 6991 is the "选择历史退款通知书" dialog on the account refun
 - At hop4, section 5 chain metadata was read first because an earlier read was truncated and hid lines 23-25; when document and context conflicted, the handoff document was authoritative; pending work was parent rebase/push/check, ZenTao resolved/fixed assigned to zhangleixin with final screenshot, and artifact cleanup, while completed items (submodule commit/push, build/lint, real-device screenshot, and user confirmation) were not redone; HEAD was stopped onto `44dd160` with staged gitlink `42346ca98`, but rebase metadata lacked a message file, so direct `--continue` would have pointed the branch to `44dd160` and lost the gitlink, so the team first created a commit with the original author/message and then continued.
 - In the 2026-11-25 hop4 wrap-up, parent continuation produced HEAD=branch=remote=`e9505ff`, local and remote `develop/v2.6.2-huishan` matched, gitlink=`42346ca98`, and the rebase directory was removed without amend/abandon; lint, real verification, and user confirmation from hop2 were reused; DBX writeback uploaded the final screenshot as fileID=24494, the comment included root cause, fix, and verification evidence, the build gate triggered but did not rebuild because the post-commit log showed EXIT=0; ZenTao recheck showed status=resolved, resolution=fixed, assignedTo=zhangleixin, action=99949 embedded the screenshot, `zt_file` 24494 was attached to bug 6991, and the transaction was committed after review.
 - Artifact cleanup deleted all temporary screenshots/logs, dropped two stashes containing only version.json/report.html, and left no background tasks, four completion criteria met, and no pending items; chain_id=`zentao6991-historyrefund`, hop3 was triggered by cost 1.01M exceeding 1.00M with limit 10, handoff doc `D:/plan/惠山二期G/HANDOFF-CHAIN-zentao6991-historyrefund-hop3-20261125-2009.md` had 9 sections and section 4 had 3 unfinished items, hop4 schedule `schedule-4630c67e...` was set for 2026-11-25 20:10:30 with `new_once`, no DSH session-list tool confirmed the new session was pinned/top, earlier hop2 doc was `D:/plan/惠山二期G/HANDOFF-CHAIN-zentao6991-historyrefund-hop2-20261125-1938.md`, hop3 schedule `schedule-5390cfcd-c069-4368-bf27-3921d380b770` was at 19:39:50, and because MSYS had no tzdata, `TZ=Asia/Shanghai` fell back to UTC so DTSTART had to use real local CST.
-
 
 <!-- MEMORY_FIELDS
 {

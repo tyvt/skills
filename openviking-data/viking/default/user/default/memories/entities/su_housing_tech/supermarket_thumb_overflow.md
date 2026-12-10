@@ -1,3 +1,5 @@
+# 记录 Property supermarket thumbnail missing overflow causes watermark overflow（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T09:44:23+08:00

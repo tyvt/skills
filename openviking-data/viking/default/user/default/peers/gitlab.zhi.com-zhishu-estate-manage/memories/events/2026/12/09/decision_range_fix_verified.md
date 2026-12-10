@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a direct self-test against the local zhi2-autonomy service on port 9606 for decisionId=2130548898501509120 returned HTTP=200 with decisionRangeIds:["2130548907108220989"], non-empty and containing the target ID. This confirmed the plaintext/SM4-uppercase-ciphertext compatibility fix in APPDecisionServiceImpl.java:1006-1032, where selfDecisionRangeIds builds [plaintext, SM4 ciphertext] candidates queried by both main and fallback paths with merge and dedup; the approved plan was self-decision-range-compat-20261209.md (sha256=c464a9ce...), and gateway-side re-test remained pending because the gateway domain resolves to remote instances 192.168.1.80/.30.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -24,6 +24,7 @@ HTTP=200 TIME=0.046423
 - 服务保持运行（PID 28740）供你测试；后台 job `bash-01cb8efd81cb411a` 刻意不终止（终止会连带杀掉服务）。
 - 本次为**本机直连**验证；网关域名解析到远程实例（192.168.1.80/.30），你在网关侧复测同一 `decisionId` 是否非空，取决于该远程实例是否已部署含本次改动的 jar —— 这不在本地链路范围内。
 - 改动受 git 管理，未提交（你未要求）；如需回滚 `git revert` 即可。
+
 
 <!-- MEMORY_FIELDS
 {

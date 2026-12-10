@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user reported that the ChiNext Index advice card condition labeled 30-day low showed details for a 90-day low, with a 2,183.58 low and 2,401.94 buy ceiling, and asked which lookback was correct.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ✓
@@ -14,6 +14,7 @@ PEG(近5年增速)
 回撤加码
 >20%→2倍、>30%→3倍（严格大于）；当前 3倍
 近30日和近90日冲突了，到底是什么，回撤加码，当前盘中点位回撤百分之是多少没展示
+
 
 <!-- MEMORY_FIELDS
 {

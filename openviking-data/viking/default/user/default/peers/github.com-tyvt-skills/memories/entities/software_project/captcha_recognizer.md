@@ -1,4 +1,4 @@
-# captcha-recognizer
+# captcha-recognizer（实体记录）
 A captcha-based login automation skill maintained in the github.com-tyvt-skills workspace.
 
 ## Description

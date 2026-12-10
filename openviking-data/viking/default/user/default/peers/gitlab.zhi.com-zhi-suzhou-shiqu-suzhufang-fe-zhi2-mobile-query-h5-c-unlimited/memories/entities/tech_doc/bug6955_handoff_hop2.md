@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-bug6955-home-realdata-hop2
+# HANDOFF-CHAIN-bug6955-home-realdata-hop2（实体记录）
 Nine-section chain handoff document recording the hop2 state of the Zentao 6955 "home real data" task in the 苏住房防汛C端 project, written 2026-11-25.
 
 ## Location and role

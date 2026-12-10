@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04，用户要求在 zhi2-web-admin 项目的 MarketHeader.vue 中将左上角 logo 容器背景由白底（bg-white）改为透明（bg-transparent），移除为白底准备的 shadow-md、ring-1 ring-white/20、p-1；兜底 building-2 图标颜色由 text-slate-700 改回 text-white 以在深蓝 header 上可见，sysLogo 图片不受影响。改动部署至 http://127.0.0.1:8092/index.html#/market-monitor，构建后截图确认背景为 rgba(0,0,0,0) 透明且图标可见，E2E 29 项断言全通过。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: logo背景改为透明的
@@ -22,6 +22,7 @@
 - 兜底 `building-2` 图标颜色由深色 `text-slate-700` 改回 `text-white`，保证在深蓝 header 透明底上清晰可见；`sysLogo` 图片（若有）不受影响。
 
 **验证**：重新构建部署至 `http://127.0.0.1:8092/index.html#/market-monitor`；logo 容器 computed background = `rgba(0,0,0,0)`（透明），图标在深色 header 上清晰显示（截图确认）；E2E 29 项断言全通过。
+
 
 <!-- MEMORY_FIELDS
 {

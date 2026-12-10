@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 截至2026-11-05，用户确认修复用户菜单position:fixed后min-width:max(100%,132px)导致下拉撑满视口遮挡左侧的问题：去掉max(100%,…)，在updateDesktopDropdownPosition用头像触发区实际宽度计算minWidth至少132px，菜单固定在右上角头像下方不再遮挡。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】bug
@@ -10,6 +10,7 @@
 【来源会话ID】eaeb4d6a-1209-47e7-a761-4c6b265f74bc
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

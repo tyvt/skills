@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the empty conditions regression in the generated backtest HTML was traced to save_backtest_html not passing daily_sections to render_backtest_html; render_backtest_html therefore produced inline_by_code={} even though the preserved __ADVICE_INLINE__ block contained condition definitions for H30269, 000922, 930955, 399006, NDX, and SPX.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...1374 |   </script>
@@ -82,6 +82,7 @@ sample {"name": "PEG(��5������)", "passed": true, "detail": "1.5
 1313 |             subtitle=html_kwargs.get("subtitle", ""),
 [Notice: 20 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=1314; omitted=99; matched=1412; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: 根因确认：调用链未传 `daily_sections`，`render` 内 `inline_by_code={}`。修复：`save_backtest_html` 从最终确定的 `daily_block` 中提取 `__ADVICE_INLINE__` 的 `basis`，透传给 `render_backtest_html`。
+
 
 <!-- MEMORY_FIELDS
 {

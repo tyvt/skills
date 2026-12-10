@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 将 blockBuildLint 改为 true，修正 selftest.mjs 两处陈旧断言("build off by default"→"build on by default"、config 关不掉硬编码 true)后 selftest 80 项通过，profile 副本 hash A3DA26C1 一致；需用户重启 Web(PID 17740) 生效，重启后预期 npm run build 等被 [orchestrator-gate] 拦截。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...整读拦截：对 dsh\dcwhc\lib\index.js（47KB > 40KB 阈值）不带 offset 读取
@@ -29,6 +29,7 @@ Line 216-222 fix:
 - **Allow**: subagent `npm run build` (exemption) ✅, single-file eslint ✅
 
 All logic verified. Now needs a restart to take effect. Per your established pattern, you restart Web yourself.
+
 
 <!-- MEMORY_FIELDS
 {

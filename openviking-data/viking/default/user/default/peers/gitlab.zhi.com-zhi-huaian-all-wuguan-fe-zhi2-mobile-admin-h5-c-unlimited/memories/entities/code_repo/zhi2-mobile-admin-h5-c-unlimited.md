@@ -1,4 +1,4 @@
-# zhi2-mobile-admin-h5-c-unlimited
+# zhi2-mobile-admin-h5-c-unlimited（实体记录）
 
 Frontend admin H5 repository under gitlab.zhi.com/zhi/huaian/all/wuguan/fe/ for the wuguan system.
 

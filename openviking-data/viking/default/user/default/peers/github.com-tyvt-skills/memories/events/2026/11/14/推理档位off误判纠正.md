@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 助手核实 settings.yaml:24 的 reasoningEfforts "off": none 后纠正此前判断：面板上 deepseek-v4.1-flash (off) 的 off 指推理档位关闭，并非缓存开关；截图所示的约 57% 缓存命中率偏低另有原因。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我只发了一个hi，这是token消耗，分析一下，给个优化方案
@@ -12,6 +12,7 @@
 
 ### 三、今天已做的优化（都在 `~/.dsh/profiles/web/cordis.patch.yml`，已落地）
 这类"固定开销"上周已立项系统治理，今天连续推进到批 2：...
+
 
 <!-- MEMORY_FIELDS
 {

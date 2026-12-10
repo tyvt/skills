@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，用户在八审中指出 §3.4 的 isSearchHead 不含 grep/rg/Select-String，导致 grep "cost_bill.py" logs/ 等搜索日志字符串被误拦，建议扩查找豁免或限定拦截为执行/读取脚本。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...### 2. `cost_bill.py` 的查找豁免未覆盖 `grep/rg/Select-String` → `grep "cost_bill.py" logs/` 被误拦
@@ -19,6 +19,7 @@ Select-String cost_bill.py logs/   → 同上 → 拦 ❌
 ## 🟡 建议级
 
 ### 3. currentPath 初始化顺序应 `exec.cwd` 优先，`repoRoot` 仅 fallback...
+
 
 <!-- MEMORY_FIELDS
 {

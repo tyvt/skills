@@ -1,4 +1,4 @@
-# Forward Gap Metric
+# Forward Gap Metric（记录）
 The forward gap metric in the trading panel compares future returns after buy signals with future returns on other days.
 
 ## Display And Meaning

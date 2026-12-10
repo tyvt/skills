@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-07, o operador entrou no ambiente de teste 8162 do 苏住房防汛C端, navegou até a workbench e abriu o formulário de inspeção pré-enchente (item de alerta 汛前, comunidade 昆山绿城玫瑰园, complexId=2100839270095360001, eventId=2123378702934867969, subject=property), verificando os estilos calculados: rótulo de campo 16px, botão de opção 48px, stepper 36×36, ícone inferior 18×18 e card da home com margin-top 12px. Foram salvos os screenshots de página inteira home-20261207-115131.png e inspection-20261207-115208.png. O usuário confirmou «验证通过» e escolheu continuar com commit/push e escrita no ZenTao; ao fim da sessão apenas a norma de segurança de repositório havia sido carregada, e o commit/push e a escrita no ZenTao ainda não foram executados.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房防汛C端"; cwdSource="workingDirectory"]

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, during frontend verification of the fund backtest panel, the assistant confirmed a real defect: `advice_engine.js`'s `refresh()` rendered all 7 index codes into a single `#advice-card-host` via `host.innerHTML =` (last-wins) and had no `indexSelect` binding, so selecting 000688 (科创50) still showed the "SPX 标普500" card. This failed the completion criterion requiring 7 advice cards to read SQLite and recompute with live prices. The assistant edited `refresh()` to render only the selected code and bound the `indexSelect` change event; syntax check and export passed, the served copy was refreshed, and re-verification confirmed that selecting 000688 rendered the "000688 科创50" card with 5 conditions and live quote 盘中 1,365.56（0.33%）· 20261207110118.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: "{\"selected\":\"000688\",\"cardTitle\":\"SPX 标普500\",\"cards\":1}"
@@ -87,6 +87,7 @@ EXPORT_OK
 **assistant [peer=github.com-tyvt-fund]**: Fix verified: selecting 科创50 now renders "000688 科创50" card with 5 conditions and live quote. The dropdown→card binding works.
 
 Now the baseline comparison (item 6): compare JS `computeCard` output vs the Python baseline JSON at fixed price. Let me get the baseline structure and a JS computeCard result at the same fixed price:
+
 
 <!-- MEMORY_FIELDS
 {

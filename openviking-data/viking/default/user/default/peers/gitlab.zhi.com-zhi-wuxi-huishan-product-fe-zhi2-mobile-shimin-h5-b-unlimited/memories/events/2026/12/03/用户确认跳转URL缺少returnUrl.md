@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-03 05:43-05:47 期间，用户连续反馈更新后仍不行，并明确说明看到跳转过去时没有 returnUrl。该肉眼事实表明问题不只是部署与否，可能在修复逻辑或链路某环节。
 # 2026-12-03 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 我验证过了，还是不行
@@ -13,6 +13,7 @@
 
 但在此之前，部署本身已用硬证据确认到位。我先查一条关键代码事实——ticket 免登是否经过 `login/index.vue`（若不经过，`savePortalReturnUrl()` 就不会执行，这是"不行"的高度可疑根因），再据此精准提问。
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 我看到跳转过去的时候没有returnUrl
+
 
 <!-- MEMORY_FIELDS
 {

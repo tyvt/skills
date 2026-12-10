@@ -1,9 +1,9 @@
-# Summary
+# 摘要
 2026-11-25，用户提供了相城G dev 地址 http://unlimited.g.h5.admin.web.v1.wuguan.xiangcheng.suzhou.dev.zhi.com/ 及面板账号（见「相城G zhi1-web-admin」实体），要求登记到部署面板并作为相城G dev 环境。地址验证可访问（HTTP 200），但该站点登录需要图形验证码，验证码识别脚本无输出导致登录验证未通过，面板登记未完成；该未完成任务已写入交接文档（hop1），安排下一会话继续。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-xiangcheng-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: http://unlimited.g.h5.admin.web.v1.wuguan.xiangcheng.suzhou.dev.zhi.com/
 KSXM
-KSZJ@2025sc
+{{ov_privacy:default:viking://~/privacy/credential/deploy_env.xiangcheng-g.dev#/values/password}}
 登记到面板
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-xiangcheng-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: Handoff complete (P0 mandatory). Stopping this session as instructed.
@@ -18,6 +18,7 @@ KSZJ@2025sc
 - 面板登记尚未完成（验证码识别脚本无输出，登录验证未通过），已作为下一跳首要未完成任务写入交接文档。
 
 新会话将接续完成「相城G dev 地址+账号登记到部署面板」及 bug6965 后续。
+
 
 <!-- MEMORY_FIELDS
 {

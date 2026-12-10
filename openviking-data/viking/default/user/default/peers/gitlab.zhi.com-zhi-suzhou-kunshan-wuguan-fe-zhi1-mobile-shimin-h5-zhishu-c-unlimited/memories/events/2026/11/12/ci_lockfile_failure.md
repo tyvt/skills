@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-12, a CI job for the zhi1-mobile-shimin-h5-zhishu-c project failed at `npm ci` with errors "Missing: crypto-js@4.1.1 from lock file" and "Missing: jsencrypt@3.0.0-rc.1 from lock file". Root cause: commit 0998dfe (feat: 新增响应解密拦截器 / response-decryption interceptor) added crypto-js@4.1.1 and jsencrypt@3.0.0-rc.1 to package.json but did not regenerate package-lock.json, so npm ci failed the sync check.
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited]**: npm error code EUSAGE
@@ -31,6 +31,7 @@ ERROR: Job failed: exit status 1
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited]**: The root cause is clear: `package.json` declares `crypto-js@4.1.1` and `jsencrypt@3.0.0-rc.1`, but `package-lock.json` isn't in sync. Let me check the lockfile and `.npmrc` changes.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited]**: Confirmed root cause: commit `0998dfe` added `crypto-js@4.1.1` and `jsencrypt@3.0.0-rc.1` to `package.json` (for the response-decryption interceptor) but did **not** regenerate `package-lock.json`. CI runs `npm ci` which fails the sync check. Let me check `.npmrc` context and the uncommitted changes before planning the fix.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited]**: I have the full picture. Root cause: commit `0998dfe` bumped `package.json` with `crypto-js`/`jsencrypt` but didn't update `package-lock.json`, so CI's `npm ci` fails the sync check. The fix is to regenerate the lockfile. Let me write the plan (required before edits per workspace rules) and check the CI doctor reference.
+
 
 <!-- MEMORY_FIELDS
 {

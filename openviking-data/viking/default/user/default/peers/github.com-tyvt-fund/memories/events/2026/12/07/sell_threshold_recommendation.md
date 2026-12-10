@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, after running a PE-percentile sell-threshold sensitivity sweep of about 68 backtests, the assistant recommended using a threshold of 90 instead of 85 for the fund backtest sell rule. Threshold 90 was better or near-best at three of four CYB endpoints and highest for KC at the 2025 endpoint; trigger days fell from 787 at threshold 85 to 574 at 90, and adding a 50% gain filter was non-binding. On 2026-12-04 the market PE percentile was 48.55, CYB self PE percentile 13.69 and KC self PE percentile 63.69, all below 90, so no trigger would fire currently. Production code was not changed; the recommendation depends on separate NAV-level drawdown verification.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -115,6 +115,7 @@ or_85_gain50  latest           9.79   -60.01     3.00    17.25   -46.24     1.00
 2. 每指数全程只有 1–3 次真实卖出，XIRR 差异由极少数交易驱动，统计上偏脆。
 3. 买入端已有闸门（全指分位 >60/50 停买），PE>90 时通常已空仓，这条规则实际是「极端顶部清掉残余老仓」，不是常规止盈。
 4. 95 在 CYB 最新终点的塌陷说明阈值对终点敏感，90 是取稳健而非取极值。
+
 
 <!-- MEMORY_FIELDS
 {

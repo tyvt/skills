@@ -1,4 +1,6 @@
-- Prefers advice_engine.js to be inlined directly into generated HTML rather than loaded with a separate script src tag.
+
+- 偏好将 `advice_engine.js` 直接内联进生成的 HTML，而不是用单独的 script src 标签加载。
+
 
 <!-- MEMORY_FIELDS
 {

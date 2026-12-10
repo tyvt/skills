@@ -1,5 +1,6 @@
-# Agente de reparação de front-end da Fase II G de Huishan
-- Trabalha no submódulo front-end zhi2-web-admin-h5 da Fase II G de Huishan (as of 2026-11-25)
+# 惠山二期G前端修复智能体
+- 负责惠山二期G的 zhi2-web-admin-h5 前端子模块（截至 2026-11-25）
+
 
 <!-- MEMORY_FIELDS
 {

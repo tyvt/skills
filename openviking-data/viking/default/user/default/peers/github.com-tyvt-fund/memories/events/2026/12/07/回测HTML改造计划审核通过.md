@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-07，修正后的计划 fund/session-c34f6d7d19f8.md 第 2 轮送审通过（PASS，90/100，approved_sha256=359ccad88f66b82df5b94ef764fa645a12844a77a65f73d0e7f889d2d68f3942，approved_version=2），P0 清零。修正内容为步骤 6 改为先备份 sqlite 到 TEMP、确认可再生且无引用后才删否则保留，并补 _build_payload 数据源链路与 e2e 初始化时序断言。剩余 P1（无 sections 降级路径、非交易时段实时价需 mock、清理条件表述）为非阻断项，留待实施处理。
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/session-c34f6d7d19f8.md","approved_sha256":"359ccad88f66b82df5b94ef764fa645a12844a77a65f73d0e7f889d2d68f3942","approved_version":2,"verdict":"pass"}
@@ -21,6 +21,7 @@
 > 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。
 
 [Tokens] Prompt: 1810, Completion: 3103
+
 
 <!-- MEMORY_FIELDS
 {

@@ -3,9 +3,11 @@ audit_status: valid
 last_checked: 2026-11-27T04:14:03+08:00
 verdict_note: businessScope/businessItemTable广泛命中(含多个zhi2-web-admin)，详情由DetailTemplate渲染的约定与代码一致。
 ---
-- Detail-page business scope must stay rendered by DetailTemplate; do not replace it with `zs-textarea`, which breaks the two-column plain-text layout.
-- `AgencyEntryNetworkSections.vue` should delete the `zs-textarea` block and let `basicInfo` return `items` containing the business scope.
-- `agencyBasicInfoContent.js` should remove the `omitBusinessScopeDetailItems` function.
+
+- 详情页经营范围必须由 DetailTemplate 渲染；勿用 `zs-textarea` 替换，否则会破坏双列纯文本布局。
+- `AgencyEntryNetworkSections.vue` 应删除 `zs-textarea` 块，让 `basicInfo` 返回包含经营范围的 `items`。
+- `agencyBasicInfoContent.js` 应移除 `omitBusinessScopeDetailItems` 函数。
+
 
 <!-- MEMORY_FIELDS
 {

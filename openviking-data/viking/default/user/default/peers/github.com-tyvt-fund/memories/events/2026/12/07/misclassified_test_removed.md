@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-12-07, tests/test_shared_strategy_adjacent_helpers.py was removed after it was found to import deleted research scripts and was classified as part of the confirmed research subsystem.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: A new failure surfaced: `tests/test_shared_strategy_adjacent_helpers.py` imports `scripts.baseline_validation` (which I deleted). My earlier classification of that test was wrong. Let me inspect it to decide whether to restore the dependency or remove the test.
@@ -44,6 +45,7 @@ On 2026-12-07, tests/test_shared_strategy_adjacent_helpers.py was removed after 
 **assistant [peer=github.com-tyvt-fund]**: This test tests only the deleted research scripts (`baseline_validation`, `rqalpha_paths`, `rqalpha_symbols`) — it's part of the research subsystem, not the panel chain. I misclassified it earlier. It falls within the confirmed C/D clusters, so I'll remove it.
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
 removed misclassified research test...
+
 
 <!-- MEMORY_FIELDS
 {

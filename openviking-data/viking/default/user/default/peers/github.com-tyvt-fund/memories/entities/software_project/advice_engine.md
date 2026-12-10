@@ -1,3 +1,4 @@
+
 # Advice Engine
 The advice engine computes and renders condition details and price-derived buy ceilings in the trading panel.
 
@@ -17,6 +18,9 @@ The advice engine computes and renders condition details and price-derived buy c
 ## Chart and Low-Point Metadata
 - The trading-panel artifact has one chart: the backtest price curve in `output/backtest/trade_inception_present.html`, rendered by custom `SelfChart` (confirmed 2026-12-08); `price_position.py` already contains MA200 as a signal (confirmed 2026-12-08).
 - `export_advice_sqlite.py:103-119` `_recompute_meta()` treats the condition name as authoritative for lookbacks; for names ending in `日低点` it parses `近(\d+)日低点`, uses that value or `low_lookback_days` or 90, and records `kind`, `lookback`, and `low` from `lookback_low_price`, because a stale fallback to 90 would conflict with the displayed name.
+
+
+
 
 <!-- MEMORY_FIELDS
 {

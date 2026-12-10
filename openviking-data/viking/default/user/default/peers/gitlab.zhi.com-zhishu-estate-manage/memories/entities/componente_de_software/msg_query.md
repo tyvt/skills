@@ -1,3 +1,4 @@
+# 摘要
 # Consulta de mensagens imobiliárias
 O componente de consulta de mensagens do submódulo zhi2-property processa a paginação de avisos e anúncios.
 
@@ -10,6 +11,9 @@ O componente de consulta de mensagens do submódulo zhi2-property processa a pag
 - Com `code` vazio, chama `remoteNoticeService.listLastest(pageNum, pageSize, displayLocation, msgType, deptIds, keyWord, startTime, endTime, msgBizType)`.
 - Com `code`, resolve `deptId` por `displayLocation` entre complexo, comunidade ou subdistrito e chama `remoteNoticeService.list(pageNum, pageSize, displayLocation, msgType, keyWord, deptId, startTime, endTime, isEffective, msgBizType)`.
 - `listComplexByUserId` busca identidades, casas, prédios e intervalos válidos/auditados de complexos; se faltarem casas, prédios ou complexos, registra aviso e retorna lista vazia para evitar HTTP 500.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

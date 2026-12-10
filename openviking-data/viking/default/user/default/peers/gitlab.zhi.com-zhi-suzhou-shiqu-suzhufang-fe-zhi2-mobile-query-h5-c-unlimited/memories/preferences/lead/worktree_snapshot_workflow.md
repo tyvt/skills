@@ -1,7 +1,9 @@
-- Prefers running the worktree-snapshot PowerShell script at `D:\repository\skills\worktree-snapshot\scripts\snapshot.ps1` with `-Repo <parent repo or submodule root>`, resolving relative skill paths against `C:\Users\Administrator\.`, instead of manually constructing `git status`, `git worktree list`, `@{u}`, `head`, or `tail` output.
-- Treats each snapshot line as `<worktree> | <branch or DETACHED> | dirty=<n> | <HEAD short hash>` and regards only a line showing a branch name as that branch's checkout.
-- If the main checkout is `DETACHED`, changes belong in the branch worktree, not the main checkout.
-- After the initial snapshot, checks only newly changed paths instead of rerunning full `git status`.
+
+- 倾向于运行 worktree-snapshot PowerShell 脚本 `D:\repository\skills\worktree-snapshot\scripts\snapshot.ps1`，带 `-Repo <parent repo or submodule root>`，相对 skill 路径按 `C:\Users\Administrator\.` 解析，而不是手工构造 `git status`、`git worktree list`、`@{u}`、`head` 或 `tail` 输出。
+- 把每一行快照读作 `<worktree> | <branch or DETACHED> | dirty=<n> | <HEAD short hash>`，只有显示分支名的那一行才算该分支的检出。
+- 若主检出为 `DETACHED`，改动属于分支 worktree，而不是主检出。
+- 初始快照之后，只检查新变更的路径，而不是重跑完整的 `git status`。
+
 
 <!-- MEMORY_FIELDS
 {

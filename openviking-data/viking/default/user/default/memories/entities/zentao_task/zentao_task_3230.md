@@ -1,4 +1,4 @@
-# ZenTao Task 3230 - Certificate List Status Label Change
+# 禅道 任务 3230 - Certificate List Status Label Change
 Task 3230 in the Suzhou Real Estate Monitoring V3 project changes the "filing status" (备案状态) label to "business status" (业务状态) in two certificate management lists; code changes, verification, and commit push are complete, leaving only ZenTao write-back and cleanup.
 
 ## Task and Handoff

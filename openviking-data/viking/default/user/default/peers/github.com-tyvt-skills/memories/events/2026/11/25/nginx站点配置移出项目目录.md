@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-25，用户要求部署看板的 nginx 配置不要放在项目目录内。据此把 gen_nginx_sites.ps1 与 sync.ps1 的生成落点、D:\nginx\conf\nginx.conf 的 include 一并改到 D:\nginx\conf\env-sites（归档用 sites-archive），74 个存量 conf 按哈希一致复制迁移后删除项目内旧目录，项目仓库中 25 个被跟踪 conf 记为删除，SKILL.md 与 .gitignore 同步。nginx -t 通过并 reload，改动提交推送 aa7cbb6..2d2855ae；registry.sqlite 与 3 个 .bak 属既有未提交内容未纳入。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 开机默认后台启动部署看板，部署看板的nginx配置不要放在项目目录里面
@@ -24,6 +24,7 @@ Let me read the two files I haven't opened with `read` yet (needed before editin
 
 **结论**
 - 看板已改为安装即启动：任务 `deploy-env-dashboard` 现为 `Running`，pythonw 后台静默运行，18098 `/api/state` 返回 HTTP 200。...
+
 
 <!-- MEMORY_FIELDS
 {

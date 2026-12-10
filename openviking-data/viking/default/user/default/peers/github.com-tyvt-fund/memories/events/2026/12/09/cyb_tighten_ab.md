@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user chose multi-arm A/B screening as the approach for tightening ChiNext Index (399006) buy-point rules, with the final option to be decided by backtest data.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: I now have enough grounded facts. Here's my assessment.
@@ -30,6 +30,7 @@ The user chose multi-arm A/B screening as the approach for tightening ChiNext In
 
 在动手前先定方向：
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"cyb_tighten_dir","selected":["多臂A/B一次筛（推荐）"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

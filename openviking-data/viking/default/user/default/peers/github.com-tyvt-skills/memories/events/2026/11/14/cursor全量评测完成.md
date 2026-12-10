@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户决定对 cursor 模型去重（同模型不同上下文变体只留一个）、单独去除 composer-2.5，再跑全量 35 题评测。去重后 10 个模型（claude-opus-4-7@1m、gpt-5.6-sol@272k、gpt-5.6-terra@272k、deepseek-v41-flash-1017、gemini-4-hydrogen、gpt-5.3-codex、gpt-5.4-mini、gpt-5.4-nano、grok-4.7@500k、muse-spark-1.3@1m）跑 10×35=350 组合（并发 6）完成。有效分排名：1. grok-4.7@500k（0.820）、2. gpt-5.4-mini（0.809）、3. claude-opus-4-7@1m（0.803）、4. deepseek-v41-flash-1017（0.787）、5. gpt-5.6-terra@272k（0.760）、6. gpt-5.6-sol@272k（0.734）、7. muse-spark-1.3@1m（0.734）、8. gpt-5.4-nano（0.674）、9. gemini-4-hydrogen（0.656）、10. gpt-5.3-codex（0.637）。gemini-4-hydrogen、gpt-5.3-codex、gpt-5.4-nano 名目分虚高但 JSON 污染多致有效分低。结果存 D:\repository\skills\controller-bench\results\bench-cursor-full.json。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 去重，再单独去除composer-2.5，再全量
@@ -75,6 +75,7 @@
 > **cursor 这批质量高于 codex/gpt 和 workbuddy**（有效分 0.82 vs 0.78 vs 0.849 打平）。**首选组合**：grok-4.7@500k（全面）、gpt-5.4-mini（效率/扇出/对抗最强）、claude-opus-4-7（工具选择/路由最强）、dsv41-flash-1017（最快坏工具改道）。**注意 gpt-5.4-nano/gemini-4-hydrogen/gpt-5.3-codex 名目高但 JSON 污染多，实际有效分低。**
 
 需要我把 cursor 这份也整理成正式记录文档（含矩阵+适配）并提交吗？
+
 
 <!-- MEMORY_FIELDS
 {

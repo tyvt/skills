@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 方案收口后，助手向用户提出分批执行：A 批（AGENTS.md 纯规则文本，零代码风险）可直接落地；B 批（cost-meter 代码改动）按方案设计需另立实施计划、单独 grok 审、用户人工确认后才动代码。助手征询用户是否落地 A 批 4 处规则文本至 ~/.dsh/AGENTS.md。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: # 方案评审
@@ -150,6 +150,7 @@ grok 已经连续 4 轮 PASS（从未 reject），且我触到了 AGENTS.md「>3
 - **B 批（cost-meter 代码改动）**：按方案设计，需另立实施计划 + 单独 grok 审 + 你人工确认后才动代码
 
 要不要我现在就把 **A 批 4 处规则文本**落进 `~/.dsh/AGENTS.md`？（B 批我不动，等你另起）
+
 
 <!-- MEMORY_FIELDS
 {

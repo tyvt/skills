@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.decisionOptionResponse.mapper.DecisionOptionResponseMapper">
+
+    <resultMap type="com.zhishu.autonomy.decisionOptionResponse.domain.DecisionOptionResponse" id="TMfOptionDecisionResult">
+        <result property="decisionOptionResponseId"    column="decision_option_response_id"    />
+        <result property="decisionResponseId"    column="decision_response_id"    />
+        <result property="decisionOptionId"    column="decision_option_id"    />
+        <result property="decisionOptionName"    column="decision_option_name"    />
+        <result property="score"    column="score"    />
+        <result property="goal"    column="goal"    />
+        <result property="remark"    column="remark"    />
+        <result property="theState"    column="the_state"    />
+        <result property="createUser"    column="create_user"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="recordUser"    column="record_user"    />
+        <result property="recordTime"    column="record_time"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="platformTenantId"    column="platform_tenant_id"    />
+        <result property="bizState"    column="biz_state"    />
+        <result property="approveState"    column="approve_state"    />
+        <result property="updateUser"    column="update_user"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="externalId"    column="external_id"    />
+        <result property="revision"    column="revision"    />
+        <result property="sort" column="sort"/>
+    </resultMap>
+    
+    <sql id="selectTMfOptionDecisionVo">
+        select decision_option_response_id,
+               decision_response_id,
+               decision_option_id,
+               decision_option_name,
+               score,
+               goal,
+               remark,
+               the_state,
+               create_user,
+               create_time,
+               record_user,
+               record_time,
+               dept_id,
+               platform_tenant_id,
+               biz_state,
+               approve_state,
+               update_user,
+               update_time,
+               external_id,
+               revision,
+               sort
+        from t_decision_option_response
+    </sql>
+
+    <select id="selectTMfOptionDecisionList" parameterType="com.zhishu.autonomy.decisionOptionResponse.domain.DecisionOptionResponse" resultMap="TMfOptionDecisionResult">
+        <include refid="selectTMfOptionDecisionVo"/>
+        <where>
+            <if test="decisionResponseId != null "> and   decision_response_id = #{decisionResponseId}  </if>
+            <if test="decisionOptionId != null "> and   decision_option_id = #{decisionOptionId}  </if>
+            <if test="decisionOptionName != null  and decisionOptionName != ''"> and  upper(decision_option_name) like concat(concat('%', upper(#{decisionOptionName})), '%')   </if>
+            <if test="score != null  and score != ''"> and  score = #{score}   </if>
+            <if test="goal != null  and goal != ''"> and  goal = #{goal}   </if>
+            <if test="theState != null  and theState != ''"> and  the_state = #{theState}   </if>
+            <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+            <if test="recordUser != null  and recordUser != ''">and record_user = #{recordUser}</if>
+            <if test="recordTime != null ">and record_time = #{recordTime}</if>
+            <if test="deptId != null ">and dept_id = #{deptId}</if>
+            <if test="platformTenantId != null ">and platform_tenant_id = #{platformTenantId}</if>
+            <if test="bizState != null  and bizState != ''">and biz_state = #{bizState}</if>
+            <if test="approveState != null  and approveState != ''">and approve_state = #{approveState}</if>
+            <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+            <if test="externalId != null  and externalId != ''">and external_id = #{externalId}</if>
+            <if test="revision != null ">and revision = #{revision}</if>
+            <if test="decisionResponseIds != null and decisionResponseIds.size>0">
+                AND (decision_response_id in
+                <foreach collection="decisionResponseIds" item="item" close=")" open="(" separator=","
+                    index="index">
+                    <if test="(index % 999) == 998">NULL ) OR decision_response_id IN (</if>
+                    #{item}
+                </foreach>
+                )
+            </if>
+        </where>
+        order by sort asc, decision_option_id asc
+    </select>
+
+    <select id="selectTMfOptionDecisionByOptionDecisionId" parameterType="Long" resultMap="TMfOptionDecisionResult">
+        <include refid="selectTMfOptionDecisionVo"/>
+        where decision_option_response_id = #{decisionOptionResponseId}
+    </select>
+
+    <insert id="insertTMfOptionDecision" parameterType="com.zhishu.autonomy.decisionOptionResponse.domain.DecisionOptionResponse" useGeneratedKeys="true" keyProperty="decisionOptionResponseId" keyColumn="decision_option_response_id" >
+        insert into t_decision_option_response
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="decisionOptionResponseId != null">decision_option_response_id,</if>
+            <if test="decisionResponseId != null">decision_response_id,</if>
+            <if test="decisionOptionId != null">decision_option_id,</if>
+            <if test="decisionOptionName != null">decision_option_name,</if>
+            <if test="score != null">score,</if>
+            <if test="goal != null">goal,</if>
+            <if test="remark != null">remark,</if>
+            <if test="theState != null">the_state,</if>
+            <if test="createUser != null">create_user,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="recordUser != null">record_user,</if>
+            <if test="recordTime != null">record_time,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="platformTenantId != null">platform_tenant_id,</if>
+            <if test="bizState != null">biz_state,</if>
+            <if test="approveState != null">approve_state,</if>
+            <if test="updateUser != null">update_user,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="externalId != null">external_id,</if>
+            <if test="revision != null">revision,</if>
+            <if test="sort != null">sort,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="decisionOptionResponseId != null">#{decisionOptionResponseId},</if>
+            <if test="decisionResponseId != null">#{decisionResponseId},</if>
+            <if test="decisionOptionId != null">#{decisionOptionId},</if>
+            <if test="decisionOptionName != null">#{decisionOptionName},</if>
+            <if test="score != null">#{score},</if>
+            <if test="goal != null">#{goal},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="theState != null">#{theState},</if>
+            <if test="createUser != null">#{createUser},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="recordUser != null">#{recordUser},</if>
+            <if test="recordTime != null">#{recordTime},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="platformTenantId != null">#{platformTenantId},</if>
+            <if test="bizState != null">#{bizState},</if>
+            <if test="approveState != null">#{approveState},</if>
+            <if test="updateUser != null">#{updateUser},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="externalId != null">#{externalId},</if>
+            <if test="revision != null">#{revision},</if>
+            <if test="sort != null">#{sort},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTMfOptionDecision" parameterType="com.zhishu.autonomy.decisionOptionResponse.domain.DecisionOptionResponse">
+        update t_decision_option_response
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="decisionResponseId != null">decision_response_id = #{decisionResponseId},</if>
+            <if test="decisionOptionId != null">decision_option_id = #{decisionOptionId},</if>
+            <if test="decisionOptionName != null">decision_option_name = #{decisionOptionName},</if>
+            <if test="score != null">score = #{score},</if>
+            <if test="goal != null">goal = #{goal},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="theState != null">the_state = #{theState},</if>
+            <if test="createUser != null">create_user = #{createUser},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="recordUser != null">record_user = #{recordUser},</if>
+            <if test="recordTime != null">record_time = #{recordTime},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="platformTenantId != null">platform_tenant_id = #{platformTenantId},</if>
+            <if test="bizState != null">biz_state = #{bizState},</if>
+            <if test="approveState != null">approve_state = #{approveState},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="externalId != null">external_id = #{externalId},</if>
+            <if test="revision != null">revision = #{revision},</if>
+            <if test="sort != null">sort = #{sort},</if>
+        </trim>
+        where decision_option_response_id = #{decisionOptionResponseId}
+    </update>
+
+    <update id="deleteTMfOptionDecisionByOptionDecisionId" parameterType="Long">
+        update t_decision_option_response set the_state = '1' where decision_option_response_id = #{decisionOptionResponseId}
+    </update>
+
+    <update id="deleteTMfOptionDecisionByOptionDecisionIds" parameterType="String">
+        update t_decision_option_response set the_state = '1' where decision_option_response_id in
+        <foreach item="decisionOptionResponseId" collection="array" open="(" separator="," close=")">
+            #{decisionOptionResponseId}
+        </foreach>
+    </update>
+    
+    <select id="selectOptionDecisionByRecordIdList" resultType="com.zhishu.autonomy.decisionOptionResponse.domain.DecisionOptionResponse" >
+        select decision_response_id decisionResponseId,decision_option_id decisionOptionId,decision_option_name decisionOptionName from t_decision_option_response
+        <where>
+            the_state = '0'
+            <if test="decisionResponseIds != null and decisionResponseIds.size>0">
+                AND (decision_response_id in
+                <foreach collection="decisionResponseIds" item="item" close=")" open="(" separator=","
+                    index="index">
+                    <if test="(index % 999) == 998">NULL ) OR decision_response_id IN (</if>
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="decisionResponseId != null">
+                AND decision_response_id = #{decisionResponseId}
+            </if>
+        </where>
+    </select>
+</mapper>

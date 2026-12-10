@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 5 on 2026-11-28 from 03:04-03:41 sampled and applied 45; total 6711, checked 4237 (63.1%), remaining 2474, valid 37, invalid 8, applied 45, skipped 0, all verify=ok. Invalid: 苏住房C (SUBPACKAGE_STATIC_IMAGES/migrate-main-empty-static.mjs/empty.png mapping absent except memory copies), zs-picker-root absent in uni.scss, commit 6b96b326a absent with publicPage only in 淮安物管 transient branch unprovable, system-info.js absent and App.vue lacking getSystemInfo/getWindowInfo, vectorbt/strategy_params.yaml and dividend_lowvol.py absent, primary-color-disabled/zs-button.scss absent, automaticRobot/index.vue lacking 80rpx/76rpx, setting/phone.vue has ImgCode/VerifyCode but no width:100%.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 5 on 2026-11-28 from 03:04-03:41 sampled and applied 45; total 6711, check
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

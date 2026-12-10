@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09助手创建 dsh-token-guard 插件，挂钩 tools/post-execute 对 read 大结果做头尾裁剪+落盘；零依赖，经 pnpm 接入 web profile，独立实例启动暴露并修复 Cordis Config 校验 bug 后加载成功。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 我需要除了操作习惯之外的一些可以落地到代码的优化，给我一些建议。看看能不能做什么skill或者插件
@@ -55,6 +55,7 @@ So token-guard must be **zero-dependency** — inline everything. Let me rewrite
 **assistant [peer=deepseek-harness-default-workspace]**: token-guard logic verified. Now I need to **wire it into the profile**. Since local plugins live outside the profile and can't resolve `@deepseek-ai`, and they're installed as `file:` deps copied into profile node_modules — but I can't run pnpm (or should I?). The user said "只改文件不重启", not "no pnpm". But adding a bundle requires the package to be present in profile node_modules. Let me check how the loader finds bundles — via `dsh.bundles` names resolved from profile node_modules.
 
 The cleanest: add token-guard to `package.json` dependencies + bundles, then copy the dir into profile node_modules (like mcp-gateway is a real dir). But pnpm install would handle it. Let me check if a simple copy + package.json edit is enough, mirroring mcp-gateway's real-directory presence. First confirm mcp-gateway is a real copy vs symlink and whether there's a `.pnpm` link.
+
 
 <!-- MEMORY_FIELDS
 {

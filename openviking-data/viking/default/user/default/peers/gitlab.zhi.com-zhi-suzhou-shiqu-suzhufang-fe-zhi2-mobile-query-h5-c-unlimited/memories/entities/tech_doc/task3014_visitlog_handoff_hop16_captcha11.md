@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-task3014-visitlog-hop16-captcha11
+# HANDOFF-CHAIN-task3014-visitlog-hop16-captcha11（实体记录）
 记录 `task3014-visitlog` 链 hop15 执行并向 hop16 交接，写于 2026-12-02；本跳用验证码答案「11」登录失败，成本触顶。
 
 ## 位置与链路
@@ -22,7 +22,6 @@
 ## 交接与待定项
 - hop16 接续：关闭异常提示弹窗 → 重新换码并即时请用户肉眼识别 → 短间隔提交登录 → 第二账号登 8166 从首页 `.sp__row-title` 第 1 行进详情确认 `2（1）→3（2）`。
 - 登录与 UV 达成后：截图落 `$env:TEMP`→自检→present+内嵌→ask 确认→提交推送 + 禅道 #3014 附图回写→清产物；答案 `5` 与 `11` 均已失败，勿复用，机器识别连续多跳不可靠。
-
 
 <!-- MEMORY_FIELDS
 {

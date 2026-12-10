@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-13 要求确认启动命令后，助手查清 OpenViking 启动链路：服务端为 C:\Program Files\Python310\Scripts\openviking-server.exe --config %USERPROFILE%\.openviking\ov.conf；现成脚本 C:\Users\Administrator\.openviking\start-server.bat（先保 Ollama、1933 未监听才单实例启动）；计划任务 OpenViking-Watchdog（wscript 隐藏窗口跑 watch-openviking.ps1，dsh web 在线且 OV 掉线时调用 start-server.bat）。确认系统已有兜底，skill 复用 start-server.bat 做会话内即时拉起。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...结论
@@ -27,6 +27,7 @@
 5. **description** 写明“OpenViking 不可用/超时/连接拒绝时使用”。
 
 按流程送审：
+
 
 <!-- MEMORY_FIELDS
 {

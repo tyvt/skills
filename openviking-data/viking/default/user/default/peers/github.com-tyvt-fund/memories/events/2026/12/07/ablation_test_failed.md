@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the first quick smoke test of `scripts/ablation_b_gate.py` failed with exit code 1, raising ModuleNotFoundError for `backtest_buy_signals` because the subprocess worker's cwd made `sys.path[0]` point to the `scripts/` directory instead of the repository root.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 编译通过。跑 quick 冒烟，验证 env 注入和三指数产出；这是长任务，后台跑并监听。
@@ -22,6 +22,7 @@ RuntimeError: ������� spread=0 pe=90.0 ʧ��: Traceback (most r
     from backtest_buy_signals import get_panels
 ModuleNotFoundError: No module named 'backtest_buy_signals'
 [status: completed, exit code: 1]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the backend compile for the publicity owner changes failed in zhi2-property-api because TLpHouseinfoList.java, TLpHouseFloor.java, TLpUnitinfoList.java, and BuildingVO.java could not resolve com.zhishu.be.core.domain or BaseEntity. The assistant determined this was a pre-existing baseline dependency problem: BaseEntity existed in zhi2-be-core 2.5-SNAPSHOT, while property-api's pom did not declare that dependency, the failing TLp files were clean in git, and the parent version was 2.6.1-SNAPSHOT.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Dependency confirmed. Now let me start the backend compile in background. I'll compile the three modules with `-pl` and `-am` (also make dependencies). Starting it as a background job with logging.
@@ -158,6 +158,7 @@ common-framework/common-framework-server/pom.xml
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The baseline break is a version/dependency mismatch in `zhi2-property-api` (parent 2.6.1-SNAPSHOT, but `be-core` only exists as 2.5-SNAPSHOT and isn't declared). To validate my own code, I'll temporarily patch that pom with the available `be-core`, compile, then revert it (build-only, never committed).
+
 
 <!-- MEMORY_FIELDS
 {

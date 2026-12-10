@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the selectMaintenanceApplyPage request for the repair application list used houseId=2911802, pageNum=1, and pageSize=100, carried sign/nonce/timestamp/Authorization headers, and produced no status, proxy, or response; the page DOM only showed the maintenance application title and in-page application data was [].
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -68,6 +68,7 @@ resourceType: XHR
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 请求持续无响应（status 空、无 proxy）——`selectMaintenanceApplyPage` 在网关层挂起/无返回。这是关键新发现：即便 selectHousePage 有 10 个申请计数，申请列表页也拉不出这 10 条。
 
 用 curl 带真实签名走一遍这个接口，确认是后端问题而非抓包问题。先看签名参数怎么生成——文档禁止重跑签名算法复现，但可以从页面已发出的请求直接重放。用 agent-browser 无法重放，改用数据库直查这 10 个申请，判断是否"数据存在但接口挂起"。先查 maintenance 服务日志定位挂起原因。
+
 
 <!-- MEMORY_FIELDS
 {

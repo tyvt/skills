@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, src/pages/monthly-report/form.vue was updated twice and src/styles/monthly-report.scss was updated; the diff changed leaf grouping to compute ancestor headings from differences between adjacent leaf paths and to render .mr-group-title views before each card.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\repository\苏住房防汛C端\src\pages\monthly-report\form.vue has been updated successfully.
@@ -92,6 +92,7 @@ index 2c42a14..4abea51 100644
 warning: in the working copy of 'tests/e2e/monthly-report-3098.spec.ts', LF will be replaced by CRLF the next time Git touches it
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

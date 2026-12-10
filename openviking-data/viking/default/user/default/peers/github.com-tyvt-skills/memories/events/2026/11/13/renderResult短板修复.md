@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 验证中发现 renderResult 在 full 模式丢弃 workdir_source 与 workdir 字段，助手补上在 full 调用开头显示「工作目录: ... (project_cwd)」及提示；改动经 node --check 与 selftest.mjs（ALL ORCHESTRATOR SELFTESTS PASSED）通过，截至会话结束尚未提交。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我重启了，你验证
@@ -37,6 +37,7 @@
 这次改动的是 `renderResult`（显示层），同样是 Node 启动时加载的，**不重启看不到新的输出格式**。
 
 不过 junction 的价值在这里体现得很清楚：**你不用再跑 `pnpm install --force` 了**，改完源码直接重启即可。...
+
 
 <!-- MEMORY_FIELDS
 {

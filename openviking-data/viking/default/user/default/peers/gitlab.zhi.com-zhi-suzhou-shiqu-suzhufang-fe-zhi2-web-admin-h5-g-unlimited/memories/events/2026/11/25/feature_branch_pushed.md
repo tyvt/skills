@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25, feature/task-2903-maintenance-from-yuanqu was pushed to the remote with tip f3fbb7fb, keeping the complete maintenance migration and bigscreen dependencies on the dedicated branch.
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 处理完父子仓都提交推送一下
@@ -7,6 +7,7 @@ On 2026-11-25, feature/task-2903-maintenance-from-yuanqu was pushed to the remot
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Build passed. Before pushing, one critical fact: parent origin's gitlink is `86141f66`, which differs from the submodule's suzhufang line. I need to know whether that commit carries the migration and how it relates to my revert, or the parent push could re-import the migration.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Facts confirm the fix is correct: parent origin's gitlink `86141f66` is clean (no migration) and is an ancestor of the migration commit. So the parent must pin the **cleaned** suzhufang tip `8ba19799b` (revert), never the feature commit, or the migration re-enters suzhufang. Pushing submodule branches first.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Feature pushed. Suzhufang push rejected — remote advanced to `3e67b686`. Need to fetch and inspect that tip before rebasing my revert, to avoid re-introducing or double-reverting the migration.
+
 
 <!-- MEMORY_FIELDS
 {

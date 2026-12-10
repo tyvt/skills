@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a login attempt on the Suzhufang admin frontend ended at http://localhost:8167/ with an nginx/1.27.0 403 Forbidden page instead of the expected /#/index redirect.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -36,6 +36,7 @@ http://localhost:8167/
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The login click navigated to root (`/` → nginx 403) instead of `/#/index`. Before redoing the full browser flow, let me gather decisive static evidence: check whether the built `dist` actually contains a `fundAudit` chunk — if the glob didn't bundle it, that alone explains the blank page.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant confirmed from the provided code context that has_sell=False means buy-and-hold: sell_fn is not evaluated at backtest_trade_signals.py:444-446, so CYB_SELL_ENABLED=False corresponds to true buy-without-selling behavior.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -36,6 +36,7 @@ On 2026-12-07, the assistant confirmed from the provided code context that has_s
 467 |     return_pct = profit / total_bought * 100 if total_bought > 0 else None
 [Notice: 30 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=468; omitted=945; matched=1412; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: 已确认 `has_sell=False` 表示“只买入、持有”（`backtest_trade_signals.py:444-446`），因此 `CYB_SELL_ENABLED=False` 确实是真正的“只买不卖”，而不是口径变化。现在我来精确验证“移动止盈是死代码”这个说法。
+
 
 <!-- MEMORY_FIELDS
 {

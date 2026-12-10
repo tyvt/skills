@@ -1,5 +1,7 @@
-- If the handoff document conflicts with context or AGENTS.md (for example on maxHops), follow the handoff document and advance by the hop count recorded in it.
-- Terminate the handoff chain after the current round's goal is achieved and unfinished items are cleared; do not schedule the next hop.
+
+- 如果交接文档与上下文或 AGENTS.md 冲突（例如在 maxHops 上），以交接文档为准，并按其中记录的跳数推进。
+- 当本轮目标达成且未完成项清空后终止交接链路，不再安排下一跳。
+
 
 <!-- MEMORY_FIELDS
 {

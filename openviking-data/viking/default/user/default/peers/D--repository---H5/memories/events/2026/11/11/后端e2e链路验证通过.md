@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 门户后端 appLogin 全链路本地 e2e 打通：captcha 返回 uuid+img、login 签发 token(userId=104)、apps 返回3个应用(szfczhpt authorized=true)、sso/jump 返回 redirectUrl+一次性ticket；/sms 因缺 Nacos 配置且阿里云通道不可用，改用 Redis 注入验证码绕过。服务直连 :9222，JDK21 构建 common-portal-server+common-gateway 成功。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=D--repository---H5]**: 这是门户后端代码，分支用feature/feat-dzc-261111
@@ -35,6 +35,7 @@ Let me clean up: stop the server job, remove temp files (token, ApplyDdl artifac
 | `POST /v3.0/portal/appLogin/login` | ✅ code=200，签发 token，userId=104 |
 | `POST /v3.0/portal/appLogin/apps` | ✅ code=200，返回 3 个应用，`szfczhpt` authorized=true，其余 false |
 | `POST /v3.0/portal/sso/jump` | ✅ code=200，返回 `redirectUrl`+一次性 `ticket` |...
+
 
 <!-- MEMORY_FIELDS
 {

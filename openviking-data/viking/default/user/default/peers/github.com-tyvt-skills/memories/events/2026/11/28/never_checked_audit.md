@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-28 from 12:04-12:30, total memories were 6720, 45 never-checked items were sampled, remaining unchecked was 1742, coverage was 74.1%, verdicts were VALID 43 and INVALID 2 for invalid #5 and #16. Apply succeeded for 42 writebacks, while 3 space-named URIs were normalized to underscore duplicates carrying correct verdicts and originals stayed untouched; there was no body_changed_since_select.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ On 2026-11-28 from 12:04-12:30, total memories were 6720, 45 never-checked items
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

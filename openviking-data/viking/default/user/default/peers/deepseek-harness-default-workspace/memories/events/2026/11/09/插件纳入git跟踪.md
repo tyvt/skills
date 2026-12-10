@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于2026-11-09询问 skill/插件是否全被 git 跟踪；助手发现两插件与配置改动原在 ~/.dsh 裸目录无跟踪，遂将插件源码移入 D:/repository/skills/dsh/ 并建立符号链接，同步 cordis.patch.yml 到仓库，提交 3231a4d7 与 d3373301。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 本次所有的skill和插件都在git目录有跟踪吧？
@@ -95,6 +95,7 @@
 - **5 个本地提交未推送**：其中 3 个是本次的（`e60f028d`/`3231a4d7`/`d3373301`），另 2 个（`dcafe1fa`/`c7f682f5`）是之前就未推送的既有提交。按你之前"仅提交"的选择，**没有推送**。需要的话我可以推送。
 
 需要我把 `package.json` 也纳入跟踪，或推送这些提交吗？
+
 
 <!-- MEMORY_FIELDS
 {

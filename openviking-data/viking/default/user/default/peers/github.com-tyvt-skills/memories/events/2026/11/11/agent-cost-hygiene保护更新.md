@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，agent-cost-hygiene 技能更新：超200行只读前40行；grep先缩到已读模块，超20条只留文件列表。源于用户建议3、4。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...### 建议 3：grep 默认 scope 收敛
@@ -14,6 +14,7 @@
 **assistant [peer=github.com-tyvt-skills]**: ...selftest 通过，并已覆盖到 `profiles\web\node_modules\dsh-cost-meter`，重启 Web 后新会话生效 |
 | grep/read 默认保护 | `agent-cost-hygiene`：超 200 行只看前 40 行；grep 先缩到已读模块，超 20 条只留文件列表 |
 | 先查一条再读代码 | `zentao-analyzer` 第 5 条改为阻塞项；`references/dbx.md` 给了 `ALL_TAB_COLUMNS` 和一行样本的固定 SQL |...
+
 
 <!-- MEMORY_FIELDS
 {

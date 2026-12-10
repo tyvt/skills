@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The worktree-snapshot script showed D:/repository/fund on master with dirty=15 and HEAD 4d0b64cddb39 at the start of the 2026-12-08 session.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: <skill_content name="worktree-snapshot">
@@ -29,6 +29,7 @@ pwsh -File D:\repository\skills\worktree-snapshot\scripts\snapshot.ps1 -Repo <�
 D:/repository/fund | master | dirty=15 | 4d0b64cddb39
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the empty decisionRangeIds for decisionId 2130548898501509120 were traced to a plaintext/ciphertext mismatch in the backend self-check. The dev database had 0 T_DECISION_PLAYER rows and 1 T_DECISION_RESPONSE row whose DECISION_PLAYER_ID_NUMBER was SM4 uppercase ciphertext (9AAD7F29...) and whose DECISION_RANGE_ID was 2130548907108220989; the plaintext login idNumber 320205199001010015 query missed it, so fail-closed returned an empty list.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...5 | approved_version: 1
@@ -19,6 +19,7 @@ On 2026-12-09, the empty decisionRangeIds for decisionId 2130548898501509120 wer
 20 | - 实测：Redis 会话 `extensions.idNumber=320205199001010015`（明文）；自治 dev 库 `T_DECISION_PLAYER` 该 decisionId 0 行、`T_DECISION_RESPONSE` 1 行 `DECISION_PLAYER_ID_NUMBER=9AAD7F29...`（密文）、`DECISION_RANGE_ID=2130548907108220989`；本机 9606 直连返回 `decisionRangeIds:[]`。
 21 |
 22 | ## 实施方案...
+
 
 <!-- MEMORY_FIELDS
 {

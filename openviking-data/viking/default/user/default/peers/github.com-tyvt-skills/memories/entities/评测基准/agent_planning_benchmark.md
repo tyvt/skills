@@ -1,4 +1,4 @@
-# Agent Planning Benchmark (APB)
+# Agent Planning Benchmark (APB)（记录）
 规划专用的诊断基准，用于测试鲁棒性与校准拒绝。
 
 ## Description
@@ -12,6 +12,17 @@
 ## Significance
 - 其题目结构可映射编排器中工具空间噪声/误导导致的规划失败。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "评测基准",
+  "name": "agent_planning_benchmark",
+  "source_extraction_id": "1ce698b76d62418e9cd86dce74fedae1",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

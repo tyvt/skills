@@ -1,4 +1,4 @@
-# ZenTao Bug 7100
+# 禅道 Bug 7100
 ZenTao bug 7100 "electrocar hazard-disposal feedback dialog photo required" had its fix and build completed on 2026-11-30, with post-fix verification, push, and ZenTao writeback handed off to a next hop at the P0 cost cap.
 
 ## Ticket and Root Cause

@@ -1,4 +1,4 @@
-# cyb signal
+# cyb signal（记录）
 The CYB signal module configures and evaluates ChiNext Index buy and sell signals.
 
 ## Config Defaults

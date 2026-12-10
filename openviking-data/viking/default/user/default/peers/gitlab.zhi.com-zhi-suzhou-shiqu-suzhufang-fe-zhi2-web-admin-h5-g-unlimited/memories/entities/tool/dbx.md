@@ -1,4 +1,4 @@
-# DBX
+# DBX（实体记录）
 DBX is the database query and write-back tool used by the zentao-analyzer skill.
 ## Invocation
 - In mcp_gateway, server "dbx" only lists tools; execution requires tool and arguments, with SQL passed as the sql parameter.

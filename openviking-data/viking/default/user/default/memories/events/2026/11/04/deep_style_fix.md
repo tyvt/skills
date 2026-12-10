@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 In contracts.vue, parent scoped styles failed to penetrate the base-card child component root, causing card spacing to not apply. Fixed by using :deep() to set margin-top: 10px on .contract_card_item and .fee_card_item.
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】bug

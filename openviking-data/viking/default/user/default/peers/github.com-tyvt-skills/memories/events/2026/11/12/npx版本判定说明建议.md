@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，用户在八审中指出 §3.1 对 npx eslint --version 的 bin 直接跟需明确，建议注明对 npx/pnpm exec 先剥前置再取 bin 判 --version/--help。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...sessions*` 一并拦"作为已知行为。
@@ -13,6 +13,7 @@
 
 | 轮次 | 剩余问题 |
 |---|---|...
+
 
 <!-- MEMORY_FIELDS
 {

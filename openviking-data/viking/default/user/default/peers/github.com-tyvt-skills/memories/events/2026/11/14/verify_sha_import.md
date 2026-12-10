@@ -1,9 +1,11 @@
-# Summary
-github.com-tyvt-skills verified on 2026-11-14 that `from src.verify import compute_content_sha` imports successfully with cwd set to `dsh/langgraph-orchestrator` (it pulls langgraph warnings but succeeds). This is the correct invocation for byte-level selftest cross-check of the gate.
-# 2026-11-14 (Saturday) ChatLog:
-**assistant [peer=github.com-tyvt-skills]**: Confirmed the working import: `cd dsh/langgraph-orchestrator` then `from src.verify import compute_content_sha` works (importing it pulls langgraph warnings but succeeds). The correct invocation for the byte-level selftest cross-check is: run python with `cwd = dsh/langgraph-orchestrator`, `from src.verify import compute_content_sha`.
 
-Now let me fix the plan's step 5 (P0) and verification (P1-3). I'll make the pwsh branch strictly `tool==="pwsh"`-owned with clear early-return semantics that don't touch non-pwsh tools, drop the ambiguous "write-priority over unknown" (unknown always rejects), and pin the exact Python import.
+# 摘要
+github.com-tyvt-skills 于 2026-11-14 验证：在 cwd 设为 `dsh/langgraph-orchestrator` 时，`from src.verify import compute_content_sha` 可成功导入（会带出 langgraph 警告但成功）。这是对门禁进行字节级自检交叉核对的正确调用方式。
+# 2026-11-14（星期六）聊天记录：
+**assistant [peer=github.com-tyvt-skills]**: 已确认可用的导入方式：`cd dsh/langgraph-orchestrator` 然后 `from src.verify import compute_content_sha` 可用（导入会带出 langgraph 警告但成功）。字节级自检交叉核对的正确调用是：以 `cwd = dsh/langgraph-orchestrator` 运行 python，执行 `from src.verify import compute_content_sha`。
+
+现在我来修正计划的第 5 步（P0）和验证部分（P1-3）。我会让 pwsh 分支严格由 `tool==="pwsh"` 独占，使用清晰的早返回语义且不触碰非 pwsh 工具，去掉有歧义的“写入优先于未知”（未知一律拒绝），并固定确切的 Python 导入。
+
 
 <!-- MEMORY_FIELDS
 {

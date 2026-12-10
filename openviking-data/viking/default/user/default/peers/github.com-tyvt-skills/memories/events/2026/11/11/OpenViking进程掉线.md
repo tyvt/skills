@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10 与 2026-11-11 均在 03:03 被看门狗发现 OpenViking（127.0.0.1:1933）进程不在，与每日 03:00 记忆快照时间重合；进程未被服务管理器托住，需等最多 5 分钟计划任务拉起。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 分析一下openViking最近的失败日志，给出解决方案
@@ -40,6 +40,7 @@
    把 `openviking-server.exe` 和 Ollama 做成登录后常驻（计划任务「不管用户是否登录都运行」或 NSSM），崩溃立即拉起。03:00 快照开始前确认 1933、11434 都活着，快照不要杀 OpenViking 进程。
 
 当前不必停服清队列：没有 pending/running 卡死，也没有新的 lock I/O 500。先前那 7 条失败的 session 不会自动补嵌入，需要的话对那几个会话重新 commit 一次即可。
+
 
 <!-- MEMORY_FIELDS
 {

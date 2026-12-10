@@ -1,3 +1,5 @@
+# Reset scrollTop on pagination to fix blank list in room dialog（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T01:16:34+08:00
@@ -23,6 +25,16 @@ In the 园区公共收益 (zhi2-web-admin) project, BuildingTableViewTabs.vue ke
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：491750ff-24a5-4f32-af45-003b31a62769
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "buildingtable_scrolltop_reset",
+  "source_extraction_id": "f616b0996c1c4735810b158bfa040c14",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

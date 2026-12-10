@@ -1,4 +1,4 @@
-# Plan Template
+# Plan Template（记录）
 D:\plan\TEMPLATE.md is the confirmed plan template for the fund project as of 2026-12-07.
 
 ## Frontmatter
@@ -9,7 +9,6 @@ D:\plan\TEMPLATE.md is the confirmed plan template for the fund project as of 20
 
 ## Context
 - The plan-contract reference was outside the readable root, so AGENTS.md's four-section skeleton was used as the structure source.
-
 
 <!-- MEMORY_FIELDS
 {

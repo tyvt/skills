@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, data checks found 000906 PE percentile available for 3,686 days since 2007, full-market `trading_value` 60-day average available for 4,836 non-empty days, BIAS 60/120-day MA available, and ChiNext PE/PB percentiles partial with only 204 monthly PE rows; the SOP was judged feasible only via monthly approximation until a daily source exists.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: Presented D:\repository\fund\output\ablation\cyb_dual_sell_sensitivity.md
@@ -46,6 +46,7 @@ Presented D:\repository\fund\output\ablation\cyb_dual_index_ablation.md
 5. **双层止盈 SOP** 先做月频回测验证，再决定是否上线。
 
 **待定**：以上 1-3 属于生产代码改动，需要你确认后我再出计划送审。当前工作区仅新增 2 个分析脚本（`output/` 在 gitignore 内），未改动任何生产文件。要我现在出改动计划吗？
+
 
 <!-- MEMORY_FIELDS
 {

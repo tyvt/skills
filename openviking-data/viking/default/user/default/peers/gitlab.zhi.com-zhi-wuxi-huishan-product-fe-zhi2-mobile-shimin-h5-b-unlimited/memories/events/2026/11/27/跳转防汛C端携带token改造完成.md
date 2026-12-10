@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-27 用户要求跳转防汛C端H5时携带登录token并在请求头使用；核实C端 App.vue/request.ts 已有URL token免登与Bearer注入、无需改动，仅B端 src/pages/workbench/index.vue 的 openH5() 追加 `&token=${encodeURIComponent(userStore.token)}`（token非空才加，落在hash query的from=handheld之后）。两次 npm run build exit 0，实机e2e因本会话无登录账号未执行；提交 95e53d5（feat(workbench): 跳转防汛C端H5时携带登录token实现免登）推送至 origin/main-suzhufang，.task-state/ 已清理，bun.lock 为会话前既有未跟踪文件未纳入提交。
 # 2026-11-27 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 跳转到H5需要携带token，对应的防汛C端那边要接受这个token并在请求头里面使用
@@ -26,6 +26,7 @@
 **提交**
 - `95e53d5 feat(workbench): 跳转防汛C端H5时携带登录token实现免登`，已推送 `origin/main-suzhufang`。
 - 过程产物 `.task-state/` 已清理；`bun.lock` 为会话开始前既有未跟踪文件，未纳入提交。
+
 
 <!-- MEMORY_FIELDS
 {

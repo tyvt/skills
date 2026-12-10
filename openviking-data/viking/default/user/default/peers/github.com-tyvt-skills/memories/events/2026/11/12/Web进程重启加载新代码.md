@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 19:18 用户重启 dsh Web 进程（新 PID 15760，取代旧 PID 17704），使已实施的 A1/A2/B1 代码改动生效；通过 --dump-config 确认 stallMs:120000、warnCapMs:240000、stepReminderThreshold:120、askUserLongWaitMs:300000 均生效，orchestrate op:list 正常返回。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我重启了，验证
@@ -9,6 +9,7 @@
 2. **B1 warn 旁路**: a real full call that takes >240s is too long. But I can verify warnCapMs is loaded by checking the effective config via `--dump-config`.
 
 Better: verify the loaded plugin config actually has warnCapMs/stallMs and cost-meter has new keys, via `dsh --dump-config`. That confirms the running Web picked them up.
+
 
 <!-- MEMORY_FIELDS
 {

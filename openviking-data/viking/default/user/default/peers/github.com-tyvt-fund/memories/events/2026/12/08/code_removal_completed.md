@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the eight-step implementation for removing dividend-index drawdown add-on logic was completed. config/dividend.py removed DIVIDEND_ADDON_LADDER, get_dividend_addon_ladder, and ladder/ladder_text fields; get_addon_ladder now returns only dual-innovation ladders. valuation_trend_sell.py made dividend codes H30269/000922/930955 explicitly return 1.0 before get_addon_ladder, while dual-innovation and legacy behavior stayed unchanged; the early return is required because None would fall into legacy 1.5x/2x behavior. core.py removed the drawdown add-on criterion and dd_mult calculation. export_advice_sqlite.py removed dividend ladder_text/addon_ladder output and the removed import while keeping dual-innovation output. web/advice_engine.js removed the dead drawdownMult function; frontend real-time amounts use changeMultiplier. backtest_break_even.py removed LOW_BUY_TRIGGER/SENSITIVITY and switched the system strategy to equal-weight investment. Tests were rewritten and added accordingly.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...`D:\\plan\\fund\\c73da9c5b898.md` 已回填 status:approved / human_confirmed:true。
@@ -33,6 +33,7 @@ On 2026-12-08, the eight-step implementation for removing dividend-index drawdow
 57 | - 红利/双创/legacy 三分支共用 `drawdown_amount_multiplier`；红利显式 return 1.0 必须在 get_addon_ladder 之前，否则红利 code 返回 None 会掉进 legacy 1.5×/2×。
 58 | - `get_addon_ladder` 现只返双创；`config/buy_amount.py:231-233` 用 `get_addon_ladder("399006")` 判断双创，保留逻辑正常。
 59 | - HTML 产物是内联快照，只刷新当日卡片（push....
+
 
 <!-- MEMORY_FIELDS
 {

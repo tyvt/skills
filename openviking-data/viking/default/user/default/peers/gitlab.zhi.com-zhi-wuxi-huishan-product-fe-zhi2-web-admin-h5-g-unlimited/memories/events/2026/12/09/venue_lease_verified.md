@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user-reported browser run marked the custom-override route http://localhost:8120/#/ShFund/xqgll/business/venueLeaseContractFiling as Done, showed the "自定义列表显示" button for 惠山区物业管理综合服务平台, and exposed the "列显示与排序" dialog with checked "序号" and "物业管理区域名称" checkboxes; the button click point was initially covered by the dialog wrapper.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\惠山二期G"; cwdSource="workingDirectory"]
@@ -23,6 +23,7 @@ http://localhost:8120/#/ShFund/xqgll/business/venueLeaseContractFiling
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: All three page types verified with button + dialog. Let me capture a final timestamped evidence screenshot in `$env:TEMP`.
+
 
 <!-- MEMORY_FIELDS
 {

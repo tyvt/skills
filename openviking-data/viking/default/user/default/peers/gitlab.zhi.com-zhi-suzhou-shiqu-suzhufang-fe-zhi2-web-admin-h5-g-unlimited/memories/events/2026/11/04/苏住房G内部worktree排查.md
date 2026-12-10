@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户指出苏住房的 worktree 在其目录内部。助手在 苏住房G/worktrees/ 下发现两个属于 zhi2-web-admin 子模块的嵌套 worktree：bug5897（分支 develop/v2.6.2-suzhufang-li，HEAD cfe7f9930）与 task2192（分支 develop/v2.6.2-suzhufang-evaluation，HEAD 4e2cf39b3）。截至 2026-11-04 排查时，两分支均基于 develop/v2.6.2-suzhufang 且均未合并入基分支，但均已推送到 origin。bug5897 的注册名为 bug5874（与目录名不一致）。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 苏住房的worktree在其目录内部，排查一下，如果都合并过了就删掉
@@ -25,6 +25,7 @@ Both are based on the submodule's main branch `develop/v2.6.2-suzhufang`. I'll n
 **Conclusion:** Your condition "if all merged, delete" is **not met** — neither branch is merged into the base. (Note: the `bug5897` worktree's registration name is `bug5874`, and branch `fix/bug5874-transfer-perm` *was* merged; but the worktree is currently checked out on the unmerged `...-li` branch.) The good news: both branches are pushed to `origin`, so deleting the working directories would not lose committed code.
 
 Since the premise fails, I shouldn't delete without your call.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 修复后 131 个测试全部通过（基线123+新增8）；真实调用验证表明不传 workdir 也能进入 LangGraph 并执行，cwd 正确落到编排器工程根目录（2026-11-13）
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...这也是“看不到 composer”的一个很实际的解释。
@@ -9,6 +9,7 @@
 **assistant [peer=github.com-tyvt-skills]**: 131 个测试全部通过（基线 123 个，新增 8 个）。现在做关键验证：**不带 workdir** 的真实调用。
 ...
 **assistant [peer=github.com-tyvt-skills]**: 整个流程已经跑通：**不传 workdir 也能进入 LangGraph 并执行**，cwd 正确落到了编排器工程根目录。下面做反向验证和来源确认：
+
 
 <!-- MEMORY_FIELDS
 {

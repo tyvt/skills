@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, after loading the fresh bundle with v=7303e, the repair chart was verified: x-axis labels were 7月, 8月, 9月, 10月, 11月, 12月; y-axis labels were 0, 2, 3; three legend swatches were blue, green, and orange for 本月新增工单, 已完成工单, and 未完成工单. The screenshot check confirmed the 报事报修 section, tabs 历史累计 / 当月新增, a 图表详情 link, blue bars in August, September and November, and an orange line peaking in November.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...v=7303e#/pages/home/index"
@@ -48,6 +48,7 @@ http://localhost:8150/?v=7303e#/pages/home/index
 - **图表走势（报事报修）**：x=`7月…12月`、y=`0/2/3`、3 个彩色图例（蓝/绿/橙）
 
 构建 `npm run build:h5` EXIT=0；本次用了新缓存参数 `v=7303e` 绕过旧 bundle（旧 chunk 曾导致 x 仍显示 2026-07）。nginx 中途掉线已重新拉起。
+
 
 <!-- MEMORY_FIELDS
 {

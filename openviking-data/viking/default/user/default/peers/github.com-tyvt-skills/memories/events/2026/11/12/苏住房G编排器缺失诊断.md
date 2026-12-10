@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 用户询问苏住房G会话为何未用编排器且无计划。经查 session.v4.jsonl 共46次工具调用（pwsh16/read10/grep8/edit5/job_output2等），orchestrate=0、todo_write=0；模型为 magpie/auto/hy3 且 reasoningEffort:low。根因为本机 dsh-orchestrator-gate 门禁仅拦4类重活（全量build/lint、根级grep、大整读、账单）且 repoRoots 白名单仅含 D:\repository\skills，苏住房G（D:\repository\苏住房G）不在内致根级grep全部放行；任务最终完成（build exit0、双仓提交 738a8fa42/1cb2118）。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我在苏住房G最新的会话里面，我看模型并没有使用编排器，也没有给我计划，这是调用日志
@@ -77,6 +77,7 @@ moduleRoots: [ "src/views/", "dsh/" ]
 ### 五、要让这类任务也强制走编排器，有三个可选方向
 
 下面选一个我就动手（都属可逆变动的配置/代码）：
+
 
 <!-- MEMORY_FIELDS
 {

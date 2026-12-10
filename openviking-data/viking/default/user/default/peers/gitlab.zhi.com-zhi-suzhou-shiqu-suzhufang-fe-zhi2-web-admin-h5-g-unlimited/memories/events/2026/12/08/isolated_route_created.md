@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the assistant created D:/nginx/conf/env-sites/zz-bug7346-verify.conf to serve D:/repository/苏住房G/worktrees/dist on localhost:8299 with gateway API proxying; nginx configuration validation and reload succeeded, and localhost:8299 returned HTTP 200.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -53,6 +53,7 @@ EXIT=0
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Build baseline confirmed (both exitCode=0, hop1). Temp route `localhost:8299` serves the fresh dist with our change, proxying API to the real gateway. Now let me open it in agent-browser with a fresh session and confirm reachability.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-cdcc6e1d-41a7-4a0c-97c3-3bcf608ce288/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T09:46:14.095754+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技能/worktree_snapshot.md",
+                "memory_type": "entities",
+                "after": "# worktree-snapshot 工作区快照技能\n用于一次生成全部 worktree 的分支、脏文件数与 HEAD 快照，作为开工基线。\n\n## 命令与输出\n- 运行 `pwsh -File D:\\repository\\skills\\worktree-snapshot\\scripts\\snapshot.ps1 -Repo <父仓或子模块根>`，不要自行拼 `git status`、`git worktree list`、`@{u}`、`head`、`tail`。\n- 每行输出格式为 `<worktree> | <branch 或 DETACHED> | dirty=<n> | <HEAD 短哈希>`。\n\n## 判读规则\n- 只有显示分支名的那一行才是该分支的检出位置。\n- 主检出为 `DETACHED` 时，改动落在分支所在 worktree，不要改主检出。\n- 该输出是本轮开工快照；后续只查刚改过的路径，不重复跑全量 `git status`。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技能/deploy_env.md",
+                "memory_type": "entities",
+                "after": "# deploy-env 多环境部署查询技能\n用于按项目×环境二维注册表查询部署连接信息；一份 dist 按访问端口切换接口目标，切环境即换端口。\n\n## 注册表与端口\n- `registry.sqlite`：`projects`（key/display_name/aliases/status）为项目身份唯一来源；`env_registry`（project_key/env/port/dist_root/backend_gateway/frontend_url/login_user/secret_ref/status）；`env_accounts`（一环境多角色账号）。\n- `fdc-v3`（显示名「苏州市房地产监测V3」）含 6 个环境，8098 改挂 `fdc-v3/local-8098`；`榆林G bug6220` 归并到 `榆林G`（key=`yulin-g`）。\n- 端口规则 `port = port_base + env_index`，local=0/dev=1/test=2/uat=3/prod=4；portal base=8090，fdc-v3 base=8100。\n- nginx 片段在 `D:\\nginx\\conf\\env-sites\\*.conf`，由 `gen_nginx_sites.ps1` 从注册表生成，顶层 include 写进 `nginx.conf`。\n- 密码不入库：`secret_ref` 只存占位符，经 ov_privacy 解析后由 `POST /api/secrets/inject` 注入看板进程内存，不落盘；显示走 `POST /api/account/reveal`，未注入返回 `need_reload`。\n\n## 查询流程\n- 设 `PYTHONIOENCODING=utf-8` 后运行 `& 'C:\\Program Files\\Python310\\python.exe' 'D:\\repository\\skills\\deploy-env\\query_env.py' <project> <env>`，返回 UTF-8 JSON。\n- `query_env.py` 只读注册表、按 project+env 精确取一行；查不到返回 error 且退出码 1；`login_user` 为空时 `password_resolved=false`、`password=null`，不返回假密码。\n- bug 复现要地址/账号/密码时，第一步必查该面板（`query_env.py` 或看板 `/api/state`），取 `frontend_url`/`backend_gateway`/登录信息，不猜地址或键名。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技能/captcha_recognizer.md",
+                "memory_type": "entities",
+                "after": "# captcha-recognizer 验证码识别技能\n用本地 magpie 视觉网关识别算术型或字母数字图片验证码，供 Playwright/E2E 与脚本自动登录使用。\n\n## 能力与前置\n- 核心脚本 `scripts/solve-captcha.mjs` 调 `http://127.0.0.1:3425/v1/chat/completions`，模型 `auto/deepseek-v4.1-flash`；勿用不支持识图的 `auto/hy3`。\n- 已知目标：苏州市房地产综合服务平台（商品房）`/api/v3.0/code` 返回 `{code, data: base64图片, captchaOnOff:true, uuid}`，算术图需填运算结果加 `uuid`。\n- 前置：magpie 网关可用，key `MAGPIE_GATEWAY_KEY` 默认 `magpie`，Node ≥18。\n\n## 用法\n- 识别单图：`node scripts/solve-captcha.mjs <图片路径> [--json]`，支持 stdin base64；`--vote=K` 多次取众数、`--upscale=N` 放大、`--model=NAME` 覆盖模型。\n- `--json` 输出 `answer`/`raw`/`confidence`（high=算式自算、medium=纯结果或文本、low=离谱值）。\n- `scripts/captcha-login.mjs` 一条命令闭环登录：uuid 与图片同源、走 stdin base64 不落盘、空答案换图、字段自动探测、默认抗噪；优先 HTTP 级登录，uni-app 验证码框用 `type` 而非 `fill`。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技能/agent_browser.md",
+                "memory_type": "entities",
+                "after": "# agent-browser 浏览器自动化技能\n基于 CDP 的浏览器自动化 CLI，提供 a11y 快照与 `@eN` 元素引用，用于页面复现与前端验证。\n\n## 入门\n- 安装 `npm i -g agent-browser && agent-browser install`；执行任何命令前先 `agent-browser skills get core` 载入真实用法，仅在需要全部参考时用 `agent-browser skills get core --full`。\n- 专用技能按需加载：electron、slack、dogfood、derive-client、webmcp-gen、modern-web-guidance、vercel-sandbox、protected-vercel-deployments、agentcore；用 `agent-browser skills list` 查看全部。\n\n## 截图与验证\n- 默认 `agent-browser screenshot [path]` 只截视口；前端验证证据须用 `agent-browser screenshot --full <path>` 截整页。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

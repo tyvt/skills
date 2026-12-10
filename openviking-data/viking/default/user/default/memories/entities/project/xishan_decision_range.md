@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-12-10T15:19:54+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # 无锡锡山业主决策H5（决策记录范围自查修复）
 决策记录越权修复任务：排查并修复 H5 决策记录中可看到其他决策人的问题，后端按登录人房屋范围自查，不依赖前端传参。
 
@@ -20,7 +25,6 @@
 - chain_id=`决策记录范围自查修复`，hop1 于 2026-12-09 成本 1.00M 触顶触发 P0 交接（maxHops=10），hop2 接续；文档 `HANDOFF-CHAIN-决策记录范围自查修复-hop1-20261209-1335.md`。
 - hop2 待办：切 huishan 并查 ahead/behind → getMaintainResult 自查、DecisionView 加 `List<Long> decisionRangeIds`、selectOptionH5/V2 用 setDecisionRangeIds 过滤 → `mvn -pl zhi2-autonomy-server -am compile -DskipTests` 与单测 → 提交推送 huishan → 收尾。
 - 坑：huishan 无 worktree 就地 checkout；`git pull --rebase` 遇 unstaged 须先 stash；本地 `t_decision_player.id_number` 与登录人 getIdNumber() 明文/SM4 一致性须先确认；OpenViking `huishan_phase2_tech/decision_range_bug.md` 是前端 elect 路径修复，勿照搬。
-
 
 <!-- MEMORY_FIELDS
 {

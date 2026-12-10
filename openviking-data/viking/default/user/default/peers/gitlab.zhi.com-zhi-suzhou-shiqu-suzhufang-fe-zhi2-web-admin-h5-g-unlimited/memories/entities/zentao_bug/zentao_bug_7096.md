@@ -1,4 +1,4 @@
-# ZenTao 7096 Approval Flow Drawer Covering Navbar
+# 禅道 7096 Approval Flow Drawer Covering Navbar
 ZenTao 7096 is a zhi2-web-admin (Su Housing G) defect on the "专业化物业管理住宅小区详情" page where the approval-flow drawer covered the top navbar and overflowed the viewport; the CSS fix was fully delivered and the handoff chain terminated on 2026-11-30.
 
 ## Defect And Reproduction

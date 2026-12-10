@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, scans showed DIVIDEND_B_GATE_INDEX_CODES defined in config/dividend.py and config/__init__.py wildcard-importing config.dividend, so importing it from config was feasible; config/buy_amount.py's get_addon_ladder("399006") was identified as double-innovation usage and unaffected.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...scannedFiles=26; skippedFiles=13; skipReasons={"pattern":13}; matchedObserved=7; matchedTotal=7.]
@@ -27,6 +27,7 @@ D:\repository\fund\config\__init__.py:13 | from config.backtest_risk import *  #
 D:\repository\fund\config\__init__.py:14 | from config.network import *  # noqa: F403
 [Notice: 12 items displayed; complete=true; TruncatedBy: none; nextOffset=12; omitted=0; total=12; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: `from config.dividend import *` 使得 `DIVIDEND_B_GATE_INDEX_CODES` 可直接 `from config import` 使用，步骤 3 方案可行。开始实施——先改 config/dividend.py（步骤 1-2）与 valuation_trend_sell.py（步骤 3）：
+
 
 <!-- MEMORY_FIELDS
 {

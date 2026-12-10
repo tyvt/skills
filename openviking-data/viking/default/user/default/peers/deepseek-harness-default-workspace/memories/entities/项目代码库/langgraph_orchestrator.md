@@ -1,4 +1,4 @@
-# langgraph-orchestrator
+# langgraph-orchestrator（实体记录）
 
 LangGraph + Magpie 多模型编排代码库，位于 D:\repository\skills\dsh\langgraph-orchestrator。
 
@@ -20,6 +20,17 @@ LangGraph + Magpie 多模型编排代码库，位于 D:\repository\skills\dsh\la
 ## Scheduling
 - DeepSeek 峰时：工作日（周一至五）09:00-12:00、14:00-18:00。
 - 峰时 file_reader/code_editor 跳过 deepseek-v4.1-flash，优先 glm-5.3-flash。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "deepseek-harness-default-workspace",
+  "category": "项目代码库",
+  "name": "langgraph_orchestrator",
+  "source_extraction_id": "e6c600648d84402d99c2811093a990ce",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

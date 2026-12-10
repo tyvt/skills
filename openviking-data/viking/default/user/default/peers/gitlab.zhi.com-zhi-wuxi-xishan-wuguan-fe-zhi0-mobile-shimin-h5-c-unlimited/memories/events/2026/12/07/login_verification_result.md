@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, verifying the election form confirm-step page at http://127.0.0.1:5199/#/pages_ownerV2/elect/form?active=1 redirected to the login page; pressing login called POST /security/ctAuth/justLogin, which returned HTTP 200 twice, but the stored `user` object still had empty token, userId and phone fields with `hasPassword: true`, and the page stayed on login; the console showed an onShow unhandled error.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: RC=0
@@ -37,6 +37,7 @@ http://127.0.0.1:5199/#/pages/login/index
 started background job bash-a46a3290ea564f36 ("Inspect stored user object")
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: "{\"complexId\":\"\",\"avatar\":\"\",\"token\":\"\",\"tokenV0\":\"\",\"userId\":\"\",\"nationality\":\"\",\"username\":\"\",\"nickname\":\"\",\"hasPassword\":true,\"isReal\":false,\"realState\":false,\"isAuth\":false,\"identities\":[],\"idType\":\"\",\"idNumber\":\"\",\"oldIdNumber\":\"\",\"phone\":\"\",\"securePhone\":\"\",\"secureUsername\":\"\",\"project\":\"\",\"com"
 [status: completed, exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

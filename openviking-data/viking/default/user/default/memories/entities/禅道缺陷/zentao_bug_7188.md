@@ -1,4 +1,4 @@
-# Zentao Bug 7188 Election Duplicate Save
+# 禅道 Bug 7188 Election Duplicate Save
 Zentao bug 7188 is a frontend duplicate-save defect in the Wuxi Xishan V2 zhi2-web-admin submodule; as of 2026-12-03 hop4 verified the anti-duplicate fix works, but a successful save is still blocked by a business prerequisite.
 
 ## Goal and Constraints
@@ -22,6 +22,16 @@ Zentao bug 7188 is a frontend duplicate-save defect in the Wuxi Xishan V2 zhi2-w
 - 2026-12-03 P0 handoff doc `D:/plan/无锡锡山V2/HANDOFF-CHAIN-bug7188-election-duplicate-save-hop5-20261203-0946.md` (9 sections; section 5 has chain_id/hop=5/maxHops=10; section 4 lists 4 pending items).
 - Next hop5 scheduled `schedule-a33ab457-...`, one-time delivery 09:47:18, target=new.
 - Pending: find a publicized candidate-confirm application for a successful save, capture a full-page screenshot to %TEMP% with timestamp plus read_image self-check and inline image; after user confirmation commit/push only form.js and comment on Zentao 7188 with the image, then clean temp scripts.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "禅道缺陷",
+  "name": "zentao_bug_7188",
+  "source_extraction_id": "99612a18ce1947cc8d77c9c4d2565ffc",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

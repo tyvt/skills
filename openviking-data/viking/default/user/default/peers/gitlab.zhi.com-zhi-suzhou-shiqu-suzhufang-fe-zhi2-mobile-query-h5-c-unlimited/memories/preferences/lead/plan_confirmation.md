@@ -1,4 +1,5 @@
-- Does not want commit-related questions raised during the plan confirmation round.
+
+- 不希望在计划确认轮次提出与提交相关的问题。
 
 
 <!-- MEMORY_FIELDS

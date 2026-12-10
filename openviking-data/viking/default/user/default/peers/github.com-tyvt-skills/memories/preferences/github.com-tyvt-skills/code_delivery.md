@@ -1,6 +1,8 @@
-- Require code changes to proceed in stages: implement → verify → next segment → verify; only continue after each segment's verification passes.
-- After completion, hand to user for review; do NOT auto-commit. Execute commit only after user review confirms.
-- If a boundary/timing uncertainty arises during implementation (e.g. metric vs interception ordering conflict), STOP and report; do not silently change the metric or workaround.
+
+- 要求代码改动分阶段进行：implement → verify → next segment → verify；每一阶段的验证通过后才能继续。
+- 完成后交给用户评审；不要自动提交。只有在用户评审确认后才执行提交。
+- 若实施过程中出现边界或时序不确定的情况（例如指标与拦截顺序冲突），停下来报告；不要擅自改动指标或采用变通做法。
+
 
 <!-- MEMORY_FIELDS
 {

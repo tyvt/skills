@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，编写专用 Playwright spec，抓取 /api/v3.0/code 的 base64 算术验证码并 OCR 识别，原生 DOM click 提交，成功登录 58.210.252.230:9002 管理端（code:200，账号 zsbase）。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 使用e2e进入本项目前端页面，按照真实页面1:1还原

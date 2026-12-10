@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，token 会话固定修复在 worktree 家园区一网通办-wt-tokenfix 完成，合并回 dev-v0（commit f19248f），已推送 origin/dev-v0（39ce63a..f19248f），worktree 已清理，主工作区干净（仅剩原本就存在的未跟踪 bun.lock）。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 当前H5会做为web-view嵌入其他微信小程序，当用户分享小程序页面的，会携带url上的token，导致其他用户打开后直接使用了携带的token登录，获取了其他用户的登录状态
@@ -27,6 +27,7 @@ H5 以 web-view 嵌入微信小程序，宿主在打开 H5 时通过 URL query �
 > 补充建议：客户端这层已阻断「分享链接复用 token」的利用路径。若要彻底杜绝 token 被复制重放，最稳妥的是后端对 `ywtb/login` 的 token 做**一次性/短时效校验**（用后即失效），可后续与后端确认。
 
 主要改动文件：[App.vue](<src/App.vue>)、[login.vue](<src/pages/login.vue>)。
+
 
 <!-- MEMORY_FIELDS
 {

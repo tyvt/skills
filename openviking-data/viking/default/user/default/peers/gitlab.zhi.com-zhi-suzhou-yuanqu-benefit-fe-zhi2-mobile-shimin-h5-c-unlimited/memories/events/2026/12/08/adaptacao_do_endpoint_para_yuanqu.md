@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, o código do endpoint `owner/listProjectApplyByProjectId` foi adaptado do branch Huishan para o branch Yuanqu: `MfAccountAuthHelper` não existia em Yuanqu, então a autenticação passou a usar `SecurityUtils.getUserId()` com `RemoteCtUserService`, e a consulta de imóveis passou a usar `RemoteHouseService.pageByCertNumber(...)`.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -306,6 +306,7 @@ origin/develop/v2.6.2-yuanqu-wg:zhi2-maintenance-server/src/main/java/com/zhishu
 先解决冲突标记：
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The file D:\repository\estate-manage\zhi2-maintenance\zhi2-maintenance-server\src\main\java\com\zhishu\maintenance\miniapp\controller\MiniAppController.java has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The file D:\repository\estate-manage\zhi2-maintenance\zhi2-maintenance-server\src\main\java\com\zhishu\maintenance\miniapp\controller\MiniAppController.java has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

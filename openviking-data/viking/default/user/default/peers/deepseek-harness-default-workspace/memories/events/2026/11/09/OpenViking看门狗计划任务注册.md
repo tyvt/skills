@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，助手注册 Windows 计划任务 OpenViking-Watchdog，每5分钟运行看门狗脚本一次，登录后持续生效、重启自愈（不依赖某个 dsh 会话）。已手动触发验证，Last Result 0，日志显示 dsh web up; OpenViking healthy (port 1933 listening). OK.，未误启。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 可以做一个监听任务吗？如果启动dsh web的时候没有启动openviking，自动启动。目前好像就没启动
@@ -35,6 +35,7 @@ Let me write the watchdog and kick off OpenViking in parallel.
 ...
 **assistant [peer=deepseek-harness-default-workspace]**: ...bat`，带端口/进程/冷却三重防重复启动。
 - **计划任务 `OpenViking-Watchdog`**：每 5 分钟轮询一次，登录后持续生效、重启自愈，已验证运行正常（Last Result 0，日志健康）。...
+
 
 <!-- MEMORY_FIELDS
 {

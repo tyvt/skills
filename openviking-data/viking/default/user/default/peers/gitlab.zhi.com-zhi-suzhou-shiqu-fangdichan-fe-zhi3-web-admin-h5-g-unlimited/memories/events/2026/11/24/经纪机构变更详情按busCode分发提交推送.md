@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24 按知情豁免验证直接提交推送：助手在 zhi2-web-admin 子模块提交 `3eb130cb6e`（detail.vue 按 `meta.busCode === 'jgcyrybg'` 分发到 AgencyPersonnelDetail，仅此一个文件），ESLint 0 error 后推送 develop/v3.0.0；随后父仓更新 gitlink 提交 `18f8b341b6` 并推送。两端远端 SHA 与本地 HEAD 核对一致，脏文件（public/version.json、_review.json、deploy/nginx.conf）未提交，构建未执行，禅道当时未回写。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 前端UI改动完成了？提交推送代码
@@ -29,6 +29,7 @@
 - 禅道 6891 **未回写**（你本轮选择不回写；且详情接口 400 属后端权限问题，无有效验证证据）。
 - 存量脏文件未提交：子模块 `public/version.json`、`_review.json`，父仓 `deploy/nginx.conf`、`_review.json`（均非本次改动）。
 - 构建未执行（本次为验证豁免的直接提交；如需产物哈希核对请告知）。
+
 
 <!-- MEMORY_FIELDS
 {

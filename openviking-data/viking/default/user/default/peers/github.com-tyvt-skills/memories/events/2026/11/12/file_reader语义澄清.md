@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 确认 file_reader/code_editor 为纯 LLM 无本地文件系统权限（_NO_LOCAL_READ_TOOLS），被要求遇读文件返回 [ERROR] 无法读取本地文件，实为文本摘要器；真实文件读取经 pwsh 工具（_run_pwsh 执行 Get-Content）。在 graph.py 的 PLANNER_SYSTEM 加规则提示「读本地文件必须用 pwsh Get-Content」，并澄清 config.yaml 中 file_reader/code_editor 的 description。真机验证读文件任务正确拆为 pwsh Get-Content → file_reader 摘要。
 # 2026-11-12 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 你选了顺便排查 file_reader 读不了本地文件。这是编排器 Python 子进程的文件访问问题——先定位 file_reader 工具的实现，看它怎么读文件、为什么失败。
@@ -72,6 +72,7 @@ Let me do both. First edit PLANNER_SYSTEM.
 - ✅ 读文件任务现在正确拆成 `pwsh Get-Content → file_reader 摘要`
 
 这些改动在 `langgraph-orchestrator` 和 `token-models` 两个仓库目录下。要提交吗？
+
 
 <!-- MEMORY_FIELDS
 {

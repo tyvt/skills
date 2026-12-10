@@ -1,3 +1,10 @@
+# 记录 Announcement Read API（记录）
+
+---
+audit_status: valid
+last_checked: 2026-12-10T15:03:49+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # Announcement Read API
 Finding about the park H5 `/property/msg/read` signing issue and related backend probes on 2026-12-08.
 
@@ -8,7 +15,6 @@ Finding about the park H5 `/property/msg/read` signing issue and related backend
 ## Backend Probes
 - Signed-token probes returned HTTP 500 "缺少签名参数" for `/api/v2.0/msg/addFinishedMsg`, `/api/v2.0/system/msg/addFinishedMsg` and `/api/v2.0/property/msg/addFinishedMsg`.
 - These paths reach the backend but require signature parameters before an announcement with a deep link can be constructed.
-
 
 <!-- MEMORY_FIELDS
 {

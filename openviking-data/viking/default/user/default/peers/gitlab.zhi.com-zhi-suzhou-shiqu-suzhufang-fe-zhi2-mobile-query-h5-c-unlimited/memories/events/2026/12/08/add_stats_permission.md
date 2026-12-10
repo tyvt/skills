@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, after the assistant confirmed that the monthly report 统计 button in 苏住房防汛C端 had no permission-character control, the user asked to add permission-character control to that button; the assistant began exploring the project's permission mechanism but no code change was completed.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: **没有。** 统计按钮未加权限字符控制。
@@ -13,6 +13,7 @@ On 2026-12-08, after the assistant confirmed that the monthly report 统计 butt
 如需按权限字符控制该按钮，需在后台菜单配置新增统计权限字符，并在前端按钮上加对应的权限判断（与列表操作按钮同一套机制）。
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 加一下
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I'll add permission-character control to the 统计 button. First I need to understand how this project handles permissions. Let me load the exploration skill and start with a snapshot.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，首页公共收益「历史累计」统计不传 month，但点击跳转仍套用当月备案时间 startRecordTime/endRecordTime，卡片显示147条、列表仅1条。修改 zhi2-web-admin/src/views/home/v2/homeStatNav.js（BENEFIT_STAT_NAV 按 mode 组参数，history/chart 不带时间）与 zhi2-web-admin/src/views/home/index-v2.vue（openBenefitStat 传入 this.benefitMode）；npx eslint 与 npm test 通过。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6409
@@ -18,6 +18,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: `npm run lint` 会扫整个 `src`，既有错误淹没了本次改动。改为只检查这两个文件。
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 这两个文件 eslint 通过（退出码 0）。再跑项目约定的 test 模式构建。
+
 
 <!-- MEMORY_FIELDS
 {

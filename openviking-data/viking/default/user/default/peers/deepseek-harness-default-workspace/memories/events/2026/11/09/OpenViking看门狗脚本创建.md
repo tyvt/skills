@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，用户请求做监听任务：当 dsh web 启动但 OpenViking 未启动时自动拉起。助手创建看门狗脚本 C:\Users\Administrator\.openviking\watch-openviking.ps1，逻辑为仅当 dsh web（端口3080）在跑而 OpenViking（端口1933）未跑时调用 start-server.bat 自动拉起，并带端口监听检查、进程存在检查、2分钟冷却状态文件三重防重复启动保护。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 可以做一个监听任务吗？如果启动dsh web的时候没有启动openviking，自动启动。目前好像就没启动
@@ -30,6 +30,7 @@ Let me write the watchdog and kick off OpenViking in parallel.
 另外，新脚本落在 `C:\Users\Administrator\.openviking`（它自身是个 git 仓库，放的是 OpenViking 运行/配置数据，不是项目源码）。按规则需要跟你确认是否提交：
 ...
 **assistant [peer=deepseek-harness-default-workspace]**: ...- **看门狗脚本**：`C:\Users\Administrator\.openviking\watch-openviking.ps1` —— 仅在 `dsh web` 在跑而 OpenViking 没跑时自动调用 `start-server....
+
 
 <!-- MEMORY_FIELDS
 {

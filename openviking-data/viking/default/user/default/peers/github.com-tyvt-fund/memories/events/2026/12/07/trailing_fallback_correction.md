@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, tests of trailing `{}`, 0.15, and 0.25 left sell_count and XIRR unchanged; the earlier 'dead parameter' interpretation was corrected because a valuation sell clears all holdings at `backtest_trade_signals.py:459` (`units = 0.0`), making trailing a fallback.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: Presented D:\repository\fund\output\ablation\cyb_dual_sell_sensitivity.md
@@ -46,6 +46,7 @@ Presented D:\repository\fund\output\ablation\cyb_dual_index_ablation.md
 5. **双层止盈 SOP** 先做月频回测验证，再决定是否上线。
 
 **待定**：以上 1-3 属于生产代码改动，需要你确认后我再出计划送审。当前工作区仅新增 2 个分析脚本（`output/` 在 gitignore 内），未改动任何生产文件。要我现在出改动计划吗？
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户要求把 planner 池 hy3 的 max_tokens 限制到 2048，并在 node_plan System Prompt 强硬要求输出精简 JSON 数组、最多 5 步。助手于 2026-11-10 完成：config.yaml 中 planner 池 max_tokens 由 4096 改为 2048（同时套在 hy3 与兜底 grok-4.7），PLANNER_SYSTEM 改为仅输出 JSON 数组、禁解释与 Markdown、1-5 步，node_plan 仅留前 5 步。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 这份投影报告很有价值。为了提高我们系统的可观测性（Observability）并压榨成本，请立刻做以下三件事：
@@ -40,6 +40,7 @@ python scripts/cost_bill.py
 ```
 
 脚本会把 `.sessions/*.costs.jsonl` 打成一张表，列是工具/角色、模型、调用次数、prompt、completion、耗时、缺 usage 的次数。
+
 
 <!-- MEMORY_FIELDS
 {

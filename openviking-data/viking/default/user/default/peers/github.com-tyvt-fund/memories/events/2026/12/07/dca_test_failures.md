@@ -1,3 +1,4 @@
+# 摘要
 # Summary
 A pytest run of tests/test_us_trend_fuse_dca.py on 2026-12-07 had 2 failures and 7 passes: test_single_criterion_and_recovery_line and test_display_rows_render_as_multiple_card_conditions failed, with the latter failing because criterion detail lacked the expected investment-status text; a DeprecationWarning for an invalid escape sequence was reported in backtest_html.py at line 415.
 # 2026-12-07 (Monday) ChatLog:
@@ -31,6 +32,9 @@ FAILED tests/test_us_trend_fuse_dca.py::test_display_rows_render_as_multiple_car
 node OK
 
 [exit code: 0]
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

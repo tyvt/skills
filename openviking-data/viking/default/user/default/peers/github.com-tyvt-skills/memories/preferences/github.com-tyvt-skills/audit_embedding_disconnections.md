@@ -1,7 +1,9 @@
-- Report `verify:ok` from frontmatter readback rather than assuming the write failed.
-- The local embedding service is Ollama; disconnection can cause individual readback verification failures and skipped items while the verdict remains valid and the write returns ok.
-- During audit writeback, for environment-only Ollama disconnections, avoid automatic retries or user confirmation in the same round; treat it as an environment issue that does not affect other writebacks.
-- Report `post_persist_embedding_err` entries as post-write embedding rebuild errors; if frontmatter readback passes, state that they do not change the audit verdict.
+
+- 应报告 frontmatter 回读得到的 `verify:ok`，而不是假定写入失败。
+- 本地 embedding 服务是 Ollama；断连可能导致个别回读校验失败和条目被跳过，但判定仍然有效，写入返回 ok。
+- 审计回写期间，对于仅由环境引起的 Ollama 断连，避免在同一轮自动重试或要求用户确认；将其视为不影响其他回写的环境问题。
+- 将 `post_persist_embedding_err` 条目报告为写入后的 embedding 重建错误；若 frontmatter 回读通过，说明它们不改变审计判定。
+
 
 <!-- MEMORY_FIELDS
 {

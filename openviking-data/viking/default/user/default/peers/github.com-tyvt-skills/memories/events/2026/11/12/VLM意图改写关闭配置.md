@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，助手修改 ov.conf 新增 retrieval 段 enable_intent:false、recall_intent_timeout_s:2.0，关闭 VLM 意图改写（A1+A2）。实测 search 延迟由 p50 5.2s 降至 0.18s（约 27×），VLM token 增量由每次约 17 万降为 0（两次测试前后总数均为 3,111,646），检索结果仍正常。改动走 _semantic.py:409 原有 fail-closed 原始 query 路径，安全无报错。备份 ov.conf.bak.20261112-202358。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 最有必要、收益最大的三件事，按顺序：
@@ -43,6 +43,7 @@ Let me clean up the test session and finalize. Also confirm single instance is s
   - **VLM token 完全不再增长**（改前每次 search 约 17 万 token；两次测试搜索前后 token 总数均为 3,111,646，增量为 0）
   - 检索结果仍正常命中
 - **安全性**：走的是代码里本就存在的 fail-closed 原始 query 路径（`_semantic.py:409` 的 elif 被跳过），不报错，仅失去长尾改写收益。...
+
 
 <!-- MEMORY_FIELDS
 {

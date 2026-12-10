@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于2026-11-10提供日志，显示某会话token从事故时约50万降至57,332，规则层生效但机制层未落地；列举指标对照、生效规则、未生效浪费源（skill全文注入22k、reasoning约1.3-1.5万、DBX手册缺两条导致4次无效往返、cost-meter阈值未下调、截图落仓库根、明文密码进上下文），并给出按性价比排序的补丁建议。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 这份日志是规则层生效、机制层未落地的典型样本。token 从事故时的 ~50 万降到 5.7 万（目标 ≤8 万），但降本主力是“不整读 + 窄 lint + 一次成稿”，不是方案里的脚本和 cost-meter。
@@ -42,10 +42,11 @@ seq 28 仍报“>15k”，说明方案 3.2 的 15k→10k 没执行。这条没�
 bug6420_screenshot.png 直接写进工作区根目录，和已有的 .tmp-bug6424/、bug6417_*.png 同类。应统一落 .tmp-bug6420/。
 
 6. 明文密码进上下文
-读了 credentials.py，Field123456 进了会话历史。脚本内部读取即可，不必让模型看见。
+读了 credentials.py，{{ov_privacy:default:viking://~/privacy/credential/deploy_env-suzhufang-c-local#/values/password}} 进了会话历史。脚本内部读取即可，不必让模型看见。
 
 建议补丁（按性价比排序）
 zentao-analyzer/SKILL.md 顶部压到 20 行决策树，DBX 细节拆到 DBX.md，按需 read —— 直接砍掉那 22k。...
+
 
 <!-- MEMORY_FIELDS
 {

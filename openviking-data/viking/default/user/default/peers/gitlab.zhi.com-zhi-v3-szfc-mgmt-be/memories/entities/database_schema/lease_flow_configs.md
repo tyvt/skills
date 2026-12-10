@@ -1,4 +1,4 @@
-# Lease Contract Flow Config Rows
+# Lease Contract Flow Config Rows（记录）
 The SYS_FLOW_CONFIG query returned two lease-contract-related flow rows.
 
 ## Filing Flow
@@ -10,7 +10,6 @@ The SYS_FLOW_CONFIG query returned two lease-contract-related flow rows.
 - BUS_CODE zlhtzxaq uses SUBMIT_API /presale/leaseContractCancel/submit.
 - BUS_CODE zlhtzxaq uses APPROVAL_API /presale/leaseContractCancel/approval.
 - BUS_CODE zlhtzxaq uses the same PROC_DEF_ID process_68xcwhhq:29:a250bea2-b58e-11f1-a2a2-86f17b79805a and FLOW_NAME NULL.
-
 
 <!-- MEMORY_FIELDS
 {

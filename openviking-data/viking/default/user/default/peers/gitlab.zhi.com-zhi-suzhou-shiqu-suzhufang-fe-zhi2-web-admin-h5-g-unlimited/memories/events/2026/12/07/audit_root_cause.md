@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a diagnostic session concluded that the blank fundAudit content area with the normal menu shell was not caused by component mapping. The backend listRouters returned component:'maintenance/fundAudit/index', matching the glob key for ../../views/maintenance/fundAudit/index.vue; index-C7f2zCe3.js loaded with HTTP 200, and /maintenance/fundDeclare/approval/page returned HTTP 200. The console showed repeated TypeError: t.getSortOrder is not a function and 'There are no steps defined to iterate'; the user's perceived absence of errors was explained by Vue logging render errors only to the console. The assistant identified the root cause in zhi2-web-admin/src/views/maintenance/fundAudit/index.vue line 22: the template referenced getSortOrder and handleRemoteSort, but neither was defined in the component methods, listMixins.js, or ListTemplate.js. Five columns with remoteSort:true at lines 160/168/176/183/191 necessarily triggered the calls, and the imported template at lines 31/45 was overridden by the SFC inline template. The assistant stated that no code was changed, no build was run, temporary screenshots and HAR files were cleaned, and the browser session was closed.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -14,6 +14,7 @@ session closed
 - 源码根因：[fundAudit/index.vue:22](<zhi2-web-admin/src/views/maintenance/fundAudit/index.vue#L22>) 模板引用 `getSortOrder` / `handleRemoteSort`，但这两个方法在组件 `methods`、[listMixins.js](<zhi2-web-admin/src/mixins/listMixins.js>)、[ListTemplate.js](<zhi2-web-admin/src/mixins/ListTemplate.js>) 中均无定义（全 `src` 仅 benefit 模块有同名实现）；而该文件 `:160/168/176/183/191` 有 5 列标了 `remoteSort: true`，必然触发调用。第 31 行 `import template` / 第 45 行 `template: template` 被 SFC 内联 `<template>` 编译出的 render 覆盖，未起作用。...
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ...**状态**：本跳未改任何代码、未跑 build；临时截图/HAR 产物已清理，浏览器会话已关闭。诊断目标（实机复现 + 证据定位根因）已达成，未完成项清空，按交接规则**链路终止、不排下一跳**。若确认要修，普通会话里告诉我选 A 还是 B，我会走计划审核 + 前端验证门后再提交。
+
 
 <!-- MEMORY_FIELDS
 {

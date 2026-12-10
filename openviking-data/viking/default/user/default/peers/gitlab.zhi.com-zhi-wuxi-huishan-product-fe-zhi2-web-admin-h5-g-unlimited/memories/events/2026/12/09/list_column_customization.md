@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user provided a product requirement for the Huishan Phase II G zhi2-web-admin frontend to add a global, reusable list-field customization capability intended to be configured once and applied across all list pages. Stated rules: users show or hide columns by checking them; a '自定义列表显示' (Custom List Display) button at the top-right of a list page opens the config panel; the configuration is saved per individual user with frontend caching; a '恢复默认' (Restore Default) action is provided; export files are temporarily unaffected and any extra export need must be raised as a separate requirement; and custom configuration must not affect existing sorting, filtering, or pagination logic. The assistant interpreted the scope as all standard list pages including custom-overridden ones, implemented following the existing mixins pattern.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: | seg | txt |
@@ -12,6 +12,7 @@ On 2026-12-09, the user provided a product requirement for the Huishan Phase II 
 | 7 |  |
 (7 rows, 3ms)
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: I now have the full requirement. The user wants a "自定义列表显示" config button added to all list pages (including custom-overridden ones), following the mixins pattern. Let me explore the codebase structure first — I'll load the explore skill and check the repo layout in parallel.
+
 
 <!-- MEMORY_FIELDS
 {

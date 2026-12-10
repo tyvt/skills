@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 针对 OpenViking 主动查询率低的 L1 方案（profile-inject.mjs 追加 <openviking-hint> 提示行 + AGENTS.md 禁止段扩展）经 plan_review 评审通过，附带 3 项 P1 改进建议（确认注入落地后再测行为、收紧样本标准、补全文件路径与锚点）。用户此前要求先送 plan_review 再确认。
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: The user gave a precise, actionable response:
@@ -15,6 +15,7 @@ Let me first verify L1-b injection feasibility (per-turn injection frequency) si
 **assistant [peer=github.com-tyvt-skills]**: Plan review **passed** with 3 actionable P1 improvements. These are good catches (verify injection landed before measuring behavior, tighten sample criteria, add file path/anchor). Let me apply them to the plan, then bring to user for final confirmation.
 ...
 **assistant [peer=github.com-tyvt-skills]**: Plan reviewed and passed. Now the final human confirmation before touching any config — per AGENTS.md hard gate. Since the user already said "L1 可先行", I'll confirm the concrete L1 edit and whether to implement now.
+
 
 <!-- MEMORY_FIELDS
 {

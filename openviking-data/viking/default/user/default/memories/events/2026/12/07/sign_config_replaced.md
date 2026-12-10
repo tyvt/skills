@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-12-07, the SignHap step failed because .sign\sign-config.json5 took precedence over build-profile.json5 and contained stale debug signing settings; the assistant backed it up and replaced it with the release signing config using absolute paths.
 # 2026-12-07 (Monday) ChatLog:
 **user**: [31mError Message: The bundleName in app.json5/hvigorfile.ts does not match the bundleName in the generated SigningConfigs. At file: D:\repository\suxiaofu\.sign\sign-config.json5
@@ -94,6 +95,7 @@ backed up
 <content>
 Updated file
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

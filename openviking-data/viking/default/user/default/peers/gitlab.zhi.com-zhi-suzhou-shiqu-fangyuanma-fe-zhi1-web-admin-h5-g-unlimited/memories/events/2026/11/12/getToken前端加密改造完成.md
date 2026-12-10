@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 完成禅道任务2421前端部分整改：新增 crypto-js 依赖（^4.2.0），创建 src/utils/getTokenCipher.js（AES/CBC/PKCS7，明文「13位毫秒时间戳|32位hex随机nonce」，标准Base64输出），修改 src/api/system.js 的 getRegisterToken 改为传 params.cipherText，修改 login.vue 的 register() 加 try/catch 兜底提示，三份 .env 新增 VUE_APP_GET_TOKEN_AES_KEY/IV。经 Node crypto ↔ CryptoJS 双向互解验证一致，npm run build 成功（exit 0）。
 # 2026-11-12 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangyuanma-fe-zhi1-web-admin-h5-g-unlimited]**: Approved. Let me mark the plan approved and start implementation.
@@ -35,6 +35,7 @@ Let me run git diff quickly to review the final change.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangyuanma-fe-zhi1-web-admin-h5-g-unlimited]**: npm just re-sorted the dependencies alphabetically (added `crypto-js`). Content-wise only one real addition (`crypto-js: ^4.2.0`); the churn is reordering. That's harmless but adds noise. I'll leave it (npm's behavior; it's typical).
 
 All work complete and verified. Now update todos and handle the commit + writeback question. Let me mark todos done and ask the two closing questions (commit choice + whether to write a ZenTao comment).
+
 
 <!-- MEMORY_FIELDS
 {

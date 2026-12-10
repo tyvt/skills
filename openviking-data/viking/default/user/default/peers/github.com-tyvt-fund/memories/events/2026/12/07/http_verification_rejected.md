@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, after HTTP verification of the fund backtest panel technically passed (protocol http:, cards:1, basis:7, live price line, screenshot saved at advice-verify-20261207-110753.png), the user rejected the static-server access method that required running serve_advice.bat and visiting http://localhost:8000/trade_inception_present.html, stating the browser can be authorized to read local SQLite files and selecting file-picker authorization. This overturned the approved plan's local-static-service acceptance criterion and meant a new plan was needed before committing.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 验证证据（http 路径，最终改动后重出）：
@@ -15,6 +15,7 @@ On 2026-12-07, after HTTP verification of the fund backtest panel technically pa
 
 我不能直接进入提交——需要先明确"授权读取"具体指哪种方式，才能决定改动方案（且很可能需要新计划）。
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"auth_method","selected":["文件选择器授权（推荐）"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

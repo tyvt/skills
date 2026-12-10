@@ -1,0 +1,36 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-9bde9ffa-0534-4198-b60a-2c575d91482f/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T05:56:56.454984+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/Confirmação do método de enumeração de arquivos.md",
+                "memory_type": "events",
+                "after": "# Summary\nEm 2026-12-10, ao investigar o bloqueio na enumeração de arquivos do OpenViking, confirmou-se que o endpoint /api/v1/fs/ls?recursive=true lista apenas diretórios (4 arquivos .md na primeira página), enquanto o endpoint /api/v1/fs/tree com level_limit e paginação retorna 872 arquivos .md na primeira página (1000 entradas, 128 diretórios, has_more=True). Concluiu-se que o fs/tree é o método correto para enumerar toda a árvore viking://user/default, incluindo as 44 subárvores de peers.\n# 2026-12-10 (Thursday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: The `fs/tree` endpoint (used by MCP glob) is the right enumeration path — the old script used `fs/ls recursive` which failed. Let me probe `fs/tree` counts from root vs `fs/ls` to confirm before writing the real enumerator.\n**user [peer=github.com-tyvt-skills]**: /api/v1/fs/tree total= 1000 md= 872 dirs= 128 has_more= True keys= ['status', 'result', 'error', 'telemetry', 'profile', 'has_more']\n  sample= {\"uri\": \"viking://user/default/memories\", \"size\": 0, \"isDir\": true, \"modTime\": \"2026-12-10T05:49:35.000Z\", \"rel_path\": \"memories\", \"abstract\": \"User's long-term memory storage. Contains memory types like preferences, entities, events, managed hierarchically by type.\"}\n/api/v1/fs/ls total= 1000 md= 4 dirs= 805 has_more= True keys= ['status', 'result', 'error', 'telemetry', 'profile', 'has_more']\n  sample= {\"uri\": \"viking://user/default/memories\", \"size\": 0, \"isDir\": true, \"modTime\": \"2026-12-10T05:49:35.000Z\", \"rel_path\": \"memories\", \"abstract\": \"User's long-term memory storage. Contains memory types like preferences, entities, events, managed hierarchically by type.\"}\n**assistant [peer=github.com-tyvt-skills]**: Confirmed the root cause: `fs/ls recursive` returns only 4 `.md` (it lists dirs, not files), while `fs/tree` with `level_limit` returns 872 md on page 1 with pagination. Let me check the content read/write API params before writing the real enumerator + backup script."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/代码修改计划要求.md",
+                "memory_type": "preferences",
+                "before": "- 要求所有项目的代码/样式修改前必须先通过 orchestrator-gate 出 todo 计划（软强制编排口径），不接受无计划的直跑编辑。\n- 要求门禁覆盖所有项目仓库，不局限于 skills 仓库白名单。",
+                "after": "- Before the first code or style change in any project and any cwd, requires first producing a todo plan through orchestrator-gate with todo_write, then executing the write; planless direct edits are not accepted (soft orchestration enforcement).\n- The rule is enforced by orchestrator-gate with full-project coverage, and the gate must cover all project repositories rather than only the skills repository whitelist."
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/编码改动前计划流程.md",
+                "memory_type": "preferences",
+                "deleted_content": "- 在任何项目、任何 cwd 下首次落地编码或样式改动前，必须先列出计划（todo_write），再执行落盘。\n- 该规则由 orchestrator-gate 全项目覆盖强制检查。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

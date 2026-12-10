@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于2026-11-10要求所有会话的image_analyst工具强制使用cursor/deepseek-v41-flash-1017，去除hy4free等备用模型。助手修改langgraph-orchestrator项目的config.yaml，将image_analyst模型池改为仅cursor/deepseek-v41-flash-1017，并经op=list与实跑验证（返回头model=cursor/deepseek-v41-flash-1017）确认全局生效。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: image_analyst强制所有会话都是用cursor/deepseek-v41-flash-1017
@@ -8,6 +8,7 @@
 **assistant [peer=deepseek-harness-default-workspace]**: 已生效，`image_analyst` 池现在只有 `cursor/deepseek-v41-flash-1017`。
 
 实跑一次验证链路，用一张本地图片测 `image_analyst`：
+
 
 <!-- MEMORY_FIELDS
 {

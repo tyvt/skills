@@ -1,4 +1,4 @@
-# daily_sync_and_regen.py
+# daily sync and regen.py（实体记录）
 `D:\repository\fund\daily_sync_and_regen.py` 是投资推送项目中同步交易数据并按条件重生成回测 HTML 的脚本。
 ## 执行逻辑
 - 同步命令：`python sync_market_duckdb.py --skip-stockdb`；第二阶段 StockDB 因缺少 `stock_sdk` 被跳过，保留第一阶段公开抓取和第三阶段 CSV 到 DuckDB。
@@ -9,6 +9,17 @@
 ## 运行方式
 - 脚本支持 `--dry-run`。
 - 日志追加到 `output/daily_sync_and_regen.log`。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-fund",
+  "category": "脚本",
+  "name": "daily_sync_and_regen.py",
+  "source_extraction_id": "ebe2f5af3ff047a8866db7553652210e",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

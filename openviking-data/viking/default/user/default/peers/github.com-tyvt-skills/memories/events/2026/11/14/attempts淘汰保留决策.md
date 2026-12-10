@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 用户复核指出不可盲目对 agent-guard 的 attempts Map 做 FIFO 淘汰；助理取证确认其 key 为 provider|turn|step（单步重试升级计数），FIFO 归零会削弱限流安全语义，遂决定本轮仅加注释保留不改，待查清用途再定。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 废弃脚本该删就删，引用的地方对应修改，确保没有使用的地方。token-guard/agent-guard 等未触碰插件的 Map 淘汰、dcwhc 小瑕疵也治理
@@ -15,6 +15,7 @@ Cleanest safe approach that never weakens safety: **cap by FIFO but only drop ke
 
 ### 关键严谨点（回应你的复核）
 - **attempts 未套 FIFO**：查清 key 语义后确认会变安全语义，仅加注释说明其增长受「出错步数」天然约束。...
+
 
 <!-- MEMORY_FIELDS
 {

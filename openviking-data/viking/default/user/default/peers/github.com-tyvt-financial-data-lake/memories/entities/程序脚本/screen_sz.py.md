@@ -1,4 +1,4 @@
-# screen_sz.py
+# screen sz.py（实体记录）
 深市打新底仓筛选脚本，隶属数据湖选股模块，按《深市打新底仓专用标准.md》7 条筛选深市候选股并输出 CSV。
 
 ## 筛选逻辑
@@ -24,6 +24,17 @@
 - 2026-11-15 本地提交 e2fd61c2（Restructure stock filters and add profit risk pause）含《筛选标准_最终版.md》、screen_sh.py、screen_sz.py；推送两次遭 GitHub 连接重置，仅在本地 main
 - 治理否决表仅 6 行（治理通过==False），银行专项不达标单列 3 行
 - 与 screen_sh.py、final_portfolio_v3.py 同模块；筛选标准细节见实体「数据湖筛选标准」
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序脚本",
+  "name": "screen_sz.py",
+  "source_extraction_id": "3d3b149817064af2be9a29e2f05bcc7f",
+  "peer_id": "github.com-tyvt-financial-data-lake",
+  "version": 17,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

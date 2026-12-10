@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-16，确定最小修法：在 e2e spec 内用 Playwright route mock 按设计稿值打桩 4 个数据接口加 region/list 共 5 个接口，不修改生产代码与 .env.test；同时把 chips 首项文案与高亮改为「全市数据」并补上「更多」纯图标按钮，满意度占比回填时补「%」。
 # 2026-11-16 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 对照HTML完善数智页面，UI用e2e测试，需要100%还原
@@ -9,6 +9,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 修复方案落地：① chips 首项与高亮改「全市数据」并补「更多」钮；② e2e 内 route mock 5 个接口按设计稿值返回（不动 .env.test 生产配置）；③ 满意度占比回填补 %。先取「更多」钮完整 HTML：
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 区段越界（sec0 总长 2122）。修正长度后重取：
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 「更多」钮 HTML 已拿到。现在补齐最后的接口语义事实（satisfactionRate 格式），然后一次性实施：
+
 
 <!-- MEMORY_FIELDS
 {

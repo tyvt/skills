@@ -1,4 +1,4 @@
-# Deploy Environment Panel (deploy-env)
+# Deploy Environment Panel (deploy-env)（记录）
 The deploy-env panel serves one dist build per project and switches the API target by access port, so changing environments needs no rebuild or nginx restart.
 
 ## Registry And Ports

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-27，用户确认按既定顺序执行 C 盘清理。助手加路径校验与逐批验证后执行：批次①删除 334/335 个 agent-browser-chrome-* 临时浏览器 profile（1 个被占用跳过），回收 12.02 GB；批次②对 dsh-workspace-changes-* 共 306 个保留最新 2 个、删除 304 个，回收 4.58 GB；批次③执行 npm cache clean --force，回收约 3.5 GB。每批删除前校验路径必须在 %TEMP% 下并先 dry-run；.dsh、WXWork 与系统目录全程未动，临时脚本已清理。可用空间从 7.4 GB 增至 28.4 GB，共回收约 21 GB。未处理 Documents\WXWork 6.13 GB 与 .dsh\sessions/attachments 会话数据；助手提出可将浏览器 profile 清理做成定时任务，等待用户需要。
 # 2026-11-27 (Friday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 这个顺序直接执行清理
@@ -23,6 +23,7 @@
 未处理（上次标黄、需你单独决定）：`Documents\WXWork` 6.13 GB（企业微信文件）、`.dsh\sessions/attachments` 等会话数据。这些有实际内容，没碰。
 
 后续若又涨到个位数，最大头仍是浏览器自动化 profile——可以做成定时清理，需要的话告诉我。
+
 
 <!-- MEMORY_FIELDS
 {

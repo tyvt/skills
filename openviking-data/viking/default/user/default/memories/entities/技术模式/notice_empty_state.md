@@ -1,3 +1,5 @@
+# Notice Empty State（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T01:43:55+08:00
@@ -24,6 +26,16 @@ verdict_note: 苏住房C ZsEmpty/NoticeList 实存；pages_owner community/proje
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=苏住房C
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "notice_empty_state",
+  "source_extraction_id": "95a8dedf2fca43eda9c18ed3e0ab47fc",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

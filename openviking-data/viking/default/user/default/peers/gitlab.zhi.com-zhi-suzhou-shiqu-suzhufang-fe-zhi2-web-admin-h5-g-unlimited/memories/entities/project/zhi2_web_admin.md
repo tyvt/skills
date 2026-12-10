@@ -1,4 +1,4 @@
-# zhi2-web-admin
+# zhi2-web-admin（实体记录）
 zhi2-web-admin is a frontend project for Suzhufang web administration.
 ## Verification Environment
 - The repository root used in this session was D:\repository\苏住房G.
@@ -17,15 +17,18 @@ zhi2-web-admin is a frontend project for Suzhufang web administration.
 - An app-init-loading overlay covered the captcha element and blocked clicking it.
 - Token injection was followed by Admin-Token: null and no captured API requests.
 - The router guard calls initUserAndRoutes() when roles are empty and logs out on failure.
-
+## Response Decryption
+- The response decryption utility is src/utils/responseDecrypt.js.
+- crypto-js.min.js is bundled at public/assets/js/crypto-js.min.js (60,819 bytes) and loaded as an index.html global.
+- The C-end 苏住房防汛C端 utility src/utils/responseDecrypt.ts was ported from this G-end file.
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited",
   "category": "project",
   "name": "zhi2_web_admin",
-  "source_extraction_id": "fca4bc671dd44f3eb55bdd25ea233a98",
-  "version": 1,
+  "source_extraction_id": "23d4304c3a984b68b991bdc4753a44a8",
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

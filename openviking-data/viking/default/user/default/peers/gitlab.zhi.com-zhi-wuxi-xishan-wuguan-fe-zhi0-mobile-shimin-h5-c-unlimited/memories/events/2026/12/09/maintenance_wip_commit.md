@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the developer committed the maintenance WIP locally as 812961da with message 'fix(owner): C端按维修项目查询可选维修申请(预算/决算公告深链)', affecting 3 files and excluding `_review.json`; the branch was ahead=1/behind=5.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]
@@ -20,6 +20,7 @@ warning: in the working copy of 'zhi2-maintenance-api/src/main/java/com/zhishu/m
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: maintenance WIP 已落地本地 commit `812961da`（3 文件，不含过程产物），ahead=1/behind=5。现在 property 提交（排除 `_review.json`）。
+
 
 <!-- MEMORY_FIELDS
 {

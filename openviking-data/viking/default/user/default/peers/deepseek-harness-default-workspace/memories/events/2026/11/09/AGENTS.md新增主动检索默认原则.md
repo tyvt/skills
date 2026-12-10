@@ -1,5 +1,6 @@
-# Summary
-用户于 2026-11-09 要求 agent 在排查/修复/设计方案前先查记忆，agent 据此在 ~/.dsh/AGENTS.md（符号链接至 D:epository\skills\dsh\AGENTS.md）的 OpenViking 主动检索段新增默认原则：先主动 search（mode=context, purpose=coding）看是否处理过类似问题，命中则 read 展开并优先沿用，查不到才自行排查并将新结论写回记忆；并明确“查到有用信息”的判定标准（同项目/同文件/同报错且 detail 为 overview/full 才算查到，仅 abstract 或无关视为未找到）。
+# 摘要
+用户于 2026-11-09 要求 agent 在排查/修复/设计方案前先查记忆，agent 据此在 ~/.dsh/AGENTS.md（符号链接至 D:
+epository\skills\dsh\AGENTS.md）的 OpenViking 主动检索段新增默认原则：先主动 search（mode=context, purpose=coding）看是否处理过类似问题，命中则 read 展开并优先沿用，查不到才自行排查并将新结论写回记忆；并明确“查到有用信息”的判定标准（同项目/同文件/同报错且 detail 为 overview/full 才算查到，仅 abstract 或无关视为未找到）。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 我希望他能主动去做这件事，先查记忆有没有处理过类似的问题，如果没有查到有用的信息再自己排查和思考方案。
 **assistant [peer=deepseek-harness-default-workspace]**: 明白了——你要的是把"**先查记忆、查不到再自行排查**"变成 agent 的**默认行为**，而不是要你每次提醒。这最好固化成一条 agent 规则（写进每次会话都会加载的 `~/.dsh/AGENTS.md`），同时我也把它作为偏好落进 OpenViking 记忆本身，双保险。
@@ -21,6 +22,7 @@
 这与你上一轮担心的完全对应：之前记忆只在"被动注入 + 语义命中"时才出现，且不展开细节就容易"不知道查过没查过"；现在改成**默认先主动搜一遍并展开细节**，把"该不该查"从可选变成必选。
 
 这次改动落在 `D:\repository\skills\dsh\AGENTS.md`（即 `~/.dsh/AGENTS.md`，属于 `tyvt/skills` 这个 Git 仓库，是 agent 规则文件，按约定走"就地改 + 提交"而非 worktree）。按全局规则，收尾前需要你定一下是否入库：
+
 
 <!-- MEMORY_FIELDS
 {

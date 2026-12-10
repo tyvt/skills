@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a new test was inserted into `tests/test_backtest_html.py` after `test_refresh_interval_and_label` covering the all-unselected assertion; pytest rose from 13 to 14 passed with one DeprecationWarning at `backtest_html.py:418` for the invalid escape sequence `'\.'` in the `<!DOCTYPE html>` f-string.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 在 `test_refresh_interval_and_label` 后插入新测试，覆盖审核建议的全部断言。
@@ -16,6 +16,7 @@ backtest_html.py:418
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 14 passed（基线 13 + 新增 1）。现在需要重新生成 HTML 做浏览器验证。先确认 `backtest.py -m trade` 参数与产物路径（审核建议 3）。
+
 
 <!-- MEMORY_FIELDS
 {

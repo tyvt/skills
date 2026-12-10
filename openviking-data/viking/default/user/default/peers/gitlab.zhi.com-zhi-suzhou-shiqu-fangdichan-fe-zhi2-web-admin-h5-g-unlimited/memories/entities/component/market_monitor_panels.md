@@ -1,4 +1,4 @@
-# Market Monitor Panels
+# Market Monitor Panels（记录）
 Vue 2 dashboard components under zhi2-web-admin/src/views/property/marketMonitor/components/, ported from a minified React bundle.
 
 ## Components (Core)

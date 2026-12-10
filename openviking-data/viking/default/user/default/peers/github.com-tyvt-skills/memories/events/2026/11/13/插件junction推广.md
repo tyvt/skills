@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 用户指令「现在就执行推广」，助手用 link-plugins.ps1 将 8 个插件（dsh-orchestrator、dsh-agent-guard、dsh-cost-meter、dsh-mcp-gateway、dsh-orchestrator-gate、dsh-token-guard、dsh-token-models、dsh-channel-wechat-companion 映射 dcwhc）建立 junction 至 dsh/<name>，全部 package.json 与 main 入口可解析（dsh-context 为 npm 包未纳入）；脚本默认全量且幂等；cordis.patch.yml 无硬编码旧路径；改动未提交。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 现在就执行推广
@@ -59,6 +59,7 @@ pwsh -NoProfile -File "C:\Users\Administrator\.dsh\restart-web.ps1"
 按你之前选的“仅提交”，要我现在提交吗？还是等你重启验证完再一起提交？
 
 我建议等你验证完再提交——万一显示格式要调整，现在提交会多一次返工。
+
 
 <!-- MEMORY_FIELDS
 {

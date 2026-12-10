@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a switch-off baseline backtest ran as background job bash-661c7c7cbd584f09 and completed with exit code 0, saving results to `output/backtest/trade_inception_present.md` and refreshing `trade_inception_present.html`; market data was current through 2026-12-04.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Let me run the backtest with the switch off (baseline behavior) in background and check repo size for a clean HEAD-baseline comparison.
@@ -40,6 +40,7 @@ started background job bash-661c7c7cbd584f09 ("跑开关关闭的回测基线")
 
 已自动刷新当日建议面板：D:\repository\fund\output\backtest\trade_inception_present.html
 [status: completed, exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

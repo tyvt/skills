@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 2026-11-24，用户向助手提交禅道缺陷 6891 的链接，反映经纪机构从业人员变更场景下，区县账号查看变更详情的 UI 与机构账号查看的申请详情不一致，要求按禅道缺陷分析流程排查。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6891
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: I'll start by loading the ZenTao analyzer skill, since this is a ZenTao bug link that needs analysis.
+
 
 <!-- MEMORY_FIELDS
 {

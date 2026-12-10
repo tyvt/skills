@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-07 01:43（北京时间09:42）定时复查（schedule-1dc49c3b）发现：无导入 job 在跑，pwsh-62bbf38e08b14bcf（全量续跑）与 pwsh-03f3c34be4a345e2（单独补V3）均 completed；OpenViking healthy，preflight(64) ok，commit_queue 40/max 64（OV_MAX_COMMIT_QUEUE=64）；state finishedAt 2026-11-06T23:43:14Z，Cursor 99/imported 68/memories 2086。4个项目仍有缺口（done-ov-cursor 与 distill 对照）：苏州市房地产监测V3 distill 669/done 602/差67、i淮安公版 distill 13/done 9/差4、iHome2.0小程序 distill 1/done 0/差1、d-repository distill 2/done 0/差2。大项目断点已对齐，导入不会自动续跑，需手动补跑（尤其V3剩67条）。用户询问“现在在做什么，没有导入成功的还在继续吗”，助理确认无自动续跑并给出补跑方案。
 # 2026-11-07 (Saturday) ChatLog:
 **assistant [peer=deepseek-harness-default-workspace]**: ## 定时复查（09:42 · schedule-1dc49c3b…）
@@ -60,6 +60,7 @@ OpenViking 服务 **healthy**；上次看 preflight 时 **commit_queue 约 40**�
 - **没成功的会不会继续**：**不会自动**；要收口就得 **再补跑** 这 4 个项目（尤其 V3 剩 67 条），可用修好后的 `import-to-ov` + `OV_MAX_COMMIT_QUEUE=64`，或对顽固项用 `--skip-preflight` 小批重试。
 
 如果你要，我可以直接按这 4 个项 **起一个后台补跑 job**（从缺口最大的 V3 或最小的 iHome2.0 开始）。
+
 
 <!-- MEMORY_FIELDS
 {

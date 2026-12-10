@@ -1,3 +1,5 @@
+# detail date concat（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T10:30:20+08:00
@@ -21,6 +23,16 @@ In the detail page view mode, the handover date range field only bound startDate
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：a6391fef-ca00-4f65-9b24-3652ab37afa9
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "detail_date_concat",
+  "source_extraction_id": "5106496ed8504ce0a2fa830793207d6b",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the full 12-case dual-index ablation for 399006 and 000688 ran in about 3 minutes and wrote output\ablation\cyb_dual_index_ablation.md, covering 2015-01-01 to present with a 20-trading-day trigger-gap window; cases comprised baseline plus A buy-gate, B price-position, and C sell-side ablations.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 基线在 15 秒内跑完，并得到两个指数的有效数值。现在运行完整的 12 组测试。
@@ -25,6 +25,7 @@ user	0m0.703s
 sys	0m0.219s
 [status: completed, exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 12 组测试全部在约 3 分钟内跑完。现在读取结果。
+
 
 <!-- MEMORY_FIELDS
 {

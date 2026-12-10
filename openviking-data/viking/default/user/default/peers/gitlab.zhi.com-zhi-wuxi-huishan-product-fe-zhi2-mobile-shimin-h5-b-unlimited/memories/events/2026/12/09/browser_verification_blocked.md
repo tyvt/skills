@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 As of 2026-12-09, agent-browser real-device verification for bug7390 had not passed: local 8180 backend gateway was down (502/000) so test 8182 was used, and HTTP login failed because signature fields were missing while the form plus captcha approach was still pending. Commit, push, and ZenTao write-back were deferred until the frontend verification gate passed.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...计划指定的 `-m test` 因环境问题未跑成，见第8节。
@@ -7,6 +7,7 @@ As of 2026-12-09, agent-browser real-device verification for bug7390 had not pas
 54 |
 55 | ## 已知坑与禁止重做
 56 | - local 8180 后端网关 8080 宕（502/000），勿再用 local 做实机登录；...
+
 
 <!-- MEMORY_FIELDS
 {

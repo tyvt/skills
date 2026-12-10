@@ -1,15 +1,17 @@
-# Huishan Property Management V1 Frontend
-The Wuxi Huishan property management admin H5 frontend project is served locally through nginx and contains owner-decision voting routes.
 
-## Identity
-- GitLab project: `gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited`.
-- On 2026-11-26T17:49:44+08:00, the audit verdict was VALID because `hasOnlineDecisionPush`, `isMaintainDecision`, `OwnerDecision`, and `owner` were found in Huishan V1 code.
-- The decision detail route is `/jcgl/yzjc/ownerDecision/owner` (name `OwnerDecision/owner`, second segment `owner`); the add form is `/jcgl/yzjc/ownerDecision/owner/add?formMode=add`.
+# 惠山物管 V1 前端
+无锡惠山物业管理后台 H5 前端项目，通过 nginx 本地提供访问，包含业主决策投票路由。
 
-## Local Deployment
-- Local nginx site `惠山物管V1.conf` served `D:\repository\惠山物管V1\dist` at `http://localhost:8100/` with `prod-api` proxied; login used an admin account plus a graphic arithmetic captcha (2026-11-24 example: `8-5=?`, answer 3).
-- Login backend routes are `/prod-api/code` (base64 image captcha) and `/prod-api/auth/login`; AES uses default configuration.
-- The deployment panel initially had no Huishan Property Management V1 entry, but HTTP login succeeded during task 3127 verification and the token was injected into the agent-browser session.
+## 身份
+- GitLab 项目：gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited。
+- 2026-11-26T17:49:44+08:00，审计判定为 VALID，因为在惠山 V1 代码中找到了 hasOnlineDecisionPush、isMaintainDecision、OwnerDecision 和 owner。
+- 决策详情路由为 /jcgl/yzjc/ownerDecision/owner（名称 OwnerDecision/owner，第二段 owner）；新增表单为 /jcgl/yzjc/ownerDecision/owner/add?formMode=add。
+
+## 本地部署
+- 本地 nginx 站点 惠山物管V1.conf 在 http://localhost:8100/ 提供 D:\repository\惠山物管V1\dist，并代理 prod-api；登录使用管理员账号加图形算术验证码（2026-11-24 示例：8-5=?，答案为 3）。
+- 登录后端路由为 /prod-api/code（base64 图片验证码）和 /prod-api/auth/login；AES 使用默认配置。
+- 部署面板最初没有惠山物管 V1 条目，但任务 3127 验证期间 HTTP 登录成功，token 被注入到 agent-browser 会话中。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-09, após o usuário pedir a remoção do indicador para todos os índices, o assistente confirmou que `simulateTradeStats`/`buildStatsText` são compartilhados por todos os índices, mas descobriu que `output/backtest/trade_inception_present.html` foi regenerado às 2026-12-09 11:07:06 (13353424 bytes), restaurando o código `fwdGap6m/fwdValidCount` removido em L906/L1011/L1073; suspeitou-se de um gerador ou tarefa agendada não identificada e a investigação continuava.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: 所有指数都要移除这个
@@ -25,6 +25,7 @@ drwxrwxrwx 1 Administrators None  4096 Dec  8 11:53 __pycache__
 2026-12-09 11:12:36
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

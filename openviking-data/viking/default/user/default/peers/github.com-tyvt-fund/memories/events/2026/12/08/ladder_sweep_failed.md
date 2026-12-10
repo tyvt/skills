@@ -1,6 +1,7 @@
+
 # Summary
-The add-on ladder parameter sensitivity sweep failed on 2026-12-08 with KeyError '000688' because a global patch to config.get_addon_ladder also affected the non-dividend index 000688 (STAR 50).
-# 2026-12-08 (Tuesday) ChatLog:
+加仓阶梯参数敏感性扫描于 2026-12-08 失败，报 KeyError '000688'，因为对 config.get_addon_ladder 的全局补丁也影响了非分红指数 000688（科创50）。
+# 2026-12-08（周二）聊天记录：
 **user [peer=github.com-tyvt-fund]**: EXIT=1
 run ladder scenario=none
 run ladder scenario=baseline
@@ -22,6 +23,7 @@ RuntimeError: worker baseline ʧ��: _code))
     return BASE[code]
 KeyError: '000688'
 [status: completed, exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

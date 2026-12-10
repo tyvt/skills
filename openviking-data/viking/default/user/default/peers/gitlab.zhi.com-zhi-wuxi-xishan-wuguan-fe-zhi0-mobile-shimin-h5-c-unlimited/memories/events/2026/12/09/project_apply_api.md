@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a maintenance-module API `listProjectApplyByProjectId(@RequestParam("projectId") Long projectId)` returning `JsonResult<List<OwnerProjectApplyVo>>` was added for the C-end owner deep-link entry that selects a repair application from budget/final-account announcements. It runs on owner login state without @RequiresPermissions; an empty projectId, a nonexistent project, or lack of community permission returns an empty list without throwing exceptions. It reuses listProjectApply for classification/publicity/voting filtering, maps results to the front-end raw fields, and injects `RemoteHouseService`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]
@@ -11,6 +11,7 @@ On 2026-12-09, a maintenance-module API `listProjectApplyByProjectId(@RequestPar
 +     */
 +    @ApiOperation("按维修项目查询可选维修申请(公告深链)")
 +    public JsonResult<List<OwnerProjectApplyVo>> listProjectApplyByProjectId(@RequestParam("projectId") Long projectId) {...
+
 
 <!-- MEMORY_FIELDS
 {

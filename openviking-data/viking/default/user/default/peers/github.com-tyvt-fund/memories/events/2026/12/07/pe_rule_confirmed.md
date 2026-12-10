@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, after the NAV-level validation showed that threshold 90 raised XIRR but did not narrow drawdown, the user selected the option to still implement the PE sell rule with threshold 90 as the default. The assistant stated that a written plan, review, and human confirmation were required before touching code.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: NAV 级验证完成（现金流调整后单位净值，临时脚本已删）。
@@ -21,6 +21,7 @@ On 2026-12-07, after the NAV-level validation showed that threshold 90 raised XI
 **净判断**：阈值 90 仍是收益最优（两指数 XIRR 都高于基线），但它**只提收益、不降回撤**。如果你加这条规则的初衷是「收窄回撤到 −15%」，那应当放弃这个预期；若初衷只是「高位保住利润、多赚一点」，90 成立。
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"final","selected":["仍落地，阈值 90（默认）"]}]}
 **assistant [peer=github.com-tyvt-fund]**: User confirmed implementation at threshold 90. Per the mandatory plan-approval gate, I need to write a plan, get it reviewed, then get human confirmation before touching code. Let me gather the exact facts needed for an accurate plan.
+
 
 <!-- MEMORY_FIELDS
 {

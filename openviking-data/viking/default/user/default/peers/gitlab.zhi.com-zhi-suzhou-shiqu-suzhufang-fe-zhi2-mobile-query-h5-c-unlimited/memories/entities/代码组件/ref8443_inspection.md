@@ -1,4 +1,4 @@
-# Ref8443Inspection
+# Ref8443Inspection（实体记录）
 苏住房防汛C端移动查询H5项目中的汛情巡查上传组件（Vue 文件：src/components/flood/Ref8443Inspection.vue）。
 
 ## Description
@@ -15,6 +15,17 @@
 - 上传区标题使用 upload-head 布局（flex 两端对齐），标题靠左、0/6 数量靠最右
 - 所有现场照片/图片凭证下方均有格式说明「请上传大小不超过 5MB 格式为 png/jpg/jpeg 的现场照片」
 - 备注文本域上方有「备注」标签
+
+<!-- MEMORY_FIELDS
+{
+  "category": "代码组件",
+  "name": "ref8443_inspection",
+  "source_extraction_id": "69342418f4704ae99f1e0649450e6eb5",
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,5 +1,6 @@
-- For UI, page, style, and interaction tasks, requires agent-browser real-device verification plus screen-recording and screenshot evidence.
-- Requires user confirmation that frontend validation passed before committing or pushing to git or writing back to ZenTao with a link.
+
+- 对于 UI、页面、样式和交互任务，要求使用 agent-browser 实机验证，并提供录屏和截图证据。
+- 要求在提交或推送到 git 或回写带链接的禅道之前，先由用户确认前端验证已通过。
 
 
 <!-- MEMORY_FIELDS

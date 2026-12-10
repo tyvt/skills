@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-02 应需求使用 DBX 向 COMMON_FRAMEWORK.SYS_MENU 插入预售资金监管新页面菜单与按钮权限共 23 条。监管账户(...620 列表/...666 详情)配 finance:regulatoryAccountNew:list/detail；监管协议(...664 列表/...667 详情)配 finance:superviseAgreementNew:list/detail。每组按钮含 query/add/edit/remove/detail/submit/approval/cancelSubmit/cancelApproval，协议组另加 print。监管机构与主账户菜单按钮权限 10/30 已建未重复插入。
 # 2026-11-02 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 使用DBX插入菜单和按钮权限字符，然后本地启动后端联调测试
@@ -70,6 +70,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 写入结果可见。用精确条件复核我插入的 20 条记录：
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 参数结构写错了（漏了 `server`/`tool` 外层）。重发：
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 授权先不处理，直接用超管账号测试
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Trade panel index inclusion
+# Trade panel index inclusion（记录）
 trade_inception_present.html sources its index dropdown, charts, and advice cards from generated data, so adding an index needs configuration plus a backtest rerun rather than generation-logic edits.
 
 ## Inclusion mechanism

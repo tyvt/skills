@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 7 on 2026-11-28 from 04:34-05:10 sampled 45; total 6712, eligible 2430, remaining about 2385, valid 36, invalid 9; apply wrote and verified 44 and skipped 1 (web 重启方式.md, space-normalized URI readback failure, judged valid and unchanged). Invalid: #4 wx:key global scan (no scan-missing-keys.js; ZsPicker v-for without :key, 8 claimed fixes unproven), #10 签字上传通道 (苏住房C lacks szffluzm-wjsc/isFileUpload/zs-authorization), #19 workspaces lock conflict (root package.json lacks "private": true, no yarn.lock repo-wide), #20 HomeRobotFloater (component and home_robot_floater_pos cache key absent in 苏住房C), #25 物业区域接口变更 (detail.vue:1707 still pageSelective, not page), #31 首页未读红点 (no markMessageRead; home still uses !== '1' not === '0'), #33 移除 code==200 (property.js/httpInstance.js still have noReject: true), #34 方案页双向监听 (no ServiceSchemePanel.vue repo-wide), #41 实盘挂单偏离 (no dividend_lowvol_rotation directory, no entry_anniversary).
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 7 on 2026-11-28 from 04:34-05:10 sampled 45; total 6712, eligible 2430, re
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

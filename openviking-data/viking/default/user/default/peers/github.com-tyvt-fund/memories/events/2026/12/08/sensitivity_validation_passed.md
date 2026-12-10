@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, py_compile, --quick (37 cases), and full validation (78 cases, EXIT=0) passed; dead parameters (mid-range position, trend slope, trailing take-profit) showed zero change in the gradient, secondary falsification succeeded, effective knobs did not contradict existing ablation and sell conclusions, and baseline differences from the 2026-12-07 ablation report were attributed to later sell-logic changes rather than the script while buy counts were almost identical.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: <path>D:\plan\fund\HANDOFF-CHAIN-双创指数参数敏感度测试-hop1-20261208-1217.md</path>
@@ -19,6 +19,7 @@ Created file
 - 基线数值较 12-07 消融报告有差异，系卖出逻辑后续改动所致（买入次数几乎一致），非脚本问题。
 
 **待定项**：无。用户已选"仅提交"，未推送。
+
 
 <!-- MEMORY_FIELDS
 {

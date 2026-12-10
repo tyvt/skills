@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, agent-browser doctor reported version 0.43.0, no Chrome binary, Chrome for Testing CDN unreachable, and failed browser launch tests; running Chrome processes were traced to `D:\ungoogled-chromium\App\chrome.exe`.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: agent-browser commands return empty — likely a broken session. Let me check with doctor.
@@ -132,6 +132,7 @@ D:\ungoogled-chromium\App\chrome.exe
 D:\ungoogled-chromium\App\chrome.exe  
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

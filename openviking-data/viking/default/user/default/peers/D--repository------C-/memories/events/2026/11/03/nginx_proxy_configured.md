@@ -1,3 +1,4 @@
+
 # Summary
 On 2026-11-03, the lead configured D:/nginx/conf/conf.d/flood-c-h5.conf to add reverse-proxy locations /api-flood to 9610 and /api-auth to 9211, making the H5 same-origin and solving browser CORS (the backend returned no Access-Control-Allow-Origin). VITE_API_BASE_URL was set to /api-flood and VITE_AUTH_BASE_URL to /api-auth. After reloading nginx with the correct prefix, both proxies returned 200 through port 8095.
 # 2026-11-03 (Tuesday) ChatLog:
@@ -19,6 +20,9 @@ Now I have the backend proxy ready. Next: reload nginx and verify proxy works. T
 - `/api-auth` → **400 Bad Request** (reached 9211, rejected dummy body — that's expected, means proxy works)
 
 CORS solved via same-origin reverse proxy. Now let me spawn the two teammates with the frozen contract. The store is landed and typechecks. Let me spawn.
+
+
+
 
 <!-- MEMORY_FIELDS
 {

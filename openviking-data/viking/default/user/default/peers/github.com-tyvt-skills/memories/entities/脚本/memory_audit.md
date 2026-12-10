@@ -1,4 +1,4 @@
-# memory_audit.py
+# memory audit.py（实体记录）
 scripts/memory_audit.py is the OpenViking memory audit sampling script.
 
 ## Usage
@@ -21,6 +21,17 @@ scripts/memory_audit.py is the OpenViking memory audit sampling script.
 - 2026-11-25: 10 sampled, VALID 7/INVALID 3, apply 10/10 verify=ok skipped:0, no pending items. Invalid: `inspection_dialog_flex` (claimed a `div.step-form-body` flex change, zero hits; add.vue:129/detail.vue:97 still nest `scroll-view.step-form-scroll`), `date_filter_adapt` (vague, no function name/line/mechanism, hover-fix unproven), `wechat_call_fallback` (claimed sfb.js and jmportal/lightAppJssdk/wx.miniProgram/tel: fallback, absent from non-dist source; callPhone only uses uni.makePhoneCall). Valid seven: `survey_change_payload`, `zentao_bug_6467`, `login_first_menu_redirect`, `change_schema_tableid`, `register_url_fallback`, `std_report_company_gap`, `organ_type_all`.
 - Across these rounds: no memory body semantic changes, no deletions, no git commits, no project-directory writes; intermediate files stayed only in ~/.dsh/cache/memory-audit/.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "脚本",
+  "name": "memory_audit",
+  "source_extraction_id": "206f012ae7b245a586129647542d7983",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 6,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-task3014-visitlog-hop6-20261202-1441
+# HANDOFF-CHAIN-task3014-visitlog-hop6-20261202-1441（实体记录）
 记录 `task3014-visitlog` 链 hop5 触顶后交接 hop6 的接续状态，写于 2026-12-02。
 
 ## 位置与链路

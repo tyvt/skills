@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, `min-height: 100vh` was applied and verified in ResultDetail.vue:93, ResultRecord.vue:110, and form.vue:120 after the style edits.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: Now applying the three style edits.
@@ -13,6 +13,7 @@ D:\repository\无锡锡山业主决策H5\src\pages_ownerV2\elect\ResultRecord.vu
 D:\repository\无锡锡山业主决策H5\src\pages_ownerV2\elect\form.vue:120 |   min-height: 100vh;
 [Notice: 3 items displayed; complete=true; TruncatedBy: none; nextOffset=3; omitted=0; total=3; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 三处 `min-height:100vh` 已落地，构建 exit 0，dist 头像已更新。现在实机出图。
+
 
 <!-- MEMORY_FIELDS
 {

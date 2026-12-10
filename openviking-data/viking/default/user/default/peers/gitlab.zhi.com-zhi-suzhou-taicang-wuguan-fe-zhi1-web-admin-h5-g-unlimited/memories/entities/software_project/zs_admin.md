@@ -1,4 +1,4 @@
-# zs-admin
+# zs-admin（实体记录）
 zs-admin is a Vite-based Vue 2 admin frontend for a real estate lifecycle application, described in package.json as 房地产全生命周期.
 
 ## Identity

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, an investigation found that the dual-innovation drawdown add-on code is complete and correct on disk (53 matched code locations; Python confirmed the add-on ladder ((0.3,3.0),(0.2,2.0)) for indices 399006 and 000688 and the amount-note text). However, the generated HTML artifact trade_inception_present.html is stale: it contains no drawdown-addon label text, no addon_ladder in the embedded config, and no amount-note line, while the .md report has 2 note-hit lines. The verification gate therefore cannot pass until the panel is regenerated via push.py / backtest_html.refresh_daily_advice. Handoff document line 22, which claims the HTML already contains the new amount-note line, is inaccurate.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -156,6 +156,7 @@ I will not fabricate a passing verification. Let me find the regeneration pipeli
 62 |     sys.exit(main())
 [Notice: 62 items displayed; complete=true; TruncatedBy: none; nextOffset=63; omitted=0; matched=62; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: Important correction: the cost-meter warnings are at **150k**, far below the 1M handoff threshold — so I have not "再次触顶" and should not hand off yet. The real finding stands: **code is correct, but the HTML advice cards + embedded config are stale** (no "回撤加码", no dual-innovation addon_ladder), even though the `.md` regenerated with the note. I won't fake a passing gate. Let me find which step regenerates the advice-card data.
+
 
 <!-- MEMORY_FIELDS
 {

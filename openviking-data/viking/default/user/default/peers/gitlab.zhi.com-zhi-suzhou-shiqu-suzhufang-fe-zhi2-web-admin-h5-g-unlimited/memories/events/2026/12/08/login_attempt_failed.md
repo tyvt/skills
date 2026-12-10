@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the zhi2-web-admin verification login at http://localhost:8299/#/login used captcha 21; after the covered login button was clicked through native DOM, the token remained null and a backend interface connection error dialog appeared.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 21
@@ -17,6 +17,7 @@ http://localhost:8299/#/login
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 登录报"后端接口连接异常"，且验证码变为"点击刷新"（已刷新）。需判断是验证码识别错还是接口代理问题。先重新获取当前验证码图识别，同时看是否有网络错误细节。
+
 
 <!-- MEMORY_FIELDS
 {

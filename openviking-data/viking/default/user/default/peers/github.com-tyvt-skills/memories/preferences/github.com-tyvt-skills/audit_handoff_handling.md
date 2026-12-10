@@ -1,9 +1,11 @@
-- When a mandatory handoff triggers while an audit apply job is still running, load the handoff skill and capture the current job state and time in one call before writing the handoff document.
-- Inspect what the background job does before handoff so the next hop has accurate state; do not assume a long-running apply has failed, because collecting its output often shows it completed shortly after.
-- Update the handoff document with the job's real result once the background apply finishes, then schedule the next hop with a freshly computed future DTSTART.
-- Mark the brief as delivered in the handoff document so the next hop terminates cleanly when no pending items remain.
-- When a background apply job does not survive into the next session, reconcile audit.jsonl against result.json to recover the true completed count and re-apply only the remaining URIs, because the apply script is idempotent.
-- Handoff documents can be stale when written mid-run; verify their figures against live logs such as audit.jsonl skip events and follow the live evidence per the handoff's own instruction, reporting the divergence.
+
+- 当强制交接在审计 apply 任务仍在运行时触发，先加载 handoff skill，并在写交接文档前用一次调用捕获当前任务状态与时间.
+- 交接前先检查后台任务在做什么，让下一跳掌握准确状态；不要假定长时间运行的 apply 已失败，因为收集其输出往往显示它随后不久就完成了.
+- 后台 apply 结束后，用任务的真实结果更新交接文档，再用现算的未来 DTSTART 排定下一跳.
+- 在交接文档中把简报标记为已投递，这样没有待办项时下一跳可干净终止.
+- 当后台 apply 任务没能延续到下一会话时，用 audit.jsonl 对账 result.json 以恢复真实完成数，只重放剩余 URI，因为 apply 脚本是幂等的.
+- 交接文档在运行中写入时可能过时；用 audit.jsonl skip 事件等实时日志核对其数字，并按交接文档自身指示以实时证据为准，同时报告差异.
+
 
 <!-- MEMORY_FIELDS
 {

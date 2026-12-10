@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-11-09，用户要求将持仓面板 targetYldMode 从 fixed 改回 dynamic，认为固定 4.8% 作唯一买点标准太粗暴；若坚持 fixed 则接受兴蓉环境、唐山港永远买不了。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=github.com-tyvt-financial-data-lake]**: 把 targetYldMode 改回 dynamic：固定 4.8% 作为一个“安全底线”是可以的，但作为唯一标准太粗暴。如果你坚持用 fixed，那就接受“兴蓉、唐山港永远买不了”的现实，直接无视它们。
+
 
 <!-- MEMORY_FIELDS
 {

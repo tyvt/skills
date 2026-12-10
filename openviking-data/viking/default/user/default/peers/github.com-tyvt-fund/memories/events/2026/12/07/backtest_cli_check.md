@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the break-even and trade backtest CLI help checks loaded successfully and listed trade, break-even, and inception modes.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...OK valuation_trend_sell
@@ -28,6 +28,7 @@ usage: backtest.py [-h] [--mode {trade,break-even,inception}]
 
 options:
   -h, --help            show this help message and exit...
+
 
 <!-- MEMORY_FIELDS
 {

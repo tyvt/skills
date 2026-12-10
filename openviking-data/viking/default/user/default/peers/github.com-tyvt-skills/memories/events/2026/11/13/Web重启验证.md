@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 用户重启 DSH Web 后，助手验证 Web 正常启动（PID 15408，17:12:38 启动，晚于 junction 建立时间），junction 存活且指向 D:\repository\skills\dsh\orchestrator；workdir_source=project_cwd 确认新代码生效；源码 17:14:05 改完 junction 侧即时同步、无需 pnpm install --force；日志无 junction 或模块加载报错。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我重启了，你验证
@@ -25,6 +25,7 @@
 | **workdir 修复生效** | ✅ `workdir_source = project_cwd` |
 | op:full 不传 workdir | ✅ 走完 plan→execute→summarize |
 | 源码改动即时可见 | ✅ 17:14:05 改完，junction 侧同步为 20251 字节 |...
+
 
 <!-- MEMORY_FIELDS
 {

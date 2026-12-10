@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.ownerCommitteeElection.mapper.OwnerCommitteeElectionMapper">
+
+    <resultMap type="com.zhishu.autonomy.ownerCommitteeElection.domain.OwnerCommitteeElection" id="TMfOwnerApplyResult">
+        <result property="committeeElectionId" column="committee_election_id"/>
+        <result property="committeeElectionCode" column="committee_election_code"/>
+        <result property="candidateConfirmId" column="candidate_confirm_id"/>
+        <result property="preparatoryApplyId" column="preparatory_apply_id"/>
+        <result property="preparatoryApplyCode" column="preparatory_apply_code"/>
+        <result property="complexId" column="complex_id"/>
+        <result property="complexCode" column="complex_code"/>
+        <result property="complexName" column="complex_name"/>
+        <result property="businessType" column="business_type"/>
+        <result property="relBusinessId" column="rel_business_id"/>
+        <result property="relBusinessName" column="rel_business_name"/>
+        <result property="decisionTitle" column="decision_title"/>
+        <result property="decisionMatter" column="decision_matter"/>
+        <result property="decisionType" column="decision_type"/>
+        <result property="optionNum" column="option_num"/>
+        <result property="minOptionNum" column="min_option_num"/>
+        <result property="mixOptionNum" column="mix_option_num"/>
+        <result property="computationRule" column="computation_rule"/>
+        <result property="decisionState" column="decision_state"/>
+        <result property="decisionStartTime" column="decision_start_time"/>
+        <result property="decisionEndTime" column="decision_end_time"/>
+        <result property="totalArea" column="total_area"/>
+        <result property="totalHouse" column="total_house"/>
+        <result property="totalWeight" column="total_weight"/>
+        <result property="participateWeight" column="participate_weight"/>
+        <result property="participateArea" column="participate_area"/>
+        <result property="participateWeightRatio" column="participate_weight_ratio"/>
+        <result property="participateAreaRatio" column="participate_area_ratio"/>
+        <result property="remark" column="remark"/>
+        <result property="theState" column="the_state"/>
+        <result property="createUser" column="create_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="recordUser" column="record_user"/>
+        <result property="recordTime" column="record_time"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="platformTenantId" column="platform_tenant_id"/>
+        <result property="bizState" column="biz_state"/>
+        <result property="approveState" column="approve_state"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="externalId" column="external_id"/>
+        <result property="revision" column="revision"/>
+        <result property="decisionResult" column="decision_result"/>
+        <result property="decisionWay" column="decision_way"/>
+        <result property="decisionId" column="decision_id"/>
+    </resultMap>
+
+    <sql id="selectTMfOwnerApplyVo">
+        select committee_election_id,
+               committee_election_code,
+               candidate_confirm_id,
+               preparatory_apply_id,
+               preparatory_apply_code,
+               complex_id,
+               complex_code,
+               complex_name,
+               region,
+               business_type,
+               rel_business_id,
+               rel_business_name,
+               decision_title,
+               decision_matter,
+               decision_type,
+               option_num,
+               min_option_num,
+               mix_option_num,
+               computation_rule,
+               decision_state,
+               decision_start_time,
+               decision_end_time,
+               total_area,
+               total_house,
+               total_weight,
+               participate_weight,
+               participate_area,
+               participate_weight_ratio,
+               participate_area_ratio,
+               remark,
+               the_state,
+               create_user,
+               create_time,
+               record_user,
+               record_time,
+               dept_id,
+               platform_tenant_id,
+               biz_state,
+               approve_state,
+               update_user,
+               update_time,
+               external_id,
+               revision,
+               decision_result,
+               decision_way,
+               decision_id
+        from t_owner_committee_election d
+    </sql>
+
+    <select id="selectCommitteeElectionList"
+            parameterType="com.zhishu.autonomy.ownerCommitteeElection.domain.OwnerCommitteeElection"
+            resultMap="TMfOwnerApplyResult">
+        <include refid="selectTMfOwnerApplyVo"/>
+        <where>
+            <if test="committeeElectionCode != null  and committeeElectionCode != ''">and committee_election_code like
+                concat(concat('%',
+                upper(#{committeeElectionCode})), '%')
+            </if>
+            <if test="candidateConfirmId != null ">and candidate_confirm_id = #{candidateConfirmId}</if>
+            <if test="preparatoryApplyId != null ">and preparatory_apply_id = #{preparatoryApplyId}</if>
+            <if test="preparatoryApplyCode != null ">and preparatory_apply_id = #{preparatoryApplyCode}</if>
+            <if test="complexId != null ">and complex_id = #{complexId}</if>
+            <if test="complexCode != null  and complexCode != ''">and complex_code = #{complexCode}</if>
+            <if test="complexName != null  and complexName != ''">and upper(complex_name) like concat(concat('%',
+                upper(#{complexName})), '%')
+            </if>
+            <if test="region != null  and region != ''">and region = #{region}</if>
+            <choose>
+                <when test="businessType != null  and businessType != ''">
+                    and business_type = #{businessType}
+                </when>
+                <otherwise>
+                    and (business_type is null or business_type = '')
+                </otherwise>
+            </choose>
+
+            <if test="relBusinessId != null ">and rel_business_id = #{relBusinessId}</if>
+            <if test="relBusinessName != null  and relBusinessName != ''">and upper(rel_business_name) like
+                concat(concat('%', upper(#{relBusinessName})), '%')
+            </if>
+            <if test="decisionTitle != null  and decisionTitle != ''">and decision_title = #{decisionTitle}</if>
+            <if test="decisionMatter != null  and decisionMatter != ''">and decision_matter = #{decisionMatter}</if>
+            <if test="decisionType != null  and decisionType != ''">and decision_type = #{decisionType}</if>
+            <if test="optionNum != null ">and option_num = #{optionNum}</if>
+            <if test="minOptionNum != null ">and min_option_num = #{minOptionNum}</if>
+            <if test="mixOptionNum != null ">and mix_option_num = #{mixOptionNum}</if>
+            <if test="computationRule != null  and computationRule != ''">and computation_rule = #{computationRule}</if>
+            <if test="decisionState != null  and decisionState != ''">and decision_state = #{decisionState}</if>
+            <if test="decisionStartTime != null ">and decision_start_time = #{decisionStartTime}</if>
+            <if test="decisionEndTime != null ">and decision_end_time = #{decisionEndTime}</if>
+            <if test="totalArea != null ">and total_area = #{totalArea}</if>
+            <if test="totalHouse != null ">and total_house = #{totalHouse}</if>
+            <if test="totalWeight != null ">and total_weight = #{totalWeight}</if>
+            <if test="participateWeight != null ">and participate_weight = #{participateWeight}</if>
+            <if test="participateArea != null ">and participate_area = #{participateArea}</if>
+            <if test="participateWeightRatio != null ">and participate_weight_ratio = #{participateWeightRatio}</if>
+            <if test="participateAreaRatio != null ">and participate_area_ratio = #{participateAreaRatio}</if>
+            <if test="theState != null  and theState != ''">and the_state = #{theState}</if>
+            <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+            <if test="recordUser != null  and recordUser != ''">and record_user = #{recordUser}</if>
+            <if test="recordTime != null ">and record_time = #{recordTime}</if>
+            <if test="deptId != null ">and dept_id = #{deptId}</if>
+            <if test="platformTenantId != null ">and platform_tenant_id = #{platformTenantId}</if>
+            <if test="bizState != null  and bizState != ''">and biz_state = #{bizState}</if>
+            <if test="approveState != null  and approveState != ''">and approve_state = #{approveState}</if>
+            <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+            <if test="externalId != null  and externalId != ''">and external_id = #{externalId}</if>
+            <if test="revision != null ">and revision = #{revision}</if>
+            <if test="keyWord != null ">and (committee_election_code like concat(concat('%', upper(#{keyWord})), '%') or
+                decision_title like concat(concat('%', upper(#{keyWord})), '%') or decision_matter like
+                concat(concat('%', upper(#{keyWord})), '%'))
+            </if>
+            <if test="decisionResult != null  and decisionResult != ''">and decision_result = #{decisionResult}</if>
+            <!-- 数据范围过滤  -->
+            ${dataScope}
+            order by BIZ_STATE ASC,create_time desc
+        </where>
+    </select>
+
+    <select id="selectCommitteeElectionById" parameterType="Long" resultMap="TMfOwnerApplyResult">
+        <include refid="selectTMfOwnerApplyVo"/>
+        where committee_election_id = #{committeeElectionId}
+    </select>
+
+    <insert id="insertCommitteeElection"
+            parameterType="com.zhishu.autonomy.ownerCommitteeElection.domain.OwnerCommitteeElection"
+            useGeneratedKeys="true" keyProperty="committeeElectionId" keyColumn="committee_election_id">
+        insert into t_owner_committee_election
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="committeeElectionId != null">committee_election_id,</if>
+            <if test="committeeElectionCode != null">committee_election_code,</if>
+            <if test="candidateConfirmId != null">candidate_confirm_id,</if>
+            <if test="preparatoryApplyId != null">preparatory_apply_id,</if>
+            <if test="preparatoryApplyCode != null">preparatory_apply_code,</if>
+            <if test="complexId != null">complex_id,</if>
+            <if test="complexCode != null">complex_code,</if>
+            <if test="complexName != null">complex_name,</if>
+            <if test="region != null">region,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="relBusinessId != null">rel_business_id,</if>
+            <if test="relBusinessName != null">rel_business_name,</if>
+            <if test="decisionTitle != null">decision_title,</if>
+            <if test="decisionMatter != null">decision_matter,</if>
+            <if test="decisionType != null">decision_type,</if>
+            <if test="optionNum != null">option_num,</if>
+            <if test="minOptionNum != null">min_option_num,</if>
+            <if test="mixOptionNum != null">mix_option_num,</if>
+            <if test="computationRule != null">computation_rule,</if>
+            <if test="decisionState != null">decision_state,</if>
+            <if test="decisionStartTime != null">decision_start_time,</if>
+            <if test="decisionEndTime != null">decision_end_time,</if>
+            <if test="totalArea != null">total_area,</if>
+            <if test="totalHouse != null">total_house,</if>
+            <if test="totalWeight != null">total_weight,</if>
+            <if test="participateWeight != null">participate_weight,</if>
+            <if test="participateArea != null">participate_area,</if>
+            <if test="participateWeightRatio != null">participate_weight_ratio,</if>
+            <if test="participateAreaRatio != null">participate_area_ratio,</if>
+            <if test="remark != null">remark,</if>
+            <if test="theState != null">the_state,</if>
+            <if test="createUser != null">create_user,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="recordUser != null">record_user,</if>
+            <if test="recordTime != null">record_time,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="platformTenantId != null">platform_tenant_id,</if>
+            <if test="bizState != null">biz_state,</if>
+            <if test="approveState != null">approve_state,</if>
+            <if test="updateUser != null">update_user,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="externalId != null">external_id,</if>
+            <if test="revision != null">revision,</if>
+            <if test="decisionResult != null">decision_result,</if>
+            <if test="decisionWay != null">decision_way,</if>
+            <if test="decisionId != null">decision_id</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="committeeElectionId != null">#{committeeElectionId},</if>
+            <if test="committeeElectionCode != null">#{committeeElectionCode},</if>
+            <if test="candidateConfirmId != null">#{candidateConfirmId},</if>
+            <if test="preparatoryApplyId != null">#{preparatoryApplyId},</if>
+            <if test="preparatoryApplyCode != null">#{preparatoryApplyCode},</if>
+            <if test="complexId != null">#{complexId},</if>
+            <if test="complexCode != null">#{complexCode},</if>
+            <if test="complexName != null">#{complexName},</if>
+            <if test="region != null">#{region},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="relBusinessId != null">#{relBusinessId},</if>
+            <if test="relBusinessName != null">#{relBusinessName},</if>
+            <if test="decisionTitle != null">#{decisionTitle},</if>
+            <if test="decisionMatter != null">#{decisionMatter},</if>
+            <if test="decisionType != null">#{decisionType},</if>
+            <if test="optionNum != null">#{optionNum},</if>
+            <if test="minOptionNum != null">#{minOptionNum},</if>
+            <if test="mixOptionNum != null">#{mixOptionNum},</if>
+            <if test="computationRule != null">#{computationRule},</if>
+            <if test="decisionState != null">#{decisionState},</if>
+            <if test="decisionStartTime != null">#{decisionStartTime},</if>
+            <if test="decisionEndTime != null">#{decisionEndTime},</if>
+            <if test="totalArea != null">#{totalArea},</if>
+            <if test="totalHouse != null">#{totalHouse},</if>
+            <if test="totalWeight != null">#{totalWeight},</if>
+            <if test="participateWeight != null">#{participateWeight},</if>
+            <if test="participateArea != null">#{participateArea},</if>
+            <if test="participateWeightRatio != null">#{participateWeightRatio},</if>
+            <if test="participateAreaRatio != null">#{participateAreaRatio},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="theState != null">#{theState},</if>
+            <if test="createUser != null">#{createUser},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="recordUser != null">#{recordUser},</if>
+            <if test="recordTime != null">#{recordTime},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="platformTenantId != null">#{platformTenantId},</if>
+            <if test="bizState != null">#{bizState},</if>
+            <if test="approveState != null">#{approveState},</if>
+            <if test="updateUser != null">#{updateUser},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="externalId != null">#{externalId},</if>
+            <if test="revision != null">#{revision},</if>
+            <if test="decisionResult != null">#{decisionResult},</if>
+            <if test="decisionWay != null">#{decisionWay},</if>
+            <if test="decisionId != null">#{decisionId}</if>
+        </trim>
+    </insert>
+
+    <update id="updateCommitteeElection"
+            parameterType="com.zhishu.autonomy.ownerCommitteeElection.domain.OwnerCommitteeElection">
+        update t_owner_committee_election
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="committeeElectionCode != null">committee_election_code = #{committeeElectionCode},</if>
+            <if test="candidateConfirmId != null">candidate_confirm_id = #{candidateConfirmId},</if>
+            <if test="preparatoryApplyId != null">preparatory_apply_id = #{preparatoryApplyId},</if>
+            <if test="preparatoryApplyCode != null">preparatory_apply_code = #{preparatoryApplyCode},</if>
+            <if test="complexId != null">complex_id = #{complexId},</if>
+            <if test="complexCode != null">complex_code = #{complexCode},</if>
+            <if test="complexName != null">complex_name = #{complexName},</if>
+            <if test="region != null">region = #{region},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="relBusinessId != null">rel_business_id = #{relBusinessId},</if>
+            <if test="relBusinessName != null">rel_business_name = #{relBusinessName},</if>
+            <if test="decisionTitle != null">decision_title = #{decisionTitle},</if>
+            <if test="decisionMatter != null">decision_matter = #{decisionMatter},</if>
+            <if test="decisionType != null">decision_type = #{decisionType},</if>
+            <if test="optionNum != null">option_num = #{optionNum},</if>
+            <if test="minOptionNum != null">min_option_num = #{minOptionNum},</if>
+            <if test="mixOptionNum != null">mix_option_num = #{mixOptionNum},</if>
+            <if test="computationRule != null">computation_rule = #{computationRule},</if>
+            <if test="decisionState != null">decision_state = #{decisionState},</if>
+            <if test="decisionStartTime != null">decision_start_time = #{decisionStartTime},</if>
+            <if test="decisionEndTime != null">decision_end_time = #{decisionEndTime},</if>
+            <if test="totalArea != null">total_area = #{totalArea},</if>
+            <if test="totalHouse != null">total_house = #{totalHouse},</if>
+            <if test="totalWeight != null">total_weight = #{totalWeight},</if>
+            <if test="participateWeight != null">participate_weight = #{participateWeight},</if>
+            <if test="participateArea != null">participate_area = #{participateArea},</if>
+            <if test="participateWeightRatio != null">participate_weight_ratio = #{participateWeightRatio},</if>
+            <if test="participateAreaRatio != null">participate_area_ratio = #{participateAreaRatio},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="theState != null">the_state = #{theState},</if>
+            <if test="createUser != null">create_user = #{createUser},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="recordUser != null">record_user = #{recordUser},</if>
+            <if test="recordTime != null">record_time = #{recordTime},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="platformTenantId != null">platform_tenant_id = #{platformTenantId},</if>
+            <if test="bizState != null">biz_state = #{bizState},</if>
+            <if test="approveState != null">approve_state = #{approveState},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="externalId != null">external_id = #{externalId},</if>
+            <if test="revision != null">revision = #{revision},</if>
+            <if test="decisionResult != null">decision_result = #{decisionResult},</if>
+            <if test="decisionWay != null">decision_way = #{decisionWay},</if>
+            <if test="decisionId != null">decision_id = #{decisionId},</if>
+        </trim>
+        where committee_election_id = #{committeeElectionId}
+    </update>
+
+    <update id="deleteCommitteeElectionById" parameterType="Long">
+        update t_owner_committee_election
+        set the_state = '1'
+        where committee_election_id = #{committeeElectionId}
+    </update>
+
+    <update id="deleteCommitteeElectionByIds" parameterType="String">
+        update t_owner_committee_election set the_state = '1' where committee_election_id in
+        <foreach item="committeeElectionId" collection="array" open="(" separator="," close=")">
+            #{committeeElectionId}
+        </foreach>
+    </update>
+
+    <select id="selectSerialNumber" resultType="java.lang.Long">
+        SELECT serialNumber
+        FROM (SELECT 999,
+                     COUNT(*) + 1 AS serialNumber
+              FROM t_owner_committee_election) t
+    </select>
+
+    <select id="selectRecordListInDate"
+            resultMap="TMfOwnerApplyResult">
+        <include refid="selectTMfOwnerApplyVo"/>
+        WHERE record_time >= #{startDate}
+        AND record_time &lt;= #{endDate}
+        <choose>
+            <when test="businessType != null  and businessType != ''">
+                and business_type = #{businessType}
+            </when>
+            <otherwise>
+                and (business_type is null or business_type = '')
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

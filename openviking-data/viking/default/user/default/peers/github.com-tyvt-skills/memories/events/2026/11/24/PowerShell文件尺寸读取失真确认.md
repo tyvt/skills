@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24 同帧对比 Python 与 PowerShell 读取同一批 conf 文件：Python 读到 2002/1789/3161/2525 字节真实内容，PowerShell 全部读到 0 字节，确认是 PowerShell 目录元数据视图失真，「10 个 0 字节空壳」为假象。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我的本地前端部署到数据库能做一个看板吗，现在很多项目的部署有问题，agent找不到正确的地址，或者反复改代理，有没有什么好办法
@@ -9,6 +9,7 @@
 **assistant [peer=github.com-tyvt-skills]**: **关键发现**：Python 与 PowerShell 同帧读同一批文件，Python 看到真实内容（2002/1789/3161/2525 字节），PowerShell 看到全 0——PowerShell 的目录元数据视图对这些文件失真。真实情况是：**这批 conf 都有内容且都是活站点**（占着 8090-8104 各端口），「10 个 0 字节空壳」是假象。这正好验证了审核员「先收录再收敛」的排序要求——ingest 已正确识别 9 个端口冲突待人工。
 
 看板端口 8098 被苏州市房地产监测V3 占用，API 将按计划自动落到 8099。写收敛脚本（冲突感知版）：
+
 
 <!-- MEMORY_FIELDS
 {

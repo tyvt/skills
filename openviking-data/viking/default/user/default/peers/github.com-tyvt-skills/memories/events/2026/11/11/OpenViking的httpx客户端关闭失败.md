@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10 11:46 与 11:49，OpenViking 的 2 次 session_commit 任务因 litellm.APIConnectionError（client has been closed）失败；embedder 的 stale client 判定仅认 RuntimeError，重试未触发。2026-11-10 11:49 后无新失败。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 分析一下openViking最近的失败日志，给出解决方案
@@ -40,6 +40,7 @@
    把 `openviking-server.exe` 和 Ollama 做成登录后常驻（计划任务「不管用户是否登录都运行」或 NSSM），崩溃立即拉起。03:00 快照开始前确认 1933、11434 都活着，快照不要杀 OpenViking 进程。
 
 当前不必停服清队列：没有 pending/running 卡死，也没有新的 lock I/O 500。先前那 7 条失败的 session 不会自动补嵌入，需要的话对那几个会话重新 commit 一次即可。
+
 
 <!-- MEMORY_FIELDS
 {

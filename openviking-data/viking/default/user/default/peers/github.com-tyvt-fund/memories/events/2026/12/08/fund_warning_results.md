@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, a fund panel displayed six intraday warning items: H30269 had yield spread percentile 7.3% (required >=20%) and PE percentile 98.5% (required <=90%), with intraday price pullback below target at 2.2% (required >=10%, intraday simulation); 000922 had yield spread percentile 1.2% (required >=20%) and PE percentile 98.7% (required <=90%), with pullback at 7.4% (required >=10%, intraday simulation); 930955 had yield spread percentile 15.1% (required >=20%) and PE percentile 96.3% (required <=90%), with pullback at 2.8% (required >=10%, intraday simulation). Output metadata: 6 items displayed, complete=true, TruncatedBy=none, nextOffset=7, omitted=0, matched=6, failed=0.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -11,6 +11,7 @@ On 2026-12-08, a fund panel displayed six intraday warning items: H30269 had yie
 5 | 930955 利差分位=15.1%（需≥20%） | PE 分位=96.3%（需≤90%）
 6 |    intraday: 盘中价格回撤未达标: 2.8%（需≥10%，盘中推演）
 [Notice: 6 items displayed; complete=true; TruncatedBy: none; nextOffset=7; omitted=0; matched=6; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the dependency audit found that backtest.py dynamically maps the --mode break-even option to backtest_break_even through MODE_MODULES and importlib.import_module, so backtest_break_even.py was treated as part of the panel chain and kept out of the cleanup candidates.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...bat
@@ -74,6 +74,7 @@ backtest.py:11:    "break-even": "backtest_break_even",
 [Notice: 3 rendered line(s) use reversible escapes; ops_edit_file matches oldText as raw bytes first, then as this displayed form decoded.]
 [Notice: 60 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=61; omitted=1; matched=61; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: Key finding: `backtest_break_even.py` is dynamically loaded by `backtest.py` (a `--mode` option), so it must be kept. I now have enough to build the plan. Let me read the plan template and check the plan directory.
+
 
 <!-- MEMORY_FIELDS
 {

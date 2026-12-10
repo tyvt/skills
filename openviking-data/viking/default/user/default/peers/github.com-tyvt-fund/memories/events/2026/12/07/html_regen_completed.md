@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, background job bash-8e1f7348e7d445ca regenerated the trade backtest HTML with inline advice data and completed with REGEN_EXIT=0.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 静态基线通过。现在跑 `backtest.py --mode trade` 重生成 HTML 并验证内联产物。这是长任务，后台启动 + 日志重定向。
@@ -7,6 +7,7 @@ started background job bash-8e1f7348e7d445ca ("Regenerate backtest HTML with inl
 ...
 **user [peer=github.com-tyvt-fund]**: REGEN_EXIT=0
 [status: completed, exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

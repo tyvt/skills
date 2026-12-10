@@ -18,6 +18,8 @@ The buy-amount display path formats live report amounts, enriches signals, and e
 - Its docstring describes a base 50 yuan × "buy more as it falls" multiplier; it imports `change_multiplier` from `buy_amount_change` and `BUY_AMOUNT_DEFAULT` from `config`, then computes `mult = change_multiplier(change_pct)` and `amount = round(BUY_AMOUNT_DEFAULT * mult)`.
 - `backtest_html.py:190` defines `render_daily_advice_block`, the block associated with the advice amount calculation.
 
+
+
 <!-- MEMORY_FIELDS
 {
   "peer_id": "github.com-tyvt-fund",

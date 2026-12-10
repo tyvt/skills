@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-11-13 助理请求重启 dsh web 以使插件端改动（A0 caller 头、A2 profile-inject）生效；用户回应「我重启了」，确认重启完成。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我重启了
+
 
 <!-- MEMORY_FIELDS
 {

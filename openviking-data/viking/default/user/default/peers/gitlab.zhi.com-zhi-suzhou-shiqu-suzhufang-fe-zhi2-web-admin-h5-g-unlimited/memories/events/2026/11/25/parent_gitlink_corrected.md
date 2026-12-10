@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25, after fast-forwarding the parent repository, develop/v2.6.2-suzhufang first recorded feature tip f3fbb7fb by mistake; forward correction commit b0557f9 repointed the gitlink to cleaned submodule tip 0536eb883 and was pushed without force-pushing.
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 处理完父子仓都提交推送一下
@@ -14,6 +14,7 @@ On 2026-11-25, after fast-forwarding the parent repository, develop/v2.6.2-suzhu
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Parent fast-forwarded. Now bump the submodule gitlink to the cleaned revert tip `0536eb883`, commit, push, and restore env/.env.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ⓘ 发现一个必须修正的错误：刚才 `git add zhi2-web-admin` 读取的是子模块工作区 HEAD（feature `f3fbb7fb`，含迁移），覆盖了我设定的 cacheinfo，导致父仓 gitlink 实际推成了 feature 提交——**这会把迁移重新引入 suzhufang**，与修复目标相反。立即修正：把子模块工作区切到 suzhufang 清理后的 tip，让 gitlink 正确指向 `0536eb883`，再补一个 forward 提交。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Corrected. Let me do a final verification of all remote tips and clean up process artifacts.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,7 +1,10 @@
+# RemoteUserService（实体记录）
+
+
 # RemoteUserService
 Java remote service interface exposing user and company APIs under /system/user.
 
-## Description
+## 描述
 - Located at common-api/src/main/java/com/zhishu/commonApi/system/api/user/RemoteUserService.java.
 - Declared as public interface RemoteUserService.
 
@@ -23,7 +26,6 @@ Java remote service interface exposing user and company APIs under /system/user.
 - POST /system/user/company/changeActiveByCompany changes active company state.
 - POST /system/user/company/replaceRoles and /system/user/company/appendRoles manage company roles.
 - POST /system/user/company/resyncPortal resynchronizes portal data.
-
 
 <!-- MEMORY_FIELDS
 {

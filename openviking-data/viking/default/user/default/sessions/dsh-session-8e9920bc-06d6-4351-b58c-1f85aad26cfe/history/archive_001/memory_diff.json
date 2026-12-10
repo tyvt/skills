@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-8e9920bc-06d6-4351-b58c-1f85aad26cfe/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T02:30:59.469187+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术工具/编排器网关配置.md",
+                "memory_type": "entities",
+                "after": "# 编排器网关配置\n当前对等方在 2026-12-10 提供的 DSH 编排器网关地址、工具用途、模型池与执行限制。\n\n## 网关与通用约束\n- 编排器网关地址是 http://127.0.0.1:3425/v1。\n- file_reader 只摘要/整理已提供文本，无磁盘读取权限；读本地文件要用 pwsh Get-Content；模型池：auto/hy4flash-free -> workbuddy/hy4flash-free。\n- code_editor 只生成或修改代码文本，无本地磁盘读写权限；读写磁盘文件要用 pwsh；模型池：cursor/composer-2.5 -> workbuddy/hy4flash-free -> auto/hy4flash-free。\n- pwsh 把自然语言转成一条 PowerShell 命令并执行；真实执行只在 orchestrate op:\"full\" 路径发生，op:\"tool\" 只做纯文本补全、不执行命令；模型池：workbuddy/hy4flash-free -> auto/hy4flash-free。\n- git 只做本地只读 Git 摘要，默认执行 git status --short 与 git diff --stat，超过 20 行截断；rebase 或 stash 冲突只返回冲突文件名和 Conflict detected；不要用它执行 pull、rebase、push。\n\n## 规划与审核模型\n- planner 用于复杂任务规划与推理；模型池：workbuddy/hy4flash-free -> auto/hy4flash-free -> workbuddy/hy4flash。\n- plan_reviewer 是高级方案审核员，严格审核 Markdown 计划且只输出 JSON，用于 plan_review op，不进规划工具列表；模型池：cursor/grok-4.7@256k -> workbuddy/hy4flash-free -> auto/hy4flash-free。\n- verifier 是高级验证员，核对执行结果是否被证据真正证明且只输出 JSON，用于 node_verify；模型池：cursor/grok-4.7@256k -> workbuddy/hy4flash-free -> auto/hy4flash-free。\n- summarizer 汇总各步骤结果为最终答复，用于 node_summarize；模型池：workbuddy/hy4flash-free -> auto/hy4flash-free。\n- image_analyst 用于图像内容理解（截图/图表/照片）；模型池：auto/hy4flash-free -> workbuddy/hy4flash-free。\n\n## 代码与安全模型\n- code_edit_with_signal 用于有可执行验证手段的任务（跑测试、修报错、按方案逐条改、需验证跑通），不适用于轻量片段生成、改写、格式化、解释代码；模型池：workbuddy/kimi-k3.1-pro -> cursor/composer-2.5 -> workbuddy/hy4flash-free。\n- security_guard 审查 pwsh / 写库参数且只输出 JSON；模型池：workbuddy/kimi-k3.1-pro -> workbuddy/hy4flash-free。\n- security_guard_fast 用于写操作一审且只输出 JSON；模型池：workbuddy/hy4flash-free。\n\n## 保护目录与命令限制\n- agent-guard 拒绝 glob：D:\\repository\\skills 是受保护容器 D:/repository/skills 本身或其上层；应直接改窄为 glob{ path: \"D:\\repository\\skills\", pattern: \"**/*.vue\" }。\n- 还没确定目录时先用 mcp__openviking__search 定位文件，不要扫工作区根目录。\n- Git 状态应使用 git 工具，不要用 pwsh 跑 git status、diff、pull、rebase。\n- pwsh 每步只做一件事，不要执行 git push --force、reset --hard、删库或递归强删。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术机制/送审竞态根因.md",
+                "memory_type": "entities",
+                "after": "# 送审竞态根因\nplan_review 的 review state changed during review 竞态错误，源于审核被中断后残留的 review state，而非计划内容或 grok 判定。\n\n## 症状与范围\n- 2026-12-10 plan_review 接口连续两次返回同一错误：review state changed during review。\n- bug6909 链路同一计划累计送审 9 次失败，四种换形态均无效：plan_path 通道、plan 正文直送、frontmatter 引号规范化（session_id 补引号）、复制为 v2 新文件名。\n- 换文件名也无效，说明 state 可能不按 plan_path 索引，而是卡在会话级/全局 review 槽位。\n\n## 成因链\n- orchestrate 包装层约 120s 硬超时，短于 grok 审核约 2.5k token 计划实际需要的约 150s（推理 14k-16k token），导致包装层先放弃。\n- 审核被中断后 review state 走到审核中却未正常写回或关闭，留下悬挂态；plan_review 的一致性校验读到 state 正在变更，稳定抛竞态错误。\n- 旧 state 未清理时重试会启动新 review，可能再次制造 state changed，形成正反馈并焊死故障。\n\n## 排查定论\n- 2026-11-13 排查确认 grok 审核 8/8 成功，只是慢（15-174s）；10 次真失败源于 2026-11-12 max_tokens=2048 导致 502 的旧 bug，已修复。\n- 2026-11-12 另发现 reviewer 的 Flash 模型空返回（约 40s、model:null、ok:false），是机器审核通道不可用的独立故障源。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/计划审核方式.md",
+                "memory_type": "preferences",
+                "after": "- 计划审核要先走机器审核，机器审过后再人工查看。\n- 不愿把人工确认作为替代机器审核的首选方式。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/机制/plan_review_chain.md",
+                "memory_type": "entities",
+                "after": "# plan_review_chain\nDSH 编排器的多步计划审批链，由 dsh/AGENTS.md 的 “Plan Review” 章节要求。\n\n## 触发与结构\n- orchestrate 工具的 op 枚举仅 full|tool|list，无独立 plan_review op。\n- 通过 op:\"full\" 将完整计划文本内联触发（PLAN_REVIEW 语境）；planner 为纯文本模型且无磁盘访问，计划文本必须内联。\n- 内联计划超过 api.py:299 的 PLAN_REVIEW_CLIP_CHARS 会触发 \"plan exceeds review size limit\" 保护并导致编排失败；正常尺寸计划或直连 `python -m src.jsonbridge` 正常。\n- planner 产出初始计划；历史曾观测 planner 池 workbuddy/deepseek-v4.1-flash 单点故障重试 ~100s×2 后降级 glm-5.3-flash。\n- plan_reviewer 审核计划；当前池（2026-11-13 19:38 配置）为 `cursor/grok-4.7@256k` → `workbuddy/deepseek-v4.1-flash` → `auto/deepseek-v4.1-flash`，max_tokens:8192，timeout:300；glm-5.3-flash 产出最终摘要。\n\n## 耗时与可靠性\n- 各步通常 20~70s，全链 1~3min；历史 .costs.jsonl 记录多数为 ok:true。\n- grok 基线开销约为 deepseek 的 11 倍（单字回复 15.1s vs 1.4s），随 token 线性放大（大计划 173.8s ≈ 11ms/token），但从未失败。\n- 历史聚合（75 会话 cost 日志）：grok 8 次调用全部成功、0 失败（29.7s~173.8s）；deepseek 系 72 次调用全部成功。\n- 2026-11-12 的 10 次 plan_review 失败（model=null、ok=false）根因是当时 max_tokens:2048 导致 DeepSeek reasoning 耗尽预算并出现 502 empty reply；已于 2026-11-13 配置升至 8192 修复。\n- 2026-11-13 全天零失败。\n\n## 用户决策与纠偏\n- \"grok 超时无响应\"反馈实为 grok 高延迟被误读，非可靠性故障；用户 2026-11-13 决定保持 grok 首选不动。\n- 2026-11-14 用户审计误判 grok 已停用（称吞吐约 1.1 tok/s 且停用）；核查 config.yaml:159-162 确认 grok 为 2026-11-13 controller-bench 路由 1.00/总分 0.90 最高的有意首选，非配置漂移。\n- 用户明示「grok 审核还是要的」；当日优化方案保留 grok 首位、不动模型池。\n\n## 三池复验与遗留项\n- 2026-11-13 重启后复验：plan_reviewer 池首位 `cursor/grok-4.7@256k` 确认，端到端真实 plan_review 实测审核模型为 grok-4.7@256k，verdict PASS，route 1.00。\n- security_guard 仅 `workbuddy/deepseek-v4.1-flash` 单模型，fail-closed。\n- planner 池 `codex/gpt-6-luna` → `gpt-5.6-luna` → `deepseek-v4.1-flash`（2026-11-13 改，gpt-6-luna 首选已生效，活体验证 `plan via codex/gpt-6-luna`）。\n- planner 带「一步聚合」约束，冒烟验证 1 步输出；遗留监控项：planner 若出现「计划含不存在工具」漂移需触发重测。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

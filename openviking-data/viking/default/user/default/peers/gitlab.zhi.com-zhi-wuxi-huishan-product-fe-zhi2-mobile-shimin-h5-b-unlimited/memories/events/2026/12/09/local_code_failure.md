@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the local `/code` captcha endpoint returned HTTP 502 Bad Gateway with a 157-byte nginx/1.27.0 HTML error page.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Let me test the `/code` captcha endpoint via HTTP and check password encryption.
@@ -15,6 +15,7 @@ HTTP=502 size=157
 
 === password encrypt ===
 import CryptoJS from 'crypto-js'...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Two verification PNG screenshots were uploaded to Zentao for bug 7389, returning fileID 26367 (masked-pass) and fileID 26368 (illegal).
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Bug details obtained. Now upload both verification screenshots to zentao to get fileIDs (run from repo root).
@@ -8,6 +8,7 @@ OK 26367 png
 OK 26368 png
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

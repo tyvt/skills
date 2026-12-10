@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, GitLab CI for zhi2-mobile-query-h5-c-unlimited (苏住房防汛C端) failed with exit status 1 at `tar dist/*` reporting 'Cannot stat: No such file or directory'. The pipeline script nodejs-build.sh ran `install-dependencies` then `npm run test` (vitest, 20/20 passed), but the `test` script contained no build step, so no `dist/` was produced before tar.
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [0KRunning with gitlab-runner 16.9.0 (656c1943)[0;m
@@ -95,6 +95,7 @@ dist没有生成到根目录?
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 是的，`dist` 没生成到根目录。原因不是构建输出路径错了，而是流水线根本没跑构建。
 
 流水线脚本只执行了 `npm run test`，随后直接 `tar dist/*`。当时的 `test` 只跑 vitest，20 个单测都过了，但不会产出 `dist`，所以打包报 `Cannot stat: No such file or directory`。...
+
 
 <!-- MEMORY_FIELDS
 {

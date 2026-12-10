@@ -1,4 +1,4 @@
-# Zentao Bug 7192 Fuzzy Building Number Search in Vote Details
+# 禅道 Bug 7192 Fuzzy Building Number Search in Vote Details
 Zentao bug 7192 requires decision-range building number `policeNo` input `10` in vote details to fuzzy-match `10幢`, consistent with application details, and the user chose the backend estate-manage solution rather than a frontend workaround.
 
 ## Root Cause and Fix
@@ -21,6 +21,16 @@ Zentao bug 7192 requires decision-range building number `policeNo` input `10` in
 - Earlier chain rules said AGENTS.md/chain reminders disabled maxHops and termination depended only on section 4 being empty; in hop9 the document was treated as authority and recorded hop=10/maxHops=10; if hop10 hit the limit again it had to report termination.
 - hop9 wrote `D:/plan/无锡锡山V2/HANDOFF-CHAIN-bug7192-表决详情楼幢号模糊搜索-hop10-20261203-1048.md` with 9 sections and scheduled hop10 as `schedule-2c329b83-c0ee-4f0c-8414-1cd39ed62a24`, `new_once`, at 2026-12-03 10:49:05 +08:00.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "禅道缺陷",
+  "name": "zentao_bug_7192",
+  "source_extraction_id": "dc5d88a2ebaf46af9a178aaadf6bdbae",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

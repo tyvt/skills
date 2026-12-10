@@ -1,3 +1,5 @@
+# 记录 禅道 Bug 7113
+
 ---
 audit_status: valid
 last_checked: 2026-11-30T08:09:00+08:00
@@ -26,7 +28,6 @@ ZenTao bug 7113 "flood emergency command dashboard should not prompt partial dat
 ## Cleanup
 - No background jobs; code changes were intact and scoped exactly to the two documented files.
 - Removed all zentao-7113/ failed-login diagnostic artifacts (never used as verification evidence; no verification passed) and this task's .task-state/ build files, while leaving bug7097 files intact.
-
 
 <!-- MEMORY_FIELDS
 {

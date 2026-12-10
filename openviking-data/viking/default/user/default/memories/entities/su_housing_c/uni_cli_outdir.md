@@ -1,3 +1,5 @@
+# 记录 Uni CLI --outDir only valid for build（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T16:47:09+08:00

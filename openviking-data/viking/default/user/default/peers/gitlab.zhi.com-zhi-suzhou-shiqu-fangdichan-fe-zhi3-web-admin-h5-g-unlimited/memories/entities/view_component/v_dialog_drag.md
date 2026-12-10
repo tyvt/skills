@@ -1,11 +1,13 @@
-# v-dialogDrag
-v-dialogDrag is a drag directive in zhi2-web-admin that was fixed to preserve el-dialog close-button clicks.
-## Problem
-- v-dialogDrag once intercepted el-dialog close-button clicks.
-- ImageViewer with :visible.sync bound to a store computed value could not close through the X button, while zs-dialog could because visible is a normal data prop.
-## Fix
-- bug 6373, commit d71a36607, returns early for .el-dialog__headerbtn in drag.js onmousedown, preserving the click without repositioning the dialog.
+# v-dialogDrag（实体记录）
 
+
+# v-dialogDrag
+v-dialogDrag 是 zhi2-web-admin 中的一个拖拽指令，曾被修复以保留 el-dialog 关闭按钮的点击。
+## 问题
+- v-dialogDrag 曾拦截 el-dialog 关闭按钮的点击。
+- 绑定 :visible.sync 到 store 计算值的 ImageViewer 无法通过 X 按钮关闭，而 zs-dialog 可以，因为其 visible 是普通 data prop。
+## 修复
+- bug 6373，提交 d71a36607，在 drag.js 的 onmousedown 中对 .el-dialog__headerbtn 提前返回，保留点击而不重新定位对话框。
 
 <!-- MEMORY_FIELDS
 {

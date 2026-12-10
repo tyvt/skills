@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-11-03 用户反馈很多在 nginx 中部署的项目未同步到 nginx UI 面板中，实际 nginx 在运行但面板看不到对应站点。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 很多nginx里面部署的项目没有同步到nginx UI当中
+
 
 <!-- MEMORY_FIELDS
 {

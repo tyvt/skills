@@ -1,3 +1,5 @@
+# 记录 agent-guard（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T02:45:55+08:00
@@ -22,6 +24,36 @@ agent-guard 是 agent 调用调度与别名映射的守护工具。
 - 随提交 c7f682f5 合入 main
 - 2026-11-10 bug6369 复盘新增 scope 拦截与 mcp__openviking__search 别名映射，随提交 86279dd0 合入 skills 仓库（仅提交未推送）
 - 拦截的运行时行为待重启 Web 后验证（截至 2026-11-10）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "agent工具",
+  "name": "agent_guard",
+  "source_extraction_id": "4b1f3497c14d489baa4f340b256e6981",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "agent工具",
+  "name": "agent_guard",
+  "source_extraction_id": "4b1f3497c14d489baa4f340b256e6981",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "agent工具",
+  "name": "agent_guard",
+  "source_extraction_id": "4b1f3497c14d489baa4f340b256e6981",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

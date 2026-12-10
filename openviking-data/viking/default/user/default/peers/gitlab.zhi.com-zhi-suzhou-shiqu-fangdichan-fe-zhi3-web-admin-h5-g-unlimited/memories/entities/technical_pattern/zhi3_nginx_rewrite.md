@@ -1,17 +1,18 @@
-# zhi3 UAT nginx rewrite and sync pitfalls
-Reusable fix for the UAT real-device verification path where nginx stripped the /api/v3.0 prefix and the gateway returned 405.
 
-## Root cause and fix
-- Gateway requires the /api/v3.0 prefix preserved (200); nginx rewrote it to /v3.0 (405).
-- gen_nginx_sites.ps1 v2.0 handler already used identity rewrite; v3.0 used a legacy strip.
-- Fixed gen_nginx_sites.ps1:76-80 by changing v3.0 to identity rewrite preserving the prefix, then converged via the sanctioned sync script.
-- Do not run the registry prune script: fdc-v3 has a local row but UAT intentionally uses a reachable remote gateway.
+# zhi3 UAT nginx rewrite 与同步踩坑
+针对 UAT 真机验证路径的可复用修复：nginx 剥离了 /api/v3.0 前缀，网关返回 405。
 
-## sync.ps1 pitfalls
-- load_registry() returns 3 values but sync.ps1 unpacks 2 - pre-existing bug, narrow-fixed at :51/:108.
-- sync.ps1 uses -AsHashtable (PS6+); run it with pwsh, not Windows PowerShell 5.1.
-- Sync rolled back on probe failure, but rollback only restores sites-enabled, not env-sites, so the new conf stayed live; the probe failure on unrelated sites was transient.
-- Verification: curl localhost:8103/api/v3.0/code and getInfo = 200; nginx -t passed.
+## 根因与修复
+- 网关要求保留 /api/v3.0 前缀（200）；nginx 把它重写成 /v3.0（405）。
+- gen_nginx_sites.ps1 v2.0 处理器已采用恒等重写；v3.0 用了旧的剥离写法。
+- 修复 gen_nginx_sites.ps1:76-80，把 v3.0 改为保留前缀的恒等重写，再通过规定的 sync 脚本收敛。
+- 不要运行注册表 prune 脚本：fdc-v3 有本地记录行，但 UAT 有意使用可达的远程网关。
+
+## sync.ps1 踩坑
+- load_registry() 返回 3 个值，而 sync.ps1 只解包 2 个——既有 bug，已在 :51/:108 做窄修复。
+- sync.ps1 使用 -AsHashtable（PS6+）；要用 pwsh 运行，不要用 Windows PowerShell 5.1。
+- 探测失败时同步会回滚，但回滚只恢复 sites-enabled、不恢复 env-sites，所以新 conf 仍然生效；无关站点上的探测失败是暂时的。
+- 验证：curl localhost:8103/api/v3.0/code 与 getInfo 均为 200；nginx -t 通过。
 
 
 <!-- MEMORY_FIELDS

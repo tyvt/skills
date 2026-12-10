@@ -1,4 +1,4 @@
-# @openviking/dsh-memory-plugin
+# 文档：@openviking/dsh-memory-plugin
 DSH 记忆插件（v0.5.33），通过 MCP 客户端将 OpenViking 记忆能力接入 DSH，同时无条件挂载 24 个 MCP 工具到模型工具目录。
 
 ## 描述
@@ -14,6 +14,17 @@ DSH 记忆插件（v0.5.33），通过 MCP 客户端将 OpenViking 记忆能力�
 ## 关系
 - 与 dsh-mcp-gateway 同类问题：dbx/context-mode 已被 gateway 收编为单入口，openviking 却仍直连常驻
 - 优化路径：经 pnpm patch 改插件或上游加开关，再纳入 mcp-gateway
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "DSH插件",
+  "name": "openviking_dsh_memory_plugin",
+  "source_extraction_id": "6cead5f3b0314ebd8c74ed045ff09064",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

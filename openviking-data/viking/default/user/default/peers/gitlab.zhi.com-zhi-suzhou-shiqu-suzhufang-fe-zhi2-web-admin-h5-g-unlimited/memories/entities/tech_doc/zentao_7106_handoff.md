@@ -1,3 +1,4 @@
+
 # ZenTao 7106 Handoff
 This document records the handoff chain rules, schedules, cost caps, verification gate, and closeout tasks for ZenTao bug 7106.
 
@@ -16,6 +17,8 @@ This document records the handoff chain rules, schedules, cost caps, verificatio
 - Section 4 pending work: re-export the current captcha image, recognize it, log in for a token, open changed pages and take screenshots, self-check, present and embed images, ask_user_question confirmation, then commit/push both repositories, write back to ZenTao 7106 with screenshots, and clear artifacts.
 - hop6 made no code changes or new build, stopped the background browser job, and had previously cleaned temporary artifacts; login reached only the captcha layer with no token or screenshot.
 - hop7 stayed in handoff rather than a verifiable state: no commit or writeback occurred, five hop7 temp captcha helper artifacts were deleted, and pre-existing `cap-*` files from hop5/other tasks were left untouched.
+
+
 
 
 <!-- MEMORY_FIELDS

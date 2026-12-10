@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06，淮安物管项目 zhi2-web-admin 中修复 Vite 代理报错 "The plain HTTP request was sent to HTTPS port"。原因是 env/.env 中 VITE_APP_PROXY_ADDRESS 原为 http://222.184.31.232:15777，明文 HTTP 连接了仅提供 HTTPS 的端口（常见于 Nginx 在 443/业务端口做 SSL）。修复方式为将 env/.env 改为 https://222.184.31.232:15777，并在 vite.config.js 中对 target 做 trim() 且当 target 以 https: 开头时增加 secure: false。
 # 2026-11-06 (Friday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】c0419709-71ee-413d-b8bd-e7489ed2c10c
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

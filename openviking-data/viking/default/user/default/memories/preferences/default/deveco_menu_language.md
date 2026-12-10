@@ -1,4 +1,6 @@
-- DevEco Studio uses Chinese menus; give Chinese menu labels and paths when providing DevEco Studio guidance.
+
+- DevEco Studio 使用中文菜单；提供 DevEco Studio 指导时，应给出中文菜单名称与路径。
+
 
 <!-- MEMORY_FIELDS
 {

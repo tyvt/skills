@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，用户主动开启 vConsole 用于排查 H5 问题，明确 vConsole 本身不是缺陷而是排查工具，需聚焦其捕获的红色 error。
 # 2026-11-05 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: vconsole特地打开排查问题的
@@ -7,6 +7,7 @@
 ## 重新聚焦：vConsole 是工具，不是病灶
 
 vConsole 正常工作时，你要看的是它替你抓到的**红色 error**。...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1d8bd7f8-f313-4a53-bbdc-943ad2de937e/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T08:47:31.473327+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/10/mine_query_scope.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the user corrected an earlier misunderstanding and clarified that the '我的备案' (my filings) list returned by the `mine()` API must be queried only by whether the application was submitted by the logged-in user, not filtered by whether the user is a lessor or lessee. The same person can submit both lessor-role and lessee-role applications, and role is an attribute of each record. Because the existing caller-independent `mine()` call in `src/pages/leaseContract/index.vue` already isolates data by login state, the assistant confirmed no API code change was needed.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=D--repository----------H5]**: 不对，应该只根据这个备案申请是不是我提交的来查询，我既可以是出租人，也可能是承租人\n...\n**assistant [peer=D--repository----------H5]**: 理解，纠正得对，我先前那个选项表述有误。你的口径是：**「我的备案」= 只按「这条申请是不是我提交的」查**（按登录态/提交人隔离），而不是按「我是出租人还是承租人」过滤——同一个人既可能提交出租人角色的申请，也可能提交承租人角色的申请，角色是每条记录的属性。当前前端 `mine()` 无参、按登录态隔离，正好就是这个语义，**接口这块无需改代码**。\n\n那剩下要做的只有滚动穿透全局修复。我先确认一下 App 的入口结构，好确定「全局」怎么落地最省改动。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/10/scroll_penetration_fix.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the user instructed that if the API logic was correct, only the scroll penetration issue should be fixed and nothing else changed. After confirming the `mine()` API logic needed no change, the assistant stated that the only remaining work was a global scroll-penetration fix across the six modal overlays (index, propertyVerify, stepAnnex, stepHouseInfo, stepLeaser, stepTenantry).\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=D--repository----------H5]**: 如果这个逻辑没问题，仅修复穿透滚动问题\n**assistant [peer=D--repository----------H5]**: 接口逻辑确认没问题：`mine()` 按登录态/提交人隔离，正好是「是不是我提交的」语义，角色只是记录属性——**接口无需改**。那就只做滚动穿透全局修复。\n\n先拿到计划文件所需的会话 ID，并一次性定位 6 个遮罩标签的精确锚点。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/software_project/sufuban_lease_filing.md",
+                "memory_type": "entities",
+                "after": "# Sufuban Housing Lease Filing Module\nA housing lease filing module added to the Sufuban App to replace the original \"Leasing One Thing\" (租赁一件事), with form and attachment requirements matching the PC side.\n\n## Sources and Entry\n- Based on the \"个人住房租赁备案需求说明书\" (spec_id 1574) and detailed requirement spec_id 1695; backend implementation is in the Suzhou Real Estate Testing V3 backend repository\n- Entry: \"房屋租赁一件事\" under \"办事服务\" on the Sufuban App home page, reusing the original icon and name\n- Clicking the entry while logged out first runs Sufuban unified identity authentication, then returns to the home page without repeat login; jumps from other modules land consistently\n\n## Filing Home and Roles\n- Home shows filing statistics (pending submission, reviewing, filed, rejected counts matching actual \"my filings\" totals and refreshing live), the my-filings list, and an apply entry; statistic cards are display-only\n- Records show house address, status, role marker, submission time, and lease period, sorted by submission time descending\n- The apply modal confirms identity as lessor or lessee; role decides which side is prefilled; without a selection \"Confirm and Continue\" is disabled, and clicking the overlay or backing out creates no record or draft\n- Selecting lessor prefills the lessor as property owner for verification with name and ID greyed out; selecting lessee prefills the lessee individual and the property owner comes from verification\n\n## Application Workflow\n- Five steps: property verification, house information, lease information, both parties' information, attachment upload and submission\n- Property verification requires region, certificate type and number, owner name/ID type/ID number; no match shows a property-not-found prompt; an existing reviewing or filed whole-unit application shows a duplicate-filing prompt\n- House information is read-only from verification plus house use (residential/non-residential); lease information includes dates, months, monthly rent, payment method, lease type (whole/shared), rented area not exceeding building area, and remarks\n- Lease end date is calculated as start date plus signed months minus one day\n- Four required attachment types plus checking the truthfulness commitment and service agreement consent\n\n## Submission and Identity Rules\n- Draft save on each step page stores current content and step; the home draft card resumes at that step and overwrites the previous draft\n- Successful submission shows \"filing application submitted\", adds a reviewing record pinned to the top, offers return-home and view-progress buttons, and review takes 1-3 working days\n- PC approval management shows submitted data with channel source \"租赁一件事\" and a new channel filter\n- On 2026-12-09 it was confirmed Sufuban has only individual users; both lessor and lessee are individuals, with no enterprises and no unified social credit codes\n- \"我的备案\" (my filings) is queried only by whether the logged-in user submitted the application, not by lessor/lessee role; role is a per-record attribute and one user may submit both roles"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/preferences/d--repository----------h5/fluxo de alterações de ui.md",
+                "memory_type": "preferences",
+                "after": "- Tarefas de frontend (UI, página, estilo, interação) devem seguir o fluxo plano → revisão → confirmação humana → implementação → verificação, com o plano enviado para revisão primeiro.\n- Cada fato verificado no plano precisa de evidência no formato arquivo:linha; itens sem evidência são proibidos.\n- Tarefas de frontend exigem verificação real com agent-browser e evidência em vídeo/captura de tela; enviar/pushar no repositório git ou atualizar o ZenTao (禅道) somente após confirmação do usuário.\n- Perguntas sobre envio não devem ser feitas na rodada de confirmação do plano."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

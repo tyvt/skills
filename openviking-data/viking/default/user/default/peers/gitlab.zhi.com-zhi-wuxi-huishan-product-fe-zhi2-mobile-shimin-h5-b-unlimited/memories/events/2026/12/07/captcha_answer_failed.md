@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the bug 7315 login attempt read the current captcha as 7*7=?, entered answer 49 with the uni-app type method, but the URL stayed http://localhost:8182/#/ and the captcha field cleared, indicating another fresh captcha extraction was needed.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Error: analyze_image couldn't read D:\Users\Administrator\AppData\Local\Temp\zentao-7315\captcha_now.jpg: open D:\Users\Administrator\AppData\Local\Temp\zentao-7315\captcha_now.jpg: The system cannot find the path specified.
@@ -45,6 +45,7 @@ http://localhost:8182/#/
 - generic "立即登录" [ref=e1] clickable [cursor:pointer]
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

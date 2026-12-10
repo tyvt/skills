@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 The user required the attached chs_platting.xml file to be placed in the root directory of the final packaged artifact.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-taicang-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 这个文件要在最终打包产物的根目录里面
+
 
 <!-- MEMORY_FIELDS
 {

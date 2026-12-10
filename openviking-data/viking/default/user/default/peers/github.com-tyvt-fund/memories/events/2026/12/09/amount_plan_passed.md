@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the plan to flatten US index (NDX/SPX) amounts in resolve_simulate_amount was reviewed via plan_reviewer using plan_path D:/plan/fund/session-b5ae4392-a322-4c1b-aef6-bb8cc205de12.md and passed with score 84/100, 0 P0 issues, approved_sha256 976cdd01771741bd22838312da1b7a0501098a57728694e2305290f4d689fb06, and approved_version 1. The review flagged three P1 items: confirming actual NDX/SPX code values and adding strip/alias handling, adding resolve_simulate_amount unit tests for no scaling/case/other indices/abnormal amounts, and asserting page-rendered total investment of 50300/41200 in browser eval while saving pre-change baseline artifacts.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/session-b5ae4392-a322-4c1b-aef6-bb8cc205de12.md","approved_sha256":"976cdd01771741bd22838312da1b7a0501098a57728694e2305290f4d689fb06","approved_version":1,"verdict":"pass"}
@@ -21,6 +21,7 @@ On 2026-12-09, the plan to flatten US index (NDX/SPX) amounts in resolve_simulat
 > 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。
 
 [Tokens] Prompt: 1219, Completion: 3712
+
 
 <!-- MEMORY_FIELDS
 {

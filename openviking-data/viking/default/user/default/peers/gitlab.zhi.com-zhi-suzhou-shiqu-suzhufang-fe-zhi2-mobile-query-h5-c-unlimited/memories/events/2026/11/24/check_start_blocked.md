@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-24 attempts to start a new 街镇检查 were blocked because the selected property management areas had no registered property service grade (error: 该物业管理区域暂无已备案的物业服务等级，无法发起检查).
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The selected property has no registered contract ("未备案物业合同"), which likely blocks starting the check. Let me click again and capture any immediate toast.
@@ -15,6 +15,7 @@ On 2026-11-24 attempts to start a new 街镇检查 were blocked because the sele
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Now let me click "苏州常熟璞悦雅筑" (e123) and check its grade availability.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: All test properties lack registered grades, which blocks starting a new check. Let me look at the full form to confirm, then consider opening an existing in-progress check instead.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: All available properties lack registered service grades, blocking a fresh check start. Let me examine the bug attachments and check whether an existing check can be opened in edit mode — the exact "检查中修改等级" scenario.
+
 
 <!-- MEMORY_FIELDS
 {

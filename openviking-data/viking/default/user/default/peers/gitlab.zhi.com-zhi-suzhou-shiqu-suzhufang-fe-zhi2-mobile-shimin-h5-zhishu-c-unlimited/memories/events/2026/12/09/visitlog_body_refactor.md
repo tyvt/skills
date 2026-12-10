@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the backend created VisitLogRecordDto and changed POST /v2.0/article/visitLog/record to accept @RequestBody @Validated DTO fields while retaining /count request parameters; C and G frontend visitLog record APIs were changed to post { bizType, bizId } in the request body.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: <path>D:\repository\苏住房后端\service-expand\service-expand-server\src\main\java\com\zhishu\article\visitLog\domain\VisitLogRecordDto.java</path>
@@ -37,6 +37,7 @@ Created file
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 三处代码改动完成。现在跑验证:先后端重新编译(增量,快),再串行跑 C/G 前端构建。同时 C 端基线之前失败,现在无并发了重新验证。
 
 先后端编译 + C 端构建(后端增量快,C 端单独跑)并行,但为避免并发资源竞争,后端 Maven 编译和前端 build 分开设。先起后端增量编译。
+
 
 <!-- MEMORY_FIELDS
 {

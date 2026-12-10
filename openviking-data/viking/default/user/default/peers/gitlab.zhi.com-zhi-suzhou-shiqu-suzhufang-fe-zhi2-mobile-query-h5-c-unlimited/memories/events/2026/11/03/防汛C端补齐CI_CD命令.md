@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 为苏住房防汛C端参照同类前端项目（苏住房C、考评子系统H5）约定，在 package.json 新增 install-dependencies（bun install --frozen-lockfile）、将 build/build:h5 改为 uni build --outDir ./dist 平铺输出到根目录 dist/、build:mp-weixin 输出到独立 dist-mp-weixin/；同步更新 README 与 .gitignore，于 2026-11-03 验证通过后提交并推送到 dev 分支（commit 2e42478，8e3b830..2e42478）。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 参考其他前端项目，补充install-dependency和test命令，输出dist到根目录，供CI/CD使用
@@ -56,6 +56,7 @@ Now I'll present the changes, then ask about committing/pushing per the mandator
 **推送结果：** `8e3b830..2e42478  dev -> dev` ✅
 
 注：README 原文为 UTF-8，编辑后已校验无乱码（0 个替换字符）。
+
 
 <!-- MEMORY_FIELDS
 {

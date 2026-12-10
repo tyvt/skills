@@ -1,3 +1,5 @@
+# Portal Broker Branch（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T04:59:22+08:00
@@ -20,6 +22,16 @@ verdict_note: 门户 publicPortal pages/BrokerPages.vue 实存 isBrokerList、ag
 - 所属项目：门户
 - 验证证据：extracted source=cursor project=门户
 - 来源会话：01c99a3c-2693-474a-bcc9-5c73f2538cbe
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "portal_broker_branch",
+  "source_extraction_id": "89580cadf96140df80249b734eb2a264",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 By 2026-12-08, hop1 had changed PublicityMaintenanceCallBackServiceImpl.java lines 72-112: the estimate deep-link text remained unchanged, budget stage mapped to Y, final-account stage mapped to J, and relBusinessId generated /pages_sinking_fund/apply-list?projectId=<id>&stage=Y|J.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...10 | - 范围经 ask 确认：①msgUrl 改造 ②C端按项目查申请接口 ③选择页 ④公告已读未读 UI 一并做；G 端前端不改。
@@ -9,6 +9,7 @@ By 2026-12-08, hop1 had changed PublicityMaintenanceCallBackServiceImpl.java lin
 ...
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...50 | - 已改 msgUrl(hop1)：`D:\\repository\\estate-manage\\zhi2-autonomy\\zhi2-autonomy-server\\...\\publicity\\service\\impl\\PublicityMaintenanceCallBackServiceImpl.java:72-112`。
 51 | - 已改前端(hop2)：`园区V2H5/src/pages_sinking_fund/{api.js,apply-list.vue}`、`src/api/property....
+
 
 <!-- MEMORY_FIELDS
 {

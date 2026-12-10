@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, validation confirmed the HTML embedded ALL_DATA matched the Markdown trade statistics for all seven indices; NDX remained 1006 buys/0 sells and 50,300 invested, SPX remained 824 buys/0 sells and 41,200 invested, and the other five index values were unchanged. The generated outputs were gitignored, and only buy_amount_config.py was an actual repository change.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -59,6 +59,7 @@ index c353a00..16dbe93 100644
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 验收比对通过：HTML 内嵌 `ALL_DATA` 与 `.md` 交易统计 7 指数逐项一致，NDX=1006/50,300、SPX=824/41,200，其余 5 指数数值未变。生成产物在 gitignore 中，本次实际入库改动只有 `buy_amount_config.py`。现在精准提交该文件。
+
 
 <!-- MEMORY_FIELDS
 {

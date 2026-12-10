@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant started updating the documentation line and the shown `DATA_SOURCES.md:179` still listed `https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js` for ECharts 5.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Now update the docs line and verify with static checks.
@@ -10,6 +10,7 @@ On 2026-12-07, the assistant started updating the documentation line and the sho
 177 | | 资源 | 地址 | 用途 |
 178 | |------|------|------|
 179 | | ECharts 5 | `https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js` | `backtest_html.py`、`backtest_report....
+
 
 <!-- MEMORY_FIELDS
 {

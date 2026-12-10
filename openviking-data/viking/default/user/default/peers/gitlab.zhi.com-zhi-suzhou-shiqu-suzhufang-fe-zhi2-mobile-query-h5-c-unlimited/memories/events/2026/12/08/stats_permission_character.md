@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user chose `property:monthlyReport:stats` as the permission character controlling the H5 monthly report statistics button, with superadmins (`*:*:*`) seeing it, accounts lacking the character hiding it, and getInfo failure defaulting to hidden. The logic was implemented in src/pages/monthly-report/index.vue.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...5 |
@@ -21,6 +21,7 @@ The user chose `property:monthlyReport:stats` as the permission character contro
 22 | - 基线构建：`npm run build:h5` 通过（job bash-bd0238911d5e4ca2，exit 0）。
 23 | - 改动后构建：`npm run build:h5` 通过（exit 0，DONE Build complete）。
 24 | - `npm run typecheck` 有预存在错误（`@/api/monthlyReport` / `@/utils/*` 别名解析、lodash 类型等），非本次引入；...
+
 
 <!-- MEMORY_FIELDS
 {

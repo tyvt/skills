@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, a global screen found src/views/maintenance/budget/index.vue carries the same broken getSortOrder/handleRemoteSort binding, while BankAccountTable.vue defines both methods legitimately (getSortOrder at line 109, handleRemoteSort at line 112) and is not affected.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -31,6 +31,7 @@ src/views/maintenance/dispatch/index.vue
 - **Global screen**: `budget/index.vue` has the identical broken binding. `BankAccountTable.vue` defines both methods legitimately → not affected.
 
 Let me set up the work plan and attempt browser reproduction (required before writing the fix plan).
+
 
 <!-- MEMORY_FIELDS
 {

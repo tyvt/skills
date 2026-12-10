@@ -1,3 +1,5 @@
+# 记录 market-monitor.standalone.html（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T22:15:39+08:00
@@ -19,6 +21,26 @@ verdict_note: 门户 market-monitor.standalone.html 与 docs/market-monitor-alig
 ## 文件位置与关联
 - 位于仓库根目录
 - 对应线上源：苏州市房地产市场数据分析平台（标题、顶栏、6 指标卡、三列面板均匹配）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "交付物",
+  "name": "market_monitor_standalone",
+  "source_extraction_id": "41c091d5347145fa8e4d82178fe9c355",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "交付物",
+  "name": "market_monitor_standalone",
+  "source_extraction_id": "41c091d5347145fa8e4d82178fe9c355",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-02 用户要求先列C盘清理清单再决定是否清理。只读扫描显示C盘约150GB、已用137.24GB、剩余12.76GB（较上次清理后28.4GB回落），%TEMP%约13.9GB为主要增量；本次只清点未删除任何文件。助手建议按序清理agent-browser-chrome残留（约7.7GB）、WinGet/cjbwg-old-repo/Playwright残留（约3.2GB）、dsh-workspace-changes（保留最新2个），预计可回到26～28GB，并明确不动.dsh会话/附件、WXWork和系统目录；方案待用户确认后执行。
 # 2026-12-02 (Wednesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: C盘清理，先列清单
@@ -68,6 +68,7 @@
 ---
 
 你确认后我可以按上述顺序执行：每批只做 `%TEMP%` 路径校验 + 列目录后再删，**不动 `.dsh` 会话/附件、`WXWork`、系统目录**。若要加进清理项（例如 `.workbuddy`、Downloads 里某类文件），说一下范围即可。
+
 
 <!-- MEMORY_FIELDS
 {

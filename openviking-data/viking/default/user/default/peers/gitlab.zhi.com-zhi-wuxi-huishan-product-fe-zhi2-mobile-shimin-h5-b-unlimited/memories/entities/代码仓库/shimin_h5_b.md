@@ -1,4 +1,4 @@
-# zhi2-mobile-shimin-h5-b-unlimited
+# zhi2-mobile-shimin-h5-b-unlimited（实体记录）
 禅道 7120 门户退出回跳与门户回跳 URL 传参修复涉及的手持端 H5 客户端仓库，会话 peer 身份对应本仓。
 
 ## 仓库身份
@@ -15,6 +15,17 @@
 - `vite.config.ts` 加仅构建期插件（`apply:'build'`、`execFileSync`），向 `index.html` 的 `</head>` 前注入 `<meta name="build-time">`、`<meta name="build-commit">` 及注释；不新增依赖、不改源文件、重复构建不叠加。提交 `042d57d` 已推并与 `origin/main-suzhufang` 同步（`build-commit=042d57d`、`build-time=2026-12-03T01:56:08.896Z`）；推送曾被拒（远端新增 bug 7151 提交 `53647f9`），rebase 后重推并重建产物，临时 build 日志已清理。
 - 2026-12-04 提交 `1ead471`（`fix(profile): 点击登录直接回跳门户登录页`）推送 `origin/main-suzhufang`，本地/远端 SHA 一致；`npm run build` exit 0（26s）、lint exit 0；按用户明示实机由用户自测、无截图/未回写禅道；建议测试门户 token 有效/失效与回跳地址带/不带 hash；临时产物与后台任务已清理。
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "代码仓库",
+  "name": "shimin_h5_b",
+  "source_extraction_id": "746663bf7783412cb5262ad81e631ac1",
+  "peer_id": "gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited",
+  "version": 12,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

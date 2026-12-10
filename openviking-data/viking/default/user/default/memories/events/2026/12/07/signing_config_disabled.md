@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, build-profile.json5 was changed to signingConfigs=[] and the product signingConfig line was removed after plaintext password in signingConfigs caused hvigor 00303116.
 # 2026-12-07 (Monday) ChatLog:
 **user**: ...20 | - `build-profile.json5` 当前 signingConfigs=[]、product 已移除 signingConfig 行（明文密码方案在 hvigor 报 00303116 要求≥32位加密密码，已放弃）。...
@@ -7,6 +7,7 @@ On 2026-12-07, build-profile.json5 was changed to signingConfigs=[] and the prod
 35 | - 构建环境变量必须设置：DEVECO_SDK_HOME="D:/DevEco Studio/sdk"（Windows 正斜杠格式）；...
 ...
 **user**: ...json5 的 signingConfigs 或 .sign/sign-config.json5：hvigor 调用 DecipherUtil.decryptPwd 要求密文≥32位偶数长度，必报 00303116。...
+
 
 <!-- MEMORY_FIELDS
 {

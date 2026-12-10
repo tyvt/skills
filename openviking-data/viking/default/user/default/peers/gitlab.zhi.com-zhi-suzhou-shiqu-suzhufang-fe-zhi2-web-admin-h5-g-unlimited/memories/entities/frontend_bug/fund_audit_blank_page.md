@@ -1,4 +1,4 @@
-# Fund Audit Blank Page Fix
+# Fund Audit Blank Page Fix（记录）
 The fund audit menu "维修资金使用申报审核" (`#/maintenance/maintainanceProject/fundDeclareManagament/fundAudit`) showed a blank page from `getSortOrder is not a function`; hop3 applied the approved Plan A code fix and rebuilt dist on 2026-12-07, with browser verification still pending.
 
 ## Defect and decision

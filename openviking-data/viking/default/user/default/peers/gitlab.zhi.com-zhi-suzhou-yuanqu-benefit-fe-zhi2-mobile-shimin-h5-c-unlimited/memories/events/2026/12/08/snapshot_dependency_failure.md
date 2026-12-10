@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, Maven builds failed because `com.zhishu:zhi2-property-api:jar:2.6.1-SNAPSHOT` and `com.zhishu:zhi2-external-api:jar:2.6.1-SNAPSHOT` were not downloaded for offline mode and were not found in nexus-zhi or nexus-zs at `http://nexus.zhi.com/repository/maven-public/` during an online build. The conclusion was that these SNAPSHOTs needed to be built or installed from same-repository submodules.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -30,6 +30,7 @@ EXIT=1
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Nexus 上也没有这些 SNAPSHOT，它们只能从同仓子模块本地安装。因此必须先让 `zhi2-property-api` 能编译。检查 `be.core` 这个类的来源：
+
 
 <!-- MEMORY_FIELDS
 {

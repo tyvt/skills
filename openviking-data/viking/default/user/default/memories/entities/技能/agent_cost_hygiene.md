@@ -1,3 +1,5 @@
+# agent-cost-hygiene（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T10:41:25+08:00
@@ -24,6 +26,16 @@ DSH 技能仓库中的成本卫生技能，定义跨会话通用的 AI 降本纪
 - 源码已于 2026-11-24 由 commit 8872b3b4 删除（git log --diff-filter=D 核实；磁盘/git 均无，且未链接 ~/.dsh/skills）；功能由 token-frugal / tool-call-hygiene / dsh-token-policy / token-guard 覆盖。
 - 与 agent-guard、dsh-cost-meter、token-optimizer 协同；DBX UNION ALL 细则在 zentao-analyzer/references/dbx.md，不重复定义。
 - 2026-11-11 由 session.v4.json（bug 6452）成本审计报告补全上述规则（提交 d535b3a2）；同日 DSH 调用日志分析建议落地，与 dsh-cost-meter perStepLookup 同源优化。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技能",
+  "name": "agent_cost_hygiene",
+  "source_extraction_id": "c9b2869e096e448fbf6f2d739d1add2d",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

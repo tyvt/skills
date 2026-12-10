@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 dshweb 重启后 OpenViking 1933 端口一度不可达；助手于 2026-11-07 运行 `%USERPROFILE%\.openviking\start-server.bat`，约 20 秒后 health ok（版本 0.5.3），恢复服务。
 # 2026-11-07 (Saturday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 继续任务，我刚才重启了dshweb
@@ -18,6 +18,7 @@ dshweb 重启后 OpenViking 1933 端口一度不可达；助手于 2026-11-07 �
 
 2. **新开补跑（后台）**
    - **`pwsh-918417bfc7db4dcb`** — **running**...
+
 
 <!-- MEMORY_FIELDS
 {

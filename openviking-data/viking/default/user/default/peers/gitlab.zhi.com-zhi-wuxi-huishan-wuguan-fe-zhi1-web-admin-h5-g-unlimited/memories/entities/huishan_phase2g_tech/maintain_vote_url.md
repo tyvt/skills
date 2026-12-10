@@ -1,4 +1,4 @@
-# ZenTao task 2768 — maintenance fund voting URL bug
+# 禅道 task 2768 — maintenance fund voting URL bug
 Frontend bug in the Huishan phase-2G zhi2-web-admin project where the 维修资金表决 page requested the voting list with the wrong decisionType.
 
 ## Problem
@@ -15,7 +15,6 @@ Frontend bug in the Huishan phase-2G zhi2-web-admin project where the 维修资�
 - Test site https://180.101.184.99:8280/index (admin account); ZenTao at http://zentao-biz.zhi.com/index.php.
 - Browser reproduction used agent-browser with `--ignore-https-errors` because the site certificate is untrusted.
 - grep is blocked at the repository root; narrow the search to the submodule directory.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 As of 2026-12-08, the P0 frontend verification gate for the JavaScript change was pending: use agent-browser to open the regenerated local HTML, take a timestamped screenshot in $env:TEMP, self-check with read_image/analyze_image, present the page with the embedded image, and ask the user to confirm. No deployment panel registration existed in query_env.py for fund local/dev/test, so a local HTML file was acceptable; if it could not be opened, the reason had to be stated. After user confirmation, ask for the submission method among commit only, commit and push, or no action. Process artifacts and screenshots should be deleted only after user confirmation, and before committing check git status --short because tests/test_sell_a_plan.py had a pre-existing modified status not caused by this task. Residual background tasks should be stopped before wrap-up, and tool parameter errors should be handled by loading tool-call-hygiene.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...py:1307` 或 `backtest_buy_signals.py:1332` 的 `save_backtest_html`，或 `push.py`）。
@@ -24,6 +24,7 @@ As of 2026-12-08, the P0 frontend verification gate for the JavaScript change wa
 **user [peer=github.com-tyvt-fund]**: ...第 4 节未完成项非空且 hop<10 → 继续。
 65 | 2. 先回报目标（移除红利回撤加码，全链路）与待办（重生成产物→前端验证门→问提交方式），不重跑已完成项（第 3 节）；文档与上下文冲突以文档为准并说明。
 66 | 3. 按第 4 节优先级：重生成 HTML 产物 → agent-browser 验证门（截图+用户确认）→ 收尾问提交方式。若未完成项清空则回报链路终止；若再次触顶则按 session-handoff 交接 hop=3。...
+
 
 <!-- MEMORY_FIELDS
 {

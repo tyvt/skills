@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户审计技能运行成本时发现三个新浪费源：两张截图作为附件插入打穿 prefix cache（seq163-166 cacheReadTokens 从45,760崩到13,312）；Windows 无 GIT_EDITOR 时 git rebase --continue 卡死约190秒（seq283-300）；gitlink 冲突脑内演算可压缩80%，实际用 git merge-base --is-ancestor 可定（seq262-304）。总成本70,914，较上轮涨23%。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 规则层继续生效，但这次暴露了三个新浪费源：图片注入打穿缓存、rebase 卡编辑器、gitlink 冲突脑内演算。总成本 70,914（6420 为 57,332），仍在 8 万内但涨了 23%。
@@ -36,6 +36,7 @@ seq 103：grep type: 'amount' 在全 src/**/*.vue 搜，命中 574 条、spill 1
 seq 211-218：build 后 public/version.json 变了就提交了，还带着过期的 gitHash acce81111（提交本身是 d98c4a801）。AGENTS.md §1 说构建产物不进提交，这里判断偏松，会成为别人的 build 噪音。
 
 seq 62/69：glob C:\Users\...\.dsh\skills\... 和 D:\repository\skills\... 都返回 No files，但文件确实在 D 盘（seq 144 pwsh 列出来了）。...
+
 
 <!-- MEMORY_FIELDS
 {

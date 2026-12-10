@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the advice SQLite export completed with exit code 0 after live quotes were unavailable and saved `D:\repository\fund\output\backtest\advice_history.sqlite` for seven indices.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...实时行情暂不可用，报告将使用最近收盘价
@@ -21,6 +21,7 @@ On 2026-12-07, the advice SQLite export completed with exit code 0 after live qu
 === ALL_DONE ===
 [status: completed, exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: Both jobs completed rc=0. Now verifying the generated HTML reflects the edits and the engine was copied, then I'll run the mandatory browser verification gate (we're now in the verifiable state, so no handoff until screenshot + user confirm):
+
 
 <!-- MEMORY_FIELDS
 {

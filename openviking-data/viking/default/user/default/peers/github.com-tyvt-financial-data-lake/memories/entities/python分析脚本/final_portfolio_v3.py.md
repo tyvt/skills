@@ -1,4 +1,4 @@
-# final_portfolio_v3.py
+# final portfolio v3.py（实体记录）
 数据湖项目中用于生成持仓面板配置的分析脚本。
 ## 功能
 - 按财年合并净利/OCF/分红，计算最近两个完整财年的 payout2y、ocfd2y
@@ -14,6 +14,17 @@
 ## 关系
 - 属于数据湖选股模块分析产出脚本
 - 与 qa_checks.py 配合校验输出
+
+<!-- MEMORY_FIELDS
+{
+  "category": "Python分析脚本",
+  "name": "final_portfolio_v3.py",
+  "source_extraction_id": "cba0f2217b8745baa719b9636a097c32",
+  "peer_id": "github.com-tyvt-financial-data-lake",
+  "version": 7,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

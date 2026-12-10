@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, testing the announcement page read/unread UI found that neither single-item mark-read nor '全部标为已读' removed unread dots; all 20 loaded items stayed unread and the browser console was clean, suggesting the announcementRead API call failed silently while investigation continued.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...msgType=1
@@ -70,6 +70,7 @@ On 2026-12-08, testing the announcement page read/unread UI found that neither s
 === console ===
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

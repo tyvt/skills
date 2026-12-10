@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the user instructed that only `ma_slope_pct` and `below_ma` be removed from the HTML display layer, that snapshot fields remain untouched, and that the interface not be visually cluttered.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: 针对两个指数的分化处理（直接落地），用月频数据跑一下双层止盈，验证逻辑是否成立。买入端与展示层的清理（安全动作）
@@ -6,6 +6,7 @@ On 2026-12-07, the user instructed that only `ma_slope_pct` and `below_ma` be re
 
 CYB_BUY_MID_RANGE_* 绝对不能碰，那是核心闸门的一部分。
 **assistant [peer=github.com-tyvt-fund]**: 明白了。我会按优先级推进：先用月频数据验证双层止盈，再处理展示层清理。先摸清现有报告结构。
+
 
 <!-- MEMORY_FIELDS
 {

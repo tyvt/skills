@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户在 2026-11-10 建议将 DBX 回写封装成脚本替代文档提醒（connection_name 第三次复发证明文档管不住）。助手创建 D:\repository\skills\zentao-analyzer\zentao-resolve.mjs，仅暴露 bugId 与 commentHTML 参数，生成全套 8 步 mcp_gateway 调用（每步必带 connection_name）及核验点，自测通过；DBX.md 回写段改为「首选跑脚本，手工流程仅降级用」，并去掉 commit 后第二次无 session 复核的冗余要求。已提交 6e4c1252。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...这不是“没读文档”，是读了也不照做。文档约束对这种“顺手省略参数”的行为无效。
@@ -21,6 +21,7 @@ AGENTS.md 阈值条补一句：grep 优先限定到目标业务目录，全 src/
 ...
 **assistant [peer=deepseek-harness-default-workspace]**: ...js:29` 已是 `?? 10_000`（今天早些时候已覆盖）。本轮仍报 ">15k" 是运行中旧进程，重启 web 后新会话生效。
 2. **DBX 回写封脚本**：新增 [zentao-resolve.mjs](<D:\repository\skills\zentao-analyzer\zentao-resolve.mjs>)，参数只暴露 `bugId` 和 `commentHTML`，生成全套 8 步 `mcp_gateway` 调用（每步必带 `connection_name`）及核验点，已自测通过；[DBX.md](<D:\repository\skills\zentao-analyzer\DBX.md>) 回写段改为「首选跑脚本，手工流程仅降级用」。同时按上轮观察去掉了 commit 后第二次无 session 复核的冗余要求。...
+
 
 <!-- MEMORY_FIELDS
 {

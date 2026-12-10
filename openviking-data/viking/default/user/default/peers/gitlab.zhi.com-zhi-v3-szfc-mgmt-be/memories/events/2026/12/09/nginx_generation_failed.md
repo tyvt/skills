@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, running gen_nginx_sites.ps1 to regenerate nginx site configs failed with PowerShell parse errors. PowerShell 5.1 read the no-BOM UTF-8 file as GBK, garbling Chinese comments and corrupting here-strings. The script did not execute, so the 33 existing conf files remained intact. PowerShell 7 (pwsh 7.6.9 at C:/Program Files/PowerShell/7/pwsh.exe) was found available, and a retry with pwsh was planned.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...--- generate conf ---
@@ -124,6 +124,7 @@ C:/Program Files/PowerShell/7/pwsh.exe
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: Conf dir intact (33 files, no deletion). `pwsh` 7.6.9 available — it reads UTF-8 by default. Retrying with pwsh (changed tool, not re-sending same form).
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,8 +1,10 @@
-# Summary
-On 2026-12-09, an attempt to call dbx_execute_batch failed with SQL_BLOCKED because high-risk SQL is disabled in DBX MCP settings.
-# 2026-12-09 (Wednesday) ChatLog:
+
+# 摘要
+2026-12-09，一次调用 dbx_execute_batch 的尝试失败并报 SQL_BLOCKED，原因是 DBX MCP 设置中禁用了高风险 SQL。
+# 2026-12-09（星期三）聊天记录：
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: Error: dbx/dbx_execute_batch reported an error:
 Error [SQL_BLOCKED]: High-risk SQL is disabled in DBX MCP settings.
+
 
 <!-- MEMORY_FIELDS
 {

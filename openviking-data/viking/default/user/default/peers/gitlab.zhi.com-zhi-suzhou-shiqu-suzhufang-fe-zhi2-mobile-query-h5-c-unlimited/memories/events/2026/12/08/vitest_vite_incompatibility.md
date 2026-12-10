@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, running the focused remote-mapping regression test in the Suzhou flood-control C-end project failed at startup with ERR_PACKAGE_PATH_NOT_EXPORTED because vitest 5.0.5 imported './module-runner', which is not exported by vite; this was a pre-existing vitest/vite incompatibility, and the TypeScript build passed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房防汛C端"; cwdSource="workingDirectory"]
@@ -19,6 +19,7 @@ Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './module-runner' is not 
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The test can't run due to a pre-existing vitest↔vite incompatibility (same as history). The build (TypeScript) passes. Let me make one more careful attempt at the browser with clean process state and Windows-style paths.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Taixing G
+# Taixing G（记录）
 Taixing G is a property-management G project whose homepage is being updated under ZenTao 2981.
 ## Description
 - The project key is 泰兴G and the related chain id was 禅道2981泰兴G首页迁移.

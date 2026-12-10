@@ -1,6 +1,8 @@
-- During the opening phase, buy recommendations should account for real-time opening prices.
-- For dividend three-index signals, real-time prices should trigger an intraday price-gate warning only, not a final buy signal.
-- Final confirmation should use the close, and intraday simulation should stay separate from `is_buy_signal` and close-price backtest calculations.
+
+- 在开盘阶段，买入建议应考虑实时开盘价。
+- 对于分红三指数信号，实时价格只应触发盘中价格闸门预警，而非最终买入信号。
+- 最终确认应使用收盘价；盘中模拟应与 `is_buy_signal` 和收盘价回测计算保持分离。
+
 
 <!-- MEMORY_FIELDS
 {

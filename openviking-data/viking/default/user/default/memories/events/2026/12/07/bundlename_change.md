@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the user chose to change the suxiaofu HarmonyOS app's bundleName from com.szzfcjj.suxiaofu to com.zhishu.suxiaofu so it matches the release provisioning profile required for production signing.
 # 2026-12-07 (Monday) ChatLog:
 **assistant**: 已核对根目录材料。这是一套 HarmonyOS 生产签名材料，清单如下：
@@ -20,6 +20,7 @@ On 2026-12-07, the user chose to change the suxiaofu HarmonyOS app's bundleName 
 
 定了我再出实施计划并补齐签名配置。
 **user**: {"answers":[{"id":"bundlename","selected":["改用 com.zhishu.suxiaofu"]},{"id":"artifact","selected":["上架用 .app（APP Pack）"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

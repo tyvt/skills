@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the user selected "delete whole group" for cluster D in the fund repository, approving deletion of other independent research scripts: duckdb_market.py, 16 scripts/ files covering walk_forward, volatility_quantile, rqalpha, verify_*, and backtest_excluding_year, plus tests/test_walk_forward.py and tests/test_volatility_quantile_backtest.py.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: I've mapped the codebase with a corrected full-dotted import resolver and cross-checked dynamic loads and doc/script references. Here's what I found.
@@ -30,6 +30,7 @@ On 2026-12-07, the user selected "delete whole group" for cluster D in the fund 
 
 基线 pytest 正在后台跑。请逐簇确认（可点「删除整组」或「保留整组」，需要保留组内个别文件直接告诉我）：
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"cluster_a","selected":["删除整组"]},{"id":"cluster_b","selected":["删除整组"]},{"id":"cluster_c","selected":["删除整组"]},{"id":"cluster_d","selected":["删除整组"]},{"id":"cluster_e","selected":["删除整组"]},{"id":"cluster_f","selected":["删除整组"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

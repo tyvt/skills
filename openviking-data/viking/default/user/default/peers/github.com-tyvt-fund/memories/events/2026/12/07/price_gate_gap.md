@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant identified that adjusting spread and PE could not suppress buying at price highs because the B gate at dividend_data.py:240-252 only checked spread quantile and PE quantile and skipped price position through an early return; a new price-location veto such as an annual-range position cap would be a production change not covered by the first ablation.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -64,6 +64,7 @@ On 2026-12-07, the assistant identified that adjusting spread and PE could not s
 - 新增脚本与产出按你的选择**暂不提交**；要保留或清理请告知。
 - 要不要我接着做"加价格位置闸门"的第二轮消融？（能直接回答高点买入能不能被压住）
 **user [peer=github.com-tyvt-fund]**: 直接推进第二轮消融。 用价格位置（偏离 252 日高点）去和现在的 B 闸门做逻辑与（AND）。
+
 
 <!-- MEMORY_FIELDS
 {

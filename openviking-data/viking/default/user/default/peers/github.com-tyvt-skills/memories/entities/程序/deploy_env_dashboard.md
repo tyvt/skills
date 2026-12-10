@@ -1,4 +1,4 @@
-# deploy_env_dashboard
+# deploy env dashboard（实体记录）
 deploy-env 多环境部署看板，用 SQLite 注册表管理各项目的环境端口、nginx 站点与登录凭据。
 
 ## 基本信息
@@ -16,6 +16,17 @@ deploy-env 多环境部署看板，用 SQLite 注册表管理各项目的环境�
 - 用户 2026-11-25 决定：账号与密码两类都补齐、明文写入数据库（覆盖"密码不入库"约定）、先修错配引用
 - 明文入库需改表结构与 api.py，属代码改动，须过 plan_review 计划门后方可动手
 - 恢复交接文档 HANDOFF-CHAIN-deploy-dashboard-credentials-hop1-20261125-0910.md：隐私库 4 组凭据 + 对话记录 5 条历史账号 + 6 项待办
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "程序",
+  "name": "deploy_env_dashboard",
+  "source_extraction_id": "5a1bdecf0086456ba96bc0a7cf696695",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

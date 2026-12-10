@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 第三阶段，用户重启 DSH Web（PID 16488，10:30:47）后，blockBuildLint 规则开启并实测验证：npm run build、tsc -b、eslint . 均被 [orchestrator-gate] 拦截，单文件 eslint 放行；同步修正两条陈旧 selftest 断言，80 项通过。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 重启好了
@@ -40,6 +40,7 @@ M1/phase-2/phase-3 all verified live. Let me update todos and present the final 
 - `dsh/orchestrator-gate/selftest.mjs`：修正两条随开关翻转的陈旧断言（"build off by default"→on；config 关不掉硬编码 true），**selftest 80 项通过**
 
 这些改动未提交，当前在上次提交 `9acaf317` 之后又有两处修改（`lib/index.js` + `selftest.mjs`）。如何处置？
+
 
 <!-- MEMORY_FIELDS
 {

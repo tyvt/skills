@@ -1,4 +1,4 @@
-# Backtest Max Drawdown Caliber
+# Backtest Max Drawdown Caliber（记录）
 Current production maximum-drawdown calculations use cash-flow-adjusted unitized NAV in Python and HTML, so the earlier cash-inflated-NAV concern is no longer the production behavior as of 2026-12-09; price-column caliber differences are recorded in the separate backtest report mismatch card.
 
 ## Current Calculation

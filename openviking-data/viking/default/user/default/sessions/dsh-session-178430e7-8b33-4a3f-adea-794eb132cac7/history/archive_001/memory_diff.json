@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-178430e7-8b33-4a3f-adea-794eb132cac7/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T03:52:16.988769+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/查重回显误判修复.md",
+                "memory_type": "events",
+                "after": "# Summary\n多仓库记忆提取管道交接文档记录，hop7 已修复 scripts/memory-pipeline/extract_decisions.py 中 _ov_search_dup 的查重回显误判：新增纯函数 _dedup_hit，先将 ov 输出按行过滤掉以 cmd: 开头的回显行，再判断 dedup_key 是否命中，并保留异常时 fail-open 返回 False；同步在 selftest 中增加两条查重回显回归断言。2026-12-10 验证 python extract_decisions.py --selftest 返回 rc=0（六项通过）、--check 返回 rc=0（repos=141、en=8、zh=8、skip=3）。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...json` 仍 NOT FOUND。判定 server 仍在 ingest，**未重启**（遵 §8）。\n  - **修复 `extract_decisions.py`（已批准计划 Phase2「search 语义查重」覆盖，gate 满足）**：\n    - 新增纯函数 `_dedup_hit(out, ck)`：对 `out.splitlines()` 过滤掉以 `cmd:` 开头的行再拼回正文，再 `ck in body`。`_ov_search_dup` 改为调用它，保留 `except → False` fail-open。\n    - selftest 增两条回归断言：`cmd:` 回显行不算命中；结果正文含 `dedup_key: <ck>` 才算命中。print 改「六项通过」。\n    - 验证：`python extract_decisions.py --selftest` rc=0（六项通过）；`--check` rc=0（repos=141, en=8, zh=8, skip=3）。\n  - 实测输出格式（供复用）：`ov search \"决策\" --limit 2` rc=0 时 stdout 首行 `cmd: ov search --uri= -n 2 \"决策\"`，其后 `[N results]` / ranked 行 / `1. memory · Level 2 · score` / URI / frontmatter 摘要。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/交接跳数上限决策.md",
+                "memory_type": "events",
+                "after": "# Summary\n多仓库记忆提取管道交接文档记录，chain_id 为「多仓库记忆提取管道」；文档第 5 节采用 maxHops=10 并以交接文档为准（hop7 已声明该原则，与 AGENTS.md「不设 maxHops」存在张力）。2026-12-10 本跳 hop=8 小于 10 且第 4 节未完成项非空，因此确认续接而非终止链路。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...不要重启全量，改为记录原因并只跑 extract 单仓链。\n\n## 关键决策与约束\n- `chain_id=多仓库记忆提取管道`；`hop=8`；`maxHops=10`；`原始目标=<第2节逐字>`；`完成判定=第4节 6 项全部完成且全量导入有明确终态（rc/[summary] 或注明卡死）`。\n- reminder「hop≥10 终止」与 AGENTS.md P0「不设 maxHops」冲突；文档 §5 采用 maxHops=10（hop7 已声明「以文档为准」），hop=8<10 不影响续接。\n- 计划 `D:\\plan\\skills\\session-96956cc5-...md` status=approved, human_confirmed=true, approved_sha256=ae9a4501652a728bd7c84285a37efd77b637ca964768b456bc9e0d2faf762198。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/全量导入卡滞观察.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10 复探多仓库记忆提取管道的全量导入：PID 33072 及 ov 子进程仍存活，但 import_full.out.log 停在 [import 2/122] estate-manage/zhi2-autonomy 且自 11:24:34 起未推进，import_full.err.log 为 0 字节，extract_state.json 仍未找到，判定服务端仍处于 ingest、未重启全量导入。交接约定：若下次复探仍停滞且 ov 子进程 CPU 不增长则判为卡死，记录原因并只执行 extract 单仓链，不重复启动全量导入。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...勿重跑。\n- hop7（本跳）：\n  - 复探全量导入：PID 33072 alive（cpu 0.06s）、进程树 33072→ov 27880→py 12300→ov 35724（cpu 2.48s/14 线程，活跃），`import_full.out.log` 269 B 停在 `[import 2/122] estate-manage/zhi2-autonomy`（11:24:34 起未推进），err.log 0 B，`extract_state....\n...\n**user [peer=github.com-tyvt-skills]**: ...6. 提交推送（独立 worktree/repo-safety，逐路径暂存；改文件前先 todo_write 过 gate）。\n- **并入观察**：PID 33072 全量导入 <2/122 长时间停滞后，下一次复探若仍不动且 ov 子进程 CPU 不增长，判为卡死；...\n...\n**user [peer=github.com-tyvt-skills]**: ...45: - extract 写入链：**仍未跑通**——修复已完成，dry-run/单仓/批量/读回待下一跳执行。\n  46: - 全量导入：PID 33072 + ov 子进程 alive、日志停 2/122，**终态未确认**，下一跳复探。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/abandon_stuck_import.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the local-repository import process into OpenViking was judged stuck at [import 2/122]: the log mtime was 11:24:34 and unchanged for about 25 minutes, the child ov process CPU barely moved (hop7 2.48s to 2.84s), and no [summary] line appeared. The assistant decided not to restart it per the section 8 observation rule, recorded the terminal state as stuck, and proceeded with the extract single-repo chain only.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: PID 27880 cpu=0s threads=1\nPID 12300 cpu=0.078125s threads=1\nPID 35724 cpu=2.84375s threads=14\n--- out.log ---\n[discover] root=D:\\repository targets=122 (sub=72, main=50)\n[import 1/122] MicroCommunityWeb/<main> -> viking://~/resources/repos/MicroCommunityWeb\n  SKIP (exists)\n[import 2/122] estate-manage/zhi2-autonomy -> viking://~/resources/repos/estate-manage/zhi2-autonomy\n--- state ---\n{\n  \"last\": \"viking://~/resources/repos/MicroCommunityWeb\",\n  \"i\": 1,\n  \"total\": 1,\n  \"done\": 0,\n  \"skipped\": 0,\n  \"failed\": 1,\n  \"ts\": \"2026-12-10T11:15:55+0800\"\n}\n--- extract_state ---\n**assistant [peer=github.com-tyvt-skills]**: Import process is **judged 卡死**: still at `[import 2/122]` (log mtime 11:24:34, unchanged ~25 min), child `ov` CPU barely moved (hop7: 2.48s → now 2.84s), no `[summary]`. Per §8/并入观察 I will **not** restart it — record the terminal state (卡死) and proceed with the extract single-repo chain only.\n\nLet me inspect the script CLI before running the dry-run."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

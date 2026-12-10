@@ -1,4 +1,4 @@
-# controller-bench
+# controller-bench（实体记录）
 为编排器主控模型评测构造的轻量本地测试集。
 
 ## Description
@@ -11,6 +11,17 @@
 ## Significance
 - 由已有 T1–T7 改造与 planner 归因样本复用而成，比学术基准更贴真实瓶颈。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "本地测试集",
+  "name": "controller_bench",
+  "source_extraction_id": "1ce698b76d62418e9cd86dce74fedae1",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

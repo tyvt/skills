@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-09, a verificação confirmou que o indicador '触发-非触发后续差' (fwdGap6m/fwdValidCount) havia sido removido de `output/backtest/trade_inception_present.html`: a linha de estatísticas mostrava 'XIRR -2.8% · 持仓成本均价 26,719 点 · 持仓成本折价率 +3.7% · 最大回撤 -5.0% · 回撤持续 3日' sem o indicador, o recarregamento no navegador foi consistente, o console não apresentou erros e a captura de tela foi revisada e confirmada pelo usuário.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -30,6 +30,7 @@ image/png image, 1256x886 px, 99201 bytes
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/gap-remove-verify-20261209-110321.png>)
 **user [peer=github.com-tyvt-fund]**: Presented C:\Users\Administrator\AppData\Local\Temp\gap-remove-verify-20261209-110321.png
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"verify_ok","selected":["验证通过，提交并推送（推荐）"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

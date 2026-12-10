@@ -1,4 +1,4 @@
-# OpenViking
+# OpenViking（实体记录）
 OpenViking 是与会话记忆提交、任务处理和归档状态查询相关的服务。
 
 ## 接口与数据位置
@@ -14,6 +14,17 @@ OpenViking 是与会话记忆提交、任务处理和归档状态查询相关的
 - 2026-11-26 全量本地 meta 复审显示 1167 个会话，零记忆会话 94 个，与 hop1 基线一致且未恶化；tasks 中 19 条 failed 均为 2026-11-14 Ollama 断连历史记录。
 - 2026-11-26 复审确认交接时 running 任务 a5cb1ce1 与 2cad5f5f 已自然完成，当前 3d40517e 为正常滚动任务，服务 /health 返回 ok。
 - 2026-11-26 收尾时 hop2 文档追加 hop3 收尾段，5 个 11 月 26 日临时产物已删除，11 月 14 日历史脚本保留。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "软件服务",
+  "name": "open_viking",
+  "source_extraction_id": "684cedf79d92428fa171c40b9f5f691f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

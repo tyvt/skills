@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, agent-browser auto-launch failed with 'Failed to create temp profile dir: 文件名、目录名或卷标语法不正确' (os error 123) because TEMP/TMP used the short-name path C:/Users/ADMINI~1/AppData/Local/Temp. The background screenshot job bash-f07df6e32bfa4f8d was cancelled. After setting long-form temp paths (C:/Users/Administrator/AppData/Local/Temp), the browser relaunched successfully at http://127.0.0.1:8098/#/login with session bug7312-hop19-cc910e265cf3.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产监测V3"; cwdSource="workingDirectory"]
@@ -28,6 +28,7 @@ No active sessions
   http://127.0.0.1:8098/#/login?redirect=%2Findex
 
 [still running after 120000ms; moved to background job bash-3c1d8a367f034f01 ("Relaunch browser with long-form temp paths")]...
+
 
 <!-- MEMORY_FIELDS
 {

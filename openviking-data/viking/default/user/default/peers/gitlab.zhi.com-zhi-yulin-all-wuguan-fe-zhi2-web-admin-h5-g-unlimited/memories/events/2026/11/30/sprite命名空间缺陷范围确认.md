@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-30 排查 D:\repository 下全部项目：15 个项目含 generate-sprite.js，其中 14 个仍使用有缺陷的 xmlns:link（产品2.0、保障房G、园区物管2.0、宜兴公共收益、惠山二期G、无锡锡山V2、江阴公共收益、泰兴G、淮安存量房、淮安物管、省协会G、苏住房G、苏州市房地产监测V3、门户），仅榆林G 已改为 xmlns:xlink；另 产品2.0/dist/.../sprite.svg 是唯一入 git 的错误 sprite 构建产物。14 个仓共用同一错误行（多数在第 84 行，两处在第 44 行），部分仓库工作区不干净。
 # 2026-11-30 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-yulin-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 排查所有D:\repository下面的项目，存在相同问题的都要修复
@@ -15,6 +15,7 @@ Before editing, I need the exact line content and git state per repo to write an
 ...
 **assistant [peer=gitlab.zhi.com-zhi-yulin-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: ...- **排查结论（已完成，勿重跑）**：`D:\repository` 下 15 个项目含 `generate-sprite.js`，其中 **14 个仍是 buggy `xmlns:link`**（产品2.0、保障房G、园区物管2.0、宜兴公共收益、惠山二期G、无锡锡山V2、江阴公共收益、泰兴G、淮安存量房、淮安物管、省协会G、苏住房G、苏州市房地产监测V3、门户），仅榆林G 已修。另 `产品2.0/dist/.../sprite.svg` 是唯一入 git 的错误 sprite。
 - **未完成**：写计划→审核→人工确认→14 仓批量修复→build→验证（范围待用户裁决）→逐仓 wincred 提交推送→清理。...
+
 
 <!-- MEMORY_FIELDS
 {

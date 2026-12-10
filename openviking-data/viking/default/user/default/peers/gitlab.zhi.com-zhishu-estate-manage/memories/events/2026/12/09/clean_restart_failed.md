@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the clean restart failed because RedissonClient bean creation raised `UnknownHostException: Failed to resolve 'redis' after 2 queries` with Nacos `shared-redis.yml` using host `redis` and port 6379; port 9606 had no listener afterward.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -39,6 +39,7 @@ Caused by: java.net.UnknownHostException: Failed to resolve 'redis' after 2 quer
 === start scripts in repo ===
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

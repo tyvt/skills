@@ -1,4 +1,4 @@
-# deploy-env skill
+# deploy-env skill（记录）
 The deploy-env skill provides multi-environment deployment lookup and login by mapping one dist build to backend targets based on access port.
 
 ## Design

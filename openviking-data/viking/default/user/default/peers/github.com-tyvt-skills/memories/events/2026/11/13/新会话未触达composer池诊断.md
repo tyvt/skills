@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 助手诊断确认 composer 仅挂在 code_edit_with_signal 一个池（config.yaml:84，2026-11-13 恢复），而新会话任务（session-acafac8d，2026-11-12 17:45）12 次调用全为 workbuddy/deepseek-v4.1-flash，角色分布 pwsh×9、plan×1、summarize×1、plan_review×1，无任何一步调用 code_edit_with_signal；route.jsonl 显示真实任务为 npm run build×3、eslint×2、目录列举×3、Select-String×1，规划器全部正确派给 pwsh，故 composer 未被使用是执行类任务形态决定而非配置丢失。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 新执行的任务即使用了编排器，依然没有使用composer模型
@@ -22,6 +22,7 @@
 - `op:"full"` 的请求里明确写「由 code_edit_with_signal 生成代码」，否则规划器默认把活派给 pwsh
 
 另外注意：主控自己用 edit/write 改文件不经过编排器，天然与 composer 无关。...
+
 
 <!-- MEMORY_FIELDS
 {

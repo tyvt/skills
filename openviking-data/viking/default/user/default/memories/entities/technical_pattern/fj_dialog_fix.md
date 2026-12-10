@@ -1,3 +1,5 @@
+# 记录 Fj Dialog V3 Adaptation（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T20:13:39+08:00

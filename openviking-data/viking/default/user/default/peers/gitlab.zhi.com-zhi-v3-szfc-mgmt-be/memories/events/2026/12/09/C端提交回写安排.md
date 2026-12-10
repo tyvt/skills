@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 交接记录显示，后续需在后端 worktree `feature/story1546-cend` 与前端新仓深化 C 端 mine/进度节点并提交，再回写禅道附图；禅道任务约定确认通过即默认提交、推送和回写，除非用户明示暂不提交。
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...index「请求失败」提示由此项解决。
@@ -6,6 +6,7 @@
 41 |
 42 | ## 关键决策与约束
 43 | - **链路元信息（首行）**：`chain_id=story1546-fe-be-dev`、`hop=19`、不设 maxHops（AGENTS....
+
 
 <!-- MEMORY_FIELDS
 {

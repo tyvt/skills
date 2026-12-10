@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09 约07:14，用户发现 dsh web 在运行但 OpenViking 未启动。助手核查确认 dsh web（pid 2448，监听 127.0.0.1:3080）运行中，而 OpenViking（端口1933）未监听、无进程；随即通过 C:\Users\Administrator\.openviking\start-server.bat 拉起 OpenViking，约8秒后端口1933恢复监听、openviking-server.exe 运行，长期记忆服务恢复正常。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 可以做一个监听任务吗？如果启动dsh web的时候没有启动openviking，自动启动。目前好像就没启动
@@ -42,6 +42,7 @@ Let me write the watchdog and kick off OpenViking in parallel.
 一个说明：OpenViking MCP（记忆库）在这个会话里是断开的，所以没法直接读它的 peer 记忆；不过注入的索引已确认 `start-server.bat` 就是官方启动路径，我用的就是它。
 
 另外，新脚本落在 `C:\Users\Administrator\.openviking`（它自身是个 git 仓库，放的是 OpenViking 运行/配置数据，不是项目源码）。按规则需要跟你确认是否提交：
+
 
 <!-- MEMORY_FIELDS
 {

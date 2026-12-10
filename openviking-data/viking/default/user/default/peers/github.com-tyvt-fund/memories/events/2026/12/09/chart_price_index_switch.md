@@ -1,7 +1,9 @@
-# Summary
-On 2026-12-07, the user required keeping backtest computation data unchanged while switching the HTML chart to live price-index data aligned with intraday real-time prices; because Tencent/market feeds provide no real-time total-return level, only the chart side could be switched to the price index.
-# 2026-12-09 (Wednesday) ChatLog:
-**user [peer=github.com-tyvt-fund]**: ...- On 2026-12-07 the user required that backtest computation data stay unchanged while the HTML chart must use live price-index data aligned with intraday real-time prices; because Tencent/market feeds provide no real-time total-return level, only the chart side can be switched to the price index.
+
+# 摘要
+2026-12-07，用户要求保持回测计算数据不变，同时将 HTML 图表切换为与盘中实时价格对齐的实时价格指数数据；由于腾讯/行情源不提供实时全收益净值，只有图表侧可以切换为价格指数。
+# 2026-12-09（星期三）ChatLog：
+**user [peer=github.com-tyvt-fund]**：...- 2026-12-07 用户要求回测计算数据保持不变，而 HTML 图表必须使用与盘中实时价格对齐的实时价格指数数据；由于腾讯/行情源不提供实时全收益净值，只有图表侧可以切换为价格指数。
+
 
 <!-- MEMORY_FIELDS
 {

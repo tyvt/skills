@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 As of 2026-12-08, the frontend build had not been executed because node_modules was empty; npm install was required first, using a background job with watchdog and job_output checks every half minute.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...缺依赖记「未执行+原因」。
@@ -10,6 +10,7 @@ As of 2026-12-08, the frontend build had not been executed because node_modules 
 ...
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...其余原始字段实体具备。
 63 | - build 依赖：先 `npm install`（node_modules 0 条）；>30s 后台 + watchdog + 每半分钟 job_output；长命令禁 orchestrate execution，用 pwsh run_in_background。...
+
 
 <!-- MEMORY_FIELDS
 {

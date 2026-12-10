@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the temporary script `C:\Users\Administrator\AppData\Local\Temp\t3230_browser_probe.sh` was created to open the site, log in, navigate, and screenshot in one process because the browser daemon died when its parent bash command ended, and a background job was started.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The daemon dies when I kill the parent job. Let me run open + snapshot together in one background job so the daemon survives.
@@ -39,6 +39,7 @@ Created file
 </content>
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产监测V3"; cwdSource="workingDirectory"]
 started background job bash-c7d06b7549e94688 ("Run in-process browser probe script")
+
 
 <!-- MEMORY_FIELDS
 {

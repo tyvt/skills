@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, zentao bug 7418 (a voting-record overreach issue in the owner-decision module) was resolved and written back to the new zentao database. tiany performed the write-back: zt_bug status became resolved, resolution fixed, resolvedBuild trunk, resolvedBy tiany, resolvedDate 2026-12-09 13:58:54, assignedTo zszhangguojian (the original reporter), and lastEditedBy tiany. A resolved action by tiany and a 1592-character HTML comment covering root cause, fix, verification, and commit SHAs were inserted into zt_action. Root cause was getMaintainResult not performing a data-range self-check while the frontend omitted rangeId, causing full decisionId-based returns. The fix added selfDecisionRangeIds() with fail-closed behavior in APPDecisionServiceImpl.java and decisionRangeIds in DecisionView.java, on develop/v2.6.2. Commit SHAs recorded: zhi2-autonomy 38d71a9b285686e8c91ec2624a4028322c3f0093, parent repo a4179221dfe97e3c1abbfd9ca932a6fa38cc06d9, and huishan revert 7f2fbaed9e185cf573d0d3fdb634773516239770. In-transaction and post-commit verifications both passed, and the temp comment file was removed.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ### Statement 1
@@ -43,6 +43,7 @@ transaction_outcome: committed
 |---|---|---|---|
 | 842 | 914 | 629 | 289 |
 (1 rows, 2ms)
+
 
 <!-- MEMORY_FIELDS
 {

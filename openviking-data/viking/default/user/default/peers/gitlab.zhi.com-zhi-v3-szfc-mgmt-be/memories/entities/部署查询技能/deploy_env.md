@@ -1,4 +1,4 @@
-# deploy-env
+# deploy-env（实体记录）
 deploy-env 是用于多环境部署查询与登录的技能。
 
 ## 架构与数据
@@ -27,6 +27,17 @@ deploy-env 是用于多环境部署查询与登录的技能。
 - 看板默认显示 ****；点“显示”经 POST /api/account/reveal 取明文，未注入返回 need_reload。
 - 迁移脚本 migrate_projects.py 幂等、备份并记录审计。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-v3-szfc-mgmt-be",
+  "category": "部署查询技能",
+  "name": "deploy_env",
+  "source_extraction_id": "5a3e4b1dbe794b4895250635b50691ab",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

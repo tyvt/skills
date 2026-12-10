@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 On 2026-12-07, the user asked to keep only the code needed by the index panel, clean up the remaining code, and confirm each proposed removal with the user one by one.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: 仅保留指数面板需要的代码，其余代码清理一下，逐个和我确认
+
 
 <!-- MEMORY_FIELDS
 {

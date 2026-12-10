@@ -1,4 +1,4 @@
-# zhi2-maintenance
+# zhi2-maintenance（实体记录）
 Módulo backend do projeto 无锡锡山业主决策H5 usado para manutenção e serviços C-end.
 
 ## Alterações pendentes
@@ -10,6 +10,17 @@ Módulo backend do projeto 无锡锡山业主决策H5 usado para manutenção e 
 ## Contexto de sincronização
 - Em 2026-12-09, o pull ff-only deste módulo foi ignorado porque alterações locais seriam sobrescritas.
 - Os WIP eram código em desenvolvimento de outra pessoa e o código local permaneceu preservado após a verificação.
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited",
+  "category": "repositório",
+  "name": "zhi2_maintenance",
+  "source_extraction_id": "51db0d1acaee488c8931a3606a4af76a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

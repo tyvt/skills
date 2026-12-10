@@ -1,5 +1,7 @@
-- State explicitly in the audit summary whether any `body_changed` concurrency conflicts occurred during apply.
-- State explicitly in the audit brief when the memory bodies were not changed, no memories were deleted, no git commit was made, and intermediate files were kept under `~/.dsh/cache/memory-audit/`.
+
+- 在审计总结中明确说明 apply 期间是否发生过任何 `body_changed` 并发冲突。
+- 在审计简报中明确说明记忆正文未被更改、未删除任何记忆、未进行 git commit，且中间文件保留在 `~/.dsh/cache/memory-audit/` 下。
+
 
 <!-- MEMORY_FIELDS
 {

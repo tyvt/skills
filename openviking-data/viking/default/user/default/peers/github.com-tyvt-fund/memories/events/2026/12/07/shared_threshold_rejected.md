@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant concluded from the full ablation that the three indices reacted very differently to the same thresholds, so sharing one threshold set was unreasonable: H30269 had baseline negative alpha with a -0.46% trigger diff, 000922's spread gate had timing value that weakened when tightened from +1.08% to +0.54%, and 930955 was relatively insensitive with trigger differences around 1% and should mainly use daily DCA.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -63,6 +63,7 @@ On 2026-12-07, the assistant concluded from the full ablation that the three ind
 - 79 窗滚动回测：当前仓库无该脚本，未做。
 - 新增脚本与产出按你的选择**暂不提交**；要保留或清理请告知。
 - 要不要我接着做"加价格位置闸门"的第二轮消融？（能直接回答高点买入能不能被压住）
+
 
 <!-- MEMORY_FIELDS
 {

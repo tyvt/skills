@@ -1,3 +1,5 @@
+# 记录 Dual-End Bank Table Empty State（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T17:22:53+08:00

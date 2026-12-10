@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 User reported nginx warning about conflicting server name localhost on 0.0.0.0:8092 (2026-11-06). Assistant diagnosed two site configs (家园区一网通办H5.conf and 门户.conf) both listening on 8092 with server_name localhost. User decided portal keeps 8092 and 家园区 H5 moved to 8093. Assistant changed listen directive to 8093, verified nginx -t from D:/nginx shows no warning and exit code 0.
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 警告
@@ -53,6 +53,7 @@ That's the conflict. Let me read `门户.conf` around line 31 to see the full se
 补充说明：冲突只来自这两个 server 块（用 `nginx -T` 全量 dump 确认全配置里仅此两处 `listen 8092`），没有重复 include，也没有第三处占用。另，`sites-enabled/` 里那个 `门户.conf.bak-8099` 是 `.bak` 后缀、不被 `*.conf` include，不影响；保持不动即可。
 
 需要的话我也可以顺手帮你 reload，或把该 H5 站点里的端口相关引用一起核对一下。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, Spring Boot repackage failed because Windows could not rename `zhi2-maintenance-server.jar` to `.jar.original`. PID 11448, the old `zhi2-maintenance-server.jar` process listening on port 9605, was terminated; port 9605 was released and repackaging completed with BUILD SUCCESS.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -48,6 +48,7 @@ EXIT=0
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: **BUILD SUCCESS**，jar 323MB（园区分支是 fat jar，与惠山的 thin jar 不同）。重启 maintenance：
+
 
 <!-- MEMORY_FIELDS
 {

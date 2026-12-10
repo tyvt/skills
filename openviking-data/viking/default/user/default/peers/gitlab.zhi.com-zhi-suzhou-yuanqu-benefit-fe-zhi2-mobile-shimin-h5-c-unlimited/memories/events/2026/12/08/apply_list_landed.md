@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 By 2026-12-08, hop2 had already written src/pages_sinking_fund/api.js with fetchProjectApplyList calling GET /autonomy/publicity/owner/listProjectApply and src/pages_sinking_fund/apply-list.vue with projectId/stage inputs, single-result direct navigation, multiple-result showActionSheet, and card taps through onCardTap.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...用户三项确认（实施+已读UI+后端分支 yuanqu-wg），禁止再问。
@@ -8,6 +8,7 @@ By 2026-12-08, hop2 had already written src/pages_sinking_fund/api.js with fetch
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...java:72-112`。
 51 | - 已改前端(hop2)：`园区V2H5/src/pages_sinking_fund/{api.js,apply-list.vue}`、`src/api/property.js`、`src/pages_common/announcement/index.vue`。
 52 | - 待改后端：`D:\\repository\\estate-manage\\zhi2-autonomy\\zhi2-autonomy-server\\....
+
 
 <!-- MEMORY_FIELDS
 {

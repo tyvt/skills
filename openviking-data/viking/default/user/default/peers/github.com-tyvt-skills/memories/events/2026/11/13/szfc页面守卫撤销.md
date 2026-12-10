@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户明确表示不需要业务级 szfc-page-guard skill，助手将其删除，定位顺序与lint模板保留在 zentao-analyzer 双写 (2026-11-13)
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: szfc-page-guard是干嘛的？我不需要业务级别的
@@ -18,6 +18,7 @@
 **验证**：selftest 90/90 全绿（含 8 条 ask-guard 用例：补问 missing→block、合法二次 ask 不拦、高危豁免、跨 phase 不拦、mode 三档）、integration-test 16/16 全绿。构建基线不适用（本仓无 build 流程），以 selftest/integration-test 为验证门槛。
 
 **注意**：工作区还有大量**本次无关的预存在改动**（cost-meter/orchestrator-gate/token-guard 等其他插件、openviking-data 向量库），提交时需只挑本次范围（`dsh/AGENTS.md`、`dsh/agent-guard/*`、`dsh/scripts/ask-guard-promote.ps1`、`zentao-analyzer/SKILL.md`、`.plan/`）。
+
 
 <!-- MEMORY_FIELDS
 {

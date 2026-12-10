@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-27，助手多次尝试浏览器实机验证：起初 UAT 后端网关不可达（/code 返回 502、网关 HTTP 000，本地 8080 无服务）；用户称网关可达后，助手复测发现网关 HTTP 200 但浏览器访问 /code 返回 405，原因是 UAT nginx 将 /api/v3.0 重写为 /v3.0 而后端期望保留 /api/v3.0，验证仍被阻塞。
 # 2026-11-27 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7080
@@ -32,6 +32,7 @@ Let me verify the backend gateway reachability directly to document this clearly
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The nginx rewrite strips `/api/v3.0` → `/v3.0`, but this backend expects the `/api/v3.0` prefix. Let me confirm across a couple endpoints.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Confirmed root cause of the 405: the UAT nginx config has a wrong rewrite — it strips `/api/v3.0` to `/v3.0`, but the backend expects `/api/v3.0`. This is a deploy-config issue (`deploy-env` scope), not the app bug. Per the rules, I should fix the registry/board and refresh nginx. Let me load the deploy-env troubleshooting section.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The 405 is caused by the generated nginx config rewriting `/api/v3.0` → `/v3.0`, but the remote UAT gateway expects `/api/v3.0` intact. Let me check the generator to see whether this is registry-driven.
+
 
 <!-- MEMORY_FIELDS
 {

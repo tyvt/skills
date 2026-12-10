@@ -1,4 +1,4 @@
-# ZenTao Bug 6354
+# 禅道 Bug 6354
 禅道 Bug 6354：靖江商品房登录页三个注册按钮点击不跳转，2026-11-09 修复并 resolved。
 
 ## 描述与归属
@@ -21,6 +21,17 @@
 - 分支 taizhou-jingjiang-shangpinfang-dev-v1.0.0 提交 eff2b994，已推送 origin
 - 禅道 DBX 回写 status=resolved、resolution=fixed、resolvedBuild=trunk、resolvedBy=tiany、resolvedDate=2026-11-09 16:15:27
 - 新增 zt_action id=89485（含根因/修复/验证 1496 字备注）
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-taizhou-jingjiang-shangpinfang-fe-zhi0-web-admin-h5-g-unlimited",
+  "category": "禅道缺陷",
+  "name": "zentao_bug_6354",
+  "source_extraction_id": "7c519f5a9aad44dd937f91c65e673c68",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

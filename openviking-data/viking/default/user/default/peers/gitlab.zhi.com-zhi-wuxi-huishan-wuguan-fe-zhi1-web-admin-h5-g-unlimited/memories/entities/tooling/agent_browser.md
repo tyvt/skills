@@ -1,11 +1,13 @@
+# agent-browser（实体记录）
+
+
 # agent-browser
-Browser automation skill used for on-machine reproduction and read-only evidence gathering in web projects.
+用于 web 项目实机复现和只读取证浏览器自动化 skill。
 
-## Usage
-- Load the skill reference docs by grepping exact known paths before running; first-time channel probing for known precise reference paths is exempt.
-- Untrusted or self-signed certificates make navigation fail; relaunch with the `--ignore-https-errors` parameter to proceed.
-- Used on 2026-11-24 for read-only reproduction of task 2768 (Huishan maintenance fund voting URL) on https://180.101.184.99:8280.
-
+## 用法
+- 运行前先按已知精确路径 grep 加载 skill 参考文档；对已知精确参考路径的首次通道探测属豁免。
+- 不受信任或自签名证书会导致导航失败；用 `--ignore-https-errors` 参数重启以继续。
+- 2026-11-24 用于在 https://180.101.184.99:8280 上对任务 2768（惠山维修基金投票 URL）做只读复现。
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# dsh web
+# dsh web（记录）
 
 dsh web 是本地提供 Web 会话服务的客户端，监听 3080 端口，会话可用工具由 profile 与 cordis.patch.yml 预设决定。
 
@@ -13,6 +13,17 @@ dsh web 是本地提供 Web 会话服务的客户端，监听 3080 端口，会�
 - 验证新配置必须使用重启后新建的 web 会话；`dsh headless` 运行在 headless profile 下，不能用于验证 web profile。
 - 重启后新 web 进程的 PID 与启动时间晚于配置改动，是改动已加载的前提条件。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "开发工具",
+  "name": "dsh_web",
+  "source_extraction_id": "50e392acb9ff44f38b372081e2d2d8fc",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

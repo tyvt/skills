@@ -13,16 +13,16 @@
 - 门控流程：build → 确认验证环境 → agent-browser 实机验证 → 截图入会话+用户确认 → 提交推送 → 禅道回写 → 清理。
 
 ## 账号与会话
-- 区县测试账号 `6001039` / `ZS0001Aa!`，凭据出自禅道 6891 工单 steps（hop1 曾据此登录「测试吴中区」，2026-11-24 复核密码）。
+- 区县测试账号 `6001039` / `{{ov_privacy:ambiguous}}`，凭据出自禅道 6891 工单 steps（hop1 曾据此登录「测试吴中区」，2026-11-24 复核密码）。
 - 实机验证用自有 agent-browser 会话（如 `zt6891-cc910e265cf3`），机器上有并行任务会话（bug6899/bug6909）不可混用。
 
 <!-- MEMORY_FIELDS
 {
   "category": "部署环境",
   "name": "zhi3_verify_env",
-  "source_extraction_id": "26ec69cd8b614a4c8ea1e96576b5a8c9",
+  "source_extraction_id": "39db1634651d43259d7b4d86a8f08a61",
   "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
-  "version": 6,
+  "version": 7,
   "memory_type": "entities"
 }
 -->

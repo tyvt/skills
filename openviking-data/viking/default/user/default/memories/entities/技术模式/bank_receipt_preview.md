@@ -1,3 +1,5 @@
+# bank receipt preview（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T03:20:52+08:00
@@ -20,6 +22,16 @@ verdict_note: BankReceiptDetailDialog.vue 命中 publicReceiptDetailItems/vouche
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "bank_receipt_preview",
+  "source_extraction_id": "cdd213eb2a634e3fb3eece7b8099cf7a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

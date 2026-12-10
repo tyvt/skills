@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, exploration traced the 30-day-versus-90-day detail mismatch to web/advice_engine.js recomputeCondition, where low-detail text is generated from rc.lookback while the displayed condition name can remain a fixed 30-day label.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ✓
@@ -123,6 +123,7 @@ D:\repository\fund\scripts\ablation_price_gate.py
 139 |       var trend = conditions.find(function (c) { return c.name === '趋势熔断'; });
 [Notice: 1 rendered line(s) use reversible escapes; ops_edit_file matches oldText as raw bytes first, then as this displayed form decoded.]
 [Notice: 80 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=140; omitted=133; matched=272; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

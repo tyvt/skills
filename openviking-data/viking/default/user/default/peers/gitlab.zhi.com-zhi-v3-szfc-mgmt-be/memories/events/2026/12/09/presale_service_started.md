@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09 17:56:33, the story1546 presale service was started as background job `bash-bdc4791913ea4028` from the existing `zhi3-presale` fat jar with JDK21 and log `C:/Users/Administrator/AppData/Local/Temp/story1546-presale-hop30.log`; it was intended to serve port 9213.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: gateway 启动中（连 Nacos 需要时间）。并行启动 presale 9213（独立端口，无冲突）。
@@ -8,6 +8,7 @@ started background job bash-bdc4791913ea4028 ("后台启动 presale 9213（JDK21
 ...
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: START 2026-12-09 17:56:33 JAVA_HOME=D:/sdk/apps/temurin21-jdk/21.0.13-9.0 LOG=/c/Users/Administrator/AppData/Local/Temp/story1546-presale-hop30.log
 [status: running]
+
 
 <!-- MEMORY_FIELDS
 {

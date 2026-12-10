@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, an A/B backtest compared DUAL_PE_CLEAR_SELL_PCT 90 (current) versus 95 by overriding the environment variable without changing repository code; raising the threshold to move sell points later reduced returns, so keeping 90 was recommended. At threshold 90, STAR 50 (000688) had 1 sell, +68.3% return, +18.3% XIRR, -48.5% max drawdown, and ChiNext (399006) had 2 sells, +87.3% return, +14.6% XIRR. At threshold 95, STAR 50 had 2 sells, +59.1% return, +16.3% XIRR, and ChiNext had 1 sell, +37.4% return, +7.5% XIRR. Data was current to 2026-12-08; the baseline HTML was regenerated afterward to restore threshold-90 outputs, and no temporary files remained.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -70,6 +70,7 @@ On 2026-12-09, an A/B backtest compared DUAL_PE_CLEAR_SELL_PCT 90 (current) vers
 创业板指           399006      +14.6%
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

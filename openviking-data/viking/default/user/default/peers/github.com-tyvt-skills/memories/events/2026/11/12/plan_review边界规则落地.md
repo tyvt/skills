@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-12 决定把 plan_review 从方案文档质量门改为改代码前的实施门，并定下三条边界：仅代码改动送审、首轮≤4k、>3硬拒。助手将这三条写入 dsh/AGENTS.md 第25-29行，作为常驻规则立即生效，无需改插件。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...## 二、核心结论
@@ -45,6 +45,7 @@
 - 校验：已读回文件，三条规则确认落在 [dsh/AGENTS.md:25-29](dsh/AGENTS.md#L25-L29)。
 - build-gate 提示：本次改动为纯 Markdown 文档，无编译产物，未执行 `npm run build`（无代码改动，不适用）。
 - 改动落在 Git 仓库，需要我 **仅提交 / 提交并推送 / 暂不处理**？
+
 
 <!-- MEMORY_FIELDS
 {

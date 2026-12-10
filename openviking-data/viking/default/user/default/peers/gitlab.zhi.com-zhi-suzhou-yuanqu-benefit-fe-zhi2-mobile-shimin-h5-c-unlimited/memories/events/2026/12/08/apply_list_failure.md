@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the Y-stage maintenance apply-list page at http://localhost:8201/#/pages_sinking_fund/apply-list?projectId=64162&stage=Y showed a network retry error, and HAR capture showed GET /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=64162 returned HTTP 400 with body code 500 system exception and x-proxy-url http://172.10.12.20:8080/v2.0/autonomy/publicity/owner/listProjectApply?projectId=64162.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...✓ Request log cleared
@@ -57,6 +57,7 @@ TIMINGS 74.8750001027584
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Now I have the root cause evidence: `listProjectApply` returns **HTTP 400 / body `{"code":500,"msg":"系统异常"}`** with `x-proxy-url: http://172.10.12.20:8080/...` (the old instance gateway). Let me verify the Nacos autonomy instances to confirm the routing hypothesis.
+
 
 <!-- MEMORY_FIELDS
 {

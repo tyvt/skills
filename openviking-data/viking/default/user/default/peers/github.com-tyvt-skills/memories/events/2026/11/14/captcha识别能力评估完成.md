@@ -1,5 +1,6 @@
-# Summary
-2026-11-14 用户（github.com-tyvt-skills）反映 captcha 识图通过图形验证码能力很差，要求评估现有 skill 并结合历史会话给出优化方式。助手在本地 magpie 视觉网关实测：默认模型 `auto/hy3` 早在 2026-11-09 被确认不支持图像识别，正常噪声 24 张准确率仅 70.8%（17/24），换 `auto/deepseek-v4.1-flash` 达 100%（24/24）；极端噪声 30 张两者均降至约 53-57%，叠加多数投票(K=5)可回升至 73.3%。结论主因为默认模型选错而非识图能力本身，已输出评估报告（D:epository\skills\.tmp_cap\captcha-evaluation.md），纯评估未改代码，落地需走计划→送审→确认流程。
+# 摘要
+2026-11-14 用户（github.com-tyvt-skills）反映 captcha 识图通过图形验证码能力很差，要求评估现有 skill 并结合历史会话给出优化方式。助手在本地 magpie 视觉网关实测：默认模型 `auto/hy3` 早在 2026-11-09 被确认不支持图像识别，正常噪声 24 张准确率仅 70.8%（17/24），换 `auto/deepseek-v4.1-flash` 达 100%（24/24）；极端噪声 30 张两者均降至约 53-57%，叠加多数投票(K=5)可回升至 73.3%。结论主因为默认模型选错而非识图能力本身，已输出评估报告（D:
+epository\skills\.tmp_cap\captcha-evaluation.md），纯评估未改代码，落地需走计划→送审→确认流程。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 目前captcha识图给答案通过图形验证码的能力还是很差，评估一下现有的skill，给我一个优化方式，结合skill历史会话记录
 ...
@@ -34,6 +35,7 @@ OpenViking `login_ocr_workflow`（会话 44f9e8a5/be5b577d）记录：之前 Tes
 **assistant [peer=github.com-tyvt-skills]**: 已交付评估报告。总结一句：**识图差的主因是脚本默认用了不支持识图的 `auto/hy3`，换成 `auto/deepseek-v4.1-flash` 实测 70.8%→100%；再叠加多数投票/校验/换图重试可补齐噪声场景的鲁棒性。**
 
 需要我继续**落地改代码**的话告诉我，我会先出改动计划送审、再请你确认后动手。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11用户要求确认BASE从2026-11-04改为2026-11-06是否为完整交易日。通过lake_base.pick_base()返回2026-11-06，符合§1.2判据（全市场平均成交额≥前20日中位数80%），非盘中快照，验证通过。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-financial-data-lake]**: ...**
@@ -21,6 +21,7 @@ Let me run `pick_base` to confirm 2026-11-06.
 **assistant [peer=github.com-tyvt-financial-data-lake]**: Confirmed: **`pick_base()` returns 2026-11-06** — it IS the complete trading day per the §1.2 判据. So BASE 2026-11-06 is validated (small confirmation #4 resolved: ✓ valid).
 
 Now I have all the facts. Let me also confirm the bench logic detail and check what `df` contains after gap-drop to verify the bench-2 explanation.
+
 
 <!-- MEMORY_FIELDS
 {

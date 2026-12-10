@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户询问编排器 code_editor 是否默认只输出文本不直接写磁盘，若是保护机制要求在 AGENTS.md 增加「编排器默认只产出代码文本，落盘由宿主评估后执行」；提交 8a27f40「补充编排器只产出代码文本的约定」表明该约定已写入苏住房 G 仓库（2026-11-10）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ...验证测试：修好后，重新跑一次 op=full 的测试，用 python scripts/cost_bill.py 确认账单已经写入到了对应会话的 ID 下。
@@ -8,6 +8,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ...| 苏住房 G | `8a27f40` | 补充编排器只产出代码文本的约定 |
 
 `env/.env`、`e2e/std-evaluation/` 和 `worktrees/` 是原有未提交内容，没有纳入这次提交。...
+
 
 <!-- MEMORY_FIELDS
 {

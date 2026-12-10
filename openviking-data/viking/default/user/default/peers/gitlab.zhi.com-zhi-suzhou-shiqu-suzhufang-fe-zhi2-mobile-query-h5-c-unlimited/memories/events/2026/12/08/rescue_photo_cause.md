@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the assistant confirmed the rescue photo display root cause: rescueRowToRecord stored attachUrl in rescue but did not populate values.photos, while the detail template rendered photos from values.photos.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I have all evidence. The root cause is confirmed: `rescueRowToRecord` stores `attachUrl` in `rescue` but never populates `values.photos`, while the detail template renders photos from `values.photos`. Let me write the plan to the global plan directory.
@@ -7,6 +7,7 @@ On 2026-12-08, the assistant confirmed the rescue photo display root cause: resc
 <content>
 Created file
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

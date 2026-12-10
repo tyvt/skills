@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-10, ZenTao bug #6424 (AgencyPersonnelDetail.vue fix) was resolved via DBX transactional write-back. Bug state before: status=active, assignedTo=tiany, openedBy=zhunan, product=7, project=200, execution=201. The assistant performed UPDATE zt_bug to set status=resolved/fixed and resolvedBy=tiany, then INSERT zt_action resolved action; the transaction was committed and persistence verified.
 # 2026-11-10 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: I still need the DBX write-back SQL procedure. Let me read that middle section in a smaller window.
@@ -20,6 +20,7 @@ On 2026-11-10, ZenTao bug #6424 (AgencyPersonnelDetail.vue fix) was resolved via
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The diff is now exactly my one-file fix. The bug is **resolved in ZenTao** (status → `resolved`/`fixed`, verified persisted) and the code fix is verified via lint (no new hits) and build (exit 0).
 
 Per the repo's closing rules, I should confirm how you want the git change handled.
+
 
 <!-- MEMORY_FIELDS
 {

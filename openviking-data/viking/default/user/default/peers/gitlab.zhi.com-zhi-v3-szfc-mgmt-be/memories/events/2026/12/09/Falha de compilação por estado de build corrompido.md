@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-09, a compilação com JDK 21 do módulo zhi3-presale falhou ao ler o arquivo maven-status/compile/default-compile/inputFiles.lst com 'Input length = 1'; foi determinado que se trata de resíduo corrompido de uma compilação falha com JDK 8, não um problema de código, exigindo limpeza do diretório target.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...109:[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project zhi3-presale: Error reading old mojo status D:\repository\�����з��ز����V3��˲ֿ�-wt-story1546-cend\zhi3-presale\target\maven-status\maven-compiler-plugin\compile\default-compile\inputFiles.lst: Input length = 1 -> [Help 1]

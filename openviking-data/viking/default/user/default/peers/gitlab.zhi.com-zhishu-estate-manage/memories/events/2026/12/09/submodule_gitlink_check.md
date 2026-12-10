@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user compared parent repository e6f1e4f gitlinks against submodule develop/v2.6.2 branch HEADs in the estate-manage repository; most submodules initially appeared as DIFF while zhi2-autonomy showed OK. The assistant found the comparison command was buggy because rev-parse echoed non-existent local branch names verbatim, causing false DIFF reports, and re-checked accurately using remote branches.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -24,6 +24,7 @@ zhi2-property          DIFF  gitlink=797c6738 branch=refs/hea
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 刚才的对比命令有个 bug：`rev-parse` 对不存在的本地分支会原样回显字符串，导致误报 DIFF。我重新用远程分支准确核对——这才是回答你问题的关键。
+
 
 <!-- MEMORY_FIELDS
 {

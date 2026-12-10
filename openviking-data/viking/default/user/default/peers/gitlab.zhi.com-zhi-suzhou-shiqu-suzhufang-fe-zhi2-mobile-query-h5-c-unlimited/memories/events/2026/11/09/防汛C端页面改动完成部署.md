@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 助理将苏住房防汛C端移动查询H5数智页面的 <main> 上内边距由 pt-16 改为 pt-4，补全区域筛选 chips（顺序：全市数据/张家港市/常熟市/太仓市/昆山市/吴江区/吴中区/相城区/姑苏区/工业园区/高新区），保留末尾「…」按钮；改动写入 src/pages/data/ref-assets.ts（通过 REF_MAIN_HTML 注入渲染），构建产物更新到 dist，并通过 nginx 站点 防汛C端.conf（端口 8095，root 指向 dist）部署验证生效（390×844 截图确认）。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 上面空白太多，区域筛选不需要最后一个...有哪些区需要全部展示出来的
@@ -29,6 +29,7 @@
 ## 需要你确认的一点
 
 「区域筛选不需要最后一个 `...`」——我理解为「不需要只剩下省略号、后面的区要展开显示」，所以把区补全了但仍留了省略按钮。想确认下：
+
 
 <!-- MEMORY_FIELDS
 {

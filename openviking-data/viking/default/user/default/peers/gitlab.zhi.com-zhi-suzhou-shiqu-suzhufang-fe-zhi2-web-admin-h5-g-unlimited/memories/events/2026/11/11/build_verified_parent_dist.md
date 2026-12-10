@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-11, the zhi2-web-admin fix was verified via npm test (test-mode Vite build), which exited 0 (success). Vite's outDir resolves to the parent checkout D:\repository\苏住房G\dist (rootDir is the parent directory), so the submodule-local dist stayed empty while the artifact D:\repository\苏住房G\dist\index.html was generated. This corrected the ledger verification line from "未执行" to "通过".
 # 2026-11-11 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Now let me actually run the test-mode build (`npm test`) to verify the changes compile, rather than just writing "未执行". This is required for business code changes in this project.
@@ -16,6 +16,7 @@ On 2026-11-11, the zhi2-web-admin fix was verified via npm test (test-mode Vite 
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: `rootDir` resolves to the **parent** `D:\repository\苏住房G` (the main checkout), so Vite outputs to `D:\repository\苏住房G\dist`, not the submodule dir — that's why the submodule's `dist` was empty. Let me confirm the artifact landed there.
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Build succeeded — Vite emitted `D:\repository\苏住房G\dist\index.html` (exit 0). The submodule builds into the parent checkout's `dist`, which is why the submodule-local `dist` was empty. Let me correct the ledger's verification line from "未执行" to "通过".
+
 
 <!-- MEMORY_FIELDS
 {

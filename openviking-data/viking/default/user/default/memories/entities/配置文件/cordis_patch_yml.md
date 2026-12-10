@@ -1,3 +1,5 @@
+# cordis.patch.yml（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T05:52:16+08:00
@@ -17,6 +19,16 @@ DSH web profile 的补丁配置文件，路径 C:\Users\Administrator\.dsh\profi
 - standard 预设禁用 tool-schedule、tool-goal、tool-workflow（批 2 在 tool-workflow 加 disabled: true，diff 一行）。
 - 2026-11-14 将技能目录描述预算 catalogDescriptionMaxLength 由 120 改为 40（第 140、355 行）：总量 15.5k→14.9k、技能注入 766→461（约 −305 token/步），零功能损失。
 - 2026-11-14 在文件末尾追加 `- id: harness-dev-context` + `disabled: true`，dump 校验确认禁用生效、无真实 error；待手动重启后验收，预期系统提示 1.7k→1.1–1.2k、总量 ≈14.3k。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "配置文件",
+  "name": "cordis_patch_yml",
+  "source_extraction_id": "c1ce226d81f64754ab4e8bd1b7ab0720",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

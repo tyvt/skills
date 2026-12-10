@@ -1,3 +1,4 @@
+
 # Browser Gateway ERR_BLOCKED_BY_CLIENT Diagnosis
 Gateway `*.zhi.com` domains fail in agent-browser with ERR_BLOCKED_BY_CLIENT or silent timeout even though curl returns HTTP 200; the local-route proxy was adopted as the working form.
 
@@ -26,6 +27,8 @@ Gateway `*.zhi.com` domains fail in agent-browser with ERR_BLOCKED_BY_CLIENT or 
 - Earlier handoff docs were hop7 `D:/plan/无锡锡山V2/HANDOFF-CHAIN-bug7192-表决详情楼幢号模糊搜索-hop7-20261203-1023.md` and hop8 `D:/plan/无锡锡山V2/HANDOFF-CHAIN-bug7192-表决详情楼幢号模糊搜索-hop8-20261203-1029.md`; hop8 schedule was `schedule-d693e27c-deb9-4ff4-8acb-cbdf8dbfb5cb`, DTSTART 2026-12-03 10:30:12 +08:00, created only at delivery, status needed verification after 10:30:12, background open attached daemon cleaned with job_kill, and a todo list was required before landing handoff.
 - Hop9 then handed off to hop10 with doc `D:/plan/无锡锡山V2/HANDOFF-CHAIN-bug7192-表决详情楼幢号模糊搜索-hop10-20261203-1048.md` and schedule `schedule-2c329b83-c0ee-4f0c-8414-1cd39ed62a24` for 2026-12-03 10:49:05 +08:00, `new_once`.
 - Next hop should verify the fixed backend path (run local fixed backend or deploy gateway), search `10` to show `10幢` with API/SQL evidence, close stale dialogs in the UI, capture screenshots and get user confirmation, then commit/push, write back ZenTao 7192 with images and panel, and clean artifacts; plan approval and compile rc=0 are already done. Earlier direct-route ideas such as checking panel frontend_url/port, intercepting the 307 Location, and confirming 443 reachability are diagnosis options only.
+
+
 
 
 <!-- MEMORY_FIELDS

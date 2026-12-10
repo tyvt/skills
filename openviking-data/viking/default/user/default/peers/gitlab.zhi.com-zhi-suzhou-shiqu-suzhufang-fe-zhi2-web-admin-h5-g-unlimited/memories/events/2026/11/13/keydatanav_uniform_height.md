@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 In zhi2-web-admin (苏住房G) KeyDataNav.vue, the user required the red-boxed sub-data boxes to be the same height ("红色圈出要一样高度"). The earlier 40px fix had left a two-line box at 49px (left row2: 包干制/酬金制/信托制) while single-line boxes stayed 40px, so measured heights were 40/49/40. On 2026-11-13 the assistant changed `.kd__box` and `.kd__box--stack` to `height:50px; min-height:50px` (50px fits two lines without clipping); the company row (.kd__box--company, bottom row) was left unchanged. ESLint passed, `npm run build` exited 0, and a local nginx 8101 Playwright measurement confirmed all four box groups at h=50px. Committed locally as 4bfd385d9, then after a pull --rebase (remote had new commits from another session) pushed as 8bd507eab to develop/v2.6.2-suzhufang. The remote test env was still serving the old 40px build and needs a redeploy of 8bd507eab before users can verify via Ctrl+F5. Right card title wrapping to two lines still causes a small top offset, but that top-alignment concern was explicitly out of scope for this round.
 # 2026-11-13 (Friday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: User chose **uniform fixed 50px**. Let me finalize plan status, then implement. First I'll find the exact CSS lines in KeyDataNav.vue to edit precisely.
@@ -62,6 +62,7 @@ Let me clean up temp and give the final report.
 右卡因为标题「专业化物业管理住宅小区面积（万㎡）」较长会折成两行，导致它第一个框的**起点**比左卡略低十几个像素（这是顶端对齐问题，跟"高度是否一致"是两回事）。你这次要的是"一样高度"，这个已经 100% 做到了。如果你希望**连顶端也严格齐平**，我可以再把右卡标题压成单行（会截断长标题，用省略号+悬停提示），你要的话我继续弄。
 
 要我盯着测试环境、部署好了帮你确认一下吗？
+
 
 <!-- MEMORY_FIELDS
 {

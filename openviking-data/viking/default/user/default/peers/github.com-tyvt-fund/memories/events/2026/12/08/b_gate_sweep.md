@@ -1,3 +1,4 @@
+# 摘要
 # Summary
 The full spread/PE B-gate sensitivity sweep completed on 2026-12-08 with spread_floor=20 and pe_ceil values of 100, 80, and 70, writing the comparison report to output\ablation\b_gate_ablation.md.
 # 2026-12-08 (Tuesday) ChatLog:
@@ -11,6 +12,9 @@ started background job bash-d94ae34c9fff4551 ("Run full spread/PE B-gate sensiti
 
 ���ڶԱȱ��ѱ���: output\ablation\b_gate_ablation.md
 [status: completed, exit code: 0]
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

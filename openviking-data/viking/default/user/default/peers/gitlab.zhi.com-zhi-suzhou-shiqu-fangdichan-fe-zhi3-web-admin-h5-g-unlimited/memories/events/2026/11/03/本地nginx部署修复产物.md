@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-03，构建产物部署到本地 nginx 8098 并 reload，站点返回 200 且内容与产物一致；因 reload 未落到 nginx 目录，改到 `D:\nginx` 后重载成功。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6093
@@ -9,6 +9,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: reload 没落到 nginx 自己的目录，我改到 `D:\nginx` 再重载一次，并确认站点返回的是新包。
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 8098 已经在返回新包。我补一条台账里的验证记录，并核对工作区里哪些文件是这次改的。
+
 
 <!-- MEMORY_FIELDS
 {

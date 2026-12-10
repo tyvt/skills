@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 By 2026-12-07, the user reported that hovering the explanation icon had no visible effect; the native `title` tooltip was rejected as a solution.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...`
@@ -17,6 +17,7 @@ By 2026-12-07, the user reported that hovering the explanation icon had no visib
 ...
 **user [peer=github.com-tyvt-fund]**: ...html` == 2。
 62 | 3. agent-browser reload 页面，断言 `.cond-info` 的 `data-tip` 与 hover 可见，产出新截图按前端验证门内嵌 present，ask_user_question 请用户确认 hover 生效；...
+
 
 <!-- MEMORY_FIELDS
 {

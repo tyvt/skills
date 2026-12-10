@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, localhost:8152 was confirmed to serve a stale/different build with an element-ui loader (index-sH1s42eK.js) while the fresh dist used index-CoRQoyR9.js; checking which nginx site owned port 8152 and reloading it to serve the current dist was proposed as the next step.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Let me do one quick check — the local site seems to be serving a different/stale build (element-ui loader), which may be a fixable blocker.
@@ -19,6 +19,7 @@ src="./assets/index-CoRQoyR9.js"
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Confirmed: localhost:8152 is serving a **stale/different build** (element-ui, `index-sH1s42eK.js`) while the fresh dist is `index-CoRQoyR9.js`. Let me check which nginx site owns port 8152 and reload it to serve the current dist.
+
 
 <!-- MEMORY_FIELDS
 {

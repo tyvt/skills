@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, investigation found that login.vue's getCode() POSTs /code with skipCrypto via baseURL /api/v3.0. The remote gateway (openresty/1.21.4.1) returned 405 Not Allowed for all POST requests, including /api/v3.0/code and dictData/listByType, blocking login. Direct backend on port 9214 returned 400 for /code, /v3.0/code, and /api/v3.0/code.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...428 |     },
@@ -54,6 +54,7 @@ t.create({baseURL:"/api/v3.0",timeout:Jr.TIMEOUT_MS}))),xr):Promise.
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The remote gateway (openresty) returns 405 for POST — including dictData, so hop18's "200" was a GET. Login itself is blocked. Let me test the gateway directly to isolate.
+
 
 <!-- MEMORY_FIELDS
 {

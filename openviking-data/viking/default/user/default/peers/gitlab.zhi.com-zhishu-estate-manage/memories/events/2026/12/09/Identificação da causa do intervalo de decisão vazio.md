@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Foi determinado que o motivo pelo qual decisionRangeIds retornava vazio é a inconsistência na criptografia do número de identificação: o estado de login no Redis contém o número em texto claro, enquanto a tabela t_decision_response armazena uma string criptografada com SM4, impedindo a correspondência na consulta de retorno.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...util.HashMap","realName":"����ҵ��","idType":"01","phone":"{{ov_privacy:default:viking://~/privacy/credential/deploy_env-xishan-owner-h5-local#/values/username}}","realNameStatus":"1","idNumber":"320205199001010015"}}

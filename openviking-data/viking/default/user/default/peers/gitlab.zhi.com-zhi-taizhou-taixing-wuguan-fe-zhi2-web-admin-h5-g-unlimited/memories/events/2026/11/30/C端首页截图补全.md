@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-30，用户要求把 C 端 index-v2 截图做得更完整；随后重新登录刷新 token，设置 1440×2400 视口并使用全页模式重截，生成展示六大面板的完整截图并再次弹出验证门确认。
 # 2026-11-30 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: index-v2截图完整一些
@@ -17,6 +17,7 @@
 
 ![C端 index-v2 完整验证](<C:/Users/Administrator/AppData/Local/Temp/zentao-2981-C-v2-full-20261130-084315.png>)
 **assistant [peer=gitlab.zhi.com-zhi-taizhou-taixing-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: C 端截图已按你的要求重截为完整全页（此前只截到上半屏）。请确认验证门：
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,14 +1,16 @@
+# YuanquObligeeResponseVo（实体记录）
+
+
 # YuanquObligeeResponseVo
-Java DTO representing the Industrial Park ownership-verification query response.
+表示产业园权属核验查询响应的 Java DTO。
 
-## Description
-- Located in ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/suqian/dto.
-- Annotated with @Data and @JsonIgnoreProperties(ignoreUnknown = true).
+## 描述
+- 位于 ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/suqian/dto。
+- 标注了 @Data 和 @JsonIgnoreProperties(ignoreUnknown = true)。
 
-## Fields
-- SuoYouQuanZheng maps to a YuanquSuoYouQuanZhengVo object.
-- FangWu maps to a YuanquFangWuVo object.
-
+## 字段
+- SuoYouQuanZheng 映射到 YuanquSuoYouQuanZhengVo 对象。
+- FangWu 映射到 YuanquFangWuVo 对象。
 
 <!-- MEMORY_FIELDS
 {

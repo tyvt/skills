@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，用户反馈 zhi2-web-admin 外链登录更新后仍停留在登录页。助手用 Playwright 无头浏览器实测确认：外链 URL 为 `http://host/#/login?token=...`，token 位于 hash 内，而代码从 `window.location.search` 读取（为空），导致 token 从未写入、登录页原样停留。此前 f06ff0e 修复的 /login 分支跳转逻辑因 token 未进入而未触发。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.dev.zhi.com/
@@ -31,6 +31,7 @@
 真因确认：token 在 **hash 内**，而代码从 `window.location.search` 取，永远取不到。我上一轮改的 `/login` 跳转逻辑根本没被触发（因为 token 没进来）。
 
 修复：让 `main.js`、`router/index.js` 的 token 读取同时支持 search 和 hash 内的 query。先读 `main.js` 相关段确认改点：
+
 
 <!-- MEMORY_FIELDS
 {

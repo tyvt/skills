@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The outDir build path mismatch on dev_wuxi-sfb (无锡苏服办 release line) was fixed on 2026-11-04. Root cause: dev_wuxi-sfb used `uni build --outDir ../dist` while CI packaging expects `./dist` (matching dev main branch's fix from commit 9a2065d). The fix changed test/build scripts from ../dist to ./dist in package.json, done in an isolated worktree branch fix/ci-outdir-202608171350. Build was verified to produce dist/ in repo root and tar succeeded (exit 0, ~4.3MB). The fix was fast-forward merged into dev_wuxi-sfb and pushed to origin (b40d788..d778f9f).
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-mobile-admin-h5-c-unlimited]**: [0KRunning with gitlab-runner 16.9.0 (656c1943)[0;m
@@ -192,6 +192,7 @@ Now — per workspace rules, code changes must merge back to the original branch
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-mobile-admin-h5-c-unlimited]**: Now: merge into `dev_wuxi-sfb`, push, then re-cut tag `202608171350`.
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-mobile-admin-h5-c-unlimited]**: Fast-forward merge succeeded. Now push `dev_wuxi-sfb` and re-cut the tag to the new tip.
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-mobile-admin-h5-c-unlimited]**: Push succeeded (`b40d788..d778f9f dev_wuxi-sfb -> dev_wuxi-sfb`). The exit 1 is just PowerShell treating git's stderr output as an error. Now re-cut tag `202608171350` to the new tip.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the repair submission page at `#/pages_facility/repair/submit` visibly showed the pink on-site photo tip (`现场拍照`) beside the image-upload prompt, and an evidence screenshot was saved.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]
@@ -30,6 +30,7 @@ image/png image, 1256x1676 px, 66530 bytes
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]
 TS=20261207-162700
 ✓ Screenshot saved to C:/Users/ADMINI~1/AppData/Local/Temp/zentao-7315/submit-现场拍照-20261207-162700.png...
+
 
 <!-- MEMORY_FIELDS
 {

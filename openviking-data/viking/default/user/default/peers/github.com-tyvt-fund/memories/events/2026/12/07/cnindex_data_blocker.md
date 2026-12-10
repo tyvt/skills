@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a check of the fund repository's DuckDB found no `980081` or `480081` rows in `cn_index_indicator`, no `980081` cache files, and a CNIndex HTTP 404; because the table only contained `000688`, `000906`, `H30269`, `000922`, and `930955`, `980081` lacked the PE and dividend-yield history required for the requested dividend buy indicator.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Critical constraint identified: 980081 is a **CNIndex (国证)** index, and the requested buy indicator needs dividend yield + PE history — which memory says existing sources don't have for it. Let me verify the current data reality before deciding how to proceed.
@@ -26,6 +26,7 @@ kv_snapshot cols: ['snapshot_key', 'payload_json', 'fetched_at']
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: Confirmed the hard blocker: 980081 has **zero** PE/dividend-yield history in the DuckDB (`cn_index_indicator` only has 000688/000906/H30269/000922/930955), no cache files, and the CNIndex API returns 404. That's exactly the data the requested buy indicator needs. Let me read the current buy logic and 980081 metadata before framing options.
+
 
 <!-- MEMORY_FIELDS
 {

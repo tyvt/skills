@@ -1,3 +1,5 @@
+# 记录 SzForm Empty Validation Caused No Frontend Location（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T03:48:29+08:00

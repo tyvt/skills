@@ -1,4 +1,4 @@
-# CNI Value 100 Index (980081)
+# CNI Value 100 Index (980081)（记录）
 The CNI Value 100 Index (国证价值100指数, short name 价值100/JZ100, English name CNIV100) is a CNIndex-published A-share large-cap value style core index.
 
 ## Identity And Methodology

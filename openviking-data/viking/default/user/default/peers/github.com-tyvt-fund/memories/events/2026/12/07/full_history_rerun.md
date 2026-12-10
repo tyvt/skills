@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the full ablation was re-run over all available history, where sells actually occur, and output\ablation\cyb_dual_index_ablation.md was rewritten, completing in about 3 minutes.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 根因已找到：2015 年以来的区间完全没有任何卖出，因此 C 组全部静默退化为与基线相同。我会改用全历史区间重新运行，卖出实际上都发生在这一区间。
@@ -18,6 +18,7 @@ real	2m53.940s
 user	0m0.531s
 sys	0m0.281s
 [status: completed, exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

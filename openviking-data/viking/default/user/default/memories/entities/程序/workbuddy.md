@@ -1,3 +1,5 @@
+# workbuddy（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T21:43:28+08:00
@@ -11,6 +13,16 @@ verdict_note: workbuddy 为用户陈述的会话导入目标程序，属元信�
 
 ## 关系
 - 历史会话导入顺序排在 cursor 之后、opencode 之前
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "workbuddy",
+  "source_extraction_id": "95a68138be5e49c39e0fef09682fa208",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

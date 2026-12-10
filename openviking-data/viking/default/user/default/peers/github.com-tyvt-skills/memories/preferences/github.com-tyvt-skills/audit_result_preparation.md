@@ -1,6 +1,8 @@
-- Generate `result.json` by matching URIs and hashes directly from `select.json` instead of transcribing them manually.
-- Confirm all selected URIs resolve with current content through a batched read before writing verdicts; record any `NOT_FOUND` URI separately.
-- Include evidence-based notes with each verdict in `result.json`.
+
+- 通过直接从 `select.json` 匹配 URI 和哈希来生成 `result.json`，而不是手动抄录。
+- 在写入判定之前，先通过批量 read 确认所有选中的 URI 都能解析出当前内容；单独记录任何 `NOT_FOUND` 的 URI。
+- 在 `result.json` 中为每条判定附上基于证据的备注。
+
 
 <!-- MEMORY_FIELDS
 {

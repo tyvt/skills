@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user requested the Nacos config and discovery namespaces be explicitly set to `wuxi-xishan-benefit` instead of the default `zscloud`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...namespace `wuxi-xishan-benefit` 存在。
@@ -22,6 +22,7 @@ On 2026-12-09, the user requested the Nacos config and discovery namespaces be e
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

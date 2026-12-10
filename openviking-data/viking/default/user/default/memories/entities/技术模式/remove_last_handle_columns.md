@@ -1,3 +1,5 @@
+# Remove LAST_HANDLE_COLUMNS import from finished and process lists（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T21:50:47+08:00
@@ -22,6 +24,16 @@ In the 园区公共收益 (zhi2-web-admin) project, finished.vue (done list) and
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：3924b519-9c9c-4c23-8add-6fd9b72aa24a
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "remove_last_handle_columns",
+  "source_extraction_id": "f616b0996c1c4735810b158bfa040c14",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

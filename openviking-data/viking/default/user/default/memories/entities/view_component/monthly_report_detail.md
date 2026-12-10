@@ -1,4 +1,4 @@
-# monthlyReport/detail.vue
+# monthlyReport/detail.vue（实体记录）
 monthlyReport/detail.vue is the 2026-12-08 public query monthly report detail page in zhi2-web-admin.
 ## Layout and Attachments
 - The page had Headline "基本信息" with DetailTemplate contentInfo.
@@ -14,7 +14,6 @@ monthlyReport/detail.vue is the 2026-12-08 public query monthly report detail pa
 - Data included importVisible false, importMode 'month'/'all', saveType '1' for normal/import current month with backend recalculation, saveType '2' for import all without recalculation, draft/export loading flags, and form fields id, reportName, reportYear, reportMonth, regionCode, regionName, submitted, bizState, approveState, and submitTime.
 - Editability required formMode 'edit' and bizState 0.
 - contentInfo labels were 填报月份 and 行政区域.
-
 
 <!-- MEMORY_FIELDS
 {

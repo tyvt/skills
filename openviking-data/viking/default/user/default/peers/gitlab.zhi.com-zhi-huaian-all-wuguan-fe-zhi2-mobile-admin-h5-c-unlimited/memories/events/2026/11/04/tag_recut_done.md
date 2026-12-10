@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-04, after the outDir fix was merged and pushed to dev_wuxi-sfb, tag 202608171350 was deleted and re-cut to point to the new fixed commit d778f9f. The old tag had pointed to a790f5a7, which lacked the ./dist fix and caused the CI packaging failure.
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-mobile-admin-h5-c-unlimited]**: [0KRunning with gitlab-runner 16.9.0 (656c1943)[0;m
@@ -127,6 +127,7 @@ tar: dist/*: Cannot stat: No such file or directory
 如需触发流水线重跑，直接让 CI 基于新的 tag `202608171350`（或 `dev_wuxi-sfb`）重新构建即可，打包阶段不会再报 `dist/*` 找不到。
 
 > 注：本次构建的 `202608171350` 是 tag 而非分支；`dev_wuxi-sfb` 是 `dev` 之外的一条独立发布线（曾派生出 `bac8cb8` 把 outDir 改回 `../dist` 的提交）。若后续其它版本分支也是从老基线上出的，可能有同样问题，需要一并排查。
+
 
 <!-- MEMORY_FIELDS
 {

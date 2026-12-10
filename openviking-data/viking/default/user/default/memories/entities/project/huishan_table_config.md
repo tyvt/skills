@@ -1,4 +1,4 @@
-# Huishan Phase II G table column config
+# Huishan Phase II G table column config（记录）
 The custom table-column configuration feature (自定义表头 / 自定义列表显示) adds a config button to list pages and persists each user's visible columns.
 
 ## Infrastructure

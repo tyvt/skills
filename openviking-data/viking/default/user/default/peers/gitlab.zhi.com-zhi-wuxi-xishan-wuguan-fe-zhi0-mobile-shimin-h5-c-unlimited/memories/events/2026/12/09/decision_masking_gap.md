@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, while investigating why the "我的决策" decision-record list showed other owners' names including 周正清 and 吴灵燕, the investigation found that the `huishan` branch has no `maskPlayerNames` symbol and lacks the BUG #5508 name-masking fix present only on `yuanqu-wg`. The `huishan` branch intentionally returns other owners' records through optimization 35316, which queries by house instead of participant id, and `selectTMfDecisionRecordList` (`DecisionResponseMapper.xml:66`) has no `decision_id` filter in its first `<where>` clause. The user rejected the co-owner explanation, stating the displayed people were probably not co-owners, so verification of the actual query scope remained in progress.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ...cda42dec 2987 【惠山物管】业主表决-线下录票增加窗口期、批量导入功能
@@ -278,6 +278,7 @@ D:\repository\estate-manage\zhi2-autonomy\zhi2-autonomy-server\src\main\resource
 
 (Omitted 19097 bytes. Full formatted result stored at: C:\Users\ADMINI~1\AppData\Local\Temp\dsh-spill-6CAIQG\session-f54a5c75601f\05eb2325ce83-ops_grep.txt. Use read with offset/limit, or grep this path to search within it.)
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: The `<where>` clause I saw has no `decision_id` filter yet. Let me check the rest of it (lines 134-165).
+
 
 <!-- MEMORY_FIELDS
 {

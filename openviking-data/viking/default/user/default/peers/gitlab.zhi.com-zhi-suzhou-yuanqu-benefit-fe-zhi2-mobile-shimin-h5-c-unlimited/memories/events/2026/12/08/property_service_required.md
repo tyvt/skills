@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user instructed that zhi2-property must be started locally to verify the announcement mark-read chain, overriding earlier handoff guidance that no local property service existed and not to search locally; this local-testing requirement must not be skipped.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...9 | - hop15 用户选择：**「先修复已读接口500再提交」**，即修 500 → 解决 /read 404 → 重验 UI → 验证门 → 提交推送 + 禅道回写附图。
@@ -10,6 +10,7 @@ On 2026-12-08, the user instructed that zhi2-property must be started locally to
 62 | ## 新会话第一步...
 ...
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...29 | - 完成判定＝已读接口 200 + 红点消失 + 深链（hop15 已过） + 用户确认 + 提交推送 + 禅道 1497 附图回写 + 临时 nginx 还原 + 本地服务停 + 产物清零。...
+
 
 <!-- MEMORY_FIELDS
 {

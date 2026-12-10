@@ -1,4 +1,4 @@
-# Owner Committee Candidate Count Refactor (Story 1596)
+# Owner Committee Candidate Count Refactor (Story 1596)（记录）
 Story 1596 is a three-end development requirement on branch develop/v2.6.2 that splits owner-committee candidate counts into minimum and maximum values.
 
 ## Scope
@@ -18,7 +18,6 @@ Story 1596 is a three-end development requirement on branch develop/v2.6.2 that 
 
 ## Targets
 - C-end test account: 13251776788.
-
 
 <!-- MEMORY_FIELDS
 {

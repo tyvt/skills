@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a browser probe opened http://localhost:8103/#/login?redirect=%2Findex and confirmed the 苏州市房地产综合服务平台 admin login page with user and institution login tabs, captcha, and support contact.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: === OPEN 8103 ===
@@ -36,6 +36,7 @@ On 2026-12-09, a browser probe opened http://localhost:8103/#/login?redirect=%2F
 -rwxrwxrwx 1 Administrators None    53796 Dec  9 11:32 C:/Users/Administrator/AppData/Local/Temp/t3230-uat-probe.png
 [status: running]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: UAT shows the correct admin login with a captcha. There's a `captcha-recognizer` skill for this. Let me load it.
+
 
 <!-- MEMORY_FIELDS
 {

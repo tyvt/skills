@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, token-bearing endpoints returned `{"code":401,"msg":"无效的Token"}` from `SecurityUtils.java:68`; the chain was `HeaderInterceptor.java:34` injecting login state and `TokenService.getLoginInfo()` querying `login_tokens:user:<uuid>` in server-side Redis. New and old tokens had no session key there, no token returned `令牌不能为空`, fake token returned 500, a third token beginning `682a876a` caused 15-second timeouts on remote and local calls, and the diagnosis was a token/session Redis mismatch rather than a business-code problem.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...配置加载零 403。注意：那次能起靠的是当时 hosts 把 `redis` 指向 127.0.0.1 + portproxy 转发，现已全部回滚删除。
@@ -13,6 +13,7 @@ On 2026-12-09, token-bearing endpoints returned `{"code":401,"msg":"无效的Tok
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...55 | - 401 三种形态：无 token=`令牌不能为空`、假 token=500、会话不在 Redis=`无效的Token`；区分卡在哪层用无 token 对照。
 56 |
 57 | ## 新会话第一步...
+
 
 <!-- MEMORY_FIELDS
 {

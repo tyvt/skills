@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-03, rebuilding dist/Dota2Helper.exe first failed with PermissionError WinError 5 because two Dota2Helper.exe processes, PID 27572 and PID 31088, locked the old exe. The user closed them and the rebuild was retried without force-killing the program.
 # 2026-12-03 (Thursday) ChatLog:
 **user**: No module named 'edge_tts'
@@ -24,6 +24,7 @@ On 2026-12-03, rebuilding dist/Dota2Helper.exe first failed with PermissionError
 需要请用户关闭这两个进程，我才能重建 exe 替换文件。这是必须用户配合的一步（不能强杀用户正在用的程序）：
 **assistant**: 用户已关闭进程。确认无占用后重建：
 **assistant**: 进程已清空。重建 exe（后台）：
+
 
 <!-- MEMORY_FIELDS
 {

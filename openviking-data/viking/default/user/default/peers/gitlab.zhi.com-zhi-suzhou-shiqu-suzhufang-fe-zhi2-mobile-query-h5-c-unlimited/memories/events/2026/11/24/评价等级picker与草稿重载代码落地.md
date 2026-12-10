@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24，在 C 端仓库修改 3 个文件（未提交）：放开被注释的评价等级 picker、本地草稿改等级后按新等级重调 startCheck 重载题目并按 contentId 合并答案、扩展 startCheck 的 grade 入参类型；基线构建与改后构建 npm run build 均退出码 0。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6931
@@ -14,6 +14,7 @@ First, uncomment the picker and add the import:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Now let me run the post-edit build to verify compilation (with watchdog), and check the diff.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Build running. Let me collect the result.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Build passed (exit 0). Now the mandatory front-end validation gate: real-browser verification with screenshot evidence. Let me load the browser skill and deployment approach.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-28 from 13:34-13:49 with hop2 from 13:49-13:54, total memories were 6720, eligible pool 1655, sampled 45 never-checked items, and the remaining-unchecked count was not recomputed before handoff; verdicts were VALID 36 and INVALID 9. The first apply wrote 25 and skipped 20 because 18 URIs were hand-guessed instead of copied from select.json and space-to-underscore normalization caused additional skips. Results were rebuilt keyed by sha using exact source URIs and result_retry2.json was generated. A P0 handoff was triggered at 1.00M cost; doc D:/plan/skills/HANDOFF-CHAIN-memory-audit-20261128-hop1-20261128-214840.md was written with chain_id=memory-audit, hop=1/10, and a new_once next hop scheduled for 21:49:13 as schedule-b964f6cf. Hop2 retried apply with applied=17, invalid=0, skipped=3 (label-position, detail param validation without ID, apk static analysis), all accepted after filename-space URI normalization led to back_status=null and no retry. Cumulative writes were 25+17=42/45; final coverage was checked 5107/6720 = 76.0%, remaining unchecked 1613, cumulative valid 4317 and invalid 790. The hop2 brief used 1-based invalid numbering (#8, #11, #12, #25, #34, #42, #43, #44, #45) for the same 0-based #7, #10, #11, #24, #33, #41, #42, #43, #44; the localhost:5173 audit screenshot showed 36/9 before all writebacks landed.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ On 2026-11-28 from 13:34-13:49 with hop2 from 13:49-13:54, total memories were 6
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

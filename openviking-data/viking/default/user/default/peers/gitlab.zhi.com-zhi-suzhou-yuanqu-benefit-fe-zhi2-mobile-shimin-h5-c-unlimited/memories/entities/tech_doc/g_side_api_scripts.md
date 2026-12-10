@@ -1,4 +1,4 @@
-# G-Side API Scripts
+# G-Side API Scripts（记录）
 The G-side admin API scripts in TEMP sign requests with HMAC-SHA256 and read a Bearer token from a file.
 
 ## Query Script

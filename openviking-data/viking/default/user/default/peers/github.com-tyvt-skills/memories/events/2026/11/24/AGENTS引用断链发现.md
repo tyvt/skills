@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24，重叠分析中发现 AGENTS.md 引用的 concise-report（收尾规则）与 dsh-explore（探索子代理）两个 skill 都不在 ~/.dsh/skills，本会话无法加载，属于规则指向不存在 skill 的断链，建议补链接或把规则内联进 AGENTS.md。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 分析一下当前的skill或者插件，有没有重叠重复？
@@ -19,6 +19,7 @@
 
 ## 状态更正（2026-11-24 复核）
 `concise-report`、`dsh-explore` 现已链接到 ~/.dsh/skills 并可加载；`agent-cost-hygiene` 已由 commit 8872b3b4 删除。上述断链/未清理描述为当时快照，不再适用。
+
 
 <!-- MEMORY_FIELDS
 {

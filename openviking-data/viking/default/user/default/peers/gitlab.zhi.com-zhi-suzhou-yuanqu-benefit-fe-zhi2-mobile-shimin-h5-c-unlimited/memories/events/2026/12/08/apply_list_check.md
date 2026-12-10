@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 At 2026-12-08 16:41:11, browser verification found that type 2 budget Y and type 3 final J announcement deep links reached apply-list?stage=Y and apply-list?stage=J and rendered the 维修申请 page; data loading showed 网络异常/服务器异常 because listProjectApply hit the known gateway-401 limitation, while the route itself was judged correct. The assistant reported the type 2 DB row was present and the type 3 DB row was newly pushed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -56,6 +56,7 @@ Let me update todos and present the evidence for your confirmation.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 截图已入会话 + present（按验证门顺序，图在确认+禅道落图前不删）。
 
 需你确认一个**据实差异**：⑥选举、⑩表决页完全正常；②Y/③J 的 msgUrl 路由正确落到「维修申请 apply-list」（URL 带对的 stage），但数据接口 `listProjectApply` 触发网关 401，页面显示"网络异常"——这正是交接文档 §5 记录的已知限制，非本次改动引入。
+
 
 <!-- MEMORY_FIELDS
 {

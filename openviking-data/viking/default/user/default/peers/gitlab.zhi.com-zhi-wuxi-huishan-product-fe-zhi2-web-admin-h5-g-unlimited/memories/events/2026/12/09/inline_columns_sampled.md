@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, inline pages rendering `columns` were sampled from `D:\repository\惠山二期G\zhi2-web-admin\src\views`, including `bankagent/regulatoryAccount/index.vue`, `benefit/parkingSpace/index.vue`, `benefit/pubAdvertiseSpace/index.vue`, `benefit/pubOtherResource/index.vue`, `benefit/pubParkingRate/index.vue`, and `benefit/pubUseMoneyApply/index.vue`. `bankagent/regulatoryAccount/index.vue` used `operationButtons` in a `zs-button` loop, `zs-table-column v-for="column in columns" :key="column.prop" v-bind="column"`, `zs-operate-column` with `moduleName`/`businessName`, `moduleName: 'bankagent'`, `businessName: 'regulatoryAccount'`, and add permission `${this.moduleName}:${this.businessName}:add`. `benefit/parkingSpace/index.vue` used `zs-table-column v-for="(column, index) in columns" :key="index" v-bind="column"`, import URL `/${moduleName}/${businessName}/import`, `moduleName: 'benefit'`, `businessName: 'pubParkingSpaceDetail'`, operationButtons permissions for import, export, submit, approval, and remove, plus module/business-based `batchSubmit`, `export`, and `downloadExportTemplate` calls.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\惠山二期G"; cwdSource="workingDirectory"]
@@ -38,6 +38,7 @@ D:\repository\惠山二期G\zhi2-web-admin\src\views\benefit\pubUseMoneyApply\in
 313:        `${this.moduleName}/${this.businessName}/downloadExportTemplate`,
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,6 @@
-- Prefers BootCDN (https://www.bootcdn.cn/) as the CDN source for ECharts scripts in generated backtest HTML.
+
+- 在生成的回测 HTML 中，偏好使用 BootCDN（https://www.bootcdn.cn/）作为 ECharts 脚本的 CDN 来源。
+
 
 <!-- MEMORY_FIELDS
 {

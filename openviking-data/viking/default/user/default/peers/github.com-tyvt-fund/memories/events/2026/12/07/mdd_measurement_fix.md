@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the code showed that `simulate_nav_series` used `sell_fn`, not `valuation_sell_fn`, which explained earlier invariant MDD. Raw NAV drawdown also mixed cash flows, and an initial NAV-level maximum-drawdown check was invalid because buy deposits were double-counted. The measurement was changed to a cashflow-adjusted unitized NAV, and `CapitalTracker.record_buy` was aligned with the `simulate_nav_series` convention where buys add units and record deposits rather than reducing cash, producing sane MDD values.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...pct_change().dropna()
@@ -75,6 +75,7 @@ or_95      399006 {'nav_mdd': -81.87, 'buys': 879, 'sells': 2, 'xirr': 7.47}
 or_95      000688 {'nav_mdd': -19.27, 'buys': 320, 'sells': 1, 'xirr': 21.05}
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

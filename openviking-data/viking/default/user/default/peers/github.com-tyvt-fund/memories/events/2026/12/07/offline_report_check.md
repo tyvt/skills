@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, report.py ran offline with REPORT_RC=0 and generated the full signal table, including index signals and scoring notes.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...=== report.py offline ===
@@ -17,6 +17,7 @@ On 2026-12-07, report.py ran offline with REPORT_RC=0 and generated the full sig
 REPORT_RC=0
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

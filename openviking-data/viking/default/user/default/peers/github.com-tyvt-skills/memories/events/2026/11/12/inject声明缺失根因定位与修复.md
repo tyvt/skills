@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-12 定位 dsh-orchestrator-gate 插件未激活根因为 lib/index.js 第465行访问 ctx.tools.guard() 但未声明 inject=['tools']，cordis 抛异常致插件不激活；已将 inject 改为 ['tools']，同步 profile 副本，selftest 80 项通过，临时端口试启干净激活。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: Understood: you'll restart Web yourself; changes stay uncommitted in the workspace.
@@ -44,6 +44,7 @@ orchestrator-gate (dsh-orchestrator-gate): Error: cannot get property "tools" wi
 ### 未执行 / 待你做
 
 - **未重启 Web**（按你选择，你自己手动重启 PID 21876）。重启后请验证：`grep D:\repository\skills\scripts` 的拒绝文案必须以 `[orchestrator-gate]` 开头才算生效。...
+
 
 <!-- MEMORY_FIELDS
 {

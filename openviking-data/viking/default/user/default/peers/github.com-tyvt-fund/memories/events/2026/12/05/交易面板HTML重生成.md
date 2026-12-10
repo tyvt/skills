@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-12-05 要求重新生成 `trade_inception_present.html`。因上一轮回测用 `--no-refresh-panel`，建议卡仍显示旧的「近90日低点」；本轮运行 `python backtest.py --mode trade`（带面板刷新）重生成后，创业板指建议卡更新为「近30日低点」且为买入（价格 2,354.09，PEG 1.60≤2.2，近30日低 2,183.58，买入需≤2,401.94）；红利指数 H30269/000922 仍用各自 90 日窗口，6 只指数实时行情全部拉取成功。
 # 2026-12-05 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: trade_inception_present.html重新生成
@@ -16,6 +16,7 @@
 命令：`python backtest.py --mode trade`（全量回测 + 自动刷新面板），语法检查此前已通过，产物落 `output/backtest/trade_inception_present.html`、`trade_inception_present.md`，以及建议旁车 `trade_inception_present_advice.json`。
 
 工作区改动仍为：`config/cyb.py:28` 一行 + 回测产物刷新（生成文件通常不提交）；`docs/backtest_validation.md` 是此前分析的未跟踪文件，未动。
+
 
 <!-- MEMORY_FIELDS
 {

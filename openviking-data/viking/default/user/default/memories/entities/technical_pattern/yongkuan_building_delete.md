@@ -1,4 +1,4 @@
-# Disbursement Plan Building Delete Bug
+# Disbursement Plan Building Delete Bug（记录）
 ZenTao bug 7312 in 苏州市房地产监测V3 (Suzhou property test environment): deleting an already-selected building in the 预售资金银行监管-资金解款-用款计划备案 page leaves it displayed.
 
 ## Bug Details

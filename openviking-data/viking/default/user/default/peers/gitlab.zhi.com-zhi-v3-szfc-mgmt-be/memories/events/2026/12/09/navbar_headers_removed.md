@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a deterministic script removed one custom sticky navbar header block from each of 10 leaseContract Vue pages in 苏州市区租赁一件事H5; addPersonInfo, certificate, detailLeaser, detailTenantry, and index each lost 8 lines, while propertyVerify, stepAnnex, stepHouseInfo, stepLeaser, and stepTenantry each lost 10 lines.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: header 块结构清晰（7 行，顶层无嵌套）。用确定性脚本逐行删除 10 页的 sticky navbar 块（含前导注释），不碰内容区 header 和 base64 内联图。先写脚本到 TEMP。
@@ -23,6 +23,7 @@ OK stepTenantry removed_lines=10
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 10 页全部删除成功（每页恰好 1 个 sticky header 块）。验证：grep 确认无残留 sticky navbar，且内容区 header 未被误删。
+
 
 <!-- MEMORY_FIELDS
 {

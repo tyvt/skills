@@ -1,4 +1,4 @@
-# dsh-orchestrator-gate
+# dsh-orchestrator-gate（实体记录）
 DSH 本地门禁插件，在工具调用层强制重活走编排器并要求编码前先出计划。
 
 ## 目的
@@ -19,6 +19,17 @@ DSH 本地门禁插件，在工具调用层强制重活走编排器并要求编�
 - 新指纹 d9a10f5d；重启后日志应现 orchestrator-gate loaded: fingerprint=d9a10f5d 作为加载凭证。
 - 2026-11-12 源码已同步至 node_modules 副本（哈希核对一致），旧副本备份 index.js.bak-pregate-20261112。
 - 待用户手动重启 DSH Web（PID 4872/port 3080）加载；改动落 git 仓库 dsh/orchestrator-gate/ 的 lib/index.js、selftest.mjs、cordis.patch.yml 未提交。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "插件",
+  "name": "dsh_orchestrator_gate",
+  "source_extraction_id": "00cd09d793eb4f668b37099abe249755",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

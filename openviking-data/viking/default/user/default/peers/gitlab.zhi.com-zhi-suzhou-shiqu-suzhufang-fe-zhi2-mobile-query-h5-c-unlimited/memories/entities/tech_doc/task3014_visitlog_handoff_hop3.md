@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-task3014-visitlog-hop3-20261202-1622
+# HANDOFF-CHAIN-task3014-visitlog-hop3-20261202-1622（实体记录）
 记录 `task3014-visitlog` 链 hop3 触顶后交接 hop4 的状态，写于 2026-12-02。
 
 ## 位置与链路

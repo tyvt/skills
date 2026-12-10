@@ -1,4 +1,4 @@
-# Dividend Signal Rules
+# Dividend Signal Rules（记录）
 The dividend signal rules are the repository's dividend buying, add-on, and evaluation logic in `config/dividend.py` and `core.py`.
 
 ## Buy Thresholds

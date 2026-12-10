@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-14 user confirmed the cost-meter B批 plan with refinements: (1) Order B1 → verify → B2 → verify (staged), then user reviews — do NOT auto-commit; (2) Boundary stop rule: if bigMissStreak-vs-guard timing shows 'current step blocked before streak updates' edge, STOP and report, don't self-change the metric. User selected '仅本地提交' for commit-mode but the more specific '不自动提交' confirm text wins: implement, verify, hand to user for review, no auto-commit.
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: User confirmed with important refinements:
@@ -10,6 +10,7 @@ Note: user said "不自动提交" (don't auto-commit) in the confirm answer, but
 Let me update the plan frontmatter to approved/confirmed, then start B1.
 ...
 **assistant [peer=github.com-tyvt-skills]**: Now start **B1**. Delete the `inspectSize` function from lib/index.js (:105-108) and update selftest.mjs.
+
 
 <!-- MEMORY_FIELDS
 {

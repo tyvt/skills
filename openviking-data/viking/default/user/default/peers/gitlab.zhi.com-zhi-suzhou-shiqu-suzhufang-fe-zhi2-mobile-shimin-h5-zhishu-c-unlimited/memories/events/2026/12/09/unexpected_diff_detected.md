@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, git diff showed that the C submodule also had unrequested changes in ListDetail.vue and QuestionDetail.vue removing the visit-stat display and CSS, and the assistant said these would be investigated before committing.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 等 C 端构建时,用 git diff 核对三仓改动范围(只读,确保无多余改动)。
@@ -70,6 +70,7 @@ index 29df2000..89979d93 100644
  </style>
 === C端 visitLog diff ===
 diff --git a/src/api/visitLog....
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,22 +1,24 @@
-# dashboard/api.py
-A Python HTTP API for the deploy-env dashboard that serves registry state and accepts authenticated local POSTs for events, secrets, and registry upserts.
-## Endpoints
-- GET / serves dashboard/index.html; GET /api/state returns registry state, nginx three-state scan, health probes, and recent events.
-- POST /api/event writes deploy_events and requires a local source plus an X-Auth-Token matching dashboard/.token.
-- POST /api/secrets/inject accepts project_key, env, role, and password, and requires an existing env_accounts row.
-- POST /api/account/reveal reads from the in-memory secret cache and returns need_reload when no injected value exists.
-- POST /api/registry/upsert is accepted by the POST router.
-## Configuration
-- DB defaults to DEPLOY_ENV_DB or registry.sqlite under the skill root.
-- The token file is dashboard/.token.
-- nginx config directories are D:\nginx\conf\env-sites and D:\nginx\conf\sites-enabled.
-- NGINX executable is D:\nginx\nginx.exe.
-- Preferred dashboard ports are 18098 and fallback 18099, avoiding 8090-8110 site ports.
-## Security
-- POST requests are accepted only from 127.0.0.1 with a matching X-Auth-Token.
-- The secret inject handler requires a non-empty string password and stores it in env_accounts and the in-memory cache.
-- The reveal handler checks env_accounts first, then falls back to the in-memory cache.
+# dashboard/api.py（实体记录）
 
+
+# dashboard/api.py
+部署环境看板的 Python HTTP API，提供注册表状态，并接受经认证的本地 POST 请求，用于事件、密钥和注册表更新。
+## 端点
+- GET / 提供 dashboard/index.html；GET /api/state 返回注册表状态、nginx 三态扫描、健康探测和最近事件。
+- POST /api/event 写入 deploy_events，要求本地来源以及匹配 dashboard/.token 的 X-Auth-Token。
+- POST /api/secrets/inject 接受 project_key、env、role 和 password，要求 env_accounts 中已有对应行。
+- POST /api/account/reveal 从内存密钥缓存读取，无注入值时返回 need_reload。
+- POST /api/registry/upsert 由 POST 路由接受。
+## 配置
+- 数据库默认为 DEPLOY_ENV_DB 或技能根目录下的 registry.sqlite。
+- 令牌文件为 dashboard/.token。
+- nginx 配置目录为 D:\nginx\conf\env-sites 和 D:\nginx\conf\sites-enabled.
+- NGINX 可执行文件为 D:\nginx\nginx.exe.
+- 看板首选端口 18098，回退 18099，避开 8090-8110 站点端口。
+## 安全
+- POST 请求仅接受来自 127.0.0.1 且带匹配 X-Auth-Token 的请求。
+- 密钥注入处理器要求非空字符串密码，并存入 env_accounts 和内存缓存。
+- reveal 处理器先查 env_accounts，再回退到内存缓存。
 
 <!-- MEMORY_FIELDS
 {

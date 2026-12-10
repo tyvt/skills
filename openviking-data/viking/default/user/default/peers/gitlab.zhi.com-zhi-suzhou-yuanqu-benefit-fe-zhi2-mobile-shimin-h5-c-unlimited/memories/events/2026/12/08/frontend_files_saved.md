@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 By 2026-12-08, hop2 had saved four frontend files for the sinking-fund application list and announcement read UI: src/pages_sinking_fund/api.js, src/pages_sinking_fund/apply-list.vue, src/api/property.js, and src/pages_common/announcement/index.vue; they were not to be redone.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...15 | - hop2 前端 4 文件（已落盘，勿重做）：`园区V2H5/src/pages_sinking_fund/api.js`（fetchProjectApplyList→GET /autonomy/publicity/owner/listProjectApply）、`apply-list.vue`（projectId/stage 入参、单条直跳/多条 showActionSheet、@tap onCardTap）、`src/api/property.js`（announcementRead）、`src/pages_common/announcement/index.vue`（局部渲染红点/筛选/批量标读，未改公共 NoticeList）。
@@ -16,6 +16,7 @@ By 2026-12-08, hop2 had saved four frontend files for the sinking-fund applicati
 70 |
 71 | ## 新会话第一步
 72 | 1. 先回报目标与待办，读第 5 节 chain 元信息：`hop=7`、`maxHops=不设`；...
+
 
 <!-- MEMORY_FIELDS
 {

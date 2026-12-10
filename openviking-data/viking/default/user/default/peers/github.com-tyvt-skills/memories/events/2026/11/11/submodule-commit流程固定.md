@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，submodule-commit 加第0步 fetch 与 behind 先 rebase，构建放在 commit 之后；gitlink 冲突取后代提交。源于用户建议6、7。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...### 建议 6：submodule-commit 固定顺序
@@ -10,6 +10,7 @@
 ### 建议 8：多步意图提示 todo...
 ...
 **assistant [peer=github.com-tyvt-skills]**: ...| commit 后再构建、push 前预检 | `submodule-commit` 加第 0 步 fetch 与 behind 先 rebase，构建放在 commit 之后；gitlink 冲突取后代提交 |...
+
 
 <!-- MEMORY_FIELDS
 {

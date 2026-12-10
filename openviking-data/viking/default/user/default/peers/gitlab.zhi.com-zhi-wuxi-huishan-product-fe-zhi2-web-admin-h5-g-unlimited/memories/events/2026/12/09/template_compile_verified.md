@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, verification reported `compile errors: 0` for the updated shared template, and the sampled `autonomy/general/index.vue` toolbar had no buttons.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\惠山二期G"; cwdSource="workingDirectory"]
@@ -7,6 +7,7 @@ compile errors: 0 []
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: Template compiles cleanly. The sample page had no buttons. Let me inspect a few representative inline pages that DO render `columns` to understand the exact edit pattern.
+
 
 <!-- MEMORY_FIELDS
 {

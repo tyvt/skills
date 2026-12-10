@@ -1,3 +1,5 @@
+# 记录 Contract 2016 component judges pre-sale by /cash and reuses shared component（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T20:59:52+08:00

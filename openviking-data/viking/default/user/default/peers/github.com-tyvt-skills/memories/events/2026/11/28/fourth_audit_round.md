@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 4 on 2026-11-28 from 02:34-03:03 verified 45; total 6711, eligible 2562 with a 7-day cooldown, remaining 2517, valid 42, invalid 3, applied 43, skipped 2, failed 0. Skips were reuso de componente selectdialog.md and branch de ambiente correto v2.6.2-suzhufang.md because spaces were normalized to underscores and readback mismatched despite write_resp ok. Invalid: identity.md (empty Vibe/Emoji/Avatar, mismatch with current default), v3_template_fix (V3 package.json lacked scan/fix/verify:vue-template scripts and scripts/scan-vue-template.mjs was absent), 原生backtest与rqalphanav (investment push project absent from D:\repository, symbols MISS, no local code evidence).
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 4 on 2026-11-28 from 02:34-03:03 verified 45; total 6711, eligible 2562 wi
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

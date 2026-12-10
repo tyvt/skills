@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 按用户要求对 T3 做 3× composer 与 3× grok-4.7@256k 复现：composer 结果为正确/正确/跑题（第3次输出"前端面试题 React+Node 全栈"模板），grok 3/3 全对。确认 composer 存在 ~1/3 间歇性模板坍缩（非确定性失败），T3 归 Grok 结论成立但应写为"抗间歇幻觉"而非"Composer 不会 T3"。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 这份报告的方法论骨架是对的（同一 prompt 分喂、四列指标并列、成本硬上限、局限诚实标注），但“单轮裸测 → agentic 规则”的跨度需要收窄：T3 改判要复现 3 次，grok-4.6/4.5 不能和 4.7 并列，composer 的 cost=0 要注明池额度前提，T5 的质量分要拆覆盖度和取舍质量，T7 要加一道复杂题。脚本的价格表缺失和 max_tokens 未收紧是工程小问题，修起来很快。
@@ -15,6 +15,7 @@
 This actually **strengthens** the T3 conclusion but with correct nuance: it's an **intermittent hallucination failure (~33%)** on composer, not a hard "composer can't do T3". That's more actionable — a 1/3 flake rate is exactly why you'd route T3 to grok OR always verify composer's T3 output.
 
 Now let me make the remaining fixes: (1) grok-4.6/4.5 not并列 with 4.7, (2) composer cost=0 池额度前提, (3) T5 质量拆覆盖度/取舍, (4) T7 加复杂题. Let me update tasks.json with a harder T7b and rerun just the new T7 complex task on composer+grok. First, add T7c (complex doc) to tasks.json.
+
 
 <!-- MEMORY_FIELDS
 {

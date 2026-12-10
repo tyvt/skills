@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13，为坐实 openviking 工具开销，助手对当前会话 projcache 与 OpenViking MCP 端点(127.0.0.1:1933)实测：工具目录每步固定占用 toolsTokens=16,327 tokens（systemTokens 仅 2,081，本会话 64 步/缓存读 3.71M）；OpenViking 24 个工具 JSON schema 合计 33,790 bytes ≈ 8.4k–9.7k tokens，占工具目录约 52%；重灾区为 add_resource(6.8KB)/write(3.3KB)/search(2.8KB)/add_skill(2.6KB)，低频维护工具(privacy_*/_acl/list_users/groups/cancel_watch/download)占约 8.3KB。结论：方案 A 净省约 8k tokens/步，性价比确定。文档 §2/§7 据此修正初稿低估的 1.5k–2.5k 估算。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 对现在所有dsh默认发送的工具清单做个体检，看看有什么优化空间，想给个方案
@@ -71,6 +71,7 @@ Let me compute the economics and add this precise baseline to the doc. Also comp
 - 拦路事实也已查证：插件 `mountOpenVikingMcp` 无开关 → 必须 `pnpm patch` 插件 或 上游加 `toolSurface/toolFilter` 开关；记忆 capture/recall/commit 走 HTTP 端点、与工具面独立，语义上可安全剥离。
 
 **现在的选择就清晰了**：方案 A-1（patch 插件，快见效）vs 方案 A-2（上游加开关，最干净但要等）。要我按哪个方向先起草正式实施计划（走 plan_review + 人工确认）？还是就此把方案存档、暂不动？
+
 
 <!-- MEMORY_FIELDS
 {

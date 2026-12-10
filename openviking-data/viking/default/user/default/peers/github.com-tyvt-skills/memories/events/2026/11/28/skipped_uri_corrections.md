@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 After a regex hash mismatch, skipped URIs were corrected with the script's own hash functions. price_filing_detail_template.md was VALID because all price filing detail pages used DetailTemplate at detail.vue:163, changeDetail.vue:76, and priceParameters/detail.vue:48, despite frontmatter wrongly saying invalid. gender_datalist_misuse.md was VALID because 泰兴 personal-info.vue:39 used :dataList and ZsPicker had hasValue/displayText/String() at :88-96, with only the old appid note wrong. Both applies were verified ok. Handoff briefs were at D:/plan/skills/HANDOFF-CHAIN-openviking记忆随机抽查审计20261128-hop1-20261128-0924.md and D:/plan/skills/HANDOFF-CHAIN-OpenViking记忆随机抽查审计-hop1-20261128-1242.md. Hop chains used hop=2<10 with contingency hop=3 (<=30s, target=new) and scheduled new_once 26c1c1e4 at 2026-11-28 09:24:49 (+18s); round 6 hop2 fallback was scheduled, session cost was 1.02M, brief was delivered, to-dos were cleared, final 45 URIs were correct with 37 valid and 8 invalid, and the brief estimated eligible remaining about 2385 (2430-45).
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ After a regex hash mismatch, skipped URIs were corrected with the script's own h
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

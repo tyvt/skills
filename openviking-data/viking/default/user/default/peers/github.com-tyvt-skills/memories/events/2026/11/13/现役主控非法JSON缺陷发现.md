@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 评测发现现役主控 workbuddy/deepseek-v4.1-flash 在 T9 输出含非法 JSON 转义（TS\d+ 中的 \d），被 score.ps1 判 format_error 全维0，致其 T 总分垫底（0.605，Δ-0.261）。该缺陷为模型真实行为非评分器bug；但其在 T10 单题拿0.906全场最高（正确写出 loadConfigFromFile 无侵入换道）。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: D:\repository\skills\controller-bench
@@ -30,6 +30,7 @@ Let me verify the deepseek T9 format_error detail and the T10 weak spots before 
 ...
 **assistant [peer=github.com-tyvt-skills]**: ...而**上轮冠亚军 `cursor/grok-4.7`、`auto/glm-5.3-flash` 双双回落到 T 第 10**——通用规划强 ≠ 对抗场景策略强。
 - **现役 planner `workbuddy/deepseek-v4.1-flash` 在 T 上垫底（0.605，Δ −0.261）**，两处硬伤：① T9 输出非法 JSON（`TS\d+` 的 `\d` 非法转义 → format_error 全维 0）；② 步骤冗余（eff 仅 0.32）。但它在 **T10 单题拿 0.906 全场最高**（正确写出 loadConfigFromFile 无侵入换道），说明因果推断能力不弱，栽在 JSON 规范性与步骤精简。...
+
 
 <!-- MEMORY_FIELDS
 {

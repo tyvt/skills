@@ -4,14 +4,15 @@
 - After all writebacks, run stats to obtain accurate coverage figures and use those stats in the brief.
 - Before applying verdicts, confirm that `result.json` was regenerated from the correct working directory; if a fallback apply from the wrong directory has started, stop it and rerun from the correct path to avoid writing stale results.
 - 回写前检查目标 URI 是否含空格或特殊字符：CLI write 会把 URI 中的空格规范化为下划线并生成下划线副本，原 URI 回读校验失败而跳过（本轮 31 条因此 skipped）；MCP read/edit 同样规范化到下划线对象，无法原地更新带空格的记忆。遇到此类记忆须改用服务端能原地更新的写入方式，或先 forget 已生成的下划线副本再回写，不要重复同形态的失败调用。
+- Before a large writeback audit apply, run a dry-run first to see item counts (TODO, APPLY, DONE, FREE_DEFER), then do a 2-item pilot write with read-back verification before applying the full batch.
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "writeback_prechecks_reporting",
-  "source_extraction_id": "9ec5face3d924153b511dd9083c7d4ae",
+  "source_extraction_id": "bc3ae7b42a5c4c2b839b2db6095c6693",
   "peer_id": "github.com-tyvt-skills",
-  "version": 27,
+  "version": 28,
   "memory_type": "preferences"
 }
 -->

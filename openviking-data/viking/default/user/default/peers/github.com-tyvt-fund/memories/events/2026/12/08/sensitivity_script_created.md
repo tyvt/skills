@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 A sensitivity sweep script was created at D:\repository\fund\scripts\sensitivity_cyb_dual.py to analyze CYB buy signal parameters, distinguishing sub-index environment parameters from global patches.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 参数键已确认。现在写 sweep 脚本（区分分指数 env 与全局 patch）。
@@ -7,6 +7,7 @@ A sensitivity sweep script was created at D:\repository\fund\scripts\sensitivity
 <content>
 Created file
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

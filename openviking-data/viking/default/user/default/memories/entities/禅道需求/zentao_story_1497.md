@@ -1,4 +1,4 @@
-# Demanda 1497 do ZenTao (leitura de anúncios e salto para detalhes de orçamento/finalização)
+# Demanda 1497 do 禅道 (leitura de anúncios e salto para detalhes de orçamento/finalização)
 A demanda 1497 do ZenTao (storyID=1497) é uma requisição de publicidade do 家园区一网通办 (estate-manage v2.6.2-yuanqu-wg; frontend `D:\repository\园区V2H5`, agora na branch `develop/v2.6.2-yuanqu-wg`, antes `dev-v2`) cujo escopo mudou em 2026-12-08 para frontend e backend juntos, com replanejamento, revisão e aprovação.
 
 ## Escopo
@@ -20,6 +20,16 @@ A demanda 1497 do ZenTao (storyID=1497) é uma requisição de publicidade do �
 - A implementação começou após a aprovação; a lista de tarefas foi atualizada; a branch `develop/v2.6.2-yuanqu-wg` foi configurada para rastrear a origem e ativada; a âncora de detalhe de 公示 do C-end foi inspecionada, com detalhes técnicos em `zt1497_publicity_relation`.
 - Restrições reutilizáveis de frontend/build e documentos de handoff estão em `zt1497_build_notes`; não refazer as análises lá listadas.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "禅道需求",
+  "name": "zentao_story_1497",
+  "source_extraction_id": "eda5fd6812734ec5a5fa9cfc8e74be9f",
+  "version": 3,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

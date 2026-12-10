@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04，依据仓库AGENTS.md改动走独立worktree约定，助手为bug 6128修复新建worktree zhi2-web-admin-wt-bug6128，分支fix/bug6128-buildingchange-buildingtype，基于develop/v3.0.0合并点a40300115。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6128
@@ -16,6 +16,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: worktree 建到了子仓库内部，移到与既有 worktree 一致的层级：
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: worktree 已就位（`zhi2-web-admin-wt-bug6128`，分支 `fix/bug6128-buildingchange-buildingtype`，基于最新 develop/v3.0.0 合并点 a40300115）。读取 worktree 内目标文件后开始修改：
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The GitLab CI job for tag 202608171350 (commit a790f5a7 on dev_wuxi-sfb branch, the 无锡苏服办 release line) failed with exit status 1 on 2026-11-04. The build compiled successfully (Build complete in 43s), but the packaging step `tar czf ...-202608171350.tar.gz dist/*` failed with "tar: dist/*: Cannot stat: No such file or directory" because `uni build --outDir ../dist` wrote output to the parent directory of the repo root, leaving no dist/ in the repo root for tar to find.
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-mobile-admin-h5-c-unlimited]**: ...[log]
@@ -11,6 +11,7 @@ tar: Exiting with failure status due to previous errors
 section_end:1793758097:step_script
 [0K[31;1mERROR: Job failed: exit status 1
 [0;m
+
 
 <!-- MEMORY_FIELDS
 {

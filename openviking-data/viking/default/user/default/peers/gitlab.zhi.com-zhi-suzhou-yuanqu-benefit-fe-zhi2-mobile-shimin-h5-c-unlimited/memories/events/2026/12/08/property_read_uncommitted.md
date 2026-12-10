@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 By 2026-12-08, zhi2-property read/unread backend changes were present but uncommitted and included in delivery: MsgController.java lines 43-69, MsgServiceImpl.java lines 79-193, AnnouncementVo.java line 25, readFlag 0=unread and 1=read, and POST /property/msg/read accepting List<Long> msgIds.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...vue`（局部渲染红点/筛选/批量标读，未改公共 NoticeList）。
@@ -7,6 +7,7 @@ By 2026-12-08, zhi2-property read/unread backend changes were present but uncomm
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...dev-v0 `stash@{0}` 不动。
 66 | - OpenViking 慢，失败即换 grep；plan_review 用 plan_path+workdir=前端仓。
 67 | - `listProjectApply` projectId 空/查不到抛异常，endpoint 须前置判空。...
+
 
 <!-- MEMORY_FIELDS
 {

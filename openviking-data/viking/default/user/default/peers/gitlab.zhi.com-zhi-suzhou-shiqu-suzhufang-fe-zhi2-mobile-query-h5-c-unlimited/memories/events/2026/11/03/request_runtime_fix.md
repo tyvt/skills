@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, the assistant identified the root cause and fixed `src/utils/request.ts`: `.env.test` pinned `VITE_API_BASE_URL=/api` into a module-level constant so `vi.stubEnv` could not flip `isConfigured()` to false. The fix reads `VITE_API_BASE_URL` and project id at runtime via `import.meta.env` (added `getApiBase()`/`getProjectId()`). Local Vitest then passed 20/20.
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...[41m[1m FAIL [22m[49m tests/flood.test.ts[2m > [22m选择真实模式但尚未接入接口时明确拒绝本地模拟提交
@@ -43,6 +43,7 @@ GitLab 在 `npm run test` 里先跑 Vitest。`.env.test` 会把 `VITE_API_BASE_U
 - `isConfigured()`、`fetchLoginCaptcha()`、默认 `request` 的 `baseUrl` 都走运行时读取
 
 本地 Vitest：**20/20 通过**。...
+
 
 <!-- MEMORY_FIELDS
 {

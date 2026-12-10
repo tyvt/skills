@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the fund backtest finished with EXIT=0, reported readiness for ChiNext Index (399006), Nasdaq-100 (NDX), and S&P 500 (SPX) with data through 2026-12-04, and automatically refreshed D:\repository\fund\output\backtest\trade_inception_present.html.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: EXIT=0
@@ -9,6 +9,7 @@ On 2026-12-07, the fund backtest finished with EXIT=0, reported readiness for Ch
 已自动刷新当日建议面板：D:\repository\fund\output\backtest\trade_inception_present.html
 [status: completed, exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 回测完成，HTML 已重新生成，EXIT=0。数据截至 2026-12-04（行情未更新到今天），所以默认区间应是 2026-01-01 至 2026-12-04。先验证生成产物里的默认值正确，再开浏览器。
+
 
 <!-- MEMORY_FIELDS
 {

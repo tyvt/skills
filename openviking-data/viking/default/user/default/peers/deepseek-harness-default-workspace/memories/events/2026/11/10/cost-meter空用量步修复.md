@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户下达 Batch A1 任务修复 cost-meter 将三键全 0 步误记零成本。助手修改 C:\Users\Administrator\.dsh\cost-meter\lib\index.js（指向 D:\repository\skills\dsh\cost-meter 的链接，非 node_modules 安装包）：三键全 0 且无 cacheReadTokens 时仅记 absentSteps，不累加等效成本也不增加 steps，带 cacheReadTokens 的显式 0 仍按原逻辑累加；保留 15k 单步未命中提醒，新增 sessionEquivEarly 150,000 与 sessionEquivMid 1,000,000 两档累计等效提醒（原 8,000,000 保留）；equivOf 中 0.1 与 4 的注释改为「假设倍率，待计费校准」。selftest.mjs 用 session.v4.jsonl 真实夹具（48 个三键 0、seq 253、seq 286）全绿（cost-meter selftest: ALL PASS）。运行时（重启 Web 后新会话）未验证，本批不重启。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...md；真实日志
@@ -50,6 +50,7 @@ selftest（`selftest.mjs`，从 session.v4.jsonl 抠真实片段做夹具，不�
 ## A2 已改
 
 `C:\Users\Administrator\....
+
 
 <!-- MEMORY_FIELDS
 {

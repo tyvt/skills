@@ -1,15 +1,16 @@
-# Suzhou Real Estate Detection V3 Backend
-The Suzhou real-estate detection V3 backend repository is the target workspace for the story1546 interface-migration documentation.
 
-## Location
-- Path: `D:/repository/苏州市房地产检测V3后端仓库`.
-- Branch during the 2026-12-09 handoff: `dev`.
-- Main document to update: `story1546-后端设计方案.md`.
+# 苏州房地产检测 V3 后端
+苏州房地产检测 V3 后端仓库是 story1546 接口迁移文档的目标工作区。
 
-## Reusable Components
-- `common-api` newly added `RemoteUserService`, `SysUserInfoVo`, `UserDetailVo`, and `SysUserLoginAlias`.
-- `zhi3-presale/.../leaseContract/contract/third/BdcVerificationClient.java` was identified as a reusable API candidate.
-- The planned document structure was sections 7 and 8 to be added after existing sections.
+## 位置
+- 路径：`D:/repository/苏州市房地产检测V3后端仓库`。
+- 2026-12-09 交接时的分支：`dev`。
+- 要更新的主文档：`story1546-后端设计方案.md`。
+
+## 可复用组件
+- `common-api` 新增了 `RemoteUserService`、`SysUserInfoVo`、`UserDetailVo` 和 `SysUserLoginAlias`。
+- `zhi3-presale/.../leaseContract/contract/third/BdcVerificationClient.java` 被识别为可复用的 API 候选。
+- 计划的文档结构是在现有章节之后新增第 7、8 节。
 
 
 <!-- MEMORY_FIELDS

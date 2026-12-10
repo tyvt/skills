@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, debugging ZenTao bug 7300 confirmed that the refund interest dialog element existed at 900×341 while its wrapper had width:0 and elementFromPoint(450,290) returned v-modal, indicating the modal mask painted above the dialog; the root cause remained unconfirmed.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -10,6 +10,7 @@ started background job bash-b1fec4e4e3eb4720 ("Check dialog presence and what is
 "v-modal"
 [status: completed, exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Critical finding: `elementFromPoint(450,290)` = **v-modal**, meaning the modal mask paints on top of the dialog. The wrapper has width:0 while the child `.el-dialog` is 900×341. Let me walk the ancestor chain to confirm the stacking-context trap.
+
 
 <!-- MEMORY_FIELDS
 {

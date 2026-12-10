@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-11-03，助理将 worktree 的改动合并到 dev 分支并推送；合并后把 nginx 站点 root 改回主仓库 dist。
 # 2026-11-03 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 正在将 worktree 的改动合并到 `dev` 并推送；合并后会把 nginx 站点 root 改回主仓库 `dist`。
+
 
 <!-- MEMORY_FIELDS
 {

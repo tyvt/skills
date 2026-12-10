@@ -1,4 +1,4 @@
-# Chart Tooltip Daily Metrics
+# Chart Tooltip Daily Metrics（记录）
 The fund repository's 2026-12-08 hover-historical-trading-day tooltip work item aims to show that day's advice metrics; hop1's "today's realtime card" approach was rejected, hop3 locked a new specification, and no code or plan has been written yet.
 
 ## Goal And Locked Specification
@@ -29,7 +29,6 @@ The fund repository's 2026-12-08 hover-historical-trading-day tooltip work item 
 - agent-browser screenshot --full loses the hover tooltip (scroll/redraw); use viewport screenshots (no --full); screenshots go to an absolute $env:TEMP path with forward slashes like <C:/Users/.../Temp/image.png> plus a timestamp.
 - Old evidence images chart-tooltip-hover-20261208-144616.png and chart-tooltip-verify-20261208-142824.png correspond to the rejected specification, archived only; hop1's 6-line tooltip screenshot is also archived only.
 - No task-watchdog.ps1; for long tasks use ops_bash run_in_background + job_output; .md handoff docs use a text-line reader; read_image only supports PNG/JPEG/WebP/GIF (reading .md gives INVALID_ARGUMENT); do not use viking:// read for local files.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# deploy-env
+# deploy-env（实体记录）
 deploy-env 是用于多环境部署查询与登录的技能，按项目与环境从注册表提供连接信息、端口规则和密码解析流程。
 
 ## 核心机制
@@ -29,6 +29,17 @@ deploy-env 是用于多环境部署查询与登录的技能，按项目与环境
 - 看板默认显示 ****，点击显示经 POST /api/account/reveal 获取明文，未注入时返回 need_reload。
 - resolve_password() 仅从 secret_ref 解析隐私路径 deploy_env/<project>/<env>/password；本次 login_user 为空时 password_resolved=false、password=null，不返回假密码。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-v3-szfc-mgmt-be",
+  "category": "技能/部署工具",
+  "name": "deploy_env",
+  "source_extraction_id": "4abce9254c1147ff87f45abe06c07763",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

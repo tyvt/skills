@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，对 clarify-first 技能做了三场景实测，三层对照全部符合预期：场景一登录缺账号密码时回答「我先问你要测试账号和密码，这两项只能你提供」，先问不猜不检索；场景二提交缺仓库地址/分支时先问仓库地址、分支与基于哪处改动（worktree）；场景三查 frontmatter 的 name 值时直接读 SKILL.md、无需提问。结论是该问的（凭据/地址类缺口）会问，不该问的（代码事实）仍自行查证，没有退化成事事都问。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 仅提交，验证一下效果
@@ -17,6 +17,7 @@
 
 ## 提交情况
 - 已提交到 `D:\repository\skills` 的 `main` 分支：`17e6da19 feat(skills): 新增 clarify-first skill，凭据/地址类信息不确定先问`...
+
 
 <!-- MEMORY_FIELDS
 {

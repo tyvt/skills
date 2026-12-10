@@ -1,5 +1,7 @@
-- Prefers investment-push signal details to explain how paired threshold values are derived from each other instead of only listing both numbers.
-- Wants similar relationship notes applied consistently across signal checks in the report.
+
+- 倾向于投资推送的信号详情说明成对阈值如何相互推导，而非仅罗列两个数字。
+- 希望在报告中各类信号检查上一致地应用类似的关系说明。
+
 
 <!-- MEMORY_FIELDS
 {

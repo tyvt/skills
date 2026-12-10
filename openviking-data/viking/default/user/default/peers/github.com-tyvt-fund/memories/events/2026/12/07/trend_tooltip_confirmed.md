@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user confirmed that the trend-fuse card label should use the plain wording '趋势熔断' instead of C3 and that the hover explanation should contain only '距近252日高点', with no extra rule text.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...11 | 2. 「C3是什么不能理解，可以不用这种缩写吗?」
@@ -11,6 +11,7 @@ The user confirmed that the trend-fuse card label should use the plain wording '
 ...
 **user [peer=github.com-tyvt-fund]**: ...35 | - 用户已确认：tooltip 只写「距近252日高点」，不加规则补充；白话名「趋势熔断」去掉 C3。
 36 | - P0 前端验证门：改动涉及 UI，必须 agent-browser 实机验证 + 截图内嵌 present + ask_user_question 确认通过后才提交推送；...
+
 
 <!-- MEMORY_FIELDS
 {

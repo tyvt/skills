@@ -1,4 +1,4 @@
-# agent-guard
+# agent-guard（实体记录）
 DSH local plugin, symlinked from ~/.dsh/ and zero-dependency, injects runtime reminders and guards agent file/command calls through lib/scope.js, lib/rules.js, and lib/index.js.
 
 ## Description and maintenance

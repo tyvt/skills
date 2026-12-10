@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 commit `7688e99` (`refactor(backtest): advice_engine.js 内联进 HTML 并将 ECharts CDN 换为 BootCDN`) was created in the fund repository, inlining `advice_engine.js` into the generated backtest HTML and switching the ECharts 5 CDN from jsDelivr to `https://cdn.bootcdn.net/ajax/libs/echarts/5.6.0/echarts.min.js`. Only 2 tracked files (`DATA_SOURCES.md`, `backtest_html.py`, 4 insertions and 3 deletions) were committed with `--only` because many pre-existing staged deletions belonged to another context; the generated `output/backtest/trade_inception_present.html` was an untracked artifact left out of git, and the commit was not pushed. `py_compile`, `node --check`, grep for residual external links, and an agent-browser screenshot check all passed with user confirmation; temporary scripts and screenshots were cleaned up.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Note: `trade_inception_present.html` is a generated (untracked) artifact; only 2 tracked files changed. There are many pre-existing staged deletions from another context, so I'll commit only my two files with `--only`.
@@ -27,6 +27,7 @@ screenshot cleaned
 - **验证**：`py_compile` + `node --check` 通过；grep 无残留外链；agent-browser 实机打开截图确认建议卡片与图表正常渲染（已附截图、你已确认）。
 - **提交**：commit `7688e99`（仅 2 个受控文件；HTML 为生成产物未纳入 git）。未推送 — 如需推送告诉我。
 - 过程产物（临时脚本、截图）已清理。
+
 
 <!-- MEMORY_FIELDS
 {

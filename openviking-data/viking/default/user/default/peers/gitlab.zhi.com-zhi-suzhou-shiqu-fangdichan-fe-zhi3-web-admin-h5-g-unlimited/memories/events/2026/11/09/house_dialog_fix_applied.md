@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-09, the agent applied a fix to chooseHouseDialog.vue (src/views/commercialHousingSales/presale/contractMainInfo/components/chooseHouseDialog.vue). The user chose to keep pagination and make the per-page count consistent with slicing. Changes: queryParams.pageSize changed from 5 to 10 to align with the parent list page and pageSizes convention (buildings with <=10 rooms now show all on one page; >10 still paginate correctly), and pageSizeRows changed from a hardcoded 5 to Math.min(current page rows, queryParams.pageSize) to eliminate row clipping. eslint passed with 0 errors; npm run build succeeded (buildTime 2026-11-09 19:56).
 # 2026-11-09 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: User chose: **保留分页，修正每页条数与切片一致** (Option B — keep pagination, fix per-page count and slicing consistency). And verification = lint + build + code review (no browser).
@@ -309,6 +309,7 @@ Let me review the final diff.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Lint: 0 errors (1 pre-existing unrelated warning). Build succeeded (buildTime 19:56:23).
 
 Now let me verify the built output reflects the final logic, then commit. Let me confirm the built chunk has pageSize:10 and the new pageSizeRows.
+
 
 <!-- MEMORY_FIELDS
 {

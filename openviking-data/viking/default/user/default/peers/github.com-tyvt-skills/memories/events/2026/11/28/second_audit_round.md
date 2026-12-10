@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 2 on 2026-11-28 from 01:34-02:02 audited 45; total 6711, checked 4104 (3482 valid, 622 invalid), remaining 2607, coverage 61.2%, valid 42, invalid 3, 44 applies, and 1 skip (reuso de componente selectdialog.md, judged valid and unchanged). Invalid: menhu_backend.md (plaintext Redis password), read_flag_mismatch.md (updateReadFlag with home/index.vue:231 still !== '1'), termination_date_disabled.md (no repository-wide terminationDate).
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 2 on 2026-11-28 from 01:34-02:02 audited 45; total 6711, checked 4104 (348
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

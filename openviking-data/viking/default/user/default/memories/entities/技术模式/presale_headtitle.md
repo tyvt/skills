@@ -1,3 +1,5 @@
+# presale headtitle（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T04:17:55+08:00
@@ -18,6 +20,16 @@ verdict_note: 苏州市房地产监测V3 有 HeadTitle 组件文档及 CashsaleD
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：36af5c21-311a-4501-8279-0576fa11d22e
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "presale_headtitle",
+  "source_extraction_id": "ecf2b490657f45b9bed88b23d9e2450a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,6 +1,9 @@
+# zhi1-web-admin（实体记录）
+
+
 # zhi1-web-admin
-It is a Vue-based admin frontend repository located under `D:\repository\太仓G\zhi1-web-admin`.
-## Layout And Helpers
+这是一个基于 Vue 的管理端前端仓库，路径位于 `D:\repository\太仓G\zhi1-web-admin`.
+## 布局与辅助
 - `src/layout/index.vue` imports `AppMain`, `Navbar`, `Settings`, `Sidebar`, and `TagsView`, and reads settings for `sideTheme`, `showSettings`, `tagsView`, and `fixedHeader`.
 - `src/layout/components/Navbar.vue` maps `sidebar`, `avatar`, `device`, `name`, and `nickName` getters and exposes VITE_APP_BASE_KAOPING, VITE_APP_BASE_WUYE, VITE_APP_BASE_INSPECT, and VITE_APP_PROJECT_NAME.
 - `Navbar.vue` logout asks `确定退出系统吗？`, dispatches `LogOut`, then redirects to `VITE_APP_SSO_URL` if set or `/login` otherwise.

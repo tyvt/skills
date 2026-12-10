@@ -1,4 +1,4 @@
-# ZenTao Bug 7017
+# 禅道 Bug 7017
 Zhi2 flood-control C-end (zhi2-mobile-query-h5-c) check form changed the "评价等级（可修改）" row into a directly editable category-title badge with a pencil icon, reusing level-change logic; closed on 2026-11-26 after hop3.
 
 ## Goal and chain

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the tester mocked selectMaintenanceApplyDetail with applyNo WXSQ20260813000001, stageDataReady true, and Y-budget values 49,986.08元 = 维修费 48,736.08元 + 审计费 1,250.00元; after clicking the 预算 tab, the DOM showed 预算总费用 and 预算表决/预算公示, and the screenshot was saved to C:/Users/Administrator/AppData/Local/Temp/zt1497-detail-y-budget-verify-20261208-174832.png.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 明白返回结构。mock `selectMaintenanceApplyDetail`（返回真实 Y 预算数据：维修费48,736.08+审计费1,250.00=49,986.08，applyNo=WXSQ20260813000001，stageDataReady=true）与 `selectMyShareScopeDetail`（分摊）。设 mock 后重进详情页。
@@ -30,6 +30,7 @@ http://localhost:8201/#/pages_sinking_fund/detail?applyId=WXSQ20260813000001
 ✓ Screenshot saved to C:/Users/Administrator/AppData/Local/Temp/zt1497-detail-y-budget-verify-20261208-174832.png
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

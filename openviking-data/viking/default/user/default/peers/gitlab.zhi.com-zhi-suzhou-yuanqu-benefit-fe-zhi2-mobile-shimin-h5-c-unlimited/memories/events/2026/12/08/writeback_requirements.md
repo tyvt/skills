@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, commit/push and Zentao story 1497 image write-back remained pending; write-back must state the ②Y/③J requested statistics page versus implemented apply-list→select-application→detail-tab difference with requirement 1402 still in development, that ⑥⑩ were existing and unchanged, that add-elevator ⑧ was not done, and that the empty list was a data-side structural limitation.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...49 | - ②③ 落地页：陈旧实例下线后稳定 HTTP 200（4 次 reload），无网络异常 —— 通过。
@@ -11,6 +11,7 @@ On 2026-12-08, commit/push and Zentao story 1497 image write-back remained pendi
 36 | - 禅道任务免二次问：用户确认通过＝默认提交推送 + 回写，禁再弹提交方式询问；用户明示暂不提交才跳过。
 37 | - 前端验证门顺序硬约束：出图自检 → 内嵌展示 → 用户确认 → 提交推送 → 禅道附图 → 最后删产物。
 38 | - 计划 `D:/plan/园区V2H5/zt1497-msgurl-select-apply-20261208-1115.md` 已 approved/human_confirmed，勿重读全文/plan_review。...
+
 
 <!-- MEMORY_FIELDS
 {

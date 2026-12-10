@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, after the assistant explained that dev-v0 and dev-v2 were independent codebases and that dev-v2 had no 1497 core frontend implementation, the user selected switching to dev-v2 for implementation.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 这是决定性发现，必须先与你核对，不能擅自改代码：
@@ -12,6 +12,7 @@ On 2026-12-08, after the assistant explained that dev-v0 and dev-v2 were indepen
 按第 9 节「与用户核对目标分支」，这是只有你能定的落点决策：
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: {"answers":[{"id":"branch","selected":["切到 dev-v2 实施"]}]}
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 收到——按你的选择**切到 dev-v2 实施**。这是落点重大变更（dev-v2 与 dev-v0 是独立代码库，目标页完全不同，且 dev-v2 上 1497 核心实现为零），需要先安全处理工作树并更新计划范围。开工前按规则加载 worktree-snapshot：
+
 
 <!-- MEMORY_FIELDS
 {

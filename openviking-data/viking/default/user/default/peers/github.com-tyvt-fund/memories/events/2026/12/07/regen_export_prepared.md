@@ -1,12 +1,14 @@
-# Summary
-On 2026-12-07, D:\repository\fund\.tmp-regen-export.sh was created as a combined background script to regenerate the HTML so template edits take effect and rerun the export.
-# 2026-12-07 (Monday) ChatLog:
-**assistant [peer=github.com-tyvt-fund]**: All three syntax checks pass. Now I need to regenerate the HTML (so the template edits take effect) and rerun the export. These are >30s Python tasks — running in background with a combined script:
-**user [peer=github.com-tyvt-fund]**: <path>D:\repository\fund\.tmp-regen-export.sh</path>
+
+# 摘要
+2026-12-07，创建了 D:\repository\fund\.tmp-regen-export.sh 作为合并后台脚本，用于重新生成 HTML 使模板改动生效并重跑导出。
+# 2026-12-07（星期一）ChatLog：
+**assistant [peer=github.com-tyvt-fund]**：三项语法检查均通过。现在需要重新生成 HTML（让模板改动生效）并重跑导出。这些是 >30s 的 Python 任务——用合并脚本在后台运行：
+**user [peer=github.com-tyvt-fund]**：<path>D:\repository\fund\.tmp-regen-export.sh</path>
 <type>file</type>
 <content>
 Created file
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

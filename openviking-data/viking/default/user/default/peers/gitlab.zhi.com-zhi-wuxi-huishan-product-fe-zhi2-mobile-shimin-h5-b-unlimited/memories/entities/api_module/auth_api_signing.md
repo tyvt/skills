@@ -1,13 +1,16 @@
+# auth api signing（实体记录）
+
+
 # auth_api_signing
-The authentication API and request-signing helpers define login requests, profile/token endpoints, password encryption, and signed headers.
+认证 API 与请求签名辅助函数定义登录请求、profile/token 端点、密码加密和签名请求头。
 
-## Authentication Requests
-- `src/api/security.js:18-19` exports `userLogin(data)` as `api.post('/security/auth/userLogin', data)`.
-- Passwords are encrypted in `src/utils/passwordEncrypt.js` with CryptoJS AES/CBC/PKCS7 using key `A-16-Byte-keyValA-16-Byte-keyVal` and IV `A-16-Byte-String`, and empty passwords return an empty string.
+## 认证请求
+- `src/api/security.js:18-19` 导出 `userLogin(data)` 为 `api.post('/security/auth/userLogin', data)`。
+- 密码在 `src/utils/passwordEncrypt.js` 中用 CryptoJS AES/CBC/PKCS7 加密，密钥 `A-16-Byte-keyValA-16-Byte-keyVal`、IV `A-16-Byte-String`，空密码返回空字符串。
 
-## Signing And Helpers
-- `src/utils/sign.js` builds a Java-style sorted parameter string and signs it with `CryptoJS.HmacSHA256(query, 'WEXL6R2P7S3Q9T4V8Y1U5Z0OAICBHDGE').toString(CryptoJS.enc.Base64)`; `getHeader` sets `timestamp` and `nonce` to the first 10 characters of `Date.now()` and returns those plus `sign`.
-- `src/api/security.js` also exports `queryUser` (`GET /security/ctAuth/profile` with custom headers), `avatarUpload` (`api.file('/security/ctUser/avatar')`), and `portalTokenByTicket` (`GET /security/auth/portal/token`, with `silent` and `noAuth`).
+## 签名与辅助函数
+- `src/utils/sign.js` 构造 Java 风格的排序参数串，并用 `CryptoJS.HmacSHA256(query, 'WEXL6R2P7S3Q9T4V8Y1U5Z0OAICBHDGE').toString(CryptoJS.enc.Base64)` 签名；`getHeader` 把 `timestamp` 和 `nonce` 设为 `Date.now()` 的前 10 个字符，并返回它们加上 `sign`。
+- `src/api/security.js` 还导出 `queryUser`（`GET /security/ctAuth/profile`，带自定义头）、`avatarUpload`（`api.file('/security/ctUser/avatar')`）和 `portalTokenByTicket`（`GET /security/auth/portal/token`，带 `silent` 和 `noAuth`）。
 
 <!-- MEMORY_FIELDS
 {

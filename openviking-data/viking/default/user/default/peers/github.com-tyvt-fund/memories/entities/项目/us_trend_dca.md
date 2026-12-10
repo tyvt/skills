@@ -1,4 +1,4 @@
-# US C3 Trend Fuse DCA Integration
+# US C3 Trend Fuse DCA Integration（记录）
 On 2026-12-06 the fund push project completed the full switch of US indices NDX/SPX to the C3 trend-fuse DCA strategy, with local commit 3d523f9 (committed only, not pushed) and the chain terminated.
 
 ## Requirements And Criteria
@@ -23,6 +23,17 @@ On 2026-12-06 the fund push project completed the full switch of US indices NDX/
 - Local commit 3d523f9, committed only and not pushed (local master ahead 7, fetch failed from network reset, no rebase); pre-existing untracked files _review.json and docs/backtest_validation.md untouched; TEMP process artifacts cleaned up.
 - Chain terminated (task complete): all 5 section-4 items cleared, limit not hit, no next hop scheduled.
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-fund",
+  "category": "项目",
+  "name": "us_trend_dca",
+  "source_extraction_id": "de09b46ed6ff4f2bb0f0763d7a19d91d",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

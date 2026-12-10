@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 cost-meter 插件新增 bareReasoningEscalate 规则：连续第 2 个纯推理步（规则 A 连续触发）从软提示升格为「下一步第一件事必须是工具调用」，对应审计 P0#1；maxReasoningTokens 硬上限经核实不可行（reasoningEffort 在 turn 开始固定，pre-step 仅能 enter/reject 无法中途降档）。selftest 新增 3 用例全绿，改动随提交 db769807 落地（仅提交未推送）。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 下面按「日志证据 → DSH 可落地的改进」组织。证据都取自你这份 `session.v4.json` 的 seq 与 token 计数。
@@ -132,6 +132,7 @@ Let me edit the cost-meter plugin.
 | 审计节 | 落点 | 验证 |
 |---|---|---|
 | **P0 一·推理空转** | `cost-meter` 新增 `bareReasoningEscalate`：连续第 2 个纯推理步从软提示升格为「下一步第一件事必须是工具调用」 | selftest 新增 3 用例，全绿 |...
+
 
 <!-- MEMORY_FIELDS
 {

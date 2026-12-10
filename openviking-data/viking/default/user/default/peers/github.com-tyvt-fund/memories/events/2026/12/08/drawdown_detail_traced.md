@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, exploration found that the drawdown add-on criteria for index codes 399006 and 000688 in cyb_signal.py and cn_broad_signal.py call drawdown_amount_multiplier with pct_below_high but display only the ladder and current multiplier.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ✓
@@ -153,6 +153,7 @@ D:\repository\fund\valuation_trend_sell.py:25 |     """252 日高点回撤加码
 124 |         failed_b = [
 125 |             c["name"] for c in b_criteria if c["applicable"] and not c["passed"]
 126 |         ]...
+
 
 <!-- MEMORY_FIELDS
 {

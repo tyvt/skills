@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 用户请求解决 OpenViking agent 主动查询率低的问题并出方案。经查询 C:\Users\Administrator\.openviking\data\_system\usage_audit\usage_audit.sqlite3 发现，约24小时审计窗口（2026-11-13至2026-11-14）内 caller=user 的主动 search 调用为 0 次，而会话消息写入达 924 次，主动查询率实质为 0%。根因为 dsh-memory-plugin 每轮自动注入记忆上下文（auto-recall，14次），抑制了 agent 主动调用 search 的动力。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 如何解决本机openviking的agent主动查询率低的问题？出个方案
@@ -31,6 +31,7 @@ So the "low proactive-query-rate" is real and is **structurally caused**: the pl
 I now have enough to write the plan. Given AGENTS.md rules: this is a plan/analysis deliverable. Since it involves config/plugin changes if implemented, per rules I should produce a Markdown plan and — only if the user wants me to implement edits — send to plan_review + user confirmation. But the user asked "出个方案" (produce a plan/proposal), which is a design deliverable, not necessarily immediate code changes. Let me first write the plan document, then present it. I'll also delegate a parallel deep-dive on enforcement mechanism feasibility to a teammate to keep things moving, but this is small enough to do directly.
 
 Let me write the plan skeleton then flesh it out incrementally per AGENTS.md (skeleton → edit per section).
+
 
 <!-- MEMORY_FIELDS
 {

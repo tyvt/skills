@@ -1,4 +1,5 @@
-- For pure document or analysis work, deliver the result directly to the user and do not send it to `plan_review`.
+
+- 纯文档或分析类工作，应直接把结果交付给用户，不要发送到 `plan_review`。
 
 
 <!-- MEMORY_FIELDS

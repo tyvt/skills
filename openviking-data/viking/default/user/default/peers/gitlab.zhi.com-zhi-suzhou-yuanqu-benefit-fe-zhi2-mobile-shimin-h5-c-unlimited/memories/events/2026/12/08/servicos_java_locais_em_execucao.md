@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, a verificação de processos Java mostrou `zhi2-autonomy-server.jar` (PID 37408), `zhi2-property-server.jar` (PID 34244), `zhi2-maintenance-server.jar` (PID 23852) e o agente Dameng (PID 29820); a porta 9606 estava em LISTENING por 37408, com conexões locais em `192.168.1.129:9606`.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -19,6 +19,7 @@ Em 2026-12-08, a verificação de processos Java mostrou `zhi2-autonomy-server.j
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Now local `zhi2-autonomy` (9606) and `zhi2-maintenance` are running (peer-started today). Let me find the autonomy log and check if the request hit local or the exception source.
+
 
 <!-- MEMORY_FIELDS
 {

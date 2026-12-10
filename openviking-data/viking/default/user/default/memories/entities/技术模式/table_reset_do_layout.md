@@ -1,3 +1,5 @@
+# Always call doLayout after table reset to fix stale scroll area（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T20:12:43+08:00
@@ -23,6 +25,16 @@ In the 园区公共收益 (zhi2-web-admin) project, ScopeSelectDialog.vue skippe
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：acf40130-9dda-4c08-b943-34292e01cab4
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "table_reset_do_layout",
+  "source_extraction_id": "f616b0996c1c4735810b158bfa040c14",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

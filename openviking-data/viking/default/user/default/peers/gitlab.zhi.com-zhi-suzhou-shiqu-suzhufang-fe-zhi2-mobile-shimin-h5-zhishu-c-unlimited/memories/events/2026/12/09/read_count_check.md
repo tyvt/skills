@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the new 苏住房C/dist build generated at 2026-12-09 09:19:31+08:00 no longer contained the "阅读次数（共阅读人数）" text, while nginx was still serving 2026-12-02 artifacts in zhi2-mobile-shimin/dist before synchronization.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 关键：build 脚本输出目录是 `../dist`（父仓根 `苏住房C/dist`），而 nginx serving 的是 `zhi2-mobile-shimin/dist`（旧产物）。我刚才 grep 的是旧目录。先杀掉滞留 job，检查新构建产物 `苏住房C/dist`：
@@ -12,6 +12,7 @@ On 2026-12-09, the new 苏住房C/dist build generated at 2026-12-09 09:19:31+08
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 新构建产物（09:19）已无该文案，改动生效。但 nginx 指向的是 12-02 旧产物。需同步新产物到 serving 目录才能实机验证。同时查详情路由与后端状态：
+
 
 <!-- MEMORY_FIELDS
 {

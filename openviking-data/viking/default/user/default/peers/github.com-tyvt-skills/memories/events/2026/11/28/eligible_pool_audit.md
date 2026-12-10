@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-28 from 11:04-11:19, total memories were 6719, eligible sample pool 1870, sampled 45, remaining unchecked 1825, verdicts VALID 36 and INVALID 9 for invalid #6, #7, #12, #28, #30, #32, #40, #41, #44. 43 writebacks passed readback verification and 2 were skipped because URI space normalization caused readback failures for #7 and #44; bodies were unchanged.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ On 2026-11-28 from 11:04-11:19, total memories were 6719, eligible sample pool 1
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,24 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1d8434ec-af99-4e63-bbee-5be285a1cd61/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T03:37:07.763473+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/项目/多仓库记忆提取管道.md",
+                "memory_type": "entities",
+                "before": "# 多仓库记忆提取管道\n按已批准计划分阶段落地的多仓库分层记忆提取项目，采用分层提取、去重优先、增量驱动。\n\n## 定位与范围\n- 落点：D:\\repository\\skills\\scripts\\memory-pipeline\n- 验收口径：按已批准计划分阶段落地多仓库分层记忆提取（分层提取、去重优先、增量驱动）\n- 目标规模：原报全量 85 仓，实发现 122 目标（69 子模块+50 主仓，含 submodule 展开）\n- 导入策略：子模块优先、无子模块导主仓（用户原话：一般不需要导入主模块，实际代码都在子模块）\n- 托管平台：多平台混合\n\n## 交接链路与提交\n- 交接链 chain_id=多仓库记忆提取管道，maxHops=10\n- 提交方式：worktree 隔离提交并推送 origin/main；逐路径暂存，不 git add -A\n- Phase0 写入连接层用 ov CLI：`ov write <uri> --from-file <f> --wait`\n\n## 约束与禁止\n- P0：任何代码改动前计划须 approved+human_confirmed（已满足）\n- P0：不走 memory_store 会话抽取链路（会触发 VLM 常驻，占历史账单 92%）\n- 脱敏走 `{{ov_privacy:...}}`\n- 禁止用 mcp__openviking__memory_store；写入走 ov CLI 的 ov write\n- 导入排除 `*-wt-*`（他人 worktree，如「苏州市房地产检测V3后端仓库-wt-story1546-cend」），禁止进入/改动",
+                "after": "# 多仓库记忆提取管道\n按已批准计划分阶段落地的多仓库分层记忆提取项目，采用分层提取、去重优先、增量驱动。\n\n## 定位与范围\n- 落点：D:\\repository\\skills\\scripts\\memory-pipeline\n- 验收口径：按已批准计划分阶段落地多仓库分层记忆提取（分层提取、去重优先、增量驱动）\n- 目标规模：原报全量 85 仓，实发现 122 目标（69 子模块+50 主仓，含 submodule 展开）；extract_decisions.py --check 实发现 141 仓（en=8/zh=8/skip=3，含父子仓重复计）\n- 导入策略：子模块优先、无子模块导主仓（用户原话：一般不需要导入主模块，实际代码都在子模块）\n- 托管平台：多平台混合\n\n## 交接链路与提交\n- 交接链 chain_id=多仓库记忆提取管道，maxHops=10\n- 计划：`D:\\plan\\skills\\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md`，approved_sha256=ae9a4501652a728bd7c84285a37efd77b637ca964768b456bc9e0d2faf762198\n- 提交方式：worktree 隔离提交并推送 origin/main；逐路径暂存，不 git add -A\n- Phase0 写入连接层用 ov CLI：`ov write <uri> --from-file <f> --wait`\n\n## 约束与禁止\n- P0：任何代码改动前计划须 approved+human_confirmed（已满足）\n- P0：不走 memory_store 会话抽取链路（会触发 VLM 常驻，占历史账单 92%）\n- 脱敏走 `{{ov_privacy:...}}`\n- 禁止用 mcp__openviking__memory_store；写入走 ov CLI 的 ov write\n- 导入排除 `*-wt-*`（他人 worktree，如「苏州市房地产检测V3后端仓库-wt-story1546-cend」），禁止进入/改动\n\n## 决策提取与增量设计\n- `extract_decisions.py`（约 210 行）已落盘于脚本目录，复用 write_memory 的 `ov()/check()/URI_PREFIX`，含 `discover()/is_decision()/dedup_key()/make_memory()/_ov_search_dup()/process_repo()/selftest()`；`--selftest` 与 `--check` 均 rc=0。\n- 审核 P1 已在脚本体现：is_decision 仅作关键词召回不做硬门槛、dedup_key 按 topic+conclusion 语义归一、state 用 done_sha 幂等；待验证链确认。\n- Phase3 增量设计（仅设计未实现）：webhook 统一事件格式 + commit_sha 幂等 + decision_id 版本链 supersedes + debounce 300s。\n- 日志/状态：交接文档所称 import_full.out.log/.err.log 在脚本目录未找到；import_repos.py 内 STATE=CACHE/import_state.json、LOG=CACHE/import.log；旧 import_state.json 勿采信。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

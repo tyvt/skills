@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the inline-page cross-tab in cwd `D:\repository\惠山二期G` reported `inline total 168`, with `ob0_rc0_tb1: 24`, `ob1_rc0_tb1: 62`, `ob1_rc1_tb1: 64`, `ob0_rc0_tb0: 9`, `ob1_rc0_tb0: 3`, and `ob0_rc1_tb1: 6`. Inline pages WITH operationButtons sampled included `autonomy/suggest/index.vue`, `autonomy/topic/index.vue`, `bankagent/regulatoryAccount/index.vue`, and `benefit/assetLeaseApply/index.vue`; inline pages WITHOUT operationButtons but WITH columns sampled included `building/complexSearch/index.vue`, `credit/companyEvaluation/components/index.vue`, `credit/companyEvaluation/history.vue`, `evaluation/companyReport/history.vue`, `maintenance/depositNotice/company/components/ChangeDialog.vue`, and `maintenance/drawMoney/components/DepositDetailsTable.vue`, all under `D:\repository\惠山二期G\zhi2-web-admin\src\views`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\惠山二期G"; cwdSource="workingDirectory"]
@@ -25,6 +25,7 @@ D:\repository\惠山二期G\zhi2-web-admin\src\views\maintenance\depositNotice\c
 D:\repository\惠山二期G\zhi2-web-admin\src\views\maintenance\drawMoney\components\DepositDetailsTable.vue
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

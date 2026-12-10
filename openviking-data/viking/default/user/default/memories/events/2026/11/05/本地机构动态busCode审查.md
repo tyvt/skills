@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 对苏住房G项目本地机构动态 busCode 的 Vue 审查已完成，传播链（flowBusCode→OperationBtnGroup→zs-approval）在详情加载后能随 form.isLocalOrganization 更新；但 isLocalOrganization 为空时一律走本地码，可能与路由 meta.busCode 不一致，且 getDetail 完成前仍可能用错误码；Verdict: BLOCK（3项HIGH+若干MEDIUM），需定产品规则后修复。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】9c8f0d10-8555-4605-9555-1d8641db8e16
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

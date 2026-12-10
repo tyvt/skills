@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-09, a chamada direta local à porta 9606 do endpoint /v2.0/autonomy/AppDecision/getMaintainResult sem token retornou HTTP 401 com corpo {"code":401,"msg":"未提供Token"}, confirmando que o erro vem do interceptor de token do próprio serviço, não de problema de roteamento do gateway.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -10,6 +10,7 @@ HTTP=401
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 本地直调也返回 `{"code":401,"msg":"未提供Token"}` —— 说明 401 来自服务自身的 token 拦截器（不带 token 的预期行为），不是网关路由问题。定位拦截器配置，看本地如何带 token 测试。
+
 
 <!-- MEMORY_FIELDS
 {

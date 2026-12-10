@@ -1,3 +1,5 @@
+# standard account subject total fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T13:17:39+08:00
@@ -17,6 +19,16 @@ verdict_note: 产品2.0 financialSubjectsTable.vue 命中 countTreeNodes/treeLis
 - 验证证据：extracted source=cursor project=产品2.0
 - 涉及文件：`financialSubjectsTable.vue`、`zs-pagination.vue`、`pubFinanceAccount/index.vue`
 - 所属项目：产品2.0；来源会话：ef0140d8-d676-4240-a00f-31f065725288；代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "standard_account_subject_total_fix",
+  "source_extraction_id": "73aa35c0f24443eb98ea54b97a326597",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

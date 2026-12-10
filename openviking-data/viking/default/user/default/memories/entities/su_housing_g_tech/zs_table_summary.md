@@ -1,4 +1,4 @@
-# Zs Table Summary
+# Zs Table 摘要
 The reusable 苏住房G table component computes bottom summary rows from attrs and the current table columns.
 
 ## Attribute Handling
@@ -21,7 +21,6 @@ The reusable 苏住房G table component computes bottom summary rows from attrs 
 ## Default Overrides
 - Default computed `tableRowStyle` returns `null`, `summaryItems` returns `[]`, and `bottomSummaryVariant` returns `'table'`.
 - The template passes `bottom-summary-items` and `should-render-bottom-summary="bottomSummaryItems.length > 0"` and supports `v-loading` and `border`.
-
 
 <!-- MEMORY_FIELDS
 {

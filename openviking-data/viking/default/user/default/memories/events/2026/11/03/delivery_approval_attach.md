@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, the project delivery filing interface added approval attachment and normalization logic: `projectDeliveryConstants.js` gained `normalizeApprovalAttachmentList` and extended `normalizeProjectDeliveryDetail` with `approvalAttachment` normalization; `ProjectDeliveryApprovalDialog.vue` added a required `FileUpload` (max 10 files) submitting `approvalAttachment: string[]` with relative `fileSite` paths. Verification source: 苏州市房地产监测V3-rest/016.md.
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】pattern

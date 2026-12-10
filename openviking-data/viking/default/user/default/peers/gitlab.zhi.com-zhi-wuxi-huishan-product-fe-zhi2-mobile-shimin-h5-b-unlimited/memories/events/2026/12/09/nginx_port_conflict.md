@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the root cause of the 防汛C端 test page at http://localhost:8152 being stuck on '正在加载系统资源，请耐心等待' was identified as a port 8152 conflict: D:\nginx\conf\sites-enabled\泰兴G-test.conf loads before D:\nginx\conf\env-sites\防汛C端-test.conf because nginx.conf includes sites-enabled first, so nginx served the old 泰兴G build (index-sH1s42eK.js, build-time 2026/11/30) instead of 防汛C端's current build (index-CEBQBT0e.js). Per deploy-env troubleshooting rules, port-conflict configs are not archived or regenerated and require manual handling.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]
@@ -54,6 +54,7 @@ D:/nginx/conf/backup/20261124_172822/泰兴G-test.conf:5:    listen 8152;
 58:- **多环境 conf 真路径**：注册表生成的片段在 `D:\nginx\conf\env-sites\{项目显示名}-{env}.conf`（`gen_nginx_sites.ps1`）；legacy 单文件仍在 `sites-enabled\{项目}.conf`。看板 nginx 三态由 `dashboard/api.py` 的 `conf_path_for` 解析：先 `env-sites`，再按 `display_name` / `project` / `project_key` 与 **listen 端口** 回退；`project_key`（如 `suzhufang-g`）与中文文件名不一致时，不得只靠 `project_key+.conf` 判缺。
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

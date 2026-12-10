@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 将 dsh/AGENTS.md:16（即 ~/.dsh/AGENTS.md symlink）重排为三级优先级：①默认首选=派 dsh-explore 只读子代理（未知根/跨模块/批量≥3/需试错时一律先派，子代理豁免 agent-guard exploration 三规则，主控只收≤30行结论）；②已知具体目录=主模型带 path 的窄 grep/glob；③兜底=主模型自己发 pwsh Get-ChildItem/Select-String 盲搜，仅当派子代理失败/超时或只差一条命令且连续≤2次，超限强制改派。grep 复查无残留矛盾。提交 5abe7a2d「docs(agents): 探索纪律改为子代理探索首选、主模型 pwsh 盲搜兜底」，仅 2 files changed 未推送；dsh-explore/SKILL.md 按计划未改动。
 # 2026-11-13 (Friday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Confirmed. Now set the plan frontmatter to approved and make the edit.
@@ -36,6 +36,7 @@ Actually, the plan explicitly scoped out SKILL.md changes ("不联动 dsh-explor
 ## 收尾总结
 
 **提交**：`5abe7a2d` — `docs(agents): 探索纪律改为子代理探索首选、主模型 pwsh 盲搜兜底`，2 files changed（`dsh/AGENTS....
+
 
 <!-- MEMORY_FIELDS
 {

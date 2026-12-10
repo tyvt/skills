@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user rejected the ②③ verification gate (selected '不通过，继续补验') and directed continued verification using a project with real repair-application records, because project 64162 returned data=[] and could not prove the select-application-to-details-tab branch; two limitations were flagged for Zentao write-back: no real data to walk that branch, and the implementation is apply-list to details tab while the requirement asks for a budget/final-account statistics page (requirement 1402 still in development).
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: **②③ 补验结论（根因与文档冲突，以实机证据为准）**：
@@ -11,6 +11,7 @@ On 2026-12-08, the user rejected the ②③ verification gate (selected '不通�
 两张截图已 magpie 自检有效非空、present + 内嵌（路径五项格式自检通过）。请确认验证门：
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: {"answers":[{"id":"verify_gate","selected":["不通过，继续补验"]}]}
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 收到，继续补验。方向：换一个**有真实申请记录**的 projectId，取证"选申请→详情 tab"能否真正出预算/决算数据——64162 是空项目，不能证明该分支。先找候选项目（G 端已推送过的真实公告 msgUrl 里的 projectId），并看接口的数据条件。
+
 
 <!-- MEMORY_FIELDS
 {

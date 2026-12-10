@@ -1,3 +1,5 @@
+# Appendix Bus Code Pairing（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T14:09:58+08:00
@@ -14,6 +16,16 @@ Attachment queries in `DeveloperBasicInfoDetail.vue` pair a busId with a busCode
 
 ## Significance
 - Bug 6363: busCode stayed `040100` while busId went to changeId → review-stage appendix area blank; display/change-save/change-filing kept recordId+`040100` so were unaffected.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "bus_code_pairing",
+  "source_extraction_id": "6436507d787f4d47b5a00e21a664f7b7",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

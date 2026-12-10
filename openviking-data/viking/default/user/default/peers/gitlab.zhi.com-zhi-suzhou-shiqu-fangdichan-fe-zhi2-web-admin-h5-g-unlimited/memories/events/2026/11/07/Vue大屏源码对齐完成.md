@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-07 zhi2-web-admin/src/views/property/marketMonitor/ 整套 Vue2 大屏按 localhost:3000 最新版 React 源码完整移植完成；npm run build 通过，部署至 nginx 8092（http://127.0.0.1:8092/index.html#/market-monitor）；E2E 相似度门禁不低于 98%，5/5 全过（确定性 100%、联网 100%、离线 100%、交互 100%、1366×768 为 99.999%）；本轮未触碰登录代码或 admin 密码，admin 账号 STATUS=0 正常。
 # 2026-11-07 (Saturday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 需要对齐的不是单独HTML，而是vue代码，确认一下
@@ -39,6 +39,7 @@
 ## 关于 admin 密码
 
 这轮改动没有碰任何登录代码或密码。查库确认 `admin` 账号状态正常（STATUS=0）、密码最后更新时间 2026-09-24 未变、最后登录 2026-11-06 18:02:48。密码"不对"更可能是口令记错、连续试错触发 dev 账号 30 分钟临时锁定，或当前 8092 代理的后端环境与凭据所属环境不一致。如方便把登录报错原文发我，我再定位具体是哪一种。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05 17:31左右，用户要求重启DSH Web后测试。助手重启并验证：cordis patch已加载（commitTokenThreshold=8000、recallPeerScope=actor、scoreThreshold=0.40、recallMaxTokens=2200、captureToolResults=true）；OpenViking服务0.5.3/healthy（PID 16220监听1933）；业务仓.openviking/已删（False）；default-workspace配置仍在；AGENTS.md含主动检索规则（skills仓9098dbb）。导入会话dsh-session-fe39d020 extracted=36、commits=46、pending=10812。建议新开coding短会话观察30轮内memories_extracted是否从0增长以验证8000阈值。
 # 2026-11-05 (Thursday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 重启了，你测试一下之前修复的是否都好了
@@ -55,6 +55,7 @@
 **建议你再做一步**：在 **3080 新开一条**「产品2.0 改 bug」短会话，聊十几轮后看 OV 里对应 `dsh-session-*` 的 `memories_extracted` 是否从 0 增长——这是验证 **8000 阈值** 最直观的办法。
 
 若要我在 **产品2.0** 下代跑「模拟 bug 会话 + 读 `.meta.json`」脚本，说一声即可。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# signboard filepath fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T20:59:14+08:00
@@ -21,6 +23,16 @@ H5 端 SignBoard.vue 上传失败因把 File 对象塞进 uni.uploadFile 的 fil
 - 验证证据：extracted source=cursor project=H5
 - 来源会话ID：c76f4349-6ce7-4c32-afeb-fa8a10bb8c00
 - 代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "signboard_filepath_fix",
+  "source_extraction_id": "f465183229974b809c45bcccc793f620",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

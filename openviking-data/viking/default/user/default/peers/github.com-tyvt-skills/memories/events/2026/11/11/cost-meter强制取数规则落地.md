@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，dsh-cost-meter 新增 perStepLookup 规则：连续2步未命中>10k时下一步必须是一条SQL、窄读或模块内grep；selftest通过并已同步到安装副本，重启Web生效。源于用户建议2。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...- 现状：`reasoning-watchdog` 在 step 16（输出 4k 后）才提示。
@@ -40,6 +40,7 @@
 
 - **建议 1 的流式熔断**：插件只在 `agent/pre-step` 看到上一步的完整用量，看不到正在生成的 reasoning token。1.5k 的事后提醒已经在，真正的流式截断要改 DSH 宿主。
 - **建议 10 的 reasoning 瘦身**：那是宿主的上下文回放，插件注入的消息改不了。
+
 
 <!-- MEMORY_FIELDS
 {

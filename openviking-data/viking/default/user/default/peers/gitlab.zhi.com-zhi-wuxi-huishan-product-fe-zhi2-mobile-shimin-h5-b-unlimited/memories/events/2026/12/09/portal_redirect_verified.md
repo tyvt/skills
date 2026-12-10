@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the bug7390 logout navigation behavior (point ③) was verified PASS: with localStorage key portal-return-url set to https://zhishusz.com/portal/ to simulate a portal-origin session, clicking the 工作台 tab after logout redirected to https://zhishusz.com/portal/#/pages/login-design/index (the portal login page) rather than the local H5 login page; the 404 only reflected the unreachable test host. A screenshot was saved as shot-portal-redirect.png in D:/repository/物业手持B端/.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]
@@ -55,6 +55,7 @@ Now let me capture a screenshot of this evidence (the URL is visible in the erro
 -rwxrwxrwx 1 Administrators None    30440 Dec  9 16:35 D:/repository/物业手持B端/.shot-portal-redirect.png
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

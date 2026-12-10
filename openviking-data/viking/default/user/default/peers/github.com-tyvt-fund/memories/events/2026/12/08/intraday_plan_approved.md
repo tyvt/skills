@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user agreed to follow the assistant's recommended approach for dividend three-index buy alerts: run only the price-gate simulation intraday from real-time index levels while using the latest published T-1 values for the spread and PE gates, issue an intraday warning rather than a final buy, and require close confirmation. The user also accepted keeping `is_buy_signal` semantics and the close-price backtest definition unchanged, with the intraday check handled as a separate report-layer bypass.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: # 结论：基本是的。对红利三指数来说，仅靠盘中价格基本做不出当日买入提示
@@ -29,6 +29,7 @@ On 2026-12-08, the user agreed to follow the assistant's recommended approach fo
 
 如果你愿意，我可以按“盘中预警（仅③+①和②取T-1）+ 收盘确认”的方案出个计划，把盘中旁路单独做在报告层，不改回测口径。
 **user [peer=github.com-tyvt-fund]**: 按你的建议来
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# C-end Rental Design Materials
+# C-end Rental Design Materials（记录）
 Design materials for the story1546 C-end rental H5 rebuild.
 
 ## Location
@@ -10,7 +10,6 @@ Design materials for the story1546 C-end rental H5 rebuild.
 - The H5 rebuild uses the new repository D:/repository/苏州市区租赁一件事H5.
 - pages.json defines 12 leaseContract routes.
 - The H5 project entity contains implementation and build details.
-
 
 <!-- MEMORY_FIELDS
 {

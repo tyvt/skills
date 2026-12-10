@@ -1,0 +1,48 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-9ef6ccc7-ceef-4468-a07d-c916fbbaf2c0/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T03:44:54.608236+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/decision_signal_scan.md",
+                "memory_type": "events",
+                "after": "# Summary\nA scan of discovered repositories found 55 repos with decision-signal commits; estate-manage/zhi2-property had 10 and was selected for a dry run.\n# 2026-12-10 (Thursday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: PID confirmed still ingesting — no restart. Now the key blocker for task #1 is finding a repo whose recent commits contain decision signals (MicroCommunityWeb had 0). Let me scan all discovered repos' git logs using the script's own functions.\n**user [peer=github.com-tyvt-skills]**: 17  �Ż�/zhi2-web-admin\n 10  estate-manage/zhi2-property\n  9  ��ס��C/zhi2-mobile-shimin\n  9  ̩��G/zhi2-web-admin\n  9  ����H5\n  9  ��Ʒ2.0/zhi2-web-admin\n  9  estate-manage/zhi2-maintenance\n  8  estate-manage/common-framework\n  7  ������ɽV2/zhi2-web-admin\n  6  ��ס����ѴC��\n  6  ��ס�����/zhi2-maintenance\n  6  ��ɽG\n  6  ������ɽҵ������H5\n  6  ��������G/zhi2-web-admin\n  6  ��ɽ����G/zhi2-web-admin\nTOTAL repos with hits: 55\n**assistant [peer=github.com-tyvt-skills]**: `zhi2-property` has 10 decision-signal commits (clean ASCII name). Let me run the dry-run write chain on it."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/property_dry_run.md",
+                "memory_type": "events",
+                "after": "# Summary\nA dry run of the Phase2 write chain on estate-manage/zhi2-property reported written=0 skipped=10. With no extract_state.json present and dedup failing open, the likely cause was check() validation errors.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: [estate-manage/zhi2-property] written=0 skipped=10\n[��ס�����/zhi2-property] written=0 skipped=1\n[summary] repos=2 written=0 skipped=11\n**assistant [peer=github.com-tyvt-skills]**: All 10 skipped (not written). I need to find out why — either state file has them, or `_ov_search_dup` is over-matching. Let me inspect the dedup function and state.\n**user [peer=github.com-tyvt-skills]**: ===== extract_state.json =====\n(not exist)\n===== _ov_search_dup / make_memory =====\n        return False...\n...\n**assistant [peer=github.com-tyvt-skills]**: No state file — so all 10 skips are from `_ov_search_dup(ck)` over-matching or `check()` errors. Let me read `_ov_search_dup` definition.\n...\n**assistant [peer=github.com-tyvt-skills]**: `ov search` fails (upstream LiteLLM HTTP 500), so `_ov_search_dup` returns False (conservative) — that's not the skip cause. The 10 skips must come from `check()`. Let me inspect `check()` and instrument the skip reason."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/ov_search_failure.md",
+                "memory_type": "events",
+                "after": "# Summary\nov search failed with an OpenViking API upstream LiteLLM HTTP 500 error, so _ov_search_dup conservatively returned False and did not block writes; this was not the cause of the zhi2-property skips.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: deadbeefdeadbeef => False\n0000000000000000 => False\nffffffffffffffff => False\n--- raw ov search sample ---\n[stderr]\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\write_memory.py\", line 33, in ov\n    raise RuntimeError(f\"ov ʧ��: {' '.join(args[:3])} :: {p.stderr[:200]}\")\nRuntimeError: ov ʧ��: search dedup_key:deadbeefdeadbeef --limit :: ov search dedup_key:deadbeefdeadbeef --limit 3\n\n�q�� OpenViking API Error �����������������������������������������������������������������������������������������������r\n�� [UNAVAILABLE] Upstream model service unavailable (HTTP 500): LiteLLM ��\n�� embe\n[exit code: 1]\n**assistant [peer=github.com-tyvt-skills]**: `ov search` fails (upstream LiteLLM HTTP 500), so `_ov_search_dup` returns False (conservative) — that's not the skip cause. The 10 skips must come from `check()`. Let me inspect `check()` and instrument the skip reason."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/software_project/memory_pipeline.md",
+                "memory_type": "entities",
+                "after": "# Memory Pipeline Project\nA multi-repository hierarchical memory extraction pipeline that mines decision memories from git history into OpenViking.\n\n## Configuration\n- Phase0 config version 0.1 with pipeline_root D:/repository/skills.\n- Discovery root D:/repository, resource_parent viking://~/resources/repos, submodule_first true, import_no_submodule_repo true, repositories empty (discover all, 85 repos).\n- Excluded dirs .task-state, OpenViking, skills, all, fund, homeland-android; exclude pattern *-wt-*; ignore dirs node_modules, dist, build, target, __pycache__.\n- Write uri_prefix viking://user/default/memories/entities/decisions/ with required frontmatter decision_id, source_repo, commit_sha, created.\n- Dedup primary key is topic+conclusion semantic normalization (ov search), code_hash auxiliary only.\n- Incremental: idempotency_key commit_sha, version_chain_field decision_id, supersedes_field supersedes, debounce_seconds 300.\n\n## Components\n- extract_decisions.py (Phase2): git log keyword recall, structured draft, ov semantic dedup, deterministic write; CLI flags --check, --selftest, --only, --dry-run, --wait.\n- write_memory.py (Phase0 write layer): validates frontmatter and scans for sensitive info before writing via the ov CLI.\n- Decision signals include en because, instead of, workaround, don't retry, trade-off, decided to, reverted to, idempotent and zh 因为, 改为, 规避, 不要重试, 权衡, 决定, 回退到, 幂等."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/记忆提取管道交接文档创建.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10，多仓库记忆提取管道第六跳的交接文档 D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop6-20261210-1140.md 创建并落盘。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: <path>D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop6-20261210-1140.md</path>\n<type>file</type>\n<content>\nCreated file\n</content>\n**assistant [peer=github.com-tyvt-skills]**: Handoff doc landed. Now compute DTSTART (now + ~15s) and schedule hop6."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/编码改动前计划流程.md",
+                "memory_type": "preferences",
+                "after": "- 在任何项目、任何 cwd 下首次落地编码或样式改动前，必须先列出计划（todo_write），再执行落盘。\n- 该规则由 orchestrator-gate 全项目覆盖强制检查。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 6,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

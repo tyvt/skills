@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-09 17:59:35 the user reported an OpenViking console RuntimeError "Task attached to a different loop" from aiohttp ClientSession.close(); the error fired when the watchdog restarted OpenViking at 16:58 and 17:18 on 2026-11-09.
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: openviking控制台有报错。[11/09/26 17:59:35] ERROR    Task exception was never retrieved                                      base_events.py:1729
@@ -43,6 +43,7 @@ On 2026-11-09 17:59:35 the user reported an OpenViking console RuntimeError "Tas
                              <Task pending name='Task-166774' coro=<_wait_for_close() running at
                              C:\Program Files\Python310\lib\site-packages\aiohttp\connector.py:122>>
                              attached to a different loop
+
 
 <!-- MEMORY_FIELDS
 {

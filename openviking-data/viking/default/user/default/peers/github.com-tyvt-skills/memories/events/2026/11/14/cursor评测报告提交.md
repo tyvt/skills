@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，github.com-tyvt-skills 将 cursor 与 codex 评测记录文档整理为 CURSOR-REPORT-20261114.md 与 CODEX-REPORT-20261114.md（含总分表、题型×模型矩阵、任务类型适配表、口径与局限），仅提交两份报告文档（results/*.json 被 .gitignore 忽略、REPORT.md 等遗留脏改动未碰），提交哈希 6f196e88，未推送。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 整理成正式记录文档（含矩阵+适配）并提交
@@ -27,6 +27,7 @@
 **提交**：`6f196e88`，仅含两份报告文档（results/*.json 数据被 .gitignore 忽略、REPORT.md 等遗留脏改动未碰），未推送。
 
 要推送请说。下一步是否要把这批 cursor 头部模型纳入编排器池做影子对照？
+
 
 <!-- MEMORY_FIELDS
 {

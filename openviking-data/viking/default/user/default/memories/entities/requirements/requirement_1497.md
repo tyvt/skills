@@ -1,4 +1,4 @@
-# Requirement 1497
+# Requirement 1497（记录）
 ZenTao story 1497 is an active 园区物管 requirement to push management-side public notices to the 家园区 mini-program.
 
 ## Identity

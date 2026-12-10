@@ -1,4 +1,4 @@
-# Flood Control C-end HTTP Login
+# Flood Control C-end HTTP Login（记录）
 Flood Control C-end H5 HTTP login chain, credential behavior, and agent-browser input techniques for bypassing form-login bottlenecks.
 
 ## Browser Login Behavior
@@ -29,6 +29,16 @@ Flood Control C-end H5 HTTP login chain, credential behavior, and agent-browser 
 - `src/utils/request.ts` skips authorization for `/v2.0/security/auth/userLogin` and `/v2.0/security/auth/companyLogin`; gateway captcha is fetched with `GET /v2.0/code`, and captcha is considered enabled when `body.captchaOnOff !== false` and both `body.uuid` and `body.data` are truthy.
 - `src/utils/responseDecrypt.ts` decrypts response wrapping by using RSA/ECB/PKCS1Padding to decrypt the AES key, then AES/CBC/PKCS5Padding (PKCS7) with an all-zero IV to decrypt the body.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "防汛C端HTTP登录",
+  "source_extraction_id": "23c6fd9794ac427b94cdb980060904fc",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, validation for the dividend drawdown add-on removal passed: the full-repository reference scan found no residual references, node --check web/advice_engine.js returned JS_OK, the pre-change baseline had 54 passed tests, and after changes the related suite had 47 passed, the full suite had 103 passed, and the new tests had 2 passed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...py`：2 条断言（红利导出无 ladder、双创保留；backtest system 等权）。
@@ -14,6 +14,7 @@ On 2026-12-08, validation for the dividend drawdown add-on removal passed: the f
 50 | - 已通过：全量单测 103 passed + 新增 2 passed；node --check JS_OK；全仓引用扫描无残留。
 51 | - 未验证：前端 HTML 产物未重生成、agent-browser 实机验证门未执行（原因：到交接时才定位到产物内联机制，处于步骤边界）。
 52 | - 未执行原因：成本触顶交接，非改代码失败。...
+
 
 <!-- MEMORY_FIELDS
 {

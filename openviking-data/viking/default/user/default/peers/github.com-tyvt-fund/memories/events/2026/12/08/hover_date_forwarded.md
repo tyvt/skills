@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 On 2026-12-08, the chart tooltip hover path was updated so `chart_canvas.js` passed the selected hover date from `labels[idx2]` into `tipLines`, and `tipLines` became a function accepting a date.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 现在改 chart_canvas.js hover 块透传日期。
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\web\chart_canvas.js has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

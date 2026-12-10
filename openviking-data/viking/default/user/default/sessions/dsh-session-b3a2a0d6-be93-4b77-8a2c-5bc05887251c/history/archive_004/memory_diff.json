@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b3a2a0d6-be93-4b77-8a2c-5bc05887251c/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T07:42:15.111393+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/决策记忆全量提取完成确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10 用户询问代码仓库是否全部提取完成后，核验 extract_state.json 确认：141 仓全部 OK、0 FAIL；1934 个决策提交全覆盖（uncovered=0），按 dedup_key 去重后写入 405 条决策记忆；状态 done_sha=466、decisions=405，复跑 written=0；代码改动已 commit 4513568ec 并 git push 成功（rc=0）。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 全部代码仓库都提取好了？\n**assistant [peer=github.com-tyvt-skills]**: 用户问的是事实确认，我用实时状态文件核验后再回答，不重跑提取。\n**user [peer=github.com-tyvt-skills]**: done_sha=466 decisions=405\nno repositories block\n--- pipeline dir files ---\n\nName               Length\n----               ------\nextract_state.json  45122\nimport_repos.py      8129\n**assistant [peer=github.com-tyvt-skills]**: 是的，全部提取完成。实时核验 `extract_state.json` 与交接记录一致：\n\n- **仓库**：141 仓全 OK、0 FAIL（驱动日志末行 `ok=141 failed=0`）\n- **决策覆盖**：`total_decision_commits=1934 covered=1934 uncovered=0`（1934→405 为 dedup_key 去重）\n- **写入**：去重后 405 条决策记忆，`state done_sha=466 / decisions=405`（本轮实时读取，数值吻合）\n- **幂等**：复跑 `written=0`，state 不变\n- **代码改动已提交推送**：commit `4513568ec`，`git push` rc=0\n\n唯一非全量的是 Phase3 增量 webhook（仅出设计、未实现），但那属于后续增量管道，不影响\"历史全量提取\"这个目标——每仓决策记忆已全量覆盖。\n\n注：`ov write --wait` 有假超时（写入已落盘、回读为准），库里实际内容齐全。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/软件项目/memory_pipeline.md",
+                "memory_type": "entities",
+                "after": "# 决策记忆提取管道\nD:\\repository\\skills\\scripts\\memory-pipeline\\ 下的提取管道，从 D:\\repository 各 git 仓提交历史中抽取决策记忆并写入 OpenViking 记忆库。\n\n## 提取结果\n- 截至 2026-12-10：141 仓全部 OK、0 FAIL（驱动日志末行 ok=141 failed=0）。\n- total_decision_commits=1934、covered=1934、uncovered=0；1934→405 为 dedup_key 去重结果，去重后写入 405 条决策记忆。\n- extract_state.json：done_sha=466、decisions=405，复跑 written=0（幂等）。\n- 当日 20/20 记账齐全；stats 覆盖 89.9%（checked 5587/6215、invalid 0）。\n\n## 存储与查询\n- 决策记忆本体在 OpenViking：viking://user/default/memories/entities/decisions/。\n- 按仓库分子目录（如 estate-manage-v3/、-G/、-2-0/），文件名 {repo}-{commit前8位}.md。\n- 每条 frontmatter 含 decision_id / source_repo / commit_sha / created / dedup_key；示例 --0d3cebaf.md 的 source_repo=昆山市民、commit_sha=0d3cebaf9b5d5e0d029c6049c53c0c9937952602。\n- 查询用 OpenViking MCP 的 list/read/search（如 search \"dedup_key:xxx\"）或 ov search。\n- extract_state.json 是未跟踪运行文件（不在 git 里），键为 dedup_key → decision_id。\n\n## 脚本与算法\n- 目录内脚本：extract_decisions.py（提取）、config.yaml（仓库/关键词/去重配置、idempotency_key=commit_sha）、write_memory.py、import_repos.py。\n- 去重键：extract_decisions.py:90-96 停用词过滤+排序集合 SHA1，:193 selftest 验证标点变体同键。\n- 增量幂等：:159 skip、:163/:182 append done_sha；复跑 written=0。\n- 写入路径：不经 memory_store 会话抽取，write_memory.py:17 的 URI_PREFIX 直达 entities/decisions/，_write_with_retry :131-144 用 ov write --from-file --wait；该 wait 有假超时，以回读为准。--selftest 六项通过。\n\n## 版本与写入先例\n- 代码改动已提交推送：commit 4513568ec、git push rc=0；入库的是脚本改动，记忆本体写入 OpenViking。\n- Phase3 增量 webhook 仅设计定稿：D:/plan/skills/memory-pipeline-Phase3-webhook-design.md（依据批准计划第 30 行与 config.yaml incremental），含统一事件格式、commit_sha 幂等、decision_id/supersedes 版本链、300s debounce；未实现、build 不适用。\n- 含空格 URI 由服务端规范化为下划线，脚本写入只落到规范化副本；按 160 条历史 space-URI apply 先例补记。\n- 17 条无空格 URI 正常 apply；3 条含空格（padrão técnico/…、convenção de trabalho/…）回读 audit_status=valid、body_sha256_16 一致并补记；MCP/REST 重写被历史禁止，未重试。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

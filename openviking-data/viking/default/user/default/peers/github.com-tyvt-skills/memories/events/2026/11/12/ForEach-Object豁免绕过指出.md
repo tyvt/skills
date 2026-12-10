@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，用户在八审中指出 dsh-orchestrator-gate 设计文档 v8 的 §3.4 将 ForEach-Object 列入查找豁免，导致 Get-ChildItem | ForEach-Object { python cost_bill.py } 被放行，构成实际绕过，建议移出豁免或按执行拦。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: # 八审意见：dsh-orchestrator-gate 设计文档 v8
@@ -36,6 +36,7 @@ Get-ChildItem | ForEach-Object { python cost_bill.py }
 这是 §3.4 硬拦的直接绕过。`ForEach-Object` 本质是 pipeline 执行器，不是"查找/过滤"。
 
 **建议**：把 `ForEach-Object` 从 isSearchHead 移除；或规定"段内含 `{ ... }` 脚本块且块内含 `cost_bill.py` 或执行类 token → 按执行拦"，仅对 `Where-Object`/`Select-Object` 的简单属性比较保留豁免。...
+
 
 <!-- MEMORY_FIELDS
 {

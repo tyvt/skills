@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user probed `172.10.6.1:8080` and found it was not local but reachable with HTTP 404 and connect time 0.001164s; the assistant concluded the remote backend was alive and not the local machine.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -9,6 +9,7 @@ NOT_LOCAL
 172.10.6.1:8080 HTTP=404 connect=0.001164s...
 ...
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 远程后端 `172.10.6.1:8080` 不是本机、且 TCP 可达（根路径 404 说明服务活着）。所以网关卡住与我删本地 redis 改动**无关**——是远程后端在处理带 token 请求时卡住。...
+
 
 <!-- MEMORY_FIELDS
 {

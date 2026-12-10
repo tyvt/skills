@@ -1,5 +1,7 @@
-- Backtest recommendation panel: view HTML only; the HTML recommendation panel must be generated and refreshed every time; do not provide an option to skip panel generation or refreshing results.
-- Break-even-time extreme tests: write results only to Markdown (`output/backtest/break_even.md`); do not write them to the HTML panel.
+
+- 回测推荐面板：仅查看 HTML；每次都必须生成并刷新 HTML 推荐面板；不要提供跳过面板生成或刷新结果的选项。
+- 保本时间（break-even-time）极端测试：结果仅写入 Markdown（`output/backtest/break_even.md`）；不要写入 HTML 面板。
+
 
 <!-- MEMORY_FIELDS
 {

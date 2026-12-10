@@ -1,4 +1,4 @@
-# @magpie-community/opencode-autoclaw-auth
+# 文档：@magpie-community/opencode-autoclaw-auth
 Magpie 出站插件，为 autoclaw-cn 模型池提供 OpenCode 兼容认证并在请求出站前注入/改写官方系统人格。
 
 ## Description

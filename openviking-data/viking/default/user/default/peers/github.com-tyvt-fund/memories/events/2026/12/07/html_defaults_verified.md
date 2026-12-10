@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the generated D:\repository\fund\output\backtest\trade_inception_present.html was inspected and showed the current-year option selected with DEFAULT_START=2026-01-01, DEFAULT_END=2026-12-04, and DEFAULT_PERIOD='ytd'.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -12,6 +12,7 @@ D:\repository\fund\output\backtest\trade_inception_present.html |     const DEFA
 **assistant [peer=github.com-tyvt-fund]**: 产物默认值完全正确：ytd 选中、DEFAULT_START=2026-01-01、DEFAULT_END=2026-12-04（最后数据日）、DEFAULT_PERIOD='ytd'。
 
 现在用 agent-browser 实机打开验证。先拿 session id，再打开本地 HTML。
+
 
 <!-- MEMORY_FIELDS
 {

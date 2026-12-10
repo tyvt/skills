@@ -1,4 +1,4 @@
-# Flowable Constants
+# Flowable Constants（记录）
 FlowableConstants.java defines approval result, approval state, and document state codes used by the lease contract code.
 
 ## Approval Results
@@ -12,7 +12,6 @@ FlowableConstants.java defines approval result, approval state, and document sta
 ## BizState
 - PENDING_SUBMIT = 0, READ_COMMITTED = 1, FINISHED = 2, and TERMINATION = 3.
 - The comment describes document states as 0 pending submit, 1 submitted/in review, 2 filed, and 3 terminated.
-
 
 <!-- MEMORY_FIELDS
 {

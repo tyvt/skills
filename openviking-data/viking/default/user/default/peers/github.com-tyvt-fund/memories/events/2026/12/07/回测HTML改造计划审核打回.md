@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-07，投资推送项目计划 fund/session-c34f6d7d19f8.md 第 1 轮送审被审核模型 workbuddy/hy4flash-free 判为 REJECT（58/100，sha256=e87db892fc7f4fac3ca7154a520912049683171177d8e5790080e80684716273，version=1）。P0 阻断项 1 个：步骤 6 直接删除 output/backtest/advice_history.sqlite 及 vendor 副本，无备份、无确认可再生、无回滚或 git 纳管说明，属不可逆删库。P1 两项：_build_payload 数据源链路未说明（是否依赖旧导出产物或旧 SQLite），window.__ADVICE_INLINE__ 与 advice_engine.js 初始化时序需在 e2e 覆盖。审核建议仅修 P0 即可通过，修完重新送审。
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/session-c34f6d7d19f8.md","approved_sha256":"e87db892fc7f4fac3ca7154a520912049683171177d8e5790080e80684716273","approved_version":1,"verdict":"reject"}
@@ -21,6 +21,7 @@
 > 审核未通过：仅需修 P0 项即可通过，P1/P2 可在实施中处理。修完重新送审。
 
 [Tokens] Prompt: 1573, Completion: 4610
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# AppropriateTable.vue
+# AppropriateTable.vue（实体记录）
 Componente de tabela de uso de fundos em supervision/unblock/plan no frontend de 苏州市房地产监测V3.
 
 ## Configuração
@@ -16,7 +16,6 @@ Componente de tabela de uso de fundos em supervision/unblock/plan no frontend de
 
 ## Página relacionada
 - A página /spfzjjg/capital/plan/add (formMode=add) contém o seletor de projeto «点击选择项目名称», o campo desabilitado «请输入监管项目», o campo «请输入备注» e o botão «保存».
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-10-12, a convergência de requisitos definiu que os anexos de pessoal de locação manteriam apenas `LEASE_PERSONNEL` (`zlcyryba`).
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...java:170 |      * @deprecated 2026-10-12 需求收敛：租赁从业人员只保留 {@link #LEASE_PERSONNEL}（zlcyryba）一个

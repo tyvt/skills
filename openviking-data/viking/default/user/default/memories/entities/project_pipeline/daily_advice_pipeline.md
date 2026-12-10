@@ -1,4 +1,4 @@
-# daily_advice_pipeline
+# daily advice pipeline（实体记录）
 Pipeline that refreshes and computes the daily advice displayed in trade_inception_present.html.
 
 ## Refresh Flow
@@ -14,7 +14,6 @@ Pipeline that refreshes and computes the daily advice displayed in trade_incepti
 
 ## Nontrading Implementation
 - Nontrading support moved `code/data` lookup before the trading-time check and adjusted the nontrading branch so price and signal stay synchronized.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 The user requested adding a 200-day moving average to the chart.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: 在图中加入200日均线
+
 
 <!-- MEMORY_FIELDS
 {

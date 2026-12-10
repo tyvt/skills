@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the tester used apply-list?projectId=64162&stage=Y with a listProjectApply mock returning one application, but the auto jump reached detail?applyId=WXSQ20260813000001 without stage=Y; a later direct open also lost stage, so detail defaulted to the 概算 tab.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 列表渲染出两条真实申请卡片。现在点第一条（applyNo=WXSQ20260813000001），带 stage=Y 跳详情——但需要 URL 带 stage。当前从 houseId 入口进列表没有 projectId/stage，点卡片 goDetail 不带 stage（默认 G 概算）。
@@ -23,6 +23,7 @@ http://localhost:8201/#/pages_sinking_fund/detail?applyId=WXSQ20260813000001
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 数据渲染出来了（49,986.08 = 48,736.08+1,250.00），但 tab 显示的是"概算"被选中（URL 的 stage=Y 被 hash 路由丢弃，currentStage 默认 G）。分摊数据 0 是因为 selectMyShareScopeDetail mock 没命中（可能路径带 query 匹配问题）——但核心金额对。
 
 要让预算 tab 选中，直接在页面点"预算" tab。用 eval 点 tab，触发 loadStageFee('Y')（mock 会返回同样数据）。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# ZenTao Bug 7315
+# 禅道 Bug 7315
 Zentao bug 7315 tracks the scene-photo hint change in the property handheld B-end project.
 
 ## Requirement

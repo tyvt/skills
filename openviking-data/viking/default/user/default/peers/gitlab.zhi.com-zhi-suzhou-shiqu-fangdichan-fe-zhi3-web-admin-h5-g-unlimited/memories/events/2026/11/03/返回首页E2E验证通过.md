@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 助手编写 zhi2-web-admin/e2e/layout/navbar-back-home.spec.js 并运行，3类场景全部通过：读到门户配置则整页跳转门户、未配置则回管理端首页不卡死、真实配置登录后跳转实测通过（跳转至 http://unlimited.g.h5.admin.web.v2.fangdichan.shiqu.suzhou.dev.zhi.com/#/UnifiedLogin?redirect=%2Findex）；反证测试（临时注回旧 goHome 只 push('/index')）按预期失败（不发配置请求 TimeoutError），确认根因（2026-11-03）。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 我点了没反应，你本地e2e测试一下
@@ -48,6 +48,7 @@
 | 未配置门户地址 → 点「返回首页」回管理端首页、不原地卡死 | ✅ passed |
 | **真实配置**登录后点击跳转实测 | ✅ passed |
 | **反证**（临时注回旧 `goHome` 只 `push('/index')`） | ❌ 按预期失败（根本不发配置请求，TimeoutError） |...
+
 
 <!-- MEMORY_FIELDS
 {

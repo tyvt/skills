@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, commit d6bd476b7 (style(register): 加宽企业注册页版心至90vw) changed src/views/register/index.vue in 5 lines (5 insertions, 5 deletions), replacing max-width: 1440px and width: min(1440px, calc(100% - 48px/40px)) with 90vw for .registration-heading, .registration-content > .white-container, .create-grid, .registration-page-footer, and the mobile media-query .white-container.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-taicang-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\太仓G"; cwdSource="workingDirectory"]
@@ -56,6 +56,7 @@ index 75bac30e6..c3d52ef57 100644
    }
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

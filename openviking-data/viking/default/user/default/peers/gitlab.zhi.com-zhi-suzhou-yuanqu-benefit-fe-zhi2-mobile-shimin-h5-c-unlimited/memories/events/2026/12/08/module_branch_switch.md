@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user confirmed that every module in `D:\repository\园区V2H5` must use `develop/v2.6.2-yuanqu-wg`. After a clean check, 11 modules were switched from `develop/v2.6.2-huishan` to `develop/v2.6.2-yuanqu-wg` and set to track `origin/develop/v2.6.2-yuanqu-wg`: zhi2-evaluation, zhi2-external, zhi2-credit, zhi2-benefit-api, zhi2-benefit-server, common-utils, common-flowable, common-gateway, common-framework, data-property, and service-expand.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: {"answers":[{"id":"branch_conflict","selected":[],"custom":"zhi2-property也要切到对应分支吧？这个v2.6.2-yuanqu-wg是所有模块都要用这个分支"}]}
@@ -40,6 +40,7 @@ data-property => branch 'develop/v2.6.2-yuanqu-wg' set up to track 'origin/devel
 service-expand => branch 'develop/v2.6.2-yuanqu-wg' set up to track 'origin/develop/v2.6.2-yuanqu-wg'.
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

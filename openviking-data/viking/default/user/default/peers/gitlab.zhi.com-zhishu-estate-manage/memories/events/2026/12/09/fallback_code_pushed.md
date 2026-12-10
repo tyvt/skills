@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 By 2026-12-09, the previous task chain had completed and pushed the selfDecisionRangeIds self-check fallback in submodule commit 9cde2b08 and parent repository gitlink 732e467; it should not be redone.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...并诊断「部署还是不对」。
@@ -20,6 +20,7 @@ By 2026-12-09, the previous task chain had completed and pushed the selfDecision
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

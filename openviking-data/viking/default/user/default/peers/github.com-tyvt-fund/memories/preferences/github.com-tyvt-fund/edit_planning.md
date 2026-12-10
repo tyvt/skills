@@ -1,6 +1,8 @@
-- Requires a todo_write plan before any coding or style change is written to disk.
-- The plan must list the files and steps for the change with statuses such as in_progress and pending.
-- Applies to the first on-disk change in any project and any cwd.
+
+- 在向磁盘写入任何编码或样式变更之前，必须先制定 todo_write 计划。
+- 计划须列出涉及的文件与步骤，并用 in_progress、pending 等状态标注。
+- 适用于任意项目中首次落盘变更及任意 cwd。
+
 
 <!-- MEMORY_FIELDS
 {

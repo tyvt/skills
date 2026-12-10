@@ -1,4 +1,4 @@
-# Type Utils
+# Type Utils（记录）
 The 苏住房G frontend utilities include small helpers for runtime type detection and URL file-extension extraction.
 
 ## Helpers
@@ -8,7 +8,6 @@ The 苏住房G frontend utilities include small helpers for runtime type detecti
 
 ## Usage
 - `zs-table-column` imports `getType` from `@/utils/index` and uses it to decide whether a column formatter is a function before calling `formatters[scope.column.formatter]`.
-
 
 <!-- MEMORY_FIELDS
 {

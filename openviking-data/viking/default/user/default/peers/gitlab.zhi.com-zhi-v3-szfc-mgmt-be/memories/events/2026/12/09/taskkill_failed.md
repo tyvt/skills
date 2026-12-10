@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, an attempt to kill old PID 19240 with MSYS `taskkill //PID` failed because `//PID` was an invalid option, and the old Java process remained active.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...class
@@ -19,6 +19,7 @@ mine HTTP=400
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 上一原子动作未闭环：`jar tf` 确认含 C 端控制器 ✅，但 `taskkill //PID` 因 MSYS 双斜杠失败，旧 PID 19240 未死、仍占 9213 → 新 jar 未起来，探活仍是旧兜底 500。改用 PowerShell `Stop-Process` + `Start-Process` 闭环重启，然后探活。
+
 
 <!-- MEMORY_FIELDS
 {

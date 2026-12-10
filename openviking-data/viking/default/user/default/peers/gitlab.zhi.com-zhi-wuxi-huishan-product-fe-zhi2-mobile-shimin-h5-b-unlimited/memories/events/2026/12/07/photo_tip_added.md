@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Commit bbab932c8b779e3e0b0683d18b3ce4bda1b1adc1 by ty <example@example.com> dated 2026-12-07 added a pink on-site photo hint to image upload areas in five places for bug7315; the diff changed src/pages_facility/issue/components/ReplyDialog.vue and src/pages_facility/repair/submit.vue and used a scene-photo-tip class colored #FF6B81.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]
@@ -70,6 +70,7 @@ index 54d249a..3406d79 100644
    padding-top: 12rpx;
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

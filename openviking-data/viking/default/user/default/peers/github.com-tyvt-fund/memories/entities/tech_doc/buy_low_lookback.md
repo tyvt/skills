@@ -1,4 +1,4 @@
-# Buy Low Lookback
+# Buy Low Lookback（记录）
 The buy-low lookback days in the fund repository flow from config through criterion naming, detail text, snapshot metadata, and frontend recomputation; on 2026-12-08 a 30 vs 90 divergence for the "近30日低点" criterion was traced.
 
 ## Criterion Generation

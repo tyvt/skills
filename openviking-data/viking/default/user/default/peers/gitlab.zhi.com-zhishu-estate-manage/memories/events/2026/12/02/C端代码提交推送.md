@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-02，用户要求将需求1596的 C 端代码提交推送并补齐禅道回写。无锡锡山业主决策H5（独立仓库、无子模块，分支 main-feature-v2）中 elect/components/StepChoose.vue、StepChooseGroup.vue（min~max 区间勾选）与 decision/optional/StepChoose.vue（展示）的改动被提交为 4ccb129 并推送，远端 SHA 与本地一致；提交前工作区 dirty=3，HEAD 7286a99 为无关 chore 提交。
 # 2026-12-02 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: C 端和后端也分别提交推送（并补齐禅道回写）
@@ -14,6 +14,7 @@
 **提交推送（远端 SHA 均与本地一致）**：
 - **C 端** `无锡锡山业主决策H5` `main-feature-v2`：`4ccb129` — 3 个 Vue（elect 的 StepChoose/StepChooseGroup 按 min~max 区间勾选 + decision/optional/StepChoose 展示）。
 - **后端** `estate-manage` `develop/v2.6.2`：子模块 `zhi2-autonomy` `3b22e560`（`OwnerCommitteeElection.java` + `ServiceImpl....
+
 
 <!-- MEMORY_FIELDS
 {

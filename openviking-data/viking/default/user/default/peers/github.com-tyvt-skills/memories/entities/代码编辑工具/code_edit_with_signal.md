@@ -1,4 +1,4 @@
-# code_edit_with_signal
+# code edit with signal（实体记录）
 编排器代码编辑工具，由 code_editor 拆分而来，用于带验证信号的编辑任务。2026-11-13 实现并本地提交（commit 2bbeef99，5 files +207/−4）。
 
 ## 功能定位
@@ -24,6 +24,17 @@
 
 ## 相关文档
 - 方案文档 .plan/code-edit-with-signal-20261113.md，含 4 轮审核记录与冒烟量规（40 条样本，调参集 30 + 留出集 10，阈值 90%/80%）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "代码编辑工具",
+  "name": "code_edit_with_signal",
+  "source_extraction_id": "ef1f782d96f343b6b5a540a2d8167db7",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 6,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户在 2026-11-12 约 12:33:59 重启 Web 进程，新进程 PID 为 17868。部署副本指纹 d9a10f5d 与源码一致，改动位于 git 仓库 dsh/orchestrator-gate/ 共 3 个文件尚未提交。重启非通过 web-restart 脚本（logs/ 与 web-restart.log 均无新启动日志）。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 重启了，你测试一下是否生效了
@@ -18,6 +18,7 @@ Let me check what the running node process (17868) actually has loaded and its m
 The most reliable, non-destructive test: **behaviorally probe the gate from within a live agent turn**. I can do this by spinning up a tiny subagent-like test — but subagents pass through (`passThroughSubagents`). Instead, the cleanest proof is to check the process's loaded module in memory isn't feasible.
 
 Let me do the decisive test a different way: **trigger the gate with a real tool call that it should now block, in a context that exercises the guard**. Since this session is a live session with the gate loaded, if I attempt a whole-read of a large file without offset, the gate should reject it. That's a real, safe behavioral probe. Let me find a large file and attempt a whole read.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the `pages_sinking_fund/apply-list` page loaded without `projectId` and showed `暂无维修申请记录`; the developer's code showed `projectId` was read from announcement `msgUrl`, so the empty list was expected rather than an API error.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 这个页面能加载，但显示“暂无维修申请记录”，也就是空态。要验证真正的深链流程，我需要确认这是真实的空数据，还是请求本身出错。先检查这个页面上的 API 调用。
@@ -27,6 +27,7 @@ On 2026-12-08, the `pages_sinking_fund/apply-list` page loaded without `projectI
 另外还有一个值得注意的行为：当 `projectId && list.length === 1` 时，页面会**自动**跳转到详情页。
 
 我通过求值检查网络状态和请求，确认这个按项目查询的方式确实可用。
+
 
 <!-- MEMORY_FIELDS
 {

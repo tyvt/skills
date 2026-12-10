@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 After the rebuild on 2026-11-25 all 3 completion-state NORMAL records in the test environment showed exactly one 「表决明细」 block (two before the fix); the agent captured `C:/Users/Administrator/AppData/Local/Temp/zentao-6522/detail-single-block-20261125-102830.png` and presented it to the user for the frontend verification gate.
 # 2026-11-25 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: After rebuild with the fix, the completion-state detail page now shows **exactly 1 "表决明细" block** (was 2). Let me verify this across all 3 completion-state NORMAL records to be thorough, then capture screenshot evidence.
@@ -13,6 +13,7 @@ After the rebuild on 2026-11-25 all 3 completion-state NORMAL records in the tes
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/zentao-6522/detail-single-block-20261125-102830.png>)
 
 截图显示完成态"一般表决详情"页仅一个"表决明细"区块，符合验收口径。按前端验证门，请你确认后再回写禅道/提交：
+
 
 <!-- MEMORY_FIELDS
 {

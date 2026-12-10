@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 排查确认：grok 审核 8/8 成功仅慢（实测 15-174s）；10 次真失败源于 11-12 日 max_tokens=2048→502 旧 bug 早已修复。另发现 orchestrate 包装层自身有约 120s 硬超时上限，与模型 300s 超时无关；grok 审 2.5k token 计划实际需要 ~150s（推理 14k-16k token），包装层先放弃并误报"编排失败/stall"，是"grok超时无响应"的第二独立误报源。用户确认保持现状不改配置。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 能不能对计划要求尽量精简
@@ -36,6 +36,7 @@ Rather than fight the wrapper again, I'll run the plan_review through the **dire
 3. **⚠️ 如实提示**：现有规范计划压缩率≈1.0（排版已紧凑，无冗余可剥），"省 10-20% token"在好计划上不会兑现；要真正降时延需**有损裁剪**（只送骨架），那需你另行拍板——我没有越界。
 
 需要的话我可以：把这次改动推送、或评估"有损骨架送审"的可行性。
+
 
 <!-- MEMORY_FIELDS
 {

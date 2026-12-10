@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, announcement read/unread tracking for ZenTao task 1497 was implemented in the property server. Added `MsgService.read(@RequestBody List<Long> msgIds)` and `markRead(List<Long> msgIds)` for the current login user with idempotent marking and a concurrent-conflict warning log, plus `withReadFlag(PageResult<SysMsgVo>, Long userId)` to backfill read status from SysMsgVo to AnnouncementVo via batch read-record lookup, and expanded `page(...)` parameters. Added Liquibase changelog `classpath:liquibase/dm/sql/changelog/v2.6.2-zt1497-msg-read.sql` creating table `T_MSG_READ_RECORD` (ID, MSG_ID, USER_ID, READ_TIME, CREATE_USER, CREATE_TIME, UPDATE_USER, UPDATE_TIME, DEPT_ID, THE_STATE), one record per user-announcement read status with (USER_ID, MSG_ID) unique.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ...=== property: added method signatures/comments ===
@@ -60,6 +60,7 @@ COMMENT ON COLUMN T_MSG_READ_RECORD.THE_STATE IS '删除状态 0正常 1已删�
 warning: in the working copy of 'zhi2-property-server/src/main/java/com/zhishu/property/msg/service/MsgService.java', LF will be replaced by CRLF the next time Git touches it
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

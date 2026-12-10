@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25, feature/task-2903-maintenance-from-yuanqu was advanced from 9a86b3bc7 to migration commit e0015f8a6, and the missing bigscreen dependency files, including StatsPanel.vue, ScreenChart.vue, StatCardsRow, api files, and park-map.svg, were committed as f3fbb7fb while unrelated changes were excluded.
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: error during build:
@@ -43,6 +43,7 @@ On 2026-11-25, feature/task-2903-maintenance-from-yuanqu was advanced from 9a86b
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Some bigscreen images referenced — need to verify they're tracked so the build won't break on them. Let me check and then stage the dependency files.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 依赖链完整（图片资源已 tracked，仅 park-map.svg 为新增）。暂存 bigscreen 依赖并提交到 feature 分支，排除 `_review.json` 和 flood/screen 脏改动。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 依赖已提交。现在跑 build 验证（>30s 用后台 + watchdog）。先确认 build 脚本路径并后台启动。
+
 
 <!-- MEMORY_FIELDS
 {

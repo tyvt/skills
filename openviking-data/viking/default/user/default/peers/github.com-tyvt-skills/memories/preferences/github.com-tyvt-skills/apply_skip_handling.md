@@ -1,6 +1,8 @@
-- When candidate URIs are garbled in select.json, infer the intended URIs but verify the verbatim URIs and SHAs against actual OpenViking records before applying, to avoid apply skips.
-- URI space-to-underscore normalization can make readback verification fail and produce an apply 'skipped' result; treat this as a non-concurrent change, keep the original judgment, and report the skip with its exact reason.
-- After an apply skip caused by URI space-to-underscore path normalization, verify the skipped item's side effect: check whether the write landed at the normalized path and whether the original file was actually changed, before reporting that no memory content was modified.
+
+- 当 select.json 中的候选 URI 出现乱码时，推断预期的 URI，但在 apply 前要根据实际 OpenViking 记录核对逐字 URI 和 SHA，以避免 apply 跳过。
+- URI 空格转下划线的归一化会使回读校验失败并产生 apply“skipped”结果；应将其视为非并发变更，保留原判断，并报告该跳过及其确切原因。
+- 在因 URI 空格转下划线路径归一化导致 apply 跳过后，核验被跳过项的副作用：检查写入是否落在归一化后的路径上，以及原文件是否确实被改动，然后再报告没有任何记忆内容被修改。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user added format_drawdown_pct to valuation_trend_sell.py to format 0-1 decimal drawdowns from the 252-day high as one-decimal percentages, returning — for None, missing, nonnumeric, NaN, infinite, negative, or out-of-range values, for display only rather than decisions.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...elif name.endswith("日高点"):
@@ -20,6 +20,7 @@ index e5d07f7..f09da67 100644
 +    return f"{value * 100:.1f}%"
 +
 +...
+
 
 <!-- MEMORY_FIELDS
 {

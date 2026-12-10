@@ -1,4 +1,4 @@
-# cyb_low_config
+# cyb low config（实体记录）
 Investment push configuration controlling the 创业板指 (399006) buy low filter window.
 
 ## Current Settings
@@ -7,7 +7,6 @@ Investment push configuration controlling the 创业板指 (399006) buy low filt
 
 ## Ownership
 - Project: investment push.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 用户于 2026-11-12 重启了 DSH Web，并请求助手验证编排器门禁等插件是否生效。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我重启了，你验证一下
+
 
 <!-- MEMORY_FIELDS
 {

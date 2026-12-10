@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 User instructed to add a global memory rule: frontend projects deployed with nginx must use the nginx UI panel, and existing nginx config must stay synced with the panel (2026-11-06). Assistant submitted the rule points to OpenViking long-term memory extraction for persistence.
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 全局记忆里面加个规则，前端项目部署nginx要使用nginx UI面板。现有的nginx配置也要和面板保持同步
@@ -14,6 +14,7 @@ User instructed to add a global memory rule: frontend projects deployed with ngi
 抽取完成后这条会作为正式的长期记忆存在；本次会话已实际验证了第 1–4 点的落地（家园区 H5 改端口 8093、门户 保留 8092，并提醒你在面板 reload）。
 
 需要的话我可以现在用 `search` 回查一下是否已落库，或者把这条规则同步进某个具体项目的 AGENTS 说明里。
+
 
 <!-- MEMORY_FIELDS
 {

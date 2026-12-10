@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, build_inline_payload(sections) verification succeeded with BASIS_COUNT=7, SCHEMA=1, HAS_GENERATED_AT=True, sections accepted, and 8 config keys: BUY_AMOUNT_CHANGE_MAX_MULT, BUY_AMOUNT_CHANGE_MIN_MULT, BUY_AMOUNT_CHANGE_SENSITIVITY, BUY_AMOUNT_DEFAULT, US_TREND_STOP_NEAR_HIGH_PCT, cn_broad, cyb, and dividend.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 后台任务已启动（job `bash-8e1f7348e7d445ca`）。等待期间先检查一个关键点：`render_backtest_html` 无数据分支（`:387-394`）调用 `render_daily_advice_block`，但那个分支生成的 HTML 现在没有 engine 引用也没有内联 script 位置问题——需确认无数据分支不会残留坏引用。同时确认 `_build_payload` 改动后 `build_inline_payload` 的 import 不会循环依赖。
@@ -27,6 +27,7 @@ HAS_GENERATED_AT= True
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: `build_inline_payload(sections)` 验证通过：basis=7、config 8 键、schema=1、generated_at 有值，且传入 sections 时工作正常。等待后台重生成完成。
+
 
 <!-- MEMORY_FIELDS
 {

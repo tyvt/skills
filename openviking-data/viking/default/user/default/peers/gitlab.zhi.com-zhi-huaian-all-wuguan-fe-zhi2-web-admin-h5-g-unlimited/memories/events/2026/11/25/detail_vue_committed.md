@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25 the user chose 提交并推送; eslint passed (exit 0) and only detail.vue was committed on submodule branch develop/v2.6.1-huaian as 9bcf6c207, the parent gitlink was committed as 82c920e, and both were pushed and confirmed on the remote, with pre-existing dirty files (version.json, report.html, sprite.svg, _review.json) excluded; temp artifacts and .task-state were then deleted.
 # 2026-11-25 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: Verification gate passed and Zentao writeback committed. The one remaining decision is the commit mode — per frontend exception this is asked only now (after confirmation).
@@ -18,6 +18,7 @@ On 2026-11-25 the user chose 提交并推送; eslint passed (exit 0) and only de
 **禅道 6522 一般表决详情重复 — 已闭环**
 
 - **代码**：[detail.vue:2](zhi2-web-admin/src/views/autonomy/general/detail....
+
 
 <!-- MEMORY_FIELDS
 {

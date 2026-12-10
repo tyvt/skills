@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user selected phased implementation for ZenTao task 3229, choosing shared template pages first and inline pages second, and confirmed implementation after the plan was approved.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: ...需求=每列表单独自定义，非全局一次性。
@@ -6,6 +6,7 @@ On 2026-12-09, the user selected phased implementation for ZenTao task 3229, cho
 ...
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: ...38 | - 核心：`zhi2-web-admin/src/mixins/ListTemplate.js:5`（中心注入按钮+去重）；`zhi2-web-admin/src/mixins/table.js:79`(tableId 兜底)/`:164`(operationButtons 默认加 configButton)。
 39 | - 已在参考页（未改）：`views/property/complex/index....
+
 
 <!-- MEMORY_FIELDS
 {

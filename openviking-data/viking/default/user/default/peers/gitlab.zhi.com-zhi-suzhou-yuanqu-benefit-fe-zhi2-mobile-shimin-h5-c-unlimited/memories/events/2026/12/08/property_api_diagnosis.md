@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, investigation found `BuildingVO` imported `com.zhishu.be.core.domain.BaseEntity`, the 园区 property-api POM had parent `com.zhishu:zhi2-property:2.6.1-SNAPSHOT` and no explicit be-core declaration, and local Maven had `zhi2-be-core-2.5-20260725.063301-2.jar`. The local repo had property-api/external-api 2.5-SNAPSHOT and 2.6.1-SNAPSHOT entries, but property-api 2.6.1-SNAPSHOT had only `.lastUpdated` files; a reactor warning also showed `service-expand` parent.relativePath pointing at `com.zhishu:common-parent` instead of `com.zhishu:zhi2-be-parent`.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Nexus 上也没有这些 SNAPSHOT，它们只能从同仓子模块本地安装。因此必须先让 `zhi2-property-api` 能编译。检查 `be.core` 这个类的来源：
@@ -90,6 +90,7 @@ zhi2-property-api-2.6.1-SNAPSHOT.pom.lastUpdated
  1 file changed, 2 insertions(+), 10 deletions(-)
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

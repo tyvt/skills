@@ -1,4 +1,4 @@
-# Backtest Panel Logic
+# Backtest Panel Logic（记录）
 The backtest panel generates daily advice cards and chart data for the fund repository's trade and buy backtests.
 
 ## Daily Advice Signals

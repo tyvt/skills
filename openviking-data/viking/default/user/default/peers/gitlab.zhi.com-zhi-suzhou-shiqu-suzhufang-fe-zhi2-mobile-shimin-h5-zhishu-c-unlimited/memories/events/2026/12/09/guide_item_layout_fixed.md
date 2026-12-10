@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, `pages_my/onlineService/index.vue` guide items were fixed: the title and forward uni-icons were wrapped in a `.guide-item` nowrap flex container, uni-icons was set to `flex-shrink:0` via `:deep(uni-icons)`, `.title` got `min-width:0`, and dead flex rules were removed from `.base-item` after confirming `.flex-column` only sets `flex-direction`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: The file D:\repository\苏住房C\zhi2-mobile-shimin\src\pages_my\onlineService\index.vue has been updated successfully.
@@ -55,6 +55,7 @@ index 1db0f009..a915262a 100644
    line-height: 48rpx;
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

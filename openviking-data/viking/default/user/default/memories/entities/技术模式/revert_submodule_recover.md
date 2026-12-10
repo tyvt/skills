@@ -1,3 +1,5 @@
+# revert submodule recover（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T03:32:19+08:00
@@ -23,6 +25,16 @@ verdict_note: propertyContract/components/index.vue含businessType/bizState，�
 - 验证：会话 e6ba29d4 子模块 git revert c444795 生成 9d849f1（仅改 index.vue +228/-87）；父仓 cf4686b 更新指针 7f09295→9d849f1；清单五条全确认，ImageUpload 修复与 assets/images/file/3.png 路径保留。
 - 涉及文件：zhi2-web-admin/src/views/property/propertyContract/components/index.vue、zhi2-web-admin/.gitmodules
 - 所属项目：苏住房G；来源会话：e6ba29d4-cc1a-45ef-b933-282c90f69fcd；代码基线：17d79d3
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "revert_submodule_recover",
+  "source_extraction_id": "80b8d85da2ca487fb92817c245845f78",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

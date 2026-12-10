@@ -1,4 +1,4 @@
-# Fund Backtest Repository
+# Fund Backtest Repository（记录）
 D:\repository\fund is a fund backtest and ablation repository whose HTML report shows the "触发-非触发后续差" metric with a valid count.
 
 ## Layout
@@ -16,7 +16,6 @@ D:\repository\fund is a fund backtest and ablation repository whose HTML report 
 - fwdGap6m is null when fwdValidCount > 0 but either trigCnt == 0 or nonCnt == 0, because line 1007 requires both groups.
 - Python _trigger_gap returns None when panel is None/empty or lacks "close", when panel retrieval raises, or when the trigger or non-trigger forward-return series is empty.
 - On 2026-12-09 the user observed "有效99次" (fwdValidCount 99) while most gap values were empty and asked why.
-
 
 <!-- MEMORY_FIELDS
 {

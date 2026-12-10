@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户报告三台机器调用均返回 200 且内容长度完全一致，说明路径本身没问题，问题在 Feign 请求差异；/nacos/v1/ns/instance/list 返回的实例在客户端缓存里可能被换成别的端口。计划用 netstat 抓取 expand 连到 9604 的连接以确认。2026-11-03。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=D--repository------C-]**: 三台机器全部返回 200，且内容长度完全一致。这说明路径本身没问题，问题在 Feign 请求有什么不同。
@@ -7,6 +7,7 @@
 
 用 netstat 抓 expand 连到 9604 的连接。
 继续联调接口问题
+
 
 <!-- MEMORY_FIELDS
 {

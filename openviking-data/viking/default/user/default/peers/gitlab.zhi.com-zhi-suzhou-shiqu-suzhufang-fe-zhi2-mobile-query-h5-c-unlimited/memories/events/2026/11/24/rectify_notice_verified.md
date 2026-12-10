@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-24 the Lead ran agent-browser against the local build at http://localhost:8095 and confirmed on the overall-situation step (progress 1/1, 100%, the full-score/no-deducted-item case that previously hid the block) that the 整改通知书 section is now always displayed; selecting 生成 revealed the 整改截止日期 date picker, and a full-page plus detail screenshot were captured as evidence.
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The overall step now loads with the "生成"/"不生成" notice choices visible. Let me capture a full-page screenshot showing the notice section.
@@ -17,6 +17,7 @@ On 2026-11-24 the Lead ran agent-browser against the local build at http://local
 ![验证证据](C:/Users/Administrator/AppData/Local/Temp/zentao-6938/verify-02-notice-detail.png)
 
 验证结论：整改通知书区域在整体情况页固定展示，单选与日期交互正常，符合禅道期望图 24152。代码尚未提交、禅道尚未回写，等你确认。
+
 
 <!-- MEMORY_FIELDS
 {

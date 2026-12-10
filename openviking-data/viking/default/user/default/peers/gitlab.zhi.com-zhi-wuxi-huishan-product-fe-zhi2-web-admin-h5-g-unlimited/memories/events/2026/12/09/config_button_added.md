@@ -1,9 +1,10 @@
-# Summary
+# 摘要
 On 2026-12-09, the agent updated `src/mixins/table.js` so the default `operationButtons` appends `this.configButton`, covering list pages that inherit the default implementation.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: The regex misses pages where `operationButtons` has statements before `return [` and pages with no own computed (they inherit the default). Cleaner approach: add `configButton` to the **default** `operationButtons` in `table.js` (covers all inheriting pages), keep the ListTemplate dedup guard, and use a more tolerant codemod for pages that define their own.
 ...
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: The file D:\repository\惠山二期G\zhi2-web-admin\src\mixins\table.js has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

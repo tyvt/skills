@@ -1,38 +1,37 @@
 # 禅道 Bug 7035
-苏住房防汛 C 端（zhi2-mobile-query-h5-c）求援提交后返回兜底丢失物业区域与预警事件参数、生成空白汛中巡检页压在原页之上；2026-11-27 全链路完成并终止。
+ZenTao Bug 7035 in 苏住房防汛 C 端 (`zhi2-mobile-query-h5-c`) covered rescue submission returning through a fallback that lost property-area and warning-event parameters and generated a blank mid-inspection page over the original page; the 2026-11-27 full chain completed and terminated.
 
-## 工单与现象
-- 禅道链接 http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7035；已确认存在且 active。
-- 附图 24684.jpg＝提交后页面（物业区域空「请输入小区名称搜索」），24685.png＝再点返回后的正确页面（显示「嘉越时代花园」）；提交后无区域、再点返回才回到有区域页。
-- 页面栈推断 […, 原 inspection(有区域), 新 inspection(无区域)]。
+## Work Item and Symptoms
+- The link `http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7035` was confirmed active.
+- Attachment `24684.jpg` showed the page after submission with the property area empty and `请输入小区名称搜索`; `24685.png` showed the correct page after another return with `嘉越时代花园`.
+- After submission, the area was missing until another return restored it; the page stack was inferred as […, original inspection with area, new inspection without area].
 
-## 根因与代码
-- `workbench/index.vue:66-70` 进入汛中巡检带 `complexId/complexName/eventId/eventName`，`inspection/index.vue:157-174` 据此锁定区域（`areaLocked=true`）。
-- `inspection/index.vue:210-216` `openRescue()` 只透传 `complexId/complexName`，未传 `eventId/eventName`。
-- `rescue/index.vue:96-99` 提交成功后优先 `navigateBack`，失败兜底 `uni.redirectTo('/pages/inspection/index?kind=mid')` 只带 kind，丢区域/事件参数，`fromStageDialog=false` 致区域不显示。
+## Root Cause
+- `workbench/index.vue:66-70` entered mid-inspection with `complexId/complexName/eventId/eventName`; `inspection/index.vue:157-174` used them to lock the area with `areaLocked=true`.
+- `inspection/index.vue:210-216` `openRescue()` passed only `complexId/complexName` and omitted `eventId/eventName`.
+- `rescue/index.vue:96-99` preferred `navigateBack` after success; the fallback `uni.redirectTo('/pages/inspection/index?kind=mid')` passed only `kind`, dropped area/event parameters, and left `fromStageDialog=false` so the area was hidden.
 
-## 修复与验证（2026-11-27）
-- 三点修复：`openRescue()` 补传 `eventId/eventName`（含编码）→ `rescue onLoad` 接收 → 兜底 `redirectTo` 带上 `complexId/complexName/eventId/eventName`；eventId/stageSelection 为 ref。
-- 计划经 orchestrator 评审：reviewer 指出缺 e2e，补入 `page.route` mock API 免登录模式（参考 bug6769）后通过，人工确认实施；代码已改、H5 `npm run build` 通过（exitCode=0），后续 hop 仅改 e2e 定位器与断言、未动生产代码与 dist，build 基线沿用首次。
-- e2e 三重根因：①baseURL=8095 实为惠山C端 local（root `D:/repository/惠山二期H5/dist`、旧构建 commit 2332361、主 JS `/js/index-e7dbaceb.js`），防汛C端 local 应为 8150（root `D:/repository/苏住房防汛C端/dist`、新构建 `index-OtwsmdoP.js`），用 `E2E_BASE_URL=8150` 覆盖不改配置；②uni-app H5 编译过滤 native input 的 `aria-label`/`placeholder`（快照 textbox 无 accessible name、DOM 仅剩 class/maxlength/type），改按稳定属性定位（物业区域 `input[maxlength="140"]`、联系人 `input[maxlength="30"]`、电话 `input[type="number"]`、两个 textarea 用 nth）；③`redirectTo` 双重编码（onLoad 解码中文后代码再 `encodeURIComponent`、uni-app 路由再编码，URL 呈 `complexName=%25E5%2598%2589...`），功能正确（inspection 显示「嘉越时代花园」、`fromStageDialog` 依赖的 queryComplexId/queryEventId 为 ASCII 不受影响），断言改 `decodeURIComponent(params.get(...) ?? '')` 还原比对。
-- e2e 3/3 全绿（exitCode=0、2.8s，baseURL=8150）。
-- 实机验证改用带参 URL 直接打开 inspection 页（无需登录，推翻 hop1「8150 验证码受阻」判断）；playwright 同进程 open+eval+截图产出 `C:/Users/Administrator/AppData/Local/Temp/bug7035-verify-20261127-091755.png`，显示「物业管理区域：嘉越时代花园」+「⚠️ 紧急求救」；「请求失败 HTTP 502」为未 mock 模板接口、与区域回填无关；用户已确认，按禅道免二次问规则授权提交推送+回写。
+## Fix and Verification
+- Three fixes were made: `openRescue()` added `eventId/eventName` including encoding, `rescue onLoad` received them, and fallback `redirectTo` carried `complexId/complexName/eventId/eventName`; `eventId` and `stageSelection` were refs.
+- The orchestrator review noted missing E2E coverage; a `page.route` mock API login-free mode referencing bug6769 was added, review passed, manual confirmation was obtained, code was changed, and H5 `npm run build` passed with exitCode=0; later hops changed only E2E locators/assertions, not production code or dist, and reused the earlier build baseline.
+- E2E had three root causes: baseURL=8095 was Huishan C-end local (root `D:/repository/惠山二期H5/dist`, old build commit `2332361`, main JS `/js/index-e7dbaceb.js`) while flood C-end local was 8150 (root `D:/repository/苏住房防汛C端/dist`, new build `index-OtwsmdoP.js`), so `E2E_BASE_URL=8150` was used without changing config; uni-app H5 filtered native input `aria-label`/`placeholder`, so stable attributes were used (property area `input[maxlength="140"]`, contact `input[maxlength="30"]`, phone `input[type="number"]`, two textareas by nth); `redirectTo` double encoding decoded Chinese in `onLoad` and then encoded again through `encodeURIComponent` and uni-app routing (`complexName=%25E5%2598%2589...`), while functionality was correct and assertions used `decodeURIComponent(params.get(...) ?? '')`.
+- E2E passed 3/3 with exitCode=0 in 2.8s using baseURL=8150.
+- Real-device verification opened the parameterized inspection URL directly without login, refuting hop1's "8150 captcha blocked" judgment; a same-process Playwright open+eval+screenshot produced `C:/Users/Administrator/AppData/Local/Temp/bug7035-verify-20261127-091755.png`, showing `物业管理区域：嘉越时代花园` and `⚠️ 紧急求救`; `请求失败 HTTP 502` was an unmocked template API issue unrelated to area restoration; the user confirmed and authorized submit/push/writeback under the ZenTao no-second-question rule.
 
-## 交付与收尾（2026-11-27）
-- 提交 `0fbc7d6` 已推送 `origin/dev`：`inspection/index.vue:210-219`、`rescue/index.vue:26-35,100-112`、e2e spec 与专用配置；`ls-remote` 核对一致。
-- 禅道 7035 `status=resolved / resolution=fixed / resolvedBy=tiany`，action `100944` 含截图附件 `24719`（已复核落库）；build 未重跑（按交接文档，hop1 基线 exitCode=0、本会话未改生产代码）。
-- 清场排查过的 0 字节异常未跟踪文件 `({src`、`x.src.includes('code')`（08:41 shell 引号事故产物）与 `.task-state/`、`test-results/` 已清零，`job_list` 无残留后台任务；待定项无，链路终止不排程。
-- hop1 硬交接文档 `D:/plan/苏住房防汛C端/HANDOFF-CHAIN-禅道7035求援提交返回丢区域-hop1-20261127-0854.md`，排程 08:55:27 自动开新会话（hop1/10）。
-- hop2 硬交接（触顶 P0 1.00M）文档 `D:/plan/苏住房防汛C端/HANDOFF-CHAIN-禅道7035求援提交返回丢区域-hop2-20261127-0919.md`（9 节，第 4 节 4 项未完成），下一跳 `schedule-e0672784-1b62-4be8-a058-669574af7a2d` 2026-11-27 09:20:20 new_once 已完成收尾。
-
+## Delivery and Cleanup
+- Commit `0fbc7d6` was pushed to `origin/dev`, covering `inspection/index.vue:210-219`, `rescue/index.vue:26-35,100-112`, the E2E spec, and dedicated config; `ls-remote` matched.
+- ZenTao 7035 had `status=resolved / resolution=fixed / resolvedBy=tiany`, action `100944` with screenshot attachment `24719` rechecked in storage; build was not rerun because the hop1 baseline had exitCode=0 and production code was unchanged in that session.
+- Cleanup cleared the 0-byte abnormal untracked files `({src` and `x.src.includes('code')` from an 08:41 shell quoting accident, plus `.task-state/` and `test-results/`; `job_list` had no residual background tasks, no pending items remained, and the chain terminated without scheduling.
+- Hop1 hard handoff was `D:/plan/苏住房防汛C端/HANDOFF-CHAIN-禅道7035求援提交返回丢区域-hop1-20261127-0854.md`, scheduled for 2026-11-27 08:55:27 as hop1/10.
+- Hop2 hard handoff was `D:/plan/苏住房防汛C端/HANDOFF-CHAIN-禅道7035求援提交返回丢区域-hop2-20261127-0919.md` (9 sections, section 4 with 4 unfinished items); next hop `schedule-e0672784-1b62-4be8-a058-669574af7a2d` at 2026-11-27 09:20:20 new_once completed closing work.
 
 <!-- MEMORY_FIELDS
 {
   "category": "zentao_bug",
   "name": "zentao_bug_7035",
-  "source_extraction_id": "0a07c2af283e42238f7c965dfe1ad38c",
+  "source_extraction_id": "0986387b88864528bc28e564b91679e1",
   "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited",
-  "version": 3,
+  "version": 4,
   "memory_type": "entities"
 }
 -->

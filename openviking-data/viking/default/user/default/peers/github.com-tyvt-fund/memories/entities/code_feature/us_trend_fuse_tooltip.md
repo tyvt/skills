@@ -1,16 +1,18 @@
+# us trend fuse tooltip（记录）
+
+
 # us trend fuse tooltip
-A hover tooltip in the fund backtest panel for the US trend-fuse advice-card condition note.
+基金回测面板中，针对美股 trend-fuse 建议卡片条件说明的悬停提示框。
 
-## Implementation
-- Daily advice cards are rendered client-side from `DAILY_ADVICE_BY_CODE`.
-- The advice JSON contains `tip` with value `距近252日高点` twice in the verified output.
-- The tooltip uses `.cond-info[data-tip]` and `#daily-advice .cond-info:hover::after { content: attr(data-tip); ... }`.
-- The rendered tooltip style has absolute positioning, white-space nowrap, dark background `rgb(51, 51, 51)`, white text, 4px 8px padding, 4px border radius, 0.75rem font size, and a subtle box shadow.
+## 实现
+- 每日建议卡片由 `DAILY_ADVICE_BY_CODE` 在客户端渲染。
+- 建议 JSON 包含 `tip`，在已验证输出中其值为 `距近252日高点`，出现两次。
+- 提示框使用 `.cond-info[data-tip]` 和 `#daily-advice .cond-info:hover::after { content: attr(data-tip); ... }`。
+- 渲染出的提示框样式为绝对定位、white-space nowrap、深色背景 `rgb(51, 51, 51)`、白色文字、4px 8px 内边距、4px 圆角、0.75rem 字号，以及细微的阴影。
 
-## Verified Scope
-- The verified cards were NDX and SPX, each carrying `data-tip="距近252日高点"`.
-- A real hover returned `hovered:true` with tooltip content `距近252日高点`.
-
+## 已验证范围
+- 验证过的卡片是 NDX 和 SPX，均带有 `data-tip="距近252日高点"`。
+- 真实悬停返回 `hovered:true`，提示框内容为 `距近252日高点`。
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# VueDevTools Source Jump Needs Editor Config（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T01:13:19+08:00
@@ -20,6 +22,16 @@ Vue DevTools jump-to-source requires an editor launch command configured in the 
 - 所属项目：惠山G
 - 验证证据：extracted source=cursor project=惠山G
 - 来源会话：c500dd33-22a6-40cf-9da0-977a1fb237b1
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "vue_devtools_jump",
+  "source_extraction_id": "c54ea1fc0b874b5fb77122b39e78f660",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

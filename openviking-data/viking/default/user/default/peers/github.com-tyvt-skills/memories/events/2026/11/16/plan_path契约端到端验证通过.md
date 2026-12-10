@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-16 助手用三种方式证明 plan_path 单路径送审已打通：live orchestrate 只给 plan_path 越过全部守卫并真正调用 plan_reviewer 模型（约 120s 停顿为等模型）；jsonbridge 直探在故意坏 workdir 下越过守卫、到 resolve_plan 才报 FileNotFoundError；pytest 34 passed（含 e2e run_plan_review(plan_path)）。
 # 2026-11-16 (Monday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 重启了，验证一下
@@ -44,6 +44,7 @@ Now commit the jsonbridge fix and push.
 3. pytest **34 passed**（含 e2e `run_plan_review(plan_path)`）。
 
 **提交推送：** `295dc63e`（jsonbridge 补丁）+ 前一个 `19616855`（JS+prepare+测试）**均已 push 到 origin/main**（之前网络重置已恢复）。...
+
 
 <!-- MEMORY_FIELDS
 {

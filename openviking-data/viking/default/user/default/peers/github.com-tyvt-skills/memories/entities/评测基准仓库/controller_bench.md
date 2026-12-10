@@ -1,4 +1,4 @@
-# controller_bench
+# controller bench（实体记录）
 github.com-tyvt-skills 维护的主控模型评测基准仓库，实际目录名为 controller-bench，位于 D:\repository\skills\controller-bench。
 
 ## Description
@@ -9,6 +9,17 @@ github.com-tyvt-skills 维护的主控模型评测基准仓库，实际目录名
 ## Relations
 - 隶属于 D:/repository/skills 根仓库，为普通子目录而非 git submodule
 - T8–T11 为"环境交互"对抗题：防拦截自救、长任务异步化、插件崩溃恢复、并发防挤兑
+
+<!-- MEMORY_FIELDS
+{
+  "category": "评测基准仓库",
+  "name": "controller_bench",
+  "source_extraction_id": "e98da92f15f34cb2b92ccd6e9d16a846",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 3,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

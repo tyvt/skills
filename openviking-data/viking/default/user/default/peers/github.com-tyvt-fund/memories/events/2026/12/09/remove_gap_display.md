@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09 the user requested removing the triggered-vs-non-triggered subsequent gap and valid-count display text and corresponding panel logic because they considered it low-value; no code change had been made before the conversation ended.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: 触发-非触发后续差是什么含义？有效X次是什么含义？
@@ -24,6 +24,7 @@ On 2026-12-09 the user requested removing the triggered-vs-non-triggered subsequ
 > 口径提醒：页面这版是 **6 个月/126 交易日**；`scripts/ablation_b_gate.py:32`、`ablation_cyb_dual.py:253` 那套同名指标用的是 **20 个交易日**，两者数值不能直接比。
 ...
 **user [peer=github.com-tyvt-fund]**: 这些文字和对应面板里面的逻辑移除吧，我看着意义不大
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06 14:30，因 --from-project=产品2.0 按session数升序仅取产品2.0(503)后4个项目（C/G/V3）、跳过其余95个小项目导致4/99，系统自动启动新后台job pwsh-be983e783496464d（running）：node import-local-sources.mjs --skip-extract --sources=cursor --skip-distill-if-ready，不带--from-project覆盖全部99个Cursor项目，已有done自动跳过只补缺口。小项目（2-0-worktree、views、惠山公共收益等）快速过均0待导入，正处理leek-fund。OV preflight ok，commit_queue=2，无lock I/O复发。仍不建议snapshot。
 # 2026-11-06 (Friday) ChatLog:
 **assistant [peer=deepseek-harness-default-workspace]**: ...- state 已更新（`finishedAt` **2026-11-06 06:28:50Z**）：**Cursor 4/99 成功，约 1594 条记忆**
@@ -20,6 +20,7 @@ preflight **ok**，`commit_queue=2`；无 **lock I/O** 复发。
 
 ### snapshot
 **仍不建议现在 snapshot** —— 全量 pass 刚起，等它跑完（预计数小时，取决于未 distill 项目数量）再看。要不要我在全量 pass 结束或某个关键节点自动给你结论？
+
 
 <!-- MEMORY_FIELDS
 {

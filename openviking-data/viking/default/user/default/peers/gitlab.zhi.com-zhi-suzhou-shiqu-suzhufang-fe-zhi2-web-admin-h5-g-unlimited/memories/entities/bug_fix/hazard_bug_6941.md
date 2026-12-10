@@ -1,8 +1,8 @@
-# zhi2-web-admin hazard bug 6941
+# zhi2-web-admin hazard bug 6941（记录）
 Zentao bug 6941 covers the 防台防汛 hazard list operation buttons in the 苏住房G admin frontend and was fixed, verified and closed on 2026-11-24.
 
 ## Description
-- The bug lives in `zhi2-web-admin/src/views/electrocar/hazard/index.vue`, page route `#/safety/electrocar/hazard` (menu 防台防汛, admin account zsbase).
+- The bug lives in `zhi2-web-admin/src/views/electrocar/hazard/index.vue`, page route `#/safety/electrocar/hazard` (menu 防台防汛, admin account {{ov_privacy:ambiguous}}).
 - Zentao ids: product=79, project=141, execution=142, openedBy=lichandan; the bug steps matched the planned fix and there were no special comments.
 
 ## Fix and Verification

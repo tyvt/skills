@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 In MicroCommunityWeb, the login API returned `data` as a single-user object, but the original code accessed it as an array via `data[0]`, yielding `undefined`. Calling `completeLogin(undefined)` failed when accessing `token`, breaking SSO. A `normalizeLoginUsers()` function was added to handle both single-user `{data:{...}}` and multi-user `{data:[{...}]}` response formats.
 # 2026-11-02 (Monday) ChatLog:
 **user**: 【记忆类型】bug

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, after checking that `FundPlanChangeDetailController` maps `/prefund/changedetail` and exposes `POST /delete` for `List<Long> fundPlanChangeDetailIds`, `AppropriateTable.vue` was extended with a configurable delete URL so `planChange/detail.vue` uses `/prefund/changedetail/delete` instead of the hardcoded `delJhdetail` to `/prefund/planDetail/delete`, avoiding wrong-endpoint soft deletion of a colliding row.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Let me verify a risk before finalizing: planChange reuses `delJhdetail` (hardcoded `/prefund/planDetail/delete`). Passing a real `fundPlanChangeDetailId` there could target the wrong endpoint. Let me check the backend changedetail controller.
@@ -26,6 +26,7 @@ On 2026-12-07, after checking that `FundPlanChangeDetailController` maps `/prefu
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The file D:\repository\苏州市房地产监测V3\zhi2-web-admin\src\views\supervision\unblock\plan\components\AppropriateTable.vue has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The file D:\repository\苏州市房地产监测V3\zhi2-web-admin\src\views\supervision\unblock\plan\components\AppropriateTable.vue has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The file D:\repository\苏州市房地产监测V3\zhi2-web-admin\src\views\supervision\unblock\planChange\detail.vue has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

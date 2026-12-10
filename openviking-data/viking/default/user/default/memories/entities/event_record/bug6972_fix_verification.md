@@ -1,4 +1,4 @@
-# Bug 6972 Fix Verification
+# Bug 6972 Fix 验证
 This record captures the code fix and real-browser verification for Zentao bug 6972.
 
 ## Fix
@@ -10,7 +10,6 @@ This record captures the code fix and real-browser verification for Zentao bug 6
 - Chrome download failed and `agent-browser doctor` reported a missing Chrome binary, so local Edge was used through agent-browser.
 - Real-browser verification confirmed the red star, empty-save interception message, and successful build.
 - Screenshot `C:/Users/Administrator/AppData/Local/Temp/zentao-6972/bug6972-20261125-121851.png` was uploaded to Zentao as fileID 24341.
-
 
 <!-- MEMORY_FIELDS
 {

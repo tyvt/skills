@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，用户在八审中指出 pathIncludes 用子串匹配会误判 .sessions_backup，建议改为路径段匹配或声明子串匹配已知行为。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...### 5. `pathIncludes` 用路径段匹配而非子串
@@ -8,6 +8,7 @@
 ### 6. §3.1 公共前置对 `npx eslint --version` 的"bin 直接跟"需明确
 
 `npx eslint --version` 的 bin 是 `eslint`，`--version` 跟在 eslint 后，应放行；...
+
 
 <!-- MEMORY_FIELDS
 {

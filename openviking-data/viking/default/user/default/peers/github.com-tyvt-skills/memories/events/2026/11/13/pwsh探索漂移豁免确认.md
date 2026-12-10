@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 用户问及探索期 pwsh 是否触发 explore-drift；确认 decideExplorationDrift 只接 read/grep/glob，pwsh 调用进 guard 回调后函数尾兜底直接 pass，三条规则均不碰 pwsh（逃生通道，刻意不拦）。完全相同的 pwsh 命令由宿主反重复 hook 第 4 次拦，大输出由 token-guard 裁剪落盘，近似但不相同的 pwsh 盲搜暂无层拦截。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 结论是什么，会触发吗？探索期的pwsh？
@@ -26,6 +26,7 @@
 ## 残余缺口（诚实说）
 
 最后一行是真缺口：模型如果用 pwsh `Select-String` 每次换一两个关键词连发盲搜，四层防线都无感。要覆盖得对 pwsh 命令文本做 pattern 归一化检测，复杂度高且误拦风险大。建议：**先不做**，等 warn 灰度期 ledger 里看到这类真实案例的发生率，再决定是否值一个增强计划。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 User deepseek-harness-default-workspace reported a plugin metadata error for @xbzbing/dsh-git-panel: Node ERR_PACKAGE_PATH_NOT_EXPORTED for subpath './locale/de.json' not defined by exports in package.json (C:\Users\Administrator\.dsh\profiles\web\node_modules\@xbzbing\dsh-git-panel\package.json). On 2026-11-09 assistant investigated and found package.json does export the subpath and the file exists; suspected stale DSH host process module cache loaded before package update at 14:31:35 same day, causing transient error.
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: @xbzbing/dsh-git-panel
@@ -21,6 +21,7 @@ Let me check the cordis.patch.yml and how the host consumes locale, plus whether
 **assistant [peer=deepseek-harness-default-workspace]**: That grepped minified bundle output — bad move. Let me be precise: grep only for the JSON import specifier strings in lib JS files, filtering to short lines.
 ...
 **assistant [peer=deepseek-harness-default-workspace]**: No literal `locale/*.json` in lib JS. So the host loads locale files itself based on some manifest. The error text "Plugin metadata for @xbzbing/dsh-git-panel: ... imported from ...package.json" is DSH's plugin metadata loader. It builds the export subpath from a locale list. Let me check the DSH core plugin loader code to understand exactly how it constructs `./locale/de.json`.
+
 
 <!-- MEMORY_FIELDS
 {

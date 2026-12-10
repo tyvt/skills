@@ -1,3 +1,5 @@
+# 记录 Whitelist $get sends GET causing 405 on POST interface（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T00:25:50+08:00

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, `backtest_html.py` was updated in three surgical template-wiring edits to connect the backtest panel to AdviceEngine by removing the legacy `DAILY_ADVICE_BY_CODE` declaration and adding two script tags in `<head>`. Legacy JavaScript functions guard on `typeof DAILY_ADVICE_BY_CODE === 'undefined'`, so removing the declaration made them return early and avoided the `setInterval` double-write. `py_compile` then passed.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: I have enough facts. The engine (`window.AdviceEngine`) auto-loads on DOMContentLoaded, owns the card host, and is already "完成" per the handoff — so my job is strictly the template wiring (item 1) without redesigning the engine. Making three surgical edits to `backtest_html.py`:
@@ -10,6 +10,7 @@ On 2026-12-07, `backtest_html.py` was updated in three surgical template-wiring 
 PY_COMPILE_OK
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

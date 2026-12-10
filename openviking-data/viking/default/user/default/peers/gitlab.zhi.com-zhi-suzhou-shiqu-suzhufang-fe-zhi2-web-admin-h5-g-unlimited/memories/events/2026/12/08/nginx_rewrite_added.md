@@ -1,8 +1,10 @@
-# Summary
-On 2026-12-08, D:\nginx\conf\env-sites\zz-bug7346-verify.conf was updated to rewrite /undefined/* requests to /api/v2.0/* so the zhi2-web-admin browser login flow could use the working API prefix.
-# 2026-12-08 (Tuesday) ChatLog:
-**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Root cause found: the test-mode build has `VITE_APP_BASE_API=undefined`, so the app calls `/undefined/code` (returns SPA HTML → captcha `undefined`). The HTTP login proves `/api/v2.0/*` works. I'll add an nginx rewrite `/undefined/* → /api/v2.0/*` in the temp conf so the app's own login flow works fully.
-**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The file D:\nginx\conf\env-sites\zz-bug7346-verify.conf has been updated successfully.
+
+# 摘要
+2026-12-08，D:\nginx\conf\env-sites\zz-bug7346-verify.conf 被更新，把 /undefined/* 请求重写到 /api/v2.0/*，使 zhi2-web-admin 的浏览器登录流程能使用可用的 API 前缀。
+# 2026-12-08（星期二）ChatLog：
+**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**：找到根本原因：测试模式构建带有 `VITE_APP_BASE_API=undefined`，因此应用调用 `/undefined/code`（返回 SPA HTML——验证码 `undefined`）。HTTP 登录证明 `/api/v2.0/*` 可用。我会在临时 conf 里加一条 nginx 重写 `/undefined/* → /api/v2.0/*`，让应用自身的登录流程完整可用。
+**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**：文件 D:\nginx\conf\env-sites\zz-bug7346-verify.conf 已成功更新。
+
 
 <!-- MEMORY_FIELDS
 {

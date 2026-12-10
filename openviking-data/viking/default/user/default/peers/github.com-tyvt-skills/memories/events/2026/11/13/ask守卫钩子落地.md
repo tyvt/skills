@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 基于用户「P0-1、P0-3 必须 hook 硬卡」要求，在 dsh/agent-guard 实现 ask-guard.js 纯函数 + index.js 接线 + cordis.patch.yml askGuard.mode: warn 灰度 + ask-guard-promote.ps1 切换脚本；selftest 90/90、integration-test 16/16 全绿，初始 warn 不阻断 (2026-11-13)
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...索引	AGENTS.md 三行	必做	保证上述被加载
@@ -13,6 +13,7 @@
 **assistant [peer=github.com-tyvt-skills]**: 给 selftest 增加 ask-guard 用例（按计划验证矩阵）：
 ...
 **assistant [peer=github.com-tyvt-skills]**: 验证全绿。现在 skill 双写（zentao-analyzer 增补 + 新建 szfc-page-guard 骨架）：
+
 
 <!-- MEMORY_FIELDS
 {

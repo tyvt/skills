@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 During bug 7312 investigation on 2026-12-09, the selectListByFundPlan mapper SQL was reviewed and found to filter the_state='0' on the outer table and fpd.the_state='0' in the NOT IN subquery, but to contain no bizState condition. Therefore the bizState:2 value in the reselect popup request postData is inert, and the bizState-filtering suspect for the total=0 symptom was ruled out, leaving traffic landing on an unfixed backend instance or local data issues as the remaining causes.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom=D:\repository\苏州市房地产监测V3; cwdSource=workingDirectory.]
@@ -70,6 +70,7 @@ During bug 7312 investigation on 2026-12-09, the selectListByFundPlan mapper SQL
 D:\repository\苏州市房地产检测V3后端仓库\zhi3-prefund\src\main\java\com\zhishu\prefund\capital\regulatorprojectbuild\service\impl\RegulatorProjectBuildServiceImpl.java
 [Notice: 1 item displayed; complete=true; TruncatedBy: none; nextOffset=1; omitted=0; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Key finding from the mapper: `selectListByFundPlan` (line 169-190) has **no `bizState` filter at all** — it filters `the_state='0'` on the outer table and `fpd.the_state='0'` in the NOT IN subquery (the fix). So `bizState:2` in postData is not consumed here. Let me confirm how the query DTO is built and where traffic actually lands.
+
 
 <!-- MEMORY_FIELDS
 {

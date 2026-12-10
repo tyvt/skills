@@ -1,4 +1,4 @@
-# Masked Phone Validation Fix
+# Masked Phone Validation Fix（记录）
 Fixed frontend validation so backend-returned masked phone values pass unchanged while invalid numbers are still rejected.
 
 ## Problem

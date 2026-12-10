@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25 the user requested that 「基本信息」 be placed at the top of the completion-state general-vote detail page; investigation found the cause is the global `.detail-container { flex-direction: column-reverse }` at `index.scss:256` (rendered order 决策分析 → 表决明细 → 基本信息), which is outside the approved bug-6522 one-line fix, so the agent told the user a new scoped change and a fresh plan were required.
 # 2026-11-25 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 用户要求"基本信息放最上面"——这是一个新的布局调整（原任务范围是修复表决明细重复）。让我先理解当前页面的区块顺序机制。
@@ -14,6 +14,7 @@ Let me check the original bug 6522 requirement and the current approved plan bef
 **assistant [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: 你提的「基本信息放最上面」不在已批准的 bug 6522 修复范围内——批准计划只改 `detail.vue:103` 消除重复表决明细，该目标已验证达成（3 条完成态记录均仅 1 个区块）。
 
 当前顺序由全局样式 `index.scss:256` 的 `.detail-container{ flex-direction: column-reverse }` 决定，属整站详情页通用样式。改它需新增范围并走一份新的审核计划（现有 approved 计划未覆盖）。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the plan `园区V2H5/zt1497-msgurl-select-apply-20261208-1115.md` was rejected with a score of 60/100 by workbuddy/hy4flash-free. The reviewed payload used approved_version 1 and approved_sha256 0bc0104ea1851bc8a4f618327369e3975320015484fe001ce22d68e645f87237. The P0 blocker was that the read API and table changes in zhi2-property were only local and uncommitted, while steps 6 and 7 called `/property/msg/read`; if delivery or release was not confirmed first, the frontend could call a nonexistent API. P1 concerns were that the budget/final-account callback `relBusinessCode` being the `projectId` lacked evidence, even though the estimate flow previously used it as `applyId`, and that the C-end API querying by `projectId` only said an unauthorized user would get an empty list without defining current-user project ownership and data filtering rules, so copying the G-end listProjectApply could expose applications not belonging to the user. Suggested fixes were to confirm, commit, and release the zhi2-property `/property/msg/read` changes with branch, MR, and acceptance environment recorded; verify `relBusinessCode` semantics with sample logs and API responses; and add C-end authorization based on user-project relationships plus smoke tests for no-permission and empty values. The review stated that only the P0 item needed fixing for approval; P1/P2 could be handled during implementation, and the plan should be resubmitted after fixing.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: {"plan_key":"园区V2H5/zt1497-msgurl-select-apply-20261208-1115.md","approved_sha256":"0bc0104ea1851bc8a4f618327369e3975320015484fe001ce22d68e645f87237","approved_version":1,"verdict":"reject"}
@@ -21,6 +21,7 @@ On 2026-12-08, the plan `园区V2H5/zt1497-msgurl-select-apply-20261208-1115.md`
 > 审核未通过：仅需修 P0 项即可通过，P1/P2 可在实施中处理。修完重新送审。
 
 [Tokens] Prompt: 1827, Completion: 5145
+
 
 <!-- MEMORY_FIELDS
 {

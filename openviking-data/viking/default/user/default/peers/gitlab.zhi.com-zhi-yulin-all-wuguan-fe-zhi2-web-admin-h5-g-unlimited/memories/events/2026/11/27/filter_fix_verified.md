@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-27, the 禅道2962 region-filter fix was implemented in property/complex/index.vue getQueryParams (lines 574-586), removing the forced complexId=currentProjectId for B-end Yulin (yulinwug) accounts in the property management region filing list while leaving G-end and screen penetration unchanged; eslint and build passed; browser verification showed two records including 物业导入小区 even though the current top-right region was 榆林模板小区, and GET /property/complex/page carried no complexId parameter; the user confirmed the verification evidence.
 # 2026-11-27 (Friday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-yulin-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: Verification is clean:
@@ -9,6 +9,7 @@ On 2026-11-27, the 禅道2962 region-filter fix was implemented in property/comp
 
 请确认上方验证证据是否满足验收（列表显示全部有权/自建区域，不再被右上角区域过滤）。
 **assistant [peer=gitlab.zhi.com-zhi-yulin-all-wuguan-fe-zhi2-web-admin-h5-g-unlimited]**: Verification confirmed. Per the 禅道任务免二次问 rule, confirmation = authorized commit+push and zentao writeback (no second ask). Let me load the required skills.
+
 
 <!-- MEMORY_FIELDS
 {

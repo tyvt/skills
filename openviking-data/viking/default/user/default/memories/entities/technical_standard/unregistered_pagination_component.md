@@ -1,3 +1,5 @@
+# 记录 Unregistered Pagination Component Causes Vue Warning（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T16:15:12+08:00

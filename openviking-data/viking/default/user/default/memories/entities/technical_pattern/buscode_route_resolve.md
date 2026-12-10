@@ -1,3 +1,5 @@
+# 记录 Enterprise Detail Page Hardcoded busCode Caused Change Exception（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T21:43:59+08:00

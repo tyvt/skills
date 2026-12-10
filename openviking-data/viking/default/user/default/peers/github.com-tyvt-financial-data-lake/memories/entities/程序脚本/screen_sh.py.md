@@ -1,4 +1,4 @@
-# screen_sh.py
+# screen sh.py（实体记录）
 沪市打新底仓/选股筛选脚本，隶属数据湖选股模块、产出沪市候选池；内含红利质量指标判定逻辑，可被探针复用逐项判定任意股票而不落盘。
 
 ## 基础池与门槛
@@ -18,6 +18,17 @@
 - 2026-11-11 SQL 加剔科创板形成沪深统一基础池（与 screen_sz.py 对称）；同日探针复用其函数对 24 只深市票逐项判定 14 项，矩阵输出至 分析产出/_沪标逐项对比.csv
 - 2026-11-14 银行股息率门槛重跑：沪市入选 11 只，含渝农商行（三年均值 5.69%）、沪农商行（5.45%）；3 家银行被专项门剔除，其中 1 家均值 4.71%，另 2 家高于 5% 但监管指标不达标
 - 与 screen_sz.py（深市筛选，pay3 同口径）、final_portfolio_v3.py、annual_review.py 同属数据湖选股模块；筛选标准细节见实体「数据湖筛选标准」
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序脚本",
+  "name": "screen_sh.py",
+  "source_extraction_id": "5c3f3461b9314d5982bba71ac83df20c",
+  "peer_id": "github.com-tyvt-financial-data-lake",
+  "version": 12,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

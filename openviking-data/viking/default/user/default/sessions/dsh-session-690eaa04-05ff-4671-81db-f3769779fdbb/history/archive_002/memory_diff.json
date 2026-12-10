@@ -1,0 +1,41 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-690eaa04-05ff-4671-81db-f3769779fdbb/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T01:13:44.116210+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/events/2026/12/10/changeset_not_applied.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, investigation of zhi3-presale's dev database (Dameng connection 房地产监测V3, schema ZHISHU_PRESALE) found Liquibase changeSet changelog-presale-20261210-001 absent from DATABASECHANGELOG, so T_LEASE_CONTRACT lacked the APPLICANT_USER_ID column while APPLICANT_TYPE was present. changelog-presale-20261209-001 had run as MARK_RAN by liguiyong on 2026-12-09 15:43:34 from liquibase/master.xml, showing the Liquibase mechanism worked but the new changeSet was not recognized, likely because the running jar's master.xml lacked it or the app connected to a different database.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...| BDC_VERIFY_TIME | TIMESTAMP | YES |  | 提交备案时三方产权核验时间 |\n| APPLICANT_TYPE | VARCHAR(128 BYTE) | YES |  |  |\n**assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 确认硬证据：**dev 库 `ZHISHU_PRESALE.T_LEASE_CONTRACT` 无 `APPLICANT_USER_ID` 列**（`APPLICANT_TYPE` 已在，说明 20261209 changeSet 曾生效，Liquibase 机制本身在跑）。查 DATABASECHANGELOG 看新 changeSet 是否被记录——区分「守卫误判 MARK_RAN」还是「根本没扫到」。\n...\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: | ID | AUTHOR | EXECTYPE | FILENAME | DATEEXECUTED |\n|---|---|---|---|---|\n| changelog-presale-20261209-001 | liguiyong | MARK_RAN | liquibase/master.xml | 2026-12-09 15:43:34.530278 |\n(1 rows, 3ms)\n**assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 决定性证据：**新 changeSet `changelog-presale-20261210-001` 在 DATABASECHANGELOG 中完全不存在**（不是 MARK_RAN，是根本没被 Liquibase 识别/执行）；而 20261209 是 `liguiyong` 在 12-09 跑的。说明重启的应用跑的 jar 里 master.xml 可能没含新 changeSet，或连错库。先验证 jar 内 master.xml。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/preferences/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/改动前计划流程.md",
+                "memory_type": "preferences",
+                "after": "- 任何编码/样式改动落盘前必须先调用 todo_write 列出本轮要改的文件与步骤（多步改动标注 in_progress/pending），再重试执行编辑；该要求全项目覆盖，任何项目、任何 cwd 下首次落地改动前均适用。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/software_project/zhi3_presale.md",
+                "memory_type": "entities",
+                "before": "# zhi3-presale\nJava/Spring Boot backend project for the Suzhou real estate detection V3 system, located at D:\\repository\\苏州市房地产检测V3后端仓库.\n\n## Build Configuration\n- Maven artifact: com.zhishu:zhi3-presale version 3.0.0-SNAPSHOT\n- Building requires JDK 17 because spring-boot-maven-plugin:3.2.4 build-info mojo is compiled for Java 17 (class file version 61.0)\n- Building under JDK 8 (class file version 52.0) fails with UnsupportedClassVersionError and PluginContainerException\n- 无 mvnw 包装脚本，使用系统 Maven 3.9.16（Maven home D:\\sdk\\apps\\maven\\3.9.16）；实际用 JDK 21 构建（满足插件 ≥JDK17 要求）\n- 2026-12-09 在 worktree 后台重编 zhi3-presale 纳入 C 端控制器；根 pom 的 spring-boot-maven-plugin 的 build-info 写入各服务 jar\n\n## Local JDK Environment\n- MSYS/bash 下构建必须用 Windows 风格 JAVA_HOME（如 D:\\sdk\\apps\\temurin21-jdk\\21.0.13-9.0），POSIX 路径 /d/... 传给 Windows mvn.cmd 会因 %JAVA_HOME%\\bin\\java.exe 检查失败（即使 java -version 已走 JDK21）\n- Default JAVA_HOME was D:\\sdk\\apps\\temurin8-jdk\\current running OpenJDK 1.8.0_504\n- JDK 17 is installed at D:\\sdk\\apps\\temurin17-jdk\\17.0.20-101 (JAVA_VERSION 17.0.20.1)\n- JDK 21 is installed at D:\\sdk\\apps\\temurin21-jdk\\21.0.13-9.0\n- JDK 8 is installed at D:\\sdk\\apps\\temurin8-jdk\\8.0.504-1",
+                "after": "# zhi3-presale\nJava/Spring Boot presale business service in the Suzhou real estate detection V3 backend repository at D:\\repository\\苏州市房地产检测V3后端仓库.\n\n## Build Configuration\n- Maven artifact: com.zhishu:zhi3-presale version 3.0.0-SNAPSHOT\n- Requires JDK 17+ because spring-boot-maven-plugin:3.2.4 build-info mojo is compiled for Java 17 (class file version 61.0); JDK 8 fails with UnsupportedClassVersionError and PluginContainerException\n- No mvnw wrapper; uses system Maven 3.9.16 (D:\\sdk\\apps\\maven\\3.9.16); actual builds used JDK 21\n- 2026-12-09 background rebuild in a worktree included C-side controllers; root pom writes build-info into each service jar\n\n## Local JDK Environment\n- MSYS/bash builds must use Windows-style JAVA_HOME (e.g. D:\\sdk\\apps\\temurin21-jdk\\21.0.13-9.0); POSIX /d/... paths fail the Windows mvn.cmd %JAVA_HOME%\\bin\\java.exe check\n- Installed JDKs: default D:\\sdk\\apps\\temurin8-jdk\\current (OpenJDK 1.8.0_504), JDK 8 at D:\\sdk\\apps\\temurin8-jdk\\8.0.504-1, JDK 17 at D:\\sdk\\apps\\temurin17-jdk\\17.0.20-101, JDK 21 at D:\\sdk\\apps\\temurin21-jdk\\21.0.13-9.0\n\n## Runtime Configuration\n- Tomcat port 9213, active profile dev; springdoc title \"预售业务服务接口文档（zhi3-presale）\" with knife4j enabled\n- Nacos registry and config center at nacos.dev.zhi.com, user nacos, namespace suzhou-shiqu-fangchanzonghe, file-extension yml\n- Shared configs: application, shared-druid, shared-redis, shared-seata, frontend-config, zhi3-presale; gateway routes live in Nacos shared application.yml, not local files\n- multipart max-file-size 100MB, max-request-size 1000MB; allow-bean-definition-overriding true; seata.application-id = spring.application.name\n- Logging file path logs/${spring.application.name}/debug.log\n\n## Database\n- Dev database connection \"房地产监测V3\": Dameng at dameng.v2.fangchanzonghe.shiqu.suzhou.dev.zhi.com:5236, schema ZHISHU_PRESALE\n- Dameng DATABASECHANGELOG uses column DATEEXECUTED (not EXECDATE)"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/serviço de software/zhi3_presale.md",
+                "memory_type": "entities",
+                "deleted_content": "# zhi3-presale\nServiço de pré-venda no repositório backend de inspeção imobiliária de Suzhou V3, baseado em Spring Boot e Nacos.\n\n## Descrição\n- zhi3-presale é o serviço de negócio de pré-venda fornecido pelo módulo zhi3-presale do repositório 苏州市房地产检测V3后端仓库.\n- O título da documentação de interface Springdoc é \"预售业务服务接口文档（zhi3-presale）\", com knife4j habilitado.\n\n## Configuração\n- A porta do servidor Tomcat é 9213 e o profile ativo é dev.\n- Usa Nacos como centro de registro e configuração, endereço nacos.dev.zhi.com, usuário nacos.\n- O namespace do Nacos é suzhou-shiqu-fangchanzonghe e o formato dos arquivos de configuração é yml.\n- As configurações compartilhadas incluem application, shared-druid, shared-redis, shared-seata, frontend-config e zhi3-presale.\n\n## Descoberta de Arquitetura\n- As rotas do gateway ficam na configuração compartilhada application.yml do Nacos, não em arquivos locais."
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

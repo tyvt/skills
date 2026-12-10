@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 2026-11-07 用户明确要求将所有影响记忆质量的数据（包括 sessions 与 vectordb，而非仅 memories/）备份至 Git；当日完成全树备份并推送，提交哈希为 4cdcd7bf。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 我希望把完整内容都放在git备份，那现在是不是只备份了提炼出来的记忆？
 **assistant [peer=deepseek-harness-default-workspace]**: Good question — and there's relevant history: on 2026-11-07 you explicitly required that **all** data affecting memory quality go to git, including `sessions` and `vectordb`, *not just* `memories/`. A full-tree backup (commit `4cdcd7bf`) was pushed that day. But you're asking about the **current** state, so let me verify what the git backup actually contains right now and whether it's stale.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Trend Fuse DCA (US Indices)
+# Trend Fuse DCA (US Indices)（记录）
 Trend fuse DCA is the US-index dollar-cost-averaging signal implemented in `us_index_signal.py` and tested in `tests/test_us_trend_fuse_dca.py`, driven by drawdown from a recent 252-day high.
 
 ## Configuration

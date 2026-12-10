@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the drawdown add-on (回撤加码) multiplier was removed from the dividend B strategy; it now uses a constant 1× multiple and a unified 10% price-drawdown gate across dividend indices H30269, 000922, and 930955, with investment stopping below 10% drawdown or when price data is missing. Seven add-on test cases were deleted from test_dividend_b_gate.py and test_valuation_trend_sell.py, and 47 remaining targeted tests passed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_break_even.py has been updated successfully.
@@ -73,6 +73,7 @@ On 2026-12-08, the drawdown add-on (回撤加码) multiplier was removed from th
 47 passed in 0.37s
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

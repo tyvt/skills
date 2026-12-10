@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, live evidence showed `GET /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=64162` returned HTTP 400 with `{"code":500,"msg":"系统异常"}`; autonomy logged a Feign call to `GET http://zhi2-maintenance/v2.0/maintenance/miniapp/owner/listProjectApplyByProjectId?projectId=64162` returning 404 because stale maintenance instance `172.10.12.20:9605` lacked the endpoint, while local `192.168.1.129:9605` had `MiniAppController.java:112`; this replaced the hop19 401/autonomy hypothesis.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...10 |
@@ -12,6 +12,7 @@ On 2026-12-08, live evidence showed `GET /api/v2.0/autonomy/publicity/owner/list
 56 | ## 已知坑与禁止重做
 57 | - **②③网络异常根因是 maintenance 陈旧实例 172.10.12.20:9605 缺端点，不是 hop19 记载的 autonomy 双实例 401**；该实例已被用户下线，勿再按 401 方向排查。
 58 | - **页内裸 `fetch('/api/...')` 不带 sign/nonce/timestamp 拦截器，返回 undefined/失败**；...
+
 
 <!-- MEMORY_FIELDS
 {

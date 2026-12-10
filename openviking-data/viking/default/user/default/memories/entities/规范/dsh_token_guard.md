@@ -1,3 +1,5 @@
+# dsh-token-guard（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T01:47:17+08:00
@@ -13,6 +15,16 @@ DSH 后置结果裁剪插件，非预执行拦截器。
 
 ## 关系
 - 与 dsh-orchestrator-gate 互补：宿主直读时 gate 先按字节拦，子 ctx 时 gate 豁免后 token-guard 按行拦
+
+<!-- MEMORY_FIELDS
+{
+  "category": "规范",
+  "name": "dsh_token_guard",
+  "source_extraction_id": "eb213da6abef4bf5ad6baac532f0e529",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# 记录 Face verify needs webview ready（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T00:20:36+08:00

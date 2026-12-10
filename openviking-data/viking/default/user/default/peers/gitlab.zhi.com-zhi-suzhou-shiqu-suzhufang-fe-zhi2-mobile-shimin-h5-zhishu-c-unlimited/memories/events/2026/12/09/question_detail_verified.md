@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the QuestionDetail page at http://localhost:8185/#/pages_my/onlineService/QuestionDetail rendered "常见问题解答", "问:", and "答:" without "阅读次数" or "共阅读人数"; a screenshot was saved and presented.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: QuestionDetail 在 `pages_my` 分包，路由为 `#/pages_my/onlineService/QuestionDetail`。用 agent-browser 打开，检查页面文本无「阅读次数」，并截图。为省成本，一个命令完成打开+快照+截图（用 fingerprint 时间戳）：
@@ -31,6 +31,7 @@ Collect output with job_output, or stop the command with job_kill. job_kill term
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/sz-c-verify-20261209-092608.png>)
 
 请确认验证是否通过。通过后我会按前端验证门提交推送三个分支并回写代码（本任务无禅道链接，仅提交推送）。
+
 
 <!-- MEMORY_FIELDS
 {

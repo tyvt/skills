@@ -1,3 +1,4 @@
+
 # HANDOFF-CHAIN-task3014-visitlog-hop13-20261202-1512
 Records the post-hop12 handoff state of the `task3014-visitlog` chain to hop13 after hop12 hit its cost ceiling, written on 2026-12-02.
 
@@ -17,6 +18,9 @@ Records the post-hop12 handoff state of the `task3014-visitlog` chain to hop13 a
 - No source changes, no build (build-gate not applicable), no commit or writeback (validation gate not passed) this hop; the auth service process is intentionally left running for the next hop's browser verification.
 - hop13 TODO: G login (enlarge captcha for manual reading → type e149 → click e143) → agent-browser pure-frontend UV 1→2 verification (C-side tracks only) → validation gate screenshots/self-check/present/user confirmation → three-branch commit and Zendao #3014 writeback with screenshots → process artifact cleanup.
 - Completed items in Sections 3/4 (404 root cause, two-Nacos difference, session/login page reachable, gateway/nginx visitLog 200, captcha recognition excluded, auth service started and registered) are not to be repeated; the handwritten handoff document is authoritative.
+
+
+
 
 <!-- MEMORY_FIELDS
 {

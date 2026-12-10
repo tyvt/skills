@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user authorized reverting the decision-range fix on the protected develop/v2.6.2-huishan branch of zhi2-autonomy. Force push was blocked by GitLab's protected-branch hook, so the assistant used git revert instead, creating and pushing commit 7f2fbaed9e185cf573d0d3fdb634773516239770. The decisionRangeIds field was removed and the remote SHA was confirmed with ahead/behind=0, while the fix remained intact on develop/v2.6.2.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: huishan里面force push把，回退掉
@@ -87,6 +87,7 @@ a4179221dfe97e3c1abbfd9ca932a6fa38cc06d9	refs/heads/develop/v2.6.2
 **方式说明**：force push 被 GitLab 保护分支 hook 拒绝（`You are not allowed to force push code to a protected branch`），无法强推抹历史；改用 `git revert` 生成反向提交普通推送，达到同样的回退效果——区别是 huishan 历史上保留一笔 revert 记录（466b6ca6 → 7f2fbaed），而非彻底抹掉。若必须彻底抹掉需先在 GitLab 解除该分支保护，告诉我可再处理。
 
 修复本身不受影响，仅 huishan 分支的副本被回退。
+
 
 <!-- MEMORY_FIELDS
 {

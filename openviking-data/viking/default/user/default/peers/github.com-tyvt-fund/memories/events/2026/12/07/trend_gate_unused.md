@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, code review confirmed that cyb_signal's is_buy never uses ma_slope_pct or below_ma, so the B-group no_trend and no_drawdown ablations could not change buy decisions.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom=D:\repository\fund; cwdSource=workingDirectory.]
@@ -43,6 +43,7 @@ D:\repository\fund\cyb_signal.py:260 |     year_range = snapshot.get("year_range
 255 |         "summary": summary,
 [Notice: 32 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=256; omitted=67; matched=322; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: 已确认：`cyb_signal` 的 `is_buy` 从未使用 `ma_slope_pct`/`below_ma`，所以 B 组某些消融项无法改变买入。现在直接诊断零效应的消融组。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant fully regenerated `trade_inception_present.html` with `python backtest.py --mode trade`; the job completed successfully with backtest data through 2026-12-04, and the generated HTML contained the CSS hover rule and `data-tip` template.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Confirmed stale: no `cond-info:hover::after` rule and no `data-tip` in the HTML — so regeneration is genuinely needed. Kicking it off in the background.
@@ -57,6 +57,7 @@ cond-info spans: 1
       1 data-tip="${tip}"
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

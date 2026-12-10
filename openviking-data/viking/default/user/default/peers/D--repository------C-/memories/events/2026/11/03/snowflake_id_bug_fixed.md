@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, teammate e2e-dev discovered that 19-digit snowflake IDs in the flood store were converted with Number(), exceeding MAX_SAFE_INTEGER and corrupting trailing digits (e.g. 2117093674846941186 to ...200), causing backend not-found errors. The lead fixed it by sending all IDs as String in JSON payloads. Verification through the nginx proxy showed save code=200, submit code=200, and detail echoing fill values 8/5. The fix also resolved duplicate empty items caused by two distinct templateItemIds collapsing to the same corrupted Number.
 # 2026-11-03 (Tuesday) ChatLog:
 **assistant [peer=D--repository------C-]**: Excellent catch by e2e-dev — a **real bug**: 19-digit snowflake IDs exceed `Number.MAX_SAFE_INTEGER` (2^53), so `Number(eventId)` corrupts the last digits (`...186` → `...200`), and backend says "预警不存在". This is in **my store code** (`submitInspectionRemote`, `submitRescueRemote`). String/BigInt must be preserved in JSON.
@@ -23,6 +23,7 @@ Now let me confirm the exact real flow with the two real templateItemIds as stri
 **assistant [peer=D--repository------C-]**: Confirmed: `.587/.588` as strings → both items saved correctly, detail shows `fill=8` and `fill=5`. **The precision fix is fully verified end-to-end.**
 
 I already made the store fix (all 5 points) myself — no need to reassign. fe-pages also dedups on its side. Let me tell both teammates, rebuild, and get e2e-dev to rerun.
+
 
 <!-- MEMORY_FIELDS
 {

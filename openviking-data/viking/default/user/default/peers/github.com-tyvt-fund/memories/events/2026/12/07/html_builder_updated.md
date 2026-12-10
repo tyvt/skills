@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, `D:\repository\fund\backtest_html.py` was updated successfully; the displayed `build_advice_by_code` imported `tencent_symbol_for_index` and added `tencentSymbol` to each `by_code` entry.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Baseline 9 passed. Now editing the three source files.
@@ -59,6 +59,7 @@ On 2026-12-07, `D:\repository\fund\backtest_html.py` was updated successfully; t
 162 |     """从报告文本解析实时涨跌幅，按基准50元×越跌越买倍率算本次买入金额。"""
 163 |     from buy_amount_change import change_multiplier
 [Notice: 50 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=164; omitted=1035; matched=1198; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

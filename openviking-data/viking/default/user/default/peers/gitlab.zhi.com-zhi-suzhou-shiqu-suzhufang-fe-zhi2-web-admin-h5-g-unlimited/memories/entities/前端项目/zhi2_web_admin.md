@@ -1,4 +1,4 @@
-# zhi2_web_admin
+# zhi2 web admin（实体记录）
 苏住房后台管理前端项目（仓库路径 zhi2-web-admin），顶栏等布局组件集中在 src/layout/components 下。
 
 ## 布局结构
@@ -18,6 +18,17 @@
 
 ## 协作约定
 - 计划文件写入仓库 `.plan` 目录后送编排器审核；门禁要求先列 todo，grep 需走编排器。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited",
+  "category": "前端项目",
+  "name": "zhi2_web_admin",
+  "source_extraction_id": "c598c3cf3c054534a36d03c8d300730c",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.decisionManage.mapper.DecisionManageMapper">
+
+    <resultMap type="com.zhishu.autonomy.decisionManage.domain.DecisionManage" id="TMfOwnerDecisionManageResult">
+        <result property="decisionManageId" column="decision_manage_id"/>
+        <result property="beforeDecisionManageId" column="before_decision_manage_id"/>
+        <result property="decisionCode" column="decision_code"/>
+        <result property="complexId" column="complex_id"/>
+        <result property="complexCode" column="complex_code"/>
+        <result property="complexName" column="complex_name"/>
+        <result property="decisionBusinessType" column="decision_business_type"/>
+        <result property="relBusinessType" column="rel_business_type"/>
+        <result property="relBusiness" column="rel_business"/>
+        <result property="relBusinessName" column="rel_business_name"/>
+        <result property="relBusinessCode" column="rel_business_code"/>
+        <result property="decisionTitle" column="decision_title"/>
+        <result property="decisionMatter" column="decision_matter"/>
+        <result property="decisionType" column="decision_type"/>
+        <result property="optionNum" column="option_num"/>
+        <result property="minOptionNum" column="min_option_num"/>
+        <result property="mixOptionNum" column="mix_option_num"/>
+        <result property="computationRule" column="computation_rule"/>
+        <result property="decisionState" column="decision_state"/>
+        <result property="decisionStartTime" column="decision_start_time"/>
+        <result property="decisionEndTime" column="decision_end_time"/>
+        <result property="totalArea" column="total_area"/>
+        <result property="totalHouse" column="total_house"/>
+        <result property="totalWeight" column="total_weight"/>
+        <result property="participateWeight" column="participate_weight"/>
+        <result property="participateArea" column="participate_area"/>
+        <result property="participateWeightRatio" column="participate_weight_ratio"/>
+        <result property="participateAreaRatio" column="participate_area_ratio"/>
+        <result property="remark" column="remark"/>
+        <result property="theState" column="the_state"/>
+        <result property="createUser" column="create_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="recordUser" column="record_user"/>
+        <result property="recordTime" column="record_time"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="platformTenantId" column="platform_tenant_id"/>
+        <result property="bizState" column="biz_state"/>
+        <result property="approveState" column="approve_state"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="externalId" column="external_id"/>
+        <result property="revision" column="revision"/>
+        <result property="repealUser" column="repeal_user"/>
+        <result property="repealDate" column="repeal_date"/>
+        <result property="repealReason" column="repeal_reason"/>
+        <result property="postponeUser" column="postpone_user"/>
+        <result property="postponeDate" column="postpone_date"/>
+        <result property="postponeReason" column="postpone_reason"/>
+        <result property="endReason" column="end_reason"/>
+        <result property="endUser" column="end_user"/>
+        <result property="result" column="result"/>
+        <result property="resultUserName" column="result_user_name"/>
+        <result property="resultTime" column="result_time"/>
+        <result property="resultExplain" column="result_explain"/>
+        <result property="decisionWay" column="decision_way"/>
+        <result property="publicityId" column="publicity_id"/>
+        <result property="region" column="region"/>
+    </resultMap>
+
+    <sql id="selectDecisionManageVo">
+        select decision_manage_id,
+               before_decision_manage_id,
+               decision_code,
+               complex_id,
+               complex_code,
+               complex_name,
+               decision_business_type,
+               rel_business_type,
+               rel_business,
+               rel_business_name,
+               rel_business_code,
+               decision_title,
+               decision_matter,
+               decision_type,
+               option_num,
+               min_option_num,
+               mix_option_num,
+               computation_rule,
+               decision_state,
+               decision_start_time,
+               decision_end_time,
+               total_area,
+               total_house,
+               total_weight,
+               participate_weight,
+               participate_area,
+               participate_weight_ratio,
+               participate_area_ratio,
+               remark,
+               the_state,
+               create_user,
+               create_time,
+               record_user,
+               record_time,
+               dept_id,
+               platform_tenant_id,
+               biz_state,
+               approve_state,
+               update_user,
+               update_time,
+               external_id,
+               revision,
+               repeal_user,
+               repeal_date,
+               repeal_reason,
+               postpone_user,
+               postpone_date,
+               postpone_reason,
+               end_reason,
+               end_user,
+               result,
+               result_user_name,
+               result_time,
+               result_explain,
+               decision_way,
+               publicity_id
+        from t_decision_manage d
+    </sql>
+
+    <select id="selectDecisionManageList" parameterType="com.zhishu.autonomy.decisionManage.domain.DecisionManage"
+            resultMap="TMfOwnerDecisionManageResult">
+        <include refid="selectDecisionManageVo"/>
+        <where>
+            the_state='0'
+            <if test="beforeDecisionManageId != null ">
+                and before_decision_manage_id = #{beforeDecisionManageId}
+            </if>
+            <if test="decisionCode != null  and decisionCode != ''">
+                and upper(decision_code) = upper(#{decisionCode
+                            })
+            </if>
+            <if test="complexId != null ">
+                and complex_id = #{complexId}
+            </if>
+
+            <if test="result != null and result != ''">
+                and result = #{result}
+            </if>
+
+            <if test="complexCode != null  and complexCode != ''">
+                and upper(complex_code) = upper(#{complexCode
+                            })
+            </if>
+            <if test="complexName != null  and complexName != ''">
+                and upper(complex_name) like concat(concat('%',
+                upper(#{complexName})), '%')
+            </if>
+            <if test="decisionBusinessType != null  and decisionBusinessType != ''">
+                and upper(decision_business_type) = upper(#{decisionBusinessType
+                            })
+            </if>
+            <choose>
+                <when test="decisionType=='OWNERS'">
+                    <choose>
+                        <when test="relBusinessType != null  and relBusinessType != ''">
+                            and rel_business_type = #{relBusinessType}
+                        </when>
+                        <otherwise>
+                            and rel_business_type is null
+                        </otherwise>
+                    </choose>
+                </when>
+                <otherwise>
+                    <if test="relBusinessType != null  and relBusinessType != ''">
+                        and upper(rel_business_type) = upper(#{relBusinessType
+                            })
+                    </if>
+                </otherwise>
+            </choose>
+
+
+            <if test="relBusiness != null ">
+                and rel_business = #{relBusiness}
+            </if>
+            <if test="relBusinessName != null  and relBusinessName != ''">
+                and upper(rel_business_name) like concat(concat('%',
+                upper(#{relBusinessName})), '%')
+            </if>
+            <if test="relBusinessCode != null  and relBusinessCode != ''">
+                and upper(rel_business_code) like concat(concat('%',
+                upper(#{relBusinessCode})), '%')
+            </if>
+            <if test="decisionTitle != null  and decisionTitle != ''">
+                and upper(decision_title) = upper(#{decisionTitle
+                            })
+            </if>
+            <if test="decisionMatter != null  and decisionMatter != ''">
+                and upper(decision_matter) = upper(#{decisionMatter
+                            })
+            </if>
+            <if test="decisionType != null  and decisionType != ''">
+                and upper(decision_type) = upper(#{decisionType
+                            })
+            </if>
+            <if test="optionNum != null ">
+                and option_num = #{optionNum}
+            </if>
+            <if test="minOptionNum != null ">
+                and min_option_num = #{minOptionNum}
+            </if>
+            <if test="mixOptionNum != null ">
+                and mix_option_num = #{mixOptionNum}
+            </if>
+            <if test="computationRule != null  and computationRule != ''">
+                and upper(computation_rule) = upper(#{computationRule
+                            })
+            </if>
+            <if test="decisionState != null  and decisionState != ''">
+                and upper(decision_state) = upper(#{decisionState
+                            })
+            </if>
+            <if test="decisionStartTime != null ">
+                and to_char(decision_start_time,'yyyy-mm-dd') = to_char(#{decisionStartTime},'yyyy-mm-dd')
+            </if>
+            <if test="decisionEndTime != null ">
+                and decision_end_time = #{decisionEndTime}
+            </if>
+            <if test="totalArea != null ">
+                and total_area = #{totalArea}
+            </if>
+            <if test="totalHouse != null ">
+                and total_house = #{totalHouse}
+            </if>
+            <if test="totalWeight != null ">
+                and total_weight = #{totalWeight}
+            </if>
+            <if test="participateWeight != null ">
+                and participate_weight = #{participateWeight}
+            </if>
+            <if test="participateArea != null ">
+                and participate_area = #{participateArea}
+            </if>
+            <if test="participateWeightRatio != null ">
+                and participate_weight_ratio = #{participateWeightRatio}
+            </if>
+            <if test="participateAreaRatio != null ">
+                and participate_area_ratio = #{participateAreaRatio}
+            </if>
+            <if test="theState != null  and theState != ''">
+                and upper(the_state) = upper(#{theState
+                            })
+            </if>
+            <if test="createUser != null  and createUser != ''">
+                and upper(create_user) = upper(#{createUser
+                            })
+            </if>
+            <if test="recordUser != null  and recordUser != ''">
+                and upper(record_user) = upper(#{recordUser
+                            })
+            </if>
+            <if test="recordTime != null ">
+                and record_time = #{recordTime}
+            </if>
+            <if test="deptId != null ">
+                and dept_id = #{deptId}
+            </if>
+            <if test="platformTenantId != null ">
+                and platform_tenant_id = #{platformTenantId}
+            </if>
+            <if test="bizState != null  and bizState != ''">
+                and upper(biz_state) = upper(#{bizState
+                            })
+            </if>
+            <if test="approveState != null  and approveState != ''">
+                and upper(approve_state) = upper(#{approveState
+                            })
+            </if>
+            <if test="updateUser != null  and updateUser != ''">
+                and upper(update_user) = upper(#{updateUser
+                            })
+            </if>
+            <if test="externalId != null  and externalId != ''">
+                and upper(external_id) = upper(#{externalId
+                            })
+            </if>
+            <if test="revision != null ">
+                and revision = #{revision}
+            </if>
+            <if test="filtrWord !=null">
+                and decision_state in ('1','2','5')
+                and biz_state = '2'
+            </if>
+
+            <if test="filterBS != null and filterBS == '0'.toString() ">
+                and decision_type = 'MAINTAIN'
+                and rel_business_type = '0'
+                and (
+                decision_state in ('1','2')
+                or (decision_state = '3' and result is null)
+                )
+            </if>
+
+            <if test="filterBS != null and filterBS == '1'.toString() ">
+                and decision_type = 'MAINTAIN'
+                and rel_business_type = '1'
+                and (
+                decision_state in ('1','2')
+                or (decision_state = '3' and result is null)
+                )
+            </if>
+
+            <if test="decisionBusinessTypeList != null and decisionBusinessTypeList.size>0">
+                AND (decision_business_type in
+                <foreach collection="decisionBusinessTypeList" item="item" close=")" open="(" separator=","
+                         index="index">
+                    <if test="(index % 999) == 998">NULL ) OR decision_business_type IN (</if>
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="decisionStateList != null and decisionStateList.size>0">
+                AND (decision_state in
+                <foreach collection="decisionStateList" item="item" close=")" open="(" separator=","
+                         index="index">
+                    <if test="(index % 999) == 998">NULL ) OR decision_state IN (</if>
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <if test="decisionManageIdList != null and decisionManageIdList.size>0">
+                AND (decision_manage_id in
+                <foreach collection="decisionManageIdList" item="item" close=")" open="(" separator=","
+                         index="index">
+                    <if test="(index % 999) == 998">NULL ) OR decision_manage_id IN (</if>
+                    #{item}
+                </foreach>
+                )
+            </if>
+            <!-- 数据范围过滤  -->
+            ${dataScope}
+            ORDER BY d.biz_state ASC, d.create_time DESC
+        </where>
+    </select>
+
+    <select id="selectTMfOwnerDecisionManageByDecisionManageId" parameterType="Long"
+            resultMap="TMfOwnerDecisionManageResult">
+        <include refid="selectDecisionManageVo"/>
+        where decision_manage_id = #{decisionManageId}
+    </select>
+
+    <insert id="insertTMfOwnerDecision" parameterType="com.zhishu.autonomy.decision.domain.Decision"
+            keyProperty="decisionManageId"
+            useGeneratedKeys="true" keyColumn="decision_manage_id">
+        insert into t_decision_manage
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="decisionManageId != null">decision_manage_id,
+            </if>
+            <if test="beforeDecisionManageId != null">before_decision_manage_id,
+            </if>
+            <if test="decisionCode != null">decision_code,
+            </if>
+            <if test="complexId != null">complex_id,
+            </if>
+            <if test="complexCode != null">complex_code,
+            </if>
+            <if test="complexName != null">complex_name,
+            </if>
+            <if test="decisionBusinessType != null">decision_business_type,
+            </if>
+            <if test="relBusinessType != null">rel_business_type,
+            </if>
+            <if test="relBusiness != null">rel_business,
+            </if>
+            <if test="relBusinessName != null">rel_business_name,
+            </if>
+            <if test="relBusinessCode != null">rel_business_code,
+            </if>
+            <if test="decisionTitle != null">decision_title,
+            </if>
+            <if test="decisionMatter != null">decision_matter,
+            </if>
+            <if test="decisionType != null">decision_type,
+            </if>
+            <if test="optionNum != null">option_num,
+            </if>
+            <if test="minOptionNum != null">min_option_num,
+            </if>
+            <if test="mixOptionNum != null">mix_option_num,
+            </if>
+            <if test="computationRule != null">computation_rule,
+            </if>
+            <if test="decisionState != null">decision_state,
+            </if>
+            <if test="decisionStartTime != null">decision_start_time,
+            </if>
+            <if test="decisionEndTime != null">decision_end_time,
+            </if>
+            <if test="totalArea != null">total_area,
+            </if>
+            <if test="totalHouse != null">total_house,
+            </if>
+            <if test="totalWeight != null">total_weight,
+            </if>
+            <if test="participateWeight != null">participate_weight,
+            </if>
+            <if test="participateArea != null">participate_area,
+            </if>
+            <if test="participateWeightRatio != null">participate_weight_ratio,
+            </if>
+            <if test="participateAreaRatio != null">participate_area_ratio,
+            </if>
+            <if test="remark != null">remark,
+            </if>
+            <if test="theState != null">the_state,
+            </if>
+            <if test="createUser != null">create_user,
+            </if>
+            <if test="createTime != null">create_time,
+            </if>
+            <if test="recordUser != null">record_user,
+            </if>
+            <if test="recordTime != null">record_time,
+            </if>
+            <if test="deptId != null">dept_id,
+            </if>
+            <if test="platformTenantId != null">platform_tenant_id,
+            </if>
+            <if test="bizState != null">biz_state,
+            </if>
+            <if test="approveState != null">approve_state,
+            </if>
+            <if test="updateUser != null">update_user,
+            </if>
+            <if test="updateTime != null">update_time,
+            </if>
+            <if test="externalId != null">external_id,
+            </if>
+            <if test="revision != null">revision,</if>
+            <if test="repealUser != null">repeal_user,</if>
+            <if test="repealDate != null">repeal_date,</if>
+            <if test="repealReason != null">repeal_reason,</if>
+            <if test="postponeUser != null">postpone_user,</if>
+            <if test="postponeDate != null">postpone_date,</if>
+            <if test="postponeReason != null">postpone_reason,</if>
+            <if test="endReason != null">end_reason,</if>
+            <if test="endUser != null">end_user,</if>
+            <if test="result != null">result,</if>
+            <if test="resultUserName != null">result_user_name,</if>
+            <if test="resultTime != null">result_time,</if>
+            <if test="resultExplain != null">result_explain,</if>
+            <if test="decisionWay != null">decision_way,</if>
+            <if test="publicityId != null">publicity_id,</if>
+            <if test="region != null">region,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="decisionManageId != null">#{decisionManageId},
+            </if>
+            <if test="beforeDecisionManageId != null">#{beforeDecisionManageId},
+            </if>
+            <if test="decisionCode != null">#{decisionCode},
+            </if>
+            <if test="complexId != null">#{complexId},
+            </if>
+            <if test="complexCode != null">#{complexCode},
+            </if>
+            <if test="complexName != null">#{complexName},
+            </if>
+            <if test="decisionBusinessType != null">#{decisionBusinessType},
+            </if>
+            <if test="relBusinessType != null">#{relBusinessType},
+            </if>
+            <if test="relBusiness != null">#{relBusiness},
+            </if>
+            <if test="relBusinessName != null">#{relBusinessName},
+            </if>
+            <if test="relBusinessCode != null">#{relBusinessCode},
+            </if>
+            <if test="decisionTitle != null">#{decisionTitle},
+            </if>
+            <if test="decisionMatter != null">#{decisionMatter},
+            </if>
+            <if test="decisionType != null">#{decisionType},
+            </if>
+            <if test="optionNum != null">#{optionNum},
+            </if>
+            <if test="minOptionNum != null">#{minOptionNum},
+            </if>
+            <if test="mixOptionNum != null">#{mixOptionNum},
+            </if>
+            <if test="computationRule != null">#{computationRule},
+            </if>
+            <if test="decisionState != null">#{decisionState},
+            </if>
+            <if test="decisionStartTime != null">#{decisionStartTime},
+            </if>
+            <if test="decisionEndTime != null">#{decisionEndTime},
+            </if>
+            <if test="totalArea != null">#{totalArea},
+            </if>
+            <if test="totalHouse != null">#{totalHouse},
+            </if>
+            <if test="totalWeight != null">#{totalWeight},
+            </if>
+            <if test="participateWeight != null">#{participateWeight},
+            </if>
+            <if test="participateArea != null">#{participateArea},
+            </if>
+            <if test="participateWeightRatio != null">#{participateWeightRatio},
+            </if>
+            <if test="participateAreaRatio != null">#{participateAreaRatio},
+            </if>
+            <if test="remark != null">#{remark},
+            </if>
+            <if test="theState != null">#{theState},
+            </if>
+            <if test="createUser != null">#{createUser},
+            </if>
+            <if test="createTime != null">#{createTime},
+            </if>
+            <if test="recordUser != null">#{recordUser},
+            </if>
+            <if test="recordTime != null">#{recordTime},
+            </if>
+            <if test="deptId != null">#{deptId},
+            </if>
+            <if test="platformTenantId != null">#{platformTenantId},
+            </if>
+            <if test="bizState != null">#{bizState},
+            </if>
+            <if test="approveState != null">#{approveState},
+            </if>
+            <if test="updateUser != null">#{updateUser},
+            </if>
+            <if test="updateTime != null">#{updateTime},
+            </if>
+            <if test="externalId != null">#{externalId},
+            </if>
+            <if test="revision != null">#{revision},</if>
+            <if test="repealUser != null">#{repealUser},</if>
+            <if test="repealDate != null">#{repealDate},</if>
+            <if test="repealReason != null">#{repealReason},</if>
+            <if test="postponeUser != null">#{postponeUser},</if>
+            <if test="postponeDate != null">#{postponeDate},</if>
+            <if test="postponeReason != null">#{postponeReason},</if>
+            <if test="endReason != null">#{endReason},</if>
+            <if test="endUser != null">#{endUser},</if>
+            <if test="result != null">#{result},</if>
+            <if test="resultUserName != null">#{resultUserName},</if>
+            <if test="resultTime != null">#{resultTime},</if>
+            <if test="resultExplain != null">#{resultExplain},</if>
+            <if test="decisionWay != null">#{decisionWay},</if>
+            <if test="publicityId != null">#{publicityId},</if>
+            <if test="region != null">#{region},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDecisionManage" parameterType="com.zhishu.autonomy.decision.domain.Decision">
+        update t_decision_manage
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="beforeDecisionManageId != null">before_decision_manage_id =
+                #{beforeDecisionManageId},
+            </if>
+            <if test="decisionCode != null">decision_code =
+                #{decisionCode},
+            </if>
+            <if test="complexId != null">complex_id =
+                #{complexId},
+            </if>
+            <if test="complexCode != null">complex_code =
+                #{complexCode},
+            </if>
+            <if test="complexName != null">complex_name =
+                #{complexName},
+            </if>
+            <if test="decisionBusinessType != null">decision_business_type =
+                #{decisionBusinessType},
+            </if>
+            <if test="relBusinessType != null">rel_business_type =
+                #{relBusinessType},
+            </if>
+            <if test="relBusiness != null">rel_business =
+                #{relBusiness},
+            </if>
+            <if test="relBusinessName != null">rel_business_name =
+                #{relBusinessName},
+            </if>
+            <if test="relBusinessCode != null">rel_business_code =
+                #{relBusinessCode},
+            </if>
+            <if test="decisionTitle != null">decision_title =
+                #{decisionTitle},
+            </if>
+            <if test="decisionMatter != null">decision_matter =
+                #{decisionMatter},
+            </if>
+            <if test="decisionType != null">decision_type =
+                #{decisionType},
+            </if>
+            <if test="optionNum != null">option_num =
+                #{optionNum},
+            </if>
+            <if test="minOptionNum != null">min_option_num =
+                #{minOptionNum},
+            </if>
+            <if test="mixOptionNum != null">mix_option_num =
+                #{mixOptionNum},
+            </if>
+            <if test="computationRule != null">computation_rule =
+                #{computationRule},
+            </if>
+            <if test="decisionState != null">decision_state =
+                #{decisionState},
+            </if>
+            <if test="decisionStartTime != null">decision_start_time =
+                #{decisionStartTime},
+            </if>
+            <if test="decisionEndTime != null">decision_end_time =
+                #{decisionEndTime},
+            </if>
+            <if test="totalArea != null">total_area =
+                #{totalArea},
+            </if>
+            <if test="totalHouse != null">total_house =
+                #{totalHouse},
+            </if>
+            <if test="totalWeight != null">total_weight =
+                #{totalWeight},
+            </if>
+            <if test="participateWeight != null">participate_weight =
+                #{participateWeight},
+            </if>
+            <if test="participateArea != null">participate_area =
+                #{participateArea},
+            </if>
+            <if test="participateWeightRatio != null">participate_weight_ratio =
+                #{participateWeightRatio},
+            </if>
+            <if test="participateAreaRatio != null">participate_area_ratio =
+                #{participateAreaRatio},
+            </if>
+            <if test="remark != null">remark =
+                #{remark},
+            </if>
+            <if test="theState != null">the_state =
+                #{theState},
+            </if>
+            <if test="createUser != null">create_user =
+                #{createUser},
+            </if>
+            <if test="createTime != null">create_time =
+                #{createTime},
+            </if>
+            <if test="recordUser != null">record_user =
+                #{recordUser},
+            </if>
+            <if test="recordTime != null">record_time =
+                #{recordTime},
+            </if>
+            <if test="deptId != null">dept_id =
+                #{deptId},
+            </if>
+            <if test="platformTenantId != null">platform_tenant_id =
+                #{platformTenantId},
+            </if>
+            <if test="bizState != null">biz_state =
+                #{bizState},
+            </if>
+            <if test="approveState != null">approve_state =
+                #{approveState},
+            </if>
+            <if test="updateUser != null">update_user =
+                #{updateUser},
+            </if>
+            <if test="updateTime != null">update_time =
+                #{updateTime},
+            </if>
+            <if test="externalId != null">external_id =
+                #{externalId},
+            </if>
+            <if test="revision != null">revision =#{revision},</if>
+            <if test="repealUser != null">repeal_user =#{repealUser},</if>
+            <if test="repealDate != null">repeal_date =#{repealDate},</if>
+            <if test="repealReason != null">repeal_reason =#{repealReason},</if>
+            <if test="postponeUser != null">postpone_user =#{postponeUser},</if>
+            <if test="postponeDate != null">postpone_date =#{postponeDate},</if>
+            <if test="postponeReason != null">postpone_reason =#{postponeReason},</if>
+            <if test="endReason != null">end_reason =#{endReason},</if>
+            <if test="endUser != null">end_user =#{endUser},</if>
+            <if test="result != null">RESULT =#{result},</if>
+            <if test="resultUserName != null">result_user_name =#{resultUserName},</if>
+            <if test="resultTime != null">result_time =#{resultTime},</if>
+            <if test="resultExplain != null">result_explain =#{resultExplain},</if>
+            <if test="decisionWay != null">decision_way =#{decisionWay},</if>
+            <if test="publicityId != null">publicity_id =#{publicityId},</if>
+        </trim>
+        where decision_manage_id = #{decisionManageId}
+    </update>
+
+    <delete id="deleteTMfOwnerDecisionByDecisionId" parameterType="Long">
+        update t_decision_manage
+        set the_state = '1'
+        where decision_manage_id = #{decisionManageId}
+    </delete>
+
+    <delete id="deleteTMfOwnerDecisionByDecisionIds" parameterType="java.util.List">
+        update t_decision_manage set the_state = '1' where decision_manage_id in
+        <foreach item="decisionManageId" collection="list" open="(" separator="," close=")">
+            #{decisionManageId}
+        </foreach>
+    </delete>
+
+    <update id="batchUpdateObject" parameterType="java.util.List">
+        <foreach collection="list" item="item" index="index" separator=";">
+            UPDATE t_decision_manage
+            <trim prefix="SET" suffixOverrides=",">
+                <if test="item.beforeDecisionManageId != null">before_decision_manage_id =
+                    #{item.beforeDecisionManageId},
+                </if>
+                <if test="item.decisionCode != null">decision_code =
+                    #{item.decisionCode},
+                </if>
+                <if test="item.complexId != null">complex_id =
+                    #{item.complexId},
+                </if>
+                <if test="item.complexCode != null">complex_code =
+                    #{item.complexCode},
+                </if>
+                <if test="item.complexName != null">complex_name =
+                    #{item.complexName},
+                </if>
+                <if test="item.decisionBusinessType != null">decision_business_type =
+                    #{item.decisionBusinessType},
+                </if>
+                <if test="item.relBusinessType != null">rel_business_type =
+                    #{item.relBusinessType},
+                </if>
+                <if test="item.relBusiness != null">rel_business =
+                    #{item.relBusiness},
+                </if>
+                <if test="item.relBusinessName != null">rel_business_name =
+                    #{item.relBusinessName},
+                </if>
+                <if test="item.relBusinessCode != null">rel_business_code =
+                    #{item.relBusinessCode},
+                </if>
+                <if test="item.decisionTitle != null">decision_title =
+                    #{item.decisionTitle},
+                </if>
+                <if test="item.decisionMatter != null">decision_matter =
+                    #{item.decisionMatter},
+                </if>
+                <if test="item.decisionType != null">decision_type =
+                    #{item.decisionType},
+                </if>
+                <if test="item.optionNum != null">option_num =
+                    #{item.optionNum},
+                </if>
+                <if test="item.minOptionNum != null">min_option_num =
+                    #{item.minOptionNum},
+                </if>
+                <if test="item.mixOptionNum != null">mix_option_num =
+                    #{item.mixOptionNum},
+                </if>
+                <if test="item.computationRule != null">computation_rule =
+                    #{item.computationRule},
+                </if>
+                <if test="item.decisionState != null">decision_state =
+                    #{item.decisionState},
+                </if>
+                <if test="item.decisionStartTime != null">decision_start_time =
+                    #{item.decisionStartTime},
+                </if>
+                <if test="item.decisionEndTime != null">decision_end_time =
+                    #{item.decisionEndTime},
+                </if>
+                <if test="item.totalArea != null">total_area =
+                    #{item.totalArea},
+                </if>
+                <if test="item.totalHouse != null">total_house =
+                    #{item.totalHouse},
+                </if>
+                <if test="item.totalWeight != null">total_weight =
+                    #{item.totalWeight},
+                </if>
+                <if test="item.participateWeight != null">participate_weight =
+                    #{item.participateWeight},
+                </if>
+                <if test="item.participateArea != null">participate_area =
+                    #{item.participateArea},
+                </if>
+                <if test="item.participateWeightRatio != null">participate_weight_ratio =
+                    #{item.participateWeightRatio},
+                </if>
+                <if test="item.participateAreaRatio != null">participate_area_ratio =
+                    #{item.participateAreaRatio},
+                </if>
+                <if test="item.remark != null">remark =
+                    #{item.remark},
+                </if>
+                <if test="item.theState != null">the_state =
+                    #{item.theState},
+                </if>
+                <if test="item.createUser != null">create_user =
+                    #{item.createUser},
+                </if>
+                <if test="item.createTime != null">create_time =
+                    #{item.createTime},
+                </if>
+                <if test="item.recordUser != null">record_user =
+                    #{item.recordUser},
+                </if>
+                <if test="item.recordTime != null">record_time =
+                    #{item.recordTime},
+                </if>
+                <if test="item.deptId != null">dept_id =
+                    #{item.deptId},
+                </if>
+                <if test="item.platformTenantId != null">platform_tenant_id =
+                    #{item.platformTenantId},
+                </if>
+                <if test="item.bizState != null">biz_state =
+                    #{item.bizState},
+                </if>
+                <if test="item.approveState != null">approve_state =
+                    #{item.approveState},
+                </if>
+                <if test="item.updateUser != null">update_user =
+                    #{item.updateUser},
+                </if>
+                <if test="item.updateTime != null">update_time =
+                    #{item.updateTime},
+                </if>
+                <if test="item.externalId != null">external_id =
+                    #{item.externalId},
+                </if>
+                <if test="item.revision != null">revision =#{item.revision},</if>
+                <if test="item.repealUser != null">repeal_user =#{item.repealUser},</if>
+                <if test="item.repealDate != null">repeal_date =#{item.repealDate},</if>
+                <if test="item.repealReason != null">repeal_reason =#{item.repealReason},</if>
+                <if test="item.postponeUser != null">postpone_user =#{item.postponeUser},</if>
+                <if test="item.postponeDate != null">postpone_date =#{item.postponeDate},</if>
+                <if test="item.postponeReason != null">postpone_reason =#{item.postponeReason},</if>
+                <if test="item.endReason != null">end_reason =#{item.endReason},</if>
+                <if test="item.endUser != null">end_user =#{item.endUser},</if>
+                <if test="item.result != null">result =#{item.result},</if>
+                <if test="item.resultUserName != null">result_user_name =#{item.resultUserName},</if>
+                <if test="item.resultTime != null">result_time =#{item.resultTime},</if>
+                <if test="item.resultExplain != null">result_explain =#{item.resultExplain},</if>
+            </trim>
+            <where>
+                decision_manage_id = #{item.decisionManageId}
+            </where>
+        </foreach>
+    </update>
+
+    <select id="selectCount" resultType="java.lang.Integer">
+        SELECT COUNT(0)
+        FROM t_decision_manage
+        WHERE (DECISION_STATE in ('1', '2', '5') or (DECISION_STATE = '3' AND result is null))
+          and the_state = '0'
+          and decision_type = #{decisionType}
+          and rel_business_type = #{relBusinessType}
+          and rel_business = #{relBusiness}
+    </select>
+    <select id="selectListByDecisionEndTime" resultMap="TMfOwnerDecisionManageResult">
+        SELECT a.DECISION_END_TIME,
+               a.CREATE_USER,
+               a.DECISION_TITLE,
+               (SELECT COUNT(0)
+                FROM t_decision_weight_range b
+                WHERE b.THE_STATE = '0'
+                  AND b.decision_manage_id = a.decision_manage_id
+                  AND b.VOTE_RESULT !=null) as participate_weight, a.TOTAL_WEIGHT, (
+        SELECT SUM (c.ACTUALAREA)
+        FROM t_decision_range c
+        WHERE c.THE_STATE = '0'
+          AND c.decision_manage_id = a.decision_manage_id
+          AND c.VOTE_RESULT!= null) as participate_area
+            , a.TOTAL_AREA
+        FROM
+            t_decision_manage a
+        WHERE
+            a.THE_STATE = '0'
+          AND a.BIZ_STATE = '2'
+          AND a.DECISION_STATE IN ('2'
+            , '5')
+          AND a.DECISION_END_TIME <![CDATA[ <= ]]> #{decisionEndTime}
+    </select>
+
+    <update id="updatePublicityIdIsNull">
+        update t_decision_manage
+        set publicity_Id = null
+        where decision_manage_id = #{decisionManageId}
+    </update>
+
+    <select id="selectSerialNumber" resultType="java.lang.Long">
+        SELECT serialNumber
+        FROM (SELECT 999,
+                     COUNT(*) + 1 AS serialNumber
+              FROM t_decision_manage) t
+    </select>
+
+    <select id="selectTmfOwnerDecisionByDecisionCode"
+            parameterType="String"
+            resultMap="TMfOwnerDecisionManageResult">
+        <include refid="selectDecisionManageVo"/>
+        where decision_code = #{decisionCode}
+    </select>
+
+</mapper>

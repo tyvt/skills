@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, nginx serving the 防汛C端 local site at 127.0.0.1:8150 was down, returning ERR_CONNECTION_REFUSED in the browser; checks showed no nginx processes running and only TIME_WAIT sockets on ports 8150 and 8152, so the site was unavailable until restart.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房防汛C端"; cwdSource="workingDirectory"]
@@ -26,6 +26,7 @@ chrome-error://chromewebdata/
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: nginx is down (no process, only TIME_WAIT sockets). Let me load deploy skills to restart it properly.
+
 
 <!-- MEMORY_FIELDS
 {

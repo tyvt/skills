@@ -1,13 +1,15 @@
+# UserDetailVo（实体记录）
+
+
 # UserDetailVo
-Java domain DTO identified as a reusable API in common-api.
+在 common-api 中识别出的可复用 Java 领域 DTO。
 
-## Description
-- Located at common-api/src/main/java/com/zhishu/commonApi/system/api/user/domain/UserDetailVo.java.
-- Declared as public class UserDetailVo.
+## 描述
+- 位于 common-api/src/main/java/com/zhishu/commonApi/system/api/user/domain/UserDetailVo.java。
+- 声明为 public class UserDetailVo。
 
-## Context
-- Found during the current repository search for reusable user-related APIs.
-
+## 上下文
+- 在当前仓库搜索可复用的用户相关 API 时发现。
 
 <!-- MEMORY_FIELDS
 {

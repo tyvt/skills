@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 6 hop2 on 2026-11-28 from 04:41-04:55 completed the audit loop, verified 44 concurrent re-review notes/URIs, and ended the chain without hop3; earlier corruption-mechanism, concurrency-root-cause, 44/45-healing, and cleanup_wrong45.py checks were not rerun. The concurrency check found the 12:35 select.json lacked HeadTitle from the older 11:35 batch, result.json had 45 wrong index-based entries (37 valid, 8 invalid), 12:30+ re-review produced 42 applies (34 valid, 8 invalid) plus 2 body_changed skips covering 44 URIs, HeadTitle had no re-review event, and skipped URIs kept wrong-batch notes (zs-dialog draggable / iHome appid).
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 6 hop2 on 2026-11-28 from 04:41-04:55 completed the audit loop, verified 4
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

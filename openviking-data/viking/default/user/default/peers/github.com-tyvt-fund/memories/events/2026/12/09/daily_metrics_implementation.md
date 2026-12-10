@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 As of the 2026-12-08 handoff, implementation for chart hover daily metrics was completed but not committed: per-day criteria generators, cond_json data channel, payload exposure, and D-day advice generation were added; py_compile, pytest 22 passed, node --check, regeneration, and data-layer checks passed.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...**计划已审核已人工确认，禁止重跑 plan_review/人工确认。**
@@ -26,6 +26,7 @@ trics.md`（approved，sha256 见上）。
 53 | - 重生成：**已通过**（backtest.py -m trade EXIT=0）。
 54 | - 数据层核对：**已通过**（逐日条件随日期变化、买入日全达标、非双创无倍数，详见第 3 节）。
 55 | - 前端 hover 截图/用户确认：**未执行**（本会话 agent-browser CDP 反复失效，见第 5 节调用要点）；...
+
 
 <!-- MEMORY_FIELDS
 {

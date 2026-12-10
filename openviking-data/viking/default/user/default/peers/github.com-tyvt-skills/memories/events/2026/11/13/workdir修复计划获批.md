@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 修复计划经多轮 P0/P1 评审定稿后，用户人工确认 approved，助手将计划标记 approved 并开始实施（2026-11-13）
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...这也是“看不到 composer”的一个很实际的解释。
@@ -9,6 +9,7 @@
 **assistant [peer=github.com-tyvt-skills]**: 计划已定稿。按强制流程，现在需要你人工确认。
 ...
 **assistant [peer=github.com-tyvt-skills]**: 确认已收到。现在把计划标记为 approved，并开始实施。
+
 
 <!-- MEMORY_FIELDS
 {

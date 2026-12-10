@@ -1,3 +1,4 @@
+
 # Inline Advice Data Plan
 The fund repository at `D:\repository\fund` is replacing SQLite with Python-inlined baseline data in the generated backtest HTML, as confirmed on 2026-12-07.
 
@@ -23,6 +24,8 @@ The fund repository at `D:\repository\fund` is replacing SQLite with Python-inli
 - Validate with `py_compile` and `node --check`; regenerated HTML must contain `window.__ADVICE_INLINE__`, basis=7, inline script before engine, and no sql-wasm or advice_history.sqlite.
 - E2E uses mcp_gateway agent-browser(file://), timestamped `$env:TEMP` screenshot, read_image self-check, then present evidence with `!验证证据` in the same message and ask_user_question confirmation.
 - Known pitfalls: agent-browser CLI hangs; do not full-repo grep because embedded HTML can return 66k tokens; do not touch dirty files `?? _review.json` or `?? docs/backtest_validation.md`.
+
+
 
 
 <!-- MEMORY_FIELDS

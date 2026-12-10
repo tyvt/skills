@@ -1,4 +1,4 @@
-# ZenTao Bug 6467
+# 禅道 Bug 6467
 Zentao bug 6467: selecting households in the Huishan property-management voting module froze the page, and the building filter stayed in "loading" with clicks unresponsive.
 
 ## Description

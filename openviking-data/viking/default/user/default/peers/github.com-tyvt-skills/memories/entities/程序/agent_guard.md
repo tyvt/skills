@@ -1,4 +1,4 @@
-# agent-guard
+# agent-guard（实体记录）
 DSH 的 host plane 事前拦截插件，symlinked 到 ~/.dsh/agent-guard（源仓 skills/dsh/agent-guard）。
 
 ## Description
@@ -34,6 +34,17 @@ DSH 的 host plane 事前拦截插件，symlinked 到 ~/.dsh/agent-guard（源�
 - ~/.dsh/agent-guard 为 symlink 指向仓库 skills/dsh/agent-guard；web profile 的 node_modules/dsh-agent-guard 为 junction 指向同一仓库源码
 - link-plugins.ps1 为官方重链脚本，提示改完插件源码后需重启 dsh web 才生效；实测 8/8 插件已正确链接
 - 运行期 dsh web 进程（如 PID 21812）内存持有启动时所加载模块，改源码后须重启 dsh web 才重载
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "agent_guard",
+  "source_extraction_id": "6fab7192bb714486af1d46158e4f4200",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 5,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

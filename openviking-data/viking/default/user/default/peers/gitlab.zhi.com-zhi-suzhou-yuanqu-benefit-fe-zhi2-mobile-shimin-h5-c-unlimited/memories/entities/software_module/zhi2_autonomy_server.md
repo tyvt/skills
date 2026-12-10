@@ -1,21 +1,23 @@
+# zhi2-autonomy-server（实体记录）
+
+
 # zhi2-autonomy-server
-zhi2-autonomy-server is a com.zhishu Maven server project at version 2.6.1-SNAPSHOT.
+zhi2-autonomy-server 是一个 com.zhishu 的 Maven 服务端项目，版本 2.6.1-SNAPSHOT。
 
-## Identity
-- GroupId: com.zhishu.
-- ArtifactId: zhi2-autonomy-server.
-- Version: 2.6.1-SNAPSHOT.
-- Parent: com.zhishu:zhi2-autonomy:2.6.1-SNAPSHOT.
+## 身份
+- GroupId：com.zhishu。
+- ArtifactId：zhi2-autonomy-server。
+- Version：2.6.1-SNAPSHOT。
+- Parent：com.zhishu:zhi2-autonomy:2.6.1-SNAPSHOT。
 
-## Dependencies
-- Its POM lists com.zhishu:data-property-api.
-- Its POM lists com.zhishu:zhi2-maintenance-api.
-- Its POM lists com.zhishu:zhi2-property-api.
-- Its build requires zhi2-maintenance-api:2.6.1-SNAPSHOT, zhi2-benefit-api:2.6.1-SNAPSHOT, and zhi2-external-api:2.6.1-SNAPSHOT.
+## 依赖
+- 其 POM 列出 com.zhishu:data-property-api。
+- 其 POM 列出 com.zhishu:zhi2-maintenance-api。
+- 其 POM 列出 com.zhishu:zhi2-property-api。
+- 其构建需要 zhi2-maintenance-api:2.6.1-SNAPSHOT、zhi2-benefit-api:2.6.1-SNAPSHOT 和 zhi2-external-api:2.6.1-SNAPSHOT。
 
-## Repositories
-- Dependency resolution attempted nexus-zhi and nexus-zs at http://nexus.zhi.com/repository/maven-public/.
-
+## 仓库
+- 依赖解析尝试过 nexus-zhi 与 nexus-zs，地址为 http://nexus.zhi.com/repository/maven-public/。
 
 <!-- MEMORY_FIELDS
 {

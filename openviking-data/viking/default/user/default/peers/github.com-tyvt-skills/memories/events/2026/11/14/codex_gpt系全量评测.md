@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 用户要求对 codex/gpt 系模型做全题目测试以判断适合的任务类型。助手对网关现存 4 个 codex/gpt 模型（gpt-6.1-sol、gpt-6.1-terra、gpt-6-sol、gpt-6-luna）跑 controller-bench 35 题全量评测（4×35=140 combos），结果存 bench-codex-full.json。有效分 0.769–0.779（gpt-6.1-terra 0.779 最高，gpt-6-luna 0.769 最低），均弱于 workbuddy/kimi-k3.1-pro(0.849)。M1 工具选择为共同短板（0.51–0.67），根因为爱直接答不肯落 code_editor、爱加冗余 pwsh 步骤。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 后续测试codex的gpt系列模型，全题目测试，判断他们适合的任务类型
@@ -65,6 +65,7 @@
 ⚠️ 重要口径：codex 是**计费模型**（per-token），且 4 个有效分都在 0.77 左右——**性价比明显不如 workbuddy/kimi-k3.1-pro(0.849)**。是否值得进池要按"质量×成本"再权衡。
 
 需要我把这份 codex 评测结果整理成正式记录文档（含题型矩阵 + 任务类型适配）并提交吗？
+
 
 <!-- MEMORY_FIELDS
 {

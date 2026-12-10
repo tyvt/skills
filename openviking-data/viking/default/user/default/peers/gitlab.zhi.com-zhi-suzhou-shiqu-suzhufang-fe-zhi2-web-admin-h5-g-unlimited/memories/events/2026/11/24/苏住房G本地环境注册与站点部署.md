@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24 用户选择本地部署 dist 后验证；随后用 upsert_env.py 为苏住房G注册 local 环境（端口 8165，dist_root 指向父仓根 dist），生成 苏住房G-local.conf 并由 sync.ps1 reload，nginx -t 通过、8165 端口返回 200。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 用户选择本地部署 dist 后验证。加载 web-deploy skill 按规范部署（本地交付：构建已完成，用本地 nginx UI 部署 dist）。
@@ -21,6 +21,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: sync.ps1 在某处报错（可能首次运行缺前置状态）。看它在哪一步失败、nginx 是否已 reload。直接检查 8165 端口是否监听、conf 是否已放置到 sites-enabled。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 8165 已被 nginx 监听（sync 已 reload 成功，报错只是脚本后置统计逻辑）。nginx -t 报错是因当前 cwd 不对（它找相对 conf）。用 -p 指定 prefix 重测，并直接探活 8165。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 站点部署成功（nginx -t OK，8165 返回 200）。现在用 agent-browser 实机打开验证。加载 agent-browser skill。
+
 
 <!-- MEMORY_FIELDS
 {

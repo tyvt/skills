@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-4f0d779f-11b8-48b2-9fde-a3529acd3b79/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T01:56:56.748005+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/foreign_memory_scan.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, a scan of 6000 OpenViking memory files found 381 files whose bodies contained no Chinese characters: 84 event logs, 61 peer preference files (42 for github.com-tyvt-skills and 19 for github.com-tyvt-fund), and 234 entity files under entities/.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...txt\nworksheet.txt\nwrite_result.py\nxrepo.py\nxrepo.txt\n--- copy to temp and run ---\nTOTAL=6000\nFOREIGN=381...\n...\n**user [peer=github.com-tyvt-skills]**: TOTAL 381\n84 events/2026\n42 preferences/github.com-tyvt-skills\n19 preferences/github.com-tyvt-fund\n15 entities/tech_pattern\n13 entities/project\n13 entities/tech_doc\n13 entities/code_file\n12 entities/code_module\n10 entities/technical_pattern\n10 entities/zentao_bug\n8 entities/su_housing_g_tech\n7 entities/codebase\n6 entities/defeito\n6 entities/software_project\n5 entities/skill\n5 entities/����ģʽ\n5 entities/data_source\n4 entities/software_component\n4 entities/software_tool\n3 entities/script\n3 entities/tool\n3 entities/work_item\n3 entities/project_report\n3 entities/trading_strategy\n3 entities/software_system\n2 entities/dev_tool\n2 entities/fund_project\n2 entities/technical_patterns\n2 entities/tools\n2 entities/workflow\n2 entities/ǰ�˼����ʼ�\n2 entities/backtest_script\n2 entities/code_feature\n2 entities/code_pattern\n2 entities/software_module\n2 entities/software_workflow\n2 entities/��Ŀ\n1 entities/api_integration\n1 entities/bug\n1 entities/bug_fix\n**assistant [peer=github.com-tyvt-skills]**: 关键发现：381 个里 **84 个是 events（会话事件日志）**，还有 42+19 个是 peers 的 preferences。这些大多是对话自动抽取的流水账，且 events 按设计就是不可改写的原始记录。真正需要治理的是 entities 下的知识类记忆。\n\n我重新界定范围：只处理 `entities/` 下正文纯外文的记忆（知识沉淀类），跳过 events（原始日志）和 preferences（含历史偏好，葡语偏好上次已处理过）。先看 entities 外文清单的标题样本，确认翻译可行性。\n**user [peer=github.com-tyvt-skills]**: ENTITIES_FOREIGN 234\n 114 # OpenDota API Integration Notes | api_integration/opendota_api_notes.md\n 257 # Flood Inspection Summary Table Frozen Column Scroll Overlap Fix (Bug | bug/summary_table_overlap...."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/entity_translation_scope.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the audit of foreign-language memories was limited to translating the 234 entity memories under entities/, excluding 84 event logs treated as immutable raw logs and 61 peer preference files whose Portuguese content had been handled previously.\n# 2026-12-10 (Thursday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 关键发现：381 个里 **84 个是 events（会话事件日志）**，还有 42+19 个是 peers 的 preferences。这些大多是对话自动抽取的流水账，且 events 按设计就是不可改写的原始记录。真正需要治理的是 entities 下的知识类记忆。\n\n我重新界定范围：只处理 `entities/` 下正文纯外文的记忆（知识沉淀类），跳过 events（原始日志）和 preferences（含历史偏好，葡语偏好上次已处理过）。先看 entities 外文清单的标题样本，确认翻译可行性。\n**user [peer=github.com-tyvt-skills]**: ENTITIES_FOREIGN 234\n 114 # OpenDota API Integration Notes | api_integration/opendota_api_notes.md\n 257 # Flood Inspection Summary Table Frozen Column Scroll Overlap Fix (Bug | bug/summary_table_overlap.md\n 248 # uni-app H5 Subpath Base Fix | bug_fix/subpath_base_fix.md\n 166 # Delete ID Mismatch | bug_root_cause/delete_id_mismatch.md\n  43 # Long Build Process | build_process/long_build_process.md\n 116 # Huishan Build and Lint Workflow | build_workflow/huishan_build_workflow.md\n 145 # Rescue Fill Dialog | component/rescue_fill_dialog.md\n 121 Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nUnicodeEncodeError: 'gbk' codec can't encode character '\\xf5' in position 15: illegal multibyte sequence\n[exit code: 1]\n**assistant [peer=github.com-tyvt-skills]**: 编码问题（GBK 控制台），但已看到样本：entities 下 234 个纯外文正文，确实都是知识类记忆（Bug 修复、构建流程、组件等），需要翻译。\n\n规模评估：234 个实体 + 61 个偏好。这是批量文本改写任务，正好适合用编排器 `op:full` 并行处理（按 AGENTS.md 并行扇出规则 ≥3 同类对象必须并行，首选 orchestrate）。但先要确认一条：用户偏好里\"正文一律中文\"——技术术语（如 API 名、函数名、文件路径）保留原文是合理的，用户要的是\"纯英文正文\"消失，不是要把 `provinceCityArea` 这类标识符翻译成中文。\n\n我用编排器并行批量翻译这 234 个 entities 记忆。先生成工作清单（URI + 正文），分批交给编排器。控制成本：先做一批 15 个试点，验证质量后再放量。\n**user [peer=github.com-tyvt-skills]**: WROTE 234\n**assistant [peer=github.com-tyvt-skills]**: 扫描完成：`entities/` 下 234 个纯外文正文（ Bug 修复/组件/构建流程等知识类），另有 84 个 events 日志 + 61 个 peers 偏好。events 是原始会话日志，不宜改写；我聚焦 entities 知识类。\n\n先导出这批正文并统计体量，再决定用编排器分批翻译的粒度。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/openviking_system/openviking_python_sdk.md",
+                "memory_type": "entities",
+                "after": "# OpenViking Python SDK\nThe OpenViking Python SDK client is installed locally and provides batch file operations used for memory auditing.\n\n## Installation and Version\n- Installed at C:\\Program Files\\Python310\\Lib\\site-packages\\openviking, reported as version 0.5.5 on 2026-12-10.\n- openviking/__init__.py defines __getattr__ exposing only SyncHTTPClient (from openviking_cli.client.sync_http) and AsyncHTTPClient (from openviking_cli.client.http), with __all__ = [\"SyncHTTPClient\", \"AsyncHTTPClient\"]; AsyncOpenViking does not exist.\n- In script context, \"from openviking import SyncHTTPClient\" raised ImportError, and importing openviking_cli.client.sync_http failed because httpx/click calls inspect.cleandoc, which is missing in this Python 3.10 environment.\n\n## Batch Capabilities\n- The SDK exposes initialize, glob, read, read_raw, mv, batch_write, write, and ls, plus grep, search, find, and tree.\n- glob discovers files by pattern; read and read_raw accept offset and limit for one uri or several uris; batch_write performs bulk operations under a root_uri; write supports replace mode.\n- A diagnostic scan script at C:\\Users\\Administrator\\.dsh\\cache\\memory-audit\\scan_foreign_memory.py wrote foreign-memory-scan.json.\n\n## Environment Notes\n- Running Python from the cache directory printed memory-plugin background logs on every start (generated_at=..., BATCHES_WRITTEN=1) and pulled in shadow modules that broke inspect; moving the script to the system temp directory avoided the pollution."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/change_planning.md",
+                "memory_type": "preferences",
+                "after": "- Requires a todo_write plan listing the files and steps before any code or style change is written to disk.\n- The rule applies globally before the first landing change in any project or working directory, and multi-step changes mark items in_progress or pending."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,6 +1,8 @@
-- For finding/exploration tasks, dispatch a dsh-explore read-only subagent first when the root is unknown, the task crosses modules, or the batch is ≥3 items (P0-2 rule).
-- Main control should only receive conclusions of ≤30 lines and use offset/limit local reads.
-- Direct precise read/pwsh by main control is exempt when genuinely needed.
+
+- 对于查找/探索任务，当根目录未知、任务跨模块或批量 ≥3 项时，优先派发 dsh-explore 只读子代理（P0-2 规则）。
+- 主控只接收 ≤30 行的结论，并使用 offset/limit 做局部读取。
+- 主控确需时的直接精确 read/pwsh 属于豁免情形。
+
 
 <!-- MEMORY_FIELDS
 {

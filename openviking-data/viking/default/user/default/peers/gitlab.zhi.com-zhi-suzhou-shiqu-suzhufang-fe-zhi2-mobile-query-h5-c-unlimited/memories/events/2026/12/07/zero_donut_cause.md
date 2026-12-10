@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the colored dots were traced to `stroke-dasharray="0, 100"` combined with `stroke-linecap: round` on `.donut-seg` in `src/pages/home/index.vue`, affecting the public-revenue, repair-composition, and completion-rate rings.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom=D:\repository\苏住房防汛C端; cwdSource=workingDirectory.]
@@ -73,6 +73,7 @@ On 2026-12-07, the colored dots were traced to `stroke-dasharray="0, 100"` combi
 
 [Tokens] Prompt: 1499, Completion: 2930
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Plan passed review (92/100, 0 P0 blockers). The bug is reproduced: at 0%, `stroke-dasharray="0, 100"` + `stroke-linecap: round` renders a colored dot in all three ring charts. Let me confirm implementation with you.
+
 
 <!-- MEMORY_FIELDS
 {

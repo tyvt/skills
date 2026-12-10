@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the assistant recommended keeping both the remote `@ApiParam("页码")` annotation and the local `AnnouncementVo` return type/read interface changes in `MsgController.java`, and the developer reported the file was updated successfully.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom=D:\repository\无锡锡山业主决策H5; cwdSource=workingDirectory.]
@@ -31,6 +31,7 @@ On 2026-12-09, the assistant recommended keeping both the remote `@ApiParam("页
 [Notice: 24 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=62; omitted=24; matched=85; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 冲突很清晰：远端补了 `@ApiParam("页码")` 注解，本地把返回类型从 `SysMsgVo` 改成 `AnnouncementVo`（禅道1497 回填已读状态的核心）。正确合并是**两者都保留**。
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: The file D:\repository\estate-manage\zhi2-property\zhi2-property-server\src\main\java\com\zhishu\property\msg\controller\MsgController.java has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

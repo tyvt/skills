@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, real detail-tab data were verified: `detail?applyId=WXSQ20260813000001&stage=Y` showed budget total 49,986.08 yuan (repair 48,736.08 plus audit 1,250.00), and `detail?applyId=WXSQ20260317000002&stage=J` showed settlement total 16,853.58 yuan; both screenshots passed magpie self-check and present/inline checks, `selectMaintenanceApplyDetail` and `selectMyShareScopeDetail` returned 200, and project pid=64236 pcode `BAPLMA00697708903` had associated applyNo `WXSQ20260317000002`.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...java:212-234`，常量 `FlowableConstants.java:79` / `DataConstants.java:23`）→ **全库 0 行命中**，`listProjectApply` 对任何 projectId 都返回 `[]`。
@@ -7,6 +7,7 @@ On 2026-12-08, real detail-tab data were verified: `detail?applyId=WXSQ202608130
 20 |    - ③J：`detail?applyId=WXSQ20260317000002&stage=J` → “决算总费用 **16,853.58 元**”，截图 `$TEMP/zt1497-detail-j-verify-20261208-172723.png`。
 21 |    - 两图 magpie 自检有效非空、present+内嵌完成；`selectMaintenanceApplyDetail` 与 `selectMyShareScopeDetail` 均 200。
 22 |    - 有 J 数据的项目/申请示例（达梦直查）：`MAINTENANCE_PROJECT` pid=64236 pcode=`BAPLMA00697708903` amtJ=16853.58 → 关联 applyNo=`WXSQ20260317000002`。...
+
 
 <!-- MEMORY_FIELDS
 {

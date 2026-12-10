@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，`nginx -t` 通过、`nginx -s reload` 成功（rc=0）后，验证确认 http://localhost:8092 返回 HTTP 200，响应 MD5 与 门户H5/dist/index.html 完全一致，且响应中的 /assets/index-Bo1_BhLL.js 仅存在于 门户H5/dist，确认服务的是新构建。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=D--repository---H5]**: 用nginx UI部署本项目
@@ -13,6 +13,7 @@
 - HTTP 200, served MD5 matches `门户H5/dist/index.html` exactly (`EE89870B…`), and the served script `/assets/index-Bo1_BhLL.js` exists only in `门户H5/dist` (not in the old `门户/dist`).
 
 Let me clean up the build log and finalize the todo list.
+
 
 <!-- MEMORY_FIELDS
 {

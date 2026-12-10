@@ -1,4 +1,4 @@
-# House List API
+# House List API（记录）
 In the Wuxi Xishan Owner Decision H5 (无锡锡山业主决策H5) project, `/version/1/app/listHouse` is the house list API, while `/property/complex/listComplexCommunitySubdistrictByToken` returns switchable communities.
 
 ## House List Endpoint
@@ -12,7 +12,6 @@ In the Wuxi Xishan Owner Decision H5 (无锡锡山业主决策H5) project, `/ver
 
 ## Verification
 - Findings came from reading `src/pages/index/house.vue`, `src/apiV1/auth.js`, and `src/api/property.ts` on 2026-12-07
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# SFB Debug Trigger
+# SFB Debug Trigger（记录）
 The SFB debug trigger describes the avatar-tap gesture used to open debugging tools and simulate owner-decision jumps.
 
 ## Original Implementation
@@ -15,7 +15,6 @@ The SFB debug trigger describes the avatar-tap gesture used to open debugging to
 - The root cause was that the H5 image @click handler was unreliable and online packages before tag 202612021437 did not include the feature; a fix was made, but a rebuild and deploy were still required.
 - Production package aa06655 was unrelated to the owner-decision commits; 5708a9f, baab784, and 52121ca were not deployed, so testing required a package version other than aa06655.
 - Test path: deploy 52121ca to wygl.../szh5/sfb, open "My", tap the top-left circular avatar 10 times within about 1.2 seconds, confirm "调试工具已开启" plus Eruda, then simulate the vote jump.
-
 
 <!-- MEMORY_FIELDS
 {

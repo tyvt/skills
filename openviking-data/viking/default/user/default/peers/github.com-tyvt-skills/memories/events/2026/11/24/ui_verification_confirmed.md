@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The agent captured a full-page agent-browser screenshot of the dashboard at C:/Users/Administrator/AppData/Local/Temp/deploygw-verify-20261124-170947.png showing all 8 projects with `dev.zhi.com` gateways on base+1 and `test.zhi.com` gateways on base+2 ports with full gateway text wrapping, self-checked the image validity, and the user confirmed the verification passed on 2026-11-24.
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Let me load the agent-browser core guide as instructed by the skill.
@@ -18,6 +18,7 @@ The agent captured a full-page agent-browser screenshot of the dashboard at C:/U
 - **nginx** `-t` 通过 + reload（新 worker 1848）。
 - **看板** 旧 pid 24376 已杀，新 pid 20316 在 18098 正常服务，`/api/state` 返回 200、无 `peer_gateway` 残留。
 **assistant [peer=github.com-tyvt-skills]**: 用户确认验证通过。按前端验证门顺序：现在进入提交环节（无禅道链接，跳过回写），最后清理临时产物。先加载 worktree-snapshot 与 repo-safety 流程。
+
 
 <!-- MEMORY_FIELDS
 {

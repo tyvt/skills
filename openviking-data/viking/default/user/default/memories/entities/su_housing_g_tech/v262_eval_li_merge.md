@@ -1,3 +1,5 @@
+# 记录 Submodule zhi2-web-admin v2.6.2-suzhufang evaluation→li Merge（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T08:59:09+08:00

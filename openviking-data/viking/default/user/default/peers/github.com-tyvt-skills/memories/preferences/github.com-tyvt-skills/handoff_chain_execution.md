@@ -1,6 +1,8 @@
-- When a P0 handoff is triggered while an atomic write job is still in flight (for example an `ov write --wait` apply job), let the write finish before writing the handoff document; do not hand off mid-write.
-- For memory-audit chains, write a handoff document in the required nine-section format before declaring chain termination or scheduling a next hop.
-- When the handoff document's unfinished-items section is empty, declare chain termination and do not schedule a next hop; state the chain status in both the opening and closing lines of the audit brief.
+
+- 当 P0 交接在原子写任务仍在进行中时触发（例如 `ov write --wait` apply 任务），先等写操作完成再写交接文档；不要在写一半时交接。
+- 对记忆审计链，在声明链路终止或排下一跳之前，先按规定的九节格式写交接文档。
+- 当交接文档的未完成项节为空时，声明链路终止且不再排下一跳；在审计简报的开场与收尾都写明链路状态。
+
 
 <!-- MEMORY_FIELDS
 {

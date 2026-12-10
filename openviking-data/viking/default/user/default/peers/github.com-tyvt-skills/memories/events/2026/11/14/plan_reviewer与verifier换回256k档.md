@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，github.com-tyvt-skills 重新打开 grok-4.7@256k 档并表示"够用可以不换"，据此决定把编排器 plan_reviewer 与 verifier 从临时改的 @500k 换回 @256k（route 1.00 唯一满分、约 $0.02/次，更便宜）。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我打开了，够用可以不换
@@ -15,6 +15,7 @@
 
 但这跟我的计划（已批准用 @500k）有出入，我不擅改已批方案。二选一请你确认：
 **assistant [peer=github.com-tyvt-skills]**: 换回 @256k。改 plan_reviewer/verifier 两处 @500k → @256k。
+
 
 <!-- MEMORY_FIELDS
 {

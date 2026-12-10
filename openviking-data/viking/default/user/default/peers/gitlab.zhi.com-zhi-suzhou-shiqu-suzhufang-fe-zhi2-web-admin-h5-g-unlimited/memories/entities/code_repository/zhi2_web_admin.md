@@ -1,4 +1,4 @@
-# zhi2-web-admin
+# zhi2-web-admin（实体记录）
 The Suzhufang (苏住房) front-end code repository, mounted as a git submodule inside a parent repository.
 ## Structure
 - Submodule name `zhi2-web-admin`; the parent repo records it as a gitlink that must be bumped after each submodule commit is pushed.

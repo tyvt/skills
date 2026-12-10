@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, browser verification of `trade_inception_present.html` timed out after 12000ms while waiting for an `advice-card`; the snapshot showed index and date filters but no advice cards, and the assistant moved to console/DOM diagnosis and requested cancellation of the browser-holding job.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...✓ 自基日分指数买卖回测
@@ -37,6 +37,7 @@ On 2026-12-07, browser verification of `trade_inception_present.html` timed out 
 Collect output with job_output, or stop the command with job_kill. job_kill terminates the whole process tree, including daemons this command started and left attached to it (an adb server, a dev-server watcher); stop such daemons on their own channel first, or start them detached, so a job kill cannot reach them. Daemon-like or long-lived work belongs in run_in_background from the start.
 **assistant [peer=github.com-tyvt-fund]**: Page loads but `wait --text "advice-card"` timed out — no card rendered. Need to diagnose: check console errors and the advice host DOM. Let me read the live line text and console:
 **user [peer=github.com-tyvt-fund]**: requested cancellation of job bash-2a20127447a54d5d
+
 
 <!-- MEMORY_FIELDS
 {

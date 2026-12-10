@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The implementation analysis chose the local listByIdNumberAndDecisionId self-check scope after verifying its existing calls in APPDecisionServiceImpl and DecisionResponseServiceImpl.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom=D:\repository\无锡锡山业主决策H5; cwdSource=workingDirectory.]
@@ -176,6 +176,7 @@ D:\repository\estate-manage\zhi2-autonomy\zhi2-autonomy-server\src\main\resource
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 关键口径已确认：`DecisionPlayerMapper.xml:67` 用明文 `IDCARD18TO15(upper(id_number))` 比对，现有代码（`:1545`/`:1230`）也以登录人明文证件号传入且功能在用 → `t_decision_player.id_number` 为明文口径，与登录人 `getIdNumber()` 一致。按计划二选一，采用本地 `listByIdNumberAndDecisionId` 自查范围。
 
 开始实施三处改动。先改 `DecisionView` 加承载字段、`getMaintainResult` 加自查范围。
+
 
 <!-- MEMORY_FIELDS
 {

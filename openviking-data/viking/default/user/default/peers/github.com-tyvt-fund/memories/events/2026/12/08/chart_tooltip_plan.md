@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, a plan was created at D:/plan/fund/20261208-1417-chart-tooltip-all-metrics.md for adding all metrics to chart tooltips in the fund project. A todo_write step was completed first because the orchestrator-gate requires a plan before any coding or style change lands.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: Error: [orchestrator-gate] 编码/样式改动必须先出计划，再落盘。
@@ -13,6 +13,7 @@ On 2026-12-08, a plan was created at D:/plan/fund/20261208-1417-chart-tooltip-al
 <content>
 Created file
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

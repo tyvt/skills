@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the deploy panel query for 苏住房防汛C端 returned local port 8150 at http://localhost:8150/ and test port 8152 at http://localhost:8152.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I have enough to understand the fix. Let me query the deploy panel to get the local URL for reproduction.
@@ -8,6 +8,7 @@ On 2026-12-07, the deploy panel query for 苏住房防汛C端 returned local por
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Local deployment is at `http://localhost:8150/`. Let me reproduce the bug in the browser before writing the plan.
+
 
 <!-- MEMORY_FIELDS
 {

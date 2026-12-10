@@ -1,4 +1,4 @@
-# Autonomy Dev Database
+# Autonomy Dev 数据库
 Dameng database connections used for the zhi2-autonomy development environment.
 ## Connection
 - DBX connection "自治-惠山dev-5236" has ID 317db4b2.

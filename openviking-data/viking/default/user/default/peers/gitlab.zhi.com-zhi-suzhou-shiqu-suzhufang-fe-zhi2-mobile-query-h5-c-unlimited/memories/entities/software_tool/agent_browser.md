@@ -1,23 +1,26 @@
-# Agent Browser CLI
-The agent-browser CLI provides browser automation commands, including network interception, mocking, monitoring, and HAR export.
+# Agent 浏览器 CLI
 
-## Core Commands
+
+# Agent Browser CLI
+agent-browser CLI 提供浏览器自动化命令，含网络拦截、Mock、监控与 HAR 导出。
+
+## 核心命令
 - `read [url]` fetches agent-readable text, `eval <js>` runs JavaScript, and `network <action>` invokes network interception and monitoring.
 - `route <url> [options]` intercepts requests matching a URL pattern; `unroute [url]` removes one route, or all routes when no URL is supplied.
 - `pushstate <url>` performs SPA client-side navigation and auto-detects `window.next.router.push`, triggering an RSC fetch on Next.js.
 
-## Mock Options
+## Mock 选项
 - `route --abort` aborts matching requests; `--resource-type <csv>` filters matching resource types.
 - `route --body <json>` responds with a custom body, and `--allow-origin <origin>` lets a page on that origin read the mocked body cross-origin.
 - Examples show `route "**/api/*" --abort` and `route "**/data.json" --body '{"mock": true}'`.
 
-## Monitoring and Export
+## 监控与导出
 - `requests [options]` lists captured requests; `request <requestId>` views full request/response detail including body.
 - `--clear` clears the request log; `--filter <pattern>` filters by URL pattern; `--type <types>` filters comma-separated resource types such as `xhr`, `fetch`, and `document`.
 - `--method <method>` filters by HTTP method such as `GET` or `POST`; `--status <code>` filters statuses such as `200`, `2xx`, or `400-499`.
 - `har <start|stop> [path]` records and exports a HAR file; `har start --content <mode>` embeds response bodies as `text` (default), `all`, or `none`; failed export leaves recording and captured requests available for a retry after fixing the destination.
 
-## Global and Environment Options
+## 全局与环境选项
 - `--json` outputs as JSON, and `--session <name>` accepts Unicode letters, numbers, hyphens, and underscores only.
 - `--allowed-domains <list>` restricts network domains, with `AGENT_BROWSER_ALLOWED_DOMAINS` as the environment variable.
 - The CLI rejects CDP, auto-connect, profiles, restore/state replay, direct-page providers, unsafe startup args, and iOS/Safari.

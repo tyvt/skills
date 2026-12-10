@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 禅道 bug 6173「价格备案申请：维护户室时页面会抖动」于 2026-11-04 由 tiany 标记解决，2026-11-09 被 lichandan 以「此现象仍存在」重开。旧修复仅加 1px 去抖未删除定时器链，抖动依旧。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6173
@@ -21,6 +21,7 @@
 **需要如实说明的一次事故**：清理 worktree 时，其 `node_modules` 联接指向了主工作区根 `node_modules`，导致根目录依赖被清空；已立即用 `npm install --offline` 从缓存完整恢复（615 项，`vite`/`rolldown` 均在），随后主工作区构建与 8098 站点验证均通过，未影响源码与提交。主工作区原有的 `env/.env`、子模块 `eslint-rules/` 删除与 `public/version.json` 等他人未提交改动全程未改动、未纳入提交。
 
 代码目前**只提交在本地、尚未推送**（父仓库 `ahead 1`）。按约定，推送与回写禅道属于需要你确认的外部写操作：
+
 
 <!-- MEMORY_FIELDS
 {

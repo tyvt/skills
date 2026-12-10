@@ -1,4 +1,4 @@
-# zhi2-mobile-shimin-h5-b-unlimited
+# zhi2-mobile-shimin-h5-b-unlimited（实体记录）
 该项目是苏州住房手持 B 端跳转域的 uni-app Vue3 H5 子模块，GitLab 路径为 zhi-wuxi-huishan-product-fe/zhi2-mobile-shimin-h5-b-unlimited，分支 main-suzhufang。
 
 ## 配置与部署
@@ -26,6 +26,16 @@
 - 4 个无关未跟踪文件（`({src`、`i.src.slice(0`、`_review.json`、`bun.lock`）未纳入 `dbee504`，可清理。
 - 2026-12-04 用户报告线上子路径 `https://szf.szzfcjj.cn/shimin/` 仍“不工作”；根因未定位，本地根路径通过而线上失败；按交接文档第 9 节运行 diag 脚本做真实捕获，脚本已就绪。
 - agent-browser 必须在同一脚本里串行 open→capture→screenshot→close，否则 capture 为空；因成本上限触顶，按硬 P0 交接继续线上排查（chain_id=物业手持B端相对路径线上排查，hop=1/10）。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "项目",
+  "name": "zhi2_shimin_suzhufang",
+  "source_extraction_id": "96653f474cd449708d8e444d243d6dfb",
+  "version": 23,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

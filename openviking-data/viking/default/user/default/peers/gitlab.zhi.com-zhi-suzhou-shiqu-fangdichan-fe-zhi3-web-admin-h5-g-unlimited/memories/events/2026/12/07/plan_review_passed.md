@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the plan with key `苏州市房地产监测V3/dsh-session-0ab29015-4886-4386-b362-97490ccbff05.md` passed review with verdict `pass`, score 80/100, reviewer `auto/hy4flash-free`, P0 blockers 0, approved_sha256 `ed2f8ddc9c70c13b8f1b3d8b6d819226b962b6f1cbd69d19f64b96f2fff6276b`, and approved_version 1. The review raised P1 issues about the new default `detailIdKey=fundPlanDetailId` changing AppropriateTable behavior and needing a consumer inventory, missing null/undefined/0 and empty-id guards, and E2E coverage only for filing details but not planChange deletion.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: {"plan_key":"苏州市房地产监测V3/dsh-session-0ab29015-4886-4386-b362-97490ccbff05.md","approved_sha256":"ed2f8ddc9c70c13b8f1b3d8b6d819226b962b6f1cbd69d19f64b96f2fff6276b","approved_version":1,"verdict":"pass"}
@@ -21,6 +21,7 @@ On 2026-12-07, the plan with key `苏州市房地产监测V3/dsh-session-0ab2901
 > 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。
 
 [Tokens] Prompt: 1235, Completion: 3270
+
 
 <!-- MEMORY_FIELDS
 {

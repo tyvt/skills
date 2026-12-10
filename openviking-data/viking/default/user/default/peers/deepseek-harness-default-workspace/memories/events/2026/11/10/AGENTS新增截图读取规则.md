@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户建议、助手在 AGENTS.md Token 条6新增规则：截图放上下文尾部、一次一张，避免 attachment 打穿 prefix cache。已随本地提交 e2414c3b 落地。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...AGENTS.md 或 skill 加：截图最后读；一次一张（省 30k+ cache 重建）。
@@ -18,6 +18,7 @@ DBX.md 把 seq 338 的错误做成反例：dbx_execute_query 无论有无 sessio
 | version.json 归属 | ✅ | AGENTS.md 收尾条 8：build 产物禁止提交，脏了 `git checkout --` 还原 |
 
 提交：按你的选择仅本地提交 `e2414c3b`（只含 AGENTS.md、DBX.md 两个文件，未推送）。`selftest.mjs` 与 `tool-call-hygiene/SKILL.md` 的遗留改动仍留在工作区。...
+
 
 <!-- MEMORY_FIELDS
 {

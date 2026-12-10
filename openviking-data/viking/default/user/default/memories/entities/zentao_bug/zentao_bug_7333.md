@@ -1,4 +1,4 @@
-# ZenTao Bug 7333
+# 禅道 Bug 7333
 Flood-control inspection detail pages in the C-end mobile app are missing sections that appear on the admin management platform.
 
 ## Basic Information

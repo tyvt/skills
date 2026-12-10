@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the quick smoke test of the sensitivity script, launched as a background job covering about 37 cases with each parameter at two end values, produced no output or log and had no running process after about 12 minutes, so it was cancelled to switch to foreground single-case diagnosis.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 静态检查通过。跑 `--quick` 冒烟（每个参数两端档）。这会跑约 37 个 case，用后台任务 + 心跳监控。
@@ -46,6 +46,7 @@ NO_LOG
 [Notice: 0 items displayed; complete=true; TruncatedBy: none; nextOffset=0; omitted=0; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: 任务疑似卡在首个子进程。停掉它，改为前台单 case 诊断耗时。
 **user [peer=github.com-tyvt-fund]**: requested cancellation of job bash-8ec2d272fb8b4974
+
 
 <!-- MEMORY_FIELDS
 {

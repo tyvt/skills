@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the trade backtest md+html reports were regenerated in a background job and verified: 000688 displayed split=90, 双创 boards had no trailing stop-profit text, and US stocks retained it.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 配置断言通过（000688=90，全局仍 85）。现在重生成 HTML。按规则后台运行 + 心跳监控（>30s 禁前台直跑）。
@@ -34,6 +34,7 @@ started background job bash-871e7ef2326d4a2e ("后台重生成 trade 回测 md+h
 **assistant [peer=github.com-tyvt-fund]**: 3 处"移动止盈"均为美股（NDX/SPX）与规则行的美股分句，双创已清除——符合审核 P1 要求。
 
 现在进入前端验证门：agent-browser 实机打开生成的 HTML，截图存 `%TEMP%`。先加载 agent-browser core 指南。
+
 
 <!-- MEMORY_FIELDS
 {

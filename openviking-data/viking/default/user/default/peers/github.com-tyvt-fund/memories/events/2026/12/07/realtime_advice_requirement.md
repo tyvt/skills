@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the user selected that both recommended amounts and buy/sell signals must reflect real-time prices during trading hours, with accurate signals.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 短答：**纯前端只能改「价格与买入金额」，改不了「买入/卖出信号本身」。**
@@ -15,6 +15,7 @@ On 2026-12-07, the user selected that both recommended amounts and buy/sell sign
 
 你选的窗口是"全天交易时段"，而当前 `isTradingTime()` 已是这个范围。请确认"推荐"指哪一层，我再定方案：
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"what_is_recommend","selected":["两者都要，且信号要准"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

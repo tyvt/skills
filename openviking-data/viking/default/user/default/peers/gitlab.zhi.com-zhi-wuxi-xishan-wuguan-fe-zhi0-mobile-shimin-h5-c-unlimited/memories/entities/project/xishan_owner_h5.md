@@ -1,7 +1,12 @@
-# xishan-owner-h5
+# xishan-owner-h5（实体记录）
 无锡锡山业主/业委会决策 C 端 H5 项目，支持业委会选举与表决页面。
 
 ## Identity And Deployment
+- Título da interface no navegador: Wuxi Xishan Owner Decision.
+- Ambiente registrado: local, com status habilitado.
+- Porta base do ambiente registrado: 8194.
+- URL de frontend do registro de ambiente: http://unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com/.
+- Gateway de backend do registro de ambiente: http://unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com.
 - GitLab 仓库 `gitlab.zhi.com/zhi-wuxi-xishan-wuguan-fe/zhi0-mobile-shimin-h5-c-unlimited`，部署面板 key `xishan-owner-h5`，主分支 `main-feature-v2`。
 - 本地工作副本 `D:\repository\无锡锡山业主决策H5`，本地地址 `http://localhost:8194/`；`D:/nginx/conf/env-sites/xishan-owner-h5-local.conf` 声明 project=xishan-owner-h5、env=local、port=8194、root `D:/repository/无锡锡山业主决策H5/dist`、网关 `http://unlimited.g.h5.admin.web.v2.product.unlimited.unlimited.test.zhi.com`。
 - 本地 nginx 配置由 `gen_nginx_sites.ps1` 自动生成、禁止手改：Host 设为网关域名，清空 X-Forwarded-For（网关 WAF 拒绝 XFF=127.0.0.1），client_max_body_size 100m，静态资源 js/css/image/font/map/json/xlsx 设 expires 7d + Cache-Control: public。
@@ -9,6 +14,9 @@
 - On 2026-12-09 browser verification: the default login route `pages/common/login` uses 灵犀 SDK auto-login and renders no interactive elements; account/password login is the separate route `pages/login/index` at `http://localhost:8194/#/pages/login/index`, whose snapshot showed phone=e2, password=e3, login button=e1. The stable agent-browser session for this worktree was `zsempty-11b603456a1d` (agent-browser 0.43.0) and the site returned HTTP 200.
 
 ## Repository And Build
+- Seletor de login do registro de ambiente: #username.
+- A senha não foi resolvida no registro de ambiente; nenhuma senha em texto simples foi incorporada.
+- Credenciais de login foram armazenadas como referências de privacidade do OpenViking, não como valores inline.
 - 独立仓库、无 submodule，含 `bun.lock`/`bunfig.toml`、`vite.config.ts`、`uno.config.ts`，使用 uni-app，无 ESLint 配置。
 - `npm run build` 为主检查须 exit 0；package.json 脚本：`test` = `uni build -m test --outDir ./dist`，`build` = `uni build --outDir ./dist`。
 - `uni` Vite v4.0.4 dev server 起在 `http://127.0.0.1:5199/`（区别于 nginx 8194）；`.env.test` 含脱敏 key `VITE_DEV_PHONE`、`VITE_DEV_PASSWORD`、`VITE_APP_API_BASE_URL`。
@@ -47,9 +55,9 @@
 {
   "category": "project",
   "name": "xishan_owner_h5",
-  "source_extraction_id": "dfdac9cfa7e349d480100d7d55313988",
+  "source_extraction_id": "93a5c4562b304dafa720e68647f1faa5",
   "peer_id": "gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited",
-  "version": 14,
+  "version": 15,
   "memory_type": "entities"
 }
 -->

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 composer 在峰时段能正确运行但输出严重偏题，虚构了项目文件和不存在的约定，属真实质量问题；助手计划查看 composer 原始输出判断是模型本身还是提示词问题。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 该改的：code_editor 拆成两个工具（或加子路由判据）：
@@ -12,6 +12,7 @@ code_edit_with_signal	Composer 2.5 → glm-flash	任务含“跑测试/修报错
 
 我来查看 composer 的原始输出，判断这是模型本身的问题，还是提示词问题。
 **assistant [peer=github.com-tyvt-skills]**: 转义又出问题了，改用 Python 脚本。
+
 
 <!-- MEMORY_FIELDS
 {

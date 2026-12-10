@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-bug6955-home-realdata-hop1
+# HANDOFF-CHAIN-bug6955-home-realdata-hop1（实体记录）
 九节链式交接文档，记录 2026-11-25 苏住房防汛C端禅道 6955「首页真实数据」在 hop1 停止改码、排定下一跳时的状态。
 
 ## 位置与作用

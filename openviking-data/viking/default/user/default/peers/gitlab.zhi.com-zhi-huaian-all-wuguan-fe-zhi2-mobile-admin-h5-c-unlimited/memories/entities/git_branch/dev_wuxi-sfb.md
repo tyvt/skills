@@ -1,4 +1,4 @@
-# dev_wuxi-sfb
+# dev wuxi-sfb（实体记录）
 
 Git branch and release line for 无锡苏服办 (Wuxi SuFuBan) in the zhi2-mobile-admin-h5-c-unlimited frontend repo.
 

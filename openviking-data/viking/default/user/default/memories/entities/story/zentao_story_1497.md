@@ -1,4 +1,4 @@
-# ZenTao Story 1497
+# 禅道 Story 1497
 ZenTao story 1497 tracks C-end public-notice push, read/unread handling, and business-specific jump behavior for the housing community announcement flow.
 
 ## Source Comments
@@ -16,7 +16,6 @@ ZenTao story 1497 tracks C-end public-notice push, read/unread handling, and bus
 - ⑧ Elevator addition applications jump to the corresponding voting result statistics page "业主表决-已结束的表决列表-结果统计页面"; the park currently lacks this business but the feature still needs to be complete.
 - ⑩ Vote result announcements jump to the corresponding voting result statistics page "业主表决-已结束的表决列表-结果统计页面".
 - ② Budget and ③ final-account maintenance-fund usage announcements jump to corresponding budget/final-account statistics pages, but those features are under development (ZenTao story 1402) and were marked as needing a product decision.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 将 develop/v2.6.2 提交 bbceccc3c 合并至 develop/v2.6.2-suzhufang 生成 cc496589e，自动合并无冲突；父仓库 0fb43ab 更新 zhi2-web-admin 子模块指针至对应提交。
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】workflow

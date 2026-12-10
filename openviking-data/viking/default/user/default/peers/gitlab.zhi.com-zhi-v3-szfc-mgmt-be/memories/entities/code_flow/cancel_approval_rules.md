@@ -1,19 +1,20 @@
-# Lease Contract Cancel Approval Rules
-The lease-contract cancellation approval flow starts with busCode zlhtzxaq and validates materials before submission.
 
-## Submission
-- LeaseContractCancelController and LeaseContractCancelService say submission enters the approval flow with busCode=zlhtzxaq and checks that cancellation materials were uploaded before submit.
-- LeaseContractCancelServiceImpl says on submit it starts Flowable with busCode=zlhtzxaq, BIZ_STATE=1 pending review, and APPROVE_STATE=1 in review.
-- The submit validation sequence is pending document, lease contract still filed, cancellation materials uploaded, then Flowable start.
-- The service checks dto.getBusCode() against LeaseContractCancelConstant.FLOW_BUS_CODE.
+# 租赁合同取消审批规则
+租赁合同取消审批流程以 busCode zlhtzxaq 开始，并在提交前校验材料.
 
-## Approval Handling
-- The service sets FlowableConstants.ApproveState.IN_APPROVAL during approval handling.
-- It branches on FlowableConstants.ApprovalResults.NORMAL and on REJECT or REJECT_TO_INITIATOR.
-- For rejection paths it sets FlowableConstants.ApproveState.REJECT.
+## 提交
+- LeaseContractCancelController and LeaseContractCancelService 表明，提交以 busCode=zlhtzxaq 进入审批流程，并在提交前检查取消材料是否已上传.
+- LeaseContractCancelServiceImpl 表明，提交时以 busCode=zlhtzxaq, BIZ_STATE=1 表示待审核， APPROVE_STATE=1 表示审核中.
+- 提交校验顺序为：待办单据、租赁合同仍在备案、取消材料已上传，然后启动 Flowable.
+- service 把 dto.getBusCode() 与 LeaseContractCancelConstant.FLOW_BUS_CODE.
 
-## Code Locations
-- Rules appear in LeaseContractCancelController, LeaseContractCancelService, and LeaseContractCancelServiceImpl under the leaseContract/cancel package.
+## 审批处理
+- The service 设置 FlowableConstants.ApproveState.IN_APPROVAL 在审批处理期间.
+- 它按 FlowableConstants.ApprovalResults.NORMAL 以及 REJECT or REJECT_TO_INITIATOR.
+- 对于驳回路径，它设置 FlowableConstants.ApproveState.REJECT.
+
+## 代码位置
+- 规则出现在 LeaseContractCancelController, LeaseContractCancelService, and LeaseContractCancelServiceImpl 包下的 leaseContract/cancel 中.
 
 
 <!-- MEMORY_FIELDS

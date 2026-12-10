@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-12-10T15:10:51+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # 门户首页 businessFlows 布局
 门户登录后首页采用 businessFlows 统一驱动侧栏与 admin 布局，authorizedSectionCodes 由本地码表加权限计算，皮肤判定改由 roleKey 驱动。
 
@@ -22,7 +27,6 @@
 - 涉及文件：homeDataMixin.js、homeLayout.js、HomeLayoutSidebar.vue、HomeLayoutAdmin.vue、index-new.vue。
 - 所属项目：门户；代码基线：fd73e47；来源会话：034544ce-33ea-4a3e-a159-062dba42270d。
 - 审计状态 valid，最后核验 2026-11-28T10:25:13+08:00：homeDataMixin.fetchFunctions、ADMIN_SECTION_CODES、resolveHomeLayoutVariant、HomeLayoutSidebar/Admin 命中；mergeBusinessFlows/commodityHouseTrade 全库0命中，主体布局属实；验证证据 extracted source=cursor project=门户。
-
 
 <!-- MEMORY_FIELDS
 {

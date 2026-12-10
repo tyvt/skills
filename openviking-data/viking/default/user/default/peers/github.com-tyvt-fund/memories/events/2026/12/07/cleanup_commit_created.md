@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, only the staged cleanup deletions were committed as d35791c on top of 7688e99, with a message describing cleanup of factor research and VectorBT code outside the index panel chain; unstaged concurrent changes and pre-existing .cursor/rules deletions were excluded.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: The two concurrent files are now clean in HEAD (captured by the other session's commit). Only my 91 staged deletions plus 3 pre-existing `.cursor/rules` deletions (unstaged) remain. Committing only my staged deletions now.
@@ -21,6 +21,7 @@ d35791c refactor: 清理指数面板链路外的因子研究与 VectorBT 代码
 c14686b feat: 买卖建议卡片改为Python内联基准数据+前端重算,取消SQLite
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

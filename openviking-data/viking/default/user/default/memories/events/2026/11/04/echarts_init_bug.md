@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The error 'el.addEventListener is not a function' originated from ECharts 5.3+ (project uses 5.4.1) during the initialization phase, affecting files in pages_benefit and pages_owner.
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】fact

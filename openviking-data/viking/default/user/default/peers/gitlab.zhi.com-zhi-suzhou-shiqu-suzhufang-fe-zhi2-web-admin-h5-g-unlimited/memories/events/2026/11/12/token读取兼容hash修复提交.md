@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，助手在 zhi2-web-admin 的 src/main.js 新增 getUrlQueryParam()（同时解析 search 与 hash 内 query 取 token），并同步修改 src/router/index.js 的 handleExternalToken；逻辑单测与 npm test 通过。子模块提交 54829a6bb 推送至 develop/v2.6.2-suzhufang，父仓 gitlink 87a67f2 推送，两端 SHA 一致；线上仍为旧构建 f06ff0e，需重新部署生效。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.dev.zhi.com/
@@ -61,6 +61,7 @@ lint 两个文件：
 - 父仓 gitlink → `87a67f2`（已推送），两端 SHA 已核对一致
 
 **关键**：这次要**重新构建部署**到你访问的 dev 环境才会生效（当前线上仍是旧构建 `f06ff0e`，不含此修复）。...
+
 
 <!-- MEMORY_FIELDS
 {

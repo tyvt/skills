@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10 助手更新 D:\repository\skills 的 DBX.md：取详情要点第 5 条定死「先查数据再推理」顺序（附 bug6369 反例）；禁忌第 1 条要求直接 ALL_TABLES + LIKE 找表，点名 dbx_list_tables pattern 被忽略的坑。属 bug6369 机制落地一部分。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...---
@@ -42,6 +42,7 @@
 
 改动落在 `D:\repository\skills`（12 个文件，其中 2 个是本次之前的遗留改动：`cost-meter/selftest.mjs`、`tool-call-hygiene/SKILL.md`，提交时会排除）。
 **assistant [peer=deepseek-harness-default-workspace]**: 提交完成：`86279dd0`（10 文件，+245/−12），两个遗留改动文件未夹带。存档本次落地记忆后收尾：
+
 
 <!-- MEMORY_FIELDS
 {

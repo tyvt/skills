@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-24, a JavaScript eval against the live Vue instance of the 其他租赁合同 (Other Lease Contracts) page in the Suzhufang front end confirmed that the 新增 button permission was isolated: extraPerms.add = benefit:otherRevenueContract:add and perms.add was overridden to the same value, while the 忽略预警, 新增既有合同维护 and 删除 buttons stayed on benefit:pubRevenueContract:ignore/already/remove and permsPrefix remained benefit:pubRevenueContract; a 171 KB screenshot was captured in the temp zentao-2788 directory as evidence.
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Now I understand the mechanism: `perms = {...basePerms(pubRevenueContract:*), ...extraPerms}` where `extraPerms.add = 'benefit:otherRevenueContract:add'` overrides only add. Let me verify the live Vue instance via eval.
@@ -22,6 +22,7 @@ Let me update todos and take the verification screenshot into `$env:TEMP`.
 - 管理员 `*:*:*` 通配下四个按钮均正常显示，页面无报错 ✓
 
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/zentao-2788/verify-20261124-175540.png>)
+
 
 <!-- MEMORY_FIELDS
 {

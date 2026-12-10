@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 8 on 2026-11-28 from 13:04-13:22 and 13:22-13:34 sampled 45; total 6712, eligible 2410, valid 36, invalid 9. The continuation used apply only, with no select or re-verification and no result.json overwrite; apply finished with 44 applied (35 valid, 9 invalid, write_resp ok) and 1 skip (zone_dropdown_api_align.md, body_changed_since_select, expected 49f8ae84..., actual 0d1e0659..., treated as expected skip). Authoritative stats were total 6712, checked 4371 (3704 valid, 667 invalid), unchecked 2341, coverage 65.1%; the handoff estimate 2365 was superseded. Step 4 brief delivered all 45 verdict notes; job_list was clean and files stayed in cache; no hop2 was needed. Invalid: #1 main.js 弹窗, #5 待办刷新, #12 svg_css_fallback, #13 account_type_route, #20 news_tab_fix, #21 zs_select_recursion, #30 nginx_ui, #31 place_dmsp_iframe_migration, #32 vue3_script_setup_macro.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 8 on 2026-11-28 from 13:04-13:22 and 13:22-13:34 sampled 45; total 6712, e
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

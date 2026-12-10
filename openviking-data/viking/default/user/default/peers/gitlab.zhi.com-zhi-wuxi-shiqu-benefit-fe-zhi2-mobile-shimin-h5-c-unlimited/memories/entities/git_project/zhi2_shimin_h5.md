@@ -1,25 +1,28 @@
+# zhi2-mobile-shimin-h5-c-unlimited（实体记录）
+
+
 # zhi2-mobile-shimin-h5-c-unlimited
-Wuxi city-district citizen H5 frontend parent repo (package name suzhufang@1.0.0), built via GitLab CI with a nested admin submodule.
+无锡市区居民 H5 前端父仓（包名 suzhufang@1.0.0），通过 GitLab CI 构建，内含一个嵌套的 admin 子模块。
 
-## Description
-- GitLab path: gitlab.zhi.com/zhi/wuxi/shiqu/benefit/fe/zhi2-mobile-shimin-h5-c-unlimited
-- Package name: suzhufang (version 1.0.0); build profile: rel
-- Parent repo branch: main-sfb (commit d2a039b after 2026-11-04 CI fix)
-- Uses GitLab runner zhi-runner-pre WgnM5oiW (system ID r_F1ksuTk5wX7U), gitlab-runner 16.9.0
-- CI script: /home/gitlab-runner/scripts/nodejs-build.sh
+## 描述
+- GitLab 路径： gitlab.zhi.com/zhi/wuxi/shiqu/benefit/fe/zhi2-mobile-shimin-h5-c-unlimited
+- 包名： suzhufang （版本 1.0.0）；构建配置： rel
+- 父仓分支： main-sfb（2026-11-04 CI 修复后的提交 d2a039b）
+- 使用 GitLab runner zhi-runner-pre WgnM5oiW（系统 ID r_F1ksuTk5wX7U），gitlab-runner 16.9.0
+- CI 脚本： /home/gitlab-runner/scripts/nodejs-build.sh
 
-## Build and CI
-- CI flow: npm run build (root) -> node scripts/pm.mjs build -> runs npm run build in submodule (cwd=submodule) -> uni build --outDir ../dist -> output to repo-root dist/ -> tar dist/* at repo root
-- Node v22.23.4, NPM 10.9.9, NODE_OPTIONS --max-old-space-size=8192 (heap 8240 MB)
-- Tag convention: annotated timestamp tag YYYYMMDDHHMM on parent and submodule; e.g. 202611041456
+## 构建与 CI
+- CI 流程： npm run build（根目录）-> node scripts/pm.mjs build -> 在子模块中运行 npm run build（cwd=submodule） -> uni build --outDir ../dist -> 输出到仓库根目录 dist/ -> 在仓库根目录 tar dist/*
+- Node v22.23.4, NPM 10.9.9, NODE_OPTIONS --max-old-space-size=8192（堆 8240 MB）
+- 标签约定：在父仓和子模块上打带注释的时间戳标签 YYYYMMDDHHMM；例如 202611041456
 
-## Relations
-- Parent of submodule zhi2-mobile-admin-h5-c-unlimited (branch dev_wuxi-sfb)
-- Gitlink updated to submodule commit 620919a after 2026-11-04 fix
+## 关系
+- 是以下子模块的父仓 zhi2-mobile-admin-h5-c-unlimited（分支 dev_wuxi-sfb）
+- Gitlink 更新为子模块提交 620919a（2026-11-04 修复后）
 
-## Key Facts
-- 2026-11-04 CI failed at tar step (dist/* not found); fixed by reverting submodule --outDir to ../dist
-- Tag 202611041456 pushed on parent (d2a039b) and submodule (620919a)
+## 关键事实
+- 2026-11-04 CI 在 tar 步骤失败（未找到 dist/*）；通过将子模块的 --outDir 回退为 ../dist 修复
+- Tag 202611041456 已推送到父仓 (d2a039b) 和子模块（620919a）
 
 <!-- MEMORY_FIELDS
 {

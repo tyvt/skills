@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户在 pages-iHome/subsidy.vue 中将「在线申请」原外链跳转改为底部 mock 表单弹窗：含所属单位、统一社会信用代码、企业公积金编号三项必填，mockApplyForm() 提供预填默认值且每次打开重置；校验三项非空（trim）否则提示对应 placeholder，通过后关闭弹窗提示「申请成功」且不跳外链。报告于 2026-11-04。
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】bug
@@ -10,6 +10,7 @@
 【来源会话ID】45e7b0ce-15f9-4788-ba08-ff2c893c36ee
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

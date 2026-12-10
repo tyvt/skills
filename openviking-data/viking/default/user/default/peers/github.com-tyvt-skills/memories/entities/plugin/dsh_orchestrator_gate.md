@@ -1,4 +1,4 @@
-# dsh-orchestrator-gate
+# dsh-orchestrator-gate（实体记录）
 DSH 本地插件（设计中，DESIGN.md 已迭代至 v4，代码未落地），强制所有对话走编排器。
 
 ## 功能
@@ -40,7 +40,6 @@ DSH 本地插件（设计中，DESIGN.md 已迭代至 v4，代码未落地），
 - 机制参照 agent-guard（生产级 tools.guard 范例）
 - 设计文档：dsh/orchestrator-gate/DESIGN.md（v4，三轮审查修订完成）
 - 下一步按 §9 建四件套 + selftest（40+ 用例，优先覆盖 skip/§3.4 冲突、cd+eslint 路径基准、外壳包装回归基线）
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06 助手确认主工作区子模块正被 bug 6275 任务占用（分支 fix/zentao-6275-permit-plan-restore），决定按强制规则为 bug 6279 建立独立 worktree 以免触碰主工作区。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6279
@@ -16,6 +16,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 截图与代码已对上根因链路。现在确认修复方案的配套细节（全局样式中 `app-main` 是否还有其他滚动规则、是否已有 `@supports` 兜底、`Headline` 根类、构建脚本路径假设）和工作流约定（提交规范记忆）：
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 无任何 `@supports` 兜底。快速确认 `Headline` 与 `OperationBtnGroup` 根类名后动手：
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 结构确认完毕。编辑态页面：`.detail-container` 内是基本信息表单行 + 「宗地信息」「证书管理」两个 `collapse-container` 兄弟块，整页滚动完全依赖 `:has()`。按强制规则建独立 worktree（主工作区子模块正被 bug 6275 任务占用，不能碰）。先枚举子模块 worktree 并确认 vite 构建的路径解析方式：
+
 
 <!-- MEMORY_FIELDS
 {

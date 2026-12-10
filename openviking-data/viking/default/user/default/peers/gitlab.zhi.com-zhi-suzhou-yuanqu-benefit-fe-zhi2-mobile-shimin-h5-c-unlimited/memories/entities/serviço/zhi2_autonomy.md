@@ -1,4 +1,4 @@
-# zhi2-autonomy
+# zhi2-autonomy（实体记录）
 zhi2-autonomy é um serviço backend Java Spring Boot do sistema 园区V2H5 que fornece APIs de autonomia, 公示 e decisões para o C-end.
 
 ## Controller de proprietário
@@ -18,6 +18,17 @@ zhi2-autonomy é um serviço backend Java Spring Boot do sistema 园区V2H5 que 
 - Comentários em `PublicityBenefitCallBackServiceImpl:68`, `PublicityCandidateConfirmCallbackServiceImpl:96`, `PublicityCommitteeVersionCallbackServiceImpl:46`, `PublicityMaintenanceCallBackServiceImpl:59` e `PublicityRegulationCallbackServiceImpl:64` exigem conteúdo de公告 codificado em base64.
 - Os comentários afirmam que `SysMsgServiceImpl#addFinishedMsg` decodifica `msgContent`; sem base64 a decodificação falha e o valor é persistido como NULL, citando BUG #5799/#6200.
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited",
+  "category": "serviço",
+  "name": "zhi2_autonomy",
+  "source_extraction_id": "853f119cf624473f867c95a1d8f4f5c5",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

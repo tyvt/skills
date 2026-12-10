@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04，助手将a790f5a的修复（ensureProjectInfo/displayProjectName/loadAssetData/defaultInfo工厂）适配后移植到dev分支的src/pages_benefit/assetsPublicity/index.vue。因dev的useProjectState.js无applyHouseSelection导出，改用applyProjectSelection(obj, houseList)。在独立worktree内npm run build通过、npx eslint 0 error，提交9982a72并fast-forward合回本地dev（领先origin/dev一个提交，待用户确认是否推送），worktree已清理。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-huaian-all-wuguan-fe-zhi2-mobile-admin-h5-c-unlimited]**: 我是说上次修复的业务问题
@@ -62,6 +62,7 @@ I need to adapt: for the "house found" case, use `applyProjectSelection(house, h
 > 另注：上轮我误把 `../dist` → `./dist` 的 CI 修复做到了 `dev_wuxi-sfb` 并重打了 tag `202608171350`。那个 outDir 修复对 `dev_wuxi-sfb`（该线构建）本身是有效且必要的（否则打包阶段 tar `dist/*` 必失败），与你指出这条业务修复该在 `dev` 是两件事，两者都已就位。如果你希望我把 `dev_wuxi-sfb` 的 tag 回滚/保持原样，告诉我即可。
 
 需要我把 `dev` 这次的提交推送到 `origin/dev` 吗？
+
 
 <!-- MEMORY_FIELDS
 {

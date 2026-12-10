@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, diagnosis found that the 2015-01-01-to-present backtest range produced zero sells for both 399006 and 000688 (sell_count: 0), so all C-group sell-side ablations silently matched baseline; a full-history run showed sells did occur (000688: 320 buys and 2 sells, XIRR 15.72%; 399006: 879 buys and 4 sells, XIRR 6.78%).
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -18,6 +18,7 @@ start= 2010-06-01
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 根因已找到：2015 年以来的区间完全没有任何卖出，因此 C 组全部静默退化为与基线相同。我会改用全历史区间重新运行，卖出实际上都发生在这一区间。
+
 
 <!-- MEMORY_FIELDS
 {

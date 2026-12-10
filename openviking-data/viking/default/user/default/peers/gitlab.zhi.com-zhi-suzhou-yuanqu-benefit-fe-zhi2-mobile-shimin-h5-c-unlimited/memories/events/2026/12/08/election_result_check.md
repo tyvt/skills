@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 At 2026-12-08 16:41:11, browser verification found that the type 6 election announcement deep link elect/ResultStatistics?id= rendered 结果统计/选举结果; the page also showed 已当选人员 暂无数据 and 获取统计数据失败. The assistant reported that the DB row was newly pushed and that screenshots were presented for confirmation.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...页面加载中...
@@ -53,6 +53,7 @@ Let me update todos and present the evidence for your confirmation.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 截图已入会话 + present（按验证门顺序，图在确认+禅道落图前不删）。
 
 需你确认一个**据实差异**：⑥选举、⑩表决页完全正常；②Y/③J 的 msgUrl 路由正确落到「维修申请 apply-list」（URL 带对的 stage），但数据接口 `listProjectApply` 触发网关 401，页面显示"网络异常"——这正是交接文档 §5 记录的已知限制，非本次改动引入。
+
 
 <!-- MEMORY_FIELDS
 {

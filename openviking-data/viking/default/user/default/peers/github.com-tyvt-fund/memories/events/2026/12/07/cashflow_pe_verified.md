@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the CSIndex perf API was tested for index 932365 (CSI Cash Flow) and returned 2,898 records from 2015-01-01 to 2026-12-04: first close 1598.86 with null peg, last close 4300.67 with peg 11.85, tradingValue 241.25, and consNumber 100, confirming long-history PE data for 932365.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -10,6 +10,7 @@ LAST {"tradeDate": "20261204", "indexCode": "932365", "indexNameCnAll": "���
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 重大发现：`csindex_perf` API 对 932365 返回 **2898 行长历史（2015→2026）**，含 `peg`（仓库映射为滚动 PE，最新 11.85）。这补上了长历史 PE。现在确认 PE 覆盖率 + 测仓库注册的两个 PB 来源（legulegu PB、中证全收益），收敛收尾：
+
 
 <!-- MEMORY_FIELDS
 {

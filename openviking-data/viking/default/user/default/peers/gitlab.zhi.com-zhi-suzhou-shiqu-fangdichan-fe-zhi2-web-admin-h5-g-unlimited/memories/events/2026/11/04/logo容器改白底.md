@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户要求 logo 容器改为白色底。助手修改 MarketHeader.vue 移除蓝色主色背景，改 bg-white，兜底图标改深色 text-slate-700。验证通过，E2E 29项通过。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: logo容器改为白色底
@@ -22,6 +22,7 @@
 - 加 `p-1` 内边距，兜底 `building-2` 图标颜色由白色改为 `text-slate-700`（深色），保证在白色底上清晰可见；`sysLogo` 图片（若有）不受影响。
 
 **验证**：重新构建部署至 `http://127.0.0.1:8092/index.html#/market-monitor`；logo 容器现为白色圆角底、内含深色图标清晰可见（截图确认）；E2E 29 项断言全通过。
+
 
 <!-- MEMORY_FIELDS
 {

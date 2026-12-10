@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 助手向 memory-migration/import-to-ov.mjs 新增 stripBom、readJsonFile、writeDoneFile；读盘经 readJsonFile 去除 \uFEFF 后再 JSON.parse，写 done 文件用 utf8 不写 BOM；批量处理 99 个 %TEMP%\done-ov-cursor-*.json 文件剥离 BOM，无法解析的按 [] 重写（2026-11-06）。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 去 BOM + 代码防 BOM，再 补跑失败项
@@ -19,6 +19,7 @@
 ### 3. 队列与门禁
 - `ov-cancel-stuck-commit-tasks`：**cancelled 0**（无残留待标取消）。
 - preflight **`OV_MAX_COMMIT_QUEUE=64`**：**ok**，`commit_queue=41`。...
+
 
 <!-- MEMORY_FIELDS
 {

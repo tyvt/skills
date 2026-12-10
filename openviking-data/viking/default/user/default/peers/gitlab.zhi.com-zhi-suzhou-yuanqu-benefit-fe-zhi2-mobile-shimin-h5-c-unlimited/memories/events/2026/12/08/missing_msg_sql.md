@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user checked property service logs after 16:35 and found no msg-related SQL; recent SQL was for t_work_order_category and t_order.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -11,6 +11,7 @@ On 2026-12-08, the user checked property service logs after 16:35 and found no m
 2026-12-08 16:36:00.031 [scheduling-1] DEBUG - traceId[] parentSpanId[] spanId[] - c.z.p.o.m.OrderMapper.selectList [debug,137] - ==>  Preparing: SELECT order_id,order_no,outer_trade_no,user_id,trade_state,pay_state,order_amount,pay_amount,total_amount,pay_time,bus_type,remark,channel_type,pay_mode,project_id,project_name,order_title,order_desc,order_name,user_name,create_user,create_time,update_user,update_time,dept_id,the_state FROM t_order WHERE the_state='0' AND (pay_state = ? AND trade_state = ? AND create_time <= ?)
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

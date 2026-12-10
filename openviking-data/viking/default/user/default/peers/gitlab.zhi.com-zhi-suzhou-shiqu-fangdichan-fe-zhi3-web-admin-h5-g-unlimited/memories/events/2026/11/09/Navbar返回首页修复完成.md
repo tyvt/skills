@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在隔离worktree中修复Navbar.vue：移除门户跳转路径，修复"无反应"回归，使goHome()执行pushDefaultIndex()（应用内导航，无门户重定向）。构建成功，Navbar.vue零lint问题，bundle确认无门户重定向。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=5983
@@ -8,6 +8,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Now I'll apply the fix in the isolated worktree: remove the portal-jump path and fix the "no reaction" regression.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Node modules live only in the main workspace. I'll create directory junctions (gitignored, non-committed) so the worktree can lint/build, then run lint.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Build succeeded; lint baseline is pre-existing red (5001 errors) but **Navbar.vue has zero lint findings** and targeted eslint passed. Let me restore the generated version.json and inspect the built bundle + nginx sites.
+
 
 <!-- MEMORY_FIELDS
 {

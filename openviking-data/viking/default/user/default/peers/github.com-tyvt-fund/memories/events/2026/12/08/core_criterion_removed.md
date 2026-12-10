@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, core.py was updated successfully to remove the drawdown add-on criterion and the dd_mult calculation from the scoring path.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 步骤 3 完成。现在改 core.py（步骤 4）——移除「回撤加码」criterion 与 dd_mult 计算：
@@ -7,6 +7,7 @@ On 2026-12-08, core.py was updated successfully to remove the drawdown add-on cr
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\core.py has been updated successfully.
 ...
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\core.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

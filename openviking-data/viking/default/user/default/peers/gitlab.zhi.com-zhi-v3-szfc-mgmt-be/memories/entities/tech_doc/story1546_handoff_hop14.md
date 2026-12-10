@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-story1546-fe-be-dev-hop14
+# HANDOFF-CHAIN-story1546-fe-be-dev-hop14（实体记录）
 2026-12-09 16:00 生成的 story1546 C 端租赁前后端同步任务 hop14 九节交接文档；因 hop13 会话等效成本 171k（>150k）与连续 output>3k/推理告警触顶交接。
 
 ## 位置与链路

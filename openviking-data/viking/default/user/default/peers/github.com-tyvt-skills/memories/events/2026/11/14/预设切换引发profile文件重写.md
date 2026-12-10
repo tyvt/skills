@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 核对 diff 时确认：dsh web 在切换 full-tools 预设后重写了整个 profile 文件，把 `[ text, image ]` 规范化成 `[text, image]`（22 处），selectedDefault 两处仍为 standard；归一化空白后唯一语义差异就是新增的 `disabled: true`，且 dump 无错误，判定无害。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 发了，验证
@@ -21,6 +21,7 @@
 所以最终 profile 的语义改动就是我要的一行。dsh web 写回时的空格规范化无害。
 
 验证全部完成。更新 todo 收尾。
+
 
 <!-- MEMORY_FIELDS
 {

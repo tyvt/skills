@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-26 用户补充生产环境需关闭 vConsole 调试工具；根因是 vite.config.ts:64 以 VITE_DELETE_CONSOLE == 'false' 启用 vConsole，而 .env.production 误设为 false。通过在 env/.env.production 设 VITE_DELETE_CONSOLE=true（未改 vite.config.ts）修复，生产包 vConsole 0 匹配、页面无悬浮按钮，dev/test 保留 vConsole。
 # 2026-11-26 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: 这个c端前端，可能需要单独拉一个分支作为测试使用，然后测试分支的后续要保留写死的那个账号，生产的后面要去掉这个调试的工具
@@ -16,6 +16,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: ...截图自检有效并经你确认。
 
 **过程中处理的补充项**：你提出「生产关闭 vConsole」——根因是 `vite.config.ts:64` 用 `VITE_DELETE_CONSOLE` 控制启用而生产误设为 `false`，已通过 `....
+
 
 <!-- MEMORY_FIELDS
 {

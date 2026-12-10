@@ -1,4 +1,4 @@
-# Tooltip Duplicate Drawdown Multiplier
+# Tooltip Duplicate Drawdown Multiplier（记录）
 On 2026-12-09, the user (github.com-tyvt-fund) flagged that the CYB/KC50 buy-advice tooltip shows the drawdown add-on multiplier twice (both 2倍 in the 2026-09-17 example), and the assistant pinpointed the two generation sites.
 
 ## Duplication Detail
@@ -10,7 +10,6 @@ On 2026-12-09, the user (github.com-tyvt-fund) flagged that the CYB/KC50 buy-adv
 
 ## Status
 - No code change was applied; this was investigation only as of 2026-12-09.
-
 
 <!-- MEMORY_FIELDS
 {

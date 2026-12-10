@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，用户询问为何不写入config.js，助手解释原9只带手算权重怕被覆盖且脚本会重写；后按筛选结果将沪市8只+深市23只共31只写入config.js，原9只字段保留、权重均分每只约3.23%；自测曾因测试环境未给新增22只备指标触发整池不买保护失败7项，改为按有指标比例判断后全部通过；面板需点「从config.js同步」才显示，且下次重跑final_portfolio_v3.py会覆盖该文件。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-financial-data-lake]**: 为什么不写入config.js？
@@ -15,6 +15,7 @@
 自测全部通过。
 
 面板读的是数据库里的配置，不是直接读这个文件。打开页面后要点「从 config.js 同步」，这 31 只才会出现在打分名单里。注意：下次重跑 `final_portfolio_v3.py` 会把这份文件整份覆盖回它自己算的组合。
+
 
 <!-- MEMORY_FIELDS
 {

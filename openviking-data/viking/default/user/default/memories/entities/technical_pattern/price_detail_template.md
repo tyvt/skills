@@ -1,3 +1,5 @@
+# 记录 Price filing detail pages all reuse DetailTemplate（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T16:23:58+08:00

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, source checks confirmed that 980081 (CNIV100) had no dividend yield or PE history in local cn_index_indicator, caches, or tested CNIndex and Eastmoney valuation endpoints, blocking the requested backtest.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: I've confirmed the key facts, and there's a hard blocker that changes what's possible — I need your decision before proceeding.
@@ -117,6 +117,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cni_daily.json'
 <!doctype html><html lang="en"><head><title>HTTP Status 400 – Bad Request</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:blac
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

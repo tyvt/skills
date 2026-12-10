@@ -1,3 +1,5 @@
+# 记录 Vite config and CSS nesting build warnings（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T06:48:22+08:00

@@ -1,4 +1,4 @@
-# zentao-analyzer
+# zentao-analyzer（实体记录）
 The zentao-analyzer skill is a local toolkit for Zentao analysis, DBX querying, file inspection, and upload helpers.
 ## Location
 - The workspace root shown was D:\repository\苏住房G, and the skill directory was D:\repository\skills\zentao-analyzer.

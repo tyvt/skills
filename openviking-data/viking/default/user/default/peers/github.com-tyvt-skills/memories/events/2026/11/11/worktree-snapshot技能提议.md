@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 提议创建 worktree-snapshot 技能：一条命令输出父仓、子模块、各 worktree 的分支/detached/脏净/HEAD 状态，会话开头读结果文件，禁止现场拼 git status，以替代零散查询，且不写进 AGENTS.md。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...**不该放在 AGENTS.md。** 因为“开工先查全 worktree”这句话已经写在技能里了，Agent 仍然漏掉；再加一句 prose 不会变。
@@ -23,6 +23,7 @@
 
 - `worktree-snapshot`：一条命令给出父仓、子模块、各 worktree 的分支 / detached / 脏净 / HEAD。会话开头读结果，禁止现场拼 `git status`。
 - `submodule-commit`：分支 worktree 里改 → eslint → commit → push → 主检出对齐 SHA → 父仓 gitlink。...
+
 
 <!-- MEMORY_FIELDS
 {

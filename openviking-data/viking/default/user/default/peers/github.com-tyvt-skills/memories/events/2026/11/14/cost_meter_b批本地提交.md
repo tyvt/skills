@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 用户明确要求「仅本地提交」（不推送远端）。助手在 D:\repository\skills 仓库内将 dsh/cost-meter/lib/index.js 与 dsh/cost-meter/selftest.mjs 两个 B 批文件逐路径暂存（未使用 git add -A），确认仅 2 文件、无 NUL、无凭据、无夹带后，以 GIT_EDITOR=true 本地提交 08c1cea7，提交信息为 feat(cost-meter): B 批机制层——撤销 inspectSize 导出(B1) + 大未命中 tools.guard 白名单拦截(B2)，合计 149 insertions / 8 deletions。遗留脏文件 dsh/cost-meter/cordis.patch.yml 未纳入提交、仍在工作区；本次未推送远端，此前 A 批提交 6ce87699 因网络原因同样未推送，需要时可一并 push。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 仅本地提交
@@ -15,6 +15,7 @@
 - 未推送（按你要求「仅本地提交」）。A 批 `6ce87699` 也仍未推送（网络原因），需要时可一并 push。
 
 B 批 B1/B2 已按「B1→验证→B2→验证」的次序落地并全绿；streak/guard 时序已核验无 off-by-one。复核如需调整或推送，随时告诉我。
+
 
 <!-- MEMORY_FIELDS
 {

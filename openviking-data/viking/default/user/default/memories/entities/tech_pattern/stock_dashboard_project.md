@@ -1,4 +1,4 @@
-# Stock Dashboard Project
+# Stock Dashboard Project（记录）
 The stock dashboard workspace contains two independent stock pages backed by static JSON data and verified chart/report features.
 
 ## Pages And Data

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user requested committing and pushing the code changes for both the parent repository and the child (submodule) module, after which the submodule-commit checklist was loaded for execution.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: 提交推送代码，父子模块都要
@@ -13,6 +13,7 @@ Resolve relative paths mentioned by this skill against the base directory before
 # submodule-commit
 
 按清单做，不写解释，不自己拼 `@{u}`、`head`、`tail`。提交前设 `$env:GIT_EDITOR='true'`。主检出是 DETACHED 时，编辑和提交都在分支所在 worktree（先看 worktree-snapshot）。...
+
 
 <!-- MEMORY_FIELDS
 {

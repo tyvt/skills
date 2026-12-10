@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user rejected code-level verification with an untested note as sufficient for bug7312 and required real browser verification, screenshot plus user confirmation before submission, push, or ZenTao writeback; if local data were absent, the user had to be told first and "fixed" must not be written back without instruction, while after verification commit, push, and writeback could proceed by default unless explicitly deferred.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...文档「剥 /api 会 405 登不进」警示针对**远程前端域名**；本地网关路由本就是 `/v3.0/**`，剥 `/api` 正确——须 agent-browser 实测登录不 405。收敛后定性 `total=0`：修复生效且本地确无数据→按用户指令如实报告、请测试建数据；有数据→重选同一楼幢→保存→落地端到端：full-page 截图落 `$env:TEMP` 长路径 → `read_image` 自检 → 同一条正文 `present` + `![验证证据](<C:/Users/Administrator/AppData/Local/Temp/...-YYYYMMDD-HHMMSS.png>)` 内嵌 → 弹 `ask_user_question` 验证门。勿用明文 JSON 直连 9214 判断业务。
@@ -29,6 +29,7 @@ On 2026-12-09, the user rejected code-level verification with an untested note a
 **冲突说明**：文档与当前上下文无实质冲突。需注意文档明确「网关已启动、勿重复启动或 kill」，与通用规则无矛盾。
 
 现在按新会话第 1 步核实事实（只读窄查）：确认网关/本地后端进程存活、nginx 配置现状，再动手收敛。
+
 
 <!-- MEMORY_FIELDS
 {

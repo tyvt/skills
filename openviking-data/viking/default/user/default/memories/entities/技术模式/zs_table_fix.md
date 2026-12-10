@@ -1,3 +1,5 @@
+# zs table fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T20:27:31+08:00
@@ -22,6 +24,16 @@ verdict_note: ZsSummaryText/zs-table.vue/receiptin 命中产品2.0/zhi2-web-admi
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "zs_table_fix",
+  "source_extraction_id": "cdd213eb2a634e3fb3eece7b8099cf7a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

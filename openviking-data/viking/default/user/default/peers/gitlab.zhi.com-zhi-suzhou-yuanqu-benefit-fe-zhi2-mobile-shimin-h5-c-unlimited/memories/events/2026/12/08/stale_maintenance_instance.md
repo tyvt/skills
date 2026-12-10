@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, Nacos namespace `suzhou-yuanqu-benefit` listed `zhi2-autonomy` as `192.168.1.129:9606` and `zhi2-maintenance` as both `172.10.12.20:9605` and `192.168.1.129:9605`; source showed `MiniAppController.java:112` defines `/owner/listProjectApplyByProjectId` under `/v2.0/maintenance/miniapp/`. The stale remote instance `172.10.12.20:9605` lacked that endpoint, so Feign load balancing produced intermittent 404 system exceptions and network-error page states, while some calls returned HTTP 400 with code 500 and `data:null`; the local instance served the endpoint successfully.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...java:112:    @GetMapping("/owner/listProjectApplyByProjectId")
@@ -89,6 +89,7 @@ TRY 6: "维修申请\n请选择维修申请查看预算信息\n网络异常，�
 TOTAL listProjectApply calls: 6
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

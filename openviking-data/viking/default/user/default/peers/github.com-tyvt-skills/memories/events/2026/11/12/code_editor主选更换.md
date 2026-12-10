@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 将 code_editor 主选从 workbuddy/deepseek-v4.1-flash（整池全为 Flash/light 级，无强模型）改为 cursor/composer-2.5（网关唯一非 Flash 强代码模型，200k 上下文），保留 glm-5.3-flash 与 deepseek-v4.1-flash 作廉价兜底。峰时策略 peak_use_glm_as_fallback 会切 glm 增加不一致性，换强模型可缓解。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...*   **能力错配：`code_editor`（写代码）用 Flash 模型打头阵**
@@ -15,6 +15,7 @@
 **3. code_editor**：主选换成 `cursor/composer-2.5`（强代码模型），保留 flash 作廉价兜底。
 
 先备份 config.yaml 再改。
+
 
 <!-- MEMORY_FIELDS
 {

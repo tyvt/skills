@@ -1,4 +1,4 @@
-# LeaseContractCoOwnerServiceImpl
+# LeaseContractCoOwnerServiceImpl（实体记录）
 LeaseContractCoOwnerServiceImpl.java controls co-owner editability for lease contracts.
 
 ## Location
@@ -7,7 +7,6 @@ LeaseContractCoOwnerServiceImpl.java controls co-owner editability for lease con
 ## Editability Rule
 - The service imports FlowableConstants.
 - Co-owner data is editable when the master bizState is FlowableConstants.BizState.PENDING_SUBMIT or the master approveState is FlowableConstants.ApproveState.REJECT.
-
 
 <!-- MEMORY_FIELDS
 {

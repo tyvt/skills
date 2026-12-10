@@ -1,6 +1,7 @@
-- Requires implementation plans to cite file:line evidence for every verified fact.
-- Requires each implementation step to state a validation method with an explicit verify.kind.
-- Requires verification plans to mark unexecuted checks as unexecuted and include quantified acceptance criteria when available.
+
+- 要求实现计划为每个已核实的事实引用 file:line 证据。
+- 要求每个实现步骤都写明验证方法，并给出明确的 verify.kind。
+- 要求验证计划将未执行的检查标注为未执行，并在可用时包含量化的验收标准。
 
 
 <!-- MEMORY_FIELDS

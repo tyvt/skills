@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 发现 planner 主选 openrouter/tencent/hy3-preview:free 在 magpie 网关注册不存在（仅暴露 auto/hy3、workbuddy/hy3、workbuddy-ai/hy3 三个变体），每次规划失败立即降级到最贵 cursor/grok-4.7@256k。2026-11-12 将其改为网关真实存在的 workbuddy/hy3，grok 保留兜底。真机验证轨迹显示 plan via workbuddy/hy3，规划不再烧 grok，成本立降。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 能看到了。这套编排器（orchestrator）的模型池配置**整体偏向“极致性价比与低延迟”**，使用了大量 Flash 模型和免费/降级链路，符合你之前对话中“成本敏感、用便宜模型干活”的基调。
@@ -107,6 +107,7 @@
 （file_reader 读本地文件失败是另一个既有问题——编排器 Python 子进程无法访问本地文件，之前也遇到过。这是独立待办，不影响本次模型池修复。）
 
 现在更新记忆并汇总。先确认 config 改动是否需要同步到别处（编排器 config 只此一份）。让我记录这次改动到 OpenViking，然后给你最终汇报 + 提交询问。
+
 
 <!-- MEMORY_FIELDS
 {

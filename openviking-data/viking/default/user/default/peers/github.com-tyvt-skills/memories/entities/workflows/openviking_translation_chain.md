@@ -1,0 +1,47 @@
+# OpenViking Full Memory Chinese-ization And 快照 Sync
+OpenViking全量记忆中文化并同步快照 (openviking_localization_chain) is a github.com-tyvt-skills chain translating OpenViking memories to Chinese and synchronizing snapshots.
+
+## Identity And Goal
+- `chain_id=OpenViking全量记忆中文化并同步快照`; no `maxHops`; termination depends only on the unfinished section being empty; P0-2026-11-23 forbids labeling any hop the "last hop" in the chain prompt.
+- Handoffs advanced hop8/hop12/hop15/hop17/hop18 to hop20, hop18 to hop19, the 2026-12-10 hop21 session continued from hop20, hop28 to hop29, and hop29 to hop30.
+- Handoff docs under `D:\plan\skills` are authoritative on conflict; examples: hop6-20261210-1440, hop8-1449, hop12-1506, hop17-1539, hop18-1547, hop26-1650.
+- Original goal: rescan all files including peer copies, titles, and abstracts; translate and write everything back including events and peer preferences; keep filenames and URI slugs unchanged.
+- Completion requires disk rescan CANDIDATES=0 and SIDECAR_FOREIGN=0 except product names/identifiers/mojibake whitelist, live space synced with the skills backup, two-sided snapshots synced, and git commit/push with `GIT_EDITOR=true`.
+
+## Progress
+- Hop1-17: full disk scan/backup/writeback validation/recovery drill, 5683 Summary titles, 2536/2536 sidecars, vectors_only non-overwrite validation, hook5 refinement of 4 lists, end-to-end pipeline/pilot, and body indices 0-244 (batch1-12); sidecars and Summary titles must not be redone.
+- 2026-12-10 early: body indices 45-64 applied with 20 ok/0 fail and trans_status reached 65; hop9 produced hallucinated tool output with no file/schedule writes; 65 status lines verified, indices 65-84 exported, 467 body records (idx65-531) remained, and at 15:06:12 there were 125 status lines with next index 125.
+- hop12 handoff was `D:\plan\skills\HANDOFF-CHAIN-OpenViking全量记忆中文化并同步快照-hop12-20261210-1506.md`; hop13 was scheduled as `schedule-d5de00ae-f167-484a-a3f5-91c6cedd5386` for 2026-12-10 15:06:52 Asia/Shanghai with `FREQ=DAILY;COUNT=1`, target new, cwd `D:\repository\skills`, agentPreset standard, status active; the supplied hop15 handoff set next hop16.
+- Hop18 cost exceeded 150k equivalent including cache rereads; body indices 245-264 (batch13) ok=20/fail=0/skip=0; trans_status 245 to 265; used `translations_batch13.json`, `assembled_batch13.json`, `ov_apply_trans.py <abs> --apply`; preserved `D:\repository\宿迁交易平台G`, `init  代码迁移`, `生成失败`, `D:/repository/租赁一件事V1`, broker paths, the `预售资金` title, U+2192 arrows, and `ov_privacy` placeholders; API reads at idx245/254/264 had status=ok and hasCJK=True.
+- Hop19 verified 265 ok lines, no failures, `clean_english_todo.json` length 532, next idx265, 267 body records (idx265-531), and 1121 titles (about 83 batches); acceptance uses live-store disk plus stratified API read, `abstracts.json` is only the pre-translation snapshot, rescan via `%TEMP%\ov_disk_scan.py` pending; hop20 handoff cited cost >160k including cache rereads; hop21 body work started at idx305 with batch16 idx305-324 while title translation, reindex, rescan, snapshots, git push, and TEMP cleanup remained; on 2026-12-10 all batch16 token indices were captured using `@@Tn@@` placeholders, and the peer reported reading all 20 batch17 items and planned a batch17 script with verbatim backtick tokens, UTF-8-safe write, and the same asserts as b16.
+- hop27 on 2026-12-10 started at 162k equivalent cost >150k and completed checkpoint verification plus batch21 idx405-424: apply ok=20/fail=0/skip=0, trans_status 405 to 425, API reads at idx405/410/415/420/424 CJK=True; `mcp__openviking__health` was not retested in hop27 but had been healthy in hop26.
+- After hop27, a session confirmed trans_status.jsonl had 425 lines, nat417-nat424 existed, health was healthy with VikingFS storage, exported idx425-444, and dumped nat425.txt-nat444.txt for batch22; the hop28 handoff was triggered on 2026-12-10 by equivalent cost 153k and single-step miss 68k (>10k very high) after batch22 was applied.
+- batch22 (idx425-444): `ov_export_nat.py` and `ov_dump20.py` exported nat425-nat444, `gen_translations.py` produced `translations_batch22.json` with idx428 fully Chinese, assemble made `assembled_batch22.json`, apply ok=20/fail=0/skip=0, trans_status 425 to 445, API GET reads at idx425/434/444 CJK=True in the `result` field; batch scripts were in TEMP and `skills\.tmp-ov-b22`.
+- A later 2026-12-10 session verified trans_status.jsonl at 445 lines; hop29 completed batch23 (idx445-464): `ov_export_nat.py` exported 20, `ov_write_b23.py` produced `translations_batch23.json`, assemble created `assembled_batch23.json`, apply ok=20/fail=0/skip=0 advanced trans_status 445 to 465, API samples at idx445/459/464 CJK=True; hop29 handoff was triggered by equivalent cost >150k and repeated single-step misses.
+- hop30 session on 2026-12-10: trans_status.jsonl verified at 465 lines; batch24 (idx465-484, 20 items) exported to `to_translate_batch.json`, identified files `bug_resolved_zentao.md`, `zentao_database.md`, `advice_engine.md`, `agent_browser.md`, `dbx_mcp_tools.md`, and `openviking_snapshot.md`; process directory moved to `skills\.tmp-ov-b23` with `ov_write_b23.py`.
+- Same session continued after the user asked to run batches in this session and then to do all remaining tasks one by one without intermediate confirmation: batch24 apply ok=20; batch25 (idx485-504) apply ok=20/fail=0/skip=0, trans_status reached 505; batch26 (idx505-524) hit a failed first script attempt (KeyError 'R', AttributeError 'NoneType', SyntaxError, FileNotFoundError for translations_batch26.json/assembled_batch26.json), was regenerated, then apply ok=20/fail=0/skip=0, trans_status reached 525; final batch27 (idx525-531, 7 items) apply ok=7/fail=0/skip=0, trans_status reached 532. All body indices 0-531 are now translated and written back.
+- Title translation then started: `titles_todo.json` confirmed as a list of 1121 entries; a bulk title script scanned 5565 candidates; snapshot scripts referenced were `D:\repository\skills\scripts\snapshot-openviking-data.mjs` and `D:\repository\skills\scripts\snapshot-openviking-memory.mjs`.
+- Remaining after body completion: translate 1121 titles, reindex via `/api/v1/content/reindex` with vectors_only and wait=true, disk rescan (CANDIDATES/SIDECAR_FOREIGN to 0), two-sided snapshot sync, git commit/push with `GIT_EDITOR=true`, and cleanup of TEMP `ov_*` files and `skills\.tmp-*` dirs.
+
+## Constraints And Locations
+- "Section 9" means the handoff's final "new session first step" section; session-start P0 requires reading the original goal and constraints, reporting goals/todos, continuing while unfinished, starting within 30 seconds, DTSTART +15 seconds, `target=new`, no maxHops, a four-item prompt, new session at top, `todo_write` before the first on-disk write, and no pure-reasoning steps.
+- Write back with body text and no `MEMORY_FIELDS`; API writes use `wait=False` per URI followed by one final reindex; API reads use GET with content in the JSON `result` field and must not be paged more than 5 times consecutively; merge-read TEMP files with pwsh/python because the orchestrator planner has no local disk access and full batches must not be sent.
+- Replacement translation changes only natural language outside tokens; backtick tokens, paths, log lines, and ANSI sequences are preserved verbatim with `rep()` assertions guarding fragment mismatch; batch22 entries are partly title/intro-level Chinese with English technical sentences retained, batch23/24/25 are title/paragraph-level Chinese with English sentences retained, idx428 needs full Chinese bullets rather than global replace, and later batches should deepen bullets toward batch21 granularity.
+- Workspace is `D:\repository\skills`; scan artifacts under `%TEMP%\ov_disk_scan` (`clean_english_todo.json`, `titles_todo.json`, `abstracts.json`); anchors `%TEMP%\ov_disk_scan\trans_status.jsonl` (now 532 lines), `clean_english_todo.json` (532 clean), and `D:\repository\skills\.tmp-ov-b23\ov_write_b23.py`; process scripts in `skills\.tmp-*` are deleted after handoff; cleanup removes `ov_*` scripts/logs and `ov_disk_scan` after path-prefix validation.
+- TEMP-only scripts are `ov_export_nat.py`, `ov_dump20.py`, `ov_write_b20.py`, `ov_assemble_batch.py`, `ov_apply_trans.py`, `ov_disk_scan.py`, and `ov_bulk_title.py` (not source); own-space snapshots use `scripts/snapshot-openviking-memory.mjs`, peer snapshots use `scripts/snapshot-openviking-data.mjs` to output `skills/openviking-data/` covering the full `user/default` tree including peers; only `%TEMP%` data and the live store change, no source edits or npm build (skills repo has no `package.json`), Orchestrate code_editor stalls at 120s so batches should use local python scripts, and pwsh Chinese garbling does not affect UTF-8 write-back.
+- Glob on the workspace root `D:\repository\skills` is rejected by agent-guard because it is a protected container root; use a narrower concrete subdirectory path with the extension pattern, or use `mcp__openviking__search` to locate files first.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "workflows",
+  "name": "openviking_translation_chain",
+  "source_extraction_id": "7ab891bb991b42e883ff9d3fca5d33b7",
+  "peer_id": "github.com-tyvt-skills",
+  "source_extraction_ids": [
+    "6be1a7642a2d4ae18b62a6e0154b117c",
+    "fbbba6cacc1e435e81bf7a2d040898cd"
+  ],
+  "version": 3,
+  "memory_type": "entities"
+}
+-->

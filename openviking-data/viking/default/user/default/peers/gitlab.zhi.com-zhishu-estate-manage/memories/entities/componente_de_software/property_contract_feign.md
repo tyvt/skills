@@ -1,4 +1,4 @@
-# Serviço de contrato de propriedade
+# Serviço de contrato de propriedade（记录）
 O componente de contrato de propriedade do zhi2-property expõe APIs locais e um cliente Feign usado por outros módulos.
 
 ## Controlador

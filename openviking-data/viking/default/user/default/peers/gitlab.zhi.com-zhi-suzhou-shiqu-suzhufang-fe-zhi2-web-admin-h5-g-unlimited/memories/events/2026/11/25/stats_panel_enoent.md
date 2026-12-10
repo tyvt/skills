@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25, the user reported a Vite build failure on develop/v2.6.2-suzhufang where src/views/maintenance/fundScreen/index.vue imported @/views/property/bigscreen/components/StatsPanel.vue and ScreenChart.vue, but the untracked bigscreen directory caused ENOENT on fresh CI checkout.
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: error during build:
@@ -10,6 +10,7 @@ On 2026-11-25, the user reported a Vite build failure on develop/v2.6.2-suzhufan
     at async file:///home/gitlab-runner/builds/WgnM5oiW/0/zhi/suzhou/shiqu/suzhufang/fe/zhi2-web-admin-h5-g-unlimited/node_modules/rollup/dist/es/shared/node-entry.js:21894:33
     at async Queue.work (file:///home/gitlab-runner/builds/WgnM5oiW/0/zhi/suzhou/shiqu/suzhufang/fe/zhi2-web-admin-h5-g-unlimited/node_modules/rollup/dist/es/shared/node-entry.js:23136:32)
 这个迁移维修资金的功能说了单独切分支啊，怎么放在-suzhufang分支了？
+
 
 <!-- MEMORY_FIELDS
 {

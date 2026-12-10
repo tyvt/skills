@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user reported several successful updates to `D:\repository\fund\backtest_html.py` that injected `ADVICE_BY_DATE` in render and changed `buildAdviceTipLines` into a date-parameterized lookup.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 继续落地：在 render 内注入 `ADVICE_BY_DATE`，改 `buildAdviceTipLines` 为带参查表。
@@ -6,6 +6,7 @@ On 2026-12-08, the user reported several successful updates to `D:\repository\fu
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

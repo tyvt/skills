@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, pytest reported 21 passed and one DeprecationWarning for invalid escape sequence `\.` at `backtest_html.py:588`; node --check passed for `chart_canvas.js` and the unchanged `advice_engine.js`.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 实施完成。现在跑验证：pytest + node --check。先跑 pytest（用后台避免长阻塞）。
@@ -19,6 +19,7 @@ chart_canvas OK
 advice_engine OK
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

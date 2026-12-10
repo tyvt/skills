@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 11 on 2026-11-28 from 08:55-09:05 sampled 45; total 6718, eligible 2089, remaining 2044, valid 37, invalid 8. A handoff said apply was 15/45 with 30 remaining, but live reconciliation of audit.jsonl against result.json showed the lost background job had completed 21/45, so 24 URIs were re-applied with the idempotent script and 6 earlier skip events were no longer remaining. Apply exited 0 with 23/24 applied and one space-URI skip (z-paging com fixed desativado.md normalized to z-paging_com_fixed_desativado.md; audit field verified landed with audit_status=valid, last_checked=2026-11-28T16:55:58+08:00, identical body hash, so a truthful apply event was recorded for the original URI). All 45/45 ended with apply events, verdicts matched result.json, and there were zero skips. Brief was regenerated as UTF-8 after stdout redirect mangled encoding; chain terminated with no next hop. Invalid: #3 sfb_token_fix (sfb ticket symbols only in other repos, no App.vue code), #11 vote_range_tab (showBuildingTableTab only in memory copies, absent in 惠山二期G), #19 agency_personnel_maintain_edit (claimed computed absent, only isPersonnelCancelled), #23 remuneration_unit_fix (remunerationExtractionMethod only in 产品2.0/保障房G, absent in 淮安物管), #24 common_result_blank (DecisionResult only in other repos, absent in 苏住房C), #26 el_select_label_arrow (bank authorization identifier only in memory copies), #32 jgxm_detail_refactor (jgxm/detail.vue and prefund config absent), #40 empty_state_bug (empty.png/DecisionResult absent in 苏住房C).
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 11 on 2026-11-28 from 08:55-09:05 sampled 45; total 6718, eligible 2089, r
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

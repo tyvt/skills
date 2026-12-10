@@ -1,4 +1,4 @@
-# workflow
+# workflow（实体记录）
 workflow 是 DSH 的大规模编排工具，支持 agent(prompt,{provider,model}) 派发异构模型子代理。
 
 ## 启用状态
@@ -8,6 +8,17 @@ workflow 是 DSH 的大规模编排工具，支持 agent(prompt,{provider,model}
 ## 使用与成本
 - 全库仅 41 次调用，使用率 0.7%；最大单一用户会话 20.48M 等效、604 步、含 35 次 workflow 调用，仍未压住成本。
 - 判定为负收益（0.7% 使用率 × 848 token/步常驻 + 实测用户更贵），禁用合理并保持。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "agent工具",
+  "name": "workflow",
+  "source_extraction_id": "5539e03095a24a4f958538efd0ab1743",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

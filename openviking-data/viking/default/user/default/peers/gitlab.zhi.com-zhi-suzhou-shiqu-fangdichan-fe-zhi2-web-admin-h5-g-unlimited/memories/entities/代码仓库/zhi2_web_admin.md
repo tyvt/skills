@@ -1,4 +1,4 @@
-# zhi2-web-admin
+# zhi2-web-admin（实体记录）
 苏州房产门户的前端 Vue 子模块，承载市场监测等页面开发。
 
 ## 仓库关系
@@ -12,6 +12,17 @@
 
 ## 在建功能
 - marketMonitor（市场监测）是 develop/v2.6.2-portal 分支上正在开发的功能集
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited",
+  "category": "代码仓库",
+  "name": "zhi2_web_admin",
+  "source_extraction_id": "f4780b5eeaf8412499c98ed938be38bd",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

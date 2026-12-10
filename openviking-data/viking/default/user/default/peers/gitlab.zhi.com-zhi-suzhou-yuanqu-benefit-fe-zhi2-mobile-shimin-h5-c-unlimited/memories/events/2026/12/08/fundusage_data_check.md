@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, during local verification at http://localhost:8201/#/pages_sinking_fund/index, the fundusage page showed the community 东湖大郡花园一期, house 49幢1单元1101室, a maintenance balance of 15,368.85 yuan, and 10 repair applications including 6 in progress; listProjectApply?projectId=156 returned 404 while selectHousePage?complexId=156 returned 200.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -38,6 +38,7 @@ On 2026-12-08, during local verification at http://localhost:8201/#/pages_sinkin
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The fundusage index shows real data. I need real apply/project IDs for the deep-link verification. Let me start a fresh HAR, click "申请查看明细", and capture the apply list XHR.
+
 
 <!-- MEMORY_FIELDS
 {

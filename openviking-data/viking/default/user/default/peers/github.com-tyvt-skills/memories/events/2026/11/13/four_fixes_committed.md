@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-13, four fixes were committed as ce99ed19 (8 files, committed not pushed): agent-guard Fix1 error-text rewrite plus Fix2 foreground-build warn, langgraph-orchestrator Fix3 write self-check, new vite-build-profiler skill Fix4. Fix3 already effective since python runs from source.
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 重建/重装 agent-guard 与 orchestrator
@@ -98,6 +98,7 @@ D:\nvm\nodejs\dsh.cmd web
 - **Fix 4**：新 skill `vite-build-profiler` 已落地；重启后技能目录可被加载命中。
 
 四个 Fix 的代码已提交为 `ce99ed19`（8 文件，仅提交未推送）。方案文档已用文件卡呈现。如果重启后任一项不符预期，把现象发我，我按上面清单逐项对账。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于2026-11-11提出将 ~/.dsh/AGENTS.md 从约59行手册压缩为≤30行边界卡，仅留落地约束、禁止项、验证门槛、skill指向；助手同日执行，迁出Token/编排器细则到 dsh-token-policy，并将禁止递归列worktree、禁全仓grep、DBX长文本读不全换git log 写入常驻层。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 结合上一轮的成本复盘，我的核心判断是：**问题不在“AGENTS.md 还是 skill 还是插件”三选一，而在于三条边界没有划清——什么必须每轮都在、什么按需加载、什么应该固化成代码而不是文字。** 上一轮 200k 量级的浪费，大部分来自把“可确定性执行的事”写成了需要模型反复推理的文字。
@@ -137,6 +137,7 @@ DSH 的设计原则是“一切皆插件”——工具、技能、会话、沙�
 - `dsh-token-policy` 尚未在 `~/.dsh/skills` 建符号链接，当前会话目录里也还没有它；下次开工前需要接上，否则 AGENTS.md 里的“加载它”会落空
 
 构建未执行：这次只改 markdown，没有可构建目标。
+
 
 <!-- MEMORY_FIELDS
 {

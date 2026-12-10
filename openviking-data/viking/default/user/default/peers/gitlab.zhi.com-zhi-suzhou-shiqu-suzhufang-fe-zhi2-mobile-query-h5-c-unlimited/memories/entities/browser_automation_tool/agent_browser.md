@@ -1,20 +1,22 @@
+# agent-browser（实体记录）
+
+
 # agent-browser
-A browser automation CLI used for login, navigation, snapshots, and screenshots during local H5 UI validation.
+在本地 H5 UI 验证期间用于登录、导航、快照和截图的浏览器自动化 CLI。
 
-## Session Behavior
-- When the daemon is not running, each command starts a new instance, so page state, focus, and refs do not persist across calls.
-- Use one persistent daemon instance for multi-step flows to preserve login and navigation state.
+## 会话行为
+- 守护进程未运行时，每条命令都会启动新实例，因此页面状态、焦点和 ref 不会跨调用保留。
+- 多步骤流程应使用同一个常驻守护进程实例，以保留登录和导航状态。
 
-## Diagnostics
-- Run `agent-browser doctor` first when a command fails, such as Unknown command, Failed to connect, a stale daemon, or missing Chrome.
-- `doctor --fix` also performs destructive repairs.
-- Observed sessions include zt-login and zt-nav2.
+## 诊断
+- 命令失败时（如 Unknown command、Failed to connect、守护进程陈旧或缺少 Chrome），先运行 agent-browser doctor。
+- doctor --fix 也会执行破坏性修复。
+- 已观察到的会话包括 zt-login 和 zt-nav2。
 
-## Refs and Tabs
-- Element refs (@eN) belong to the tab active when the snapshot ran, so snapshot again after page changes.
-- Tab labels are never auto-generated and must be unique within a session.
-- The daemon socket dir is C:\Users\Administrator\.agent-browser.
-
+## Ref 与标签页
+- 元素 ref（@eN）属于运行快照时处于活动状态的标签页，因此页面变化后要重新快照。
+- 标签页标签从不自动生成，在会话内必须唯一。
+- 守护进程 socket 目录为 C:\Users\Administrator\.agent-browser。
 
 <!-- MEMORY_FIELDS
 {

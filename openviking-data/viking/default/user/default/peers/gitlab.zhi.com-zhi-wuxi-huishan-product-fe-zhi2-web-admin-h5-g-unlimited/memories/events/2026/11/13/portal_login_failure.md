@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-13, the 惠山 dev portal backend was confirmed to throw {"code":1300,"msg":"服务器异常"} on login even with a correct captcha and the verified-correct password ZS001Aa! for account zsbase. The zsbase account exists (status=0, not deleted, LOGIN_DATE 2023-04-06) and belongs to the 门户 system, not 禅道. 惠山 portal Dameng table ZHISHU_PREFUND.T_JG_ALLOT_NOTICE lacks contract fields present in 苏住房 test table ZHISHU_BENEFIT.PUB_ALLOT_NOTICE, suggesting the 惠山 backend did not implement task 2393 server-side.
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: zsbase

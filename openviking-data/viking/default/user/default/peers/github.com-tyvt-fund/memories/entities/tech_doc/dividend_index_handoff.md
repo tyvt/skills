@@ -1,4 +1,4 @@
-# Dividend Chart Price Index Handoff
+# Dividend Chart Price Index 交接
 This entity records the 2026-12-07 fund repository handoff, scheduling, implementation, and validation for using each dividend index's own price-index points in HTML charts.
 
 ## Chain And Termination
@@ -28,7 +28,6 @@ This entity records the 2026-12-07 fund repository handoff, scheduling, implemen
 - Each hop should run only one lightweight connectivity check (`git ls-remote origin master`) and push if it succeeds; do not retry several times in one session; `git-ab.mjs --fetch` fails when the network is down, so local ahead/behind checks omit `--fetch`.
 - File reading: do not use `viking:// read` for local files (INVALID_URI); use a text line reader for `.md` handoff documents; `read_image` only supports PNG/JPEG/WebP/GIF.
 - `ALL_DATA` was not a `window` global (JS closure), so do not assert with `window.ALL_DATA`; `agent-browser select @e3 "930955"` did not work and the full label was required; verification was complete, so do not redo method argument, unit tests, real validation, or local commit.
-
 
 <!-- MEMORY_FIELDS
 {

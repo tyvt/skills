@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，github.com-tyvt-skills 询问 grok-4.7@256k 是否够用以便重新打开；确认网关已仅剩 cursor/grok-4.7@500k（@256k 已下线），二者为同一模型不同上下文窗口变体、质量基本一致，@256k 对审核/验证任务够用，重新打开需网关侧先上线 @256k。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: grok-4.7@256k够不够用，够用我就再打开
@@ -30,6 +30,7 @@
 2. 还是维持 @500k（当前 config 已配好、待验证提交）？
 
 你定。另外当前 config 4 处改动已验证通过（残留已下线=0、4 池 dump 正确），仅等你这一句后决定 plan_reviewer/verifier 用 @256k 还是 @500k，再跑 pytest + 提交。
+
 
 <!-- MEMORY_FIELDS
 {

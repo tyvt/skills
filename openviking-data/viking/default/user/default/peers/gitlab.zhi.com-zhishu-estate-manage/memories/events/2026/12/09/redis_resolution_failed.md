@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09 at 16:51, a clean-environment startup attempt failed with `Failed to resolve 'redis'` after the Redis resolution workaround was removed.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...34 | - nacos `shared-redis.yml`（wuxi-xishan-benefit）：现 `host: 192.168.1.12` / `port: 6379` / 空密码。
@@ -22,6 +22,7 @@ On 2026-12-09 at 16:51, a clean-environment startup attempt failed with `Failed 
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，助理经独立 worktree（分支 feat/targetyld-dynamic）修改 config.js、final_portfolio_v3.py 生成源、README.md、_selftest.js、holding.sqlite 库内 cfg，修 CRLF 致主脚本正则失配及测试#25 写死 fixed 问题，自测全过，fast-forward 合并回 main（提交 5e721c3c）并删 worktree；面板以库内 cfg 为准，刷新生效。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=github.com-tyvt-financial-data-lake]**: 把 targetYldMode 改回 dynamic：固定 4.8% 作为一个“安全底线”是可以的，但作为唯一标准太粗暴。如果你坚持用 fixed，那就接受“兴蓉、唐山港永远买不了”的现实，直接无视它们。
@@ -37,6 +37,7 @@
 - **`+1.0` 安全垫会把高股息标的的目标线抬得更高**，比 fixed 4.8 更难买。按筛选 CSV 的三年均值近似：唐山港均值 5.06 → 目标 6.06（目标买价 ≈3.30 元 vs 现价 4.82）；格力 7.75 → 8.75（≈34.3 vs 38.96）。fixed 4.8 下格力目标价虚高到 62.5 元的荒谬确实消失了，但代价是「可买」变少。
 
 也就是说，dynamic 解决的是「不再用同一把 4.8 的尺子量所有标的」，而不是「让低股息标的也能买」。真正决定兴蓉、唐山港命运的是 `targetYldFloor` 和 `yldPadPct`，不是 mode。
+
 
 <!-- MEMORY_FIELDS
 {

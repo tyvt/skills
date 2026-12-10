@@ -1,4 +1,4 @@
-# Yuanqu Maintain Sync Chain
+# Yuanqu Maintain Sync Chain（记录）
 The `园区修复同步maintain` chain migrated approved Yuanqu content fixes into the `develop/v2.6.2-suzhufang-maintain` submodule and handed off to hop6.
 
 ## Goal and Scope

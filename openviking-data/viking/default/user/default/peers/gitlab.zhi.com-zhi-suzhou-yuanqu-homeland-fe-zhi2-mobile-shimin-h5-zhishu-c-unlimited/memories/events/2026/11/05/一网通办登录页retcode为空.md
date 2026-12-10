@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，用户在家园区一网通办 H5 中观察到登录页覆盖层提示「一网通办retcode状态码为null」且页面卡在「正在登录...」。经分析仓库代码，本地 H5 无 retcode 逻辑，根因为上游一网通办授权回跳未返回有效 retcode，导致 H5 取不到 token 而空转。
 # 2026-11-05 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 这是什么问题
@@ -50,6 +50,7 @@
 **一句话**：截图问题=“一网通办授权回调没返回有效 retcode→本地拿不到 token→登录页空转”，根在上游授权回跳，本地 H5 只是被动卡住。
 
 顺带，这个 `/version/1/app/ywtb/login` 后端接口也在本仓，如果你需要的话，我可以看看后端对 retcode/token 的判空与返回逻辑，进一步确认是"上游没给"还是"后端没换到票"。你想让我往哪个方向继续查？
+
 
 <!-- MEMORY_FIELDS
 {

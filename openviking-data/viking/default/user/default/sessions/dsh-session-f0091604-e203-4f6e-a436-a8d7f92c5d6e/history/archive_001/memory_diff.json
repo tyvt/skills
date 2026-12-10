@@ -1,0 +1,43 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-f0091604-e203-4f6e-a436-a8d7f92c5d6e/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T08:30:28.557229+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/10/月报提交业务编码缺失根因确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n禅道 7433 报告住房服务物业管理信息月报表提交时提示业务编码不能为空，截图确认 submit 返回 HTTP 400；根因是 src/api/monthlyReport.ts 中改动前 submitMonthlyReport 只发 {id}，后端 SubmitInfoDto 字段名为 busCode 且为空即失败；缺陷 status=active、severity=3、assignedTo=tiany。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...13 |\n14 | ## 3. 已完成\n15 | - 禅道 `zt_bug` 7433：status=active，severity=3，assignedTo=tiany，steps=「住房服务-物业管理信息月报表-去填报，填写后，提交，提示业务编码不能为空」，附件 fileID=26531。截图经 `analyze_image` 确认 submit 返回 HTTP 400「业务编码不能为空」，前端只传 `{id}`。\n16 | - 根因锁定：`src/api/monthlyReport.ts:48-49`（改动前）`submitMonthlyReport` 只发 `{ id: String(id) }`；后端 `SubmitInfoDto.java:26-30` 字段名为 `busCode`（非 `bizCode`），`FlowDefinitionServiceImpl...."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/10/月报业务编码取值确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n从苏住房 dev 的 COMMON_FRAMEWORK.SYS_MENU 查得 MENU_ID=2094951571484495903（物业管理信息月报表详情）对应 BUS_CODE=monthlyReport；苏住房G 的 OperationBtnGroup 中 busCode 取 route.meta.busCode；SYS_FLOW_CONFIG 无 monthlyReport 配置行，补 busCode 后走后端空 procDefId 直接成功分支，与报错消除一致。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...ts:48-49`（改动前）`submitMonthlyReport` 只发 `{ id: String(id) }`；后端 `SubmitInfoDto.java:26-30` 字段名为 `busCode`（非 `bizCode`），`FlowDefinitionServiceImpl.java:228-230` `if (StrUtil.isEmpty(dto.getBusCode())) return JsonResult.fail(\"业务编码不能为空\")`。\n17 | - 业务编码取值实证：苏住房dev `COMMON_FRAMEWORK.SYS_MENU` MENU_ID=2094951571484495903「物业管理信息月报表详情」→ `BUS_CODE='monthlyReport'`；苏住房G `zhi2-web-admin/src/components/OperationBtnGroup/index.vue:186-189` `busCode` 取 `route.meta.busCode`（即菜单 BUS_CODE）。工作流 `SYS_FLOW_CONFIG`（dev/test）无 monthlyReport 配置行，但补 busCode 后走后端「该业务未配置流程/空 procDefId 直接成功」分支，与报错消除一致。..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/10/月报提交补传业务编码方案确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户通过确认实施选项授权修复，该选项说明含构建验证后提交推送并回写禅道 7433；用户同时选择不加单测；约定验证通过后不再弹提交方式二次询问。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...19 | - 用户确认：`ask_user_question` 返回 confirm_impl=「确认实施（推荐）」（选项说明含「构建验证后提交推送并回写禅道7433」）；unit_test=「不加单测」。..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/10/月报提交补传业务编码代码改动.md",
+                "memory_type": "events",
+                "after": "# Summary\n在 src/api/monthlyReport.ts:47-52 新增 export const MONTHLY_REPORT_BUS_CODE = 'monthlyReport'，并在 submit 的 data 增加 busCode 同时保留 id；form.vue 调用签名未改；git diff 仅此一文件。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...20 | - 代码改动落地：`src/api/monthlyReport.ts:47-52`，新增 `export const MONTHLY_REPORT_BUS_CODE = 'monthlyReport'` 并在 submit 的 data 加 `busCode: MONTHLY_REPORT_BUS_CODE`，保留 `id`。`git diff` 仅此一文件。`form.vue` 调用签名未改。\n21 | - 基线构建：`task-watchdog` build-baseline exitCode=0 elapsed=20s（改动前）。..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/10/月报提交修复构建与产物验证通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n基线构建与修复后构建均 exitCode=0、耗时 20s，修复后构建于 2026-12-10 08:38:57 通过 bun run build:h5；dist/assets/monthlyReport.CRItJZI0.js 含 property/monthlyReport/submit 且 data 含 id 与 busCode:monthlyReport，证明修复进入运行时 bundle。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...22 | - 修复后构建：`task-watchdog` build-fix exitCode=0 elapsed=20s（08:38:57）。\n23 | - 产物核验：`dist/assets/monthlyReport.CRItJZI0.js` 含 `url:\"property/monthlyReport/submit\",data:{id:String(r),busCode:\"monthlyReport\"}`，证明修复进入运行时 bundle。..."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 5,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

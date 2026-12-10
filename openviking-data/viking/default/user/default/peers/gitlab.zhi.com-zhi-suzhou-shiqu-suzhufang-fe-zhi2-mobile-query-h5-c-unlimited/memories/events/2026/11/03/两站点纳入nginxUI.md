@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-03 助手排查发现昆山物管（端口 8103）与苏州市房地产监测V3-bug6073（端口 8099）是手工写入 sites-enabled 的实体文件、未走 nginx UI 创建，故未登记在 nginx-ui 数据库。修复：复制为 sites-available 模板、在 database.db 的 sites 表插入记录（id 27、28）、将 enabled 实体文件改为软链接，nginx -t 通过并 reload。UI 站点从 8 个增至 10 个，全部 status=enabled，端口 8103/8099 均在线。
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 很多nginx里面部署的项目没有同步到nginx UI当中
@@ -23,6 +23,7 @@
 以后新增站点建议统一在 nginx UI 里创建，避免再次出现"实际在跑、面板没有"的情况。
 
 要我把这次的同步排查方法记进全局规则（新建站点必须走 nginx UI 创建）吗？
+
 
 <!-- MEMORY_FIELDS
 {

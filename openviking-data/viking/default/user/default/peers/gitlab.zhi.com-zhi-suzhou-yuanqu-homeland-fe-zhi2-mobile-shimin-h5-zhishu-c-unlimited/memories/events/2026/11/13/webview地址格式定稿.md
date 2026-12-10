@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 确认小程序 web-view 加载 H5 的最终 URL 格式：`https://sipps.sipac.gov.cn/wechatapph5/?t={当前毫秒时间戳}#/`（带业务参数时 `#/?token=xxx&isphone=1`）。规则：时间戳拼在 `#` 前、业务参数保留在 `#` 后，每次进入取当前毫秒时间戳不写死。用户将转发给第三方修改小程序端。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 用时间戳方案，给我一个示例，我发给第三方修改
@@ -78,6 +78,7 @@ https://sipps.sipac.gov.cn/wechatapph5/?t=1731470000000#/?token=abc123def456&isp
 1. `#` 之前：`.../wechatapph5/` 后拼 `?t=` + 当前毫秒时间戳，每次进入重新取值。
 2. `#` 之后固定根路径 `#/`，token、isphone 等业务参数直接挂在 `#/` 后面（`#/?token=xxx&isphone=1`），H5 端会自动解析并从地址栏清理 token。
 3. 不带 `/pages/login`，登录跳转由 H5 内部自己处理。
+
 
 <!-- MEMORY_FIELDS
 {

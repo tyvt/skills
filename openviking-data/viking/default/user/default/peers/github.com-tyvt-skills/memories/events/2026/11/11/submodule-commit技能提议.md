@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 提议创建 submodule-commit（原称 suzhufang-submodule-commit）技能：封装分支 worktree 改→eslint→commit→push→主检出对齐SHA→父仓 gitlink 固定序列，Agent 按清单执行，命令收进脚本不靠 lint hook，不写进 AGENTS.md。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...md 的职责。但注意 **AGENTS.md 要控制体量**：Codex 默认 32 KiB 会截断，Claude Code 超过约 200 行后遵从度明显下降。所以这条规则要短，不要展开。
@@ -27,6 +27,7 @@ AGENTS.md                     # <150 行，只放“地图”和硬规则指针.
 PowerShell 语法不靠 lint hook。命令收进这两个脚本，Agent 不自己拼 `@{u}`、`head`、`tail`。
 
 **4. 硬门禁维持现状，插件打包先不做**...
+
 
 <!-- MEMORY_FIELDS
 {

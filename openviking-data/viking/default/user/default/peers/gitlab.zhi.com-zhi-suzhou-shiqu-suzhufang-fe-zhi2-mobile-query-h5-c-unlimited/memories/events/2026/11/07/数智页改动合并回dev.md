@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-07，数智页面改动在 worktree 分支 feat/shuzhi-data-rebuild 开发验证后快进合并回 dev（提交 8a2983c），worktree 已删除，主工作区干净。
 # 2026-11-07 (Saturday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 数智页面参考file:///C:/Users/Administrator/Downloads/%E6%95%B0%E6%99%BA%E5%88%86%E6%9E%90.html
@@ -9,6 +9,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 合并成功（ff 到 `8a2983c`，主工作区干净）。现在安全删除 worktree（先移除 node_modules 联接，避免误删主工作区依赖）。
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Worktree 已干净移除（主工作区 dev = `8a2983c`，无残留后台任务）。最后从合并后的主工作区复跑 E2E 确认交付状态。
+
 
 <!-- MEMORY_FIELDS
 {

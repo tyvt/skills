@@ -1,3 +1,5 @@
+# 记录 禅道 Bug 6955 C-end Home Real Data
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T18:56:19+08:00

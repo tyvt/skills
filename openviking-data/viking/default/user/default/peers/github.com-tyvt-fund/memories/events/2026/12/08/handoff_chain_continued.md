@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the dividend drawdown add-on removal task was handed off to hop=2 because cost-meter reached 156k (>150k) and consecutive multi-step outputs above 3k triggered the watchdog at a step boundary after code changes and tests but before frontend regeneration. The chain metadata was chain_id remove dividend drawdown add-on logic, hop=2, maxHops=10. Although AGENTS.md 2026-11-23 P0 stated that chains have no maxHops, the document instruction prevailed for this chain. The handoff directed continuing because pending items remained and hop<10, without redoing completed work, and preparing another handoff if the cost cap was reached again.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...[Notice: revision=5f0117d71229bd4a0254f63c6fd4af02620c415946e1b39b8a59f45bffe05855; bytes=7068.]
@@ -29,6 +29,7 @@ On 2026-12-08, the dividend drawdown add-on removal task was handed off to hop=2
 64 | 1. 先读第 5 节 chain 元信息：chain_id=移除红利回撤加码逻辑，hop=2，maxHops=10。第 4 节未完成项非空且 hop<10 → 继续。
 65 | 2. 先回报目标（移除红利回撤加码，全链路）与待办（重生成产物→前端验证门→问提交方式），不重跑已完成项（第 3 节）；文档与上下文冲突以文档为准并说明。
 66 | 3. 按第 4 节优先级：重生成 HTML 产物 → agent-browser 验证门（截图+用户确认）→ 收尾问提交方式。若未完成项清空则回报链路终止；若再次触顶则按 session-handoff 交接 hop=3。...
+
 
 <!-- MEMORY_FIELDS
 {

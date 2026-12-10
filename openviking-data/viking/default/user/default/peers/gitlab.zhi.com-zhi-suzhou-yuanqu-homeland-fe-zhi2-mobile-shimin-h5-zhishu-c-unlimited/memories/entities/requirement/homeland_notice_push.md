@@ -1,4 +1,4 @@
-# Homeland Notice Push Requirement
+# Homeland Notice Push 需求
 The homeland notice push requirement defines approval-triggered C-end pushes, notice filtering, and business redirects for 家园区一网通办.
 
 ## Push Requirements
@@ -17,7 +17,6 @@ The homeland notice push requirement defines approval-triggered C-end pushes, no
 - Owner-committee candidate confirmation requires a new C-end page using backend data from Owner Autonomy > Owner Committee Management > Owner Committee Candidate Management > Owner Committee Candidate Collection Confirmation.
 - Owner-committee filing requires a new C-end page using backend data from Owner Autonomy > Owner Committee Management > Owner Committee Filing > Owner Committee Filing.
 - Public-revenue leasing applications require a new C-end page using data from Public Revenue > Leasing Application > Asset Leasing Application, Advertisement Space Leasing Application, and Public Venue Leasing Application; other vote announcements redirect to the vote result statistics page under Owner Vote > Ended Votes > Result Statistics.
-
 
 <!-- MEMORY_FIELDS
 {

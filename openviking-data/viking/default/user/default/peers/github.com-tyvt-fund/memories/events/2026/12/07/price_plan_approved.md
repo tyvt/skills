@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, D:\plan\fund\20261207-1722-price-position-ablation.md was created and passed review with score 82/100, no P0 blockers, plan key fund/20261207-1722-price-position-ablation.md, approved_sha256 7e31421019df800a06beda2589df97ba97f5558a883d4a6baf9f86b2a9db06b6, and approved_version 1; the user's earlier direct-proceed instruction was treated as confirmation and approval status was backfilled.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 写一个精简的第二轮计划并送审。
@@ -29,6 +29,7 @@ Created file
 [Tokens] Prompt: 1258, Completion: 3501
 **assistant [peer=github.com-tyvt-fund]**: 计划通过。用户已明示"直接推进"，视为确认，回填审批状态。先确认审核提的关键点——回测传入的 row 是否带 `pct_below_high`。
 **user [peer=github.com-tyvt-fund]**: The file D:\plan\fund\20261207-1722-price-position-ablation.md has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

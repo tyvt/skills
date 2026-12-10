@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 基于 usage_audit.sqlite3（2026-11-04→11-12，1032 次请求，97.2% 成功）分析，确认检索链路（search/find 延迟 p50 5.2s、max 51.4s；find 平均约 50s）与 VLM token 双高（auto/hy3 累计 38M input + 31.8M output；query_planner 每次 search 约 17 万 token）为最需优化点；报告写入 openviking-analysis-2026-11-12.md。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 排查openviking最近的调用情况，和其本身的错误，警告日志，分析出最需要优化的点
@@ -68,6 +68,7 @@ Let me write the report file.
 ---
 
 本轮为**只读排查，未改任何配置或代码**。若要落地优化（调 `ov.conf` 的 vlm 策略、watchdog 日志轮转、给 server 加日志重定向、WAL checkpoint），属配置/脚本改动，需要我先出实施计划再请你确认——你可以选择：
+
 
 <!-- MEMORY_FIELDS
 {

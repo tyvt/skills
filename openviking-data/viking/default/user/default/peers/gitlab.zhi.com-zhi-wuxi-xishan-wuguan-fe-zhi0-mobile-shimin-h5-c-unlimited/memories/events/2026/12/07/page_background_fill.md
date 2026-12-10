@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, modified form.vue, ResultDetail.vue, and ResultRecord.vue in the Wuxi Xishan owner-decision H5 project to add min-height:100vh to .container and set a grey page background (#f4f5f7 / $uni-bg-color-grey), so election confirmation, signature, and record-detail pages fill the viewport without white gaps.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]
@@ -39,6 +39,7 @@ main-feature-v2
 ![登录页新头像](<C:/Users/Administrator/AppData/Local/Temp/zentao-7323/shots/login-after-click-20261207-175140.png>)
 
 说明：业务页需真实账号登录，headless 环境 `justLogin` 返回「用户名或密码错误」，无法进入选举业务页截真图（与 hop1 记录的失败出口一致），故四页用真实 CSS 对照渲染；如需真机真图请提供可用测试账号。
+
 
 <!-- MEMORY_FIELDS
 {

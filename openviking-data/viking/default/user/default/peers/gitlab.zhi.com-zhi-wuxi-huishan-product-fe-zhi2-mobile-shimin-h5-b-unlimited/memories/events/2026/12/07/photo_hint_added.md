@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the 现场拍照 scene-photo-tip hint plus pink small-text style was added beside image-upload titles in 5 files of the 物业手持B端 project: src/pages_facility/repair/submit.vue, src/pages_facility/issue/components/RejectDialog.vue, ReplyDialog.vue, CompleteDialog.vue, and src/pages_facility/record/add.vue. Git diff showed 5 files changed, 40 insertions(+), 5 deletions(-).
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\repository\物业手持B端\src\pages_facility\repair\submit.vue has been updated successfully.
@@ -51,6 +51,7 @@ src/pages_facility/record/add.vue:144:            <div class="step-form-label"><
 src/pages_facility/record/add.vue:989:.scene-photo-tip{
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

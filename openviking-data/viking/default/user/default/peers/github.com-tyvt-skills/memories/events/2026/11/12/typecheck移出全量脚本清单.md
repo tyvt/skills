@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户审计指出助手将 typecheck/tsc/vue-tsc 纳入 FULL_SCRIPTS 后，bun run typecheck 走全量构建拦截路径，而 orchestrate 的 pwsh 无本地 FS 跑不了全量 typecheck，导致便宜模型唯一静态自检安全网被禁。助手于 2026-11-12 接受并回退：将 typecheck/type-check/tsc/vue-tsc 从 FULL_SCRIPTS 移出，build/lint 仍拦；仅 npm/pnpm/yarn/bun run typecheck 等脚本名不再被全量拦截，bare tsc/vue-tsc 仍按原有 tsc 子规则拦。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...省一轮，且这个任务本身就不值得让旗舰出骨架。
@@ -48,6 +48,7 @@
 `typecheck`/`type-check`/`tsc`/`vue-tsc` 已从 `FULL_SCRIPTS` 移出，`build`/`lint` 仍拦。理由写进了代码注释和 DESIGN §10.4：项目无 eslint 时 typecheck 是唯一静态自检网，而 orchestrate 的 pwsh 无本地 FS 跑不了全量 typecheck——拦它 = 宿主被拦 + orchestrate 跑不了 = 死路。typecheck 改交宿主窄跑（单文件/单模块，必要时后台+超时）。
 
 > 边界澄清：**直接二进制** `bare tsc`/`bare vue-tsc` 仍按原有 tsc 子规则拦（那是另一套规则，非 `FULL_SCRIPTS`），我没动它；只有 `npm/pnpm/yarn/bun run typecheck` 这类**脚本名**不再被全量拦截。selftest 里 `bun run typecheck`/`npm run typecheck`/`pnpm typecheck`/`bun tsc` 已从"拦"移到"放行"，`vue-tsc --noEmit`(bare) 仍在拦——符合两套规则的区隔。...
+
 
 <!-- MEMORY_FIELDS
 {

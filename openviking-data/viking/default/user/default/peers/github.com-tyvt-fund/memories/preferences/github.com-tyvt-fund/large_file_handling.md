@@ -1,5 +1,6 @@
-- Do not run repository-wide grep or read whole large files.
-- For `output/backtest/trade_inception_present.html` (10.8 MB), use narrow grep patterns only.
+
+- 不要对整个仓库做 grep，也不要整文件读取大型文件。
+- 对 `output/backtest/trade_inception_present.html`（10.8 MB），仅使用窄模式的 grep 模式。
 
 
 <!-- MEMORY_FIELDS

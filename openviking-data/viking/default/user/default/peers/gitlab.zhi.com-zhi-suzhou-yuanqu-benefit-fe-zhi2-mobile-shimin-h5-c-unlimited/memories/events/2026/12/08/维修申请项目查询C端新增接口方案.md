@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 2026-12-08，用户确认：根据维修项目查询维修申请目前只有 G 端接口，本次 C 端将仿照 G 端新写一个接口。
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: http://zentao-biz.zhi.com/index.php?m=story&f=view&id=1497
 和后端沟通过了，公告没有已读未读功能，这个需要加表和接口。根据维修项目查维修申请只有G端接口，本次C端可以仿照写一个新的接口。...
+
 
 <!-- MEMORY_FIELDS
 {

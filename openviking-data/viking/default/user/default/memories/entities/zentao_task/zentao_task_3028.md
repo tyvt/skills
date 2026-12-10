@@ -1,4 +1,4 @@
-# ZenTao Task 3028
+# 禅道 任务 3028
 ZenTao task 3028 covered presale-license entrusted-agency-sale page copy and label changes; on 2026-12-01 code changes, build, 8103 UAT screenshot verification, user confirmation, commit push, and ZenTao writeback completed, with chain zentao3028 hop2 closed and no hop3.
 
 ## Basis and plan

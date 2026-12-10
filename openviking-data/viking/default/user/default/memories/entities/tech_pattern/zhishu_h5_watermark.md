@@ -1,4 +1,4 @@
-# Zhi2 Mobile Shimin H5 Zhishu Watermark Technical Pattern
+# Zhi2 Mobile Shimin H5 Zhishu Watermark Technical Pattern（记录）
 This pattern covers root causes, fixes, and verification for the zhi2-mobile-shimin-h5-zhishu-c-unlimited watermark work in Zentao 2920 on 2026-11-26.
 
 ## Audit And Scope

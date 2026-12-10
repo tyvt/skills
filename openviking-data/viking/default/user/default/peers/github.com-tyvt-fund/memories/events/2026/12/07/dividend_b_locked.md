@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-06, the dividend B rule was locked: a short percentile gate with spread floor 20 and PE ceiling 90 for H30269, 000922, and 930955, plus strict-threshold drawdown add-on ladders of >0.20→3.0 and >0.10→2.0 for H30269/000922 and >0.08→2.0 for 930955.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...178 | SPREAD_PERCENTILE_MIN_DAYS = DIVIDEND_SPREAD_PERCENTILE_MIN_DAYS
@@ -22,6 +22,7 @@ On 2026-12-06, the dividend B rule was locked: a short percentile gate with spre
 196 | }
 197 |
 198 | # 双创（创业板 399006 / 科创50 000688）回撤加码阶梯（2026-12-07 用户确认）。...
+
 
 <!-- MEMORY_FIELDS
 {

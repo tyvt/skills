@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-16 cost-meter was fixed by declaring `inject = ['tools']` at lib/index.js:20 and adding a selftest.mjs assertion that inject contains 'tools'; the plan review passed (82/100), node --check returned CHECK_OK and node selftest.mjs reported ALL PASS with exit 0, and commit 99a0e514 (only those two files) was pushed to origin/main with the SHA verified via ls-remote. The unrelated pre-existing A2 edits in cost-meter/cordis.patch.yml were left uncommitted, and final confirmation still depends on a DSH Web restart showing no `1 entry did not activate: cost-meter`.
 # 2026-11-16 (Monday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: dsh: warning: 1 entry did not activate
@@ -66,6 +66,7 @@ My work is isolated in the dsh repo and pushed. Verification complete. Let me fi
 - `node selftest.mjs` → ALL PASS（含新增断言），exit 0
 - 真 cordis `Context.plugin({inject:['tools'], apply})` 加载 → 无报错（ACTIVATION_OK）
 - eslint 未执行：dsh 目录无 package.json、无 eslint 安装，该类零依赖插件以 node --check + selftest 为验证手段...
+
 
 <!-- MEMORY_FIELDS
 {

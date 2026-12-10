@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 By 2026-12-08, hop2 had already written src/api/property.js with announcementRead and src/pages_common/announcement/index.vue with local red-dot rendering, filtering, and batch mark-as-read, without changing the shared NoticeList component.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...vue`（projectId/stage 入参、单条直跳/多条 showActionSheet、@tap onCardTap）、`src/api/property.js`（announcementRead）、`src/pages_common/announcement/index.vue`（局部渲染红点/筛选/批量标读，未改公共 NoticeList）。
@@ -7,6 +7,7 @@ By 2026-12-08, hop2 had already written src/api/property.js with announcementRea
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...java:72-112`。
 51 | - 已改前端(hop2)：`园区V2H5/src/pages_sinking_fund/{api.js,apply-list.vue}`、`src/api/property.js`、`src/pages_common/announcement/index.vue`。
 52 | - 待改后端：`D:\\repository\\estate-manage\\zhi2-autonomy\\zhi2-autonomy-server\\....
+
 
 <!-- MEMORY_FIELDS
 {

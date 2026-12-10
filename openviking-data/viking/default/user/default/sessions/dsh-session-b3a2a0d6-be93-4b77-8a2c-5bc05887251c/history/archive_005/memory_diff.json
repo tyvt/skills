@@ -1,0 +1,201 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b3a2a0d6-be93-4b77-8a2c-5bc05887251c/history/archive_005",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T08:38:02.692696+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/extraction_scope_selected.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the user selected three commit-message extraction categories for the memory pipeline: bug fixes/root cause, ZenTao ticket associations, and config/deployment changes, after the assistant proposed them ordered by implementation cost.\n# 2026-12-10 (Thursday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 可以。当前管道只吃了一种数据源——**git commit message 里的\"决策\"**（被 `config.yaml: keywords.decision_signals` 召回，`skip_patterns` 还主动排除了版本号/文档/格式化）。同一批仓库里还有多类信息没提取，而且多数在记忆库里**已有成熟分类**（证据：OpenViking `entities/` 下已有 `bug_fix`、`bug_root_cause`、`api`、`database_table`、`config`、`deploy_env`、`build_process`、`component` 等目录），不是凭空造类别。\n\n按改动成本从低到高：\n\n| 类别 | 数据源 | 成本 |\n|---|---|---|\n| bug 修复 / root cause | commit message 里的 `fix:`、回滚、热修补 | 最低：改 `is_decision()` 召回+分类标签，整条 `process_repo` 链可复用 |\n| 禅道工单关联 | commit message 里的 bug id（如 `bug7192`） | 低：同上，额外写 `source_issue` 字段 |\n| 配置/部署变更 | `chore(config)`、端口、nginx、网关类 commit | 低：单独召回，写 `deploy_env`/`config` |\n| 已知坑/项目约束 | README、CHANGELOG、迁移说明 | 中：`discovery` 已能导入资源，再走语义提取 |\n| 技术债 TODO/FIXME | 源码注释 | 高：需 AST/正则扫描全仓 |\n\n前三类中任一类都只需改召回逻辑、复用现有去重/写入/幂等链，不动 `dedup_key`/state 结构。\n\n要我扩展吗？\n**user [peer=github.com-tyvt-skills]**: {\"answers\":[{\"id\":\"extract_scope\",\"selected\":[\"bug修复/root cause（推荐）\",\"禅道工单关联\",\"配置/部署变更\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/extraction_plan_passed.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the plan review for skills/session-b3a2a0d6-be93-4b77-8a2c-5bc05887251c.md returned verdict=pass, score 82, P0=0, with three non-blocking P1 issues about multi-label writes and done_sha idempotency, ZenTao id regex sampling, and dedup_key backward compatibility; approved SHA-256 was ca1d4489abca7dbd7ac3acaedf6e0f8c493d90e1646219535052fdd10f0b4c19.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: {\"mode\": \"plan_review\", \"plan_sha256\": \"ca1d4489abca7dbd7ac3acaedf6e0f8c493d90e1646219535052fdd10f0b4c19\", \"version\": 1, \"plan_key\": \"skills/session-b3a2a0d6-be93-4b77-8a2c-5bc05887251c.md\", \"ok\": true, \"verdict\": \"pass\", \"score\": 82, \"issues\": [{\"level\": \"P1\", \"text\": \"���ǩд�����岻�壺��decision ���ȡ��롰������ѡ��Ŀ�� URI_PREFIX��δ˵��ͬһ commit �Ƿ�д�������䣻done_sha ����ʱ������ done_sha �� commit ������Ϻ������д��������������ȷ�ϣ�\"}, {\"level\": \"P1\", \"text\": \"���� id �����ʽ�Դ�������������1��Ҫ����������˳��һ�£����ȸ�����������������оݣ�������������ͨ #issue �����ӡ�������������ȷ�ϣ�\"}, {\"level\": \"P1\", \"text\": \"dedup_key�������ǰ׺��δ���� decision ��������𣬿��ܸı���ʷ decision key������ȫ�������ظ�д�룻��֤Ҳδ�����ݵȸ��ܡ�\"}], \"p0_count\": 0, \"reused\": false, \"suggestions\": [\"�ȳ��� commit ȷ������ id ������д config�����븺������ƥ�䡣\", \"��ȷ���ǩ���̹��� done_sha ����ʱ����ȷ��ͬһ sha �ɸ��������������\", \"���� decision ԭ dedup_key����������ǰ׺������ʽ��ע verify: unit+integration��\"], \"model_used\": \"auto/hy4flash-free\", \"usage\": {\"prompt_tokens\": 1432, \"completion_tokens\": 3951, \"total_tokens\": 5383}, \"clipped\": false, \"session_id\": \"session-b3a2a0d6-be93-4b77-8a2c-5bc05887251c\"}\n**assistant [peer=github.com-tyvt-skills]**: 审核通过（verdict=pass, score 82, P0=0），有 3 条 P1 改进意见：① 同一 commit 的多标签写入与 done_sha 幂等需明确；② 禅道 id 正则须先抽样确认；③ `dedup_key` 加类别前缀不能改变历史 decision key，否则全量重复写入。这些我会在实施时作为硬约束遵守（decision 的 key 与写入路径完全不变、单标签 decision 优先、正则先抽样）。\n\n计划已通过审核，现在请你确认实施与提交方式："
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/extraction_impl_confirmed.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the user confirmed implementation and push for the approved extraction-scope extension after the plan review passed.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: {\"answers\":[{\"id\":\"plan_confirm\",\"selected\":[\"确认实施并提交推送（推荐）\"]}]}\n**assistant [peer=github.com-tyvt-skills]**: User confirmed implementation + push. I need to write back the approved frontmatter with the exact `approved_sha256` from the review result, then implement."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/禅道任务确认免重复询问.md",
+                "memory_type": "events",
+                "after": "# Summary\nskills 仓库的禅道相关文档变更规定，任务确认后不再重复询问。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === D:\\repository\\skills ===\ndocs(zentao): 禅道任务确认后免二次询问并硬禁未提交先回写\nfeat(zentao): bug 类型工单写计划前先用 agent-browser 实机复现取证..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/未提交先回写禁令.md",
+                "memory_type": "events",
+                "after": "# Summary\nskills 仓库的同一禅道文档变更还硬性规定，未提交前禁止先回写。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === D:\\repository\\skills ===\ndocs(zentao): 禅道任务确认后免二次询问并硬禁未提交先回写\nfeat(zentao): bug 类型工单写计划前先用 agent-browser 实机复现取证..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/缺陷工单计划前复现取证.md",
+                "memory_type": "events",
+                "after": "# Summary\nskills 仓库的禅道功能变更规定，缺陷类型工单写计划前先用 agent-browser 实机复现取证。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === D:\\repository\\skills ===\ndocs(zentao): 禅道任务确认后免二次询问并硬禁未提交先回写\nfeat(zentao): bug 类型工单写计划前先用 agent-browser 实机复现取证..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/回写附件与合成功能.md",
+                "memory_type": "events",
+                "after": "# Summary\nzentao-analyzer 的回写功能新增支持评论内嵌附件（图片/GIF），并支持截图合成 GIF。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...feat(zentao-analyzer): 回写支持评论内嵌附件(图片/GIF)与截图合成GIF\nfeat(zentao-analyzer): 附件统一落 D 盘按类型/ID 分目录 + 本地 sha1/size 缓存复用..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/附件落盘与缓存复用.md",
+                "memory_type": "events",
+                "after": "# Summary\nzentao-analyzer 的附件统一落到 D 盘按类型/ID 分目录，并通过本地 sha1/size 缓存复用。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...feat(zentao-analyzer): 回写支持评论内嵌附件(图片/GIF)与截图合成GIF\nfeat(zentao-analyzer): 附件统一落 D 盘按类型/ID 分目录 + 本地 sha1/size 缓存复用..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/缺陷改进验证补记.md",
+                "memory_type": "events",
+                "after": "# Summary\n计划文档补记了 bug6563 的改进验证结果。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...docs(plan): 补记 bug6563 改进验证结果\nfix(skills): bug6563复盘改进——取图最短路径/菜单定位/ESLint过滤/workdir/plan_review瘦身\ndocs(rules): bug6520 复盘落地 O1-O6 定位三步曲/冲突熔断/长文本一次取/commit-build-核对/触发词表/计划前置事实..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/取图与复盘改进修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nskills 修复了 bug6563 复盘改进项，包括取图最短路径、菜单定位、ESLint 过滤、workdir 和 plan_review 瘦身。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...docs(plan): 补记 bug6563 改进验证结果\nfix(skills): bug6563复盘改进——取图最短路径/菜单定位/ESLint过滤/workdir/plan_review瘦身\ndocs(rules): bug6520 复盘落地 O1-O6 定位三步曲/冲突熔断/长文本一次取/commit-build-核对/触发词表/计划前置事实..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/规则文档复盘补充.md",
+                "memory_type": "events",
+                "after": "# Summary\n规则文档补记了 bug6520 复盘成果：O1-O6 定位三步曲、冲突熔断、长文本一次取、commit-build 核对、触发词表和计划前置事实。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...docs(plan): 补记 bug6563 改进验证结果\nfix(skills): bug6563复盘改进——取图最短路径/菜单定位/ESLint过滤/workdir/plan_review瘦身\ndocs(rules): bug6520 复盘落地 O1-O6 定位三步曲/冲突熔断/长文本一次取/commit-build-核对/触发词表/计划前置事实..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/会话耗时硬约束上线.md",
+                "memory_type": "events",
+                "after": "# Summary\nagent-guard 增加了 P0 会话耗时硬约束，包括 askGuard 重复 ask 拦截（warn 灰度）、AGENTS.md 索引、zentao-analyzer 定位顺序与 lint 模板、切换脚本。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...feat(agent-guard): P0 会话耗时硬约束——askGuard 二次ask拦截(warn灰度) + AGENTS.md 索引 + zentao-analyzer 定位顺序/lint模板 + 切换脚本..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/成本审计补全.md",
+                "memory_type": "events",
+                "after": "# Summary\ncost 补全审计剩余可行项，增加 pwsh 缓冲管道告警，并让 zentao-resolve 长文本走文件或 base64。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...feat(cost): 补全审计剩余可行项——pwsh 缓冲管道告警 + zentao-resolve 长文本走文件/base64\nchore: 禅道回写只走脚本，纯推理与收尾提醒进 cost-meter..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/禅道回写脚本化.md",
+                "memory_type": "events",
+                "after": "# Summary\n禅道回写被规定只走脚本，纯推理与收尾提醒归入 cost-meter。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...feat(cost): 补全审计剩余可行项——pwsh 缓冲管道告警 + zentao-resolve 长文本走文件/base64\nchore: 禅道回写只走脚本，纯推理与收尾提醒进 cost-meter..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/增量补丁落地.md",
+                "memory_type": "events",
+                "after": "# Summary\nzentao-analyzer 落地 bug6401 增量补丁，包括列宽三步不读图、analyze_image 替代、gitlink 先判后动、DBX 两届踩坑高亮、PS 陷阱卡和案例入库。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...zentao-analyzer: 落地 bug6401 增量补丁（列宽3步不读图/analyze_image替代/gitlink先判后动/DBX两届踩坑高亮/PS陷阱卡/案例入库）\nagent-guard: grep/glob 范围拦截+openviking 别名修复；..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/范围拦截与别名修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nagent-guard 增加了 grep/glob 范围拦截，并修复 openviking 别名。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...zentao-analyzer: 落地 bug6401 增量补丁（列宽3步不读图/analyze_image替代/gitlink先判后动/DBX两届踩坑高亮/PS陷阱卡/案例入库）\nagent-guard: grep/glob 范围拦截+openviking 别名修复；..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/推理熔断提醒改法.md",
+                "memory_type": "events",
+                "after": "# Summary\ncost-meter 修改了 reasoning 熔断和提醒绑定方式。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...cost-meter: reasoning 熔断+提醒绑定改法；开工前置补子模块 worktree、DBX 找表脚本化（bug6369 复盘）\nzentao-analyzer: 回写封为 zentao-resolve...."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/开工前置脚本补充.md",
+                "memory_type": "events",
+                "after": "# Summary\n开工前置补充了子模块 worktree 处理和 DBX 找表脚本化，来源于 bug6369 复盘。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...cost-meter: reasoning 熔断+提醒绑定改法；开工前置补子模块 worktree、DBX 找表脚本化（bug6369 复盘）\nzentao-analyzer: 回写封为 zentao-resolve...."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/回写封装更名.md",
+                "memory_type": "events",
+                "after": "# Summary\nzentao-analyzer 的回写能力被封装为 zentao-resolve。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...cost-meter: reasoning 熔断+提醒绑定改法；开工前置补子模块 worktree、DBX 找表脚本化（bug6369 复盘）\nzentao-analyzer: 回写封为 zentao-resolve...."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/脚本入口固定.md",
+                "memory_type": "events",
+                "after": "# Summary\nmjs 被固定为脚本，DBX.md 指向脚本入口。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...mjs 固定脚本，DBX.md 指向脚本入口\nzentao-analyzer: 环境章节后新增 DBX 使用手册\nzentao-analyzer: 任务信息不足时查父任务与需求\n=== D:\\repository\\estate-manage-v3 ===..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/使用手册补充.md",
+                "memory_type": "events",
+                "after": "# Summary\nzentao-analyzer 在环境章节后新增 DBX 使用手册。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...mjs 固定脚本，DBX.md 指向脚本入口\nzentao-analyzer: 环境章节后新增 DBX 使用手册\nzentao-analyzer: 任务信息不足时查父任务与需求\n=== D:\\repository\\estate-manage-v3 ===..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/信息不足查证规则.md",
+                "memory_type": "events",
+                "after": "# Summary\nzentao-analyzer 规定任务信息不足时查询父任务与需求。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...mjs 固定脚本，DBX.md 指向脚本入口\nzentao-analyzer: 环境章节后新增 DBX 使用手册\nzentao-analyzer: 任务信息不足时查父任务与需求\n=== D:\\repository\\estate-manage-v3 ===..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/银行调整合并.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 记录中的禅道任务 35410（http://zentao.zhi.com/task-view-35410.html）记录将【物管v3.0】v2.5.4-bank 中 benefit、property 银行相关调整合并至 v3.0.0。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...http://zentao.zhi.com/task-view-35410.html 【物管v3.0】v2.5.4-bank 中 benefit、property银行相关调整合并至 v3.0.0\nhttp://zentao...."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/多开户行支持联调.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 记录中的禅道任务 34232（http://zentao.zhi.com/task-view-34232.html）记录【后端】【物管-V2.5.X纯净版】【从业主体】企业中支持添加多个开户行进入联调，并关联需求 http://zentao.zhi.com/story-view-5199.html。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...zhi.com/task-view-34232.html 34232【后端】【物管-V2.5.X纯净版】【从业主体】企业中支持添加多个开户行 联调\nhttp://zentao.zhi.com/story-view-5199.html..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/中标方显示错误修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复禅道缺陷 #40438：【物管-V2.5.X纯净版】中标结果备案详情页维护中标方后，中标方显示成招标方而不是中标方。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...fix bug #40438 【物管-V2.5.X纯净版】中标结果备案-详情页维护中标方后，中标方显示的是招标方而不是中标方\nbug 40812 【物管-V2.5.X纯净版】资金缴款：如果选择的是不固定合同金额，则不需要校验缴款金额≤合同金额的校验..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/缴款金额校验调整.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示处理禅道缺陷 40812：【物管-V2.5.X纯净版】资金缴款中选择不固定合同金额时，不再校验缴款金额≤合同金额。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...fix bug #40438 【物管-V2.5.X纯净版】中标结果备案-详情页维护中标方后，中标方显示的是招标方而不是中标方\nbug 40812 【物管-V2.5.X纯净版】资金缴款：如果选择的是不固定合同金额，则不需要校验缴款金额≤合同金额的校验..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/子账户入账金额修正.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复禅道缺陷 40813：【物管-V2.5.X纯净版】人工记账审核通过后，应给各子账户增加入账金额，而此前只增加了总账户金额。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...bug 40813 【物管-V2.5.X纯净版】人工记账：人工记账审核通过后，需要给各个子账户增加入账金额(目前是总账户的金额增加了，但是子账户的金额没有增加)\nbug fix #40866 40864 40862 40806 40852 40856 【阳光物业】相关bug修复..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/阳光物业缺陷修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复阳光物业相关缺陷 #40866、40864、40862、40806、40852、40856。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...bug 40813 【物管-V2.5.X纯净版】人工记账：人工记账审核通过后，需要给各个子账户增加入账金额(目前是总账户的金额增加了，但是子账户的金额没有增加)\nbug fix #40866 40864 40862 40806 40852 40856 【阳光物业】相关bug修复..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/宗地信息编辑异常修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复禅道缺陷 40791：【物管-V2.5.X纯净版】项目楼盘宗地信息编辑时报“服务器异常”。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...禅道任务 34370\nbug 40791 【物管-V2.5.X纯净版】项目楼盘-宗地信息，编辑报错‘服务器异常’\nfix bug #40787 淮安开发环境-物业管理-多个子模块的功能点击都报错‘服务器异常'..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/淮安环境异常修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复禅道缺陷 #40787：淮安开发环境中物业管理多个子模块功能点击均报“服务器异常”。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...禅道任务 34370\nbug 40791 【物管-V2.5.X纯净版】项目楼盘-宗地信息，编辑报错‘服务器异常’\nfix bug #40787 淮安开发环境-物业管理-多个子模块的功能点击都报错‘服务器异常'..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/项目信息必填规则修正.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复禅道缺陷 40300：【物管-V2.5.X纯净版】项目楼盘项目信息新增时字段非必填，变更后字段变成必填。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...bug 40300 【物管-V2.5.X纯净版】项目楼盘-项目信息，新增时字段非必填，变更后字段变成必填了\nbug 40300 【物管-V2.5.X纯净版】项目楼盘-项目信息，新增时字段非必填，变更后字段变成必填了..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/阳光物业任务缺陷修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的禅道任务 33291（http://zentao.zhi.com/task-view-33291.html）记录修复阳光物业相关缺陷 #40676、40675、40674、40677。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...http://zentao.zhi.com/task-view-33291.html bug fix #40676 40675 40674 40677 【阳光物业】相关bug修复\nbug 40770 【物管-V2.5.X纯净版】停车位详情，车位清册导出，字段“是否个人产权”显示的不一致\nbug 40741 【物管-V2.5.X纯净版】项目楼盘-宗地信息，新增保存报错‘服务器异常’"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/车位产权字段修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复禅道缺陷 40770：【物管-V2.5.X纯净版】停车位详情中车位清册导出字段“是否个人产权”显示不一致。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...http://zentao.zhi.com/task-view-33291.html bug fix #40676 40675 40674 40677 【阳光物业】相关bug修复\nbug 40770 【物管-V2.5.X纯净版】停车位详情，车位清册导出，字段“是否个人产权”显示的不一致\nbug 40741 【物管-V2.5.X纯净版】项目楼盘-宗地信息，新增保存报错‘服务器异常’"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/宗地信息保存异常修复.md",
+                "memory_type": "events",
+                "after": "# Summary\nestate-manage-v3 的提交记录显示修复禅道缺陷 40741：【物管-V2.5.X纯净版】项目楼盘宗地信息新增保存时报“服务器异常”。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...http://zentao.zhi.com/task-view-33291.html bug fix #40676 40675 40674 40677 【阳光物业】相关bug修复\nbug 40770 【物管-V2.5.X纯净版】停车位详情，车位清册导出，字段“是否个人产权”显示的不一致\nbug 40741 【物管-V2.5.X纯净版】项目楼盘-宗地信息，新增保存报错‘服务器异常’"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# Default user\n- The current user uses the default DSH Web identity `deepseek-harness-default-workspace` (as of 2026-11-11)\n- The current user is a programmer (as of 2026-11-25)\n- The current user's birthday is March 15 (as of 2026-11-02)",
+                "after": "# 默认用户\n- 当前用户使用默认 DSH Web 身份 `deepseek-harness-default-workspace` (as of 2026-11-11)\n- 当前用户是程序员 (as of 2026-11-25)\n- 当前用户的生日是 3月15日 (as of 2026-11-02)"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# github.com-tyvt-skills\n- The peer's identifier is github.com-tyvt-skills (as of 2026-11-25)",
+                "after": "# github.com-tyvt-skills\n- 该对等实体的标识符为 github.com-tyvt-skills (as of 2026-11-25)"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 34,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

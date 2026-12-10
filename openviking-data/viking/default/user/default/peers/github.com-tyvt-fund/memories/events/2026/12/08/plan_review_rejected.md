@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, plan_review rejected the plan fund/20261208-1455-chart-tooltip-historical-daily-metrics.md (version 1) with score 68/100 by auto/hy4flash-free. The P0 blocker was that the plan did not list render_backtest_html caller changes and the parameter-passing chain, so advice_by_date cannot enter render and ADVICE_BY_DATE will not be generated, causing feature failure. P1 issues: first trading day has no D-1, insufficient lookback, and unclear historical input/default rules for PEG and percentile details; and recompute logic planned to be reimplemented in backtest_html.py instead of reusing or extracting _recompute_meta and changeMultiplierFromPct public logic, risking historical drift. Suggestions: add callers such as backtest.py to construct advice_by_date and pass it to render_backtest_html; extract shared Python recompute functions and constants; add boundary tests for first day, insufficient lookback, no data, dual-creation/non-dual-creation, and date format consistency. Only the P0 item must be fixed to pass; P1/P2 may be handled during implementation.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/20261208-1455-chart-tooltip-historical-daily-metrics.md","approved_sha256":"2f93cc457ba04370edb1096852a0ebb86bd81fbdbfa564801188d0f580d54802","approved_version":1,"verdict":"reject"}
@@ -21,6 +21,7 @@ On 2026-12-08, plan_review rejected the plan fund/20261208-1455-chart-tooltip-hi
 > 审核未通过：仅需修 P0 项即可通过，P1/P2 可在实施中处理。修完重新送审。
 
 [Tokens] Prompt: 1760, Completion: 3424
+
 
 <!-- MEMORY_FIELDS
 {

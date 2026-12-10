@@ -1,4 +1,4 @@
-# Fund Index Configuration
+# Fund Index 配置
 The fund index configuration defines tracked indices and selection behavior in `config/indices.py`.
 
 ## Indices
@@ -9,7 +9,6 @@ The fund index configuration defines tracked indices and selection behavior in `
 
 ## Selection
 - `select_indices(codes=None)` returns all `INDICES` when no codes are given, otherwise returns known entries in the requested order and raises `ValueError` for unknown codes.
-
 
 <!-- MEMORY_FIELDS
 {

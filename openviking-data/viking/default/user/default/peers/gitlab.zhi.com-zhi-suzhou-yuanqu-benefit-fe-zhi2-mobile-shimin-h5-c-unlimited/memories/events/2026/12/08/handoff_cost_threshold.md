@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the zt1497 deep-link chain reached hop20 because cumulative equivalent cost was 1.01M, above the mid 1.00M handoff threshold, and section 4 remained non-empty; maxHops stayed unset instead of using a last-hop label.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...2 |
@@ -8,6 +8,7 @@ On 2026-12-08, the zt1497 deep-link chain reached hop20 because cumulative equiv
 6 | - maxHops 说明：依 AGENTS.md P0，本链 **maxHops=不设**（禁标最后一跳、schedule prompt 禁带 maxHops），优先于 skill 默认 10 与注入的 10。
 7 |
 8 | ## 原始目标...
+
 
 <!-- MEMORY_FIELDS
 {

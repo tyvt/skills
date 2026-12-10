@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the plan file `self-decision-range-compat-20261209.md` was approved and human_confirmed with approved_version 1. It required changing only `APPDecisionServiceImpl.selfDecisionRangeIds` to query candidates [plaintext idNumber, SM4 uppercase ciphertext], merge non-null decisionRangeIds from `listByIdNumberAndDecisionId`, change the fallback to `.in(getDecisionPlayerIdNumber, candidates)`, keep fail-closed behavior, and verify direct 9606 `getMaintainResult` returns decisionRangeId 2130548907108220989.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...[Notice: revision=883aba6b32c5d5602bbe760a176ced942352185bd7037942e7a9a62cdd62ee19; bytes=3271.]
@@ -24,6 +24,7 @@ On 2026-12-09, the plan file `self-decision-range-compat-20261209.md` was approv
 32 | - 直连 `http://127.0.0.1:9606/v2.0/autonomy/AppDecision/getMaintainResult` 用同 token 与参数，断言 `decisionRangeIds` 含 `2130548907108220989`。
 33 | - 回归明文存储场景：候选含明文，确保原明文数据仍命中（若库内无明文样本则以逻辑审阅说明）。
 [Notice: 33 items displayed; complete=true; TruncatedBy: none; nextOffset=34; omitted=0; matched=33; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 the assistant ruled out duplicate-multiply risk after confirming that front-end data.amount in backtest_html.py is computed by changeMultiplierFromPct from BUY_AMOUNT_BASE but is not rendered by renderAdviceCard (which uses only conditions), so step 5 was narrowed to config-only delivery with no change to JS amount logic.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...962 |         sellPoints: chartData.sellPoints,
@@ -33,6 +33,7 @@ On 2026-12-07 the assistant ruled out duplicate-multiply risk after confirming t
 1109 |
 [Notice: 60 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=1110; omitted=89; matched=1198; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: 前端 JS 的 `data.amount` 未被卡片渲染（renderAdviceCard 只用 conditions），不涉及重复乘风险——步骤5 收敛为仅下发配置、JS 金额逻辑不动。先起基线测试，同时读取待改文件的 import 段。
+
 
 <!-- MEMORY_FIELDS
 {

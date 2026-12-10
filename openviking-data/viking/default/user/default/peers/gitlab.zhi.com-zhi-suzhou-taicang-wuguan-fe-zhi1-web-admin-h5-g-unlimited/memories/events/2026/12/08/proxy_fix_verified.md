@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the 8900 local build proxy was restarted to apply a prod-api prefix forwarding fix; GET /prod-api/code then returned a JSON captcha response from the remote backend, confirming the fix worked.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-taicang-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\太仓G"; cwdSource="workingDirectory"]
@@ -29,6 +29,7 @@ Connection: close
 [exit code: 0]
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-taicang-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 8900 代理已生效（`/prod-api/code` 返回 JSON 验证码）。开始浏览器验证。
+
 
 <!-- MEMORY_FIELDS
 {

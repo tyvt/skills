@@ -1,8 +1,9 @@
-- Do not start local frontend development servers, including `npm run dev`, Vite, webpack serve, or next dev.
-- After changing frontend code, build first and produce `dist`.
-- Use the local nginx UI for deployment: update an existing site root to the project `dist`, or add a new site when none exists.
-- Use the nginx-deployed site for E2E and integration testing; do not connect to a dev server.
-- Do not replace nginx UI with `serve`, `live-server`, `http-server`, or `python -m http.server`.
+
+- 不要启动本地前端开发服务器，包括 `npm run dev`、Vite、webpack serve 或 next dev。
+- 修改前端代码后，先构建并产出 `dist`。
+- 使用本地 nginx UI 部署：将已有站点根目录更新为项目的 `dist`，若不存在则新增站点。
+- 使用 nginx 部署的站点进行 E2E 和集成测试；不要连接开发服务器。
+- 不要用 `serve`、`live-server`、`http-server` 或 `python -m http.server` 替代 nginx UI。
 
 
 <!-- MEMORY_FIELDS

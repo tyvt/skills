@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-28 from 11:34-11:56, total memories were 6719 and 6720 after writeback, eligible pool 1827, sampled 45, remaining unchecked 1784, verdicts VALID 33 and INVALID 12 for invalid #0, #1, #7, #12, #17, #20, #24, #25, #34, #35, #38, #44. Apply verified 43 writebacks and skipped 2 because ov normalized spaces to underscores for #7 "E2E 中的文件服务隔离.md" and #44 "carregamento de lista em unittable.md"; bodies were unchanged. Cumulative checked was 4936 and coverage 73.5%.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ On 2026-11-28 from 11:34-11:56, total memories were 6719 and 6720 after writebac
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

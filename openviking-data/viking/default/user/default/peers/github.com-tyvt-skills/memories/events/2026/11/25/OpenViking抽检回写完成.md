@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-25 用户要求继续用已有脚本抽检 OpenViking 记忆 10 条；随后使用 scripts/memory_audit.py 完成 select、逐条代码证据核对、apply 和 stats，10/10 回写成功，判定 8 条有效、2 条无效，累计 checked 25（valid 18、invalid 7）、覆盖 0.4%。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 继续用已有脚本抽检openviking记忆10条
@@ -16,6 +16,7 @@
 - 处理了一个 URI 归一化问题：带空格标题的记忆被 OpenViking 写成 `_` 形式，已把 frontmatter 合并到规范文件并删除空格版重复条目，最终该 URI 唯一。
 - 审计日志保留在 `~/.dsh/cache/memory-audit/audit.jsonl`（+10 条）；临时 `verify.sh`/`result.json` 已清理。
 - 未做 git 提交：写的是 OpenViking 服务端记忆，不落本地仓库；未跑构建（本轮只写缓存临时文件，无源码改动，build-gate 为误报）。
+
 
 <!-- MEMORY_FIELDS
 {

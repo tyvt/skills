@@ -1,9 +1,10 @@
-# content-scroll zs-table Fix
-The content-scroll table fix prevents the right fixed operation column from being clipped in zhi2-web-admin.
-## Problem
-- In content-scroll, zs-table expanded .el-table with max-content while .list-card{overflow:hidden} clipped the right fixed "operation" column.
-## Fix
-- bug-6358 added .zs-table-container--content-scroll{overflow-x:auto;overflow-y:hidden} under index.scss --content-scroll for horizontal scrolling.
+
+# content-scroll zs-table 修复
+content-scroll 表格修复用于防止 zhi2-web-admin 中右侧固定操作列被裁剪。
+## 问题
+- 在 content-scroll 中，zs-table 将 .el-table 扩展为 max-content，而 .list-card{overflow:hidden} 裁剪了右侧固定的 "operation" 列。
+## 修复
+- bug-6358 在 index.scss 的 --content-scroll 下添加了 .zs-table-container--content-scroll{overflow-x:auto;overflow-y:hidden} 以支持横向滚动。
 
 
 <!-- MEMORY_FIELDS

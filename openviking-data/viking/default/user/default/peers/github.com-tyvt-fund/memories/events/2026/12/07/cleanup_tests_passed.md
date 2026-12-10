@@ -1,5 +1,6 @@
-# Summary
-On 2026-12-07, after the misclassified research test was removed, pytest passed 84 tests in 0.82s and resolved the earlier collection error caused by the missing scripts.baseline_validation module.
+
+# 摘要
+2026-12-07，误分类研究测试移除后，pytest 在 0.82s 内通过 84 项测试，并解决早前因缺少 `scripts.baseline_validation` 模块导致的收集错误。
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
 === pytest ===
@@ -30,6 +31,7 @@ PYTEST_RC=0
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 84 tests pass now (baseline had 5 collection errors; all resolved). Let me run the remaining smoke checks — offline `report.py` and trade backtest help — plus verify no dangling imports remain in kept code.
+
 
 <!-- MEMORY_FIELDS
 {

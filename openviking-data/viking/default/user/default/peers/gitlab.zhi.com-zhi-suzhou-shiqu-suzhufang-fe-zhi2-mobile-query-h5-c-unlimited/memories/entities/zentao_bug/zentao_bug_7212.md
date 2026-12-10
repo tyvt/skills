@@ -1,4 +1,4 @@
-# Zentao Bug 7212
+# 禅道 Bug 7212
 Su Housing Flood C-end mobile query H5 pre-flood/mid-flood site-photo required-validation bug; fixed and closed on 2026-12-03.
 
 ## Ticket And Evidence
@@ -24,7 +24,6 @@ Su Housing Flood C-end mobile query H5 pre-flood/mid-flood site-photo required-v
 - P0 handoff occurred at 1.02M cost; document `D:\plan\苏住房防汛C端\HANDOFF-CHAIN-bug7212-现场照片必填-hop1-20261203-1137.md`; chain_id=bug7212-现场照片必填校验, hop=1/10; reminder's "section 9" did not exist, and the continuation instruction was "## 新会话第一步".
 - Next hop `schedule-292b0511-f913-4d28-ad64-dfd4cb8d977a` was scheduled for DTSTART 2026-12-03 11:38:19 as new_once, but was not continued because the current hop completed all pending work.
 - Cleanup closed the browser, deleted TEMP screenshots, comment file, and `.task-state`, and left `git status` clean; section 4's five pending items were cleared, completion criteria were satisfied, and the chain terminated without another hop.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 Em 2026-12-09, o usuário relatou que a chamada à interface autonomy/AppDecision/getMaintainResult retorna 401, informação nova em relação ao registro anterior de resposta HTTP 200 com decisionRangeIds vazio.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: {"answers":[{"id":"next","selected":[],"custom":"autonomy/AppDecision/getMaintainResult调用这个接口就401"}]}
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-02，确认 @openviking/dsh-memory-plugin@0.5.31 已实时将当前 DSH 会话镜像写入 OpenViking（message_count 50，pending_tokens 17169），默认端点 127.0.0.1:1933 直连无需配置。
 # 2026-11-02 (Monday) ChatLog:
 **assistant**: **OpenViking server 已跑起来！** `/health` 返回 `{"status":"ok","healthy":true,"version":"0.5.3","auth_mode":"dev"}`。
@@ -25,6 +25,7 @@
 先更新 todo，然后把这个成果固化——但要注意：server 现在是我用 `Start-Process` 起的，**重启后不会自动起**。需要设置开机自启或至少确认可持续。先记录，再确认插件配置层指向。
 
 course更新 todo；查插件在 DSH 里的实际配置（是否指向 1933、autoInject 设置）。
+
 
 <!-- MEMORY_FIELDS
 {

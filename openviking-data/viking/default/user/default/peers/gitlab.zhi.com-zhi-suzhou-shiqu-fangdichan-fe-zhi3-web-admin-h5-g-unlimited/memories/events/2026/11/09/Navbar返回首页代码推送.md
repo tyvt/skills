@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 修复提交后推送被拒（远程develop/v3.0.0被并行推进），fetch后正常合并（非强推）；远程新增预售资金联调子模块提交，合并双方子模块提交解决gitlink冲突，推送成功。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=5983
@@ -9,6 +9,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The remote push added a different submodule commit (预售资金联调). I'll merge both submodule commits so neither side's work is lost, then resolve the parent gitlink.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: I'll merge exactly the remote's pinned submodule commit (no extra commits) into our fix, preserving both sides.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Pushed successfully. Now rebuild in the main workspace so the 8098 site serves the merged build.
+
 
 <!-- MEMORY_FIELDS
 {

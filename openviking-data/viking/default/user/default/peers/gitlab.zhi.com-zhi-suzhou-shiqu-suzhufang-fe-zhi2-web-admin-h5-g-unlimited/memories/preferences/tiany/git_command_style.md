@@ -1,7 +1,9 @@
-- Does not manually assemble @{u}, head, tail, git status, git worktree list, or raw git rev-list --left-right --count columns (audit P3-14 misread reversed columns).
-- Uses wrapper scripts instead: git-ab.mjs for ahead/behind and snapshot.ps1 (worktree-snapshot) for worktree state.
-- Adds -q to git pull --rebase and git push; when a summary is needed, shows only the stdout tail while keeping stderr and exit code intact, logging long output to .task-state/git-<op>.log (P0-5, 2026-11-13).
-- Limits parent-repo status queries to the specific submodule path (git -C <parent> status --short <submodule>), never a bare git status --short.
+
+- 不手工拼装 @{u}、head、tail、git status、git worktree list 或原始的 git rev-list --left-right --count 列（审计 P3-14 曾误读列顺序相反）。
+- 改用包装脚本：用 git-ab.mjs 查询领先/落后，用 snapshot.ps1（worktree-snapshot）查询 worktree 状态。
+- 给 git pull --rebase 与 git push 加 -q；需要摘要时仅显示 stdout 尾部，同时保留 stderr 与退出码，长输出记入 .task-state/git-<op>.log（P0-5，2026-11-13）。
+- 父仓状态查询限定到具体子模块路径（git -C <parent> status --short <submodule>），绝不裸跑 git status --short。
+
 
 <!-- MEMORY_FIELDS
 {

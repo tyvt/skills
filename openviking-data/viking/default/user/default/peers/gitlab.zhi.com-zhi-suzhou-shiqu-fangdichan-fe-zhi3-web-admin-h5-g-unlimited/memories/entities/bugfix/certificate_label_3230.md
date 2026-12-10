@@ -1,4 +1,4 @@
-# Certificate Business State Label Fix (Task 3230)
+# Certificate Business State Label Fix (Task 3230)（记录）
 Task 3230 changed certificate list column labels from 备案状态 to 业务状态 and was committed, built, verified, and pushed on 2026-12-09.
 
 ## Code Change

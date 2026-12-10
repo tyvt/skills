@@ -1,4 +1,4 @@
-# npm script compatibility
+# npm script compatibility（记录）
 The 宿迁交易平台G monorepo was made npm-compatible by switching specific scripts and replacing every `workspace:*` dependency protocol with `*`.
 
 ## Problem

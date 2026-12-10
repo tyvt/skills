@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-11-03，修复登录逻辑：当网关关闭验证码时，不再强制要求 uuid。
 # 2026-11-03 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 修复登录逻辑：网关关闭验证码时不应再强制要求 uuid。
+
 
 <!-- MEMORY_FIELDS
 {

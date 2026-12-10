@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, browser verification opened `http://localhost:8201/#/` but found no interactive elements, then the open/snapshot command hung after 120000 ms and was moved to background; a later read command opened `about:blank` and also hung.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Let me get a browser session and open the deployed page.
@@ -26,6 +26,7 @@ about:blank
 
 [still running after 120000ms; moved to background job bash-70c118b762fa4da3 ("Read rendered page text and title")]
 Collect output with job_output, or stop the command with job_kill. job_kill terminates the whole process tree, including daemons this command started and left attached to it (an adb server, a dev-server watcher); stop such daemons on their own channel first, or start them detached, so a job kill cannot reach them. Daemon-like or long-lived work belongs in run_in_background from the start.
+
 
 <!-- MEMORY_FIELDS
 {

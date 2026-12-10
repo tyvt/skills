@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.ownerCommittee.mapper.OwnerCommitteeMapper">
+
+    <resultMap type="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommittee" id="TMfHomeownersassociaResult">
+        <result property="committeeId" column="committee_id"/>
+        <result property="complexId" column="complex_id"/>
+        <result property="registrationCode" column="registration_code"/>
+        <result property="committeeCode" column="committee_code"/>
+        <result property="complexCode" column="complex_code"/>
+        <result property="complexName" column="complex_name"/>
+        <result property="committeeType" column="committee_type"/>
+        <result property="businessType" column="business_type"/>
+        <result property="committeeName" column="committee_name"/>
+        <result property="committeeShortName" column="committee_short_name"/>
+        <result property="dateOfEstablishment" column="date_of_establishment"/>
+        <result property="termStartDate" column="term_start_date"/>
+        <result property="termEndDate" column="term_end_date"/>
+        <result property="officeAddress" column="office_address"/>
+        <result property="officePhone" column="office_phone"/>
+        <result property="secretaryName" column="secretary_name"/>
+        <result property="secretaryPhone" column="secretary_phone"/>
+        <result property="committeeState" column="committee_state"/>
+        <result property="cancellationUser" column="cancellation_user"/>
+        <result property="cancellationDate" column="cancellation_date"/>
+        <result property="cancellationReason" column="cancellation_reason"/>
+        <result property="remark" column="remark"/>
+        <result property="externalId" column="external_id"/>
+        <result property="bizState" column="biz_state"/>
+        <result property="approveState" column="approve_state"/>
+        <result property="theState" column="the_state"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="platformTenantId" column="platform_tenant_id"/>
+        <result property="createUser" column="create_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateUser" column="update_user"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="recordUser" column="record_user"/>
+        <result property="recordTime" column="record_time"/>
+        <result property="revision" column="revision"/>
+        <result property="contactName" column="contact_name"/>
+        <result property="contactPhone" column="contact_phone"/>
+    </resultMap>
+
+    <resultMap type="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommitteeVo"
+               id="TMfHomeownersassociaResultVO">
+        <result property="committeeId" column="committee_id"/>
+        <result property="registrationCode" column="registration_code"/>
+        <result property="complexName" column="complex_name"/>
+        <result property="committeeName" column="committee_name"/>
+        <result property="committeeShortName" column="committee_short_name"/>
+        <result property="dateOfEstablishment" column="date_of_establishment"/>
+        <result property="termStartDate" column="term_start_date"/>
+        <result property="termEndDate" column="term_end_date"/>
+        <result property="bizState" column="biz_state"/>
+        <result property="approveState" column="approve_state"/>
+        <result property="createUser" column="create_user"/>
+        <result property="createTime" column="create_time"/>
+        <result property="committeeState" column="committee_state"/>
+        <result property="committeeType" column="committee_type"/>
+        <result property="businessType" column="business_type"/>
+        <result property="contactName" column="contact_name"/>
+        <result property="contactPhone" column="contact_phone"/>
+    </resultMap>
+
+    <sql id="selectTMfHomeownersassociaVo">
+        select committee_id,
+        complex_id,
+        registration_code,
+        committee_code,
+        complex_code,
+        complex_name,
+        business_type,
+        committee_type,
+        committee_name,
+        committee_short_name,
+        date_of_establishment,
+        term_start_date,
+        term_end_date,
+        office_address,
+        office_phone,
+        secretary_name,
+        secretary_phone,
+        committee_state,
+        cancellation_user,
+        cancellation_date,
+        cancellation_reason,
+        remark,
+        external_id,
+        biz_state,
+        approve_state,
+        the_state,
+        dept_id,
+        platform_tenant_id,
+        create_user,
+        create_time,
+        update_user,
+        update_time,
+        record_user,
+        record_time,
+        revision,
+        contact_name,
+        contact_phone
+        from t_owner_committee
+    </sql>
+
+    <select id="selectOwnerCommitteeList"
+            parameterType="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommittee"
+            resultMap="TMfHomeownersassociaResult">
+        <include refid="selectTMfHomeownersassociaVo"/>
+        <where>
+            <if test="complexId != null ">and complex_id = #{complexId}</if>
+            <if test="registrationCode != null  and registrationCode != ''">and registration_code = #{registrationCode}</if>
+            <if test="committeeCode != null  and committeeCode != ''">and committee_code =
+                #{committeeCode}
+            </if>
+            <if test="complexCode != null  and complexCode != ''">and complex_code = #{complexCode}</if>
+            <if test="complexName != null  and complexName != ''">and complex_name like
+                concat(concat('%', #{complexName}), '%')
+            </if>
+            <if test="committeeType != null  and committeeType != ''">and committee_type =
+                #{committeeType}
+            </if>
+            <choose>
+                <when test="businessType != null  and businessType != ''">
+                    and business_type=#{businessType}
+                </when>
+                <otherwise>
+                    and (business_type is null or business_type = '')
+                </otherwise>
+            </choose>
+            <if test="committeeName != null  and committeeName != ''">and committee_name like
+                concat(concat('%', #{committeeName}), '%')
+            </if>
+            <if test="committeeShortName != null  and committeeShortName != ''">and
+                committee_short_name like concat(concat('%', #{committeeShortName}), '%')
+            </if>
+            <if test="dateOfEstablishment != null ">and date_of_establishment = #{dateOfEstablishment}</if>
+            <if test="termStartDate != null ">and term_start_date = #{termStartDate}</if>
+            <if test="termEndDate != null ">and term_end_date = #{termEndDate}</if>
+            <if test="officeAddress != null  and officeAddress != ''">and office_address = #{officeAddress}</if>
+            <if test="officePhone != null  and officePhone != ''">and office_phone = #{officePhone}</if>
+            <if test="secretaryName != null  and secretaryName != ''">and secretary_name like concat(concat('%',
+                #{secretaryName}), '%')
+            </if>
+            <if test="secretaryPhone != null  and secretaryPhone != ''">and secretary_phone = #{secretaryPhone}</if>
+            <if test="committeeState != null  and committeeState != ''">and committee_state =
+                #{committeeState}
+            </if>
+            <if test="cancellationUser != null  and cancellationUser != ''">and cancellation_user =
+                #{cancellationUser}
+            </if>
+            <if test="cancellationDate != null ">and cancellation_date = #{cancellationDate}</if>
+            <if test="cancellationReason != null  and cancellationReason != ''">and cancellation_reason =
+                #{cancellationReason}
+            </if>
+            <if test="externalId != null  and externalId != ''">and external_id = #{externalId}</if>
+            <if test="bizState != null  and bizState != ''">and biz_state = #{bizState}</if>
+            <if test="approveState != null  and approveState != ''">and approve_state = #{approveState}</if>
+            <if test="theState != null  and theState != ''">and the_state = #{theState}</if>
+            <if test="deptId != null ">and dept_id = #{deptId}</if>
+            <if test="platformTenantId != null ">and platform_tenant_id = #{platformTenantId}</if>
+            <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+            <if test="recordUser != null  and recordUser != ''">and record_user = #{recordUser}</if>
+            <if test="recordTime != null ">and record_time = #{recordTime}</if>
+            <if test="revision != null ">and revision = #{revision}</if>
+            <if test="contactName != null ">and contact_name = #{contactName}</if>
+            <if test="contactPhone != null ">and contact_phone = #{contactPhone}</if>
+        </where>
+        order by biz_state asc,create_time desc
+
+        <!--        NLSSORT(complex_name, 'NLS_SORT = SCHINESE_PINYIN_M'),
+                TRANSLATE(REGEXP_SUBSTR(complex_name, '[一二三四五六七八九十]', 1),'一二三四五六七八九十','{{ov_privacy:default:viking://~/privacy/credential/deploy_env-xishan-owner-h5-local#/values/password}}9A') ASC,
+                nvl(biz_state,0) ASC-->
+    </select>
+
+    <select id="selectOwnerCommitteeListVO"
+            parameterType="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommittee"
+            resultMap="TMfHomeownersassociaResultVO">
+        select
+        committee_id,registration_code,complex_name,committee_name,committee_short_name,
+        date_of_establishment,term_start_date,term_end_date,biz_state,approve_state,create_user,create_time,committee_state,committee_type,
+        contact_name,contact_phone
+        from t_owner_committee
+        <where>
+            the_state='0'
+            <if test="complexName != null  and complexName != ''">and complex_name like
+                concat(concat('%', #{complexName}), '%')
+            </if>
+            <if test="committeeName != null  and committeeName != ''">and committee_name like
+                concat(concat('%', #{committeeName}), '%')
+            </if>
+            <if test="committeeShortName != null  and committeeShortName != ''">and
+                committee_short_name like concat(concat('%', #{committeeShortName}), '%')
+            </if>
+            <if test="committeeType != null  and committeeType != ''">and committee_type =
+                #{committeeType}
+            </if>
+            <choose>
+                <when test="businessType != null  and businessType != ''">
+                    and business_type=#{businessType}
+                </when>
+                <otherwise>
+                    and (business_type is null or business_type = '')
+                </otherwise>
+            </choose>
+            <if test="termStartDate != null ">and term_start_date = #{termStartDate}</if>
+            <if test="termEndDate != null ">and term_end_date = #{termEndDate}</if>
+            <!-- 数据范围过滤  -->
+            ${dataScope}
+        </where>
+        order by term_start_date desc,term_end_date desc,date_of_establishment desc,update_time desc
+        <!--NLSSORT(complex_name, 'NLS_SORT = SCHINESE_PINYIN_M'),
+        TRANSLATE(REGEXP_SUBSTR(complex_name, '[一二三四五六七八九十]', 1),'一二三四五六七八九十','{{ov_privacy:default:viking://~/privacy/credential/deploy_env-xishan-owner-h5-local#/values/password}}9A') ASC,
+        nvl(biz_state,0) ASC-->
+    </select>
+
+
+    <select id="selectOwnerCommitteeByMap" parameterType="java.util.Map" resultMap="TMfHomeownersassociaResult">
+        <include refid="selectTMfHomeownersassociaVo"/>
+        <where>
+            the_state = '0'
+            <if test="complexId != null ">and complex_id = #{complexId}</if>
+            <if test="registrationCode != null  and registrationCode != ''">and registration_code = #{registrationCode}</if>
+            <if test="committeeCode != null  and committeeCode != ''">and committee_code =
+                #{committeeCode}
+            </if>
+            <if test="complexCode != null  and complexCode != ''">and complex_code = #{complexCode}</if>
+            <if test="complexName != null  and complexName != ''">and complex_name like
+                concat(concat('%', #{complexName}), '%')
+            </if>
+            <if test="committeeType != null  and committeeType != ''">and committee_type =
+                #{committeeType}
+            </if>
+            <choose>
+                <when test="businessType != null  and businessType != ''">
+                    and business_type=#{businessType}
+                </when>
+                <otherwise>
+                    and (business_type is null or business_type = '')
+                </otherwise>
+            </choose>
+            <if test="committeeName != null  and committeeName != ''">and committee_name like
+                concat(concat('%', #{committeeName}), '%')
+            </if>
+            <if test="committeeShortName != null  and committeeShortName != ''">and
+                committee_short_name like concat(concat('%', #{committeeShortName}), '%')
+            </if>
+            <if test="dateOfEstablishment != null ">and date_of_establishment = #{dateOfEstablishment}</if>
+            <if test="termStartDate != null ">and term_start_date = #{termStartDate}</if>
+            <if test="termEndDate != null ">and term_end_date = #{termEndDate}</if>
+            <if test="officeAddress != null  and officeAddress != ''">and office_address = #{officeAddress}</if>
+            <if test="officePhone != null  and officePhone != ''">and office_phone = #{officePhone}</if>
+            <if test="secretaryName != null  and secretaryName != ''">and secretary_name like concat(concat('%',
+                #{secretaryName}), '%')
+            </if>
+            <if test="secretaryPhone != null  and secretaryPhone != ''">and secretary_phone = #{secretaryPhone}</if>
+            <if test="committeeState != null  and committeeState != ''">and committee_state =
+                #{committeeState}
+            </if>
+            <if test="cancellationUser != null  and cancellationUser != ''">and cancellation_user =
+                #{cancellationUser}
+            </if>
+            <if test="cancellationDate != null ">and cancellation_date = #{cancellationDate}</if>
+            <if test="cancellationReason != null  and cancellationReason != ''">and cancellation_reason =
+                #{cancellationReason}
+            </if>
+            <if test="externalId != null  and externalId != ''">and external_id = #{externalId}</if>
+            <if test="bizState != null  and bizState != ''">and biz_state = #{bizState}</if>
+            <if test="approveState != null  and approveState != ''">and approve_state = #{approveState}</if>
+            <if test="deptId != null ">and dept_id = #{deptId}</if>
+            <if test="platformTenantId != null ">and platform_tenant_id = #{platformTenantId}</if>
+            <if test="createUser != null  and createUser != ''">and create_user = #{createUser}</if>
+            <if test="updateUser != null  and updateUser != ''">and update_user = #{updateUser}</if>
+            <if test="recordUser != null  and recordUser != ''">and record_user = #{recordUser}</if>
+            <if test="recordTime != null ">and record_time = #{recordTime}</if>
+            <if test="revision != null ">and revision = #{revision}</if>
+
+            <if test="committeeIds != null ">
+                and committee_id in
+                <foreach item="committeeId" collection="committeeIds" open="(" separator="," close=")">
+                    #{committeeId}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="selectOwnerCommitteeById" parameterType="Long"
+            resultMap="TMfHomeownersassociaResult">
+        <include refid="selectTMfHomeownersassociaVo"/>
+        where committee_id = #{committeeId}
+    </select>
+
+    <insert id="insertOwnerCommittee"
+            parameterType="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommittee"
+            keyProperty="committeeId" keyColumn="committee_id" useGeneratedKeys="true">
+        insert into t_owner_committee
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="committeeId != null">committee_id,</if>
+            <if test="complexId != null">complex_id,</if>
+            <if test="registrationCode != null">registration_code,</if>
+            <if test="committeeCode != null">committee_code,</if>
+            <if test="complexCode != null">complex_code,</if>
+            <if test="complexName != null">complex_name,</if>
+            <if test="committeeType != null">committee_type,</if>
+            <if test="businessType != null">business_type,</if>
+            <if test="committeeName != null">committee_name,</if>
+            <if test="committeeShortName != null">committee_short_name,</if>
+            <if test="dateOfEstablishment != null">date_of_establishment,</if>
+            <if test="termStartDate != null">term_start_date,</if>
+            <if test="termEndDate != null">term_end_date,</if>
+            <if test="officeAddress != null">office_address,</if>
+            <if test="officePhone != null">office_phone,</if>
+            <if test="secretaryName != null">secretary_name,</if>
+            <if test="secretaryPhone != null">secretary_phone,</if>
+            <if test="committeeState != null">committee_state,</if>
+            <if test="cancellationUser != null">cancellation_user,</if>
+            <if test="cancellationDate != null">cancellation_date,</if>
+            <if test="cancellationReason != null">cancellation_reason,</if>
+            <if test="remark != null">remark,</if>
+            <if test="externalId != null">external_id,</if>
+            <if test="bizState != null">biz_state,</if>
+            <if test="approveState != null">approve_state,</if>
+            <if test="theState != null">the_state,</if>
+            <if test="deptId != null">dept_id,</if>
+            <if test="platformTenantId != null">platform_tenant_id,</if>
+            <if test="createUser != null">create_user,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateUser != null">update_user,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="recordUser != null">record_user,</if>
+            <if test="recordTime != null">record_time,</if>
+            <if test="revision != null">revision,</if>
+            <if test="contactName != null">contact_name,</if>
+            <if test="contactPhone != null">contact_phone,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="committeeId != null">#{committeeId},</if>
+            <if test="complexId != null">#{complexId},</if>
+            <if test="registrationCode != null">#{registrationCode},</if>
+            <if test="committeeCode != null">#{committeeCode},</if>
+            <if test="complexCode != null">#{complexCode},</if>
+            <if test="complexName != null">#{complexName},</if>
+            <if test="committeeType != null">#{committeeType},</if>
+            <if test="businessType != null">#{businessType},</if>
+            <if test="committeeName != null">#{committeeName},</if>
+            <if test="committeeShortName != null">#{committeeShortName},</if>
+            <if test="dateOfEstablishment != null">#{dateOfEstablishment},</if>
+            <if test="termStartDate != null">#{termStartDate},</if>
+            <if test="termEndDate != null">#{termEndDate},</if>
+            <if test="officeAddress != null">#{officeAddress},</if>
+            <if test="officePhone != null">#{officePhone},</if>
+            <if test="secretaryName != null">#{secretaryName},</if>
+            <if test="secretaryPhone != null">#{secretaryPhone},</if>
+            <if test="committeeState != null">#{committeeState},</if>
+            <if test="cancellationUser != null">#{cancellationUser},</if>
+            <if test="cancellationDate != null">#{cancellationDate},</if>
+            <if test="cancellationReason != null">#{cancellationReason},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="externalId != null">#{externalId},</if>
+            <if test="bizState != null">#{bizState},</if>
+            <if test="approveState != null">#{approveState},</if>
+            <if test="theState != null">#{theState},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="platformTenantId != null">#{platformTenantId},</if>
+            <if test="createUser != null">#{createUser},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateUser != null">#{updateUser},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="recordUser != null">#{recordUser},</if>
+            <if test="recordTime != null">#{recordTime},</if>
+            <if test="revision != null">#{revision},</if>
+            <if test="contactName != null">#{contactName},</if>
+            <if test="contactPhone != null">#{contactPhone},</if>
+        </trim>
+    </insert>
+
+    <update id="updateOwnerCommittee"
+            parameterType="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommittee">
+        update t_owner_committee
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="complexId != null">complex_id = #{complexId},</if>
+            <if test="registrationCode != null">registration_code = #{registrationCode},</if>
+            <if test="committeeCode != null">committee_code = #{committeeCode},</if>
+            <if test="complexCode != null">complex_code = #{complexCode},</if>
+            <if test="complexName != null">complex_name = #{complexName},</if>
+            <if test="committeeType != null">committee_type = #{committeeType},</if>
+            <if test="businessType != null">business_type = #{businessType},</if>
+            <if test="committeeName != null">committee_name = #{committeeName},</if>
+            <if test="committeeShortName != null">committee_short_name =
+                #{committeeShortName},
+            </if>
+            <if test="dateOfEstablishment != null">date_of_establishment = #{dateOfEstablishment},</if>
+            <if test="termStartDate != null">term_start_date = #{termStartDate},</if>
+            <if test="termEndDate != null">term_end_date = #{termEndDate},</if>
+            <if test="officeAddress != null">office_address = #{officeAddress},</if>
+            <if test="officePhone != null">office_phone = #{officePhone},</if>
+            <if test="secretaryName != null">secretary_name = #{secretaryName},</if>
+            <if test="secretaryPhone != null">secretary_phone = #{secretaryPhone},</if>
+            <if test="committeeState != null">committee_state = #{committeeState},</if>
+            <if test="cancellationUser != null">cancellation_user = #{cancellationUser},</if>
+            <if test="cancellationDate != null">cancellation_date = #{cancellationDate},</if>
+            <if test="cancellationReason != null">cancellation_reason = #{cancellationReason},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="externalId != null">external_id = #{externalId},</if>
+            <if test="bizState != null">biz_state = #{bizState},</if>
+            <if test="approveState != null">approve_state = #{approveState},</if>
+            <if test="theState != null">the_state = #{theState},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="platformTenantId != null">platform_tenant_id = #{platformTenantId},</if>
+            <if test="createUser != null">create_user = #{createUser},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateUser != null">update_user = #{updateUser},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="recordUser != null">record_user = #{recordUser},</if>
+            <if test="recordTime != null">record_time = #{recordTime},</if>
+            <if test="revision != null">revision = #{revision},</if>
+            <if test="contactName != null">contact_name = #{contactName},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+        </trim>
+        where committee_id = #{committeeId}
+    </update>
+
+    <update id="deleteOwnerCommitteeById" parameterType="Long">
+        update t_owner_committee
+        set the_state = '1'
+        where committee_id = #{committeeId}
+    </update>
+
+    <update id="deleteOwnerCommitteeByIds" parameterType="String">
+        update t_owner_committee set the_state = '1' where committee_id in
+        <foreach item="committeeId" collection="committeeIds" open="(" separator="," close=")">
+            #{committeeId}
+        </foreach>
+    </update>
+
+
+    <select id="selectSerialNumber" resultType="java.lang.Long">
+        SELECT ifnull(MAX(ifnull(SUBSTR(registration_code, LENGTH('aa' || date_format(now(), '%Y/%m/%d'))), 0)), 0) + 1 AS
+        serialNumber
+        FROM t_owner_committee
+        WHERE date_format(CREATE_TIME, '%Y/%m/%d') = date_format(now(), '%Y/%m/%d')
+    </select>
+    <select id="selectCurrentSession"
+            resultType="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommitteeDto">
+        SELECT
+        *
+        FROM
+        t_owner_committee
+        WHERE
+        term_start_date &lt;= CURDATE() AND term_end_date >= CURDATE()
+        AND complex_id = #{propertyId}
+        /*已备案的*/
+        AND biz_state = 2
+        /*启用状态*/
+        AND committee_state = 1
+    </select>
+    <select id="selectAllByNameLike" resultType="java.lang.Long">
+        SELECT
+        committee_id
+        FROM
+        t_owner_committee
+        WHERE
+        committee_name like concat('%',#{ownersCommitteeName},'%')
+        /*已备案的*/
+        AND biz_state = 2
+    </select>
+    <select id="selectPreviousSession" resultType="com.zhishu.autonomy.ownerCommittee.domain.OwnerCommitteeDto">
+        SELECT
+        *
+        FROM
+        t_owner_committee
+        WHERE
+        term_end_date &lt; now()
+        AND complex_id = #{propertyId}
+        /*已备案的*/
+        AND biz_state = 2
+        ORDER BY term_end_date desc
+    </select>
+    <select id="countActiveInTerm" resultType="java.lang.Integer">
+        select count(1)
+        from t_owner_committee
+        where
+        the_state = '0'
+        and committee_state <![CDATA[ <> ]]> '0'
+        and biz_state in ('1','2')
+        and complex_id = #{complexId}
+        and (
+        (term_start_date <![CDATA[ >= ]]> #{termStartDate} and term_start_date <![CDATA[ <= ]]> #{termEndDate} )
+        or (term_end_date <![CDATA[ >= ]]> #{termStartDate} and term_end_date <![CDATA[ <= ]]> #{termEndDate} )
+        or (term_start_date <![CDATA[ <= ]]> #{termStartDate} and term_end_date <![CDATA[ >= ]]> #{termEndDate} )
+        )
+        <choose>
+            <when test="businessType =='2' or businessType ==2">
+                and (business_type=#{businessType} or business_type is null)
+            </when>
+            <when test="businessType != null  and businessType != '' and businessType!='2' and businessType !=2">
+                and business_type=#{businessType}
+            </when>
+            <otherwise>
+                and (business_type is null or business_type='')
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

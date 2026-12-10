@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user challenged the second validation gate, saying `selectHousePage?complexId=156` returned one row with 10 related repair applications and asking whether those data could be used; the chain document marked this unresolved and forbade skipping to submission.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...2 |
@@ -11,6 +11,7 @@ On 2026-12-08, the user challenged the second validation gate, saying `selectHou
 25 |
 26 | ## 未完成
 27 | 1. **[P0·当前] 回应用户 custom 质疑**：`selectHousePage?pageNum=1&pageSize=100&complexId=156` 用户称查到 1 条数据、关联 10 个维修申请，问能否用于补验。需在已登录浏览器实调该接口（用页面 api 实例或 HAR 捕获，页内裸 `fetch` 不带签名会失败——本跳 `fetch(....
+
 
 <!-- MEMORY_FIELDS
 {

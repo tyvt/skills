@@ -1,15 +1,17 @@
-# selectHousePage API Endpoint
 
-A maintenance API endpoint that can query data for the sinking fund index page.
+# selectHousePage API 端点
 
-## Description
-- Full path: `/maintenance/fundusage/owner/selectHousePage`
-- Example query: `pageNum=1&pageSize=100&complexId=156`
-- Can retrieve data for the `pages_sinking_fund/index` page
+一个维护类 API 端点，可查询维修基金索引页的数据。
 
-## Query Parameters
-- `pageNum` and `pageSize` appeared in the example query
-- `complexId` was set to `156` in the example query
+## 描述
+- 完整路径：`/maintenance/fundusage/owner/selectHousePage`
+- 示例查询：`pageNum=1&pageSize=100&complexId=156`
+- 可获取 `pages_sinking_fund/index` 页面的数据
+
+## 查询参数
+- `pageNum` 和 `pageSize` 出现在示例查询中
+- 示例查询中 `complexId` 设置为 `156`
+
 
 <!-- MEMORY_FIELDS
 {

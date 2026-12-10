@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, investigation found that @dcloudio/uni-app@3.0.0-5030920261208002 internally depends on @dcloudio/uni-push@3.0.0-5030920261208002, which was never published because the uni-push vue3 dist-tag is 3.0.0-5030920261208001. Checked packages uni-app, uni-h5, uni-components, uni-cli-shared, and uni-app-plus used 8002 while vite-plugin-uni used 8001. This contradicted handoff document section 8, which had claimed vite-plugin-uni was 8001 and all other uni packages were 8002; that earlier conclusion came from an unsuccessful attempt.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
@@ -29,6 +29,7 @@ uni-vite           NO_VUE3_TAG
   "@dcloudio/uni-components": "3.0.0-5030920261208002"
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

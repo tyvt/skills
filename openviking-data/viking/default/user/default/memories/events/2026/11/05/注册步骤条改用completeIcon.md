@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05 用户报告已按需求将注册步骤条（RegisterStepper/index.vue）已完成步骤改回使用 completeIcon 图片表示，去掉蓝底 el-icon-check。已完成态顺序为 completeIcon→currentIcon→pendingIcon，当前/待办逻辑不变。E2E 中 Step3 测试已通过（src 含 -complete.png），Step4 因 saveCompanyRegister 接口 30s 超时失败与本次改动无关。若完成态样式仍不对，需更换 public/assets/images/register-step/ 下对应 PNG 而非改组件逻辑。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】fe06a1e0-2da7-494c-8956-34a80f98cdba
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

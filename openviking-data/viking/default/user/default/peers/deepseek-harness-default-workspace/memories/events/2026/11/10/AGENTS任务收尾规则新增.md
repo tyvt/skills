@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在 D:/repository/skills/dsh/AGENTS.md 第6条新增：提交前先 git status --short，与本次无关的未暂存文件（如 env/.env）必须先 git stash 或 git checkout -- 隔离，禁止直接 pull 或 rebase（2026-11-10 落地）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...如果遇到 rebase 或 stash 冲突，只返回发生冲突的文件名和一句 Conflict detected，不要把大段的 git 建议文本原样回灌给主模型。
@@ -15,6 +15,7 @@
 
 **任务收尾**
 [AGENTS.md](D:/repository/skills/dsh/AGENTS.md) 第 6 条已加上：提交前先 `git status --short`，与本次无关的未暂存文件（如 `env/.env`）必须先 `git stash` 或 `git checkout --` 隔离，禁止直接 pull 或 rebase。
+
 
 <!-- MEMORY_FIELDS
 {

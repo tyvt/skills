@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 the user reported multiple overlapping tooltips when hovering the daily advice panel's condition info (ⓘ) icons and suspected a title attribute. The assistant confirmed both D:\repository\fund\web\advice_engine.js and D:\repository\fund\backtest_html.py rendered each icon with title and data-tip, removed the title attribute from both rendering paths while keeping the CSS data-tip tooltip, and rebuilt D:\repository\fund\output\backtest\trade_inception_present.html via the regen-trade-fix watchdog job (exit 0). Browser re-verification showed a single tooltip (count=1, title=null, hovered=true, afterDisplay=block) whose CSS ::after content displayed the rule description '距近252日高点回撤达标即可定投（收盘低于买入上限）'.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"hover_verify_confirm","selected":[],"custom":"会有多个tootip出现，是不是加了title属性？"}]}
@@ -112,6 +112,7 @@ regen-trade-fix exit=0
 <content>
 image/png image, 1256x581 px, 52964 bytes
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

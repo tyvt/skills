@@ -1,3 +1,5 @@
+# 记录 news detail migrated to subpackage but homepage jumps old path（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T17:44:59+08:00

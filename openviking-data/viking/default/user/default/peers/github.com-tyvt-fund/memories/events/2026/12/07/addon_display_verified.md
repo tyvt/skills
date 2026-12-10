@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a static verification page generated from production build_advice_by_code confirmed the expected drawdown add-on row display behavior in the fund backtest daily advice cards. In three scenarios: a non-buy signal (spread 19.9%, drawdown 25%) showed Watch with zero drawdown add-on rows; a buy signal at 1x (spread 45%, drawdown 5%) showed one drawdown add-on row marked failed; a buy signal at 3x (spread 45%, drawdown 25%) showed one drawdown add-on row marked passed. The drawdown add-on rule is drawdown >20% gives 3x and >10% gives 2x.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -64,6 +64,7 @@ SCENARIO_C | 回撤加码行数= 1 | passed= [True]
       - StaticText "回撤>20%→3倍、回撤>10%→2倍；当前 3倍"
 
 [still running after 120000ms;...
+
 
 <!-- MEMORY_FIELDS
 {

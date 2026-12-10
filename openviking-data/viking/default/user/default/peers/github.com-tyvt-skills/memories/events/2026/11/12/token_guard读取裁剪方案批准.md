@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，针对 token-guard 插件增加非 build 类 pwsh 大输出头尾裁剪与落盘的改造方案，经 senior reviewer (cursor/grok-4.7@256k) 四轮评审第4轮批准，并由用户确认后实施。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: # 会话 token 成本分析：agent 调用可优化项
@@ -142,6 +142,7 @@ Both are real defects. Let me fix the plan precisely.
 - **影响面**：只影响 pwsh 的读取类大输出；普通命令与 build 零影响。改完跑 `node selftest.mjs` 全绿。**插件生效需重载**（本会话内以 selftest 证明逻辑，生效项会如实标注）。
 - **回滚**：还原三个文件即可。
 **assistant [peer=github.com-tyvt-skills]**: Confirmed. Let me update the plan status to approved, then implement. First mark it human-confirmed.
+
 
 <!-- MEMORY_FIELDS
 {

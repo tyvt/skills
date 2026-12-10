@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-14, CI job for zhi2-mobile-query-h5-c-unlimited reported 12 failed tests in tests/flood.test.ts (18 total). Root causes identified from logs and assistant analysis: src/utils/request.ts calls uni.request without a test stub (ReferenceError: uni is not defined), and the flood store's submitInspection/submitRescue/history/count functions use remote interface while tests expected local VITE_FLOOD_MOCK data; validation errors like '缺少预警事件' threw before mock path. The job failed with exit status 1.
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ❯ tests/portal.test.ts (0 test)
@@ -218,6 +218,7 @@ ERROR: Job failed: exit status 1
 我还没改文件或运行测试。当前仓库在 `dev` 分支，快照显示有 8 处未提交改动；失败涉及的测试和实现文件不在这 8 处中。
 
 要继续修复，需要先确定预期：恢复测试需要的 mock 行为，还是调整测试以匹配当前远程实现？按仓库规则，代码修改前还要先完成计划审核和人工确认。
+
 
 <!-- MEMORY_FIELDS
 {

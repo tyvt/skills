@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a full backtest regeneration (python backtest.py --mode trade) was run to refresh the embedded JS in trade_inception_present.html because push.py refreshes only data; the first regen job failed because .task-state/ was missing and succeeded after the directory was created.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: The HTML embeds a second stale copy of the JS that `push.py` doesn't refresh. Locating how it's generated.
@@ -47,6 +47,7 @@ started background job bash-2e9e494569434a2b ("重建目录后全量重跑回测
 
 已自动刷新当日建议面板：D:\repository\fund\output\backtest\trade_inception_present.html
 [status: completed, exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

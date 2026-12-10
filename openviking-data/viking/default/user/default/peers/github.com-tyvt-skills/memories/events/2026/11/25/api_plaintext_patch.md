@@ -1,8 +1,10 @@
-# Summary
-On 2026-11-25 api.py was patched with exact source-line replacements, avoiding the tool-masked lines 137/139/328, so the dashboard state endpoint returns plaintext passwords read from the DB.
-# 2026-11-25 (Wednesday) ChatLog:
-**assistant [peer=github.com-tyvt-skills]**: Migration succeeded (backup, 10 refs fixed, 5 accounts added/1 updated). Now patching api.py with exact source-line replacements (avoiding redacted lines).
-**assistant [peer=github.com-tyvt-skills]**: Now update selftest to the approved new design (plaintext in state intended per `index.html:57`; stale portal/local + port assertions).
+
+# 摘要
+2026-11-25，api.py 通过精确源码行替换打了补丁，避开了被工具脱敏的 137/139/328 行，使面板状态端点返回从数据库读取的明文密码。
+# 2026-11-25（星期三）ChatLog：
+**assistant [peer=github.com-tyvt-skills]**：迁移成功（备份、修正 10 处引用、新增 5 个账号/更新 1 个）。现在用精确源码行替换给 api.py 打补丁（避开被脱敏的行）。
+**assistant [peer=github.com-tyvt-skills]**：现在把 selftest 更新为已批准的新设计（按 `index.html:57`，state 中明文是有意为之；修正陈旧的 portal/local 与端口断言）。
+
 
 <!-- MEMORY_FIELDS
 {

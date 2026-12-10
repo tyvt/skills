@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user updated export_advice_sqlite.py to import re and parse the lookback N from condition names matching 近N日低点, using that parsed value before the snapshot low_lookback_days or 90 fallback so old panels or caches cannot make details show inconsistent 90-day wording.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...show_if_buy=True,
@@ -29,6 +29,7 @@ index 9746126..b7aa4fe 100644
 +            "lookback": name_lb or int(sn.get("low_lookback_days") or 90),
              "low": _num(sn.get("lookback_low_price")),
          }...
+
 
 <!-- MEMORY_FIELDS
 {

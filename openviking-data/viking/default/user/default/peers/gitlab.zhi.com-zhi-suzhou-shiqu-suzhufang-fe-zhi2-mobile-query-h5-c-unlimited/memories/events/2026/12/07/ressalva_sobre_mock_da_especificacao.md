@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-07, a revisão apontou que o novo spec apenas interceptava /inspection/template e não informava a rota da página de preenchimento, os parâmetros kind/eventId nem os mocks das interfaces event/options necessários no fluxo sem login; por isso, os casos podiam não acionar fetchTemplate durante o redirecionamento de login. A sugestão foi documentar esses detalhes no spec.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...页面打不开则请求断言不会执行，验证按现状会失败。（灰区，待人确认）
@@ -12,6 +12,7 @@ Em 2026-12-07, a revisão apontou que o novo spec apenas interceptava /inspectio
 > 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。
 
 [Tokens] Prompt: 2869, Completion: 4125
+
 
 <!-- MEMORY_FIELDS
 {

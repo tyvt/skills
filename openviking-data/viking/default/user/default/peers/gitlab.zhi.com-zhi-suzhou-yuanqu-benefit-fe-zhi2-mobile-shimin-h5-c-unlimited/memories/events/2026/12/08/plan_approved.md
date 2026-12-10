@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the handoff recorded that the plan passed review with 86/100 and had frontmatter approved/human_confirmed=true, approved_sha256=a52cb1b4...d077, and approved_version=2; the user had also confirmed implementation, read/unread UI, and the yuanqu-wg backend branch, so no further questions were allowed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...10 | - 范围经 ask 确认：①msgUrl 改造 ②C端按项目查申请接口 ③选择页 ④公告已读未读 UI 一并做；G 端前端不改。
@@ -8,6 +8,7 @@ On 2026-12-08, the handoff recorded that the plan passed review with 86/100 and 
 14 | - hop1 后端 msgUrl：`zhi2-autonomy/.../PublicityMaintenanceCallBackServiceImpl....
 ...
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...40 | - **落点决策（hop2 已定，勿反复权衡）**：approved 计划第 3 步对外落点=`zhi2-autonomy` 的 `PublicityOwnerController`/`PublicityOwnerServiceImpl`，内部用 Feign 取数。...
+
 
 <!-- MEMORY_FIELDS
 {

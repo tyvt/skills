@@ -1,4 +1,4 @@
-# Zentao Bug 7245: C-end Election List Shows Raw Enum Value
+# 禅道 Bug 7245: C-end Election List Shows Raw Enum Value
 Zentao bug 7245 was a front-end display defect in the Wuxi Xishan property-management C-end owner H5 (xishan-owner-h5): the election list business type showed raw enum "2" instead of the label "业委会选举表决"; as of 2026-12-03 the root cause was fixed, verified, committed, pushed, written back to Zentao, and the chain terminated.
 
 ## Defect and Reproduction
@@ -25,6 +25,17 @@ Zentao bug 7245 was a front-end display defect in the Wuxi Xishan property-manag
 - Cleanup: temporary screenshots/scripts/logs deleted, two background jobs killed, workspace `git status` clean; chain terminated.
 - Prior handoff: `D:\plan\无锡锡山业主决策H5\HANDOFF-CHAIN-禅道7245业务类型显示枚举值-hop1-20261203-1737.md` (chain_id=禅道7245业务类型显示枚举值, hop1/10); its next-hop schedule was `schedule-5bf02341-28ab-481a-99ae-c520bbebbde1` (session 2026-12-03 17:38:05) planning a mock `selectAppDecisionList` bypass.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "禅道缺陷",
+  "name": "zentao_bug_7245",
+  "source_extraction_id": "5bde5d8b83544cf6a30053797b0f7c3f",
+  "peer_id": "gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

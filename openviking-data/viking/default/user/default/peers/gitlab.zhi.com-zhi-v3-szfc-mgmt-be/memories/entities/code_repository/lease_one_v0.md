@@ -1,4 +1,4 @@
-# Lease One Thing V0 Repository
+# Lease One Thing V0 Repository（记录）
 Legacy V0 repository used as a read-only reference for story1546 interface migration.
 
 ## Repository Facts
@@ -12,7 +12,6 @@ Legacy V0 repository used as a read-only reference for story1546 interface migra
 - QshyRemoteResultParser.java and YuanquSuoYouQuanZhengVo.java.
 - LeaseRecordController.java, LeaseLesseeController.java, and LeaseLessorController.java.
 - orchestrate op:full previously failed during full orchestration.
-
 
 <!-- MEMORY_FIELDS
 {

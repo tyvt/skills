@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-25 the 房屋坐落 separator fix was verified in the dev 8120 environment (物业管理→物业管理区域信息→隆舜园→楼幢「2」→房屋清单弹窗): all 10 rows showed the dash format with the first row as 隆舜园2-1单元-101 instead of the previous 隆舜园21单元101; the screenshot self-checked as valid (1256x581) and was presented, and the user confirmed the result and chose 提交并推送.
 # 2026-11-25 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: **Verified in production build**: dialog 房屋坐落 now shows `隆舜园2-1单元-101` (was `隆舜园21单元101`) — separator correctly inserted between 楼幢号-单元-室号 across all rows. Now let me capture screenshot evidence per the frontend verification gate.
@@ -9,6 +9,7 @@ On 2026-11-25 the 房屋坐落 separator fix was verified in the dev 8120 enviro
 
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/zentao-6677/verified-20261125-095737.png>)
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: User confirmed verification passed and chose "提交并推送". Let me load the `submodule-commit` skill and proceed.
+
 
 <!-- MEMORY_FIELDS
 {

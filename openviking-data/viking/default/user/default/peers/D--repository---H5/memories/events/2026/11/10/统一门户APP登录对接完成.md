@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户要求按《统一门户 APP 端登录接口文档 v1.0.0》对接；助手在 uni-app (Vue 3) H5 项目完成 APP 三重登录对接：新增 src/utils/portalAuth.ts（5 个接口封装），改 auth store、login-design 页、systems 页与 theme.css；vue-tsc 类型检查与 npm run build 均通过（exit 0），改动未提交。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=D--repository---H5]**: 根据文档对接
@@ -40,6 +40,7 @@ The integration is complete and verified (typecheck + build both exit 0). Let me
 - 仓库声明了 `tools/testing` 工作区与 `playwright` 脚本，但目录和配置实际缺失，故验证以 **typecheck + build** 为准（均通过），未跑单测/E2E。
 
 改动未提交。需要我提交（仅 commit / commit+push）还是暂不处理？
+
 
 <!-- MEMORY_FIELDS
 {

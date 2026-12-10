@@ -1,4 +1,5 @@
-# Task3014 VisitLog Gateway Diagnosis
+
+# 任务3014 visitLog 网关诊断
 This entity records the 2026-12-02 task3014-visitlog chain conclusions about the visitLog gateway and visit counting; captcha/login 404 root causes are in "zhi2_g_captcha" and "zhi2_g_login_404", and original goals/handoff todos are in the hop16 handoff document.
 
 ## Chain Context
@@ -11,7 +12,6 @@ This entity records the 2026-12-02 task3014-visitlog chain conclusions about the
 - The test database had no `T_VISIT_LOG` (only 6 tables, none with visitLog); the dev database had `T_VISIT_LOG`; per user rule, work switched to the development-environment gateway and continued finding the dev gateway address and service-expand location.
 - On 2026-12-02 hop3, option 1 "make the local service discoverable by the company gateway" was disproved: dev nacos `service-expand` already had 3 instances including local `192.168.1.129:9610`, yet 8167 still returned 404; the company gateway fixed-forwarded `/v2.0/article/visitLog/*` to `172.10.1.2:8080` article main service rather than routing by nacos; blocker needed re-decision between option 2 (nginx targeting local 9610) and option 3 (backend deployed to company test environment), see hop3 handoff.
 - On 2026-12-02 hop4 correction: hop3's 8167 was the test gateway, while document §5's authoritative target was dev; the wrong gateway caused the 404; dev gateway `suzhufang.shiqu.suzhou.dev.zhi.com/api/v2.0/article/visitLog/count` returned 200 and could route visitLog, with `x-proxy-url` pointing to dev-side `172.10.1.1:8080` (not local 9610); option 1's disproof only held for test, not dev; the blocker could be bypassed by dev gateway without backend route/nginx changes; user decided to add a local G-dev site (8166 idle), see hop4 handoff.
-
 
 <!-- MEMORY_FIELDS
 {

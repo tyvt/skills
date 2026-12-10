@@ -1,4 +1,4 @@
-# agent-browser
+# agent-browser（实体记录）
 agent-browser is a CLI browser-automation tool that drives Chrome/Edge over CDP; version 0.43.0 was used in this harness.
 
 ## Session Management

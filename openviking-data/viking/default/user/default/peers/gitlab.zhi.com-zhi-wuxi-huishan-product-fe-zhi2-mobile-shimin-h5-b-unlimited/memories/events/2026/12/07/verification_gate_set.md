@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the handoff for bug 7315 set a frontend verification gate requiring agent-browser real-device screenshots, user confirmation, then git commit/push and Zentao writeback with images.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Error: cannot read "D:\plan\物业手持B端\HANDOFF-CHAIN-bug7315-scene-photo-hop1-20261207-1621.md": the .md extension does not declare a supported image format; read_image accepts PNG/JPEG/WebP/GIF files, including extension-less files in those formats
@@ -21,6 +21,7 @@ On 2026-12-07, the handoff for bug 7315 set a frontend verification gate requiri
 - DBX 拉取/附件分析、5 处 label 定位、worktree 快照、计划审核通过、5 处文案改动落地、构建 PASS、nginx 启动、登录页账号密码已填。
 
 现在续接第 1 项。先确认浏览器会话、nginx、暂存文件是否仍存活，并加载所需 skill。
+
 
 <!-- MEMORY_FIELDS
 {

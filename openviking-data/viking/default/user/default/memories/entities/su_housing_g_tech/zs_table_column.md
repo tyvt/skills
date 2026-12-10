@@ -1,4 +1,4 @@
-# Zs Table Column
+# Zs Table Column（记录）
 The reusable 苏住房G table column component renders dict, tag, switch, image, index, link, and formatted cells inside `el-table-column`.
 
 ## Cell Rendering
@@ -21,7 +21,6 @@ The reusable 苏住房G table column component renders dict, tag, switch, image,
 ## Lifecycle
 - `beforeDestroy()` calls `this.zsTable?.unregisterFlexColumn()` when `registeredAsFlex` is true, then resets the flag; `handleRemoteSort(sort)` uses `this.$attrs.onSort || this.$attrs['on-sort']` and calls `handler(this.$attrs.prop, sort)` when it is a function.
 - The component imports `dictTag` from `../dict-tag/dict-tag.vue` and `getType` from `@/utils/index`.
-
 
 <!-- MEMORY_FIELDS
 {

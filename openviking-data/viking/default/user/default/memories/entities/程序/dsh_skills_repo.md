@@ -1,4 +1,4 @@
-# dsh_skills_repo
+# dsh skills repo（实体记录）
 DSH skills and plugin repository at D:/repository/skills; runtime directory C:\Users\Administrator\.dsh\skills points to it; audit_status is valid as of 2026-11-27T12:28:29+08:00 because worktree-snapshot, submodule-commit, and memory_audit were confirmed in skills/README.md and dsh/AGENTS.md-100, with repository facts consistent.
 
 ## Structure And Plugins
@@ -23,6 +23,16 @@ DSH skills and plugin repository at D:/repository/skills; runtime directory C:\U
 - worktree-snapshot/scripts/snapshot.ps1 ran successfully with `main | dirty=5 | 6e166ee91796`; submodule-commit/SKILL.md contains only the 7-step checklist (as of 2026-11-10/11).
 - On 2026-11-26 the agent-guard gate still needs a dsh web restart for runtime effect, is in warn grayscale, and should be promoted to block after stabilization; violation registry cleanup (C3=32/C4=7) was not done this round and needs a separate plan (dry-run→apply plus credential backfill).
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "dsh_skills_repo",
+  "source_extraction_id": "c72f8502db5a43fc96736d377b31b406",
+  "version": 8,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

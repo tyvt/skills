@@ -1,6 +1,8 @@
-- Avoid retrying or bypassing credential fences; choose a non-credential path instead.
-- Treat dsh-ops credential locations as blocked for reads, writes, copy or move destinations, replace targets, and removal.
-- Changing the DSH permission selector does not remove the credential fence.
+
+- 避免重试或绕过凭据围栏；改用非凭据路径。
+- 将 dsh-ops 凭据位置视为禁止读取、写入、复制或移动目的地、替换目标和删除。
+- 更改 DSH 权限选择器不会移除凭据围栏。
+
 
 <!-- MEMORY_FIELDS
 {

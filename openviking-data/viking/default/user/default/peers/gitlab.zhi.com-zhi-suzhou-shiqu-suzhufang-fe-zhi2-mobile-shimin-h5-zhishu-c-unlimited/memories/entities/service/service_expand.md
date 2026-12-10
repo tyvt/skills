@@ -1,4 +1,4 @@
-# service-expand
+# service-expand（实体记录）
 service-expand is a backend module under the 苏住房C repository at `D:\repository\苏住房C` that is an independent git repository with its own `.git` directory.
 
 ## Repository Structure

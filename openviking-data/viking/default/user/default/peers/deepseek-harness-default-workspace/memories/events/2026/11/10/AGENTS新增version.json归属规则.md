@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户建议、助手在 AGENTS.md 收尾条8新增规则：build 产物（如 version.json）禁止提交，脏了用 git checkout -- 还原。已随本地提交 e2414c3b 落地。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...cost-meter 15k→10k：这条拖了两轮了，落地它。
@@ -18,6 +18,7 @@ version.json 明确归属：要么加进 .gitignore，要么 AGENTS.md 写“bui
 | version.json 归属 | ✅ | AGENTS.md 收尾条 8：build 产物禁止提交，脏了 `git checkout --` 还原 |
 
 提交：按你的选择仅本地提交 `e2414c3b`（只含 AGENTS.md、DBX.md 两个文件，未推送）。`selftest.mjs` 与 `tool-call-hygiene/SKILL.md` 的遗留改动仍留在工作区。...
+
 
 <!-- MEMORY_FIELDS
 {

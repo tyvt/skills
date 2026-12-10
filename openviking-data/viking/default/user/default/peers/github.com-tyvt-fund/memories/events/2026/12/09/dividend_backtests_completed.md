@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 The user stated that backtests for H30269, 000922, and 930955 had been completed and that the dividend index scope was locked to those three indices, with 931446 excluded.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...txt:937 | 已跑完三只红利指数逐个回测，口径已锁定并写入长期记忆：**红利类 = H30269 + 000922 + 930955**（931446 不在列）。
 C:\Users\Administrator\AppData\Local\Temp\fund_alloc_hits....
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户要求在 dsh/AGENTS.md 顶部「编排器选型」附近加三行索引（会话时间硬约束、二次ask拦截、e2e预检、定位顺序/lint指向skill），只加索引不加细节；助手实施后系统回读确认生效 (2026-11-13)
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: AGENTS.md 的改动（只加索引，不加细节）
@@ -18,6 +18,7 @@ P0-4 lint 模板	skill 命令原文 + 一句预期说明	中	~60s + 少读基线
 索引	AGENTS.md 三行	必做	保证上述被加载
 一句话：P0-1、P0-3 必须 hook 硬卡（动作缺失可判定，硬卡零误伤）；P0-2、P0-4 落 skill（语义顺序，硬卡必误伤）；AGENTS.md 只做索引入口，避免越写越厚被模型跳过。
 出个计划给我
+
 
 <!-- MEMORY_FIELDS
 {

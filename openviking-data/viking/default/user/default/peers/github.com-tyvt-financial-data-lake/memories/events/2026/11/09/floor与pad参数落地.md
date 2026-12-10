@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，助理经独立 worktree（分支 feat/targetyld-floor）修改 config.js、final_portfolio_v3.py、README.md、holding.sqlite，自测全过，合并回 main（提交 89eaa08c）；本地共 30 个未推送提交，按用户选择未推送。
 # 2026-11-09 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-financial-data-lake]**: 按你选的参数继续调整：floor 3.0 + pad 0.5。再走一次独立 worktree。
@@ -35,6 +35,7 @@
 **兴蓉、唐山港依然买不了。** 下限降到 3.0 对它们没有帮助——卡住它们的是「当前股息率必须 ≥ 历史均值 + 0.5 垫」这个判定本身：这两只当前股息率低于自身历史均值（价格相对历史偏贵），任何正的安全垫都会把它们挡住。floor 只决定了均值很低的标的（如均值 2.0 → 目标 3.0）怎么兜底。
 
 也就是说，「不再用 4.8 一刀切」已经做到，但「让低股息标的进买入清单」需要动判定逻辑，不只是调参数。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,16 +1,17 @@
-# Nine Metrics Handoff
-The handoff chain document recorded P0 cost, commit status, and follow-up work for the backtest nine-metrics refactor on 2026-12-05.
 
-## Handoff
-- Equivalent cost was 1.05M at the cap, with hop 1 of 10.
-- The 9-section document was `D:/plan/fund/HANDOFF-CHAIN-回测HTML红框九项指标-hop1-20261205-110309.md`.
-- The next hop was `session-6358039b…`; delivery occurred at 11:03:47 with `new_once`, hop 1 to hop 2, and the session stopped under the hard instruction.
+# 九项指标交接
+交接链文档记录了 2026-12-05 回测九项指标重构的 P0 成本、提交状态与后续工作。
 
-## Commit And Push
-- The user explicitly requested commit and push without a second confirmation.
-- Only `backtest_html.py` changed (173 additions and 44 deletions, no submodules), upstream was `origin/master`, and `git commit` succeeded as a local code commit.
-- `git push origin master` first hit a transient network reset, then `github.com:443` was confirmed failing (curl 20s timeout); the gh-proxy.com mirror was reachable but push hung over 10 minutes, judged an interactive credential prompt; credentials were being investigated and push was not completed.
-- Follow-up work was to restore the push to `origin/master`, verify the remote head, and clean `_regen_html.py` and `_check.js`.
+## 交接
+- 等效成本在上限处为 1.05M，为 10 跳中的第 1 跳。
+- 九节文档是 D:/plan/fund/HANDOFF-CHAIN-回测HTML红框九项指标-hop1-20261205-110309.md。
+- 下一跳是 session-6358039b…；投递发生在 11:03:47，使用 new_once，从第 1 跳传到第 2 跳，会话按硬指令停止。
+
+## 提交与推送
+- 用户明确要求提交并推送，无需二次确认。
+- 只有 backtest_html.py 变更（新增 173 行、删除 44 行，无子模块），上游是 origin/master，git commit 作为本地代码提交成功。
+- git push origin master 首次遇到瞬时网络重置，随后确认 github.com:443 连接失败（curl 20 秒超时）；gh-proxy.com 镜像可达，但推送挂起超过 10 分钟，判定为交互式凭据提示；正在排查凭据，推送未完成。
+- 后续工作是把推送恢复到 origin/master、核对远端 head，并清理 _regen_html.py 与 _check.js。
 
 
 <!-- MEMORY_FIELDS

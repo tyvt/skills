@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，助手修改 ~/.dsh/token-guard/lib/index.js（capPwsh 结构化返回、读取类>200行头120尾40落盘）、selftest.mjs（新增测试矩阵）、cordis.patch.yml（新增 pwshReadMaxLines 等配置），node selftest.mjs 全绿，备份于 ~/.dsh/token-guard/_bak_20261112-160336，改动未提交，需重载生效。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: # 会话 token 成本分析：agent 调用可优化项
@@ -147,6 +147,7 @@ Let me re-run selftest.
 该 token-guard 目录是 `~/.dsh` 下的插件（非 `D:\repository\skills` 的 git 仓库）。需要我把这次改动**提交**吗，还是**暂不处理**（保持文件已改、未提交）？
 
 相关文件：计划 [token-guard-pwsh-read-cap.md](.plan/token-guard-pwsh-read-cap.md)
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, process 5072 was started at 16:36:27 while the hosts Redis change was made at 16:46:20; the assistant concluded no restart had occurred after the cleanup and port 9606 still had stale Redis state.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: 你刚才改完重启了吗
@@ -24,6 +24,7 @@ CommandLine                                                                     
 所以当前进程仍带着旧状态运行——它启动时redis 解析还指向 `127.0.0.1`+portproxy，删改动后没重启，redisson 持有的连接已失效，这正是本地 9606 带 token 请求挂住的原因。
 
 要验证"不需要 redis 改动也能跑"，得**用干净环境重启一次**：杀掉 5072，在已删除 redis 改动的状态下重新启动。要我现在重启吗？
+
 
 <!-- MEMORY_FIELDS
 {

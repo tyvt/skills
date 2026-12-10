@@ -1,4 +1,6 @@
-- For filesystem cleanup and other destructive operations, first enumerate the proposed cleanup items and wait for explicit user confirmation before executing anything.
+
+- 对文件系统清理及其他破坏性操作，先列出拟清理项并等待用户明确确认后再执行任何操作。
+
 
 <!-- MEMORY_FIELDS
 {

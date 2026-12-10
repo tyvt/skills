@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 A 2026-12-05 full-window A/B3 backtest concluded that removing the near-90-day low filter for H30269 and 000922 added 128 and 170 buys, worsened maximum drawdown by only 0.71pp and 0.14pp, and improved the discount rate plus the triggered/non-triggered gap; both indices were set to `buy_max_above_low_pct=None` while the PE percentile cap, 252-day high drawdown threshold, and A/B1 spread percentile remained unchanged.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...121 |     "buy_mid_range_max_above_low_pct": BUY_MID_RANGE_MAX_ABOVE_LOW_PCT,
@@ -28,6 +28,7 @@ A 2026-12-05 full-window A/B3 backtest concluded that removing the near-90-day l
 145 |         "buy_pe_percentile_max": 74,
 146 |         "buy_max_above_low_pct": None,
 147 |         "buy_min_drawdown_from_high_pct": 0.10,...
+
 
 <!-- MEMORY_FIELDS
 {

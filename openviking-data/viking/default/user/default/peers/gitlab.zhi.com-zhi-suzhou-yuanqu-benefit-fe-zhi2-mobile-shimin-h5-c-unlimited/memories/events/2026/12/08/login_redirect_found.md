@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, opening `http://localhost:8201/#/pages_sinking_fund/apply-list?projectId=1` rendered the title "维修申请", but the captured 1256x988 PNG showed a login page, so visual verification did not reach the changed page.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [agent-browser] launched browser
@@ -21,6 +21,7 @@ RC=0
 image/png image, 1256x988 px, 48292 bytes
 </content>
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The screenshot shows a **login page**, not the changed apply-list page — the app redirects unauthenticated users to login. This is not valid verification evidence. Let me check for saved test credentials before asking the user.
+
 
 <!-- MEMORY_FIELDS
 {

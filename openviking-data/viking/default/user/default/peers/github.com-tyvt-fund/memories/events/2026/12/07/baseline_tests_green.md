@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 the fund repository baseline test suite passed with 84 tests green before the add-on ladder implementation began.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -38,6 +38,7 @@ started background job bash-2081d9de72c647dd ("跑基线测试区分预存错误
 **assistant [peer=github.com-tyvt-fund]**: 基线测试后台运行中。现在实施步骤1-2（阶梯配置 + 倍数函数）。
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\config\dividend.py has been updated successfully.
 **assistant [peer=github.com-tyvt-fund]**: 基线 84 passed（全绿）。继续步骤2：倍数函数改调 `get_addon_ladder`。
+
 
 <!-- MEMORY_FIELDS
 {

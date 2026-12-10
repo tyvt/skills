@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，zhi2-web-admin 修复 layout/components/AppMain.vue：原代码用 router.currentRoute.query.formMode 访问路由参数，在 Vue Router 4 中 router.currentRoute 是 ref 而非路由对象，导致 undefined；改为使用组件内 this.$route 并加空值保护。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】10b68c5e-e8dd-4ad6-b706-b4db9da0103d
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

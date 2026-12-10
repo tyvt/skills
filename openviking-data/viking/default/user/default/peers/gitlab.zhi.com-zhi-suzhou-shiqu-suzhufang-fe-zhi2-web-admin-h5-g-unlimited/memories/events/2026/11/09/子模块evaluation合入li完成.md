@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 苏住房G 子模块 zhi2-web-admin 的 develop/v2.6.2-suzhufang-evaluation 合并入 develop/v2.6.2-suzhufang-li：先整合远程 -li 新增的2个提交（销户申请1411、预警默认检查项），再合入 origin/evaluation 最新信用申报UI（2298/2306）增量，均无冲突自动合并（ort 策略），最终 -li = e964dce88，已推送远程。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: develop/v2.6.2-suzhufang-evaluation合并到develop/v2.6.2-suzhufang-li，主子都合并，然后提交推送
@@ -35,6 +35,7 @@ Let me merge `origin/develop/v2.6.2-suzhufang-evaluation` into the submodule `-l
 Now the parent repo. Parent `-li` needs to merge `origin/develop/v2.6.2-suzhufang-evaluation` (latest, a9a5c55) and then update the gitlink to `e964dce88`. Parent `-li` is not checked out anywhere — I'll create a dedicated worktree for the parent merge (separate from the submodule's bug5897).
 
 Let me check parent `-li` current state and create a worktree.
+
 
 <!-- MEMORY_FIELDS
 {

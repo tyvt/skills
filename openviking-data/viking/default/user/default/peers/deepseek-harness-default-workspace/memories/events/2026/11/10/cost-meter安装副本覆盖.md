@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户要求落地 cost-meter 15k→10k，助手发现源码已是10k但安装副本 profiles\web\node_modules\dsh-cost-meter\lib\index.js 仍为15k，用源码覆盖后核验为 ?? 10_000；重启 web 后新会话生效，运行中不生效。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...cost-meter 15k→10k：这条拖了两轮了，落地它。
@@ -18,6 +18,7 @@ version.json 明确归属：要么加进 .gitignore，要么 AGENTS.md 写“bui
 | version.json 归属 | ✅ | AGENTS.md 收尾条 8：build 产物禁止提交，脏了 `git checkout --` 还原 |
 
 提交：按你的选择仅本地提交 `e2414c3b`（只含 AGENTS.md、DBX.md 两个文件，未推送）。`selftest.mjs` 与 `tool-call-hygiene/SKILL.md` 的遗留改动仍留在工作区。...
+
 
 <!-- MEMORY_FIELDS
 {

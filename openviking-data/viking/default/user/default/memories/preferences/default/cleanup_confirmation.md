@@ -1,4 +1,6 @@
-- Prefers to review cleanup/deletion candidates one by one and confirm each individually before any files are removed.
+
+- 偏好逐项审查清理/删除候选，并在删除任何文件前对每一项单独确认。
+
 
 <!-- MEMORY_FIELDS
 {

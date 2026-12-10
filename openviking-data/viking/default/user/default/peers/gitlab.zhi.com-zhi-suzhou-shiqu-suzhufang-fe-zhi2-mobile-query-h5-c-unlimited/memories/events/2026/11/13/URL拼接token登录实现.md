@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13，在苏住房防汛C端移动查询H5（uni-app H5）中实现URL拼接token自动登录功能。新增 src/utils/request.ts 的 peekUrlToken() 与 stripUrlToken()，改写 src/App.vue 的 onLaunch（isTokenAlive 重构为 validateAndLoadUser），index.html 增加 referrer meta，tests/request.test.ts 新增7个用例。全仓45个单元测试通过，npm run build 退出码0。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 支持url拼接token直接完成登录相关操作
@@ -51,6 +51,7 @@ Let me check how existing tests set URL (portal.test.ts) for a working pattern.
 
 Let me update the todo and do a final review of the diff before wrapping up.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The changes are in 4 files as planned. Everything verified. Now update todos and ask about commit method (per AGENTS.md收尾).
+
 
 <!-- MEMORY_FIELDS
 {

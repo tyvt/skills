@@ -1,14 +1,16 @@
-# Estate Manage Repository
-A software repository the user develops and debugs, located at D:\repository\estate-manage.
-## Location
-- Repository root: D:\repository\estate-manage.
-- Contains the zhi2-autonomy and zhi2-property modules.
-## Local Development
-- The zhi2-autonomy service runs locally on port 9606.
-- Local machine IPs are 192.168.1.129 and 172.27.48.1.
-## Dev Gateway
-- The frontend dev API gateway domain is unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com.
-- Nginx forwards /api/v2.0/, /zhi2/, /zhi2-dev/, and /zhi2-test/ paths to that gateway domain.
+
+# Estate Manage 仓库
+用户开发调试的一个软件仓库，位于 D:\repository\estate-manage。
+## 位置
+- 仓库根目录：D:\repository\estate-manage。
+- 包含 zhi2-autonomy 和 zhi2-property 模块。
+## 本地开发
+- zhi2-autonomy 服务在本地 9606 端口运行。
+- 本机 IP 为 192.168.1.129 和 172.27.48.1。
+## 开发网关
+- 前端开发 API 网关域名为 unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com。
+- Nginx 将 /api/v2.0/、/zhi2/、/zhi2-dev/ 和 /zhi2-test/ 路径转发到该网关域名。
+
 
 <!-- MEMORY_FIELDS
 {

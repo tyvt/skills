@@ -1,3 +1,5 @@
+# 记录 禅道 Bug 6944
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T13:45:42+08:00

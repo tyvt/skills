@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user reported a bug in the Suzhou Real Estate Integrated Service Platform's 用款计划备案 (fund plan filing) detail page under Presale Fund Bank Supervision. After deleting the 2号楼 row from the 高层（7层以上）毛坯 sub-table of project 1102验证小区 (监管项目 1102验证小区(2)), clicking the blue +选择 button opened the 选择楼幢 dialog where 2号楼 was visible and could be checked, but after clicking 确认 the dialog closed and the sub-table still showed 共 0 条记录 — the selected building data did not persist. Earlier screenshots showed the 选择楼幢 dialog with 暂无数据. The assistant began investigating AppropriateTable.vue's setData/handleAdd/handleDelete logic but completed no fix in this session.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 根据截图，页面情况如下：
@@ -54,6 +54,7 @@ On 2026-12-09, the user reported a bug in the Suzhou Real Estate Integrated Serv
    - 子表区域仍显示“共 0 条记录”，列表为空。
    - 即：弹窗中可见已删除的“2号楼”且能勾选、能确认，但勾选的数据未能落地回子表。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 现象明确：**删除成功，但再次「选择楼幢」勾选并确认后，子表仍为空（数据未落地）**。现在查部署面板拿复现地址，并读上轮修复的记忆与当前代码。
+
 
 <!-- MEMORY_FIELDS
 {

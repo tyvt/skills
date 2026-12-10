@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, after the user reported that the index investment signal display repeated the same data, the assistant identified duplicate values (close price shown twice, 252-day high three times, the buy condition twice) and a wrong value (the explanation block showed buy limit 31,224.69, which is the high itself, instead of the correct 29,663.46), plus an empty 'buy at ≤—' field and a threshold displayed as ≥0% instead of ≥5%. The assistant proposed a simplification plan and the user approved it by selecting the recommended option. The approved plan keeps only one 'buy limit 29,663.46' field, moves the drawdown percentage, close price, 252-day high and buy condition into an ⓘ hover tooltip without repeating field values, removes the standalone '252-day high' field and the 'current DCA' label, and applies the same rules to all indexes. The threshold discrepancy (≥0% versus ≥5%) was flagged but remained unconfirmed in this session.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 是的，这三块基本在复读同一组数据，而且里面还藏着一处**数值矛盾**：
@@ -17,6 +17,7 @@ On 2026-12-07, after the user reported that the index investment signal display 
 
 确认后我会先出计划再动代码。
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"dedup_plan","selected":["按精简方案改（推荐）"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

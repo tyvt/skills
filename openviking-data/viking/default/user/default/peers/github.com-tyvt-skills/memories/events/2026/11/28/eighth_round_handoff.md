@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 8 handoff on 2026-11-28 from 13:15-13:22 hit the P0 cost threshold and wrote D:/plan/skills/HANDOFF-CHAIN-OpenViking记忆随机抽查审计-20261128-hop1-20261128-1315.md with 9 sections: section 5 had chain_id/hop=1/maxHops=10, section 4 listed only the unfinished apply, section 6 had the complete 45-candidate result.json array, and section 8 had no-redo items. It scheduled schedule-fb6cf37a at 13:22:31 as target=new_once and confirmed it at the top of schedule_list. The next-session task was to restore Ollama/1933 via openviking-autostart, rerun apply only, check skips, and output the step 4 brief. In the 13:22-13:34 continuation, services were healthy so no autostart skill load was needed; apply was rerun only, the skip was checked and reported as expected body_changed_since_select, the step 4 brief was delivered, and the chain ended without hop2.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 8 handoff on 2026-11-28 from 13:15-13:22 hit the P0 cost threshold and wro
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

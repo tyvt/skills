@@ -1,3 +1,5 @@
+# vite launch editor（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T17:53:48+08:00
@@ -19,6 +21,16 @@ verdict_note: 苏住房G vite.config.js-425 使用 env.VITE_LAUNCH_EDITOR !== "f
 - 涉及文件：zhi2-web-admin/vite.config.js、env/.env、env/.env.test、env/.env.production、package.json
 - 所属项目：苏住房G；来源会话：31b1bd1f-868a-41df-9b2d-8d9b9ada1333、3a7a7b5c-0f3b-4e2f-a4c6-b3d9d30c9c69；代码基线：fb3e960
 - vite.config.js 316-367 行插件按 env.VITE_LAUNCH_EDITOR !== "false" 展开，中间件取 env.VITE_EDITOR || "cursor"。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "vite_launch_editor",
+  "source_extraction_id": "a62e595feba04ff1a28335d435f6b094",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

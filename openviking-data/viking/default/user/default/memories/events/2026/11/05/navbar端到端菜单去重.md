@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，zhi2-web-admin 修复 tests/e2e/navbar-sidebar-accessibility.spec.js：视口恢复后顶栏与「更多功能」下拉含相同菜单（如设施设备、账套管理）导致重复点击与重复侧栏遍历；在「更多功能」块前声明 handledMoreMenuTitles 集合记录已点标题，遍历剩余顶栏时若已处理则 continue 并打日志跳过。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】344c0c06-43c8-4c79-8a3f-b72dd67a7024
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

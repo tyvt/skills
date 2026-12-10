@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, curl probes against gateway 8080 found that POST /leaseContract/c/mine and POST /leaseContract/c/user/loginByTicket returned HTTP 404 with message 'No static resource', indicating the gateway was not forwarding /leaseContract/c/* routes to the presale service; C-end API integration remained blocked pending route and controller mapping checks.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...dist/build/h5/assets/leaseContract.L4AlWXrv.js
@@ -14,6 +14,7 @@ HTTP=404
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
 === 8080 ===
 HTTP=404...
+
 
 <!-- MEMORY_FIELDS
 {

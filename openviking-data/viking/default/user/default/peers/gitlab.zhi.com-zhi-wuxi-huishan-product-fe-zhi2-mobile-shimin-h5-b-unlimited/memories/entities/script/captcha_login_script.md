@@ -1,15 +1,18 @@
+# captcha-login.mjs（实体记录）
+
+
 # captcha-login.mjs
-`D:\repository\skills\captcha-recognizer\scripts\captcha-login.mjs` is a closed-loop captcha-login helper for the Huishan property handheld H5 backend.
+`D:\repository\skills\captcha-recognizer\scripts\captcha-login.mjs` 是惠山物业手持端 H5 后台的闭环验证码登录助手。
 
-## Workflow
-- Reads the code API as JSON, extracts an image field with `pickImageField()`, and uses `uuid` or `uuidStr` with a non-empty base64 image.
-- Solves the captcha by passing base64 through `solveFromBase64()` on stdin without writing a file; empty answers or solve failures trigger a new image attempt.
-- Posts login JSON with `username`, AES-encrypted `password`, `code`, and `uuid`, then extracts a token from the response; headers are `Content-Type: application/json`, `Accept: application/json`, and `User-Agent: Mozilla/5.0`.
-- `logoutOnce()` emulates logical DELETE by POST with `Authorization: Bearer <token>` and `zs-method: delete`.
+## 工作流
+- 以 JSON 读取验证码接口，用 `pickImageField()` 提取图片字段，并使用带非空 base64 图片的 `uuid` 或 `uuidStr`。
+- 通过 stdin 将 base64 传给 `solveFromBase64()` 来识别验证码，不写文件；空答案或识别失败会触发重新取图。
+- 提交登录 JSON，包含 `username`、AES 加密的 `password`、`code` 和 `uuid`，然后从响应中提取 token；请求头为 `Content-Type: application/json`、`Accept: application/json` 和 `User-Agent: Mozilla/5.0`。
+- `logoutOnce()` 通过 POST 并附带 `Authorization: Bearer <token>` 和 `zs-method: delete` 来模拟逻辑 DELETE。
 
-## Execution And Limits
-- `main()` parses `--base`, `--user`, and password from `CAPTCHA_PASSWORD` or `--password`, loops `cfg.rounds`, optionally logs out, redacts token plaintext, prints JSON or lines, and exits 2 when any round fails.
-- The generic HTTP flow omits the frontend's required `sign`, `nonce`, `timestamp`, and `zhi-project-id` headers.
+## 执行与限制
+- `main()` 解析 `--base`、`--user` 以及来自 `CAPTCHA_PASSWORD` 或 `--password` 的密码，循环 `cfg.rounds`，可选登出，对 token 明文脱敏，输出 JSON 或行，任一回合失败则 exit 2。
+- 该通用 HTTP 流程省略了前端必需的 `sign`、`nonce`、`timestamp` 和 `zhi-project-id` 请求头。
 
 <!-- MEMORY_FIELDS
 {

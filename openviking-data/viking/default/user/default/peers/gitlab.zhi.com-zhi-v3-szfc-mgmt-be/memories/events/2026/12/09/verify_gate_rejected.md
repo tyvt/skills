@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, after the 12-page story1546 verification contact sheet was presented, the user selected "Not passed, needs rework" but did not identify a specific page; when asked for the rework scope, the user replied that the images had already been sent.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 拼图自检通过：12 页均渲染为 uni-app **默认导航栏**（`<` 返回 + 居中标题，取 pages.json 值），手写 header 已删净，main 区无错位。图中的 `model="xxx"`/`{{birthday}}` 字面量与 index「请求失败」分别是 v-model 未接、VITE_BASE_API 未注入（对应未完成项 2/3/4 的数据接线），**非布局缺陷**。
@@ -16,6 +16,7 @@ Presented C:\Users\Administrator\AppData\Local\Temp\story1546-verify\certificate
 
 从拼图自检看，高概率缺陷是：部分表单页直接暴露了 Vue 模板字面量，如 `model="reasonOwnerType"`、`{{birthday}}`、`{{certNo}}`（stepHouseInfo / stepLeaser / stepTenantry / addPersonInfo），以及 index 的「请求失败」提示。请确认返工范围。
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: {"answers":[{"id":"rework_scope","selected":[],"custom":"图片发过了"}]}
+
 
 <!-- MEMORY_FIELDS
 {

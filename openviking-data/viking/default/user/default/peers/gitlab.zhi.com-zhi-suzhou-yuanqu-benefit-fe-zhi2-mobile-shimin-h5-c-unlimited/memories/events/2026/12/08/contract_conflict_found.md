@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the handoff recorded a contract conflict: frontend mapApplyRow reads maintenanceApplyNo as id, maintenanceName as applyName, sortName as objectType, facilityName as objectName, displayState as status, and applyTime or createTime as applyTime; fetchProjectApplyList reads res?.data or res?.rows, and apply-list.vue builds itemList from row.id and row.applyName, so the new VO must preserve these keys or expose matching keys instead of only using applyNo/applyName/objectType/objectName.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...68 | - **VO 字段契约冲突（事实 8）**：务必对齐前端 `mapApplyRow`，勿照抄 hop4 建议的 applyNo/applyName/objectType/objectName。...
@@ -8,6 +8,7 @@ On 2026-12-08, the handoff recorded a contract conflict: frontend mapApplyRow re
 27 |
 28 | ## 未完成
 29 | 1. **后端新接口（核心剩余）**：C 端「按项目+用户查可选维修申请」，落点见第 5 节 5 步，VO 字段按第 3 节事实 8 修正。...
+
 
 <!-- MEMORY_FIELDS
 {

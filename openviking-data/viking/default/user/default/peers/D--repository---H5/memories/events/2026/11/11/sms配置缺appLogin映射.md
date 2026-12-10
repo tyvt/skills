@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 联调发现 Nacos application.yml 的 sms.sources 仅有 SMS_LOGIN，缺 appLogin 映射，致 /sms 报「未找到对应的templateCode」；待办为在 Nacos 增加 appLogin 模板 code 并启用 liquibase 或补跑分支 changelog。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=D--repository---H5]**: 这是门户后端代码，分支用feature/feat-dzc-261111
@@ -18,6 +18,7 @@ Let me pre-seed `appLogin:13598941413` = `123456` (raw string) and go straight t
 ## 给你/后端的待办（这两项属发布配置，未擅自改共享环境）
 1. 在 Nacos `application.yml` 的 `sms.sources` 增加 `appLogin: SMS_xxxxxx`（验证码模板 code）。
 2. dev 环境启用 liquibase 或补跑上述 3 个 changelog，避免其它环境同样缺列。...
+
 
 <!-- MEMORY_FIELDS
 {

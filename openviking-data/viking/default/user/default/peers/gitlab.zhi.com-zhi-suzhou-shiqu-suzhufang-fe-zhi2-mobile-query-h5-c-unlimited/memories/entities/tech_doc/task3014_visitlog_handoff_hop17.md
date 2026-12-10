@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-task3014-visitlog-hop17-20261202-1527
+# HANDOFF-CHAIN-task3014-visitlog-hop17-20261202-1527（实体记录）
 记录 `task3014-visitlog` 链 hop16 执行与交接状态，写于 2026-12-02；第 4 节为 hop15 交接状态，当前诊断见 `task3014_visitlog_gateway_diagnosis`。
 
 ## 位置与链路
@@ -17,7 +17,6 @@
 ## 待定项与下一步
 - 新会话置顶无法通过现有工具核验（ops_discover_tools 无匹配能力）；本跳成本触顶（155k>150k）停手交由 hop18。
 - hop18 接续待用户裁决：推进 fix a → G 登录 → 纯前端 UV 1→2 截图 → 验证门 → 三分支提交 + 禅道回写 + 清产物；任务真正完成（UV=2 截图 + 三分支提交 + 禅道回写 + 清产物）前链路不终止。
-
 
 <!-- MEMORY_FIELDS
 {

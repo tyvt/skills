@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the 双创 integer-multiplier tooltip fix was verified. For 000688 科创50 at historical date 2026-09-14 (close 1,528.27, drawdown 30.8%), the tooltip showed date and close as its first two lines, no decimal suggested multiplier, a 回撤加码 line with strict >20%→2倍/>30%→3倍 rules showing current 3倍, and an integer 倍投 3倍 row; control NDX 纳指100 at 2026-01-14 (25,465.94) showed no multiplier row. Screenshots C:/Users/Administrator/AppData/Local/Temp/fundtip-3x-full-20261209-100504.png and C:/Users/Administrator/AppData/Local/Temp/fundtip-nomult-20261209-100518.png were shown as evidence, and the user confirmed verification passed.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -24,6 +24,7 @@ On 2026-12-09, the 双创 integer-multiplier tooltip fix was verified. For 00068
 **user [peer=github.com-tyvt-fund]**: Presented C:\Users\Administrator\AppData\Local\Temp\fundtip-3x-full-20261209-100504.png
 Presented C:\Users\Administrator\AppData\Local\Temp\fundtip-nomult-20261209-100518.png
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"verify","selected":["验证通过，提交并推送"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

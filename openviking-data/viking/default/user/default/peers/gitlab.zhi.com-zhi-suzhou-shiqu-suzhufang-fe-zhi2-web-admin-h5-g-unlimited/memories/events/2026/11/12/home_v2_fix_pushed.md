@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 User chose to commit and push the completed narrow-screen UI fixes for 苏住房G home V2 (图1 region/date overlap and 图2 card title wrap/tab overflow). On 2026-11-12, assistant committed the 3-file change (index-v2.vue, SectionCard.vue, SegTabs.vue) as 486e5e384 to zhi2-web-admin branch develop/v2.6.2-suzhufang and pushed to origin; then updated parent repo gitlink to db9e2b0d and pushed. Both remote SHAs verified consistent.
 # 2026-11-12 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: User chose 提交并推送. Per rules, load `submodule-commit` skill for the fixed order.
@@ -19,6 +19,7 @@ User chose to commit and push the completed narrow-screen UI fixes for 苏住房
 | 问题 | 修复 |
 |---|---|
 | **图1**：窄屏区域栏与统计周期日期重叠、tab 超出 | 区域栏改 flex 布局；...
+
 
 <!-- MEMORY_FIELDS
 {

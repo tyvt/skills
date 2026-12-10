@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the assistant read ZenTao story 1497 comments and concluded that comment 106206 was authoritative over handoff document line 23 for the remaining 1497 frontend scope.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 工具名是 `dbx_execute_query`。交接文档已读过禅道详情，但「11 类业务跳转」的具体清单未在第 4/9 节展开——这是实施必须的精确信息（不算重跑已完成项）。一次性拉取备注与 spec：
@@ -39,6 +39,7 @@ Error [DBX_TOOL_ERROR]: Server error: `ERROR 1054 (42S22): Unknown column 'objNa
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 禅道 106206 清单已取全。关键澄清：**备注里真正未实现的业务跳转只有 ⑥⑧⑩→表决结果统计页、②③预算/决算待定（用户已确认走通用详情）、B 公告已读未读**；交接文档第 23 行「④⑤⑦⑨⑩ 详情页复用聚合接口」与备注不符——以禅道原文为准。
 
 现在只读盘点 dev-v2 现有公告/消息页，确认实施差距（不改代码）：
+
 
 <!-- MEMORY_FIELDS
 {

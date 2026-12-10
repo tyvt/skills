@@ -1,4 +1,4 @@
-# ZenTao Daily Effort Log Task
+# 禅道 Daily Effort Log Task
 A recurring DSH task that completes ZenTao work logs for the previous Shanghai day by converting fixed bugs into tasks and writing effort entries.
 
 ## Schedule And Scope
@@ -21,7 +21,6 @@ A recurring DSH task that completes ZenTao work logs for the previous Shanghai d
 - Before creating a task, query `SELECT id FROM zt_task WHERE fromBug=bug.id`; reuse an existing task instead of duplicating it.
 - Step 4: total work T is 8h minimum; if the last git commit of D is after 18:00, T = 8 + hours after 18:00 (20:00 gives 10h; 17:58 gives 8h); if no commits, T is 8h.
 - Step 5: distribute T by resolution-time order across the day's tasks, including bug-converted tasks and other task effort rows, with per-entry adjustments so the total equals T; all `consumed` values must be multiples of 0.1h, so 8h over 15 rows uses ten 0.5h and five 0.6h entries, never 0.53/0.54/0.55.
-
 
 <!-- MEMORY_FIELDS
 {

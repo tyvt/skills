@@ -1,3 +1,5 @@
+# 记录 dsh-token-models（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T19:15:21+08:00
@@ -18,6 +20,26 @@ DSH 面板中用于统计各模型 token 用量与耗时的插件。
 ## 关系
 - 数据源：.costs.jsonl 含 elapsed 字段（秒级）。
 - 运行端点：GET /api/token-models/orchestrator-usage 当前仅返回 model,prompt,completion,total,calls,roles，无 elapsedSec。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH面板插件",
+  "name": "dsh_token_models",
+  "source_extraction_id": "1aeaf8ff404d4c37936b5faa34a6f949",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH面板插件",
+  "name": "dsh_token_models",
+  "source_extraction_id": "1aeaf8ff404d4c37936b5faa34a6f949",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

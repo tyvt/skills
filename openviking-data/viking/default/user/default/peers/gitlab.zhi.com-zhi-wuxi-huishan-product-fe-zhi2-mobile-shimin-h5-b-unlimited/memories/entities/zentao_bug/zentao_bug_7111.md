@@ -1,4 +1,4 @@
-# ZenTao Bug 7111 Homepage Pending Counts
+# 禅道 Bug 7111 Homepage Pending Counts
 
 ZenTao bug 7111 was closed on 2026-12-01: the homepage "报事/报修待办" pending counts now show real numbers instead of `--`, using the work-order paging API with `orderStatusList=1,2,3` and its `total`.
 

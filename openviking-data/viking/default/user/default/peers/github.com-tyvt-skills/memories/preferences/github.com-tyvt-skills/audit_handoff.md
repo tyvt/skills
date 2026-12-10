@@ -1,11 +1,13 @@
-- When a mandatory P0 handoff is triggered, load the handoff skill first and follow its required format.
-- Before writing the handoff, capture the full current state, get the current time, and write a 9-section document with exact paths and state.
-- Preserve concrete handoff identifiers: chain ID, hop number, max hops, next-hop schedule ID, delivery time, and whether the task was created.
-- Schedule the next hop with the required four-item prompt; if the computed time is already past, recompute a fresh future time.
-- If the first task-create attempt fails and no task was created, retry creation with the fresh future time instead of assuming scheduling succeeded.
-- Stop the current audit session after a mandatory P0 handoff when the cost cap is reached, leaving unresolved verification and brief output to the next session.
-- In the final handoff response, separate completed substantive work, key unresolved items, handoff document path, and next-hop instructions.
-- Terminate the audit chain as soon as all pending handoff items are cleared, even when the current hop is below the maximum; do not schedule the next hop when completion criteria are already met.
+
+- 触发强制 P0 交接时，先加载 handoff skill 并遵循其规定格式.
+- 写交接前，先捕获完整当前状态、取得当前时间，并写一份含精确路径与状态的 9 节文档.
+- 保留具体的交接标识：chain ID、跳数、max hops、下一跳排程 ID、投递时间，以及任务是否已创建.
+- 用规定的四要素 prompt 排定下一跳；若算出的时间已过，重新计算一个未来的新时间.
+- 若首次建任务失败且并未建出任务，用新的未来时间重试创建，而不要假定排程已成功.
+- 达到成本上限时，在强制 P0 交接后停止当前审计会话，把未解决的验证与简报输出留给下一会话.
+- 在最终交接回复中，分开列出已完成的实质工作、关键未决项、交接文档路径与下一跳指示.
+- 待办交接项一清空就终止审计链，即使当前跳数低于上限；完成标准已满足时不要再排下一跳.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# MetaRouting
+# MetaRouting（实体记录）
 评估元决策策略的基准，最贴近“planner 该不该自己答”。
 
 ## Description
@@ -11,6 +11,17 @@
 ## Significance
 - 对应编排器“planner 50% 直接回答”问题，即何时该直接答 vs 走工具。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "评测基准",
+  "name": "metarouting",
+  "source_extraction_id": "1ce698b76d62418e9cd86dce74fedae1",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

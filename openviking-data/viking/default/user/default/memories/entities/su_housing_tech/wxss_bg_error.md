@@ -1,3 +1,5 @@
+# 记录 WXSS local background image causes render-layer error（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T15:22:31+08:00

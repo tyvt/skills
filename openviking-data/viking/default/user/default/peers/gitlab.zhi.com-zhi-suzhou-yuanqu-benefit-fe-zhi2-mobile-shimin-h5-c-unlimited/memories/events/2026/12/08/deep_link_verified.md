@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, clicking the test announcement '东湖大郡花园一期维修资金预算公示(深链测试)' (msgId=2130202032359874561) on the announcement page navigated to /pages_sinking_fund/apply-list?projectId=64162&stage=Y, confirming deep-link navigation works; the destination showed '暂无维修申请记录' due to the documented listProjectApply real-project empty limitation.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -16,6 +16,7 @@ On 2026-12-08, clicking the test announcement '东湖大郡花园一期维修资
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Deep-link navigation works: click routed to `/pages_sinking_fund/apply-list?projectId=64162&stage=Y`. The apply-list shows "暂无维修申请记录" — this is the documented `listProjectApply` real-project empty limitation (hop13), not a deep-link bug. Let me verify the read/unread UI by returning to the announcement page.
+
 
 <!-- MEMORY_FIELDS
 {

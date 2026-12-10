@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, investigation for the Suzhou housing flood-control C-end H5 project found that the direct gateway domain returns frontend HTML with HTTP 405 for POST login requests, so E2E login cannot use it directly. The working route is the local nginx reverse proxy on 127.0.0.1:8150 and 127.0.0.1:8161, where /api/ forwards to unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com; the older 8095 proxy pointed to backend 9211, which was down. The captcha endpoint /api/v2.0/code returns a base64 JPEG image recognizable by captcha-recognizer, and the login endpoint is /api/v2.0/security/auth/login.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 网关域名返回前端 HTML 兜底（POST 405），直接打不通 API。记忆里 E2E 用本地 nginx 反代 8095（`/api-auth/`→9211）走 API 登录。先探这些本地端口是否还在。
@@ -78,6 +78,7 @@ uuid= fb4400d592484364a955942e86e94021 imgBytes= 3166 keys= msg,code,data,captch
 
 [exit code: 0]
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 7
+
 
 <!-- MEMORY_FIELDS
 {

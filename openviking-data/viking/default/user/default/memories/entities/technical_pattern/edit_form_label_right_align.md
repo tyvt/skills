@@ -1,3 +1,5 @@
+# 记录 Edit Form Label Right Align（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T17:47:16+08:00

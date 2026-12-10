@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, verification of the regenerated HTML showed nonempty condition arrays: 399006 had 4 conditions, 000688 had 5, 000922 had 2, and NDX had 2; PEG/quantile details stayed fixed while multiplier fields appeared only for dual-innovation codes.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 验证 conditions 是否已回填且逐日随日期变化。
@@ -13,6 +13,7 @@ NDX conds 2 first_detail "0.0%�����5%��" mult_last None
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: conditions 已回填（399006=4条、000688=5条、红利/NDX=2条，倍数仅双创）。但注意 detail 是 PEG/分位类无 recompute 项，逐日原样回显（符合计划灰区②）。需确认有 recompute 类的低点/高点条件能随日期变化——检查 399006 是否有此类条件及逐日差异。
+
 
 <!-- MEMORY_FIELDS
 {

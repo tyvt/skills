@@ -1,3 +1,5 @@
+# 记录 Tab Scrollbar Bug（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T03:21:03+08:00

@@ -1,4 +1,4 @@
-# Suzhou Real Estate V3 Backend Repository
+# Suzhou Real Estate V3 Backend Repository（记录）
 Local Git repository used for the Suzhou real estate detection V3 backend codebase.
 
 ## Location
@@ -10,7 +10,6 @@ Local Git repository used for the Suzhou real estate detection V3 backend codeba
 - The zhishu-external module contains Suzhou Yuanqu rent custom controllers.
 - The common-api module contains remote user APIs and user domain DTOs.
 - The zhi3-presale module contains BdcVerificationClient under lease contract third-party code.
-
 
 <!-- MEMORY_FIELDS
 {

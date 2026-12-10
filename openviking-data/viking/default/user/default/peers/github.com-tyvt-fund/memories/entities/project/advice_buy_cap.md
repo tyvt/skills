@@ -1,4 +1,4 @@
-# Advice Buy Cap
+# Advice Buy Cap（记录）
 The fund repository's advice buy-cap cleanup removes visible buy upper-limit wording from index signal output and adjusts trend and detail rendering.
 
 ## Scope and Gate
@@ -15,7 +15,6 @@ The fund repository's advice buy-cap cleanup removes visible buy upper-limit wor
 - On 2026-12-07 `us_index_signal.py` was updated twice, `backtest_html.py` once, and `web/advice_engine.js` twice.
 - The displayed `build_advice_by_code` imported `tencent_symbol_for_index` and added `tencentSymbol` from `realtime_quote` to each `by_code` entry.
 - Work paused before regeneration with tests and JavaScript syntax checking as the next step.
-
 
 <!-- MEMORY_FIELDS
 {

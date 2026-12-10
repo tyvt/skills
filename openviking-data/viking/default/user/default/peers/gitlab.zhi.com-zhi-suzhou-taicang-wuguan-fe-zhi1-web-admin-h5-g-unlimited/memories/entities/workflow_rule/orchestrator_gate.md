@@ -1,12 +1,15 @@
+# Orchestrator Gate（记录）
+
+
 # Orchestrator Gate
-Orchestrator Gate is an environment gate that requires a plan before the first landed change in any project.
+Orchestrator Gate 是一个环境门禁，它要求在任何项目中首次落地改动前先有计划。
 
-## Rule
-- It blocks code or style changes when no todo_write plan has been listed.
-- It applies project-wide and across working directories before the first landed change.
+## 规则
+- 当没有列出 todo_write 计划时，它会阻止代码或样式改动。
+- 它在首次落地改动前对所有项目和所有工作目录生效。
 
-## Observed Behavior
-- It reports the attempted write path and instructs calling todo_write with files or steps before retrying.
+## 观察到的行为
+- 它会报告被尝试写入的路径，并提示在重试前调用 todo_write 列出文件或步骤。
 
 <!-- MEMORY_FIELDS
 {

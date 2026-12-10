@@ -1,4 +1,4 @@
-# ZenTao Bug 7025
+# 禅道 Bug 7025
 The home-page key-data navigation card title on zhi2-web-admin (Suzhou Housing G) wrapped and was obscured by its value when the left menu was expanded; hop2 on 2026-11-26 completed the fix, commit/push and ZenTao write-back, ending the chain on Section 4 clearance rather than a hop limit.
 
 ## Symptoms
@@ -21,7 +21,6 @@ The home-page key-data navigation card title on zhi2-web-admin (Suzhou Housing G
 - Deploy panel correction: the stale `frontend_url` 8101 was changed to local=8165 and test=8167, with other fields unchanged.
 - Cleanup, done only after the image was in-session and landed in ZenTao: browser sessions `b7025*` closed, `zentao-7025/` directory and all `bug7025-*.png` deleted.
 - Handoff: hop1 wrote a 9-section document `D:/plan/苏住房G/HANDOFF-CHAIN-bug7025-key-data-nav-hop1-20261126-1700.md` and scheduled `schedule-b4d95690...` at 17:01:43; hop2 finished all 7 Section-4 todos with no hop3. The `maxHops:10` frontmatter conflicted with Section 48/AGENTS.md "no hop limit, judge by Section 4 clearance", so the latter was followed.
-
 
 <!-- MEMORY_FIELDS
 {

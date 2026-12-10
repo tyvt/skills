@@ -1,4 +1,4 @@
-# ZenTao Bug 7047
+# 禅道 Bug 7047
 Card for the 惠山二期G zhi2-web-admin-h5 owner-account opening-detail pagination defect and its 2026-11-27 closure.
 
 ## Defect and Cause

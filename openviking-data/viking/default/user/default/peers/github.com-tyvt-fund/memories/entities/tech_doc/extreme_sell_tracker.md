@@ -1,4 +1,4 @@
-# Extreme Sell Tracker
+# Extreme Sell Tracker（记录）
 ExtremeSellTracker in sell_trailing.py implements staged take-profit for dual-innovation indexes using valuation, floating gain, and post-A drawdown.
 
 ## Implementation
@@ -22,7 +22,6 @@ ExtremeSellTracker in sell_trailing.py implements staged take-profit for dual-in
 ## CN Broad Integration
 - cn_broad_valuation_sell_fn returns no sell unless cfg.sell_extreme_enabled, then calls the per-index tracker with snapshot code set to index_code.
 - evaluate_cn_broad_sell first checks cn_broad_sell_enabled, uses criterion "分层止盈卖出" when sell_extreme_enabled, and defaults the sell reason to "自身PE分位+浮盈分层止盈"; fallback uses 50% gain and peak_since_last_buy.
-
 
 <!-- MEMORY_FIELDS
 {

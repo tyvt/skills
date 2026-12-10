@@ -1,4 +1,4 @@
-# Chart Hover Daily Metrics Handoff (Hop 6)
+# Chart Hover Daily Metrics 交接 (Hop 6)
 This entity records the 2026-12-08 fund repository P0 handoff (hop 6) and approved plan for showing real daily metrics when hovering historical trading days.
 
 ## Chain And Status
@@ -23,7 +23,6 @@ This entity records the 2026-12-08 fund repository P0 handoff (hop 6) and approv
 - Data-channel gap: `build_daily_table_range` only produced date/close/buy/buy_amount; `_table_to_series` dropped other columns; `__ADVICE_INLINE__` used `basis`, not `byCode`.
 - hop4 code changes were uncommitted; `agent-browser screenshot --full` loses hover tooltips, so use viewport screenshots saved to `$env:TEMP` with a timestamp and do not delete them before confirmation.
 - Do not run full-repo grep or read the whole `trade_inception_present.html` (2.7MB); use narrow grep.
-
 
 <!-- MEMORY_FIELDS
 {

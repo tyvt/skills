@@ -1,3 +1,5 @@
+# operate column contract（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T23:41:37+08:00
@@ -20,6 +22,16 @@ verdict_note: listMixins/table.js/zs-operate-column.vue 在苏住房G命中，mo
 - 涉及文件：zhi2-web-admin/src/views/system/operlog/index.vue、src/mixins/listMixins.js、src/mixins/table.js、src/components/zs-operate-column/zs-operate-column.vue
 - 所属项目：苏住房G；来源会话：6b87fa8d-f4b1-449c-ad47-3f43156f144d；代码基线：a945fa1
 - 区别：与 OperationBtnGroup 里 prop 与 computed 同名 businessName 互相覆盖不同，本条是两者都不存在导致整条 mixin 契约失效。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "operate_column_contract",
+  "source_extraction_id": "fa60d003d05a4982a4ab7a431b2de4be",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

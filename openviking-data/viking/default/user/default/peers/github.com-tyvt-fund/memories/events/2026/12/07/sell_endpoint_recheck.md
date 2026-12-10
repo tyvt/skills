@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the terminal-bias recheck used 8 valid 399006 endpoints and 5 valid 000688 endpoints; no-sell won 6/8 (75%) for 399006 but only 1/5 (20%) for 000688, with 399006 favoring selling only at 2023/2024 endpoints, 000688 favoring selling at the 2025 endpoint by +0.11pp, 2022/2023 unchanged because no sell triggered, and 000688's 2019/2020/2021 NaN endpoints excluded after the first report's `nan%` bug was fixed.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: Presented D:\repository\fund\output\ablation\cyb_dual_sell_sensitivity.md
@@ -46,6 +46,7 @@ Presented D:\repository\fund\output\ablation\cyb_dual_index_ablation.md
 5. **双层止盈 SOP** 先做月频回测验证，再决定是否上线。
 
 **待定**：以上 1-3 属于生产代码改动，需要你确认后我再出计划送审。当前工作区仅新增 2 个分析脚本（`output/` 在 gitignore 内），未改动任何生产文件。要我现在出改动计划吗？
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the pytest regression run for backtest_html.py passed with 21 tests and one DeprecationWarning about an invalid escape sequence near line 590.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 现在重生成并验证 conditions 非空。先 node --check（Python 无语法变化需 pytest 回归）。
@@ -13,6 +13,7 @@ backtest_html.py:590
 21 passed, 1 warning in 0.48s
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

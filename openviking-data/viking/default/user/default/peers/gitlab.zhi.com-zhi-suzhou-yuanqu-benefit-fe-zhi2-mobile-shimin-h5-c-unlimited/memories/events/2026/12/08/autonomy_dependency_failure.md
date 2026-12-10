@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the backend r2 Maven build for com.zhishu:zhi2-autonomy-server:2.6.1-SNAPSHOT failed dependency resolution because nexus-zhi and nexus-zs could not find zhi2-maintenance-api:2.6.1-SNAPSHOT, zhi2-benefit-api:2.6.1-SNAPSHOT, and zhi2-external-api:2.6.1-SNAPSHOT; the suggested resume command was mvn <args> -rf :zhi2-autonomy-server.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -28,6 +28,7 @@ EXIT=1
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The temporary patch fixed `property-api`; the build now reaches `autonomy-server` but fails on dependency resolution — `autonomy-server` (2.6.1-SNAPSHOT) requires `zhi2-maintenance-api:2.6.1-SNAPSHOT` etc. which don't exist in Nexus. This is a **pre-existing version-line mismatch** (autonomy is on 2.6.1-SNAPSHOT, maintenance on 2.5-SNAPSHOT) — not my code. Let me verify my maintenance modules compiled by building just those.
+
 
 <!-- MEMORY_FIELDS
 {

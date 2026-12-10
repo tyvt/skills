@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 评估 bge-m3-ov 参数优化空间，结论：num_ctx 8192 为 bge-m3 训练上限、num_batch 1024 已高于默认 512，无需改 Modelfile；temperature/top_p/num_predict 对嵌入无效。仅当提交队列明显积压时可设 OLLAMA_NUM_PARALLEL=2 与 OLLAMA_FLASH_ATTENTION=1，但本机无 nvidia-smi 看不清剩余显存，暂不建议改。2026-11-10 的失败是 Ollama 断连和 httpx 客户端被关掉，不是参数慢。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ollama的模型参数还有什么优化空间吗?
@@ -16,6 +16,7 @@ PARAMETER num_batch 1024
 昨天的失败是 Ollama 断连和 httpx 客户端被关掉，不是参数慢。保持常驻已经是对的设置。
 
 只有在提交队列明显排队时才值得动运行参数，而不是改 Modelfile：把 `OLLAMA_NUM_PARALLEL` 设为 2，并打开 `OLLAMA_FLASH_ATTENTION=1`。并行度按上下文倍数占显存，2 是这条 8192 上下文的上限，不要设到 4。本机没有 `nvidia-smi`，改之前看不清剩余显存，所以现在不建议改。
+
 
 <!-- MEMORY_FIELDS
 {

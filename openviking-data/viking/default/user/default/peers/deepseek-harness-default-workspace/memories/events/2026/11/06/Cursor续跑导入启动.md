@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06 在 memory-migration 目录后台启动 Cursor 全量续跑导入（命令 node import-local-sources.mjs --skip-extract --sources=cursor --skip-distill-if-ready，环境 OV_MAX_COMMIT_QUEUE=64），后台 job 为 pwsh-62bbf38e08b14bcf（running）。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 继续导入cursor对话到openviking，检查导入情况，导入质量，持续监控
@@ -15,6 +15,7 @@
 
 4. **持续监控**
    - 已建 **每小时** 提醒 `schedule-1dc49c3b-420c-4a2e-9723-4a3f03619545`：复查该 job、`import-local-sources-resume....
+
 
 <!-- MEMORY_FIELDS
 {

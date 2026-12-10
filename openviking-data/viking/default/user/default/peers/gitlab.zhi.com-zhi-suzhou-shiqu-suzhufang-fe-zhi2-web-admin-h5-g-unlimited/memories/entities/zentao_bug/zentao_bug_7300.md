@@ -1,3 +1,4 @@
+# 摘要
 # ZenTao Bug 7300 Refund Interest Dialog Not Opening
 ZenTao bug 7300 is a codeerror defect in zhi2-web-admin (Suzhufang) refund details; as of 2026-12-07 the failure was narrowed to a zs-dialog wrapper and stacking issue, but the root cause is unconfirmed and no code was changed.
 
@@ -25,6 +26,9 @@ ZenTao bug 7300 is a codeerror defect in zhi2-web-admin (Suzhufang) refund detai
 - A handoff was triggered at the hard cost threshold before the ancestor-chain check; file `HANDOFF-CHAIN-bug7300-refund-interest-dialog-hop2-20261207-105930.md` was created under the plan directory for the Suzhufang workspace for chain_id `bug7300-refund-interest-dialog`, hop 2, with DTSTART `20261207T105945`.
 - The next-step intent was to read the handoff and schedule the next hop; schedule completion was not confirmed in the captured conversation.
 
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

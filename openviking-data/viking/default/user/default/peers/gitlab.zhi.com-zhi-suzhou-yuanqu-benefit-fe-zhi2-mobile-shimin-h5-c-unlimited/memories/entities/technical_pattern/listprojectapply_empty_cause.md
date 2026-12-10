@@ -1,12 +1,14 @@
-# listProjectApply Empty Root Cause
-Direct G-side query listProjectApply?id=64162 returned total=0 rows=[], proving the empty result is unrelated to user-visible community checks.
 
-## Root Cause
-- Historical business filters in MaintenanceApplyServiceImpl.java:222-234, including `.isNull(maintenanceProjectCode)`, exclude real historical applications because they are already linked to a project.
-- The deep-link entry reuses the create-project select-apply endpoint, causing a semantic mismatch with the intended query.
+# listProjectApply 为空的根本原因
+G 侧直接查询 listProjectApply?id=64162 返回 total=0 rows=[]，证明该空结果与用户可见的社区校验无关。
 
-## Status
-- Finding recorded on 2026-12-08; the code was already finalized and compiled, and no code change was made in this session.
+## 根本原因
+- MaintenanceApplyServiceImpl.java:222-234 中的历史业务过滤条件（含 `.isNull(maintenanceProjectCode)`）会排除真实的历史申请，因为这些申请已关联到项目。
+- 深链入口复用了"创建项目-选择申请"端点，导致与预期查询产生语义错配。
+
+## 状态
+- 结论记录于 2026-12-08；相关代码当时已定稿并完成编译，本次会话未做代码改动。
+
 
 <!-- MEMORY_FIELDS
 {

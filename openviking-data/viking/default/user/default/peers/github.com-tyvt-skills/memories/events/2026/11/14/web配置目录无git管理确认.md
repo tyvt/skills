@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 确认 `~/.dsh/profiles/web` 是普通目录（非软链），完全不在任何 git 仓库下，批 1 计划中"受 git 管理、git checkout 回退"的措辞实际不成立，因此"仅提交"在该环境无法用 git commit 执行；同时确认 skills 仓里各插件的 bundle `cordis.patch.yml` 与 web profile 运行时的 `cordis.patch.yml` 是不同文件，二者无关。该结论已如实告知并交由用户选择替代方案。
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: `~/.dsh/profiles/web` 不是 git 仓。之前我假设"受 git 管理"（沿用批 1 计划措辞）是错的。查它是否在某个更大的 git 仓下，或根本不受版本控制。
@@ -12,6 +12,7 @@
 所以"仅提交"在本环境**无 git 可提交**——这批改动在 `~/.dsh/profiles/web/cordis.patch.yml`，是非版本控制文件。
 
 按 `clarify-first`，我不擅自猜测替代方案。如实报告这个事实，并给你选项。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户提出为 pwsh 新增独立模型池、在 node_execute 中用 subprocess 真实执行并生成真实回执，同时保留 mock_execution: true 作为默认兜底（用户确认后再手动改 false 放开真实执行）；助手提供了 config.yaml（execution.mock_execution、pwsh_timeout、tools.pwsh 模型池 workbuddy/deepseek-v4.1-flash 与 auto/hy3）与 node_execute 的 _run_pwsh/subprocess 代码，shell=False。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 请帮我补齐真实的工具执行链路：
@@ -86,6 +86,7 @@ if requested == "pwsh":
 ```
 
 `mock_execution: true` 时不调用 `subprocess`，回执里带上生成的命令，方便核对。改成 `false` 后，真实的 stdout、stderr 和退出码进入 `res.content`，`Set-Location` / `cd` 仍由现有 `_apply_env_delta` 写回 `cwd`。审查拒绝的命令不会走到生成，也不会执行。
+
 
 <!-- MEMORY_FIELDS
 {

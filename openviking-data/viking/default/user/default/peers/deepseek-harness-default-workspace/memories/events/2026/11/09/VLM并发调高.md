@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，用户批准评估后调整 VLM 并发；助手将 ov.conf 中 vlm.max_concurrent 由 4 改为 8，重启生效，复测 8 路并行 8/8 成功墙钟 3.2s 无饱和。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 1根治，2评估后调整，3评估没问题后清理
@@ -18,6 +18,7 @@
 - **复测：8 路并行 8/8 成功、墙钟 3.2s、延迟平稳无饱和**，吞吐翻倍。
 
 **③ 评估后清理卡滞任务 —— ✅ 已被重启自然解决，无需手动 cancel**...
+
 
 <!-- MEMORY_FIELDS
 {

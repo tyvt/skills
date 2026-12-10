@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，在 zhi2-mobile-shimin 的 src/App.vue 新增 stripTokenFromUrl()（读取 token 后立即用 history.replaceState 从地址栏剥离 token/isphone，处理 # 前与 # 后 query）与 isEntryRoute()（仅入口页 pages/login 消费 URL token）；在 src/pages/login.vue 新增 clearUrlToken() 实现 token 一次性消费，读取后立即清除 urlToken 缓存，阻断分享链接复用 token 的利用路径。uni build 构建通过，改动已编译进 dist。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 当前H5会做为web-view嵌入其他微信小程序，当用户分享小程序页面的，会携带url上的token，导致其他用户打开后直接使用了携带的token登录，获取了其他用户的登录状态
@@ -26,6 +26,7 @@ Let me implement:
 ### 验证
 - URL 剥离逻辑已用多组用例单测通过（`?token=&isphone=`、hash 内 token、子页、首/尾参数、其它参数保留均正确）。
 - `uni build` **构建通过**（`DONE Build complete....
+
 
 <!-- MEMORY_FIELDS
 {

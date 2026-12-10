@@ -1,4 +1,4 @@
-# config.js
+# config.js（实体记录）
 持仓面板的配置文件，由 final_portfolio_v3.py 导出生成。
 
 ## 内容
@@ -16,6 +16,17 @@
 - 面板读库内配置，改 config.js 后需在页面点「从 config.js 同步」才生效
 - 同步时在单个 SQLite 事务中只更新 cfg、cfgSyncedAt、cfgSource，提交前与备份逐表比对其他数据
 - 下次重跑 final_portfolio_v3.py 会把本文件整份覆盖回脚本自算组合
+
+<!-- MEMORY_FIELDS
+{
+  "category": "配置文件",
+  "name": "config.js",
+  "source_extraction_id": "e2e3b8fb28c54872a9a553b30677199e",
+  "peer_id": "github.com-tyvt-financial-data-lake",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

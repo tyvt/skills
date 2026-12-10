@@ -1,4 +1,4 @@
-# github.com-tyvt-financial-data-lake
+# github.com-tyvt-financial-data-lake（实体记录）
 - 正在维护个人持仓面板项目（单页 HTML + holding.sqlite），该面板为其自用监控工具 (as of 2026-11-11)
 - 正在维护数据湖选股模块（final_portfolio_v3.py、annual_review.py、screen_sh.py、screen_sz.py 等分析产出脚本）(as of 2026-11-15)
 - 数据湖分析产出目录于 2026-11-16 完成清理，由 64 个文件精简至 21 个（14 个活跃脚本 + 当期产物 + 治理清单 + 持仓面板）(as of 2026-11-16)

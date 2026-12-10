@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the plan for showing the hovered historical trading day's recommendation metrics, suggested ChiNext/STAR multiplier, and price change in the backtest chart tooltip was marked approved with human confirmation recorded.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...bytes=4876.]
@@ -13,6 +13,7 @@ On 2026-12-08, the plan for showing the hovered historical trading day's recomme
 9 |
 10 | ## ① 前因后果
 11 | 回测面板 hover 图表时 tooltip 只显示单行历史日期/收盘/MA200。用户要求 hover 历史某交易日 D 时，tooltip 显示 **D 那一天**的建议指标（每指标一行）+ D 日双创倍数 + D 日涨跌幅，随 hover 日期变化。hop1 已交付「今天实时卡片」口径（无日期参数，所有日期都显示今天的值），被用户明确否决；...
+
 
 <!-- MEMORY_FIELDS
 {

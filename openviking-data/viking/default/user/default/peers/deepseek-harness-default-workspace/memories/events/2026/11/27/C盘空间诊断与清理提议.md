@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-27，用户请求整理C盘清理清单。已完成扫描：C盘共150GB、已用142.6GB、仅剩7.4GB，C:\Users占80.6GB为主要占用。%TEMP%占22.3GB为最大目标，含335个agent-browser-chrome-*目录（约12GB）、306个dsh-workspace-changes-*（约4.58GB）、Ollama 0.40.13安装包临时文件（1.56GB）、旧仓库克隆cjbwg-old-repo（0.81GB）、Playwright下载包（0.48GB）与临时profile（0.33GB）、散文件约1.7GB。npm缓存3.55GB，企业微信WXWork 6.13GB，.dsh数据（sessions 0.99GB、dsh-ops 0.77GB、attachments 0.65GB），.m2 0.54GB、.cache 0.28GB、pnpm-cache 0.27GB。仅清点未删除任何文件，并提议按浏览器残留→dsh-workspace-changes→npm缓存顺序清理以回收约20GB、剩余空间回到约27GB；.dsh与WXWork不动，执行时逐批确认并避开在用文件，等待用户确认是否执行。
 # 2026-11-27 (Friday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: C盘空间又快慢了，整理一个清单我看看
@@ -40,6 +40,7 @@
 **建议动作顺序**：先清浏览器残留（12 GB）→ dsh-workspace-changes（4.5 GB）→ npm 缓存（3.5 GB），三步就能回收 ~20 GB，把剩余空间拉回 27 GB 左右。
 
 要不要我按这个顺序直接执行清理？执行时我会逐批确认、避开正在使用的文件，`.dsh` 和 WXWork 这类不动。
+
 
 <!-- MEMORY_FIELDS
 {

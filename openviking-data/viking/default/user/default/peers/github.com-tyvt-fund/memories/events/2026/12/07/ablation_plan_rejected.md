@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 the first review rejected the dividend B gate ablation plan at D:/plan/fund/20261207-1645-dividend-b-gate-ablation.md with score 22/100. Two P0 blockers: the plan body only said 'see plan_path' without script path, ablation values, run command, or outputs, and the change-type task lacked kind/verify declarations. P1 warnings concerned process-local env overrides that do not write production thresholds and handling backtest failure or empty results. The assistant planned to fix the frontmatter and isolation notes and resubmit with only plan_path.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/20261207-1645-dividend-b-gate-ablation.md","approved_sha256":"85a822a1fc7f18b0066d10939f30fdfb8e592c683d7db1ee4f5ea006ebb163ed","approved_version":1,"verdict":"reject"}
@@ -22,6 +22,7 @@ On 2026-12-07 the first review rejected the dividend B gate ablation plan at D:/
 
 [Tokens] Prompt: 1977, Completion: 2465
 **assistant [peer=github.com-tyvt-fund]**: 打回的两个 P0 都是送审方式问题：我在 `plan` 参数填了"见 plan_path"，审核器把这句当正文了；另外要求显式声明 kind/verify。我修正计划 frontmatter 和隔离说明，然后只用 plan_path 重送。
+
 
 <!-- MEMORY_FIELDS
 {

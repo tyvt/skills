@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-24 the diagnosis of ZenTao task 2768 (惠山维修资金 表决 url problem) traced the empty voting list to `index.vue:304`, which sets `decisionType` from the second segment of the route name (`maintain` → `MAINTAIN`, otherwise `OWNERS`); because the 维修资金表决 menu's route name does not contain `maintain`, the page requested `/estate/ownerDecision/list` with `OWNERS` while the dictionary maps 维修资金表决 to `MAINTAIN`, and the table header showing 「关联业务编号」 confirmed the wrong branch.
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=task&f=view&id=2768

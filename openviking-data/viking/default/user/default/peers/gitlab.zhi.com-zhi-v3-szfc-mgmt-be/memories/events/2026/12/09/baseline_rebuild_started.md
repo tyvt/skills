@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, after locating JDK 17 at D:\sdk\apps\temurin17-jdk\17.0.20-101, JAVA_HOME was switched from JDK 8 and a background Maven rebuild of zhi3-presale was started to establish a baseline compile before continuing work.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
@@ -31,6 +31,7 @@ D:/sdk/apps/temurin8-jdk/8.0.504-1/release -> JAVA_VERSION="1.8.0_504"
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 找到 JDK 17（`D:\sdk\apps\temurin17-jdk\17.0.20-101`）。用 JAVA_HOME 切到 17 重跑编译，后台落日志。这是验证门禁要求的基线编译。
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
 started background job bash-378612ed80984e9a ("用 JDK17 后台重跑 zhi3-presale 编译")
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# captcha-recognizer
+# captcha-recognizer（实体记录）
 
 位于 D:\repository\skills 仓库的验证码识图技能，核心脚本为 scripts/solve-captcha.mjs。
 
@@ -18,6 +18,17 @@
 ## 待办
 - 阈值触发的合法性校验与低置信重试两项增强按用户建议暂缓，未实施。
 - 修复计划留档于 .plan/captcha-model-fix.md，目前仍是未跟踪文件。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "技能/工具",
+  "name": "captcha-recognizer",
+  "source_extraction_id": "ea33a1dc5f9a42c1861736fd22831fff",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

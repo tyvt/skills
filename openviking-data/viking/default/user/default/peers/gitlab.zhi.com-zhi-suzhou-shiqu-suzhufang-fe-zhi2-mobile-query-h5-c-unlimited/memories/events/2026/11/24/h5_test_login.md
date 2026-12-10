@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-24 the agent logged into the local nginx 8095 build of the flood-control C-end mobile query H5 using the test account `zsbase` found in the project `.env`; the graphic captcha was recognized as 3 and login succeeded, landing on the app home.
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: OpenViking search failed (server disconnected) — I won't retry that form. Let me check the .env auto-login note.

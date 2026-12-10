@@ -1,0 +1,58 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-30bfb047-c348-4aaf-bb0e-3ab874d5d883/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T06:56:41.174718+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/ov_wait_false_timeout.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, `ov write --wait` was found to systematically time out after about 60 seconds even though the write landed and the memory was readable; a plain `ov write` without `--wait` succeeded in about 1 second. This false-timeout acknowledgment bug made the decision-extraction driver loop without advancing its saved state.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: WRITE FAIL elapsed=60.1s err=ov write viking://user/default/memories/entities/decisions/estate-manage/data-property-1d4e8751.md --from-file C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmppntq_ev1.md --wait\n\n╭─ Request Timeout ──────────\n**assistant [peer=github.com-tyvt-skills]**: Root cause found: `ov write --wait` hangs 60s then times out, yet the memory already exists in ov. This is a false-timeout loop — writes land but the CLI waits for server processing that never acknowledges. Let me verify the memory is actually stored.\n**user [peer=github.com-tyvt-skills]**: ---\ndecision_id: estate-manage/data-property-1d4e8751\nsource_repo: estate-manage/data-property\ncommit_sha: 1d4e8751e8a6dc6f23ccecf00adcf02b3eb7c365\ncreated: 2026-04-23\ndedup_key: f2ca06d3489252a7\n---\n\n# Merge branch 'feature/feat-35603' into 'develop/v2.6.1'\n\nrefactor(controller): 将维护模块控制器路径从maintenance更改为dataProperty\n\nSee merge request zhishu/wuguan/data-property!6\n**assistant [peer=github.com-tyvt-skills]**: Writes land but `ov write --wait` times out at 60s under a saturated server — causing false-timeout loops. Let me check whether the stuck PID 33072 is saturating the server and whether a plain write (no `--wait`) lands fast, in one call.\n**user [peer=github.com-tyvt-skills]**: PID33072 alive cpu=0.0625 ws=14MB start=11:24\nNOWAIT OK did=estate-manage/data-property-1d4e8751\nelapsed_ms=971 exit=0\n**assistant [peer=github.com-tyvt-skills]**: **Root cause confirmed**: `ov write --wait` systematically times out at 60s (PID 33072 is idle, not saturating), but the write **lands** — the memory is readable, and a plain `ov write` (no `--wait`) succeeds in ~1s. The driver loops on false timeouts and never advances state because `process_repo` saves state only after a full repo completes.\n\nThe doc's driver is therefore non-convergent as-is. I'll run a TEMP driver that reuses all of `extract_decisions.py`'s content/URI/dedup/state logic but overrides only the broken `--wait` acknowledgement — no repo files touched."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/nowait_driver_workaround.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, a temporary driver `drive_extract_nowait.py` was created in Temp to reuse `extract_decisions.py`'s content, URI, dedup, and state logic while overriding only the broken `--wait` acknowledgment; it processed 106 repositories with 0 failures in its first 90-second pass.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: <path>C:\\Users\\Administrator\\AppData\\Local\\Temp\\drive_extract_nowait.py</path>\n<type>file</type>\n<content>\nCreated file\n</content>\n**assistant [peer=github.com-tyvt-skills]**: The build-gate is a generic trigger; this is a Python TEMP script. I'll satisfy it with `py_compile`, then launch the driver.\n**user [peer=github.com-tyvt-skills]**: started background job pwsh-811d59c00b4a4db0\n**user [peer=github.com-tyvt-skills]**: lines=111 OK=106 FAIL=0\nOK   物业手持B端 written=0 skipped=0\nOK   相城G written=0 skipped=0\nOK   省协会G/zhi2-web-admin written=0 skipped=0\nOK   省协会G written=0 skipped=0\nOK   租赁一件事V0 written=0 skipped=0\nOK   租赁一件事V1 written=0 skipped=0\nOK   考评子系统G端 written=0 skipped=0\nOK   考评子系统H5 written=0 skipped=0\nOK   苏住房C/zhi2-mobile-shimin written=0 skipped=0\nOK   苏住房C written=0 skipped=0\nstate done_sha=353 decisions=301"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/decision_extraction_completed.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the nowait decision-extraction driver finished processing all 141 repositories with 0 failures, leaving state at done_sha=466 and decisions=405.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: OK=141 FAIL=0\nDONE LINE: DRIVER_NOWAIT done ok=141 failed=0 done_sha=466 decisions=405\nstate done_sha=466 decisions=405"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/decision_coverage_verified.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, re-running the nowait driver wrote 0 memories with state stable at done_sha=466 and decisions=405, and a read-only count confirmed all 1934 decision commits were covered with 0 uncovered.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: OK=141\nDONE: DRIVER_NOWAIT done ok=141 failed=0 done_sha=466 decisions=405\ntotal_written_on_rerun=0\nstate done_sha=466 decisions=405\n...\n**user [peer=github.com-tyvt-skills]**: total_decision_commits=1934 covered=1934 uncovered=0"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/batch_decision_commit.md",
+                "memory_type": "events",
+                "after": "# Summary\nCommit b0c0d0b20 added Phase2 batch decision memory extraction and retrying transient ov write errors.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...b0c0d0b20 feat(memory-pipeline): Phase2 批量决策记忆提取 + ov write 瞬时错误重试\n0b2cbd59e feat(memory-pipeline): Phase0 write layer and config..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/write_layer_commit.md",
+                "memory_type": "events",
+                "after": "# Summary\nCommit 0b2cbd59e added Phase0 write layer and config for the memory pipeline.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...b0c0d0b20 feat(memory-pipeline): Phase2 批量决策记忆提取 + ov write 瞬时错误重试\n0b2cbd59e feat(memory-pipeline): Phase0 write layer and config..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/decision_script_change.md",
+                "memory_type": "events",
+                "after": "# Summary\nAs of 2026-12-10, scripts/memory-pipeline/extract_decisions.py was modified, with its diff stat showing one file changed by one insertion and one deletion.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: M scripts/memory-pipeline/extract_decisions.py\n?? scripts/memory-pipeline/extract_state.json\n---log---...\n...\n**user [peer=github.com-tyvt-skills]**: ...---diff stat---\n scripts/memory-pipeline/extract_decisions.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/state_file_untracked.md",
+                "memory_type": "events",
+                "after": "# Summary\nAs of 2026-12-10, scripts/memory-pipeline/extract_state.json was untracked in the repository.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: M scripts/memory-pipeline/extract_decisions.py\n?? scripts/memory-pipeline/extract_state.json\n---log---..."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 8,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

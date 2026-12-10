@@ -1,4 +1,4 @@
-# BuildingsTable.vue
+# BuildingsTable.vue（实体记录）
 价格备案申请详情页「楼幢」子表组件。
 
 ## Description
@@ -13,6 +13,17 @@
 ## Relations
 - 属于 zhi2-web-admin 子模块
 - 参考实现为 houseinfo/index.vue
+
+<!-- MEMORY_FIELDS
+{
+  "category": "源代码文件",
+  "name": "BuildingsTable.vue",
+  "source_extraction_id": "d7cdcc76a2cc40dc8317a1270c45bc32",
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# ZenTao Bug 7357: Site Survey Management Blank Page
+# 禅道 Bug 7357: Site Survey Management Blank Page
 Bug 7357 was a ZenTao code error where clicking Site Survey Management (现场踏勘管理) opened a blank page in Gusu maintenance fund management; on 2026-12-08 the fix was verified locally and the page rendered fully, but ZenTao status was not written back in that session.
 ## Basic Information
 - Reported by zszhangguojian on 2026-12-08 15:00:24 and assigned to tiany at the same time; deadline 2026-12-09.

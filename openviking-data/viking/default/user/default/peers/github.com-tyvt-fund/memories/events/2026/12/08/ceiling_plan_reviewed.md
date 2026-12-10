@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the plan `fund/20261208-1120-buy-ceiling-relation.md` passed review with 86/100 and no P0 blockers; the review recorded `approved_sha256` `34016ba4d3546a11a6d05b315d639467b8f50a834b141ef67b7d53705513af36` and `approved_version` 1, flagged P1 issues to reuse `_format_pct_threshold`, make `recomputeCondition` suffix extraction compatible with old or no-suffix detail text, and add e2e or screenshot coverage for detail preservation after realtime recomputation, and noted human confirmation was required before code changes.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"plan_key":"fund/20261208-1120-buy-ceiling-relation.md","approved_sha256":"34016ba4d3546a11a6d05b315d639467b8f50a834b141ef67b7d53705513af36","approved_version":1,"verdict":"pass"}
@@ -26,6 +26,7 @@ On 2026-12-08, the plan `fund/20261208-1120-buy-ceiling-relation.md` passed revi
 **先回答你的问题**：`2,401.94 = 2,183.58 × 1.10`。两个点位的关系是——**近30日低点 2,183.58 是基准，买入上限 2,401.94 = 低点×(1+阈值)，这里阈值 10%**。也就是说"收盘价只要不超过低点上方10%就满足这条买入条件"。现在 detail 只把两个数字并列、没说推导关系，所以读起来莫名；这正是要补的说明。
 
 我准备在全部同类文案（近N日低点 / 近N日高点 / 价格区间，以及实时行情重算路径）统一补上这句推导，阈值/买入判定一律不动。
+
 
 <!-- MEMORY_FIELDS
 {

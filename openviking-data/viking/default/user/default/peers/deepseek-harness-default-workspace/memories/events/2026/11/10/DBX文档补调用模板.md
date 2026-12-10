@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-10，用户指出 DBX 执行侧两次翻车（seq31 工具名错、seq338 漏 connection_name），助手在 D:\repository\skills\zentao-analyzer\DBX.md 增加固定调用模板与两个反例，照抄模板可避免。已随本地提交 e2414c3b 落地。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...DBX.md 第 13 行写了“执行 SQL 的参数名是 sql”，但没写“工具名是 dbx_execute_query 不是 query”。
@@ -23,6 +23,7 @@ seq 103：grep type: 'amount' 在全 src/**/*....
 | version.json 归属 | ✅ | AGENTS.md 收尾条 8：build 产物禁止提交，脏了 `git checkout --` 还原 |
 
 提交：按你的选择仅本地提交 `e2414c3b`（只含 AGENTS.md、DBX.md 两个文件，未推送）。`selftest.mjs` 与 `tool-call-hygiene/SKILL.md` 的遗留改动仍留在工作区。...
+
 
 <!-- MEMORY_FIELDS
 {

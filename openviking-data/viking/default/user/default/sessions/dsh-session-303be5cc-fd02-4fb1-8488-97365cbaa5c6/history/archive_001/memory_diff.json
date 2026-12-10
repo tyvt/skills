@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-303be5cc-fd02-4fb1-8488-97365cbaa5c6/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T01:01:03.724449+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/tech_doc/story1546_handoff_hop48.md",
+                "memory_type": "entities",
+                "after": "# HANDOFF-CHAIN-story1546-fe-be-dev-hop48\n2026-12-10 读取并回报的 story1546 C 端租赁前后端同步任务 hop48 九节交接文档，成本触顶后直奔后端 mine 深化实施。\n\n## 文档与链路\n- 路径 `D:/plan/苏州市房地产检测V3后端仓库/HANDOFF-CHAIN-story1546-fe-be-dev-hop48-20261210-0856.md`，revision=d9bbe5adb63e794aa2cf2b735398abf934184eb8360aae987b8c62d03a988bcc，10742 字节、72 行；前序 hop47 文档 `...hop47-20261210-0854.md`，本文件自包含。\n- chain_id=story1546-fe-be-dev、hop=48、不设 maxHops（AGENTS.md P0 + hop14–47 沿用，skill 默认 10 与链冲突以文档为准）；成本交接（会话等效成本 159k>150k 含 cache 重读），全程只读取证、落在步骤边界。\n- 原始目标（用户原话逐字）：「同步开始前后端开发」；验收＝后端 7 项编译通过 + 前端 12 页经验证门 + 3.1–3.11 接口联调；残余＝mine 深化 + 提交 + 回写禅道附图。\n- 终止只看第 4 节未完成清空 + 第 9 节目标达成，再次触顶照排 hop49；排程 prompt 禁带 maxHops/禁标末跳，第 9 节首动作读第 5 节 chain 元信息。\n\n## 当前状态与待办\n- 本跳完成：按第 9 节回报目标/待办、读第 5 节 chain 元信息、确认 approved 计划、逐文件核对步骤 2–6 未落地、确认 import 齐备与 VO/DTO 结构；未改源码、未起 build。\n- worktree `...-wt-story1546-cend` 分支 `feature/story1546-cend`，git status=6 M + 3 untracked（LeaseContract/两 DTO/ServiceImpl/master.xml/CendController/cend 目录/V3.0.0-20261209-001.sql）。\n- 第 4 节待办优先级：步骤1 补 APPLICANT_USER_ID VARCHAR(64) 可空列（硬前置，优先在 liquibase changelog V3.0.0-20261209-001.sql:11 追加 ALTER+COMMENT；APPLICANT_TYPE 已补勿重补；JDBC 走 JDK21+DmJdbcDriver18 临时 Runner 落 $TEMP、账号从 Nacos 读勿落盘，dbx DDL 全 SQL_BLOCKED，补后查列存在）；步骤2–6 entity/DTO/Controller 传参/ServiceImpl mine/CendMineVo 空壳替换；步骤7 build 7 项通过。\n- 收尾链：curl 3.6 `/mine`（无登录态 counts 全库四态实数、list 非空、total>0）→前端验证门（截图→自检→present+内嵌→用户确认）→提交推送（submodule-commit）→禅道回写附图（免二次问）→清产物。\n- P1 待审：前端落点/字段绑定与分页参数；save/extensionSave 非 null 即更新 applicantUserId 的归属覆盖风险口径（仅建档落、后续不改或校验归属）；3.4/3.11 的 1320 已证业务校验非缺陷勿试错。\n\n## 关键决策与锚点\n- 隔离键只能 APPLICANT_USER_ID（需补列）；禁用 CREATE_USER 作隔离键（值为 userName、C 端 mock 为 null）；null 时不过滤返回全量，SSO 补真后自动隔离。\n- 用户四项确认：scope=前后端同步、后端分支 feature/story1546-cend、applicantType 已补、SSO 先 mock 后补；hop45 已确认实施/提交方式勿再问；禅道任务免二次问。\n- 前端任务验证门 P0 顺序：截图→自检→会话 present+内嵌（$env:TEMP 前斜杠绝对路径带时间戳 png/jpg、尖括号包裹）→用户确认→回写→最后清产物。\n- approved 计划 `session-0193ff3d-3094-42e7-96d4-a991177cad60.md`，approved_sha256=9ec73ae4bfe606ed7cc4dd5195cf86af25ceec2dde27b642cd341dd60fb60c08，勿重审勿重问。\n- 待改锚点：domain/LeaseContract.java:225 加 applicantUserId(@Schema)、LeaseContractVerificationDto.java:30 与 LeaseContractSaveDto.java:28 各加字段、CendController.java:65-71/90/112/240/137-149/246-257、LeaseContractService.java:27-79 补 mine 声明、LeaseContractServiceImpl.java:239/251/742-756/793-809/1173（import 已齐）、changelog V3.0.0-20261209-001.sql:11；CendMineVo(counts/list/total)/CendMineItemVo(7 字段)/CendMineQueryDto(pageNum/pageSize/bizState) 与 cend/ 下 9 个 VO/DTO 齐备无需改。\n\n## 验证状态与坑\n- 验证状态：后端 build hop33 ✅、本跳未起 build（只读取证停手）；7 项编译未验证、curl /mine 未执行、前端门未进入可验证态；nginx 8202/gateway 8080/presale 9213 存活（hop41）；hop47 基线 build 卡 maven-status 残留 + JAVA_HOME，本跳未出图/未提交/未回写。\n- 基线 build 配方：先 export JAVA_HOME='D:/sdk/apps/temurin21-jdk/21.0.13-9.0'（Windows 格式，MSYS /d/.. 被 mvn.cmd 判无效），再删各模块 target/maven-status，再 mvn -pl zhi3-presale -am -DskipTests package；反序复现 Input length = 1。\n- 现场配置：前端仓 `D:/repository/苏州市区租赁一件事H5`、API `src/api/leaseContract.js`、设计文档 `story1546-C端接口设计.md:83/103/161`；DBX d4e4e9b7-06e4-4487-b8bf-4c4270255c61/schema ZHISHU_PRESALE/表 T_LEASE_CONTRACT；JDBC 驱动 C:/Users/Administrator/.m2/repository/com/dameng/DmJdbcDriver18/8.1.3.62/DmJdbcDriver18-8.1.3.62.jar、JDK D:/sdk/apps/temurin21-jdk/21.0.13-9.0/bin/{javac,java}；Nacos nacos.dev.zhi.com namespace suzhou-shiqu-fangchanzonghe dataId zhi3-presale.yml（用 tenant 参数，密码 bootstrap.yml:13-14 勿落盘）。\n- Nacos/命令坑：Nacos 配置接口用 tenant= 不用 namespace=（404），登录先取 accessToken；勿找 auth/token（hop35 证伪）、无 disql；PowerShell 单行 $_ 被 MSYS 展开用单引号包 -Command。\n- 工具坑：skill 参数名 name；ops_glob.pattern 是数组；.md 用 ops_inspect_local_file 读勿用 read_image（hop44/45/47 误用）；bash `cd..&&grep` 首个无匹配 exit 1 中断整链用独立 grep 或 || true；下跳直奔 edit 勿再逐文件读源码（成本护栏 hop47 159k）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

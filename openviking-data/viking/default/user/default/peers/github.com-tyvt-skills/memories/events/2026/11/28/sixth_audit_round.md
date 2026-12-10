@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Round 6 on 2026-11-28 from 04:04-04:45 sampled 45; total 6711, eligible 2474, remaining 2429, valid 37, invalid 8; result.json was generated programmatically from select.json with exact uri/sha; apply exited 0 with applied 41, verify=ok, skipped 3, invalid 0. Invalid: #1 sfb USCI 溯源 (统一社会信用代码校验不通过, contradicting 全库无命中), #9 投票相对路径修复 (resolveRelativePageUrl 0 hits), #13 zs-sign-canvas (0 real source hits, only archive self-reference), #20 注册删除 API (deleteAnonymousAppendix exists, contradicting 仅 uploadAnonymous), #24 门户公告两行 (index-new.vue lacks notice-text/footer; notice moved to HomeNoticeList.vue), #26 双按钮样式 (ZsPopup.vue still #f6f6f6, no legacyFooter), #28 输入框后缀高度 (element-ui.scss still has align-items/align-self:stretch), #44 UI 白名单原则 (general principle, only archive self-reference, no code evidence).
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@ Round 6 on 2026-11-28 from 04:04-04:45 sampled 45; total 6711, eligible 2474, re
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

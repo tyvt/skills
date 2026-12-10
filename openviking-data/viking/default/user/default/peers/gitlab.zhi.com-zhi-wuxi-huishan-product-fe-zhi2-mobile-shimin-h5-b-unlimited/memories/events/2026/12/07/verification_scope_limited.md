@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant reported that only the repair submission page was visually verified; three dialogs and the patrol record step form still required business data or flow steps before screenshots.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...---goto record/add---
@@ -70,6 +70,7 @@ image/png image, 1256x1676 px, 66530 bytes
 - ⚠️ **其余 4 处暂未实机出图**：3 个弹框（退单/回复反馈/完成）需进入具体工单详情并触发对应操作，巡检记录页（`record/add.vue`）的提示在「选择巡检程序→下一步」后的步骤表单里。这几处需构造业务数据/流程才能到达，当前尚未逐一截图。代码层 5 处改动均已落地、构建 PASS。
 
 按前端验证门，需你确认后才能提交推送 + 禅道带图回写。请确认验证范围：
+
 
 <!-- MEMORY_FIELDS
 {

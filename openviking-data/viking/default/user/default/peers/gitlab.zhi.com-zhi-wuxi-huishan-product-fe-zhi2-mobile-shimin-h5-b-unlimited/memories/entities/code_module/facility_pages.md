@@ -1,12 +1,15 @@
+# facility pages（实体记录）
+
+
 # facility_pages
-The facility pages in zhi2-mobile-shimin-h5-b-unlimited are the workbench-adjacent repair and inspection pages plus the issue detail page.
+zhi2-mobile-shimin-h5-b-unlimited 中的设施页面是工作台相邻的报修与巡检页面，加上问题详情页面。
 
-## Routes
-- `src/pages.json` placed relevant pages under subpackage root `pages_facility`; confirmed routes include `#/pages_facility/repair/submit` for `我要报修` and `#/pages_facility/record/add` for `添加巡检记录`.
+## 路由
+- `src/pages.json` 把相关页面放在分包根 `pages_facility` 下；已确认路由包括 `我要报修` 对应的 `#/pages_facility/repair/submit` 和 `添加巡检记录` 对应的 `#/pages_facility/record/add`。
 
-## Page Behavior
-- `record/add.vue` uses `currentStep` initialized to 1 and set to 2/1 in handlers; its step 1/2 templates include later step-form labels for `步骤名称`, `标准工时`, `{typeLabel}说明`, and `{typeLabel}图片`.
-- `src/pages_facility/issue/detail.vue` `onLoad` sets `detailId` and `source` from options, sets the navigation title to `报事详情` when `options.baoxiu` is absent, calls `initDict()` and `loadData(detailId.value, source.value)`, and listens for `ai-knowledge-quote` with `onAiKnowledgeQuote`.
+## 页面行为
+- `record/add.vue` 使用 `currentStep` 初始化为 1，并在处理函数中设为 2/1；其步骤 1/2 模板包含后续步骤表单标签 `步骤名称`、`标准工时`、`{typeLabel}说明` 和 `{typeLabel}图片`。
+- `src/pages_facility/issue/detail.vue` 的 `onLoad` 从 options 设置 `detailId` 和 `source`，在 `options.baoxiu` 不存在时把导航标题设为 `报事详情`，调用 `initDict()` 和 `loadData(detailId.value, source.value)`，并用 `onAiKnowledgeQuote` 监听 `ai-knowledge-quote`。
 
 <!-- MEMORY_FIELDS
 {

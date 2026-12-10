@@ -1,3 +1,5 @@
+# 记录 bge-m3（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T20:17:54+08:00
@@ -14,6 +16,26 @@ Ollama 托管的嵌入模型，用于中文语义向量化。
 ## 用途
 - 作为 OpenViking 的 embedding 模型（dimension: 1024）
 - 被 LiteLLMDenseEmbedder 通过 Ollama 调用
+
+<!-- MEMORY_FIELDS
+{
+  "category": "嵌入模型",
+  "name": "bge_m3",
+  "source_extraction_id": "7e51d92889ed442aba7030e94557ef24",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "嵌入模型",
+  "name": "bge_m3",
+  "source_extraction_id": "7e51d92889ed442aba7030e94557ef24",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

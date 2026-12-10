@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-10 03:29, the user reported OpenViking is frequently throwing errors and pasted an aiohttp traceback showing RuntimeError "Task <Task pending...> attached to a different loop" from client.py:1593 close() -> connector.py:1083 close(). This matches the known cross-event-loop ClientSession close error documented in openviking_async_loop_fix. The assistant began cross-referencing existing fix records to confirm it is the same class of problem.
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: openviking频繁报错。[11/10/26 11:28:44] ERROR    Task exception was never retrieved                                      base_events.py:1729
@@ -44,6 +44,7 @@ On 2026-11-10 03:29, the user reported OpenViking is frequently throwing errors 
                              C:\Program Files\Python310\lib\site-packages\aiohttp\connector.py:122>>
                              attached to a different loop
 **assistant [peer=deepseek-harness-default-workspace]**: 这是 aiohttp 的 `ClientSession` 跨事件循环关闭错误。我先对照已有的 OpenViking 循环修复记录和当前运行方式，确认是不是同一类问题。
+
 
 <!-- MEMORY_FIELDS
 {

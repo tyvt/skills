@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, commit 0a6012433 by ty removed undefined getSortOrder/handleRemoteSort remote sort bindings from src/views/maintenance/final/index.vue, fixing a render-error blank page in project settlement management (ZenTao bug 7329).
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]
@@ -33,6 +33,7 @@ index d065e5187..664174a26 100644
 ===FIX COMMIT ab55da763===
 commit ab55da7632c2caf8deba898ed16274ea896aab87
 Author: ty <example@example....
+
 
 <!-- MEMORY_FIELDS
 {

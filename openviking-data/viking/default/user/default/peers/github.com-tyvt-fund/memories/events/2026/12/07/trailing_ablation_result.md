@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the user reported that base, no_trailing, and loose backtest settings produced identical results: 000688 had 2 sells and XIRR 15.72, while 399006 had 4 sells and XIRR 6.78. The assistant concluded that this did not prove trailing take-profit was dead code; a single sell clears all units, so trailing only acts as a fallback when valuation sell signals do not fire.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -38,6 +38,7 @@ loose 399006 sells 4 xirr 6.78
 方向合理（宏观+微观双确认、分批卖出、趋势破位清仓），但**当前系统缺少两个必需数据**：全市场成交额/60日均额、BIAS 乖离率。要做的话需要先接入数据并回测验证，不能直接写进实盘。
 
 ## 需要你定的一件事
+
 
 <!-- MEMORY_FIELDS
 {

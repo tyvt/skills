@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the `/owner/listProjectApplyByProjectId` endpoint was live with a business response instead of a 404; it uses owner login state without `@RequiresPermissions`, returns an empty list for null `projectId`, a nonexistent project, or missing project community permission, and reuses `listProjectApply` classification, publicity, and voting filters before mapping raw fields for the frontend.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...java:1208:            throw new ServiceException("维修项目不存在");
@@ -24,6 +24,7 @@ On 2026-12-08, the `/owner/listProjectApplyByProjectId` endpoint was live with a
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The endpoint is now live (business response, not 404). `projectId=156` simply isn't a valid 维修项目. Let me find a real projectId with applies via the database. First, let me discover the dbx tools.
+
 
 <!-- MEMORY_FIELDS
 {

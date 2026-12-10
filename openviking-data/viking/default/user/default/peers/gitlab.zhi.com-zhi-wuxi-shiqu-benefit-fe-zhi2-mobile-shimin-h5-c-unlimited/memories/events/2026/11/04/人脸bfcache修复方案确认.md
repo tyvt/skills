@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-11-04，用户确认针对苏服办人脸二次识别超时采用自动强制刷新兜底加延长等待方案，覆盖bfcache僵尸桥与超时两类场景。
 # 2026-11-04 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-shiqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: User chose: auto force-reload fallback + longer wait, and cover both bfcache/zombie-bridge + timeout scenarios. Let me create a worktree per the global rules, then implement.
+
 
 <!-- MEMORY_FIELDS
 {

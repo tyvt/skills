@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, after switching to the mobile viewport, 12 story1546 lease-contract pages were captured as non-empty PNGs; the assistant reported that the mobile index matched the 390x844 design layout except for a request-failed toast from unintegrated data wiring, and split the 1248x4952 contact sheet into top and bottom sheets because it was too tall.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 移动视口探针图（390×943）已还原设计稿布局：默认栏「租赁备案首页」、蓝色 banner、统计行、4 条备案列表、底部按钮均与设计稿一致；仅灰色「请求失败」toast 属接口未联调（已知缺口）。批量用移动视口重截 12 页。
@@ -46,6 +46,7 @@ OUT=C:\Users\ADMINI~1\AppData\Local\Temp\story1546-verify\story1546-mobile-top-2
 OUT=C:\Users\ADMINI~1\AppData\Local\Temp\story1546-verify\story1546-mobile-bottom-20261209-165300.png  1248x2482
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

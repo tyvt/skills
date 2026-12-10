@@ -1,5 +1,6 @@
-- Wants both the recommended buy amount/point levels and the buy/sell/hold signal itself to reflect real-time prices during trading hours.
-- Treats signal accuracy as required: "signals must be accurate," not just refreshed on the page.
+
+- 希望推荐的买入金额/点位以及买/卖/持有信号本身在交易时段内反映实时价格。
+- 将信号准确性视为硬性要求：「信号必须准确」，而不仅是页面上刷新展示。
 
 
 <!-- MEMORY_FIELDS

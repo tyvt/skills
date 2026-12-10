@@ -1,4 +1,4 @@
-# preset-standard
+# preset-standard（实体记录）
 DSH 编排器的标准预设，2026-11-14 经工具裁剪后精简到 39 个工具，作为日常默认工作预设。
 
 ## Description
@@ -14,6 +14,17 @@ DSH 编排器的标准预设，2026-11-14 经工具裁剪后精简到 39 个工�
 - 模型可见的 `workflow` 工具来自预设内的 `tool-workflow`（ind=10），顶层 L650 的同名副本已被 web-app 置 disabled: true，故关闭 workflow 须在预设内加 `disabled`。
 - 批 1 教训：preset 内对 top-level 插件的 `disabled` 不一定生效，改动前须先核验落点。
 - 批 2 拟在该预设内关 `tool-workflow`（848 token/步）。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "配置预设",
+  "name": "preset_standard",
+  "source_extraction_id": "ef1f782d96f343b6b5a540a2d8167db7",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

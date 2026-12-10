@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, `tests/test_backtest_html.py` was updated to import `build_advice_by_date`, rename the old hop1 test so it would not be collected, and append new date-based and HTML-hook assertions after an initial edit failed because reversible escapes did not match the on-disk text.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 现在改测试。先读测试文件头部与辅助函数，再替换末尾 hop1 断言。
@@ -78,6 +78,7 @@ D:\repository\fund\tests\test_backtest_html.py:321 |     """ma200 与 closes 等
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\tests\test_backtest_html.py has been updated successfully.
 **assistant [peer=github.com-tyvt-fund]**: 现在在文件末尾追加新的测试函数（含 Hop1 断言替换 + 新函数单测）。
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\tests\test_backtest_html.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

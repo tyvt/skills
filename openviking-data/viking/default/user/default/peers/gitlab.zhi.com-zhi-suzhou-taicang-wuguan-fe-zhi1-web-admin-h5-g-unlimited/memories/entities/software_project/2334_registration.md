@@ -1,4 +1,4 @@
-# 2334-registration
+# 2334-registration（实体记录）
 A deploy-env project whose local registry row has display name 太仓G and whose dev environment was configured on 2026-12-08.
 ## Registry State
 - Project key is 2334-registration and display name is 太仓G.
@@ -14,7 +14,6 @@ A deploy-env project whose local registry row has display name 太仓G and whose
 ## Health
 - Local last_health was up at 2026-12-08T13:22:35.
 - Local updated_at was 2026-11-24T11:24:39.
-
 
 <!-- MEMORY_FIELDS
 {

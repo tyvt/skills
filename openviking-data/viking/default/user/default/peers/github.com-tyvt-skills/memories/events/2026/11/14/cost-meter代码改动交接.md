@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，github.com-tyvt-skills 按用户「交接b」指令，将 cost-meter 代码改动（B批）交接给下一会话。已写交接文档 .plan/HANDOFF-B-cost-meter-20261114.md（配套 .plan/cost-bloat-optimization-20261114.md）。铁律：先出 B 批实施计划 → grok plan_review → 人工确认 → 才改代码 → node --check + selftest。B1 撤 inspectSize 导出（硬前置 grep 仅 2 文件否则中止）；B2 大未命中→白名单 enforcement（确认 M1 当前仅 notice 未落地，属首次实现）；B3/B4 不动模型池，补调用约定/guard 回放样本。LRU 验证降为行为断言（不承诺 size=2000，因 apply 无 return、latestAcc 私有）。遗留脏文件 dsh/cost-meter/cordis.patch.yml 有 M(+4)，非本会话所改，开工先甄别来源、勿盲纳 B 批提交。lib/index.js、selftest.mjs 当前干净，B1/B2 起点清爽。本会话成本过 1M、120 步，按纪律未改 B 批代码，留给新会话。
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 用户说「交接b」——交接 B 批（cost-meter 代码改动）给下一会话。本会话成本已过 1M，按纪律应交接而非在膨胀会话里硬做。
@@ -32,6 +32,7 @@ let me verify the handoff doc integrity and update todos.
 2. **A 批未推送**：本地 `6ce87699` ahead 1，之前 GitHub 443 连不上；网络恢复后可先 `git -C D:\repository\skills push origin main`。
 
 本会话已 120 步、成本过 1M，就此收尾。B 批代码我**未动**，按约定留给新会话。
+
 
 <!-- MEMORY_FIELDS
 {

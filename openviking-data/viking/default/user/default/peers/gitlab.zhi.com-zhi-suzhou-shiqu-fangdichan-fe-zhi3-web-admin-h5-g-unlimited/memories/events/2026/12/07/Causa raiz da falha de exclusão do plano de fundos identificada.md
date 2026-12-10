@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-07, foi identificado que a exclusão de detalhes do plano de fundos falhava por incompatibilidade no nome do campo de chave primária: o componente frontend AppropriateTable.vue lê row.planDetailId (e item.planDetailId na seleção múltipla), enquanto o backend FundPlanDetailVo retorna fundPlanDetailId. Assim, o frontend enviava [undefined]; o endpoint POST /prefund/planDetail/delete aceita uma lista nua List<Long> e, com ID nulo, não excluía nenhum registro, mas respondia 200 e a linha permanecia. A mudança da API de exclusão para POST com corpo de array nu (commit 98151e3f, 2026-10-25) é anterior ao problema e não é a causa. O backend fica em D:\repository\苏州市房地产检测V3后端仓库, módulo zhi3-prefund.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产监测V3"; cwdSource="workingDirectory"]

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, following the user's instruction that local startup should not require local Redis changes, the `127.0.0.1 redis` hosts line and portproxy rule forwarding `6379` to `192.168.1.100:16379` were deleted with no residue.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...新/旧 token 都无效=会话 key 不在服务端 Redis；无 token=`令牌不能为空`、假 token=500。诊断结论：token 会话与服务端 Redis 不匹配，非业务代码问题。
@@ -20,6 +20,7 @@ On 2026-12-09, following the user's instruction that local startup should not re
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

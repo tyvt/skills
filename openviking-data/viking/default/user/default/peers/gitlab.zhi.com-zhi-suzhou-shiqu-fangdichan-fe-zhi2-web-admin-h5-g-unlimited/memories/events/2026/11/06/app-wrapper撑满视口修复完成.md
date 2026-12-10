@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06 在 zhi2-admin-h5 的 layout/index.vue 中给 .app-wrapper 增加 min-height:100vh; box-sizing:border-box，修复其 height:100% 相对 auto 高度 .app-viewport 塌缩为内容高 829px（视口 953px）导致底部 124px 留白的问题；配合此前 .home-layout-sidebar 的 flex:1 1 auto 打通整条高度链，实测 homeNew=953、待办/公示公告卡片 bottom=933（仅余 20px 页面内边距）。子模块 zhi2-web-admin 提交 8e4c32ad4、父仓库门户提交 b587375 均已推送，部署至本地 nginx 8092 并验证生效。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 账号：91320505MA1X866218 密码：ZS0001Aa!

@@ -1,4 +1,4 @@
-# Investigação da rota FundAudit
+# Investigação da rota FundAudit（记录）
 Descobertas técnicas de 2026-12-07 na investigação do menu「维修资金使用申报审核」do zhi2-web-admin 苏住房G, que não navega para o componente esperado.
 
 ## Menu do backend e correspondência de componente
@@ -16,7 +16,6 @@ Descobertas técnicas de 2026-12-07 na investigação do menu「维修资金使�
 - Versão: 2.6.1, buildTime 2026/12/7 11:07:34, gitHash 72ca65acd, gitBranch develop/v2.6.2-suzhufang-maintain, env production.
 - nginx local 8167: root `D:/repository/苏住房G/dist`, gateway `unlimited.g.h5.admin.web.v2.maintain.gusu.suzhou.test.zhi.com`, limpa `X-Forwarded-For` (WAF rejeita 127.0.0.1), fallback SPA `try_files $uri $uri/ /index.html`.
 - Fetch de API na página exige `Admin-Token` do sessionStorage como header Authorization, senão 401「令牌不能为空」; `agent-browser network requests --filter` e `network request <requestId>` leem corpos de resposta.
-
 
 <!-- MEMORY_FIELDS
 {

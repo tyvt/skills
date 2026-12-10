@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the developer reported that `_review.json` contained verified:false with reason fail-closed, was not known to Git, and the assistant classified it as a verification-gate process artifact to exclude from commits.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]
@@ -21,6 +21,7 @@ Did you forget to 'git add'?
 处理冲突的正确顺序：先把本地 WIP **commit 下来**（保护工作，不含 _review.json），再 `git rebase` 到远端最新逐块解冲突。先暂存两处 WIP 并提交。
 
 maintenance 提交（排除过程产物，这里没有 _review.json）：
+
 
 <!-- MEMORY_FIELDS
 {

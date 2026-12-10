@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-11-11, the assistant fixed audit detail.vue by fetching the linked company record in loadDetail and merging legalPersonPhone into companyApply, so both the view and edit branches display the phone. ESLint passed with exit 0 and the production build succeeded with only pre-existing Sass deprecation warnings.
 # 2026-11-11 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Key finding: `localPropertyBid/detail.vue:885` gets the phone as `data.companyRecord?.legalPersonPhone` — confirming the **company record** carries `legalPersonPhone`. For the audit I need `companyApply.companyRecordId`. Let me read the full audit `detail.vue` script to see exactly which apply fields are consumed (and whether `companyRecordId` is available).
@@ -13,6 +14,7 @@ On 2026-11-11, the assistant fixed audit detail.vue by fetching the linked compa
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ESLint passes (exit 0). Now run the production build in the background (output lands in the parent `dist/`).
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Build is running in the background. Let me wait for it to finish.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Build succeeded (exit 0; only pre-existing Sass deprecation warnings). My fix is structurally complete and ESLint-clean. Now let me locate the ZenTao resolve script and the temp screenshots to clean up.
+
 
 <!-- MEMORY_FIELDS
 {

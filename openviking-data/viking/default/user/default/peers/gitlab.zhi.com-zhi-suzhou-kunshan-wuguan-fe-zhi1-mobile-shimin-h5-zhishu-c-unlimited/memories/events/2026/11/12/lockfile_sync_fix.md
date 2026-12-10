@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-12, the lockfile mismatch was fixed by running `npm install --package-lock-only --no-audit --no-fund` (using the npmmirror source from .npmrc), adding 14 lines to package-lock.json for crypto-js@4.1.1 and jsencrypt@3.0.0-rc.1 (lockfileVersion remained 3, all resolved URLs npmmirror). Committed as e81b937 (only package-lock.json, +14 lines) and pushed to origin/main (0998dfe..e81b937). Verified with a real `npm ci --ignore-scripts` in a clean temp dir: exit 0, 584 packages installed; also passed npm ci --dry-run and node scripts/ci-doctor.mjs ("依赖环境就绪"). Unrelated working-tree changes (.npmrc, vite.config.js, bunfig.toml.bak) were left untouched.
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-kunshan-wuguan-fe-zhi1-mobile-shimin-h5-zhishu-c-unlimited]**: npm error code EUSAGE
@@ -69,6 +69,7 @@ Missing: jsencrypt@3.0.0-rc.1 from lock file
 - 工作区无关改动（`.npmrc`、`vite.config.js`、`bunfig.toml.bak`）**未纳入**本次提交，保持原样。
 
 CI 复跑应可通过。计划留档于 `.plan/ci-lockfile-fix.md`。
+
 
 <!-- MEMORY_FIELDS
 {

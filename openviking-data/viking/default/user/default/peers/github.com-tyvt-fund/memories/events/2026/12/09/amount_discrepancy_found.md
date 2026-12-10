@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, verification of the fund backtest repository showed that for NDX and SPX the embedded HTML buy amounts were a flat 50 per buy (NDX: 1006 buys totaling 50300; SPX: 824 buys totaling 41200), while the report showed 54935 and 42121, unlike the other indices whose HTML and report amounts matched. The assistant confirmed the concrete mismatch and began tracing the root cause, noting that the chart data path (collect_trade_chart_tables through get_chart_buy_amount) may skip the change-scaling applied by the report's main simulation for US indices.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -393,6 +393,7 @@ D:\repository\fund\backtest_buy_signals.py:694 |     if amounts.get("change_scal
 D:\repository\fund\backtest_buy_signals.py:710 | def _chart_simulate_amount(
 D:\repository\fund\backtest_buy_signals.py:721 |     if amounts.get("change_scale") or amounts.get("tier_scheme") or amounts.get(
 [Notice: 3 items displayed; complete=true; TruncatedBy: none; nextOffset=3; omitted=0; total=3; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

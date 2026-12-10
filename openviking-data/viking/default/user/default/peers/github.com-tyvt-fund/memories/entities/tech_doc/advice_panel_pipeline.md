@@ -1,4 +1,4 @@
-# Daily Advice HTML Panel Pipeline
+# Daily Advice HTML Panel Pipeline（记录）
 The daily advice panel is refreshed into `output/backtest/trade_inception_present.html`; the original WeChat push was disabled and replaced by panel generation.
 
 ## Generation Paths

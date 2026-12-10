@@ -1,4 +1,4 @@
-# Sell Rule Implementation
+# Sell Rule Implementation（记录）
 The sell-rule implementation records the current implemented take-profit rule, its validation notes, and its display text.
 
 ## Current Sell Rule

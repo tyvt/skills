@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户建议 reasoning 统一 1.5k、output 统一 3k 不再有第三个数；规则 B 仅在本 turn 已触发 A 时才要求下一步先调工具。助手于 2026-11-11 确认按此落地。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...等 DSH 插件 API 能 deny 工具再升级为硬门禁。
@@ -13,6 +13,7 @@
 
 这两点定了，四件事就可以直接落文件，不需要再改结构。
 **assistant [peer=github.com-tyvt-skills]**: 两点按你的建议定：reasoning 统一 1.5k，output 统一 3k；规则 B 只有本 turn 已触发过 A 才要求下一步先调工具。先核对 cost-meter 和 AGENTS.md 的现稿再落文件。
+
 
 <!-- MEMORY_FIELDS
 {

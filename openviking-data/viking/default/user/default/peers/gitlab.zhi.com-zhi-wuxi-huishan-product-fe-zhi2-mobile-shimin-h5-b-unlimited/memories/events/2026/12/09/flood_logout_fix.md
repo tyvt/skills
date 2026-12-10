@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 In the 2026-12-09 bug7390 session, 苏住房防汛C端 completed five file changes for the portal logout/login fix: src/composables/usePortalNav.ts (new trusted-URL helpers and redirectToLogin), src/App.vue (call savePortalReturnUrl in onLaunch), src/utils/request.ts (401 branch uses redirectToLogin), src/pages/mine/index.vue and src/pages/portal/setting/index.vue (isLoggedOut guard, local user clear, toggle to logged-out UI and click-to-login). `npm run build` then passed with EXIT=0.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...task-state/build-after.log`。
@@ -10,6 +10,7 @@ In the 2026-12-09 bug7390 session, 苏住房防汛C端 completed five file chang
 22 |   - `src/pages/portal/setting/index.vue`：同 mine 模式（isLoggedOut / load guard / doLogout 清 user+isLoggedOut / onRelogin / 模板姓名登录名实名认证→未登录或—、按钮切换）。
 23 | - **防汛C端 build：通过**。`npm run build`（默认 mode，前台直跑）EXIT=0，`DONE Build complete`。注：计划写 `uni build -m test`，但 `npx uni build -m test` 拉到错误全局 uni 包（TypeError: Cannot assign to read only property 'name'），`./node_modules/.bin/uni` bun bin 损坏（could not open bin metadata file）→ 改用 npm run build 通过，非代码问题。
 24 | - 部署面板查询：手持B端 `projec...
+
 
 <!-- MEMORY_FIELDS
 {

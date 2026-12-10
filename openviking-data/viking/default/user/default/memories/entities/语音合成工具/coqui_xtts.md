@@ -1,4 +1,4 @@
-# Coqui XTTS v2
+# Coqui XTTS v2（记录）
 XTTS v2 是 Coqui 推出的参考音频语音克隆模型，但原项目许可和依赖使其不适合本地商用打包。
 
 ## 状态与许可
@@ -14,6 +14,16 @@ XTTS v2 是 Coqui 推出的参考音频语音克隆模型，但原项目许可�
 ## 中文音色
 - XTTS 主要依靠参考音频克隆，不提供固定模型包形式的中文音色库。
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "语音合成工具",
+  "name": "coqui_xtts",
+  "source_extraction_id": "73ffcfcdc7be443ebb200a9a44995ce8",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

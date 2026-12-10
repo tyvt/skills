@@ -1,3 +1,5 @@
+# import local sources（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T20:14:32+08:00
@@ -21,6 +23,16 @@ OpenViking 历史会话本地导入脚本，按源与项目把本地会话导入
 ## 关系
 - 属于 OpenViking 记忆导入工具链，与 import-to-ov.mjs、snapshot-openviking-memory.mjs、ov-cancel-stuck-commit-tasks.mjs 配合
 - import-to-ov.mjs 已加 stripBom 读取 JSON，避免 BOM 导致 JSON.parse 失败
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "import_local_sources",
+  "source_extraction_id": "9b041f4494a8441e97a9173275a180e4",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

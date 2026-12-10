@@ -1,7 +1,9 @@
-- When a P0 handoff directive is injected into a task, load the session-handoff skill before continuing execution.
-- Record a compact completion handoff using the skill's 9-section document structure when the task finishes.
-- If section 4 for unfinished items is empty, terminate the handoff chain with no next hop scheduled.
-- Persist handoff documents under D:/plan/skills/ as HANDOFF-CHAIN-<Task>-hop<N>-<timestamp>.md.
+
+- 当 P0 交接指令被注入任务时，在继续执行前先加载 session-handoff skill。
+- 任务完成时，用该 skill 的 9 节文档结构记录一份精简的完成交接。
+- 若第 4 节「未完成项」为空，则终止交接链，不再排定下一跳。
+- 交接文档保存在 D:/plan/skills/ 下，命名为 HANDOFF-CHAIN-<Task>-hop<N>-<timestamp>.md。
+
 
 <!-- MEMORY_FIELDS
 {

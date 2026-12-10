@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 产品2.0管理端zsbase运行npm run test:e2e:company:admin，开发企业CRUD自动化测试5通过21跳过0失败；修复了列表API路径错误、空列表误判、新增按钮点不到等问题（2026-11-05）。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact

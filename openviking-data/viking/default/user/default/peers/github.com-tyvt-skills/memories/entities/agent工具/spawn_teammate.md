@@ -1,4 +1,4 @@
-# spawn_teammate
+# spawn teammate（实体记录）
 spawn_teammate 是 DSH 会话内拉起 teammate 子代理、对多对象并行扇出的工具，成员继承 Lead 模型且不支持 per-spawn 换模型。
 
 ## 启用状态
@@ -15,6 +15,17 @@ spawn_teammate 是 DSH 会话内拉起 teammate 子代理、对多对象并行�
 - 理论上是多对象并行首选，但实测单步成本未降反升、大任务缺受控对照，现状禁用可接受。
 - 数据推荐的替代路径为 orchestrate {op:"full"}（编排器内部并行）或窄命令分批处理。
 - 2026-11-12 报告的「79% 大会话零编排」结论仍成立。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "agent工具",
+  "name": "spawn_teammate",
+  "source_extraction_id": "5539e03095a24a4f958538efd0ab1743",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

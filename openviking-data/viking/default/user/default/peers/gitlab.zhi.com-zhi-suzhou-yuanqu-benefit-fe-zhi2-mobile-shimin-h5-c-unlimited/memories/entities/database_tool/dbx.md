@@ -1,8 +1,9 @@
-# DBX
+
+# DBX 数据库工具
 
 DBX is a database tool exposing 20 tools, each invoked by passing `tool=<name>` and `arguments=<parameter object>`.
 
-## Connection And Session Tools
+## 连接与会话 Tools
 - dbx_add_connection: Add a new database connection to DBX.
 - dbx_duplicate_connection: Duplicate a DBX connection with its complete settings, credentials, tunnels, and sidebar group.
 - dbx_list_connections: List configured database connections, returning connection IDs, names, group paths, database types, endpoints, selected databases, and saved connection settings.
@@ -29,6 +30,7 @@ DBX is a database tool exposing 20 tools, each invoked by passing `tool=<name>` 
 - dbx_rollback_transaction: Roll back the active transaction; cleanup remains available after write-policy revocation.
 - dbx_get_routine_source: Get the full source text of a stored procedure or function.
 - dbx_search_schema: Search one database schema for a case-insensitive keyword in table names, column names, and database comments, searching up to 250 tables.
+
 
 <!-- MEMORY_FIELDS
 {

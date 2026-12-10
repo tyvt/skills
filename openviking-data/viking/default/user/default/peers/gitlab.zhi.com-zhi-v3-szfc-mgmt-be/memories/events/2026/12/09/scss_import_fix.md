@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the first npm run build:h5 failed with BUILD_EXIT=1 because Rollup could not resolve import 'uni-ui/uni.scss' from src/main.js line 4. The erroneous import was removed because @dcloudio/uni-ui has no uni.scss at its root and uni-app automatically compiles src/uni.scss.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
@@ -43,6 +43,7 @@ D:\repository\苏州市区租赁一件事H5\src\main.js:4 | import 'uni-ui/uni.s
 [Notice: 10 items displayed; complete=true; TruncatedBy: none; nextOffset=11; omitted=0; matched=10; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 删除错误的 scss import 行（uni-app 自动编译 `src/uni.scss`，uni-ui 组件样式自带，无需手动 import）。
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: The file D:\repository\苏州市区租赁一件事H5\src\main.js has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

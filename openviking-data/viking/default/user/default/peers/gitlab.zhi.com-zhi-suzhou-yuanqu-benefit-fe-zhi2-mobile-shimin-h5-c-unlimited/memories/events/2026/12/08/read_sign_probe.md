@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, a direct browser signature probe showed that signing the array body's flattened key `0=2130202032359874561` changed `/property/msg/read` from 500 signature failure to 404 Not Found, while signing `msgIds=2130202032359874561` still returned 500; the sign fix worked but a backend/routing issue remained. The working `g_push.py` and `sign_query.py` scripts used sorted query strings with HMAC-SHA256 and sign/nonce/timestamp headers.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 用户选择先修复。动手改代码前，我先用浏览器直接发一个按「数组参与加签」算法构造的请求，验证修复方案确实能让网关验签通过——避免改错后白跑一次昂贵重建。
@@ -33,6 +33,7 @@ On 2026-12-08, a direct browser signature probe showed that signing the array bo
 22:    req.add_header('timestamp', ts)
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

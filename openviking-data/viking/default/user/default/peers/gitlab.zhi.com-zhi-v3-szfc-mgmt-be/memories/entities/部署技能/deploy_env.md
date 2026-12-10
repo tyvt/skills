@@ -1,4 +1,4 @@
-# deploy-env
+# deploy-env（实体记录）
 deploy-env 是用于多环境部署查询与登录的技能，按访问端口切分接口目标并让前端零环境感知。
 ## 设计
 - 一份 dist 按访问端口切接口目标（同源、前端零环境感知）。
@@ -17,6 +17,17 @@ deploy-env 是用于多环境部署查询与登录的技能，按访问端口切
 ## 维护
 - 迁移脚本 migrate_projects.py 具备幂等、备份和审计能力。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-v3-szfc-mgmt-be",
+  "category": "部署技能",
+  "name": "deploy_env",
+  "source_extraction_id": "9f3c16ab3bb04cb99b5e8dab276e9c85",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

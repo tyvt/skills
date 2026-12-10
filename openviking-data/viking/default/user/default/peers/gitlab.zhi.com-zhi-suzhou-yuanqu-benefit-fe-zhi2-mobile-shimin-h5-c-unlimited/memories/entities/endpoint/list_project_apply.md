@@ -29,6 +29,8 @@ Cadeia, comportamento e diagnóstico do endpoint de publicação de orçamento e
 - A exceção passou por `PublicityOwnerServiceImpl.listProjectApply` em `PublicityOwnerServiceImpl.java:114` e `PublicityOwnerController.listProjectApply` em `PublicityOwnerController.java:43`, e autonomy retornou `{"code":500,"msg":"系统异常"}`.
 - Commits relacionados: `58b8e44` (bug 6925: uma publicação de orçamento ainda não concluída podia ser aberta e mostrava erro de rede) e `c3c8330` (bug 6927: a explicação da publicação não aparecia nos detalhes da publicação de orçamento).
 
+
+
 <!-- MEMORY_FIELDS
 {
   "peer_id": "gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited",

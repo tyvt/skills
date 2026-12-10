@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the backend fix that self-checks the logged-in user's decision range instead of trusting the frontend rangeId was committed to the develop/v2.6.2-huishan branch of the zhi2-autonomy submodule as commit 466b6ca657ed41c3675eef2a417329947ae7e24a and pushed; the remote SHA was confirmed to match. No unit tests were added or run because the submodule had no test infrastructure and Maven compile failed on four pre-existing errors in OwnerCommitteeUserServiceImpl and AppDecisionChartServiceImpl.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ahead=0 behind=0，仅两个目标文件脏。提交并推送。
@@ -11,6 +11,7 @@ On 2026-12-09, the backend fix that self-checks the logged-in user's decision ra
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]
 === remote SHA ===
 466b6ca657ed41c3675eef2a417329947ae7e24a	refs/heads/develop/v2.6.2-huishan...
+
 
 <!-- MEMORY_FIELDS
 {

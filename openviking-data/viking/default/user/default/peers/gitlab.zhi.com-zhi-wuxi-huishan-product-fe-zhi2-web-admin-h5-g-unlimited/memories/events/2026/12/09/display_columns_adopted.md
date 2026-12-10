@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, list-page edits replaced `in columns` v-for usage with `displayColumns`; git diff showed 108 files changed with 192 insertions and 104 deletions, and verification found 0 modified files still rendering `in columns`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\惠山二期G"; cwdSource="workingDirectory"]
@@ -26,6 +26,7 @@ src/views/system/role/components/userDialog.vue:12:        <zs-table-column v-fo
 0
 [stderr]
 warning: in the working copy of 'src/views/bankagent/regulatoryAccount/index....
+
 
 <!-- MEMORY_FIELDS
 {

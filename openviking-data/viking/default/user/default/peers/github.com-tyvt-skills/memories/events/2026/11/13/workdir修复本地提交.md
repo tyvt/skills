@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 助手完成 op=full workdir 必填缺陷修复（三级 workdir 解析、_is_blank 判定、显式传 project_cwd），于 2026-11-13 提交 e7318dba，仅本地提交未推送；计划留档 .plan/workdir-required-fix.md，主要改动 api.py:365 与 index.js:381。用户随后询问是否已生效。
 # 2026-11-13 (Friday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 已提交 `e7318dba`。我来做收尾和校验。
@@ -34,6 +34,7 @@
 
 一点提醒：兜底到 `process_cwd` 时目录是**编排器工程根，不是你的业务仓库**。跨仓库操作仍应显式传绝对 workdir——现在返回中带 `workdir_source`，你可以据此判断每次执行落在哪里。
 **user [peer=github.com-tyvt-skills]**: 现在可以生效了吗？
+
 
 <!-- MEMORY_FIELDS
 {

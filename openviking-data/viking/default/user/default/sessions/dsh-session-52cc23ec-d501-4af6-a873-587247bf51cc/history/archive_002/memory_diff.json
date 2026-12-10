@@ -1,0 +1,45 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-52cc23ec-d501-4af6-a873-587247bf51cc/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T07:28:38.165946+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/concept/expand_encrypt_decryption.md",
+                "memory_type": "entities",
+                "after": "# expand.encrypt response decryption\nThe expand.encrypt scheme protects API response bodies with a hybrid RSA and AES flow shared by the G-end and C-end Suzhufang projects.\n## Algorithm\n- RSA/ECB/PKCS1Padding decrypts the AES key from the response key field.\n- The decrypted AES key is 16 bytes, so AES-128-CBC is used rather than AES-256.\n- AES/CBC/PKCS5Padding (PKCS7) with an all-zero IV (00000000000000000000000000000000) decrypts the data field.\n- tryRsaDecrypt retries base64url-normalized ciphertext (dash to plus, underscore to slash, padding restored).\n- A response is treated as encrypted when header x-encrypt equals true or the body has string key and data fields with no code.\n## Key Handling\n- The private key is resolved from VITE_APP_EXPAND_ENCRYPT_PRIVATE_KEY, falling back to an embedded default base64 private key shipped in the source.\n- Both PKCS8 and PKCS1 PEM formats are tried until JSEncrypt loads a valid private key; the RSA decryptor is then cached.\n- The C-end src/utils/responseDecrypt.ts uses ESM imports of crypto-js and jsencrypt instead of relying on index.html globals.\n## Implementation Notes\n- Browser Web Crypto API cannot perform RSA PKCS1-v1_5 decryption and reports an unrecognized algorithm name.\n- A self-contained offline HTML decryptor needs inlined CryptoJS plus a pure-JS BigInt RSA implementation."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/10/decrypt_tool_created.md",
+                "memory_type": "events",
+                "after": "# Summary\nThe file D:\\repository\\苏住房G\\decrypt-tool.html was created on 2026-12-10 as a standalone decrypt tool.\n# 2026-12-10 (Thursday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: I have everything needed and verified the algorithm end-to-end. Now I'll create a single self-contained HTML file (embedded CryptoJS + pure-JS BigInt RSA, no CDN, works offline). First the template with a placeholder for the library:\n...\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: <path>D:\\repository\\苏住房G\\decrypt-tool.html</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/10/cryptojs_library_injected.md",
+                "memory_type": "events",
+                "after": "# Summary\nCryptoJS was injected into decrypt-tool.html on 2026-12-10, producing a 67,725-byte file.\n# 2026-12-10 (Thursday) ChatLog:\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Now inject the CryptoJS library into the placeholder. I'll do this with a script that reads the minified lib and replaces the token, preserving everything else.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: OK size=67725"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/preferences/tiany/change_planning.md",
+                "memory_type": "preferences",
+                "after": "- Requires a todo_write plan before the first edit in any project or cwd, listing the files and steps and marking multi-step work as in_progress or pending."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/project/zhi2_web_admin.md",
+                "memory_type": "entities",
+                "before": "# zhi2-web-admin\nzhi2-web-admin is a frontend project for Suzhufang web administration.\n## Verification Environment\n- The repository root used in this session was D:\\repository\\苏住房G.\n- The inspected worktree was D:\\repository\\苏住房G\\worktrees\\bug7346-readcount.\n- The local app was opened at http://localhost:8299/#/login.\n- The temporary nginx config path was D:\\nginx\\conf\\env-sites\\zz-bug7346-verify.conf.\n- The router source inspected was src/router/index.js, especially the guard logic on lines 180-254.\n## Login API\n- The login page obtains a captcha through $get('/code') and expects res.data as a base64 image and res.uuid as the matching uuid.\n- /api/v2.0/code returned code 200 with a JPEG base64 captcha through the proxy.\n- /v3/code returned 404 NOT_FOUND.\n- The login POST body uses username, AES-encrypted password, code, and uuid.\n- After login success, the app stores data.accessToken with setToken and resets roles and terminal type.\n## Observed Barriers\n- The test-mode build used an undefined base API prefix, so the app called /undefined/code.\n- An app-init-loading overlay covered the captcha element and blocked clicking it.\n- Token injection was followed by Admin-Token: null and no captured API requests.\n- The router guard calls initUserAndRoutes() when roles are empty and logs out on failure.",
+                "after": "# zhi2-web-admin\nzhi2-web-admin is a frontend project for Suzhufang web administration.\n## Verification Environment\n- The repository root used in this session was D:\\repository\\苏住房G.\n- The inspected worktree was D:\\repository\\苏住房G\\worktrees\\bug7346-readcount.\n- The local app was opened at http://localhost:8299/#/login.\n- The temporary nginx config path was D:\\nginx\\conf\\env-sites\\zz-bug7346-verify.conf.\n- The router source inspected was src/router/index.js, especially the guard logic on lines 180-254.\n## Login API\n- The login page obtains a captcha through $get('/code') and expects res.data as a base64 image and res.uuid as the matching uuid.\n- /api/v2.0/code returned code 200 with a JPEG base64 captcha through the proxy.\n- /v3/code returned 404 NOT_FOUND.\n- The login POST body uses username, AES-encrypted password, code, and uuid.\n- After login success, the app stores data.accessToken with setToken and resets roles and terminal type.\n## Observed Barriers\n- The test-mode build used an undefined base API prefix, so the app called /undefined/code.\n- An app-init-loading overlay covered the captcha element and blocked clicking it.\n- Token injection was followed by Admin-Token: null and no captured API requests.\n- The router guard calls initUserAndRoutes() when roles are empty and logs out on failure.\n## Response Decryption\n- The response decryption utility is src/utils/responseDecrypt.js.\n- crypto-js.min.js is bundled at public/assets/js/crypto-js.min.js (60,819 bytes) and loaded as an index.html global.\n- The C-end 苏住房防汛C端 utility src/utils/responseDecrypt.ts was ported from this G-end file."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

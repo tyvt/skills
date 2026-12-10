@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-27, the user asked to change the jump H5 address to http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhi.com. The assistant changed the H5_BASE constant at src/env/mp.js:6 from http://unlimited.c.h5-zhishu.shimin.mobile.v2.suzhufang.shiqu.suzhou.test.zhi.com to the requested URL, ran npm run build before and after the edit with exit code 0, and reported that commit e643eea was pushed to main-suzhufang (980bf6f..e643eea); the pre-existing untracked bun.lock was left out.
 # 2026-11-27 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 跳转H5地址应该改为http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.test.zhi.com
@@ -22,6 +22,7 @@ On 2026-11-27, the user asked to change the jump H5 address to http://unlimited.
 - 提交：`e643eea` fix: 跳转H5地址改为查询H5测试站点
 - 推送：`main-suzhufang` → 远端（980bf6f..e643eea）成功
 - 未夹带无关的 `bun.lock`（工作区原有未跟踪文件，保持原样）
+
 
 <!-- MEMORY_FIELDS
 {

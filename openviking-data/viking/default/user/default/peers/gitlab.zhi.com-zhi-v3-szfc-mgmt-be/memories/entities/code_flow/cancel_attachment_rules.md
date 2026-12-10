@@ -1,20 +1,21 @@
-# Lease Contract Cancel Attachment Rules
-The lease-contract cancellation module uses busCode zlhtzxaq for both Flowable and attachment configuration.
 
-## Configuration
-- LeaseContractCancelConstant.FLOW_BUS_CODE is zlhtzxaq.
-- The process uses SYS_FLOW_CONFIG.BUS_CODE = zlhtzxaq, and approval passing sets the lease contract to invalid.
-- The attachment config uses T_APPENDIX_CONFIG.BUS_CODE = zlhtzxaq for cancellation materials, with config ID 21005 and busId = cancellation application ID.
-- The comment says the process and attachment share one busCode, matching the filing module zlhtba.
+# 租赁合同取消附件规则
+租赁合同取消模块对 Flowable 和附件配置都使用 busCode zlhtzxaq。
 
-## Upload And Binding
-- LeaseContractCancelSaveDto says the frontend uploads attachment IDs through t_appendix using busCode zlhtzxaq.
-- LeaseContractCancelController says attachments submitted with the form are rebound by the server to the cancellation application ID on save.
-- LeaseContractCancelServiceImpl says materials are maintained immediately through the platform common interface with busCode+busId upload binding and removeBatch deletion.
+## 配置
+- LeaseContractCancelConstant.FLOW_BUS_CODE 为 zlhtzxaq。
+- 流程使用 SYS_FLOW_CONFIG.BUS_CODE = zlhtzxaq，审批通过会把租赁合同置为 invalid。
+- 附件配置对取消材料使用 T_APPENDIX_CONFIG.BUS_CODE = zlhtzxaq，配置 ID 21005，busId = 取消申请 ID。
+- 注释说明流程与附件共用同一个 busCode，与备案模块 zlhtba 一致。
 
-## Response Behavior
-- LeaseContractCancelPageVo says detail responses return cancellation-material attachments with busCode=zlhtzxaq and busId=application ID.
-- LeaseContractCancelPageVo says list responses return an empty attachment collection.
+## 上传与绑定
+- LeaseContractCancelSaveDto 说明前端通过 t_appendix 用 busCode zlhtzxaq 上传附件 ID。
+- LeaseContractCancelController 说明随表单提交的附件会在保存时由服务端重新绑定到取消申请 ID。
+- LeaseContractCancelServiceImpl 说明材料通过平台通用接口即时维护，采用 busCode+busId 上传绑定和 removeBatch 删除。
+
+## 响应行为
+- LeaseContractCancelPageVo 说明详情响应返回取消材料附件，busCode=zlhtzxaq，busId=申请 ID。
+- LeaseContractCancelPageVo 说明列表响应返回空的附件集合。
 
 
 <!-- MEMORY_FIELDS

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The approved chart tooltip daily-metrics plan `D:/plan/fund/20261208-1522-chart-tooltip-real-daily-metrics.md` had status approved and human_confirmed true, with approved_sha256=f1034de098acc445523c30ce0557d75c81cdab73e7476e17fb89aa5d43b8bb5c and approved_version=1; plan_review passed with 84/100, and the user instructed not to rerun plan_review or human confirmation.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...hop4「今天值原样回显」口径已作废。
@@ -13,6 +13,7 @@ The approved chart tooltip daily-metrics plan `D:/plan/fund/20261208-1522-chart-
 59 | - 禁止重跑 plan_review/人工确认（已批已确认）；禁止重跑已通过的 pytest/node --check/重生成/数据层核对。
 60 | - 禁止沿用 hop4「无 recompute 项原样回显今天值」口径——用户明确否决，已改。
 61 | - evaluator 签名不一：cn_broad keyword-only `buy_only`（本生成器不传 buy_only，取 criteria）；...
+
 
 <!-- MEMORY_FIELDS
 {

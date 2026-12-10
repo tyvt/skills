@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 将 OpenViking Python 包从 0.5.3 升级到 0.5.5（本地 wheel 安装，已备份 ov.conf 与 data 343.1MB）。启动时报 usage_audit schema v6 高于支持版本 v5，通过在 ov.conf 的 server 段加 observability.usage_audit.enabled=false 跳过遥测初始化（仅关用量审计，不动记忆/规则数据）后成功启动。
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: User confirmed. Let me finalize the plan frontmatter (status approved, human_confirmed true, bind approved_sha256), then execute the upgrade with backups.
@@ -76,6 +76,7 @@ Now let me do a real smoke test of `rule_search` (it's the actual proof the skil
 **assistant [peer=github.com-tyvt-skills]**: `rule_search` works end-to-end: it returns a structured response ("Matched 0 active Rule(s)") — empty because no rules have been compiled into the library yet, which is exactly the documented Beta behavior ("按需召回… 空搜索结果不能证明规则库没有相关约束"). The tool itself is fully functional.
 
 Now finalize: persist `server.observability.usage_audit.enabled=false` into the **real** `ov.conf`, restart with the real config, re-enable watchdog, and verify. Let me apply the config edit to the real file (targeted edit, I have its exact content).
+
 
 <!-- MEMORY_FIELDS
 {

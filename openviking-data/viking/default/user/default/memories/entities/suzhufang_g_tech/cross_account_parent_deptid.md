@@ -1,3 +1,5 @@
+# 记录 Switching account leaves parentDeptId causing wrong dept filter（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T08:54:41+08:00

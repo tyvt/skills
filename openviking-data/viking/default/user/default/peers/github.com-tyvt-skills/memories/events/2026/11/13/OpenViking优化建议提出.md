@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 提出 OpenViking 4 条优化建议（按 ROI：削 VLM 常驻消耗、把主动检索变习惯、修确定性小错、运维卫生）；主动检索变习惯落地方式含在 AGENTS.md 加规则并保留 fanoutStreakThreshold 对连续 read/grep 硬拦截兜底（本会话 glob 被拒一次已验证生效）。其中 1/3/4 属配置/插件改动，落地前先出计划送审。本轮为只读分析，未改动任何配置/代码，临时查询脚本已清理。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 检查openviking在最近的会话中实际的作用，并给出优化建议
@@ -30,6 +30,7 @@
 4. **运维卫生**：恢复 server 运行日志按天落地（现停在 11-02）；watchdog.log 轮转；usage_audit WAL 定期 checkpoint（本次又见 4.2MB）。
 
 本轮为只读分析，未改动任何配置/代码（临时查询脚本已清理）。1、3、4 属配置/插件改动，若要落地我会先出计划送审。
+
 
 <!-- MEMORY_FIELDS
 {

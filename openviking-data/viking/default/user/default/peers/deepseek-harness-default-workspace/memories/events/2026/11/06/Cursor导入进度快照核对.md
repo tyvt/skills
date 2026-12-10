@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06 核对上次 import-local-sources-state.json 快照（约 2026-11-06 09:32Z）：Cursor 68/99 项目成功、约 1348 条记忆；已知风险为部分批次 completed 但 write:0 edit:0 未写入 done，需补跑。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 继续导入cursor对话到openviking，检查导入情况，导入质量，持续监控
@@ -13,6 +13,7 @@
 ---
 
 ## 你可本地快速自查...
+
 
 <!-- MEMORY_FIELDS
 {

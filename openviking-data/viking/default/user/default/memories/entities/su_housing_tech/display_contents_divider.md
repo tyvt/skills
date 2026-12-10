@@ -1,3 +1,5 @@
+# 记录 ImgCode display:contents divider fix（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T08:33:21+08:00

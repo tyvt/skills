@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 工作区存在大量此前就存在的未提交改动，助手仅提交本次修复涉及的 4 个文件，按"仅提交"收尾（2026-11-13）
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...这也是“看不到 composer”的一个很实际的解释。
@@ -7,6 +7,7 @@
 修复这个问题
 ...
 **assistant [peer=github.com-tyvt-skills]**: 工作区里有很多此前就存在的未提交改动。我只会提交本次修复涉及的 4 个文件。
+
 
 <!-- MEMORY_FIELDS
 {

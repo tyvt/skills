@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09 at 16:36, zhi2-autonomy started locally with PID 5072, logged `Started application in 18.481s`, listened on 9606, and registered `zhi2-autonomy` as `192.168.1.129:9606` in Nacos; Nacos configuration loaded with zero 403 errors.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...13 | - 启动成功验证（16:36，PID 5072，日志 `/tmp/zhi2-autonomy-run3.log`）：`Started application in 18.481s`、`Tomcat started on port(s): 9606`、`nacos registry, DEFAULT_GROUP zhi2-autonomy 192.168.1.129:9606 register finished`、9606 LISTENING；配置加载零 403。注意：那次能起靠的是当时 hosts 把 `redis` 指向 127.0.0.1 + portproxy 转发，现已全部回滚删除。
@@ -17,6 +17,7 @@ On 2026-12-09 at 16:36, zhi2-autonomy started locally with PID 5072, logged `Sta
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

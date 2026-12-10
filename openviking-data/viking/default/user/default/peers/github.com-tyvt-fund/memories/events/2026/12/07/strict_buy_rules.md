@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user selected the strict two-condition semantics proposed for the 980081 backtest, requiring only that dividend yield minus the 10-year government bond yield exceed 3 percentage points and that PE percentile be below 20%.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: I've confirmed the key facts, and there's a hard blocker that changes what's possible — I need your decision before proceeding.
@@ -11,6 +11,7 @@ The user selected the strict two-condition semantics proposed for the 980081 bac
 So I can't backtest 980081 with this indicator as-is. Let me get your call on scope and rule semantics:
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"scope980081","selected":[],"custom":"国证指数官网和东财都没有这个数据？"},{"id":"ruleSemantics","selected":["严格只用这两条"]}]}
 **assistant [peer=github.com-tyvt-fund]**: Good — rule semantics settled (strict two conditions only). Your question deserves a real answer, not my earlier guess. Let me probe both sources directly with correct endpoints.
+
 
 <!-- MEMORY_FIELDS
 {

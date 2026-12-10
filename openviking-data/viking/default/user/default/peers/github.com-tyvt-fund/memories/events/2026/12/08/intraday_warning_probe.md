@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the assistant directly tested the real evaluation path for the dividend B-gate intraday warning instead of relying on the handoff hypothesis that dividend_data.py:391-401 returns a dict missing pct_below_high. build_signal_history('H30269') returned a 3165-row panel with close 11390.04, pct_below_high≈0.0198, and is_buy False, and the live quote was present, so that empty-panel early-return branch was ruled out as the reason '盘中预警' was absent from trade_inception_present.html. The assistant then began checking whether buy_eval already had the live-quote override applied when build_intraday_warning was called at core.py:223.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -8,6 +8,7 @@ close: 11390.04 pbh: 0.019816166694347936 is_buy: False
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: panel 和 quote 确实拿到了。所以根因不在早退分支。接下来追查 `build_intraday_warning` 在生产路径上是否真的被调用。
+
 
 <!-- MEMORY_FIELDS
 {

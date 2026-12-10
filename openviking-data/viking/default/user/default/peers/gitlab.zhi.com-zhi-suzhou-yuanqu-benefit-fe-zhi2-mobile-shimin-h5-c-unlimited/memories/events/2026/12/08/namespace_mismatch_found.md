@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the assistant found that zhi2-maintenance used Nacos namespace wuxi-huishan-product while zhi2-autonomy used suzhou-yuanqu-benefit; calls through the suzhou-yuanqu-benefit gateway to owner/listProjectApplyByProjectId were likely to fail because the local maintenance instance was not registered there.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 你用的nacos命名空间是什么？
@@ -19,6 +19,7 @@ On 2026-12-08, the assistant found that zhi2-maintenance used Nacos namespace wu
 
 请确认维护服务的命名空间怎么处理：
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: {"answers":[{"id":"maint_ns","selected":[],"custom":"你看下分支是不是用错了，如果没用错就改yml"}]}
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户Lead要求全局移除页面内联错误横幅(如汛中巡检"服务未找到"红条)，接口错误与表单校验错误统一改用toast轻提示。2026-11-04完成12个页面+notify.ts改造，typecheck=0、单元测试20/20、visual e2e 4/4通过，真实登录后巡检页无错误横幅、校验错误弹toast。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 这种页面上的错误提示全局去掉，接口错误用toast提示即可

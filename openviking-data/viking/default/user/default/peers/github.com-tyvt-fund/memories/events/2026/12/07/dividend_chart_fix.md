@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, commit dad5adb was made locally on master in the fund repository: fix(backtest) changed the dividend trading panel chart to use each index's own price index points, modifying one file with 1 insertion and 1 deletion. The push was not yet completed; because an earlier fetch failed due to a network reset, a git ls-remote probe of remote connectivity and current SHA was planned before pushing.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -7,6 +7,7 @@ On 2026-12-07, commit dad5adb was made locally on master in the fund repository:
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 本地提交成功（`dad5adb`，1 file changed 1 insertion/1 deletion，正是单处替换）。现在执行推送。此前 fetch 因网络重置失败，push 前先改形态用 `git ls-remote` 探测远端连通性与当前 SHA，再决定推送。
+
 
 <!-- MEMORY_FIELDS
 {

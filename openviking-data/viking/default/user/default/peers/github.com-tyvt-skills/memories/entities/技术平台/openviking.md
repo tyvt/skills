@@ -9,6 +9,15 @@ OpenViking（当前版本 0.5.5，端口 1933）是本地部署的记忆服务�
 - 抽取 VLM 在 0.5.3 时期为 `openai/auto/hy3`（经 magpie），`session_commit` 默认并发 8，VLM 为瓶颈。
 
 ## 实现与命令行
+- Alias: `openviking_deployment` refers to this local OpenViking deployment.
+- Dense embedding model `bge-m3-ov` is served by Ollama at `http://127.0.0.1:11434/v1` and returns 1024-dimensional vectors; Ollama keeps it resident with 645MB memory, keep-alive Forever, and ctx 8192.
+- `ov.conf:20` is the active line for `max_concurrent: 2`; DSH Web listens on port 3080 (`http://127.0.0.1:3080`).
+- OpenViking 0.5.5's `LiteLLMDenseEmbedder` calls `litellm.aembedding()` directly at `litellm_embedders.py:209` without loop-scoped client handling, causing "attached to a different loop" errors and mass embedding failures.
+- `OpenAIDenseEmbedder` uses `LoopScopedAsyncClientCache` (`openai_embedders.py:190`) and permits a local `api_base` without `api_key` (`openai_embedders.py:154`), avoiding that defect.
+- On 2026-12-10 the dense provider switch from litellm to openai was approved with api_base `http://127.0.0.1:11434/v1`, model `bge-m3-ov`, and dimension 1024; implementation was still pending.
+- Environment: `DSH_HOME=C:\Users\Administrator\.dsh`, `DSH_INSTALL_DIR=D:\nvm\v22.23.2\node_modules\@deepseek-ai\dsh`, `DSH_PROFILE=web`, and `DSH_PROFILE_DIR=C:\Users\Administrator\.dsh\profiles\web`.
+- `C:\Users\Administrator\.openviking\start-server.bat` checks `/api/tags` to auto-start or restart Ollama and starts one OpenViking server through a hidden VBS launch with a rolling log.
+- `watch-openviking.ps1` runs via Windows Scheduled Task every few minutes, starts OpenViking when DSH Web (3080) is up and OpenViking is down with a 120s cooldown, and restarts Ollama when `/api/tags` fails.
 - `resolve_intent_analysis_prompt_id` 只对两个 ollama 特训模型用专用 prompt，其他模型统一走默认 `retrieval/intent_analysis.yaml`（temperature 0.0）。
 - 记忆抽取走 `ExtractLoop` 的 ReAct tool-calling 管线，配 schema 驱动的多类型模板（entities/events/preferences）；完整离线复刻代价高，实践中用同源 prompt 做代理回归。
 - 启动脚本 `start-server.bat` 先启 Ollama，有开机自启，冷启动 12s 内恢复；`/health` 返回 healthy 为正常；SessionCommit 队列 errors 0 表示抽取链路健康。
@@ -43,9 +52,13 @@ OpenViking（当前版本 0.5.5，端口 1933）是本地部署的记忆服务�
 {
   "category": "技术平台",
   "name": "openviking",
-  "source_extraction_id": "d3e7cd231bda4cc783c3c42a8a320573",
   "peer_id": "github.com-tyvt-skills",
-  "version": 4,
+  "source_extraction_ids": [
+    "418820447a114ae0826aa2a8ea6a03a1",
+    "6c14b482cc5c46229ca1ee92019b9494"
+  ],
+  "source_extraction_id": "d3e7cd231bda4cc783c3c42a8a320573",
+  "version": 5,
   "memory_type": "entities"
 }
 -->

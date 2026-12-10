@@ -1,4 +1,4 @@
-# dsh/AGENTS.md
+# dsh/AGENTS.md（实体记录）
 skills 仓库中的常驻 instructions 规则文件，每次会话由 agent-instructions 插件从文件读取注入。
 
 ## 作用
@@ -12,6 +12,17 @@ skills 仓库中的常驻 instructions 规则文件，每次会话由 agent-inst
 ## 提交记录
 - 2026-11-14 提交 1a34c3d5（main，ahead 5），仅含本文件与 .plan/explore-multimodel-20261114.md
 - 提交时未触碰仓库内其他他人/他任务的脏文件，且未推送远程
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "规则文件",
+  "name": "agents_md",
+  "source_extraction_id": "07c26e4cdd224c2696b48f118c7778d5",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

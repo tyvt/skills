@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the plan for removing dividend-index drawdown add-on logic was reviewed and approved with score 86/100, P0=0, approved_sha256=c9b5fcf70d660cd822a818b9af37bb285cadd9f1688bad33fa054112cace412c, version=1. The user confirmed implementation, and plan file D:/plan/fund/c73da9c5b898.md was marked status:approved and human_confirmed:true. This satisfied the P0 approval hard gate, so later edit/write was not blocked.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...12 |
@@ -11,6 +11,7 @@ On 2026-12-08, the plan for removing dividend-index drawdown add-on logic was re
 38 | - 完成判定=完成判定见第 2 节；未完成项清空即链路终止
 39 | - P0 计划审批硬门已满足（计划 approved + 人工确认已回填），后续 edit/write 不受阻。
 40 | - 前端任务验证门（P0）强制：截图证据 + 用户确认通过后才提交/推送。...
+
 
 <!-- MEMORY_FIELDS
 {

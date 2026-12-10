@@ -1,4 +1,4 @@
-# US Trend Fuse Tooltip
+# US Trend Fuse Tooltip（记录）
 The investment-push project reworked the US index trend-fuse advice-card tooltip on 2026-12-07 so the tip contains one phrase and card rows align across indices.
 
 ## Plan Review And Confirmation

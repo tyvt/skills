@@ -1,5 +1,6 @@
-- Prefers a money-fund reserve plus trigger-day subscriptions in live trading instead of blind daily buying.
-- On buy days, subscribe directly from the money fund; on stop days, keep the funds in a money fund or short-duration debt fund to earn interest.
+
+- 实盘交易更倾向货币基金留仓加触发日申购，而非盲目每日买入。
+- 买入日直接从货币基金申购；停止日将资金留在货币基金或短久期债基以获取利息。
 
 
 <!-- MEMORY_FIELDS

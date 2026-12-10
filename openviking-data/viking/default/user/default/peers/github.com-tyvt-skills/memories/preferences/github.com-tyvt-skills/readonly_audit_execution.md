@@ -1,3 +1,5 @@
+
+# 摘要
 - For read-only analysis or verification, prefer read-only inline commands and output results directly; avoid creating script files when a write gate blocks them or when artifacts are unnecessary.
 - When Chinese console output is garbled, set PYTHONIOENCODING=utf-8 once to get clean Chinese evidence; the underlying file is UTF-8 and the garbling is only a console display issue.
 - Filter target dates by in-session createdAt or contextActivity.days, not file mtime, to avoid interference from batch rewrites.
@@ -20,6 +22,8 @@
 - For URI-normalization readback skips, inspect apply detail for `ok: True` with `mode: replace`, verify the frontmatter at the underscore-normalized URI, and if it landed count the item as applied and report the full applied total.
 - When an explore-outsource gate intercepts reading a specific script-generated cache file at a known path, treat that read as precise rather than codebase exploration and use the bounded file reader instead.
 - When an `ov write --wait` apply job fails with an embedding error caused by Ollama disconnection, check both service statuses first; if they are healthy, treat it as a transient disconnect and recheck the job status instead of retrying the write.
+（批处理中文化。）
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,19 +1,20 @@
-# Plan Detail Delete
-The prefund plan detail delete flow uses delJhdetail to post fund plan detail IDs to /prefund/planDetail/delete.
 
-## Frontend Flow
-- AppropriateTable.vue uses row-key planDetailId; handleSelectionChange maps item.planDetailId; handleDelete calls delJhdetail(row.planDetailId || this.ids).
-- AppropriateTable.vue is used by plan/detail.vue and planChange/detail.vue.
-- PlanDetailsTable.vue uses row-key detailId, primaryKey detailId, maps item.detailId, and calls delJhdetail(row.detailId || this.ids).
-- delJhdetail(planDetailId) sets POST data to Array.isArray(planDetailId) ? planDetailId : [planDetailId].
+# 方案详情删除
+预付方案详情删除流程使用 delJhdetail 将资金方案详情 ID 提交到 /prefund/planDetail/delete。
 
-## Data Model
-- T_JG_FUND_PLAN_DETAIL primary key is PLAN_DETAIL_ID.
-- The table also contains FUND_PLAN_ID, BUILDING_ID, BUILDING_NO, DELIVER_TYPE, VERSION_ID, NODE_DATE1 through NODE_DATE12, CREATE_USER, CREATE_TIME, UPDATE_USER, UPDATE_TIME, RECORD_USER, RECORD_TIME, THE_STATE, BIZ_STATE, APPROVE_STATE, DEPT_ID, REMARK, EXTERNAL_ID, and RECORD_DATE.
+## 前端流程
+- AppropriateTable.vue 使用 row-key planDetailId；handleSelectionChange 映射 item.planDetailId；handleDelete 调用 delJhdetail(row.planDetailId || this.ids)。
+- AppropriateTable.vue 被 plan/detail.vue 和 planChange/detail.vue 使用。
+- PlanDetailsTable.vue 使用 row-key detailId、primaryKey detailId，映射 item.detailId，并调用 delJhdetail(row.detailId || this.ids)。
+- delJhdetail(planDetailId) 将 POST 数据设为 Array.isArray(planDetailId) ? planDetailId : [planDetailId].
 
-## History
-- Commit 98151e3f4 changed /prefund/planDetail/delete from data { fundPlanDetailIds: Array.isArray(planDetailId) ? planDetailId : [planDetailId] } to a bare array.
-- Earlier commit 20b8d8bc7 had changed it from a bare array to { fundPlanDetailIds: Array.isArray(planDetailId) ? planDetailId : [planDetailId] }.
+## 数据模型
+- T_JG_FUND_PLAN_DETAIL 的主键是 PLAN_DETAIL_ID。
+- 该表还包含 FUND_PLAN_ID, BUILDING_ID, BUILDING_NO, DELIVER_TYPE, VERSION_ID, NODE_DATE1 through NODE_DATE12, CREATE_USER, CREATE_TIME, UPDATE_USER, UPDATE_TIME, RECORD_USER, RECORD_TIME, THE_STATE, BIZ_STATE, APPROVE_STATE, DEPT_ID, REMARK, EXTERNAL_ID, 和 RECORD_DATE。
+
+## 历史
+- 提交 98151e3f4 将 /prefund/planDetail/delete 的数据从 { fundPlanDetailIds: Array.isArray(planDetailId) ? planDetailId : [planDetailId] } 改为裸数组。
+- 更早的提交 20b8d8bc7 曾将其从裸数组改为 { fundPlanDetailIds: Array.isArray(planDetailId) ? planDetailId : [planDetailId] }.
 
 
 <!-- MEMORY_FIELDS

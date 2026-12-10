@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, regeneration succeeded and browser verification confirmed the US trend-fuse tooltip: advice data contained `tip: 距近252日高点` twice, `.cond-info` had `data-tip`, the CSS `:hover::after` rule was live, real hover displayed the dark tooltip, and a valid screenshot was saved to C:/Users/Administrator/AppData/Local/Temp/us-trend-fuse-hover-20261207-085515.png; NDX and SPX both carried the tip.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -65,6 +65,7 @@ image/png image, 1256x916 px, 105411 bytes
 
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/us-trend-fuse-hover-20261207-085515.png>)
 **user [peer=github.com-tyvt-fund]**: Presented C:\Users\Administrator\AppData\Local\Temp\us-trend-fuse-hover-20261207-085515.png
+
 
 <!-- MEMORY_FIELDS
 {

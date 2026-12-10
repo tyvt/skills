@@ -1,14 +1,16 @@
+# YuanquSuoYouQuanZhengVo（实体记录）
+
+
 # YuanquSuoYouQuanZhengVo
-Java DTO representing the ownership certificate node in Industrial Park ownership queries.
+表示园区权属查询中权属证明节点的 Java DTO。
 
-## Description
-- Located in ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/suqian/dto.
-- Annotated with @Data and @JsonIgnoreProperties(ignoreUnknown = true).
+## 描述
+- 位于 ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/suqian/dto。
+- 使用 @Data 和 @JsonIgnoreProperties(ignoreUnknown = true) 注解。
 
-## Fields
-- The SuoYouQuanZH JSON property maps to String suoYouQuanZh.
-- Additional JSON properties are TuDiNianXianZ, SuoYouQuanRen, SuoYouQuanRenZjh, ZuoLuo, QuanHao, and QiuHao.
-
+## 字段
+- SuoYouQuanZH JSON 属性映射到 String suoYouQuanZh。
+- 其他 JSON 属性包括 TuDiNianXianZ、SuoYouQuanRen、SuoYouQuanRenZjh、ZuoLuo、QuanHao 和 QiuHao。
 
 <!-- MEMORY_FIELDS
 {

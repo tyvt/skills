@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 苏住房G前端(zhi2-web-admin子模块)构建慢排查：基线 npm run build 约150秒。根因是 vite.config.js 的 svgoOptions.plugins 仅配置 removeViewBox，导致 SVGO preset-default 未生效，410个SVG图标几乎未压缩(约1804KB)经 vite-plugin-svg-icons 内联为单一字符串模块写进 JS bundle(module-main)，占构建耗时约64%。2026-11-13 将 svgoOptions 改为 preset-default(保留 removeViewBox:false 覆盖)后，图标压至约727KB(-60%)，module-main 由2817KB降至1697KB，真实 npm run build 降至107.5秒(exit 0，省约28%)，410个symbol完整且viewBox保留。改动仅落 zhi2-web-admin/vite.config.js，由前端Lead实施验证。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 当前打包很慢，排查一下优化项
@@ -336,6 +336,7 @@ Now let me clean up: remove the temp ablation files from `.task-state` (they're 
 若要把耗时从 ~110s 再逼近 55s 下限，需把图标 sprite 改为运行时 fetch 静态资源（`public/.../sprite.svg` 已存在 1.7MB），移除 JS 内联——但要改造 SvgIcon 机制，风险较高，可作为后续单独评估。
 
 改动落在 Git 子模块。需要我如何处理？
+
 
 <!-- MEMORY_FIELDS
 {

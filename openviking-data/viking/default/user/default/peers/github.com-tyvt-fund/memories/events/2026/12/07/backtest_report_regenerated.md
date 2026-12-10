@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the backtest regeneration with the new HTML template completed with exit code 0, saved `D:\repository\fund\output\backtest\trade_inception_present.md` and `.html`, and refreshed the daily advice panel for seven indices through 2026-12-04.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -54,6 +54,7 @@ started background job bash-8f91d7e918574d3a ("Regenerate HTML and re-export adv
 === export advice sqlite ===...
 ...
 **assistant [peer=github.com-tyvt-fund]**: Both jobs completed rc=0. Now verifying the generated HTML reflects the edits and the engine was copied, then I'll run the mandatory browser verification gate (we're now in the verifiable state, so no handoff until screenshot + user confirm):
+
 
 <!-- MEMORY_FIELDS
 {

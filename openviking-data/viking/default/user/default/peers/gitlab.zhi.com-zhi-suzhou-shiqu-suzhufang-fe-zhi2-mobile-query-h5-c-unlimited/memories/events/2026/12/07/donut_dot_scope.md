@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, live checks found all 15 donut segments at `stroke-dasharray="0, 100"`; the user observed a purple dot at the top of the public-revenue ring, a green dot at the top of the report/repair ring, and a green ring with "0%" in every completion-rate row.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Plan passed review (0 P0 blockers). Baseline build succeeded (only pre-existing sass deprecation warnings). Let me check all donut segments on the live page to address the reviewer's sibling-instance concern.
@@ -50,6 +50,7 @@ On 2026-12-07, live checks found all 15 donut segments at `stroke-dasharray="0, 
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Reviewer flagged sibling instances — all 15 donut segments are 0 and render colored dots (including a green dot in 报事报修). Let me read those sections to expand the fix scope.
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The reviewer's concern is valid — all 15 donut segments are 0 and render colored dots, including a second green dot in the 工单构成 ring. I'll expand the fix to hide all zero-value segments. Let me update the plan and re-review.
+
 
 <!-- MEMORY_FIELDS
 {

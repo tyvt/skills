@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 查明 OpenViking P1-1『失败3次仍调用』根因：并非 OpenViking 服务端问题（审计库 usage_audit.sqlite3 共1024条中 /mcp 19次全200、search 服务端15次成功仅1次400参数多余字段），而是 Agent 侧两条路径——①参数形状错（queries→query 类，模型原样重试）；②超时/慢响应（search p-max 约5.7s、本会话 session_search 曾120s超时）被判失败后同形态重试。agent-guard 仅有 tools.guard() 调用前钩子，无法观测上一次调用结果做同工具失败计数。与既有两份已批准方案（openviking-optimization 成本、openviking-proactive-query 查询率）不重复，属独立失败重试循环问题。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...P1-3	ask 拆两轮	计划确认轮合并“实施 + 提交方式”	省一轮等待（本次 ~15 分钟）
@@ -42,6 +42,7 @@ This is important for the plan's accuracy. Let me check what post-execute / resu
 - 真正失败在 **Agent 侧两条路径**：① 参数形状错（`queries→query` 类，模型原样重试）；② **超时/慢响应**（实测 search p-max ~5.7s，本会话 `session_search` 曾 **120s 超时**）被模型判为失败后同形态重试。
 - **硬点缺口**：AGENTS.md 只有「DBX 禁止连试三次」，未覆盖 OpenViking；agent-guard 只有 `tools.guard()`（调用前），**看不到上一次调用结果**，无法做「同工具失败计数」。
 - 与既有两份已批准方案（`openviking-optimization`、`openviking-proactive-query`）不重复——那是成本/查询率问题，P1-1 是**失败重试循环**，第三个独立问题。...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-task3014-visitlog-hop8-20261202-1653
+# HANDOFF-CHAIN-task3014-visitlog-hop8-20261202-1653（实体记录）
 记录 `task3014-visitlog` 链 hop8 的执行与向 hop9 的交接，写于 2026-12-02 16:53，第 4 节仍非空。
 
 ## 位置与链路
@@ -19,7 +19,6 @@
 - 关键坑：`job_kill` 连带杀掉挂在该命令树上的 agent-browser daemon（第二次 eval 变 about:blank）；改用 `timeout` 包裹，只杀 CLI 不碰 daemon。
 - build-gate 为误报：本跳只在 `D:/plan/` 写交接文档，未改前端源码，无需构建。
 - 未完成：UV 1→2（第二账号尚未提交登录）、前端验证门截图、禅道回写附图。
-
 
 <!-- MEMORY_FIELDS
 {

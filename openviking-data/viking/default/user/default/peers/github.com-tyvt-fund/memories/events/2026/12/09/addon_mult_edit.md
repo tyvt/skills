@@ -1,8 +1,10 @@
-# Summary
-On 2026-12-09 in D:\repository\fund\backtest_html.py, the build_advice_by_date function was edited to remove the change_multiplier import and the mult field and add addonMult to the generated advice snapshots.
-# 2026-12-09 (Wednesday) ChatLog:
-**assistant [peer=github.com-tyvt-fund]**: Now I'll make the edits. First, `build_advice_by_date`: remove `change_multiplier` import and the `mult` field, add `addonMult`.
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
+
+# 摘要
+2026-12-09，在 D:\repository\fund\backtest_html.py 中，`build_advice_by_date` 函数被修改，移除了 `change_multiplier` 导入和 `mult` 字段，并在生成的建议快照中加入了 `addonMult`。
+# 2026-12-09（周三）聊天记录：
+**assistant [peer=github.com-tyvt-fund]**：现在开始改动。先改 `build_advice_by_date`：移除 `change_multiplier` 导入和 `mult` 字段，加入 `addonMult`。
+**user [peer=github.com-tyvt-fund]**：文件 D:\repository\fund\backtest_html.py 已成功更新。
+
 
 <!-- MEMORY_FIELDS
 {

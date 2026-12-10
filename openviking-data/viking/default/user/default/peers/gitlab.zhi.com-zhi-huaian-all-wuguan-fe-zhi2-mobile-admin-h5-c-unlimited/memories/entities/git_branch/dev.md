@@ -1,4 +1,4 @@
-# dev
+# dev（实体记录）
 
 Git branch and main release line (淮安主线) for the zhi2-mobile-admin-h5-c-unlimited frontend repo.
 

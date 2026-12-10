@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24 在部署面板（端口 18098）登记惠山二期G 生产环境：站点 `http://www.hsqhoafunds.cn:5777/`，port 5777、port_base 5773，并补全 ASCII key 与 dist_root 等必填列；用户提供的管理员密码不存明文，保存为隐私引用写入 `env_accounts.secret_ref` 并注入看板内存，reveal 校验成功。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=6950
@@ -17,6 +17,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: The inject API needs a token. Let me check the auth mechanism and then inject.
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: The redaction is mangling the hashtable because of a token-like value. Let me avoid inline hashtables entirely — use a Python script that reads the payload file and does the HTTP POST.
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: Password is now in the board DB (`env_accounts.secret_ref` = privacy placeholder) and injected into board memory (reveal OK). Now let me regenerate the nginx conf from the registry so local 8119 proxies `/api/v2.0/` to production, then reload.
+
 
 <!-- MEMORY_FIELDS
 {

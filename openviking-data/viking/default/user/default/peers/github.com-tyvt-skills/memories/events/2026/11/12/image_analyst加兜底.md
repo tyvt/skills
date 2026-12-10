@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 为 image_analyst 增加 auto/deepseek-v4.1-flash 兜底，主选仍为 cursor/deepseek-v41-flash-1017。此举推翻用户 2026-11-10「不留备用」的旧设定，消除看图工具单点故障风险（原仅一个模型，限流/宕机即瘫痪）。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...但在实际落地时，这套配置有 **3 个明确的隐患**和 **1 个单点故障**，建议针对性调整：
@@ -19,6 +19,7 @@
 **3. code_editor**：主选换成 `cursor/composer-2.5`（强代码模型），保留 flash 作廉价兜底。
 
 先备份 config.yaml 再改。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06，代理为苏住房防汛C端H5(zhi2-mobile-query-h5-c-unlimited)的物业自查模块新增演示数据集(evaluationSeed.ts)，在 stores/evaluation.ts 按 isEvaluationMockEnabled() 开关分流，dataMode.ts 新增开关，.env.test 开启 VITE_EVALUATION_MOCK=true；test 构建成功，nginx 8095 部署，Playwright 19/19 通过；提交 ae35a7d 并推送 origin/dev(83bddfa..ae35a7d)。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 补充物业自查相关的mock数据，所有UI都要能看到对应的展示
@@ -51,6 +51,7 @@
 - `.env.test` 开启 `VITE_EVALUATION_MOCK`，`.env.example` 补充说明
 
 **覆盖的 UI 展示：** 工作台入口 → 记录列表（统计卡片 / 待办任务 / 已完成记录 / 状态徽章 / 得分）→ 发起检查（区域搜索 / 自动带出检查信息）→ 检查填写（五类服务逐项打分 / 说明 / 照片 / 整改通知书）→ 检查记录详情（检查详情 tab / 整改详情 tab）→ 整改反馈（整改项清单 / 逐项反馈 / 整改报告）。生产 `remote` 模式行为不受影响。
+
 
 <!-- MEMORY_FIELDS
 {

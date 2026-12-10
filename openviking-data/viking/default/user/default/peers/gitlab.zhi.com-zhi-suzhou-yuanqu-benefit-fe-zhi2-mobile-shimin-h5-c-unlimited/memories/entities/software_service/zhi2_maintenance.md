@@ -1,28 +1,31 @@
-# zhi2-maintenance
-A Spring Boot service configured with Nacos-based discovery and configuration.
+# zhi2-maintenance（实体记录）
 
-## Configuration
-- Tomcat port is 9605.
-- Spring application name is zhi2-maintenance.
-- Active Spring profile is dev.
-- Bean definition overriding is allowed.
-- Local startup requires `-Dfile.encoding=UTF-8` to avoid Nacos Chinese YAML `MalformedInputException`.
-- Maven under MSYS requires `cmd.exe /c` because launching `mvn` through nohup failed with a Win32 error.
+
+# zhi2-maintenance
+一个基于 Nacos 实现服务发现与配置管理的 Spring Boot 服务。
+
+## 配置
+- Tomcat 端口为 9605。
+- Spring 应用名为 zhi2-maintenance。
+- 当前激活的 Spring profile 为 dev。
+- 允许 Bean 定义覆盖。
+- 本地启动需要 `-Dfile.encoding=UTF-8`，以避免 Nacos 中文 YAML 的 `MalformedInputException`。
+- MSYS 下的 Maven 需要 `cmd.exe /c`，因为通过 nohup 启动 `mvn` 会因 Win32 错误失败。
 
 ## Nacos
-- Nacos discovery and config server address is nacos.${spring.profiles.active}.zhi.com.
-- Nacos namespace for both discovery and config is `suzhou-yuanqu-benefit` on branch `develop/v2.6.2-yuanqu-wg`; branch `develop/v2.6.2-huishan` uses `wuxi-huishan-product`, which is wrong for the Suzhou Yuanqu benefit chain.
-- Nacos username is nacos; password is stored as a privacy credential reference.
-- Config file extension is yml.
+- Nacos 服务发现与配置服务器地址为 nacos.${spring.profiles.active}.zhi.com。
+- 服务发现与配置的 Nacos 命名空间在分支 `develop/v2.6.2-yuanqu-wg` 上均为 `suzhou-yuanqu-benefit`；分支 `develop/v2.6.2-huishan` 使用 `wuxi-huishan-product`，这对苏州园区福利链是不正确的。
+- Nacos 用户名为 nacos；密码以隐私凭据引用的形式存储。
+- 配置文件扩展名为 yml。
 
-## Build And Dependencies
-- Parent sets `spring-cloud.version=2021.0.0` and `spring-cloud-alibaba.version=2021.1`; Nacos config/discovery starters resolve to 2021.1 and `nacos-client` to 2.0.4.
-- maven-jar-plugin adds a Class-Path manifest with `classpathPrefix=lib/` and `useUniqueVersions=false`; spring-boot-maven-plugin includes only dummy `nothing`, excluding normal JAR dependencies; maven-dependency-plugin copies dependencies to `${project.build.directory}/lib` during `prepare-package`.
+## 构建与依赖
+- 父级设置 `spring-cloud.version=2021.0.0` 和 `spring-cloud-alibaba.version=2021.1`；Nacos 配置/发现 starter 解析为 2021.1，`nacos-client` 解析为 2.0.4。
+- maven-jar-plugin 添加 Class-Path 清单，设置 `classpathPrefix=lib/` 和 `useUniqueVersions=false`；spring-boot-maven-plugin 只包含占位用的 `nothing`，排除常规 JAR 依赖；maven-dependency-plugin 在 `prepare-package` 期间将依赖复制到 `${project.build.directory}/lib`。
 
-## Shared Configuration And Logging
-- Shared config data IDs are application.${spring.cloud.nacos.config.file-extension}, shared-druid.${spring.cloud.nacos.config.file-extension}, shared-redis.${spring.cloud.nacos.config.file-extension}, shared-seata.${spring.cloud.nacos.config.file-extension}, and shared-sms.${spring.cloud.nacos.config.file-extension}.
-- Seata RPC logging level is error for io.seata.core.rpc.
-- Debug log path is logs/${spring.application.name}/debug.log.
+## 共享配置与日志
+- 共享配置 data ID 为 application.${spring.cloud.nacos.config.file-extension}、shared-druid.${spring.cloud.nacos.config.file-extension}、shared-redis.${spring.cloud.nacos.config.file-extension}、shared-seata.${spring.cloud.nacos.config.file-extension} 和 shared-sms.${spring.cloud.nacos.config.file-extension}。
+- io.seata.core.rpc 的 Seata RPC 日志级别为 error。
+- 调试日志路径为 logs/${spring.application.name}/debug.log。
 
 <!-- MEMORY_FIELDS
 {

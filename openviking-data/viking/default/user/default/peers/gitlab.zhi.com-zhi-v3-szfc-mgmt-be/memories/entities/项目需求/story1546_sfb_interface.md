@@ -1,4 +1,4 @@
-# story1546 SUFB Interface Migration
+# story1546 SUFB Interface Migration（记录）
 Zentao story1546 is the Suzhou Real Estate Detection V3 backend requirement for SUFB C-end lease filing and interface migration.
 
 ## Scope
@@ -26,6 +26,17 @@ Zentao story1546 is the Suzhou Real Estate Detection V3 backend requirement for 
 - Zentao records read were zt_story id=1546, zt_storyspec id=1574/1695, and zt_action id=106933.
 - C-end code was started in the empty D:/repository/苏州市区租赁一件事H5 repository.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "项目需求",
+  "name": "story1546_sfb_interface",
+  "source_extraction_id": "6857f536cf444409870db4778b7e1b6c",
+  "peer_id": "gitlab.zhi.com-zhi-v3-szfc-mgmt-be",
+  "version": 7,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

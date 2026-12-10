@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the listProjectApply system exception was diagnosed as dual zhi2-maintenance instances, not the autonomy dual-instance cause assumed in the handover document: the request actually returned HTTP 400 with code 500 系统异常 (not 401), because stale 172.10.12.20:9605 lacked the listProjectApplyByProjectId endpoint (Feign 404) while local 192.168.1.129:9605 had it, so Feign failed about 50% of requests. The user deregistered 172.10.12.20, leaving only the local healthy instance in Nacos; four consecutive reloads then returned stable HTTP 200 and the budget/final-account pages stopped showing network errors.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Yes. It is the empty state of the 维修申请 (Repair Application) list page, with no network error shown.
@@ -24,6 +24,7 @@ Visible text:
 - **据实标注限制**：项目 64162 的 `listProjectApply` 返回 `data:[]`（暂无维修申请记录），因此"选申请→详情 tab"分支无真实数据可走；且备注要求跳"预算/决算**统计页面**"，本链实现是 apply-list→详情 tab（需求 1402 开发中，目标不一致）。这两点回写禅道时须据实说明。
 
 两张截图已 magpie 自检有效非空、present + 内嵌（路径五项格式自检通过）。请确认验证门：
+
 
 <!-- MEMORY_FIELDS
 {

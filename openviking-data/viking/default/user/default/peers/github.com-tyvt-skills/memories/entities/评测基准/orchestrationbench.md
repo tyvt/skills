@@ -1,4 +1,4 @@
-# OrchestrationBench
+# OrchestrationBench（实体记录）
 一个将规划评估与工具执行评估分离的基准测试。
 
 ## Description
@@ -12,6 +12,17 @@
 ## Significance
 - 重要发现：模型间 function calling 表现相对一致，但规划能力差异巨大。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "评测基准",
+  "name": "orchestrationbench",
+  "source_extraction_id": "1ce698b76d62418e9cd86dce74fedae1",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

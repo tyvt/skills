@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-11-16 the cost-meter activation failure was traced to lib/index.js:20 declaring `inject = []` while apply() reads ctx.tools.guard (:325) and calls it (:351); cordis throws `cannot get property "tools" without inject` on any access to an un-injected service, even through optional chaining, whereas the six sibling plugins that use ctx.tools all declare inject=['tools']. The plugin's lib/index.js was also confirmed to be the real source (no src/ directory, no build script), so editing it directly would not be overwritten by a build. The authoritative signal remained the startup error log itself, since a bare cordis Context did not reproduce the throw.
 # 2026-11-16 (Monday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: dsh: warning: 1 entry did not activate
@@ -38,6 +39,7 @@ That's why the plugin fails to activate: `Error: cannot get property "tools" wit
 I now have a very clear diagnosis. However, **you have not given me an explicit instruction this turn** — the only thing present is the startup error. I shouldn't start editing code on my own assumption, especially since this repo has a hard plan-gate (any fix requires a reviewed + human-confirmed plan first).
 
 Let me confirm what you'd like me to do.
+
 
 <!-- MEMORY_FIELDS
 {

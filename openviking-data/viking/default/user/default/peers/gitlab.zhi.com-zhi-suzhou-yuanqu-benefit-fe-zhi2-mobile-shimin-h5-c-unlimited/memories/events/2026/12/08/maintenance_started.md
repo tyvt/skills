@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, zhi2-maintenance was relaunched with UTF-8 encoding, started on port 9605, and registered with Nacos DEFAULT_GROUP as zhi2-maintenance at 192.168.1.129:9605.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -12,6 +12,7 @@ started background job bash-d317362a64744482 ("Relaunch maintenance with UTF-8 e
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: maintenance 已启动，并注册到 Nacos。现在启动 autonomy（9606）。
+
 
 <!-- MEMORY_FIELDS
 {

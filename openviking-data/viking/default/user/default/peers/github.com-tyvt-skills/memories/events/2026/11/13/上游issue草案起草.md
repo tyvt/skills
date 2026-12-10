@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户于 2026-11-13 指示起草 A-2 上游 issue/PR 文本（三块论据 + API 形态建议），发出去或先内部评审。助手在 dsh/reports/A2-upstream-issue-20261113.md 起草，含三块论据（24 工具 8.4k tokens 占目录 52% 固定开销；dbx/context-mode 已有 gateway 先例，本插件是唯一逆行直连；无 toolSurface/toolFilter 开关只能 fork）与 API 形态建议（toolSurface?: 'direct'|'gateway'|'off' 默认 direct + 可选 toolFilter?: string[]，需 per-session peer 透传），默认先内部评审，未 outward 发送。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...今天：起草 A-2 issue/PR 文本（三块论据 + API 形态建议），发出去或先内部评审；
@@ -17,6 +17,7 @@ A-2 有回应后：按上游语义调整 patch 形态，再决定推送/合入�
 [reports/A2-upstream-issue-20261113.md](dsh/reports/A2-upstream-issue-20261113.md)：
 - **三块论据**：① 24 工具 8.4k tokens 占目录 52% 固定开销；② dbx/context-mode 已有 gateway 先例，本插件是唯一逆行直连；③ 无 `toolSurface`/`toolFilter` 开关，只能 fork。
 - **API 形态建议**：`toolSurface?: 'direct'|'gateway'|'off'`（默认 direct）+ 可选 `toolFilter?: string[]`；附副作用/设计约束（记忆旁路独立、**per-session peer 必须透传**——本地无法根治的核心）。...
+
 
 <!-- MEMORY_FIELDS
 {

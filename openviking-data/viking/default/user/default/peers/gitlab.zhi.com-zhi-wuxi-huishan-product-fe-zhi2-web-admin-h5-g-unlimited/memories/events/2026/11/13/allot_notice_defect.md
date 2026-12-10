@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-13, during a login investigation using the zsbase test account, the frontend defect in zhi2-web-admin detail.vue (benefit/pubAllotNotice) was confirmed: the contentInfo computed property (L705-737) in the displayAsWithContract branch pushes 8 fields but misses noticeAmount, and getDetail() (L888-905) overwrites the form without fallback for haveWithdrawAmount/remainWithdrawAmount, causing rows to disappear and amounts to show '-'. The same two defects exist in 苏住房 develop/v2.6.2-suzhufang (task 2393 porting source). No code changes made yet.
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-web-admin-h5-g-unlimited]**: zsbase

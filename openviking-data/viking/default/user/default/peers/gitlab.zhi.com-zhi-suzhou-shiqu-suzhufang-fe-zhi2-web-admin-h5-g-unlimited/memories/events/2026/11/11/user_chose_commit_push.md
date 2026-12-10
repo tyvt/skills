@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-11, the user chose 提交并推送 (commit and push) for the bug 6369 .txt-extension fix in zhi2-web-admin. The assistant noted this requires loading the submodule-commit skill and following the fixed submodule-commit ordering, since the submodule was detached at 4763f71bac8a.
 # 2026-11-11 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 已完成 bug 6369「下载后文件后缀变成 .txt」的回归修复，改动落在 **-li 的 worktree**（主仓 `D:\repository\苏住房G`，子模块 `zhi2-web-admin` 当前 detached `4763f71bac8a`，含 tiany 已合入的 `downloadGet` 鉴权修复）。
@@ -23,6 +23,7 @@ tiany 把下载切到带 token 的 `downloadGet` 后，下载「成功」了，�
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The user chose **提交并推送** (commit and push). This requires the fixed submodule-commit ordering, so I must load the `submodule-commit` skill before doing anything. Let me load it.
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Committing requires the submodule-commit ordering, and the submodule is currently **detached** at `4763f71bac8a`. Before any git mutation I must load the authoritative `worktree-snapshot` (per the rule: no ad-hoc `git status`/`worktree list`), then verify the submodule's branch situation.
+
 
 <!-- MEMORY_FIELDS
 {

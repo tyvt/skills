@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户反馈 2026-12-02 的多处 UI 改动似乎丢失；排查确认这些改动从未提交，被一次 `reset: moving to origin/develop/v3.0.0` 冲掉，丢失项包括楼盘表应用页工具条/边框/padding、资金页工具条连体、房号蓝色加粗；`d420ce740` 仍在历史中。
 # 2026-12-03 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 似乎昨天改的很多UI都丢失了
@@ -22,6 +22,7 @@
 另外我上一轮提交的 `floorPlan` 三文件（网格 padding/表头白底/超4户换行）是**重新做过的**，这部分没丢。
 
 你截图里「右边一·1#楼、左边项目名称、tab/边框」的问题，正是这批丢失改动导致的。有两个地方需要你确认后才能动手（涉及 UI，我会先出计划→评审→你确认→实施→截图验证→提交）：
+
 
 <!-- MEMORY_FIELDS
 {

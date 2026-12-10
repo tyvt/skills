@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09助手修改 web profile 的 cordis.patch.yml：spill-policy.maxInlineTokens 3000→1500，retainTokens 20000→12000（40处），repeat-tool-reminder 阈值 3/5/8→2/4/6；verify-profile 0 FAIL。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 我需要除了操作习惯之外的一些可以落地到代码的优化，给我一些建议。看看能不能做什么skill或者插件
@@ -31,6 +31,7 @@ But wait — is `repeat-tool-reminder` already loaded by a bundle? If it IS load
 **assistant [peer=deepseek-harness-default-workspace]**: The base bundle already defines `- id: repeat-tool-reminder` with `thresholds: [3,5,8]`. My profile-level top-level `- id: repeat-tool-reminder` overrides it to `[2,4,6]` — exactly the intended behavior, and profile patches apply after bundle patches. Config work is complete and valid.
 
 Let me update the comment in my patch to reflect it's an override (accuracy), then move to plugins.
+
 
 <!-- MEMORY_FIELDS
 {

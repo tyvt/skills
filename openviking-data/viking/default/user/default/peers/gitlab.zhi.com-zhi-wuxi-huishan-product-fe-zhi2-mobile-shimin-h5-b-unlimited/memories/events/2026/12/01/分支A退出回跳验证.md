@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-01，分支A在禅道7120验证中完成：t4合法登录态下按 savePortalReturnUrl 逻辑写入 portal-return-url=http://localhost:8092/，点击「我的」→「退出登录」→确认「退出」后整页回跳 http://localhost:8092/#/UnifiedLogin；截图 z7120-branchA-logout-20261201-114425.png 自检有效并落 TEMP。
 # 2026-12-01 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 两分支验证证据如下，请肉眼确认：
@@ -23,6 +23,7 @@
 **本次验证**：key 值是用与生产函数**同一套逻辑**（`new URL(document.referrer).origin+pathname` + 跨源门）从 t4 真实 referrer `http://localhost:8092/` 算出来的，不是手写固定串。因真 ticket 拿不到，采用文档第 8 节既定的 eval 复刻形态写入——这点如实说明，它验证的是「referrer→key→退出回跳」这段链路，而非完整换票自动写入。
 
 这个回答是否解开疑虑？验证门仍需你拍板才能继续（回写禅道 + 收尾）。
+
 
 <!-- MEMORY_FIELDS
 {

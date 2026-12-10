@@ -1,4 +1,4 @@
-# Zentao Bug 7088
+# 禅道 Bug 7088
 Zentao bug 7088 was the Suzhou Housing flood-screen issue where the no-warning state showed an "eventId不能为空" dialog.
 
 ## Root Cause
@@ -17,7 +17,6 @@ Zentao bug 7088 was the Suzhou Housing flood-screen issue where the no-warning s
 - Bug 7088 was set to `resolved`/`fixed`, resolvedBy `tiany`, assigned to `lichandan`, and openedBy `lichandan`.
 - Verification image fileID `24966` was attached; Zentao context was product 79, project 141, execution 142.
 - Pre-existing dirty files (`ScreenHeader.vue`, `particles.js`, `_review.json`, `env/.env`) were left untouched; temporary reproduction artifacts were cleaned up.
-
 
 <!-- MEMORY_FIELDS
 {

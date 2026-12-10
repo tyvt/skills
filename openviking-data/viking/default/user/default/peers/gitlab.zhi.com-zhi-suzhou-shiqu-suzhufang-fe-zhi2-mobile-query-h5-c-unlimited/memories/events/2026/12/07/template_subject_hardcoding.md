@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07 the exact target matching the bug URL was traced to `src/stores/flood.ts:533-534` in `fetchTemplate`: `subjectParam = kind === 'pre' && subject ? subject : 'property'` forced `subject=property` for mid/post requests to `/v2.0/safety/flood/inspection/template?eventId=${ev}&inspectionStage=${stage}&subject=${subjectParam}`. `STAGE` maps pre/mid/post to 2/3/4 with `KIND_BY_STAGE` as its reverse, and `fetchStageEventOptions(kind, complexId?)` calls `/v2.0/safety/flood/event/options?inspectionStage=...[&complexId=...]`. The intended fix was to omit `subject` for mid/post.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I found the exact target: `src/stores/flood.ts:533-534` in `fetchTemplate` hardcodes `subject=property` for all non-pre (汛中/汛后) kinds — matching the bug URL exactly. Let me check the deploy panel for reproduction access and check recent git context.
@@ -21,6 +21,7 @@ D:\repository\苏住房防汛C端\src\utils\floodSubject.ts:106 |   return optio
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I've confirmed the root cause. The bug URL maps exactly to `src/stores/flood.ts:533-534` in `fetchTemplate`: for non-pre (汛中/汛后) kinds, `subjectParam` is forced to `'property'` and appended to the template URL. The fix is to omit `subject` for mid/post.
 
 Pre-plan reproduction is blocked (both local servers return 000, no registered login accounts, and the bug needs a specific B-end 社区 role + warning event), so I'll note the failure exit and proceed. Let me check the plan template and directory.
+
 
 <!-- MEMORY_FIELDS
 {

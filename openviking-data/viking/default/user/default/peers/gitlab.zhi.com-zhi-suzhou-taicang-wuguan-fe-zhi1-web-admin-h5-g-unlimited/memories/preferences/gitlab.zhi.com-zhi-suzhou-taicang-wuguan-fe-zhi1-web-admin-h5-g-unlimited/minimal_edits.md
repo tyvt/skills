@@ -1,4 +1,6 @@
-- Prefers minimal changes: use edit/write tools only for necessary parts, preserve existing code style, and leave unaffected logic unchanged.
+
+- 偏好最小改动：仅用 edit/write 工具改必要部分，保持现有代码风格，未受影响的逻辑保持不变。
+
 
 <!-- MEMORY_FIELDS
 {

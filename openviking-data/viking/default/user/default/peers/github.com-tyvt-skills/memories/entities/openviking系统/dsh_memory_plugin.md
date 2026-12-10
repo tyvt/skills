@@ -1,4 +1,4 @@
-# dsh-memory-plugin
+# dsh-memory-plugin（实体记录）
 OpenViking 的 DSH 记忆插件，负责记忆注入（profile-inject）与召回（recall-core）。
 
 ## 架构
@@ -13,6 +13,17 @@ OpenViking 的 DSH 记忆插件，负责记忆注入（profile-inject）与召�
 - AGENTS.md 位于 C:\Users\Administrator\.dsh\AGENTS.md，为 D:\repository\skills\dsh\AGENTS.md 的符号链接
 - 2026-11-14 L1：profile-inject.mjs 的 render() 末尾追加 `<openviking-hint>` 固定提示行，要求排障/查历史/设计前先 mcp_gateway(server=openviking, tool=search, mode=context, detail=abstract) 再动手；计入 token 预算，块被裁空时一并丢弃
 - 插件 ESM 静态 import 无 hot-reload/watch，profile-inject 改动需重启 DSH Web 进程才加载进内存（AGENTS.md 规则下个会话即生效）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "OpenViking系统",
+  "name": "dsh_memory_plugin",
+  "source_extraction_id": "afe69c83d80340cfa6bcbfe11d6701cb",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

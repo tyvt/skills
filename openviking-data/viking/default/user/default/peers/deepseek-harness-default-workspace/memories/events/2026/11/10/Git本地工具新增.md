@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在 langgraph-orchestrator 的 config.yaml 新增 local:true 的本地 git 工具（不进模型池），仅执行 git status --short 与 git diff --stat，合计超20行截断；rebase/stash 冲突仅回 Conflict detected 与冲突文件名，不回灌 Git hint；pwsh 生成的 git 命令输出同样走此截断（2026-11-10 落地）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: ...禁止输出超过 20 个字的说明。”
@@ -21,6 +21,7 @@
 
 **任务收尾**
 [AGENTS.md](D:/repository/skills/dsh/AGENTS.md) 第 6 条已加上：提交前先 `git status --short`，与本次无关的未暂存文件（如 `env/.env`）必须先 `git stash` 或 `git checkout --` 隔离，禁止直接 pull 或 rebase。
+
 
 <!-- MEMORY_FIELDS
 {

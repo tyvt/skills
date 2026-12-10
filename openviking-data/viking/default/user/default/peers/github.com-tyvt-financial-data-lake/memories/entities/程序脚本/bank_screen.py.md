@@ -1,4 +1,4 @@
-# bank_screen.py
+# bank screen.py（实体记录）
 沪深选股脚本共用的银行专项判定模块，位于 D:/repository/数据湖/分析产出/。
 
 ## Description
@@ -13,6 +13,17 @@
 - 被 screen_sh.py、screen_sz.py 共用，避免沪深银行标准分叉
 - 判定说明同步写入《筛选标准_最终版.md》第 104–114 行
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-financial-data-lake",
+  "category": "程序脚本",
+  "name": "bank_screen.py",
+  "source_extraction_id": "255647515d6a4646a2d7d4bdf2b38fde",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

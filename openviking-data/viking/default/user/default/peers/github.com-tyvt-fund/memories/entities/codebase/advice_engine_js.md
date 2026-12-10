@@ -1,4 +1,4 @@
-# Advice Engine JS
+# Advice Engine JS（记录）
 `D:\repository\fund\web\advice_engine.js` is the pure-frontend advice recalculation engine for the fund backtest panel as observed on 2026-12-07.
 
 ## API And Init
@@ -18,7 +18,6 @@
 - Condition rows use `.cond-row`, `.cond-ok` or `.cond-fail`, `.cond-mark`, `.cond-name`, optional `.cond-info`, and `.cond-detail`.
 - There is no `indexSelect` binding in `advice_engine.js`; `refresh()` renders every basis code into the single card host, so the last rendered code wins.
 - `changeMultiplier()` reads BUY_AMOUNT_CHANGE_SENSITIVITY with default 10 and BUY_AMOUNT_CHANGE_MIN_MULT/MAX_MULT defaults 0.5 and 2; `drawdownMult()` uses `config.dividend[code].addon_ladder` or thresholds 0.35→2 and 0.25→1.5.
-
 
 <!-- MEMORY_FIELDS
 {

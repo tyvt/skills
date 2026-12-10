@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the bug7335 scenario was reproduced in the property handheld B-end at http://localhost:8182: after logout, directly changing the hash to the workbench still rendered all function items because the onShow guard did not trigger, but clicking the repair work order entry was intercepted by the ensureLogin entry guard and redirected to the login page at http://localhost:8182/#/. A login-page screenshot was saved at C:/Users/Administrator/AppData/Local/Temp/bug7335-verify-20261208-090450.png, and the user confirmed the verification passed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...http://localhost:8182/#/pages/profile/index
@@ -80,6 +80,7 @@ image/png image, 1256x581 px, 118198 bytes
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Presented C:\Users\Administrator\AppData\Local\Temp\bug7335-verify-20261208-090450.png
 ...
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: {"answers":[{"id":"verify_confirm","selected":["确认通过，提交推送+回写（推荐）"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

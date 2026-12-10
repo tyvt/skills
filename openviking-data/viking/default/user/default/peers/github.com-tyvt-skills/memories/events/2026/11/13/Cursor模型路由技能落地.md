@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 助手在 D:\repository\skills\cursor-model-routing\ 创建 SKILL.md、tasks.json、run-matrix.ps1、REPORT.md；冒烟 11 个 Cursor 模型全通，主矩阵 35 格加赠额 12 格全成功（仅 $0.065），得出 Composer 在多数任务不输 Grok、仅 T3 翻车的反直觉结论，并给出修正路由建议。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...设计/评审/长上下文/知识工作 → Grok；卡住才升级”。第1步 A/B 仍然要做，但 A/B 的对照组可以按任务类型拆开跑——这样你测出的系数是任务类型 × 路由的交互项，而不是一个混在一起的均值。
@@ -25,6 +25,7 @@
 T1/T2/T4/T5/T6/T7 → **Composer**（便宜快质量够）；**仅 T3 终端调试 → Grok**（Composer 会跑题）；Composer 重试仍失败/CRITICAL → 升级 grok-4.7@256k。仍需用 DSH 真实多轮会话对 T3/T5 做端到端复核后才最终定系数。
 
 这些是新建 `D:\repository\skills\cursor-model-routing\` 新 skill 目录 + `.task-state/` 临时脚本，未改编排器/网关/DSH 包。需要我把这个新 skill 目录提交进 git 吗？（仅提交 / 提交并推送 / 暂不处理）
+
 
 <!-- MEMORY_FIELDS
 {

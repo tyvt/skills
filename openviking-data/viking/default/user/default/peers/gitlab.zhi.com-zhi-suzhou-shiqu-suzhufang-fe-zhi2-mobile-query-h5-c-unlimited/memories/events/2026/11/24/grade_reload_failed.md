@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-24 verification of bug 6931 showed the core function failing: three `POST /check/start` calls sent `gradeComprehensiveLevel` as empty, "1" and "2", but the deployed backend always returned "3" (市标三级) and the returned question contentId sets were identical, so changing the grade did not reload questions; the next hop must determine whether the deployed backend ignores the grade parameter or the front-end call is wrong.
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: PowerShell parse error — the script didn't run. Let me redo with a simpler path variable.
@@ -20,6 +20,7 @@ On 2026-11-24 verification of bug 6931 showed the core function failing: three `
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Let me stop the broad background search and do a definitive check: compare the actual question sets (itemList) between the initial start and the grade-change request.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The question sets are **identical** across all requests — changing the grade does NOT reload questions. This is a real functional gap. Let me find the deployed backend version (returns form, not ID) to determine if grade params are wired there.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: I have decisive evidence. Let me confirm the current on-screen state before reporting.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,16 +1,17 @@
-# Fund Workflow Constraints
-The fund workflow constraints define approved planning, frontend verification, and tool-use boundaries for work on the fund repository.
 
-## Planning And Approval
-- Any edit or write requires an approved and `human_confirmed` plan; plans go in `D:/plan/fund/`, not workspace `.plan`; `plan_review` uses `plan_path`, and old sha `153128ccd0...` is invalid.
+# 资金工作流约束
+资金工作流约束定义了在资金仓库上工作时获批的规划、前端验证和工具使用边界。
+
+## 规划与审批
+- 任何编辑或写回都需要已审核且 `human_confirmed` 的计划；计划放在 `D:/plan/fund/`，而非工作区 `.plan`；`plan_review` 使用 `plan_path`，旧的 sha `153128ccd0...` 已失效。
 - `D:/plan/TEMPLATE.md` uses frontmatter `status: draft`, `human_confirmed: false`, `risk: low`, `review_override: false`, `session`, and `title`, followed by sections for background, evidence, implementation steps, risk/rollback, verification, and scope.
-- Frontend verification requires real agent-browser validation plus screenshot evidence in the session with present, absolute forward-slash paths and user confirmation before any commit or push; no commit is allowed without that confirmation.
-- The user explicitly rejected historical date semantics, including taking `涨跌幅` from a previous year and applying buy amounts or multiples to all indices.
+- 前端验证要求真实 agent-browser 验证，并在会话中用 present 附上截图证据、使用正斜杠绝对路径，且在提交或推送前获得用户确认；未经确认不得提交。
+- 用户明确否决了历史日期语义，包括取用 `涨跌幅` 并套用到所有指数上的做法。
 
-## Tool Use And Artifact Handling
-- Avoid full-repository grep and whole-file reads; `output/backtest/trade_inception_present.html` is about 1.1 MB, so use narrow grep or offset/limit reads.
-- `agent-browser screenshot` with a relative path resolves under the workdir; generate the screenshot inside the project and move it to `$env:TEMP`, or cd to TEMP and use an absolute path.
-- Submission questions must not be raised during the plan-confirmation round; frontend plans must state agent-browser evidence and user confirmation before submitting or pushing.
+## 工具使用与产物处理
+- 避免全仓 grep 和整文件读取； `output/backtest/trade_inception_present.html` 约 1.1 MB，因此使用窄范围 grep 或 offset/limit 读取。
+- `agent-browser screenshot` 使用相对路径会在工作目录下解析；请在项目内生成截图后移动到 `$env:TEMP`,，或 cd 到 TEMP 后使用绝对路径。
+- 提交方式问题不得在计划确认轮提出；前端计划须写明提交或推送前的 agent-browser 证据与用户确认。
 
 
 <!-- MEMORY_FIELDS

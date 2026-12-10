@@ -1,4 +1,6 @@
-- Prefers codebase cleanup tasks to be handled by confirming each item individually before removing it.
+
+- 偏好代码库清理任务：在删除前逐项确认每一条。
+
 
 <!-- MEMORY_FIELDS
 {

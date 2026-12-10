@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, cancelling the foreground nginx job reduced localhost:8150 from HTTP 200 to 000 because job_kill also killed nginx in the process tree; the assistant then started nginx detached via PowerShell and confirmed two nginx.exe processes and HTTP 200 on 8150.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: nginx is up (8150:200). Let me kill the background job (nginx detached fine) and re-run the browser verification with a fresh cache-buster.
@@ -15,6 +15,7 @@ nginx.exe                    11708 Console                    1     12,212 K
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: nginx is up detached. Now let me reload with the fresh bundle and verify the charts.
+
 
 <!-- MEMORY_FIELDS
 {

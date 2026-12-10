@@ -1,15 +1,17 @@
+# xishan-owner-h5/local（实体记录）
+
+
 # xishan-owner-h5/local
-A local deployment panel used to call the estate-manage backend gateway.
+一个用于调用 estate-manage 后端网关的本地部署面板。
 
-## Description
-- It runs on port 8194.
-- Its backend gateway is `http://unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com`.
+## 描述
+- 运行在 8194 端口。
+- 后端网关为 `http://unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com`。
 
-## Routing
-- Its nginx config is `D:/nginx/conf/env-sites/xishan-owner-h5-local.conf`.
-- The nginx config proxies `/api/v2.0/` to the remote backend gateway.
-- The remote gateway forwards requests to `172.10.6.1:8080`, which is not the local machine and is TCP reachable.
-
+## 路由
+- nginx 配置为 `D:/nginx/conf/env-sites/xishan-owner-h5-local.conf`。
+- 该 nginx 配置将 `/api/v2.0/` 代理到远程后端网关。
+- 远程网关将请求转发到 `172.10.6.1:8080`，该地址并非本机，且 TCP 可达。
 
 <!-- MEMORY_FIELDS
 {

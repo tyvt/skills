@@ -1,3 +1,5 @@
+# login migrate style（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T15:17:16+08:00
@@ -23,6 +25,16 @@ verdict_note: 产品2.0 ForgotPassword/zs-input 命中，登录样式迁移描�
 - 验证：会话 acfae044 用户连续诉求迁移后 CSS 样式、输入框高度、图标对齐、忘记密码样式、按钮高宽色问题。
 - 涉及文件：src/views/login.vue、src/views/home/ForgotPassword.vue、src/components/zs-input/zs-input.vue、src/router/index.js
 - 所属项目：产品2.0；来源会话：acfae044-ec7d-4f5e-bb61-36dc593a35da；代码基线：bd398ef
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "login_migrate_style",
+  "source_extraction_id": "1ce6084d6ca64635b40c426f08a19a89",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06，同机另一任务启动的 `npm run dev`（PID 11056）持续将共享 dist 覆盖为 remote/生产模式，冲掉测试产物。用户授权后，助手终止 PID 11056 及子进程 vite（PID 23708），随后从干净 HEAD worktree 重新打包 -m test 并稳定部署至 8095。
 # 2026-11-06 (Friday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: You authorized stopping PID 11056 (the dev server). Let me kill it and its child vite, then deploy the clean test build.
@@ -12,6 +12,7 @@
 - Fonts 14px (field-block-label, ref-input, toggle-btn) ✓
 
 Let me view the final screenshot to confirm.
+
 
 <!-- MEMORY_FIELDS
 {

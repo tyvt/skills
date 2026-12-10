@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-12-04，用户确认禅道7234采用改全局 :has() 兼容写法的方案，以标记类替代旧浏览器不支持的 :has() 选择器。
 # 2026-12-04 (Friday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-shiqu-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: 用户确认改全局 `:has()` 兼容写法。让我一次性读取所有相关规则和组件用法。
+
 
 <!-- MEMORY_FIELDS
 {

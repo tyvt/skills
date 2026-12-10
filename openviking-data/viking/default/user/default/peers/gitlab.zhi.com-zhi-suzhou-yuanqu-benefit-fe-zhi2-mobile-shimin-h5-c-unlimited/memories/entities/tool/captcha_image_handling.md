@@ -1,4 +1,4 @@
-# Captcha Image Handling
+# Captcha Image Handling（记录）
 Captcha images for local login solving are saved with a misleading .gif extension but contain JPEG data, so they must be opened as .jpg.
 
 ## Solver

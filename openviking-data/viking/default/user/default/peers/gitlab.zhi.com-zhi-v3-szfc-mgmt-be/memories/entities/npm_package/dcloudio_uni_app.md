@@ -1,19 +1,22 @@
+# 文档：@dcloudio/uni-app
+
+
 # @dcloudio/uni-app
-DCloud's uni-app npm package, released in separate Vue2 and Vue3 lines with distinct dist-tags.
+DCloud 的 uni-app npm 包，按 Vue2 与 Vue3 分成两条独立发布线，各自使用不同的 dist-tag。
 
-## Description
-- npm package @dcloudio/uni-app published by DCloud
-- Uses a dual-line release model with separate dist-tags for Vue2 and Vue3
+## 描述
+- 由 DCloud 发布的 npm 包 @dcloudio/uni-app
+- 采用双线发布模式，Vue2 与 Vue3 分别使用独立的 dist-tag
 
-## Release Tags (2026-12-09 snapshot)
-- vue3 tag pointed to 3.0.0-5030920261208002, a 2026-12-08 stable Vue3 version
-- latest and next tags both pointed to 2.0.2-5030920261208001, in the Vue2 line
-- alpha tag pointed to 2.0.2-alpha-5030820261124001, a Vue2 alpha version
-- nvue3 tag pointed to 3.0.0-alpha-3040320220324001, a Vue3 alpha version
+## 发布标签（2026-12-09 快照）
+- vue3 标签指向 3.0.0-5030920261208002，一个 2026-12-08 的 Vue3 稳定版本
+- latest 与 next 标签都指向 2.0.2-5030920261208001，属于 Vue2 线
+- alpha 标签指向 2.0.2-alpha-5030820261124001，一个 Vue2 alpha 版本
+- nvue3 标签指向 3.0.0-alpha-3040320220324001，一个 Vue3 alpha 版本
 
-## Relations
-- Package data fetched from jsDelivr endpoint https://data.jsdelivr.com/v1/package/npm/@dcloudio/uni-app
-- A reference repository used 3.0.0-3080720230703001, an old Vue3 version from 2023
+## 关联
+- 包数据取自 jsDelivr 接口 https://data.jsdelivr.com/v1/package/npm/@dcloudio/uni-app
+- 一个参考仓库使用的是 3.0.0-3080720230703001，一个 2023 年的旧 Vue3 版本
 
 <!-- MEMORY_FIELDS
 {

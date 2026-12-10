@@ -1,4 +1,4 @@
-# dsh-token-models
+# dsh-token-models（实体记录）
 DSH Web 的 token 模型用量面板插件，包名 dsh-token-models，代码位于 D:\repository\skills\dsh\token-models。
 
 ## 功能
@@ -20,6 +20,17 @@ DSH Web 的 token 模型用量面板插件，包名 dsh-token-models，代码位
 - 本会话真实 orchestrate 生成 session-263cd962-762d-40ec-b84d-35e40bc1f249.costs.jsonl 含 cursor/grok-4.7@256k（prompt1426/completion1123/total2549/calls1），端点过滤一致
 - 07:28 会话验证：重启后 PID10292 端点返回 7 模型 elapsedSec——cursor/grok-4.7@256k 1870.08s/75calls、workbuddy/deepseek-v4.1-flash 340.10s/124、workbuddy/glm-5.3-flash 721.29s/42、workbuddy/hy3 288.25s/11、auto/deepseek-v4.1-flash 80.27s/14、cursor/deepseek-v41-flash-1017 14.35s/1，合计 3314.34s
 - 当前会话 session-17fbbcb2-... 在 .sessions 无 .costs.jsonl，面板按 session_id 过滤后编排器区块显示「暂无编排器用量记录」
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH插件",
+  "name": "dsh_token_models",
+  "source_extraction_id": "9d05edffe48542da99a2bb48bc0f94cb",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 6,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

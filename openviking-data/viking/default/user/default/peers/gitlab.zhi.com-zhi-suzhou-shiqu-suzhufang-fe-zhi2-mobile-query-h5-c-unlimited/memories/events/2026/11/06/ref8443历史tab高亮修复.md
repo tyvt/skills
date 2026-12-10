@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-06，苏住房C H5 ref8443 模式历史记录页 tab 高亮缺失问题修复完成。根因是 `.tab-btn` 基础规则 `background:transparent!important` 压过缺 `!important` 的 `.tab-btn.active{background:#fff}`，激活 tab 无白底；chip 同理。给 `.tab-btn.active`/`chip-btn.active` 加 `!important` 后，激活 tab 计算样式为 `background rgb(255,255,255)`+`color rgb(0,79,208)` 与 8443 一致，激活 chip 为 `rgb(0,79,208)` 蓝底白字。本地提交 b7a9549（未推送）。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 目前数据详情点进去都提示不存在无法查看，另外历史记录列表页tab高亮颜色缺失
@@ -30,6 +30,7 @@ tab 高亮补齐让历史页像素进一步下降：
 `dev` 分支已本地提交 `b7a9549 fix(ref8443): static detail pages + tab active highlight`（未推送）。
 
 需要我 **推送 `dev`**，或继续针对某页做字形级细修，告诉我即可。
+
 
 <!-- MEMORY_FIELDS
 {

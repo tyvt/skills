@@ -20,6 +20,8 @@ O componente decision-response do módulo zhi2-autonomy expõe e processa regist
 - `unlockByDecisionId(Long decisionId)` chama `distributedLockService.unlock(getOfflineRecordLockKey(decisionId))`.
 - `getOfflineRecordLockKey(Long decisionId)` retorna `OFFLINE_RECORD_LOCK + String.valueOf(decisionId)`.
 
+
+
 <!-- MEMORY_FIELDS
 {
   "peer_id": "gitlab.zhi.com-zhishu-estate-manage",

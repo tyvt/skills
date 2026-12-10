@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-06 以 000906 中证全指 PE 分位做 A/B 验证大盘闸门：基线 786 次买入 / XIRR 13.4284% / 折价率 20.2618% / fwdGap6 +3.3904%，gate60 为 762 / 13.8246% / 20.3567% / +3.7576%，gate70 为 772 / 13.75% / 20.17% / +3.53%；三条通过标准全达标且 gate60 严格最优，用户确认采纳 gate60、仅本地提交。但否决仅 24 次（60%）/14 次（70%），买入未显著下降：762/786 买点本就处于大盘分位≤60%，否决集中在 2017/2018/2026 而非 2022-2023。
 # 2026-12-06 (Sunday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: 双创指数引入大盘绝对估值判断买入。引入“大盘绝对估值”温和过滤（最推荐，防个股/板块独跌）
@@ -28,6 +28,7 @@
 | fwdGap6 | +3.39% | **+3.76%** | +3.53% |
 
 All three pass criteria met; gate60 strictly dominates. Note: the veto only removed 24 buys — most buy points already occur when market PE ≤60%, so "显著下降" did not materialize (veto days cluster in 2017/2018/2026, not 2022–2023).
+
 
 <!-- MEMORY_FIELDS
 {

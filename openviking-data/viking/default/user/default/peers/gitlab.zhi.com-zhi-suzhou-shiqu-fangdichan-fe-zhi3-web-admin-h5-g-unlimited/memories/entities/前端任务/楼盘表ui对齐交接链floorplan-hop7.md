@@ -1,4 +1,4 @@
-# Cadeia de transferência de alinhamento da UI da planta de edifícios
+# Cadeia de transferência de alinhamento da UI da planta de edifícios（记录）
 Cadeia floorplan-hop7-ui-align de 苏州市房地产监测V3 / zhi2-web-admin; em 2026-12-03 estava no 9º salto, com código/build de 2026-12-02 mas fonte do workspace sem alterações hop7 e verificação real bloqueada por login/API.
 
 ## Objetivo
@@ -23,6 +23,17 @@ Cadeia floorplan-hop7-ui-align de 苏州市房地产监测V3 / zhi2-web-admin; e
 - Três opções apresentadas: iniciar common-gateway 127.0.0.1:8080 e usar 8098/8102 + dist para login, captura e confirmação antes de commitar só os três arquivos; receber na próxima mensagem URL e entrada de organização/usuário; ou o usuário responder «验证通过» para enviar/push conforme regras sem nova pergunta.
 - Frontmatter do plano ainda draft (v6 não passou por plan_review); para commit são necessários status:approved e human_confirmed: true.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端任务",
+  "name": "楼盘表UI对齐交接链floorplan-hop7",
+  "source_extraction_id": "99bb2fb2d00846a580479fda912d3ca4",
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

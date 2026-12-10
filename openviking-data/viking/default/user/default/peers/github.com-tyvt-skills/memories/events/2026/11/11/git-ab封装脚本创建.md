@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 助手为 submodule-commit 创建 git-ab.mjs，将 git rev-list --left-right --count 封装为输出 ahead=X behind=Y，避免模型读反 ahead/behind（对应审计 P3-14）；冒烟验证通过，实测 ahead=8 behind=0，submodule-commit/SKILL.md 步骤 0/5 改用。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...---
@@ -10,6 +10,7 @@
 **assistant [peer=github.com-tyvt-skills]**: 文档层由我负责。先创建 ahead/behind 封装脚本并更新 `submodule-commit`，再补 `dbx.md`、`dsh-token-policy` 说明。
 ...
 **assistant [peer=github.com-tyvt-skills]**: git-ab 封装验证通过（`ahead=8 behind=0`）。查看三个 teammate 进度。
+
 
 <!-- MEMORY_FIELDS
 {

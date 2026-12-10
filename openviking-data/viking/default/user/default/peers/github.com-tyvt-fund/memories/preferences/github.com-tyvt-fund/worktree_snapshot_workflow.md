@@ -1,11 +1,13 @@
-- Uses the `worktree-snapshot` skill instead of hand-building `git status`, `git worktree list`, `@{u}`, `head`, or `tail` commands.
-- Resolves relative paths mentioned by `worktree-snapshot` against base directory `C:\Users\Administrator\.`, including `dsh\skills\worktree-snapshot`.
-- Loads referenced resources only as needed.
-- Runs `pwsh -File D:\repository\skills\worktree-snapshot\scripts\snapshot.ps1 -Repo <parent repo or submodule root>` once for the start-of-round snapshot.
-- Reads each line as `<worktree> | <branch or DETACHED> | dirty=<n> | <HEAD short hash>`.
-- Treats the line with a branch name as that branch's checkout location.
-- When the main checkout is `DETACHED`, makes changes in the branch's worktree, not the main checkout.
-- After the snapshot, checks only paths just changed and does not rerun full `git status`.
+
+- 使用 `worktree-snapshot` skill，而不是手工拼装 `git status`、`git worktree list`、`@{u}`、`head` 或 `tail` 命令。
+- 把 `worktree-snapshot` 提到的相对路径按基目录 `C:\Users\Administrator\.` 解析，包括 `dsh\skills\worktree-snapshot`。
+- 只在需要时加载所引用的资源。
+- 运行一次 `pwsh -File D:\repository\skills\worktree-snapshot\scripts\snapshot.ps1 -Repo <parent repo or submodule root>` 作为本轮开始快照。
+- 每行读作 `<worktree> | <branch or DETACHED> | dirty=<n> | <HEAD short hash>`。
+- 把显示分支名的那一行当作该分支的检出位置。
+- 当主检出为 `DETACHED` 时，在分支的 worktree 中改动，而不是在主检出中。
+- 快照之后只检查刚改动的路径，不重跑完整的 `git status`。
+
 
 <!-- MEMORY_FIELDS
 {

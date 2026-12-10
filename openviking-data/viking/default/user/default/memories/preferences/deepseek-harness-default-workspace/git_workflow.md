@@ -1,6 +1,8 @@
-- Prefers checking git worktree state by running the worktree-snapshot skill script once, rather than manually constructing `git status`, `git worktree list`, `@{u}`, `head`, or `tail` commands.
-- After the initial worktree snapshot, prefers to only recheck paths that were just modified instead of rerunning full git status.
-- When the main checkout is DETACHED, applies changes in the branch's worktree rather than the main checkout.
+
+- 倾向于通过运行一次 worktree-snapshot skill 脚本来检查 git worktree 状态，而不是手动构造 `git status`、`git worktree list`、`@{u}`、`head` 或 `tail` 命令。
+- 在初次 worktree 快照之后，倾向于只复查刚修改过的路径，而不是重跑完整的 git status。
+- 当主检出处于 DETACHED 状态时，在分支的 worktree 中应用改动，而不是在主检出中操作。
+
 
 <!-- MEMORY_FIELDS
 {

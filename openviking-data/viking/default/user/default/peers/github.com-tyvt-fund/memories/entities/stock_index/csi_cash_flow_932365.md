@@ -1,4 +1,4 @@
-# CSI All Share Free Cash Flow Index (932365)
+# CSI All Share Free Cash Flow Index (932365)（记录）
 The CSI All Share Free Cash Flow Index (中证全指自由现金流指数, short name 中证现金流 / CSI Cash Flow) is a CSI-published free-cash-flow stock index, code 932365.
 
 ## Identity

@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-story1546-fe-be-dev-hop34
+# HANDOFF-CHAIN-story1546-fe-be-dev-hop34（实体记录）
 2026-12-09 的续接会话读取 hop33 交接文档，将 API 基址改为 9213 并重跑前端构建。
 
 ## 链路续接

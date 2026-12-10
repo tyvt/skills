@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the zhi2-autonomy launch with namespace `wuxi-xishan-benefit` failed after Nacos login returned 403 `unknown user!`, Nacos config loads failed, and dynamic-datasource could not find a primary datasource.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]
@@ -34,6 +34,7 @@ On 2026-12-09, the zhi2-autonomy launch with namespace `wuxi-xishan-benefit` fai
 (Omitted 1930 bytes. Full formatted result stored at: C:\Users\ADMINI~1\AppData\Local\Temp\dsh-spill-6CAIQG\session-74d1862fcb0e\3944b26e1b7f-ops_bash.txt. Use read with offset/limit, or grep this path to search within it.)
 ...
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 403 `unknown user!` 是根因——我没传 nacos 凭据，用了 bootstrap.yml 里默认的 `Nacos_qSMhGU8iktWi2TZx`（在 dev 环境无效），导致所有配置加载失败→数据源缺失。加交接文档里的正确凭据重启；redis 那套我不再碰。
+
 
 <!-- MEMORY_FIELDS
 {

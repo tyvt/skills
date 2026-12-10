@@ -1,4 +1,4 @@
-# ChiNext signal ablation task
+# ChiNext signal ablation task（记录）
 The user requested an ablation test of the indicators used for the two ChiNext-style indices in the fund repository on 2026-12-07, and exploration identified the buy-signal components and index scope.
 
 ## Request and Scope

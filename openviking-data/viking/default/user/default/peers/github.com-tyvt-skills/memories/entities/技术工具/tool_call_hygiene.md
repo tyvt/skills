@@ -1,4 +1,4 @@
-# tool-call-hygiene
+# tool-call-hygiene（实体记录）
 DSH skills 仓库中的技能，提供工具调用失败时的人工自愈手册，与 agent-guard、orchestrator 插件形成「自动兜底 + 文档兜底」的互补关系。
 
 ## 定位
@@ -14,6 +14,17 @@ DSH skills 仓库中的技能，提供工具调用失败时的人工自愈手册
 - 删除 5 个被插件覆盖的错误码行：INVALID_ARGS（形状）、ESCALATION_ARGS、UNKNOWN_TOOL、GOAL_*、@{u}。
 - 保留空参数退化行（guard 无法推断必填值）；第 2 节只留 read 与 worktree 两条插件覆盖不到的约束；description 移除 3 个已覆盖码。
 - 验证 git diff --check exit=0，提交 3d532ab6 推送 origin/main，其余脏文件未提交。
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "github.com-tyvt-skills",
+  "category": "技术工具",
+  "name": "tool_call_hygiene",
+  "source_extraction_id": "17096213d6dc41d9bc2f2738dac17f1d",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

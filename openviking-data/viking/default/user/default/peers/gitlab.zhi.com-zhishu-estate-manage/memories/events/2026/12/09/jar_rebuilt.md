@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09 at 16:19, `mvn -q -pl zhi2-autonomy/zhi2-autonomy-server -am -DskipTests install` rebuilt the zhi2-autonomy-server jar with the fallback logic and exited 0.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...并诊断「部署还是不对」。
@@ -24,6 +24,7 @@ On 2026-12-09 at 16:19, `mvn -q -pl zhi2-autonomy/zhi2-autonomy-server -am -Dski
 - 冲突核对：文档称「服务当前停止」，与我上下文无相反事实，以文档为准。
 
 先窄读第 6 节拿到确切重启命令，避免凭记忆拼参数。
+
 
 <!-- MEMORY_FIELDS
 {

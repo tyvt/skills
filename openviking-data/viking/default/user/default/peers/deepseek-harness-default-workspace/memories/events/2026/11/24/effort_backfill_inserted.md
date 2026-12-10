@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24，在「新禅道」DBX 连接上以单个多行 INSERT 事务写入 5 条缺失工时行（id 3082–3086，work 为禅道任务标题，deleted=0）：2026-11-23 补任务 2741=1.5h、2728=2h、2757=3h（当天合计 8h，保留原有 2730/1h、2604/0.5h 不动）；2026-11-24 补任务 2768=4h、2769=4h（当天合计 8h）。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=deepseek-harness-default-workspace]**: 两件关键事实已确认：`zt_effort` 全部是 `objectType='task'`（无 bug 类型），且 11-21/22 是周末。按你"每天约8h、按实际任务填"的口径，我重新分配（已有行不动）：
@@ -18,6 +18,7 @@
 **assistant [peer=deepseek-harness-default-workspace]**: Now inserting all 5 rows in one multi-row statement on the transaction session.
 **assistant [peer=deepseek-harness-default-workspace]**: 5 rows inserted. Let me verify within the transaction before committing (simple COUNT, no functions).
 **assistant [peer=deepseek-harness-default-workspace]**: Verification clean: 5 rows (ids 3082–3086), work = task titles, deleted=0. Committing.
+
 
 <!-- MEMORY_FIELDS
 {

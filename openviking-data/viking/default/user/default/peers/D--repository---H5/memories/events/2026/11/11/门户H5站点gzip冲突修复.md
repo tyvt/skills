@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11在新建门户H5站点时，nginx -t报错"gzip directive is duplicate"，因原有门户.conf已在http级定义gzip，新文件也定义了；助手将gzip配置移入server{}块内，自包含不冲突，nginx -t通过。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=D--repository---H5]**: 不是同一个项目，你为什么覆盖原来的？
@@ -13,6 +13,7 @@
 **assistant [peer=D--repository---H5]**: ...html` 一致 → 原站点完好未受影响。
 
 刚才的故障是 `gzip` 指令重复：原有「门户」站点已在 **http 级** 定义了 `gzip`，我的新文件也在 http 级重复定义。已把 gzip 配置移进 `server {}` 内，自包含且不冲突，`nginx -t` 通过。...
+
 
 <!-- MEMORY_FIELDS
 {

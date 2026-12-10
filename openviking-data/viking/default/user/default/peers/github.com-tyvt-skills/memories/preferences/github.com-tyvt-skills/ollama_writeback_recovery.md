@@ -1,6 +1,8 @@
-- When apply fails with OllamaException - Server disconnected, keep the verdicts already written to result.json; restore the Ollama/1933 embedding service with the openviking-autostart skill and rerun only the apply step.
-- Do not rerun select or re-verify memories when resuming a pending apply; the completed verdicts remain valid in result.json.
-- Stop any hanging background apply job (job_kill) and confirm no residue before restoring the service.
+
+- 当 apply 因 OllamaException - Server disconnected 失败时，保留已写入 result.json 的判定结果；用 openviking-autostart skill 恢复 Ollama/1933 embedding 服务，只重跑 apply 步骤。
+- 恢复挂起的 apply 时不要重跑 select 或重新校验记忆；已完成的判定在 result.json 中仍然有效。
+- 先停止任何挂起的后台 apply 任务（job_kill），确认无残留后再恢复服务。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04 用户(Lead)指令：苏住房防汛C端所有接口前缀由/api-flood、/api-auth统一改为/api；进入系统若无缓存登录态(flood-token-v1)则进登录页，有则进子系统选择页；本地8095接口代理指向http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com/。助手随后将.env改为VITE_API_BASE_URL=/api、VITE_AUTH_BASE_URL=/api，确认App.vue登录分流已正确，并将nginx 8095 /api/代理目标改为dev网关，验证/api/v2.0/code返回200、无token进登录页、有token进子系统选择页。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: api-flood/v2.0/code怎么还有这种前缀，一律改为/api，进入系统如果没有缓存登录状态，进入登录页面，缓存了进入子系统选择页，本地8095接口代理到http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com/这个地址
@@ -37,6 +37,7 @@ http://unlimited.c.h5.query.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com
 已重新 `bun run build` 并部署到 8095，上面两张截图即为当前部署效果。
 
 这些改动中，`.env` 与 nginx 都属于本地环境配置（不入库），源码无改动。是否需要我把这次环境/代理改动也记录到 README 或 `.env.example` 里备份一份？
+
 
 <!-- MEMORY_FIELDS
 {

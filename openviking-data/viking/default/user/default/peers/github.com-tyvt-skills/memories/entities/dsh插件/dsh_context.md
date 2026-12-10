@@ -1,4 +1,4 @@
-# dsh-context
+# dsh-context（实体记录）
 DSH 的上下文与用量采集 Web 插件（npm 包 dsh-context@0.83.0，github bowenliang123/dsh-context），安装于 ~/.dsh/profiles/web/node_modules/dsh-context，存储于 ~/.dsh/storages/dsh-context，为 tsdown 构建压缩包（lib/index.js 177KB、client.js 939KB，无本地源码）。
 
 ## 功能与结构
@@ -16,6 +16,17 @@ DSH 的上下文与用量采集 Web 插件（npm 包 dsh-context@0.83.0，github
 
 ## 维护注意
 - client.js 为直接服务的 ES module，手写修改会被 dsh plugin update / npm install 覆盖；本机本地修改应走独立本地插件
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH插件",
+  "name": "dsh_context",
+  "source_extraction_id": "419d603e9752438e81392a5de052a76f",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

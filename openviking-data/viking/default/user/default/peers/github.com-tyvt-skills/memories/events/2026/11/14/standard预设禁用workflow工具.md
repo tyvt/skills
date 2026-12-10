@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14，在 ~/.dsh/profiles/web/cordis.patch.yml 的 preset-standard 内为 tool-workflow 添加 `disabled: true`，改动前备份为 .bak-p1b-20261114152151；语义 diff 仅此一行，行数由 1417 增至 1418，其余变化是 dsh web 写回时的空格规范化。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 发了，验证
@@ -19,6 +19,7 @@
 | A workflow 消失 | ✅ standard 新会话 `0f322b0c`（38 工具）无 workflow |
 | B token 下降 | ✅ toolsTokens 8025→**7177（−848）**，与 workflow 848 token 精确吻合 |
 | B' 无额外误伤 | ✅ 与批 1 基线逐工具对比，**唯一差异=workflow**；...
+
 
 <!-- MEMORY_FIELDS
 {

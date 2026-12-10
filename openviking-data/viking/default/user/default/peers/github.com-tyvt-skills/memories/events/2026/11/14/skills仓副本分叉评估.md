@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 对比后发现 skills 仓 `dsh/profiles/web/cordis.patch.yml`（1055 行）与 live 版（1418 行）结构差异约 409 行：repo 版是"迁移到 D 盘统一管理"时期的旧快照（commit 64b66a72/3373301），缺 preset-full-tools 与批 1 的 schedule disabled，仍含已淘汰的 composer-2.5/hy4free 模型，因此不是 live 的直接部署源。据此决定不拿 repo 版做基线、也不用 live 全量覆盖，只在 repo 版 preset-standard 的 tool-workflow 处增量加 `disabled: true`，使提交范围精确对应批 2。
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 找到了！仓库里有 `D:\repository\skills\dsh\profiles\web\cordis.patch.yml` —— 这是受管副本（skills 仓里维护的 web profile 配置源）。我需要看它当前内容与 `~/.dsh/profiles/web/cordis.patch.yml` 是否一致（部署源 vs 运行副本关系）。
@@ -26,6 +26,7 @@
 我在 repo 版 preset-standard 的 tool-workflow（L280-281）后加 `disabled: true`——只改这一处，精确对应批 2。先读确切块再 edit。
 **assistant [peer=github.com-tyvt-skills]**: 已读到 repo 版 preset-standard 块（L280-281）。在 repo 版这里加 `disabled: true`，只改这一处对应批 2。
 **assistant [peer=github.com-tyvt-skills]**: repo 版也有 2 处相同结构（standard 和 cordis 可能）。用 Python 按行号精确改（standard 在 L280）。
+
 
 <!-- MEMORY_FIELDS
 {

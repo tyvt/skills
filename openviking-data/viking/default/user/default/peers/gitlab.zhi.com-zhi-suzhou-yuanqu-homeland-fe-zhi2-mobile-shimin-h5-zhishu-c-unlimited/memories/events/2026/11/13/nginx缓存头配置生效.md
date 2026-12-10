@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-13 生产 nginx 对 `/wechatapph5/` 入口的 HTML 请求加上 `Cache-Control: no-cache`，对带 hash 的 assets 文件（如 index-BmIXwnd0.js）加上 `Cache-Control: public, max-age=31536000, immutable`，验证生效。location 内加 add_header 需把 server/http 层原有安全头原样抄入，否则继承失效。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 现在是这样的，改完nginx之后应该多什么？
@@ -86,6 +86,7 @@ location /wechatapph5/ {
 2. **真机验证**（可选但建议）：手机上打开小程序 web-view，杀掉重进一次，之后 H5 发个新版，不清缓存确认能直接看到新版页面。
 
 两边都上线后，这个缓存问题就是双保险闭环：日常发版靠 nginx no-cache 自动生效，小程序的时间戳兜底冲历史缓存。
+
 
 <!-- MEMORY_FIELDS
 {

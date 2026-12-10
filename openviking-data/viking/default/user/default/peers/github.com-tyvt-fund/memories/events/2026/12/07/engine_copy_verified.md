@@ -1,5 +1,6 @@
-# Summary
-On 2026-12-07, verification confirmed that the generated HTML loads `vendor/sql-wasm.js` and `advice_engine.js`, `output/backtest/advice_engine.js` existed, and the seven `DAILY_ADVICE_BY_CODE` hits were inside legacy functions guarded by `typeof ... === 'undefined'`.
+
+# 摘要
+2026-12-07，验证确认：生成 HTML 加载 `vendor/sql-wasm.js` 与 `advice_engine.js`，存在 `output/backtest/advice_engine.js`，7 处 `DAILY_ADVICE_BY_CODE` 命中均在 `typeof ... === 'undefined'` 守卫的遗留函数内（安全 no-op）。
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
 ls: cannot access 'output/backtest/advice_engine.js': No such file or directory
@@ -23,6 +24,7 @@ ls: cannot access 'output/backtest/advice_engine.js': No such file or directory
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: Generated HTML has both script tags; the 7 `DAILY_ADVICE_BY_CODE` hits are all inside legacy functions guarded by `typeof ... === 'undefined'` (safe no-op). But I need to confirm the engine's card-selection model before the browser gate — I haven't read its middle (computeCard + how cards are placed). Reading that narrow range:
+
 
 <!-- MEMORY_FIELDS
 {

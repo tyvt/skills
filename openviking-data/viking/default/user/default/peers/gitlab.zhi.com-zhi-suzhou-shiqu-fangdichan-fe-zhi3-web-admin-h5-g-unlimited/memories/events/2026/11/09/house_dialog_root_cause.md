@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-09, the agent confirmed the root cause of a ZenTao bug where room 302 was not displayed in the house-selection dialog of the 现售合同签订 (presale contract) flow. In chooseHouseDialog.vue, queryParams.pageSize was hardcoded to 5 while the backend API returns all rooms of a building at once (ignoring pageNum). The frontend paginateRows sliced 6 rooms to 5, dropping room 302 to page 2, so it was unreachable on page 1. Additionally pageSizeRows was hardcoded to 5, causing zs-table row clipping (last row cut). Confirmed via node simulation of paginateRows.
 # 2026-11-09 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: The verifier confirmed the source-level root cause definitively: with pageSize=5 and 6 rooms, `paginateRows` slices to 5 rows, dropping 302. But this contradicts the screenshot showing "10条/页 / 共1页". Let me resolve that: verifier says with pageSize=5, pagination shows "共6条/共2页". The screenshot showed "10条/页 共1页".
@@ -35,6 +35,7 @@ This is a real decision. Let me ask the user via question card (per mandate + de
 Let me also sanity-check: maybe the right minimal fix is `pageSize = 10` (like sibling & outer page) so 6 rooms all fit one page — but then a building with >10 rooms would drop similarly. So the truly correct fix isn't a magic number; it's **no client-side truncation**.
 
 Let me decide and present to user. I'll load the decision-options skill content is already summarized; I'll just use ask_user_question.
+
 
 <!-- MEMORY_FIELDS
 {

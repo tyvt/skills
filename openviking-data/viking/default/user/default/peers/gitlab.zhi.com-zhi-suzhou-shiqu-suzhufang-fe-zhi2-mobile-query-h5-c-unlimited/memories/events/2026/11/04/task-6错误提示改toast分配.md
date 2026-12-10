@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Lead 在 2026-11-04 分配 team task-6：全局移除内联红色错误横幅（form-alert role=alert / login-error），所有 error.value 赋值改为 toastError，保留 loading/success；要求 typecheck 0、构建部署、Playwright 验证横幅消失与 toast 出现并向 Lead 汇报。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 你是 Team 的「错误提示改 toast」专职成员。先 team_task_list 拿 task-6（subject 含“全局移除内联错误横幅”），team_task_get 读完整描述，claim（expected_revision 取最新）后按描述执行，完成 typecheck 后 complete。

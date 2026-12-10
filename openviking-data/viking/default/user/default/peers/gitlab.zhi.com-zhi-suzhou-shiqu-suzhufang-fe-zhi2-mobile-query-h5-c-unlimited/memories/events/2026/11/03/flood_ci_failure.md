@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, the GitLab CI job for branch `dev` of project `zhi2-mobile-query-h5-c-unlimited` (suzhufang-flood-mobile) failed with exit status 1. In `tests/flood.test.ts`, 1 of 20 tests failed: the case '选择真实模式但尚未接入接口时明确拒绝本地模拟提交' expected an error containing '真实接口' but received '缺少预警事件'. 19 other tests passed.
 # 2026-11-03 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...[41m[1m FAIL [22m[49m tests/flood.test.ts[2m > [22m选择真实模式但尚未接入接口时明确拒绝本地模拟提交
@@ -26,6 +26,7 @@ section_end:1793694560:step_script
 [0K[31;1mERROR: Job failed: exit status 1
 [0;m
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: CI 失败：`flood.test.ts` 在 remote 模式下期望抛出含「真实接口」的错误，实际先抛「缺少预警事件」。正在定位校验顺序与测试 setup。
+
 
 <!-- MEMORY_FIELDS
 {

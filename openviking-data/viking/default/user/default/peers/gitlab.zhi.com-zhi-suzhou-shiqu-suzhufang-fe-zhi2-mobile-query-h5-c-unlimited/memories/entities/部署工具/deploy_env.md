@@ -1,4 +1,4 @@
-# deploy-env
+# deploy-env（实体记录）
 deploy-env 是多环境部署查询与登录系统，一份 dist 按访问端口切换接口目标（同源、前端零环境感知），项目×环境二维、每项目独占端口段，切换环境即换端口、零代码改动且无需重启 nginx。
 
 ## 架构与端口规则
@@ -23,6 +23,17 @@ deploy-env 是多环境部署查询与登录系统，一份 dist 按访问端口
 - resolve_password() 仅从 secret_ref 解析隐私路径 deploy_env/<project>/<env>/password；login_user 为空时 password_resolved=false、password=null，不返回假密码。
 - bug 复现需要地址/账号/密码时，第一步必查面板（query_env.py <project> <env> 或看板 /api/state）取 frontend_url/backend_gateway/login_user，禁猜地址/账号/密码。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited",
+  "category": "部署工具",
+  "name": "deploy_env",
+  "source_extraction_id": "b65cbbd75f07450ea7339021c76096f2",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

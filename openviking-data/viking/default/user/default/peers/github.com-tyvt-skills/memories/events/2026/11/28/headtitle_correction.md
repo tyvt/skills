@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 银行分行详情页上的 HeadTitle 状态栏.md had no frontmatter or audit_status. In 苏州市房地产监测V3 jgwd/detail.vue:34 HeadTitle was above 基本信息, headTitleList had 操作人/操作时间 at lines 199-200, and contentInfo ended at 备注 with no duplicate fields, so the verdict was VALID. Duplicate bank_jgwd_headtitle.md had already been audited valid at audit line 1171. Both CLI and MCP writes normalized the spaced URI to underscores; MCP timed out or landed on the underscore URI, the accessible underscore file had valid frontmatter, and the original space-named memory remained without frontmatter.
 # 2026-11-28 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: I'll set up the task stages first, then execute the audit strictly per the steps.
@@ -34,6 +34,7 @@
 **回写**：apply 成功回写 44 条（39 valid + 5 invalid，均 `verify=ok`、`write_resp=ok`）；skipped 1 条——`使用 zs-operate-column 的操作列.md`（`write_failed_or_unverified`，OpenViking 将 URI 中空格归一化为下划线导致回读失配）。未改正文、未删记忆、未提交 git。
 
 **逐条依据（valid，39）**...
+
 
 <!-- MEMORY_FIELDS
 {

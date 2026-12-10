@@ -1,5 +1,7 @@
-- During metric/condition A/B validation, change only one condition at a time and do not stack changes.
-- Use env overrides for A/B testing rather than modifying repository files, continuing the prior NDX/SPX validation approach.
+
+- 指标/条件 A/B 验证时每次只改一个条件，不要叠加修改。
+- A/B 测试使用环境变量覆盖，而非修改仓库文件，延续此前 NDX/SPX 验证方式。
+
 
 <!-- MEMORY_FIELDS
 {

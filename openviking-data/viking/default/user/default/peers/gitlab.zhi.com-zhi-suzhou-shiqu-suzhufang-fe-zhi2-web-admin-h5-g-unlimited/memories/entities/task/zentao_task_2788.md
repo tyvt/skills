@@ -1,4 +1,4 @@
-# ZenTao task 2788
+# 禅道 task 2788
 A ZenTao work item in project 141 / execution 142 that isolates the 新增 button permission on the 其他租赁合同 page of the Suzhufang admin front end.
 ## Task Facts
 - Estimate 2h; status was wait before the writeback; opened by yangyan, assigned to tiany.
@@ -6,7 +6,6 @@ A ZenTao work item in project 141 / execution 142 that isolates the 新增 butto
 ## Outcome
 - 2026-11-24: verified on the live page, then completed by account tiany with consumed 2h and left 0.
 - Verification image fileID 24233 was attached to the finished action and hooked to the task; the task was handed back to creator yangyan.
-
 
 <!-- MEMORY_FIELDS
 {

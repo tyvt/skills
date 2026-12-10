@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-07, a revisão apontou que a quarta seção exigia três testes E2E em local:8150, considerado inalcançável, sem iniciar o H5 local nem o webServer do Playwright; se a página não abrisse, as asserções de requisição não executariam. A sugestão foi usar webServer ou confirmar que 8150 estava acessível antes de definir baseURL.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...## 计划审核结果：✅ PASS（审核通过）
@@ -14,6 +14,7 @@ Em 2026-12-07, a revisão apontou que a quarta seção exigia três testes E2E e
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: ...### 修改建议（suggestions）
 1. E2E 用 webServer 拉起本地 H5，或先确认 8150 可访问再写 baseURL。
 2. spec 写明填报页路径、kind/eventId，并列出免登录要 mock 的接口。...
+
 
 <!-- MEMORY_FIELDS
 {

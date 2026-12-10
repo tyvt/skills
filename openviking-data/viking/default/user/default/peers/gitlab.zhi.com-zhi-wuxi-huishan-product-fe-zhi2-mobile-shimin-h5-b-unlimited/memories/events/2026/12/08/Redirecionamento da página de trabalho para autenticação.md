@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, após a sessão encerrada no aplicativo 物业手持B端, o acesso à aba Trabalho (工作台) redirecionou para a página de autenticação em http://localhost:8182/#/; a tentativa de alterar diretamente o hash para #/pages/workbench/index também foi redirecionada para a página de autenticação.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 退出后停留我的页显示「点击登录」（7120 行为保持）。现在关键验证：点底部「工作台」tab，看守卫是否拦截。

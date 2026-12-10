@@ -1,3 +1,5 @@
+# 记录 Visible menu count must use .top-nav actual width excluding left padding（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T11:36:09+08:00

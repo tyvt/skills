@@ -1,7 +1,9 @@
-- Check ahead/behind with the wrapper `node D:\repository\skills\submodule-commit\scripts\git-ab.mjs <worktree> --fetch <branch>`; it prints `ahead=X behind=Y`.
-- Never manually read `git rev-list --left-right --count` left/right columns; audit P3-14 misread `0 1` and ran an unnecessary empty rebase.
-- Run the ahead/behind check before editing and again before pushing; when behind>0, run `git pull --rebase` first (stash dirty `env/.env` and `public/version.json`) before continuing.
-- Use git-ab.mjs for status/pull rather than self-assembling `@{u}`, `head`, or `tail` commands.
+
+- 使用包装脚本 `node D:\repository\skills\submodule-commit\scripts\git-ab.mjs <worktree> --fetch <branch>` 检查 ahead/behind；它会打印 `ahead=X behind=Y`。
+- 切勿手动读取 `git rev-list --left-right --count` 的左右两列；审计 P3-14 曾误读 `0 1` 并执行了一次不必要的空 rebase。
+- 编辑前和推送前各跑一次 ahead/behind 检查；当 behind>0 时，先运行 `git pull --rebase`（暂存脏的 `env/.env` 和 `public/version.json`）再继续。
+- 状态/拉取使用 git-ab.mjs，不要自行拼装 `@{u}`、`head` 或 `tail` 命令。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 On 2026-12-09, the user chose that only the dual-innovation indexes 399006 and 000688 show 2×/3× multiplier add-ons; dividend and US indexes have no multiplier row.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"mult_handling","selected":["仅双创显示 2×/3× 倍投"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

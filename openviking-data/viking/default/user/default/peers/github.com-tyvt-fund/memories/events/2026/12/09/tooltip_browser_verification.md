@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, because the change affected the generated HTML tooltip, the frontend verification gate required real-browser evidence. The assistant planned a small HTML with a synthetic buy point carrying the 回撤加码 (drawdown add-on) detail and started regenerating the real report HTML in the background for verification; a first watchdog-based attempt failed, so regeneration was restarted via bash. The gate remained pending at handoff.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: Tests pass (23/23). The change affects the generated HTML tooltip, so per the frontend verification gate I need real-browser evidence. Let me find how the report HTML is generated first.
@@ -112,6 +112,7 @@ agent-browser screenshot --full "C
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
 started background job bash-48a955552ccf49a2 ("Regenerate report HTML with updated tooltip JS")
 **assistant [peer=github.com-tyvt-fund]**: While that runs, let me check the browser tool is available and learn the minimal commands.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09 完成 zhi2-mobile-query-h5-c-unlimited 测试环境 mock 关闭：.env.test 的 VITE_DATA_MODE 由 demo 改 remote、VITE_FLOOD_MOCK 与 VITE_EVALUATION_MOCK 由 true 改显式 false、VITE_API_BASE_URL 由空改 /api，保留 VITE_UI_REF8443=true；vitest.config.ts 固定单测 VITE_DATA_MODE 为 demo 以解除对 .env.test 的隐式依赖。提交 fd05a55 并推送 origin/dev(8a2983c..fd05a55)，npm test 21/21 通过，nginx 8095 验证产物 VITE_FLOOD_MOCK:false、VITE_DATA_MODE:remote 且无 demo 种子。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 关闭测试环境打包的mock数据
@@ -56,6 +56,7 @@
 - 已按验证结果记一条可复用根因到长期记忆（env 开关需显式 `false` 才能被 esbuild 消除 mock 分支；单测 env 需与打包 env 解耦）。
 
 一点提醒：关闭 mock 后 test 包走真实接口，当前 nginx `/api/` 仍反代 **dev 网关**；若要指向 test 网关，属于另一处站点配置调整，告诉我即可。
+
 
 <!-- MEMORY_FIELDS
 {

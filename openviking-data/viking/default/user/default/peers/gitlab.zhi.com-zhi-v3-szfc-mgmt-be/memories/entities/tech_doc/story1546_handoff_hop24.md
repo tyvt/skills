@@ -1,36 +1,42 @@
 # HANDOFF-CHAIN-story1546-fe-be-dev-hop24
-2026-12-09 读取的 story1546 C 端租赁前后端同步任务 hop24 九节交接文档，记录当前续接状态与边界。
+2026-12-09 read hop24 nine-section handoff for the story1546 C-end rental full-stack task, recording the mock similarity verification state and its front-end gate boundaries.
 
-## 链路与触发
-- 路径 `D:/plan/苏州市房地产检测V3后端仓库/HANDOFF-CHAIN-story1546-fe-be-dev-hop24-20261209-1731.md`，revision=911393b2d070c0035cdf7b8d68f4a1b80944e42ad680865949129f90188f928b，15181 字节、88 行；前序证据详见 hop22 文档。
-- chain_id=story1546-fe-be-dev、hop=24；hop23 会话等效成本 150k（>150k，含 cache 重读）+ 上一步 output 4k（>3k）+ reasoning-watchdog 触发成本交接。
-- 不设 maxHops（AGENTS.md P0 + hop14–23 沿用）：终止只看第 4 节清空 + 第 9 节目标达成，再次触顶照排 hop25；处于步骤边界，无 build/commit/ask 进行中。
+## Handoff and goal
+- Path `D:/plan/苏州市房地产检测V3后端仓库/HANDOFF-CHAIN-story1546-fe-be-dev-hop24-20261209-1731.md`; revision=`911393b2d070c0035cdf7b8d68f4a1b80944e42ad680865949129f90188f928b`, 15181 bytes, 88 lines; previous evidence is in hop22.
+- chain_id=story1546-fe-be-dev, hop=24; hop23 triggered handoff by 150k>150k equivalent cost (including cache reread), 4k output>3k, and reasoning-watchdog; step boundary with no build/commit/ask in progress.
+- Original goal verbatim: "synchronously start front-end and back-end development".
+- Acceptance: 7 back-end compiles, 12-page front-end gate (screenshot comparison 100% restores the design, navbar follows the user's new default-bar decision), and 3.1–3.11 API integration.
+- hop21 user instruction, then current P0: "use mock data to compare similarity page by page".
 
-## 目标与验收
-- 原始目标（用户原话逐字）：同步开始前后端开发。
-- 验收口径：后端 7 项编译通过 + 前端 12 页经验证门（截图对比 100% 还原设计稿，navbar 按用户新决策改用默认栏）+ 3.1–3.11 接口联调。
-- hop21 用户新指令（逐字，覆盖验证门方式，当前 P0）：你用mock数据逐页对比一下相似度吧。
+## Completed verification
+- 24 PNGs compared design vs implementation mock states (`$TEMP/story1546-verify/hop23-mock-20261209-172827/`): design/impl for 12 pages, 390×844 viewport, including `collage-all.png` (1240×5562) and `collage-data3.png` (664×2334).
+- Mock injection confirmed by DOM index using native setter plus input/change events, not placeholders; stepHouseInfo returned `{filled:10,total:10}`; scripts are in `$TEMP/story1546-verify/hop23-mocks/`, reusable batch script `$TEMP/ab-mock-compare.sh`.
+- Three reliable data-page similarities: stepHouseInfo about 95 (last digit 4 of ID number suspected truncation, needs zoom check), stepLeaser about 97 (only date separator / vs -), addPersonInfo about 98.
+- `collage-all.png` first reading was invalidated by hallucinated page names from downsampling; only `collage-data3.png` should be read.
+- Do not rerun: back-end B1–B5 compile EXIT=0, build:h5 EXIT=0, G1 injection (index.html head line 144) + G2 App.vue neutralization, 12-page template transplant, nginx 8202 HTTP=200, navbar residue 0, hop20 seven v-model literal fixes, hop21 build+12-page recapture, hop22 mock-value extraction.
 
-## 已完成
-- 12 页设计稿 vs 实现页 mock 态截图共 24 张 PNG（`$TEMP/story1546-verify/hop23-mock-20261209-172827/`）：design/impl 各 12 页、390×844 视口，含 collage-all.png(1240×5562)、collage-data3.png(664×2334)。
-- mock 按 DOM 索引注入确认：eval 原生 setter + input/change 事件（非 placeholder），stepHouseInfo 返回 `{filled:10,total:10}`；脚本在 `$TEMP/story1546-verify/hop23-mocks/`，批量脚本 `$TEMP/ab-mock-compare.sh` 可复用。
-- 3 数据页可靠相似度：stepHouseInfo 约95（身份证末位 4 疑似截断待放大复核）、stepLeaser 约97（仅日期分隔符 / vs - 差异）、addPersonInfo 约98；collage-all.png 因降采样首轮判读幻觉页名作废，只读 collage-data3.png。
-- 前序勿重跑：后端 B1–B5 编译 EXIT=0、build:h5 EXIT=0、G1 注入(index.html head :144)+G2 App.vue 中性化、12 页 template 移植、nginx 8202 HTTP=200、navbar 删除残留 0、hop20 七处 v-model 字面量外露修复、hop21 build+12 页重截、hop22 mock 值提取。
+## Pending front-end gate
+- P0: eval-check stepHouseInfo `inputs[1].value` last digit 4; present both collages and ask the user to confirm similarity passed or name pages needing rework; no commit/push/writeback before confirmation.
+- After confirmation, fix toggle gap and remaining v-model bindings while preserving class closing quotes; otherwise vite fails with U+0022; then integrate `VITE_BASE_API` with 3.1–3.11, commit back-end worktree and new front-end repo, then Zentao writeback with screenshots.
+- Verification pitfalls: viewport 390×844; stale bundle needs `?cb=` plus reload then open+reload; a new screenshot with the same md5 as the 155800 images means stale.
+- agent-browser must use `--session story1546-00ce79aa1466` on every command; background attached jobs are nginx/browser sessions and must not be killed with job_kill.
+- Do not rerun the 11-page transplant (`__ref` duplicate declaration) or navbar deletion script; process artifacts stay under `$env:TEMP` and must not be deleted before front-end confirmation.
 
-## 待办与坑
-- P0 验证门：eval 复核 stepHouseInfo `inputs[1].value` 末位 4；present 两张拼图并 ask 用户确认相似度通过/需返工哪页；确认前禁提交/推送/回写。
-- 确认后处理 toggle 缺口与其余 v-model（保留 class 闭合引号，否则 vite 报 U+0022 build 失败）→ 联调（VITE_BASE_API + 3.1–3.11）→ 提交（后端 worktree + 前端新仓）+ 回写禅道附图。
-- 坑：视口必须 390×844；陈旧 bundle 用 `?cb=`+reload 后 open+reload（新图 md5 与 155800 旧图相同即陈旧）；勿重跑 11 页移植（`__ref` 重复声明）与 navbar 删除脚本；agent-browser 每命令带 `--session story1546-00ce79aa1466`，job 禁 job_kill。
-- 排程 DTSTART 现算当前+10~20 秒（MSYS bash TZ 不生效，用 `date -u -d '+8 hours +15 seconds'`），hop24 现算值 20261209T173123；过程产物落 `$env:TEMP`，前端图确认前禁删。
+## Tools and scheduling
+- Schedule handoffs with DTSTART current+10–20 seconds (≤30s); hop24 used `date -u -d '+8 hours +15 seconds'`, target=new_once, and a prompt without maxHops.
+- Keep process artifacts in `$env:TEMP`; delete only after the screenshots enter the session and land in Zentao.
+- If section 4 remains non-empty at the next cost cap, hand off to hop25 only at a step boundary.
+
+
 
 
 <!-- MEMORY_FIELDS
 {
   "category": "tech_doc",
   "name": "story1546_handoff_hop24",
-  "source_extraction_id": "0313eb11b63547a2b90abdeed7ccbdb0",
+  "source_extraction_id": "22bb017ed03846a286327f166b922dbc",
   "peer_id": "gitlab.zhi.com-zhi-v3-szfc-mgmt-be",
-  "version": 2,
+  "version": 4,
   "memory_type": "entities"
 }
 -->

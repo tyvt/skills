@@ -1,4 +1,4 @@
-# Suzhou Real Estate Monitoring V3
+# Suzhou Real Estate Monitoring V3（记录）
 The Suzhou real estate monitoring V3 local stack serves a zhi2-web-admin frontend through local nginx and a gateway-based backend chain.
 
 ## Local Paths
@@ -14,7 +14,6 @@ The Suzhou real estate monitoring V3 local stack serves a zhi2-web-admin fronten
 ## Static Assets
 - Static asset requests use try_files $uri =404 and are cached for 7 days with public Cache-Control.
 - /index.html is served with no-cache, no-store, must-revalidate and Pragma no-cache.
-
 
 <!-- MEMORY_FIELDS
 {

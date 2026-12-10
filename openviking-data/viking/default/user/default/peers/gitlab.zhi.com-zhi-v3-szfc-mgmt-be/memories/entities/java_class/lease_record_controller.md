@@ -1,26 +1,28 @@
+# LeaseRecordController（实体记录）
+
+
 # LeaseRecordController
-V0 Java Spring controller for lease record extraction and lease record CRUD under the /leaseRecord base path.
+在 /leaseRecord 基础路径下用于租约记录提取与租约记录 CRUD 的 V0 Java Spring 控制器。
 
-## Location
-- Located in ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/leaserecord/controller.
-- Declared with @RequestMapping(value = "/leaseRecord").
+## 位置
+- 位于 ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/leaserecord/controller。
+- 使用 @RequestMapping(value = "/leaseRecord") 声明。
 
-## Extraction Endpoints
-- POST /leaseRecord/leaseRecordExtract handles extraction with LeaseRecordVo.
-- POST /leaseRecord/leaseRecordExtractv2 handles version 2 extraction with LeaseRecordVo.
-- POST /leaseRecord/leaseRecordExtractv3 handles version 3 extraction with LeaseRecordVo.
-- POST /leaseRecord/leaseRecordExtractQuery queries extracted records with LeaseRecordH5Dto.
-- POST /leaseRecord/leaseRecordExtractList lists extracted records with a LeaseRecordH5Dto query.
+## 提取端点
+- POST /leaseRecord/leaseRecordExtract 使用 LeaseRecordVo 处理提取。
+- POST /leaseRecord/leaseRecordExtractv2 使用 LeaseRecordVo 处理第 2 版提取。
+- POST /leaseRecord/leaseRecordExtractv3 使用 LeaseRecordVo 处理第 3 版提取。
+- POST /leaseRecord/leaseRecordExtractQuery 使用 LeaseRecordH5Dto 查询提取的记录。
+- POST /leaseRecord/leaseRecordExtractList 使用 LeaseRecordH5Dto 查询条件列出提取的记录。
 
-## Extracted Record Endpoints
-- POST /leaseRecord/leaseRecordExtractSave saves a LeaseRecordEntity.
-- POST /leaseRecord/leaseRecordExtractUpdate updates a LeaseRecordEntity.
-- POST /leaseRecord/leaseRecordExtractGetById gets an extracted record by id with LeaseRecordH5Dto.
+## 已提取记录端点
+- POST /leaseRecord/leaseRecordExtractSave 保存一个 LeaseRecordEntity。
+- POST /leaseRecord/leaseRecordExtractUpdate 更新一个 LeaseRecordEntity。
+- POST /leaseRecord/leaseRecordExtractGetById 按 id 使用 LeaseRecordH5Dto 获取一条提取记录。
 
-## Main Record Endpoints
-- POST /leaseRecord/leaseRecordAdd saves a lease record with LeaseRecordVo.
-- POST /leaseRecord/leaseRecordUpdate updates a lease record with LeaseRecordVo.
-
+## 主记录端点
+- POST /leaseRecord/leaseRecordAdd 使用 LeaseRecordVo 保存一条租约记录。
+- POST /leaseRecord/leaseRecordUpdate 使用 LeaseRecordVo 更新一条租约记录。
 
 <!-- MEMORY_FIELDS
 {

@@ -1,6 +1,8 @@
-- When the P0 cost threshold is reached during a long audit, stop continuing in the current session; write a nine-section handoff document, schedule the next hop, and deliver a brief.
-- Include chain_id, hop number, and maxHops in the handoff, list the single unfinished item, schedule the next hop as target=new_once, and confirm it is at the top of the schedule list.
-- Record the exact next-session task so the next hop can resume without redoing already-completed work.
+
+- 长审计中达到 P0 成本阈值时，停止在当前会话继续；写九节式交接文档、排定下一跳并交付简报。
+- 交接中包含 chain_id、跳数和 maxHops，列出唯一未完成项，将下一跳排为 target=new_once，并确认它位于排程列表顶部。
+- 记录精确的下一会话任务，使下一跳无需重做已完成工作即可续接。
+
 
 <!-- MEMORY_FIELDS
 {

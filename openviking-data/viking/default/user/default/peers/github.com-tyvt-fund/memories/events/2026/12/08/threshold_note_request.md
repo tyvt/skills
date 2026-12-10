@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user asked that investment-push signal details explain the relationship between paired threshold values, noting that 2,401.94 equals 2,183.58 multiplied by 1.10 for the 30-day low buy-ceiling rule, and requested similar notes across the report.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: 近30日低点
@@ -9,6 +9,7 @@ On 2026-12-08, the user asked that investment-push signal details explain the re
 **assistant [peer=github.com-tyvt-fund]**: The relationship is confirmed: **2,401.94 = 2,183.58 × 1.10** — the buy ceiling is the 30-day low raised by the config's `max_above_low_pct` (here 10%). The detail currently shows both points but never says how they're derived, which is exactly the confusion.
 
 Let me check the recompute data flow (so the browser live-recalc doesn't strip the new note) and the plan template before drafting.
+
 
 <!-- MEMORY_FIELDS
 {

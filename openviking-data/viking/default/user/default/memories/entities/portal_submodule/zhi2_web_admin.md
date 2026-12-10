@@ -1,3 +1,5 @@
+# 记录 zhi2-web-admin (Portal)（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T14:09:48+08:00

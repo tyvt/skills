@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhishu.autonomy.suggestTopic.mapper.SuggestTopicMapper">
+    
+    <resultMap type="com.zhishu.autonomy.suggestTopic.domain.SuggestTopic" id="TSuggestTopicResult">
+            <result property="suggestTopicId" column="suggest_topic_id"/>
+            <result property="suggestTopicNo" column="suggest_topic_no"/>
+            <result property="suggestTopicTitle" column="suggest_topic_title"/>
+            <result property="suggestTopicName" column="suggest_topic_name"/>
+            <result property="suggestTopicParentId" column="suggest_topic_parent_id"/>
+            <result property="isEnable" column="is_enable"/>
+            <result property="createUser" column="create_user"/>
+            <result property="createTime" column="create_time"/>
+            <result property="updateUser" column="update_user"/>
+            <result property="updateTime" column="update_time"/>
+            <result property="bizState" column="biz_state"/>
+            <result property="approveState" column="approve_state"/>
+            <result property="recordTime" column="record_time"/>
+            <result property="recordUser" column="record_user"/>
+            <result property="deptId" column="dept_id"/>
+            <result property="theState" column="the_state"/>
+            <result property="platformTenantId" column="platform_tenant_id"/>
+    </resultMap>
+
+    <resultMap type="com.zhishu.autonomy.suggestTopic.domain.SuggestTopicDownVo" id="TSuggestTopicDownResult">
+        <result property="suggestTopicId" column="suggest_topic_id"/>
+        <result property="suggestTopicNo" column="suggest_topic_no"/>
+        <result property="suggestTopicTitle" column="suggest_topic_title"/>
+        <result property="suggestTopicName" column="suggest_topic_name"/>
+        <result property="isEnable" column="is_enable"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        suggest_topic_id,
+        suggest_topic_no,
+        suggest_topic_title,
+        suggest_topic_name,
+        suggest_topic_parent_id,
+        is_enable,
+        create_user,
+        create_time,
+        update_user,
+        update_time,
+        biz_state,
+        approve_state,
+        record_time,
+        record_user,
+        dept_id,
+        the_state,
+        platform_tenant_id
+    </sql>
+
+    <sql id="selectSuggestTopicVo">
+        select   suggest_topic_id,
+                 suggest_topic_no,
+                 suggest_topic_title,
+                 suggest_topic_name,
+                 suggest_topic_parent_id,
+                 is_enable,
+                 create_user,
+                 create_time,
+                 update_user,
+                 update_time,
+                 biz_state,
+                 approve_state,
+                 record_time,
+                 record_user,
+                 dept_id,
+                 the_state,
+                 platform_tenant_id
+        from t_suggest_topic
+    </sql>
+
+    <sql id="selectSuggestParentVo">
+        select   suggest_topic_id,
+                 suggest_topic_no,
+                 suggest_topic_title,
+                 suggest_topic_name,
+                 suggest_topic_parent_id,
+                 is_enable,
+                 create_user,
+                 create_time,
+                 update_user,
+                 update_time,
+                 biz_state,
+                 approve_state,
+                 record_time,
+                 record_user,
+                 dept_id,
+                 the_state,
+                 platform_tenant_id
+        from t_suggest_topic a
+            inner join t_suggest_topic b on a.suggest_topic_id =b.suggest_topic_parent_id
+    </sql>
+
+    <select id="selectSuggestTopicDownList" parameterType="com.zhishu.autonomy.suggestTopic.domain.SuggestTopicQueryDto"
+            resultMap="TSuggestTopicDownResult">
+        <include refid="selectSuggestTopicVo"/>
+        <where>
+
+            <if test="suggestTopicName != null  and suggestTopicName != ''">
+             and  upper(suggest_topic_name) like concat(concat('%', upper(#{suggestTopicName})), '%')
+            </if>
+            <if test="suggestTopicId != null  and suggestTopicId != ''">
+                and  upper(suggest_topic_parent_id) = #{suggestTopicId}
+            </if>
+
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectSuggestParentTreeList" parameterType="com.zhishu.autonomy.suggestTopic.domain.SuggestTopicQueryDto"
+            resultMap="TSuggestTopicResult">
+        <include refid="selectSuggestParentVo"/>
+        <where>
+
+            <if test="suggestTopicName != null  and suggestTopicName != ''">
+                and  upper(suggest_topic_name) like concat(concat('%', upper(#{suggestTopicName})), '%')
+            </if>
+            <if test="suggestTopicId != null  and suggestTopicId != ''">
+                and  upper(suggest_topic_parent_id) = #{suggestTopicId}
+            </if>
+
+        </where>
+        order by create_time desc
+    </select>
+</mapper>

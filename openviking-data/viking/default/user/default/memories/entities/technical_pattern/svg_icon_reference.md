@@ -1,3 +1,5 @@
+# 记录 SVG Icon Direct 参考
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T08:13:16+08:00

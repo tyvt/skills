@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user updated cyb_signal.py so evaluate_cyb_signal imports format_drawdown_pct, computes the current drawdown from snapshot.get("pct_below_high"), and displays it with the strict >20%→2x and >30%→3x ladder in the 回撤加码 criterion, while keeping the criterion display-only and not affecting score or buy decisions.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...show_if_buy=True,
@@ -28,6 +28,7 @@ index a32ad8f..0931931 100644
                  True,
 +                f"当前回撤 {format_drawdown_pct(_dd_pct)}；"
                  f">20%→2倍、>30%→3倍（严格大于）；当前 {_dd_mult:g}倍",...
+
 
 <!-- MEMORY_FIELDS
 {

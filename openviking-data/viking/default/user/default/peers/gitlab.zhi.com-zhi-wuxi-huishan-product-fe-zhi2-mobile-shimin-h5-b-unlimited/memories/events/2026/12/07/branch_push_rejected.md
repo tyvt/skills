@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, pushing `main-suzhufang` to `gitlab.zhi.com/zhi/wuxi/huishan/product/fe/zhi2-mobile-shimin-h5-b-unlimited` was rejected because the remote contained work not present locally; the assistant planned to fetch and rebase.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]
@@ -17,6 +17,7 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 提交成功，但推送被拒——远端有新的提交，需要先 rebase。先 fetch 检查远端情况，同时加载禅道回写 skill。
+
 
 <!-- MEMORY_FIELDS
 {

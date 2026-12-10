@@ -1,13 +1,13 @@
+
 # Summary
-On 2026-12-09, a local diff showed that backtest_html.py had 12 lines deleted in the stat area compared with HEAD.
-# 2026-12-09 (Wednesday) ChatLog:
-**user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
+2026-12-09，一次本地 diff 显示 backtest_html.py 相比 HEAD 在 stat 区域删除了 12 行。
+# 2026-12-09（星期三）ChatLog：
+**user [peer=github.com-tyvt-fund]**：[cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
 === diff backtest_html.py vs HEAD (stat area) ===
  backtest_html.py | 12 ------------
  1 file changed, 12 deletions(-)
 === diff hunk hints ===
 
-[exit code: 0]
 
 <!-- MEMORY_FIELDS
 {

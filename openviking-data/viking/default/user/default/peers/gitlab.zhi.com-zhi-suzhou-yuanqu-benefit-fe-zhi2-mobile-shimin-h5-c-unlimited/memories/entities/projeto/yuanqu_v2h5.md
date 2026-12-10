@@ -1,4 +1,4 @@
-# yuanqu-v2h5
+# yuanqu-v2h5（实体记录）
 yuanqu-v2h5 é o projeto frontend H5 localizado em `D:\repository\园区V2H5` e usado para telas de fundos de manutenção e consultas de proprietário.
 
 ## APIs de aplicações
@@ -11,7 +11,6 @@ yuanqu-v2h5 é o projeto frontend H5 localizado em `D:\repository\园区V2H5` e 
 ## Ambiente e testes
 - Em 2026-12-08, o cwd das consultas foi resolvido para `D:\repository\园区V2H5`.
 - Em 2026-12-08, a rota A usada por `fetchProjectApplyList`, `GET /autonomy/publicity/owner/listProjectApply` com `projectId=64162`, retornou HTTP 400, `code=500`, `data=null`.
-
 
 <!-- MEMORY_FIELDS
 {

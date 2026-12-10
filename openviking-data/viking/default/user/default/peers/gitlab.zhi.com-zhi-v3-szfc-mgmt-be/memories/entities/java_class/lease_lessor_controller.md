@@ -1,14 +1,16 @@
+# LeaseLessorController（实体记录）
+
+
 # LeaseLessorController
-V0 Java Spring controller for lease lessor records under the /leaseRecord base path.
+用于租约出租方记录的 V0 Java Spring controller，位于 /leaseRecord 基础路径下。
 
-## Location
-- Located in ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/leaserecord/controller.
-- Declared with @RequestMapping(value = "/leaseRecord").
+## 位置
+- 位于 ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/leaserecord/controller。
+- 通过 @RequestMapping(value = "/leaseRecord") 声明。
 
-## Observed Endpoints
-- POST /leaseRecord/lessorAdd saves a LeaseLessorEntity.
-- POST /leaseRecord/lessorAddOrUpdate adds or updates a LeaseLessorEntity.
-
+## 观察到的端点
+- POST /leaseRecord/lessorAdd 保存一个 LeaseLessorEntity。
+- POST /leaseRecord/lessorAddOrUpdate 新增或更新一个 LeaseLessorEntity。
 
 <!-- MEMORY_FIELDS
 {

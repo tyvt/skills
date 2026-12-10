@@ -1,4 +1,4 @@
-# Project Settlement Management Blank Page
+# Project Settlement Management Blank Page（记录）
 A blank-page defect on the 项目结算管理 route of zhi2-web-admin (苏住房G / 姑苏维修资金), fixed on 2026-12-07 by removing undefined remote-sort bindings from the table column.
 
 ## Defect and Reproduction

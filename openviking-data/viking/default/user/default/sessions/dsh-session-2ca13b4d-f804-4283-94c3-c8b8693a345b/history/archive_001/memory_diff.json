@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-2ca13b4d-f804-4283-94c3-c8b8693a345b/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T03:28:36.713560+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/首批仓库资源导入验证.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10 首批导入目标 MicroCommunityWeb 的资源已完整入库到 [MicroCommunityWeb 资源目录](viking://user/default/resources/repos/MicroCommunityWeb)，docs/src/public 等目录均在且 docs 已生成 abstract（9 项）；上一会话后台 job 已结束，import_state.json 仍为旧失败态，以 ov ls 实况为准。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: cmd: ov ls viking://~/resources/repos -l 256 -n 256\n[{\"ok\":true,\"result\":[{\"uri\":\"](viking://user/default/resources/repos/MicroCommunityWeb)\",\"size\":0,\"isDir\":true,\"modTime\":\"2026-12-10T03:16:30.[000Z\",\"abstract\":\"#](viking://user/default/resources/repos/MicroCommunityWeb) [Directory abstract is not ready]\"}],\"has_more\":false}\n**assistant [peer=github.com-tyvt-skills]**: Only MicroCommunityWeb is present (the `--limit 1` target), so the hop2 background job has finished — no partial additional repos. Let me verify that repo's subtree is complete and check the import script state before launching full import."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/software_tool/import_repos.md",
+                "memory_type": "entities",
+                "after": "# import_repos.py\nPython script in the memory-pipeline that batch-imports repositories and submodules into the OpenViking resource library using the `ov add-resource` CLI, without triggering the session extraction chain.\n\n## Identity and Location\n- Path: `D:\\repository\\skills\\scripts\\memory-pipeline\\import_repos.py`\n- Reads `config.yaml` next to the script; discovery root defaults to `D:/repository`\n- Default resource parent is `viking://~/resources/repos`\n- Requires PyYAML (`pip install pyyaml`), exiting with code 2 if missing\n\n## Confirmed Import Strategy\n- User-confirmed strategy: full discovery, submodule-first because actual code lives in submodules, import the main repo only when it has no submodules\n- Excludes others' worktrees and non-business directories\n- Uses `ov add-resource` (CLI) and does not trigger the session extraction chain\n\n## Usage Modes\n- `--check` scans and validates the manifest and prints the plan without importing; `--check --json` gives machine-readable output\n- `--dry-run` prints the `ov` commands to be run without importing\n- `--limit 2 --wait` imports the first two targets as a first-batch validation; `--only <name> --wait` imports one named repo\n- `--wait` performs a full import in background batches\n\n## Idempotency and Storage\n- `--skip-existing` is on by default and uses `ov ls <target>` to skip targets that already exist\n- `--to` with an exact URI overwrites, but the script uses `--parent-auto-create` plus a fixed leaf name so repeated delivery targets the same URI and yields zero net additions\n- Intermediate state is kept outside the project in `~/.dsh/cache/memory-pipeline/` (`import_state.json`, `import.log`); artifacts are not written into the project directory"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/项目/多仓库记忆提取管道.md",
+                "memory_type": "entities",
+                "before": "# 多仓库记忆提取管道\n按已批准计划分阶段落地的多仓库分层记忆提取项目，采用分层提取、去重优先、增量驱动。\n\n## 定位与范围\n- 落点：D:\\repository\\skills\\scripts\\memory-pipeline\n- 验收口径：按已批准计划分阶段落地多仓库分层记忆提取（分层提取、去重优先、增量驱动）\n- 全量 85 仓，以子模块为主（用户原话：一般不需要导入主模块，实际代码都在子模块）\n- 托管平台：多平台混合\n\n## 交接链路与提交\n- 交接链 chain_id=多仓库记忆提取管道，maxHops=10\n- 提交方式：worktree 隔离提交并推送 origin/main；逐路径暂存，不 git add -A\n- Phase0 写入连接层用 ov CLI：`ov write <uri> --from-file <f> --wait`\n\n## 约束与禁止\n- P0：任何代码改动前计划须 approved+human_confirmed（已满足）\n- P0：不走 memory_store 会话抽取链路（会触发 VLM 常驻，占历史账单 92%）\n- 脱敏走 `{{ov_privacy:...}}`\n- 禁止用 mcp__openviking__memory_store；写入走 ov CLI 的 ov write",
+                "after": "# 多仓库记忆提取管道\n按已批准计划分阶段落地的多仓库分层记忆提取项目，采用分层提取、去重优先、增量驱动。\n\n## 定位与范围\n- 落点：D:\\repository\\skills\\scripts\\memory-pipeline\n- 验收口径：按已批准计划分阶段落地多仓库分层记忆提取（分层提取、去重优先、增量驱动）\n- 目标规模：原报全量 85 仓，实发现 122 目标（69 子模块+50 主仓，含 submodule 展开）\n- 导入策略：子模块优先、无子模块导主仓（用户原话：一般不需要导入主模块，实际代码都在子模块）\n- 托管平台：多平台混合\n\n## 交接链路与提交\n- 交接链 chain_id=多仓库记忆提取管道，maxHops=10\n- 提交方式：worktree 隔离提交并推送 origin/main；逐路径暂存，不 git add -A\n- Phase0 写入连接层用 ov CLI：`ov write <uri> --from-file <f> --wait`\n\n## 约束与禁止\n- P0：任何代码改动前计划须 approved+human_confirmed（已满足）\n- P0：不走 memory_store 会话抽取链路（会触发 VLM 常驻，占历史账单 92%）\n- 脱敏走 `{{ov_privacy:...}}`\n- 禁止用 mcp__openviking__memory_store；写入走 ov CLI 的 ov write\n- 导入排除 `*-wt-*`（他人 worktree，如「苏州市房地产检测V3后端仓库-wt-story1546-cend」），禁止进入/改动"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

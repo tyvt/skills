@@ -1,4 +1,4 @@
-# Zentao 2981 Taixing G Home Migration Handoff
+# 禅道 2981 Taixing G Home Migration 交接
 This chain records Taixing G home migration todo judgments, confirmation timeouts, scheduling rules, and hop-by-hop relay arrangements.
 
 ## Rules And Blockers

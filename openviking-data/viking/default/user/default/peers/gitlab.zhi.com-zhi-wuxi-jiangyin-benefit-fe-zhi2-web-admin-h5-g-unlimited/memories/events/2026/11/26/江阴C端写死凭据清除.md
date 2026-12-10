@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-26，禅道 devel 任务 2961 要求在生产发布前清除写死测试账号。助手在 `D:\repository\江阴H5` 清除四处凭据：`login.vue` 写死 option、`login/index.vue` 账号密码预填、`env/.env` 手机号密码、`env/.env.development` token/key；静态 grep 确认无残留，基线、改后与再改后三次 bun build 均 exit 0（echarts 与静态资源警告为既有问题）。
 # 2026-11-26 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=task&f=view&id=2961
@@ -35,6 +35,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: `edit` works on the credential files. Let me remove the hardcoded token/key from `.env.development`.
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: All four edits done. Let me verify the diffs and confirm credentials are gone via a narrow grep + build.
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: All 4 edits are clean and static grep confirms no credential strings remain. Let me run the post-change build in background and check the deploy panel for the local H5 site.
+
 
 <!-- MEMORY_FIELDS
 {

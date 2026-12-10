@@ -1,4 +1,4 @@
-# Static Asset Proxy /v3.0 Issue
+# Static Asset Proxy /v3.0 Issue（记录）
 A Suzhou Real Estate Monitoring V3 technical pattern where zhi2-web-admin static assets were incorrectly proxied through /v3.0 while the local 8080 gateway had no file service, fixed by an independent proxy and path normalization.
 
 ## Root cause
@@ -16,7 +16,6 @@ A Suzhou Real Estate Monitoring V3 technical pattern where zhi2-web-admin static
 - Audit status was valid; last checked 2026-11-29T00:16:30+08:00; the verdict matched the project source files.
 - Evidence came from extracted source=cursor project=苏州市房地产监测V3 and source=苏州市房地产监测V3/184.md.
 - Source session ID was 9fca34d7-37be-413a-b809-d8a56f769025; code baseline was none.
-
 
 <!-- MEMORY_FIELDS
 {

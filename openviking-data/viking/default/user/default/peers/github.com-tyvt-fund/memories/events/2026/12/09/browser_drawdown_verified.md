@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, browser verification for the regenerated NDX current-period backtest HTML showed max drawdown -19.8%, still unrecovered through 43 trading days, XIRR -2.8%, cost average 26,719 points, cost discount +3.7%, and triggered-nontriggered post-signal spread +14.6% over 108 valid cases; the assistant reported the normalized-unit NAV basis in effect and a screenshot was saved at C:/Users/Administrator/AppData/Local/Temp/drawdown-fix-20261209-111041.png.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -77,6 +77,7 @@ image/png image, 1256x886 px, 102220 bytes
 **assistant [peer=github.com-tyvt-fund]**: 修复已完成并通过验证。实机页面显示：`最大回撤 -19.8% · 回撤持续 未收复（至样本末43交易日）`，单位化净值口径已生效。
 
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/drawdown-fix-20261209-111041.png>)
+
 
 <!-- MEMORY_FIELDS
 {

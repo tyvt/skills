@@ -1,4 +1,4 @@
-# US C3 Trend Fuse DCA
+# US C3 Trend Fuse DCA（记录）
 The US C3 trend-fuse DCA strategy is a fixed-amount buy filter for NDX and SPX in the fund investment push project.
 
 ## Decision Rules

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, frontend src/api/index.js:165-170 was changed so Array.isArray(data) passes the filtered array directly instead of reducing it into an object such as {0:msgId}, which caused backend @RequestBody List<Long> error 1104; node --check passed, but the fix remained unverified because local /page returned 500 before reaching /read.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...node --check 通过。
@@ -6,6 +6,7 @@ On 2026-12-08, frontend src/api/index.js:165-170 was changed so Array.isArray(da
 ...
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...直接本地 /read 在修复前为 1104，修复后未测。
 46 | - 已读未读 UI：**失败/未验证** —— 页面显示「服务器异常」，`.unread-dot=0` 因列表未加载（截图 `zt1497-final-before-20261208-160220.png` 等 4 张均无效，勿作证据）。...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,5 +1,6 @@
-# Summary
-用户要求删除本地其他 worktree。助手在 D:epository 发现两个来自其他项目的残留目录：苏州市房地产监测V3-wt-bug6105（已注册干净 worktree，分支 fix/bug6105-aclog-history，HEAD 7f501de）与 苏住房防汛C端-wt-font-size2（空文件夹无 .git）。用户确认删除后，两者均被干净移除，已提交代码保留在各自父仓库分支。清理完成于 2026-11-04。
+# 摘要
+用户要求删除本地其他 worktree。助手在 D:
+epository 发现两个来自其他项目的残留目录：苏州市房地产监测V3-wt-bug6105（已注册干净 worktree，分支 fix/bug6105-aclog-history，HEAD 7f501de）与 苏住房防汛C端-wt-font-size2（空文件夹无 .git）。用户确认删除后，两者均被干净移除，已提交代码保留在各自父仓库分支。清理完成于 2026-11-04。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 删除本地其他的worktree
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: I'll check the current worktrees first.
@@ -31,6 +32,7 @@ Deleting these is destructive and touches *other projects*, so I need to confirm
 - 当前 `苏住房G` 仓库本身只有主 worktree（`develop/v2.6.2-suzhufang`），本就没有需要清理的其他 worktree。
 
 说明：这两个目录都属于**其他项目**（`苏州市房地产监测V3`、`苏住房防汛C端`），不在当前 苏住房G 仓库范围内；删除方式均为可审计的干净移除，没有丢失任何已提交代码。此操作不涉及任何仓库的源码改动，因此无需提交。
+
 
 <!-- MEMORY_FIELDS
 {

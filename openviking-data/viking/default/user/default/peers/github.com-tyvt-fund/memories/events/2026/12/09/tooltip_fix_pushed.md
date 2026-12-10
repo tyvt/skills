@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, after the user approved verification, commit a4d9eaa "feat(backtest): tooltip 显示日期/点位并按真实回撤显示双创整数倍投" was created with 3 files (backtest_html.py, tests/test_backtest_html.py, web/chart_canvas.js; 72 insertions and 23 deletions) and pushed to github.com/tyvt/fund master (ef0fbb3..a4d9eaa). Only these 3 source files belonged to the task; the handoff document's "4 files" note was a typo.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"verify","selected":["验证通过，提交并推送"]}]}
@@ -28,6 +28,7 @@ a4d9eaa feat(backtest): tooltip 显示日期/点位并按真实回撤显示双�
  D .cursor/rules/no-test-push.mdc
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the full parameter sensitivity test for 双创指数 (399006/000688) was completed; scripts/sensitivity_cyb_dual.py and output/ablation/cyb_dual_sensitivity.md were delivered as the rerunnable script and report, and pending items were empty.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: <path>D:\plan\fund\HANDOFF-CHAIN-双创指数参数敏感度测试-hop1-20261208-1217.md</path>
@@ -19,6 +19,7 @@ Created file
 - 基线数值较 12-07 消融报告有差异，系卖出逻辑后续改动所致（买入次数几乎一致），非脚本问题。
 
 **待定项**：无。用户已选"仅提交"，未推送。
+
 
 <!-- MEMORY_FIELDS
 {

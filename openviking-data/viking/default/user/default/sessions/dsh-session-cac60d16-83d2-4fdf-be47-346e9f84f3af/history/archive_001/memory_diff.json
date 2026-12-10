@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-cac60d16-83d2-4fdf-be47-346e9f84f3af/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T08:39:44.039270+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/embedding_issue_status.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the user reported recurring OpenViking embedding crashes and suspected the Ollama vector model. Verification showed that the earlier max_concurrent=2 mitigation and bge-m3-ov LiteLLM embedding config were already active, while service checks did not identify a root cause or fix.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 我发现我的ollama的向量模型可能有问题，openving在embding的时候很容器挂了，你排查一下是不是，看看有没有什么解决方法，因为我感觉模型占用的CPU和内存并不高，有没有提升空间？\n...\n**user [peer=github.com-tyvt-skills]**: === ollama version ===\nollama version is 0.40.16\n=== ollama list ===\nNAME                ID              SIZE      MODIFIED\nbge-m3-ov:latest    fe46cd7338fe    1.2 GB    5 weeks ago\nbge-m3:latest       790764642607    1.2 GB    5 weeks ago\n=== process ===\n\nName          Id    CPU\n----          --    ---\nollama      6120 552.75\nollama app 13040 968.52\n...\n**user [peer=github.com-tyvt-skills]**: OpenViking is healthy (service initialized, storage: VikingFS)\n...\n**user [peer=github.com-tyvt-skills]**: <path>C:\\Users\\Administrator\\.openviking\\ov.conf</path>\n<type>file</type>\n<content>\n1: {\n2:   \"server\": {\n3:     \"host\": \"127.0.0.1\",\n4:     \"port\": 1933,\n5:     \"observability\": {\n6:       \"usage_audit\": {\n7:         \"enabled\": true\n8:       }\n9:     }\n10:   },\n11:   \"storage\": {\n12:     \"workspace\": \"~/.openviking/data\"\n13:   },\n14:   \"retrieval\": {\n15:     \"enable_intent\": false,\n16:     \"recall_intent_timeout_s\": 2.0\n17:   },\n18:   \"embedding\": {\n19:     \"allow_metadata_override\": true,\n20:     \"max_concurrent\": 2,\n21:     \"dense\": {\n22:       \"provider\": \"litellm\",\n23:       \"api_base\": \"http://127.0.0.1:11434\",\n24:       \"api_key\": \"[REDACTED]\",\n25:       \"model\": \"ollama/bge-m3-ov\",\n26:       \"dimension\": 1024\n27:     }\n28:   },\n29:   \"vlm\": {\n30:     \"provider\": \"openai\",\n31:     \"api_base\": \"http://127.0.0.1:3425/v1\",...\n...\n**user [peer=github.com-tyvt-skills]**: <path>C:\\Users\\Administrator\\.openviking\\bge-m3-ov.Modelfile</path>\n<type>file</type>\n<content>\n1: FROM bge-m3\n2: PARAMETER num_ctx 8192\n3: PARAMETER num_batch 1024\n\n(End of file - total 3 lines)\n</content>\n...\n**assistant [peer=github.com-tyvt-skills]**: Config shows `max_concurrent: 2` is already applied — so the old mitigation is in place, yet crashes persist. Let me get exact log line counts and inspect the most recent entries."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/software/ollama.md",
+                "memory_type": "entities",
+                "after": "# Ollama\nLocal model-serving software that runs LLM and embedding models, including models used by OpenViking.\n\n## Current State\n- Version 0.40.16 was running on 2026-12-10.\n- Installed models on 2026-12-10 were bge-m3-ov:latest (ID fe46cd7338fe, about 1.2 GB) and bge-m3:latest (ID 790764642607, about 1.2 GB).\n- The service listens on port 11434 and exposes an OpenAI-compatible /v1/embeddings endpoint.\n\n## OpenViking Role\n- Ollama supplies the embedding model bge-m3-ov through LiteLLM as ollama/bge-m3-ov.\n- The derived model is configured with num_ctx 8192 and num_batch 1024 to avoid earlier batch-size failures.\n- OpenViking's live dense embedding config points to http://127.0.0.1:11434 with dimension 1024.\n\n## Troubleshooting\n- On 2026-12-10, the user reported that OpenViking embedding often crashed and suspected the Ollama vector model.\n- The user felt model CPU and memory usage was not high and asked whether performance could be improved.\n- OpenViking max_concurrent=2 was already active on 2026-12-10, so the earlier concurrency mitigation was not new."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/embedding_model/bge_m3_ov.md",
+                "memory_type": "entities",
+                "after": "# bge-m3-ov\nDerived Ollama embedding model used by OpenViking for Chinese semantic vectors.\n\n## Identity\n- Built from bge-m3 with Modelfile settings FROM bge-m3, PARAMETER num_ctx 8192, and PARAMETER num_batch 1024.\n- Installed as bge-m3-ov:latest with ID fe46cd7338fe and size about 1.2 GB as of 2026-12-10.\n- The config file path is C:\\Users\\Administrator\\.openviking\\bge-m3-ov.Modelfile.\n\n## Usage\n- OpenViking calls the model through LiteLLM using the model name ollama/bge-m3-ov.\n- The configured api_base is http://127.0.0.1:11434 and the configured dimension is 1024.\n\n## Troubleshooting\n- num_batch 1024 was chosen to avoid the default batch 2048 limit that caused \"Server disconnected\".\n- On 2026-12-10, embedding crashes were still reported even though this model and OpenViking max_concurrent=2 were in use."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/software/openviking.md",
+                "memory_type": "entities",
+                "after": "# OpenViking\nLocal memory and knowledge service whose embedding path uses an Ollama model through LiteLLM.\n\n## Runtime\n- On 2026-12-10, the service was healthy and used VikingFS storage.\n- The server listens on 127.0.0.1:1933.\n- The active config path is C:\\Users\\Administrator\\.openviking\\ov.conf.\n\n## Embedding Configuration\n- embedding.max_concurrent was 2 on 2026-12-10.\n- embedding.allow_metadata_override was true.\n- Dense embedding provider was litellm, model was ollama/bge-m3-ov, api_base was http://127.0.0.1:11434, and dimension was 1024.\n- retrieval.enable_intent was false and retrieval.recall_intent_timeout_s was 2.0.\n\n## Current Issue\n- On 2026-12-10, the user reported repeated crashes during embedding while CPU and memory appeared low.\n- The earlier concurrency mitigation max_concurrent=2 was already applied, and no final fix was confirmed in the recorded facts."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

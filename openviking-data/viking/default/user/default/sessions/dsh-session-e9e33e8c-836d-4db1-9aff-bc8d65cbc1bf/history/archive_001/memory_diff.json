@@ -1,0 +1,43 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-e9e33e8c-836d-4db1-9aff-bc8d65cbc1bf/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T03:46:29.236853+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/全量导入启动.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10 11:24:34 启动 122 个仓库的全量导入（PID 33072，运行 import_repos.py --wait），日志停在 estate-manage/zhi2-autonomy（2/122），ov-server 持续 ingest；该导入跨会话继续运行，勿重复启动。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...**全量导入跨交接继续运行，勿重复启动。**\n  - 全仓 git log 决策信号扫描（复用 `extract_decisions.discover()`+`is_decision()`，-n 200）：55 仓命中。...\n...\n**user [peer=github.com-tyvt-skills]**: ...exe\" -u C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\translate_one.py\npython.exe pid=33072 ppid=16708 start=2026/12/10 11:24:34 cmd=\"C:\\Program Files\\Python310\\python.exe\" D:\\repository\\skills\\scripts\\memory-pipeline\\import_repos.py --wait\nov.exe pid=27880 ppid=33072 start=2026/12/10 11:24:34 cmd=ov add-resource D:\\repository\\estate-manage\\zhi2-autonomy --parent-auto-create viking://~/resources/repos --reason \"多仓库记忆提取管道 Phase1 代码资源导入\" --tags source_repo=estate-manage --tags submodule=zhi2-autonomy --tag-mode append --ignore-dirs node_modules,dist,build,target,__pycache__ --wait\npython.exe pid=12300 ppid=27880 start=2026/12/10 11:24:34 cmd=\"C:\\Program Files\\Python310\\python.exe\"  \"C:\\Program Files\\Python310\\Scripts\\ov.exe\" add-resource D:\\repository\\estate-manage\\zhi2-autonomy --parent-auto-create viking://~/resources/repos --reason \"多仓库记忆提取管道 Phase1 代码资源导入\" --tags source_repo=estate-manage --tags submodule=zhi2-autonomy --tag-mode append --ignore-dirs node_modules,dist,build,target,__pycache__ --wait\nov.exe pid=35724 ppid=12300 start=2026/12/10 11:24:34 cmd=\"C:\\Program Files\\Python310\\lib\\site-packages\\openviking\\bin\\ov.exe\" add-resource D:\\repository\\estate-manage\\zhi2-autonomy --parent-auto-create viking://~/resources/repos --reason \"多仓库记忆提取管道 Phase1 代码资源导入\" --tags source_repo=estate-manage --tags submodule=zhi2-autonomy --tag-mode append --ignore-dirs node_modules,dist,build,target,__pycache__ --wait\n=== LOG TAIL ===\nsize=269 last=12/10/2026 11:24:34\n[discover] root=D:\\repository targets=122 (sub=72, main=50)\n[import 1/122] MicroCommunityWeb/<main> -> viking://~/resources/repos/MicroCommunityWeb\n  SKIP (exists)\n[import 2/122] estate-manage/zhi2-autonomy -> viking://~/resources/repos/estate-manage/zhi2-autonomy\n=== STATE ===\nimport_state last=12/10/2026 11:15:55 size=172"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/语义查重服务不可用.md",
+                "memory_type": "events",
+                "after": "# Summary\nov search 的 dedup_key 查询因上游 LiteLLM HTTP 500（embedding 服务不可用）失败，ov() 抛 RuntimeError 被 _ov_search_dup 捕获后返回 False；语义查重 fail-open，不阻断写入但降低去重效果，服务恢复前恒不命中。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...故 10 条 skip 来自 `check(content)` 报错（高度疑似 commit body 过短触发「正文过短」或脱敏规则误命中，待下一跳打印 errs 确认）。\n  - 关键发现：`ov search dedup_key:<k>` 当前失败——上游 LiteLLM `[UNAVAILABLE] HTTP 500`（embedding 服务不可用），`ov()` 抛 RuntimeError，`_ov_search_dup` 捕获后返回 False。...\n...\n**user [peer=github.com-tyvt-skills]**: ...48: - 全量导入：PID 33072 + ov 子进程 27880 运行中、server actively ingest，**未确认最终 rc/[summary]**，下一跳复探。\n 49: - `ov search`：失败（LiteLLM HTTP 500 embedding 不可用），语义查重暂恒 fail-open。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/提取写入链未跑通.md",
+                "memory_type": "events",
+                "after": "# Summary\nzhi2-property 执行 extract_decisions.py --only --dry-run 返回 written=0/skipped=10；根因是 check(content) 报错（疑正文过短或脱敏规则误命中），需先在 process_repo 打印 errs 再修 make_memory/check，写入链尚未跑通。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...MicroCommunityWeb 确认 0 命中（非脚本 bug）。\n  - `extract_decisions.py --only zhi2-property --dry-run` rc=0：`written=0 skipped=10`（第二个同名仓再 skip=1）；`extract_state.json` 未生成 → skip 非来自 state；`_ov_search_dup` 因 `ov search` 失败 fail-open 返回 False → skip 非来自查重命中；...\n...\n**user [peer=github.com-tyvt-skills]**: ...大概率「正文过短」——commit body 为空/过短，`make_memory` 正文仅 `# subject`+信号句）；修 `make_memory`/`check` 使合法决策草稿通过，再选有信号的仓 dry-run→单仓 `--wait`→批量 `--wait --limit 20`→`ov read` 读回 URI 验证可读。...\n...\n**user [peer=github.com-tyvt-skills]**: ...47: - extract selftest/check：通过（rc=0）。extract 写入链：**未跑通**——`--only zhi2-property --dry-run` rc=0 但 written=0/skipped=10，根因待打印 errs 确认（疑 `check()` 正文过短/脱敏）。..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/实施计划获批.md",
+                "memory_type": "events",
+                "after": "# Summary\n用户要求尽可能全地提取记忆，经方案评审、整理实施计划、确认实施后启动 Phase1+2 全量；验收口径为按已批准计划分阶段落地多仓库分层记忆提取（分层提取、去重优先、增量驱动），计划已 approved+confirmed。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...- 本跳未推进 6 项待办（时间全用于复探与定位 dry-run 0 命中根因）；全部待办原样转交。\n\n## 原始目标\n用户原话：「要尽可能全地提取记忆……出个方案评审」→「整理成一份可执行的实施计划」→「确认实施」→「扫描清单并启动 Phase1+2 全量」。验收口径：按已批准计划分阶段落地多仓库分层记忆提取（分层提取、去重优先、增量驱动）。\n\n## 已完成\n- hop1~hop4：方案评审、计划审批、Phase0、config discovery 段、import_repos....\n...\n**user [peer=github.com-tyvt-skills]**: ...- `scripts/memory-pipeline/config.yaml`（keywords.decision_s\n[token-guard] 结果已截断；logRef=443d546919aa464e86fdfcf2f2dc52c0，用 p0_log_read 窄读（2000字符/40行）。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/探索工作流.md",
+                "memory_type": "preferences",
+                "after": "- 查找东西的探索应先派 dsh-explore 只读子代理（未知根、跨模块、批量≥3 一律先派），主控只收不超过 30 行结论并带 offset/limit 局部读；确需主控直探的精确 read/pwsh 豁免。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 5,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the developer confirmed that `fetchProjectApplyList` calls `/autonomy/publicity/owner/listProjectApply` and that the full dev URL `/api/v2.0/autonomy/publicity/owner/listProjectApply` was reachable but returned HTTP 500 with `缺少签名参数` when called without the app's signing layer.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -71,6 +71,7 @@ On 2026-12-08, the developer confirmed that `fetchProjectApplyList` calls `/auto
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 接口可以访问，返回 500 的原因是“缺少签名参数”。这说明接口还需要签名请求头，而应用带签名头的请求逻辑本来就能处理这一点。与其手工补签名，不如直接用正确的深链 URL 驱动真实页面，让应用自己发请求。
 
 先看公告页的 msgUrl 是怎么构造的，这样就能走完全一致的路径。
+
 
 <!-- MEMORY_FIELDS
 {

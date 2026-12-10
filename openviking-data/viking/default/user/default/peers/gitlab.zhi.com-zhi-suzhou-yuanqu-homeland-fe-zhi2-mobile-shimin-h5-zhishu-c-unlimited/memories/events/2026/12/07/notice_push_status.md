@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, comment 106206 on the story stated that filtering for the community announcement list was implemented but hidden in the frontend, while approval-triggered C-end pushes to Personal Center messages and Community Announcements, announcement-list pushes, system-message pushes, and business redirects remained unimplemented; the budget maintenance-fund redirect was pending product decision because the corresponding statistics feature was still in development.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: | c |
@@ -9,6 +9,7 @@ On 2026-12-07, comment 106206 on the story stated that filtering for the communi
 |  |
 |  |
 (5 rows, 2ms)
+
 
 <!-- MEMORY_FIELDS
 {

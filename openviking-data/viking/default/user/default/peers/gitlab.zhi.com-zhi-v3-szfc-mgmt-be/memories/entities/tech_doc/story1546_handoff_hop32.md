@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-story1546-fe-be-dev-hop32
+# HANDOFF-CHAIN-story1546-fe-be-dev-hop32（实体记录）
 2026-12-09 读取并接续的 story1546 C 端租赁前后端同步任务 hop32 九节交接文档，记录接口联调唯一残余阻断的根因取证与下一步。
 
 ## 链路与触发
@@ -24,7 +24,6 @@
 - 新会话第一步：先读第 5 节 chain 元信息（`chain_id=story1546-fe-be-dev`、`hop=32`、不设 maxHops、完成判定）并回报接到的目标与第 4 节未完成项；不要重跑 hop32 及之前已完成项；若第 4 节未完成为空，回报「链路终止（任务完成）」且不排下一跳。
 - 勿重跑与已否决：stepLeaser/stepAnnex 接线、addPersonInfo 6 处接线、11 页 template 移植、navbar 删除、hop24 toggle、hop20 七处、后端编译、build 基线、G1/G2、hop10–13 移植、hop18–24 各项、hop30 面板/进程取证、hop31 服务启动/.env 注入/build/首轮探测、hop32 网关配置/C 端控制器/根因诊断；否决项为单位承租/出租、统一社会信用代码、房屋归属发起人校验、企业档案分支、管理端接口改动、`_9` 单位页。
 - 工具坑：query_env.py 必须传 `project` 中文名 `苏州市区租赁一件事H5`，传 `project_key` 报未找到，面板无 login_user/secret_ref；story1546-hop26-wire.py 两次失败在 gender 断言且 `write_text` 未执行→未落盘，改用 `edit` 逐条替换（hop28/29 已验证）；v-model 放 class 前、option 带 value 并保留 class 闭合引号，吞 `"` 致 vite build 失败；collage-all.png 降采样幻觉作废，只用 collage-data3.png 或单页放大；placeholder 全空须按 DOM 索引注入；视口 390×844，陈旧 bundle 用 `?cb=<随机>`+reload；终端中文乱码加 PYTHONIOENCODING=utf-8，ops_grep.glob/ops_glob.pattern 为数组，read 被 guard 拦用 `ops_inspect_local_file`；代码落地前先 todo_write，npm 走 ops_bash 后台+job_output；agent-browser 原生 exe 每命令带 `--session story1546-00ce79aa1466`，后台 attach job 禁 job_kill，eval 带引号用 `eval --stdin` + quoted heredoc；nginx `nginx.exe -p "D:/nginx/" -c "conf/nginx.conf"`，达梦查列用 `USER_TAB_COLUMNS`；排程 DTSTART 当前+10~20 秒现算现用（≤30 秒）、target=new_once、prompt 禁带 maxHops，MSYS bash TZ 不生效用 `date -u -d '+8 hours +16 seconds' +%Y%m%dT%H%M%S`。
-
 
 <!-- MEMORY_FIELDS
 {

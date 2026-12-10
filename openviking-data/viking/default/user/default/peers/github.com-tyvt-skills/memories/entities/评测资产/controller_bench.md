@@ -1,4 +1,4 @@
-# controller-bench
+# controller-bench（实体记录）
 基于 LangGraph+Magpie 多模型编排器的计划产出评测基准，由 github.com-tyvt-skills 维护。
 
 ## 规模与结构
@@ -22,6 +22,17 @@
 - 分析文档：D:\repository\skills\controller-bench\ANALYSIS-20261114.md（2026-11-14 交付，含第四节验证路由矩阵与第七节口径修正记录）
 - 与已批准方案 .plan/explore-multimodel-20261114.md 互补：本文提供按题型派活的实测决策表，后续拟合并为统一路由表（决策 C，待 plan_review）
 - 编排器 config.yaml 含 planner/code_editor/pwsh/file_reader/summarizer/verifier/plan_reviewer/code_edit_with_signal/security_guard 多池；2026-11-14 四处改造：planner 替 gpt-5.6-luna→gpt-5.4-mini、code_edit_with_signal 替 composer-2.5→kimi-k3.1-pro、plan_reviewer/verifier 替 grok-4.7@256k→@500k；探索阶段支持 agent(){provider,model} per-spawn
+
+<!-- MEMORY_FIELDS
+{
+  "category": "评测资产",
+  "name": "controller_bench",
+  "source_extraction_id": "b6d257e6cd1a4f8692fd66173eb05217",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 3,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

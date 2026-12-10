@@ -1,15 +1,17 @@
+# us index signal.py（实体记录）
+
+
 # us_index_signal.py
-us_index_signal.py is the fund repository signal module that renders US index DCA buy-amount fields during signal evaluation.
+us_index_signal.py 是 fund 仓库的信号模块，在信号评估时渲染 US 指数 DCA 买入金额字段。
 
-## Context
-- Observed on 2026-12-09 in `D:\repository\fund\us_index_signal.py`.
+## 上下文
+- 于 2026-12-09 在 `D:\repository\fund\us_index_signal.py` 中观察到。
 
-## Buy Amount Fields
-- At line 138, the module sets `amount = config.US_DAILY_DCA_AMOUNT`.
-- At line 143, it builds `buy_line` with the literal template `当前定投：每交易日买入 {amount:.0f} 元`.
-- At lines 169-171, it assigns `amount` to `signal_eval["buy_amount"]`, `signal_eval["buy_amount_base"]`, and `signal_eval["buy_amount_effective"]`.
-- At line 172, it builds `signal_eval["buy_amount_line"]` with the literal template `买入金额: **{amount:.0f} 元**`.
-
+## 买入金额字段
+- 在第 138 行，模块设置 `amount = config.US_DAILY_DCA_AMOUNT`。
+- 在第 143 行，用字面模板 `当前定投：每交易日买入 {amount:.0f} 元` 构建 `buy_line`。
+- 在第 169-171 行，把 `amount` 赋给 `signal_eval["buy_amount"]`、`signal_eval["buy_amount_base"]` 和 `signal_eval["buy_amount_effective"]`。
+- 在第 172 行，用字面模板 `买入金额: **{amount:.0f} 元**` 构建 `signal_eval["buy_amount_line"]`。
 
 <!-- MEMORY_FIELDS
 {

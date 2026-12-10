@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户要求将 figma 字体加载到本地仓库，避免每次刷新很慢（2026-11-06）。助手发现 theme.css 第1-6行 6 条 @font-face 指向 figma CDN，本地 src/static/fonts/ref8443/ 已有 NotoSansSC-VF_2、PlusJakartaSans_wght__2 文件，但实为 gzip 压缩的 TTF（非 woff2）。计划解压后用 fonttools 转真实 woff2 并改 @font-face 指向本地路径，在 worktree 执行（截至消息65 未完成 @font-face 改写）。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: figma字体先加载到本地仓库里面吧，不然每次刷新都很慢
@@ -30,6 +30,7 @@ Given the goal is just "load fonts locally so refresh isn't slow," the simplest 
 
 This is a repo asset change → I'll do it in a worktree per the rules. Let me create one.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Now write a Python conversion script that decompresses the originals (from the main dir, read-only source) and writes proper woff2 into the worktree fonts dir.
+
 
 <!-- MEMORY_FIELDS
 {

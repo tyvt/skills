@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the assistant backed up D:/nginx/conf/sites-available/苏州市房地产监测V3 and changed location /api/v3.0/ from the remote dev domain to proxy_pass http://127.0.0.1:8080/v3.0/; nginx -t passed and reload exited 0, while browser login verification remained pending.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom=D:\repository\苏州市房地产监测V3; cwdSource=workingDirectory.]
@@ -46,6 +46,7 @@ exit=0
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: nginx 校验 + reload 成功。现在按文档用 agent-browser 真机验证登录不 405、并用弹窗报文定性 `total=0`。先加载 skill。
+
 
 <!-- MEMORY_FIELDS
 {

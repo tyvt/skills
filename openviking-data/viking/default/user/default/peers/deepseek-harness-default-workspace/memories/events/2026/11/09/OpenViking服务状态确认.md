@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09，用户询问 OpenViking 服务是否未启动；助手实时核查后确认服务正常运行：1933 端口 LISTENING（pid 14796，13:57 启动），/health 与 /debug/health 均返回 healthy:true，/observer/system is_healthy:true 且 errors=[]，记忆库 total_memories 为 5116，依赖 VLM（3425）与 Ollama（11434）均在线。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: openviking的服务是不是没启动？
@@ -39,6 +39,7 @@
 - 报的是什么**错误信息/状态码**？
 
 另一种常见情况：如果你是在**浏览器打开某个 OpenViking 界面**打不开，那可能是那个 UI 端口（不是 1933 API）的问题，我需要知道具体地址才能查。当前 1933 API 本身是健康的。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Em 2026-12-08, o backend msgUrl em `zhi2-autonomy` foi alterado: orçamento(1) e balanço final(3) passaram a usar `relBusinessId` para gerar `/pages_sinking_fund/apply-list?projectId=<id>&stage=Y|J`; a URL de estimativa permaneceu inalterada.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...**用户已确认三项（实施+已读UI+后端分支 yuanqu-wg），禁止再问。**

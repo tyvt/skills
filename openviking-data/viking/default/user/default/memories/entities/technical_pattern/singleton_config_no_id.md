@@ -1,3 +1,5 @@
+# 记录 Singleton config page no id skips mixin request（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T01:54:02+08:00

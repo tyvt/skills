@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user reported background job `bash-78e932b79ab942ee` regenerating the backtest HTML through watchdog job `fund-dd-html`, which completed at 11:07:06 with exit code 0 after 21s and saved `D:\repository\fund\output\backtest\trade_inception_present.md` and `D:\repository\fund\output\backtest\trade_inception_present.html`. The report covered 2015-01-01 through 2026-12-08 with a fixed benchmark amount of 50 for H30269, 000922, 930955, 000688, 399006, NDX, and SPX. Results: H30269 buy-only had 1049 buys, 0 sells, 52825 invested, +107.1% return, 0.40 Sharpe, -27.8% MDD, +10.1% XIRR; 000922 buy-only had 1148 buys, 0 sells, 57803 invested, +84.2% return, 0.32 Sharpe, -27.1% MDD, +8.4% XIRR; 930955 buy-only had 660 buys, 0 sells, 33305 invested, +81.8% return, 0.41 Sharpe, -21.2% MDD, +9.6% XIRR; 000688 buy/sell had 320 buys, 1 sell, 39302 invested, +68.3% return, 0.18 Sharpe, -48.5% MDD, +18.3% XIRR; 399006 buy/sell had 764 buys, 2 sells, 80625 invested, +87.3% return, 0.52 Sharpe, -35.8% MDD, +14.6% XIRR; NDX buy/sell had 1006 buys, 0 sells, 54935 invested, +185.6% return, 0.71 Sharpe, -35.6% MDD, +18.3% XIRR; SPX buy/sell had 824 buys, 0 sells, 42121 invested, +126.7% return, 0.60 Sharpe, -33.9% MDD, +13.7% XIRR; combined totals were 5771 buys, 3 sells, 360916 invested, and +106.7% return. MDD values changed, and no before/after git diff was available.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -46,6 +46,7 @@ started background job bash-78e932b79ab942ee ("Regenerate backtest HTML with wat
 --- prev MDD in git HEAD ---
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

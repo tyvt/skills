@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The logout/relogin change was implemented in src/pages/profile/index.vue and src/utils/user.js: handleRelogin calls redirectAfterLogout(), which full-page redirects to the portal when portalReturnUrl is present and otherwise calls uni.reLaunch('/pages/login/index'). The patch was +23/-5 lines and targeted branch main-suzhufang.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...## 代码实现
@@ -7,6 +7,7 @@ The logout/relogin change was implemented in src/pages/profile/index.vue and src
 - 改动量 +23/-5，目标分支 main-suzhufang；build 已通过（exit 0）
 
 ## 验证进展（2026-12-04）...
+
 
 <!-- MEMORY_FIELDS
 {

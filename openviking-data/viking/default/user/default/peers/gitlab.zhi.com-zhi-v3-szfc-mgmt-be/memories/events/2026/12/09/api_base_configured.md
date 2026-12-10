@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a .env file was created with VITE_BASE_API=http://127.0.0.1:8080 and build:h5 was rerun successfully (EXIT=0), embedding the local gateway base URL into the h5 build at dist/build/h5/assets/leaseContract.L4AlWXrv.js.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产检测V3后端仓库"; cwdSource="workingDirectory"]
@@ -15,6 +15,7 @@ HTTP=404
 ...
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...无需重编译。
 - **前端联调基址注入**：新建 `.env` 写 `VITE_BASE_API=http://127.0.0.1:8080`，`build:h5` 重跑 EXIT=0，产物已含该基址。...
+
 
 <!-- MEMORY_FIELDS
 {

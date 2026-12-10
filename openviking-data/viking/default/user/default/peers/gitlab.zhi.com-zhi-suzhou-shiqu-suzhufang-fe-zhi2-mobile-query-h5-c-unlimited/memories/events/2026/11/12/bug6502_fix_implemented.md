@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 In src/App.vue of zhi2-mobile-query-h5-c, token validation on launch was added before re-launching to home, fixing blind token trust. The auth model stores token `flood-token-v1` and user `flood-login-user-v1` in localStorage; the RuoYi-style backend login is at `/v2.0/security/auth/login` and the validation endpoint is `/v2.0/security/auth/getInfo`. This resolves ZenTao bug 6502. (2026-11-12)
 # 2026-11-12 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Let me read the management-auth section of `request.ts` (lines 84–116) to confirm the auth model and the `getLoginUser`/`clearLoginUser` functions.
@@ -15,6 +15,7 @@ In src/App.vue of zhi2-mobile-query-h5-c, token validation on launch was added b
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The typecheck shows **no errors in `src/App.vue`** — all reported errors are pre-existing in `src/utils/index.ts`, `src/store/user.ts`, and `src/utils/watermark.ts` (path-alias/`@/` and duplicate-function issues), unrelated to my change. So my change is type-clean. (A full `uni build` is heavy and not run here — I'll state 未执行.)
 
 Now let me prepare the ZenTao write-back: draft the resolution comment and confirm the bug's current DB values.
+
 
 <!-- MEMORY_FIELDS
 {

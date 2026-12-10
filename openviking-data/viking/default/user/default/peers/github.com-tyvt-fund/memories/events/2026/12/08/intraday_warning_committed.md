@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the dividend B-gate intraday warning and daily-close judgment isolation changes were committed locally as 330a658 (feat(dividend): 红利B闸门盘中预警与日频判定隔离) across four files; 115 tests passed (105 baseline plus 10 new), and the commit was not pushed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -33,6 +33,7 @@ is_buy(若盘中泄漏)   = True    ← 改之前
 ```
 
 两点要说明：① 工作区有大量**非本次改动**的脏文件（`README.md`、`config/cyb.py`、`v!`、`x` 等），我只按路径 add 了自己的 4 个文件，未清理也未纳入提交；② 预警段的 `y` 值在控制台打印需 `PYTHONIOENCODING=utf-8`，这是仓库既有 `MARK_PASS` 约定，非本次引入。
+
 
 <!-- MEMORY_FIELDS
 {

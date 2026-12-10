@@ -1,4 +1,4 @@
-# Fund Canvas SelfChart
+# Fund Canvas SelfChart（记录）
 The fund repository's ECharts-to-Canvas migration handoff records the goals, implementation, browser verification, and remaining work.
 
 ## Chain And Goals

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-02，确认 zsbase 管理员 E2E 登录密码为 ZS001Aa!（.env.e2e.example 正确，初始化 SQL 常量 ZS0001Aa! 已过期），登录成功。
 # 2026-11-02 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 走浏览器 UI 实际操作

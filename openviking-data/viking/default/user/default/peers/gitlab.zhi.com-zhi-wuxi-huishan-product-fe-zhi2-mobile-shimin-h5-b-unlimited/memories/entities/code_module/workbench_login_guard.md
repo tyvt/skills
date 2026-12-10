@@ -1,14 +1,17 @@
+# workbench login guard（实体记录）
+
+
 # workbench_login_guard
-The workbench login guard is a 2026-12-08 fix in `src/pages/workbench/index.vue` that blocks selected workbench actions when the user is not logged in.
+workbench_login_guard 是 2026-12-08 在 `src/pages/workbench/index.vue` 中的一个修复，当用户未登录时阻止选定的 workbench 操作。
 
-## Implementation
-- `ensureLogin()` reuses `LOGIN_PAGE` exported by `useAuthPage`.
-- The guard returns `true` to allow an action and `false` when navigation has already intercepted it.
-- Entry handlers `handleSwitchArea`, `openH5`, and `handleMenu` start with `if (!ensureLogin()) return`.
+## 实现
+- `ensureLogin()` 复用 `useAuthPage` 导出的 `LOGIN_PAGE`。
+- 该守卫返回 `true` 以允许操作，当导航已经拦截时返回 `false`。
+- 入口处理函数 `handleSwitchArea`、`openH5` 和 `handleMenu` 都以 `if (!ensureLogin()) return` 开头。
 
-## Scope
-- The fix is associated with bug 7335 in the property handheld B-end workbench.
-- The approved implementation plan was `bug7335-workbench-guard-20261208.md`.
+## 范围
+- 该修复关联 bug 7335，物业手持端 B 端 workbench。
+- 批准的实现方案是 `bug7335-workbench-guard-20261208.md`。
 
 <!-- MEMORY_FIELDS
 {

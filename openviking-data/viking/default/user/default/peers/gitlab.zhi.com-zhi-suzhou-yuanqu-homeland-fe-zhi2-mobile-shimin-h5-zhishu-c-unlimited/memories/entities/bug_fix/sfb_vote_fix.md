@@ -1,16 +1,17 @@
-# SFB Vote Fix
-The SFB vote fix covers owner-decision confirmation, face-recognition bypass, and vote-page stack pollution in 2026-12.
 
-## Symptoms
-- On 2026-12-01, rechecking confirmed that falling back to location.replace reintroduced the owner-decision confirmation open failure/no-response bug tracked as bug/sfb_vote_open.
-- On 2026-12-02, the user reported that clicking owner decision directly showed face-recognition success without displaying the recognition process.
-- On 2026-12-02, returning to the homepage, entering another feature, and then going back first returned to the vote page, suggesting residual H5 web-view/bridge state or a persistent face flag.
+# SFB 投票修复
+SFB 投票修复涵盖 2026-12 的业主决策确认、人脸识别绕过和投票页栈污染问题。
 
-## Diagnosis And Fix
-- The expected restoration was navigation.show instead of location.replace for the owner-decision flow.
-- The vote-page exit was changed to reLaunch to clear the stack and residual state.
-- Two fix rounds used tags 202612021417 and 202612021517.
-- The 2026-12-02 stack fix used submodule commit 8b15d89 and parent commit 35936f4 with a pushed tag.
+## 症状
+- 2026-12-01，复查确认回退到 location.replace 重新引入了跟踪为 bug/sfb_vote_open 的业主决策确认打开失败/无响应问题。
+- 2026-12-02，用户报告直接点击业主决策时显示人脸识别成功，却没有显示识别过程。
+- 2026-12-02，返回首页、进入另一功能再返回时，先回到了投票页，提示存在残留的 H5 web-view/bridge 状态或持久的人脸标志。
+
+## 诊断与修复
+- 业主决策流程预期应使用 navigation.show 而非 location.replace 恢复。
+- 投票页退出改为 reLaunch，以清空栈和残留状态。
+- 两轮修复使用标签 202612021417 和 202612021517。
+- 2026-12-02 的栈修复使用子模块提交 8b15d89 和父仓提交 35936f4，并推送了标签。
 
 
 <!-- MEMORY_FIELDS

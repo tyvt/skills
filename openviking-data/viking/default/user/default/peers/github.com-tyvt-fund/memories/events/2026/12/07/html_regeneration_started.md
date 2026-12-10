@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, a background job `bash-01769becd581406e` was started to run `python backtest.py -m trade` and regenerate `output/backtest/trade_inception_present.html` for browser verification; the agent-browser skill was loaded, and verification was pending the job's completion.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 确认：`python backtest.py -m trade` 全量回测后生成 `output/backtest/trade_inception_present.html`。这是长任务，按规则用后台 + watchdog 跑。先看 watchdog 脚本是否存在。
@@ -9,6 +9,7 @@ On 2026-12-07, a background job `bash-01769becd581406e` was started to run `pyth
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
 started background job bash-01769becd581406e ("后台全量回测重新生成HTML")
 **assistant [peer=github.com-tyvt-fund]**: 后台任务已启动（job bash-01769becd581406e）。趁回测跑，我先把 agent-browser skill 加载好，准备验证。
+
 
 <!-- MEMORY_FIELDS
 {

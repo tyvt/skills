@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, after `:!_review.json` pathspec failed, the developer explicitly staged WIP files and committed the property changes locally as 210b5f80a with message 'feat(msg): 禅道1497公告已读未读-新增已读记录表与标记已读接口', affecting 10 files; `_review.json` remained untracked.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]
@@ -40,6 +40,7 @@ warning: in the working copy of 'zhi2-property-server/src/main/resources/liquiba
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 两处 WIP 都已落地本地 commit（maintenance `812961da`、property `210b5f80a`），`_review.json` 仍未跟踪。现在 rebase 到远端最新（ahead=1/behind=5、1/3）。用 rebase 而非 merge 保持线性；若有冲突需逐块解决。先 rebase maintenance。
+
 
 <!-- MEMORY_FIELDS
 {

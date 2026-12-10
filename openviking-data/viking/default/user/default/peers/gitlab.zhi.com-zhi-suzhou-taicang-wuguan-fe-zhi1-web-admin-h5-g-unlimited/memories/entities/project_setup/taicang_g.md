@@ -1,22 +1,24 @@
-# Taicang G Repository
-The Taicang G repository is a Vite-based Vue admin workspace used for the taicang-fund frontend.
 
-## Project Facts
-- Repository path is `D:\repository\太仓G`.
-- Root package name is `taicang`, version `1.0.0`, with workspace `zhi1-web-admin`.
-- Workspace package name is `zs-admin` and its description is real estate lifecycle.
-- README records original address `http://192.168.1.14:802/frontend/pc/taicang-fund`.
-- README records original branch `release/taicang/v1.26.0`.
+# 太仓 G 仓库
+太仓 G 仓库是基于 Vite 的 Vue 管理工作区，用于 taicang-fund 前端。
 
-## Build Setup
-- Root `build` script runs `npm run --workspace=zhi1-web-admin build`; workspace build runs `vite build --logLevel error`.
-- `zhi1-web-admin/vite.config.js` sets build `outDir` to `../dist`.
-- Vite config injects build info into `index.html` and uses static assets under `public/`.
-- `zhi1-web-admin/public/` contains `favicon.ico`, `ie.html`, and `robots.txt`, which also appear at the root of `dist/`.
+## 项目事实
+- 仓库路径为 `D:\repository\太仓G`。
+- 根包名为 `taicang`，版本 `1.0.0`，workspace 为 `zhi1-web-admin`。
+- workspace 包名为 `zs-admin`，其描述为房地产生命周期。
+- README 记录原地址 `http://192.168.1.14:802/frontend/pc/taicang-fund`。
+- README 记录原分支 `release/taicang/v1.26.0`。
 
-## Repository Layout
-- Top-level entries include `README.md`, `dist`, `env`, `install.bat`, `package.json`, `package-lock.json`, `bun.lock`, `scripts`, and `zhi1-web-admin`.
-- `zhi1-web-admin` contains `public`, `src`, `tests`, `index.html`, `package.json`, and `vite.config.js`.
+## 构建配置
+- 根 `build` 脚本运行 `npm run --workspace=zhi1-web-admin build`；workspace 构建运行 `vite build --logLevel error`。
+- `zhi1-web-admin/vite.config.js` 将构建 `outDir` 设为 `../dist`。
+- Vite 配置把构建信息注入 `index.html`，并使用 `public/` 下的静态资源。
+- `zhi1-web-admin/public/` 含 `favicon.ico`、`ie.html` 和 `robots.txt`，它们也出现在 `dist/` 根目录。
+
+## 仓库布局
+- 顶层条目包括 `README.md`、`dist`、`env`、`install.bat`、`package.json`、`package-lock.json`、`bun.lock`、`scripts` 和 `zhi1-web-admin`。
+- `zhi1-web-admin` 含 `public`、`src`、`tests`、`index.html`、`package.json` 和 `vite.config.js`。
+
 
 <!-- MEMORY_FIELDS
 {

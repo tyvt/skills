@@ -1,30 +1,32 @@
+# RentCustomController（实体记录）
+
+
 # RentCustomController
-Java Spring controller exposing Suzhou Yuanqu rent custom APIs under /rent/custom.
+Java Spring 控制器，在 /rent/custom.
 
-## Location
-- Located in zhishu-external/src/main/java/com/zhishu/external/suzhou/yuanqu/rentcus/controller.
-- Declared with @RequestMapping("/rent/custom").
+## 位置
+- 位于 zhishu-external/src/main/java/com/zhishu/external/suzhou/yuanqu/rentcus/controller.
+- 用 @RequestMapping("/rent/custom").
 
-## Basic Info Endpoints
-- POST /rent/custom/subdistrictInfo returns subdistrict information.
-- POST /rent/custom/houseTypeInfo returns house type information.
-- POST /rent/custom/houseResourceInfo returns house resource information.
+## 基本信息接口
+- POST /rent/custom/subdistrictInfo 返回街道（subdistrict）信息.
+- POST /rent/custom/houseTypeInfo 返回户型信息.
+- POST /rent/custom/houseResourceInfo 返回房源信息.
 
-## Contract And Deposit Endpoints
-- POST /rent/custom/contract/product handles contract product data.
-- POST /rent/custom/contract handles contract data.
-- POST /rent/custom/deposit handles deposit data.
+## 合同与押金接口
+- POST /rent/custom/contract/product 处理合同产品数据.
+- POST /rent/custom/contract 处理合同数据.
+- POST /rent/custom/deposit 处理押金数据.
 
-## Collection Endpoints
-- POST /rent/custom/collection/estate handles estate collection data.
-- POST /rent/custom/collection/productType handles product type collection data.
-- POST /rent/custom/collection/product handles product collection data.
+## 收藏接口
+- POST /rent/custom/collection/estate 处理小区收藏数据.
+- POST /rent/custom/collection/productType 处理产品类型收藏数据.
+- POST /rent/custom/collection/product 处理产品收藏数据.
 
-## Foot Mark Endpoints
-- POST /rent/custom/footMark/estate handles estate foot marks.
-- POST /rent/custom/footMark/productType handles product type foot marks.
-- POST /rent/custom/footMark/product handles product foot marks.
-
+## 足迹接口
+- POST /rent/custom/footMark/estate 处理小区足迹.
+- POST /rent/custom/footMark/productType 处理产品类型足迹.
+- POST /rent/custom/footMark/product 处理产品足迹.
 
 <!-- MEMORY_FIELDS
 {

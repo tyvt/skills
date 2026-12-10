@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the selfDecisionRangeIds method in APPDecisionServiceImpl.java (zhi2-autonomy-server) was changed to match the logged-in user's ID number against both plaintext and SM4 uppercase ciphertext. The new code builds idNumberCandidates from the plain ID number and encryptionService.encrypt(idNumber, EncryptionAlgorithm.SM4).toUpperCase(), queries decision players for each candidate and merges distinct non-null rangeIds, then falls back to decision responses using .in(idNumberCandidates) with null-filtering and de-duplication.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: The file D:\repository\estate-manage\zhi2-autonomy\zhi2-autonomy-server\src\main\java\com\zhishu\autonomy\app\service\impl\APPDecisionServiceImpl.java has been updated successfully.
@@ -46,6 +46,7 @@ On 2026-12-09, the selfDecisionRangeIds method in APPDecisionServiceImpl.java (z
         } catch (Exception e) {
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

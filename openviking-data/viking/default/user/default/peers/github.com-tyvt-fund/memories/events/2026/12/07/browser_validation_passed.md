@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, browser validation of file:///D:/repository/fund/output/backtest/trade_inception_present.html showed one advice host child, rendered NDX advice text, a live price line, and a chart canvas, confirming the inline script worked.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -10,6 +10,7 @@ On 2026-12-07, browser validation of file:///D:/repository/fund/output/backtest/
 
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/inline-advice-verify-20261207-115355.png>)
 **user [peer=github.com-tyvt-fund]**: Presented C:\Users\Administrator\AppData\Local\Temp\inline-advice-verify-20261207-115355.png
+
 
 <!-- MEMORY_FIELDS
 {

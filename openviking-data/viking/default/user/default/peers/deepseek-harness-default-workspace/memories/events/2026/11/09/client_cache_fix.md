@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-09 the assistant diagnosed that openviking/utils/async_client_cache.py close_all() created a new event loop to close loop-bound aiohttp clients (triggered by the synchronous OpenAIEmbedder.close() call), raising "attached to a different loop"; patched the file to track each client's home loop and close on it with awaited completion, verified clean across three paths. The running openviking-server.exe still holds old code and needs restart.
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: openviking控制台有报错。[11/09/26 17:59:35] ERROR    Task exception was never retrieved                                      base_events.py:1729
@@ -67,6 +67,7 @@ Let me patch `async_client_cache.py` to track each client's home loop and close 
 **assistant [peer=deepseek-harness-default-workspace]**: All three real-world paths now close cleanly with no `RuntimeError` and no "unclosed session" warnings. The fix is verified at the module level.
 
 One thing remains: the **currently running** `openviking-server.exe` process still has the old code loaded in memory — the fix only takes effect after a restart. Let me find and gracefully restart the service (the watchdog will also recover it if needed).
+
 
 <!-- MEMORY_FIELDS
 {

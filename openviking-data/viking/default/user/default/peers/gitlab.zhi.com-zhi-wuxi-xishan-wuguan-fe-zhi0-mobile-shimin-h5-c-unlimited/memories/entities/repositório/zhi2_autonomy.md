@@ -1,4 +1,4 @@
-# zhi2-autonomy
+# zhi2-autonomy（实体记录）
 Submódulo backend do projeto 无锡锡山业主决策H5 usado para votação, decisões e serviços H5.
 
 ## Localização
@@ -19,6 +19,17 @@ Submódulo backend do projeto 无锡锡山业主决策H5 usado para votação, d
 ## Áreas de código
 - A atualização trouxe mudanças em APPDecisionServiceImpl, AppDecisionChartServiceImpl, DecisionServiceImpl e DecisionManageServiceImpl.
 - Também trouxe DecisionReport, DecisionResponse, DeadlineRemindService e DecisionOfflineWindowService.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "Repositório",
+  "name": "zhi2_autonomy",
+  "source_extraction_id": "51db0d1acaee488c8931a3606a4af76a",
+  "peer_id": "gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

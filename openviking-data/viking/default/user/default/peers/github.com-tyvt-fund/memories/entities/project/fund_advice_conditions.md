@@ -1,4 +1,4 @@
-# Backtest Panel Buy/Sell Condition Display Refactor
+# Backtest Panel Buy/Sell Condition Display Refactor（记录）
 The investment-push project started the backtest-panel refactor on 2026-12-05 and by 2026-12-06 had rerun panel generation with refresh to surface the new conditions.
 
 ## Requirements And Boundaries

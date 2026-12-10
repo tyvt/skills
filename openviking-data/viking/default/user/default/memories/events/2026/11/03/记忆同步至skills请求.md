@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 2026-11-03 用户请求将 OpenViking 记忆文件同步到 D:\repository\skills 仓库。
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 可以把记忆文件同步到D:\repository\skills这个仓库吗？
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Zentao 3021 Verification
+# 禅道 3021 验证
 This record captures the 6-entry real-browser verification and final delivery for task 3021.
 
 ## Real Browser Checks
@@ -15,7 +15,6 @@ This record captures the 6-entry real-browser verification and final delivery fo
 - The task URL to check was `http://zentao-biz.zhi.com/index.php?m=task&f=view&id=3021`; if history lacked the image note, "see attachments 25350/25351" could be added.
 - Process artifacts `$env:TEMP/zentao3021-*.png` were cleared; the hop3 background task had been intentionally kept to hold the browser login, and P1 cleanup stopped it.
 - `npm run lint/build` was not rerun in this round because hop3 results were inherited.
-
 
 <!-- MEMORY_FIELDS
 {

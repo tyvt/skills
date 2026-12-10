@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, frontend verification confirmed that the trend circuit breaker (趋势熔断) suggestion cards for SPX, NDX, and indices 000688, 000922, 399006, 930955, and H30269 had no duplicate rows or stray tips. The NDX card showed exactly three rows: 趋势熔断 with an ⓘ icon (13.9%, requiring at least 5%), 近252日高点, and 买入上限, with no separate 收盘 or 定投状态 rows.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ..."tip": null
@@ -116,6 +116,7 @@ On 2026-12-07, frontend verification confirmed that the trend circuit breaker (�
 
 ![验证证据](<C:/Users/Administrator/AppData/Local/Temp/us-trend-fuse-card-20261207-084757.png>)
 **user [peer=github.com-tyvt-fund]**: Presented C:\Users\Administrator\AppData\Local\Temp\us-trend-fuse-card-20261207-084757.png
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user decided that if the spread percentile and PE percentile in the intraday warning are T-1 daily values identical to those already shown above the card, those two fields should not be displayed in the warning conclusion.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: **结论**：带数值的盘中预警已在 `trade_inception_present.html` 实机可见，两次修复提交均为本地（`fb32998`、`5e5069e`，未推送），本次相关文件工作区干净。请肉眼确认渲染是否达标。
@@ -12,6 +12,7 @@ On 2026-12-08, the user decided that if the spread percentile and PE percentile 
 - 验证：`pytest tests/ -q` 116 passed；`python push.py` exit 0；agent-browser 打开 `http://127.0.0.1:8792/trade_inception_present.html`。
 - 待定：截图 `intraday-warning-detail-20261208-140436.png`、`intraday-warning-20261208-135943.png` 暂存 `$env:TEMP`，确认后再清理。
 **user [peer=github.com-tyvt-fund]**: {"answers":[{"id":"confirm_verify","selected":[],"custom":"利差分位和PE分位如果是T-1的，那数值和上面的应该一样，如果是这样，不要显示这两个字段了"}]}
+
 
 <!-- MEMORY_FIELDS
 {

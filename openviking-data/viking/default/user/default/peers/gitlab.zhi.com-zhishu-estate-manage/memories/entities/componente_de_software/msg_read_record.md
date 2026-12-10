@@ -10,6 +10,8 @@ O componente de registro de leitura do zhi2-property marca avisos e anúncios j�
 - `MsgService.java` e `MsgServiceImpl.java` foram modificados para preencher `readFlag` em `page()`; em 2026-12-08 a implementação ainda estava sendo reestruturada após a abertura de um bloco `else`.
 - O DDL seguiu convenções Dameng de `liquibase/dm/sql/changelog/知识库表新增.sql`; `BaseDO` (`com.zhishu.mybatis.domain`) fornece campos de auditoria e `@TableLogic`; `PageResult.getRows()`/`setRows()` manipula as linhas.
 
+
+
 <!-- MEMORY_FIELDS
 {
   "peer_id": "gitlab.zhi.com-zhishu-estate-manage",

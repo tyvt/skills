@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11 用户提出 AGENTS.md 只应作短地图（建议控制在150行以内），助理对齐既有三层模型后确认：dsh/AGENTS.md 仅保留三句指针（开工走快照技能、提交走提交技能、纯文案只加载一个技能），删除流程性文字与脚本细节，规则冲突优先级也只写简短一条，不再新写 prose。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 你问的是“AGENTS.md、Skill、还是插件”，但日志暴露的问题**不是三选一**，而是**放错了层级**。核心判断依据一句话：**指令是概率，Hook 是保证；Skill 是按需加载的流程，AGENTS.md 是每次都在的“地图”，插件只是把前几样打包分发**。
@@ -89,6 +89,7 @@ PowerShell 语法不靠 lint hook。命令收进这两个脚本，Agent 不自�
 - 不先做 Plugin。
 
 预期：重复 `git status` 和提交序列靠 skill 降下来；超长空转靠插件提醒打断，但不能 100% 阻止模型再写一段。真正强制的仍然只有 commit 时能判定的缺件。
+
 
 <!-- MEMORY_FIELDS
 {

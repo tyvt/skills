@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-11，用户反馈应用列表页 logo 没有取接口返回值。助手核查确认 systems/index.vue 中 hero 图片 5b3eb.svg 为静态 logo 而非取自接口返回值；各应用卡片图标已正确使用 app.appLogo，用户所指为页面/头部 logo 未取接口值。
 # 2026-11-11 (Wednesday) ChatLog:
 **user [peer=D--repository---H5]**: 不应该有这个展位页，登录之后就是应用列表页面，应用列表页面没有标题，logo没有取接口返回值
@@ -9,6 +9,7 @@
 - The hero image `5b3eb.svg` is a **static logo**, not from the API.
 
 The app-card icons *do* use `app.appLogo` (line 42), so the per-app logos are fine. The "logo from API" you mean is the page/header logo. Let me read the API shape, the AppHeader, and the auth store to find the right logo field before editing.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 github.com-tyvt-skills identified a P0 bug while reviewing orchestrator-gate plan step 5 on 2026-11-14: placing the pwsh branch before the existing path-based interception and returning null for not-git did not confine the new git-gate logic to pwsh-only, risking path-interception bypass. The corrected design keeps the entire git-gate inside a strictly `tool==="pwsh"` early-return branch so pwsh never flows into plan-approval; unknown states always reject.
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Review now **REJECT (66/100, 1 P0)**. The reviewer's P0 is a valid bug in my step-5 wording:
@@ -13,6 +13,7 @@ Let me verify the Python import works (cheap, concrete), then fix the plan:
 - pwsh branch: **only within `tool==="pwsh"`**; `not-git` → fall through to existing logic (which for pwsh is harmless since pwsh isn't in default path tools—but after I add pwsh to guardTools, the existing path branch would call `rejectReason` requiring a plan!). That's the real trap: if pwsh is in guardTools and I `return null` for not-git, fine; but if I let it fall through, the existing `findApprovedPlan` logic applies — which would require a plan for every pwsh command. So `not-git` must `return null` to avoid that. The reviewer's suggestion conflicts.
 
 Let me re-read: reviewer says "not-git 显式 return null 应保留原路径处理" — this is ambiguous. The correct design: keep the **entire new git-gate inside the pwsh branch and return early** so pwsh never flows into the plan-approval path branch. The P0 seems to be about **not clobbering non-pwsh tools**. Let me make it explicit and unambiguous: the pwsh handling is a separate early return guarded strictly by `if (tool === "pwsh")`, and it completely owns pwsh (never falls into plan-approval check). First verify the import, then rewrite.
+
 
 <!-- MEMORY_FIELDS
 {

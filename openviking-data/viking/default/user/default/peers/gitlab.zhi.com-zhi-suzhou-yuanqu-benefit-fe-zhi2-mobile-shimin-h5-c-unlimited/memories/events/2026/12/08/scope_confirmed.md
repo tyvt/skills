@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the handoff recorded that the user had confirmed the scope to implement msgUrl changes, the C-end project-based application query endpoint, the application selection page, and announcement read/unread UI together, while leaving the G-end frontend unchanged.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...9 | - 禅道 1497：公告加已读未读（加表和接口）；按维修项目查维修申请仅 G 端有，C 端仿写新接口；预算/决算公告深链需先选维修申请再跳详情对应 tab。排查前端页面与后端改动，`继续实施`。
@@ -6,6 +6,7 @@ On 2026-12-08, the handoff recorded that the user had confirmed the scope to imp
 11 |
 12 | ## 已完成
 13 | - 计划 `D:/plan/园区V2H5/zt1497-msgurl-select-apply-20261208-1115.md`：review pass 86/100，**frontmatter approved/human_confirmed=true、approved_sha256=a52cb1b4…d077、approved_version=2，已回填**；...
+
 
 <!-- MEMORY_FIELDS
 {

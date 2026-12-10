@@ -1,4 +1,4 @@
-# Suzhou C-End App
+# Suzhou C-End App（记录）
 This is the consumer-facing C-end app for the Suzhou real estate detection system, specified in the story1546 implementation plan.
 
 ## Description

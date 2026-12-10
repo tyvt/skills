@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the user decided not to implement player-name masking in this change, so the huishan maskPlayerNames work was deferred.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 完全可行，而且后端**已经具备**这套能力——不需要依赖前端传参。
@@ -18,6 +18,7 @@ On 2026-12-09, the user decided not to implement player-name masking in this cha
 **风险点**：`getMaintainResult` 被 common/optional/sort/elect 四类页面共用（`selectMaintainResult`），后端改一次全覆盖，但需回归这四类；自查范围走 `remoteHouseObligeeService` 远程调用，要确认它在 huishan 环境可用。
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: {"answers":[{"id":"approach","selected":[],"custom":"脱敏先不做，其余的按1处理"}]}
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 方案确定：后端自查范围，脱敏暂不做。动手前我先建阶段清单，并查清 huishan 分支的实现细节与落点（这是必查事实，避免计划被打回）。
+
 
 <!-- MEMORY_FIELDS
 {

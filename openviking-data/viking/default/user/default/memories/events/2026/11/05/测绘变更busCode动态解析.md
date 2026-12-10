@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05 用户报告苏州市房地产监测V3的测绘变更模块已将 busCode 改为从菜单路由 meta 动态解析，不再硬编码。具体：surveyChangeConstants.js 删除 SURVEY_CHANGE_BUS_CODE、SURVEY_CHANGE_APPENDIX_BUS 常量，新增 resolveSurveyChangeBusCode(route) 从路由或菜单 filePath 回退解析；detail.vue 新增 surveyChangeBusCode 计算属性优先用返回 attachmentBusCode 否则从菜单解析，提交与要件上传使用该值，审批弹窗通过 :bus-code 传入；ApprovalDialog.vue 新增 busCode prop；E2E 审批用例改为从菜单 meta 读取期望 busCode。若菜单未配置 busCode，提交/审批会提示「未获取到业务编码，请检查菜单 busCode 配置」。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】e2ebd248-e476-4973-afd7-7553276cc91b
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

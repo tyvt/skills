@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04，在 zhi2-web-admin 的 AppMain.vue 中发现 `hasRenderedView` 标志只在 `mounted` 置 true，路由切换 watcher 置 false 后无恢复，导致 `.app-main-skeleton` 遮罩永久显示、整页卡骨架屏。修复为在 `$route` watcher 中置 false 后通过 `$nextTick` 与 300ms `setTimeout` 兜底恢复 true，并在 `beforeDestroy` 清理定时器。改动未提交，保留本地工作区。
 # 2026-11-04 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 刷新还是卡到骨架屏
@@ -154,6 +154,7 @@ Let me verify the final diff of AppMain to present accurately.
 ## 说明
 - 这是本次唯一为修复卡骨架而改的**已跟踪**文件（`git status` 显示 `M src/layout/components/AppMain.vue`）；之前的 `UnifiedLogin.vue` 解耦、`router`、`marketMonitor/` 等仍在改内容未动。
 - 如果刷新后还有卡（比如某条特定路由），把**卡住时的地址**发我，我从那条路由的组件渲染/接口再定点看。
+
 
 <!-- MEMORY_FIELDS
 {

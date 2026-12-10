@@ -1,20 +1,22 @@
+# LeaseLesseeController（实体记录）
+
+
 # LeaseLesseeController
-V0 Java Spring controller for lease lessee records under the /leaseRecord base path.
+在 /leaseRecord 基础路径下处理租赁承租人记录的 V0 Java Spring 控制器。
 
-## Location
-- Located in ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/leaserecord/controller.
-- Declared with @RequestMapping(value = "/leaseRecord").
+## 位置
+- 位于 ZS_StockHouse_Sale/src/main/java/com/zhishusz/modules/leaserecord/controller。
+- 通过 @RequestMapping(value = "/leaseRecord") 声明。
 
-## Mutation Endpoints
-- POST /leaseRecord/lesseeAdd saves a LeaseLesseeEntity.
-- POST /leaseRecord/lesseeAddOrUpdate adds or updates a LeaseLesseeEntity.
-- POST /leaseRecord/lesseeUpdate updates a LeaseLesseeEntity.
-- POST /leaseRecord/lesseeDelete deletes lessees using LeaseLesseeSearchVO.
+## 变更端点
+- POST /leaseRecord/lesseeAdd 保存 LeaseLesseeEntity。
+- POST /leaseRecord/lesseeAddOrUpdate 新增或更新 LeaseLesseeEntity。
+- POST /leaseRecord/lesseeUpdate 更新 LeaseLesseeEntity。
+- POST /leaseRecord/lesseeDelete 使用 LeaseLesseeSearchVO 删除承租人。
 
-## Query Endpoints
-- POST /leaseRecord/lesseeList queries lessees using LeaseLesseeSearchVO.
-- POST /leaseRecord/lesseeInfo gets a lessee by id using LeaseLesseeSearchVO.
-
+## 查询端点
+- POST /leaseRecord/lesseeList 使用 LeaseLesseeSearchVO 查询承租人。
+- POST /leaseRecord/lesseeInfo 使用 LeaseLesseeSearchVO 按 id 获取承租人。
 
 <!-- MEMORY_FIELDS
 {

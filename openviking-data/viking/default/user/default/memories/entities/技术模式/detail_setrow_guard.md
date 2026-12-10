@@ -1,3 +1,5 @@
+# detail setrow guard（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T09:42:41+08:00
@@ -18,6 +20,16 @@ verdict_note: 园区物管2.0 归档命中 setRow、houseId、formMode、handleP
 ## 验证与归属
 - 验证：会话 ad4fc981 中 housePart/detail.vue mounted 无条件读 setRow 导致列表进详情报错；限定 add + 空值安全访问后恢复
 - 涉及文件：housePart/detail.vue、detailMixins.js；所属项目：园区物管2.0；代码基线：177bc3ce4
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "detail_setrow_guard",
+  "source_extraction_id": "a1f1b35f47af4915ad79cae6583607ea",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

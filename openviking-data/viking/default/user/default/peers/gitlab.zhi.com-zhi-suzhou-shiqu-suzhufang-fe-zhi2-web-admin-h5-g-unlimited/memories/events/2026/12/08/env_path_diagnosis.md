@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, vite.config.js was found to set rootDir=path.resolve(__dirname, "../"), loadEnv(mode, rootDir + "/env"), envDir=rootDir + "/env", and outDir=rootDir + "/dist"; because __dirname was worktrees/bug7346-readcount, the effective env directory was worktrees/env, which was missing, while env directories existed under bug7346-readcount/env and screen-motion/env.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ...matchedObserved=7; matchedTotal=7.]
@@ -31,6 +31,7 @@ DIR D:/repository/��ס��G/worktrees\screen-motion\env files ['.env', '.e
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: **根因确认（文档路径错误，以代码为准）**：`rootDir = path.resolve(__dirname, "../")` = `worktrees/`（`vite.config.js:31`），故 `envDir = worktrees/env`（:165/:180）、`outDir = worktrees/dist`（:182）——后两者已由产物位置印证。交接文档第 17/20/43 行把 env 路径写成 `bug7346-readcount/env/` 是错的，hop2 因此把 env 放错目录导致 `baseURL:"undefined"`。正确修复：把已规范化的 env 放到 `worktrees/env/`。
+
 
 <!-- MEMORY_FIELDS
 {

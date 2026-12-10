@@ -1,4 +1,4 @@
-# KC50 Sell And Take-Profit Mechanism
+# KC50 Sell And Take-Profit Mechanism（记录）
 Sci-Tech 50 (000688) take-profit configuration and sell decision logic in the fund project; dual-PE clear was enabled 2026-12-07 and the extreme-sell first tier was raised from 85 to 90 on 2026-12-08.
 
 ## Current Sell Configuration (as of 2026-12-09)

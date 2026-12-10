@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-14 重启后在全新会话验证批 2 全部断言通过：standard 新会话 0f322b0c 为 38 个工具、无 workflow，toolsTokens 由 8025 降至 7177（−848，与 workflow 单项 848 精确吻合）；与批 1 基线逐工具对比唯一差异为 workflow，无额外误伤；full-tools 新会话 ce6f9448 为 46 个工具、tt=9639 且 workflow 恢复；orchestrate/session_search 均存在，dump 无 entry not found，standard=disabled、cordis/full-tools=enabled。批 1+批 2 合计约 −2,123 token/步。遗留待定：该提交是否推送，以及 Ollama↔OpenViking 的 embedding 抖动另案排查。
 # 2026-11-14 (Saturday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 批 2 完成并已提交。
@@ -24,6 +24,7 @@
 **待定项**：
 1. 是否**推送**该提交（你选"仅提交"，故未推）。
 2. embedding 抖动（Ollama↔OpenViking，另起一事）——要现在起排查吗？
+
 
 <!-- MEMORY_FIELDS
 {

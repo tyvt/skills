@@ -1,3 +1,5 @@
+# label top fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T01:49:38+08:00
@@ -16,6 +18,16 @@ verdict_note: 苏州市房地产监测V3存在七个文件，Headline/index、Ag
 - 验证证据：src=苏州市房地产监测V3/015.md
 - 涉及文件：scripts/remove-label-width.mjs、companyManagement/components/AgencyBasicInfoForm.vue、scripts/check-no-label-width.mjs、brand/components/FranchiseDialog.vue、companyScheme/detail.vue、components/Headline/index.vue、main.js、package.json 等
 - 所属项目：苏州市房地产监测V3；来源会话：d66af6cc-b7f2-44ca-9be4-3063e22d95a8；代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "label_top_fix",
+  "source_extraction_id": "0c7262dd765e400daf7bc9b7477a7669",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

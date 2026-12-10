@@ -1,4 +1,4 @@
-# Holding Average Cost Panel Update
+# Holding Average Cost Panel Update（记录）
 The investment-push project started the session-holding-avg-cost work item on 2026-12-07 to add a holding average cost field (持仓成本均价 / avgCost) to the backtest HTML panel.
 
 ## Plan And Approval

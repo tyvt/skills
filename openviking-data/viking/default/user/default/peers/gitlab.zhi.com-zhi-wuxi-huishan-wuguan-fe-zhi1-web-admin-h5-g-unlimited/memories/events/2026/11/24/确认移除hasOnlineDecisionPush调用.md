@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-24 回答用户三个问题后确认：该接口仅用于 `detail.vue:429`「推送业主在线表决」单选框的防重复推送禁用，惠山侧 404 使 `voteDiasbled` 恒为 false、逻辑从未生效，完全移除调用行为不变且可消除报错；并查明两处 watch 仅调用 `isDisabled()`，一并删除。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 用户问了三个问题，先取证再答：① 该调用的真实引入时间（跨重命名前历史）；② 按钮 disabled 绑定的上下文：
@@ -23,6 +23,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 计划审核通过（78 分），有三个 P1 建议需补充证据。先跑两条验证性 grep 回填计划：
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 太仓隔离实锤（同仓不同分支发布，`origin/suzhou-taicang-wuguan-main-v1.26` 保留自己的实现，惠山分支删除互不影响）；当前分支引用全集 7 处，`voteDiasbled` 无其他赋值点。还发现 watch 有第二个调用点 :840，读上下文：
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 两个 watch 的唯一内容就是调 `isDisabled()`，删除调用后两块 watch 全空 → 一并删除（在已批准的「完全移除」范围内）。更新计划并请用户确认：
+
 
 <!-- MEMORY_FIELDS
 {

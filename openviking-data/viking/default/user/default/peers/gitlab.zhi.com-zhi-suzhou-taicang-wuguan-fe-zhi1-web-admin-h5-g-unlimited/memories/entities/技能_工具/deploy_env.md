@@ -1,4 +1,4 @@
-# deploy-env
+# deploy-env（实体记录）
 deploy-env 是用于多环境 dist 端口切换、注册表查询和后台自动登录的技能。
 
 ## 核心机制
@@ -18,6 +18,17 @@ deploy-env 是用于多环境 dist 端口切换、注册表查询和后台自动
 - 用户在会话中指出部署信息有误（端口/网关/账号/环境/项目名）须当即回写；登录时用 `agent-browser` 打开 frontend_url，按 login_selector 填写 login_user 与解析出的密码并提交，切换环境只换 frontend_url 端口。
 - Windows 下调 Python 子进程读中文前必须设 `PYTHONIOENCODING='utf-8'`；无 sqlite3 CLI，需用 `C:\Program Files\Python310\python.exe` 内置 sqlite3。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-taicang-wuguan-fe-zhi1-web-admin-h5-g-unlimited",
+  "category": "技能/工具",
+  "name": "deploy_env",
+  "source_extraction_id": "ca06abf4b09e47a39fe5841cef3d10dd",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

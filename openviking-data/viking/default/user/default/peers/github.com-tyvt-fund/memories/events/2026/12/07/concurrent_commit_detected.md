@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, HEAD moved from c14686b to 7688e99 because a concurrent session committed BootCDN ECharts and inline advice_engine.js changes; DATA_SOURCES.md and backtest_html.py were clean in HEAD afterward.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
@@ -100,6 +100,7 @@ c14686b feat: 买卖建议卡片改为Python内联基准数据+前端重算,取�
 2
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-03，为解决“今天改的bug在-maintain看不到提交”，父仓苏住房G从 develop/v2.6.2-suzhufang-story1558 切换到 develop/v2.6.2-suzhufang-maintain，新建单一 gitlink 同步提交 d25277c（指向子模块 86b82df2a）并推送到远程。子模块 zhi2-web-admin 今日修复提交（86b82df2a 等）本就在 -maintain 且已推送，无需重复提交。按用户选择未 cherry-pick story1558 上今天的 4 个 gitlink 提交（7fd1d7b、adf2453、23f714b、9660332），它们仍保留在 story1558。父仓工作区存在乱码名未跟踪垃圾文件，建议后续手动清理。
 # 2026-12-03 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: -maintain
@@ -28,6 +28,7 @@
 - 未 cherry-pick story1558 的 4 个 gitlink 提交（按你选的方案），它们仍留在 story1558 分支。
 
 注：父仓工作区有一批乱码名的未跟踪垃圾文件（`({i`、`JSON.stringify({url` 等），不影响本次提交，建议后续手动清理。
+
 
 <!-- MEMORY_FIELDS
 {

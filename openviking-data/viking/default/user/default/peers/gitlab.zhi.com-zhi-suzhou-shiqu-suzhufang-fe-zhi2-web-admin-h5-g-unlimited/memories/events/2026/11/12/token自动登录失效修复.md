@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12，诊断并修复 zhi2-web-admin 外链 `#/login?token=...` 打开后仍停留登录页的问题。根因为前端路由守卫 `handleAuthenticatedRoutes` 命中 `/login` 分支时只裸跳 `/index` 而未先加载用户信息（GetInfo）与动态权限路由（GenerateRoutes + addRoute），导致 `/index` 因 roles 为空、动态路由未注册被判无权并回退登录页。token 本身有效（后端 getInfo 实测返回 200）。修复仅在 zhi2-web-admin/src/router/index.js：抽出 initUserAndRoutes() 与 logoutAndRedirect(next)，/login 分支改为 roles 为空时先初始化再跳首页、失败则登出回登录页。npm test 构建通过 exit 0，eslint 仅剩基线既有历史行问题。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.dev.zhi.com/#/login?token=eyJhbGciOiJIUzUxMiJ9.eyJ0ZXJtaW5hbF90eXBlIjoiRyIsInVzZXJfaWQiOjIwOTk0MTkwNzU3Mjg0NDEzNDQsInVzZXJfbmFtZSI6IjMwMDgzMiIsInRva2VuX3R5cGUiOiJ1c2VyIiwidG9rZW4iOiI4Mzk5YmQ4OC1iYjc5LTRiNjUtYTk5Yi1lOGQ5ZDE4ZTdmZGQifQ.8wOVcXc7DPhGKXBvxMt6L4PLzpeHDgzm_g4CE1NtRPEN0-txWgBfvdpaOyzOi_JynL5SGSEhfEotCWBxqLh89A
@@ -73,6 +73,7 @@ if (to.path === '/login') {
 **注意**：这是前端行为修复，需要**重新构建部署**到你访问的这个 dev 环境后才会生效——当前线上跑的是 `aa670fa` 构建，尚未包含本改动。
 
 改动落在 `zhi2-web-admin` 子模块，收尾确认：
+
 
 <!-- MEMORY_FIELDS
 {

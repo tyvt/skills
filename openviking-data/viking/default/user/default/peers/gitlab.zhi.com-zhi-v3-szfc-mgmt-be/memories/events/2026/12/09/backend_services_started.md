@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, JDK21 java -jar started common-gateway on port 8080 (PID 29508) and zhi3-presale on port 9213 (initially PID 19240, later PID 21976) for the Suzhou real estate detection V3 backend; port 8080 answered with HTTP 404 while 9213 briefly returned 000 during a restart.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: bash-77e5a3cb623149dc [bash] running — 后台启动 gateway 8080（JDK21）
@@ -15,6 +15,7 @@ HTTP=000
 "D:\sdk\apps\temurin21-jdk\21.0.13-9.0\bin\java.exe" -jar zhi3-presale/target/zhi3-presale-3.0.0-SNAPSHOT.jar                                                                                                                                                                                                                                                                                                                                                                                                                21976      
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

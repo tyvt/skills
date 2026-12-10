@@ -1,13 +1,15 @@
-# Masked Field Validation
-Convention in zhi3-web-admin for handling form fields whose backend values are already desensitized with asterisks.
 
-## Convention
-- A field value containing `*` is treated as already desensitized, so strict regex validation should be skipped for it.
-- This prevents saves from being blocked when the API returns masked values such as `136****5155`.
+# 脱敏字段校验
+zhi3-web-admin 中处理后端值已用星号脱敏的表单字段的约定。
 
-## Code Evidence
-- `zhi2-web-admin/src/formatters/index.js:17` returns values containing `*` unchanged as already desensitized.
-- `zhi2-web-admin/src/utils/maskPersonName.js:11` returns values containing `*` unchanged as already backend-desensitized.
+## 约定
+- 含 `*` 的字段值视为已脱敏，对其跳过严格正则校验。
+- 这可避免 API 返回诸如 `136****5155` 的脱敏值时保存被阻断。
+
+## 代码证据
+- `zhi2-web-admin/src/formatters/index.js:17` 对含 `*` 的值原样返回，视为已脱敏。
+- `zhi2-web-admin/src/utils/maskPersonName.js:11` 对含 `*` 的值原样返回，视为后端已脱敏。
+
 
 <!-- MEMORY_FIELDS
 {

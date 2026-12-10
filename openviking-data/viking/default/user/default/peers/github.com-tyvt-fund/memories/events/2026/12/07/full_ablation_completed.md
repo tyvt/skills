@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the full eight-group dividend B-gate dual-indicator ablation completed across H30269, 000922, and 930955; output\ablation\b_gate_ablation.md was generated and presented, covering 2015-01-01 to present with a 20-trading-day forward-return window, and discount rate was deferred because the current backtest did not produce it.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ��������: spread_floor=0, pe_ceil=90
@@ -54,6 +54,7 @@ On 2026-12-07, the full eight-group dividend B-gate dual-indicator ablation comp
 ...
 **user [peer=github.com-tyvt-fund]**: Presented D:\repository\fund\output\ablation\b_gate_ablation.md
 Presented D:\repository\fund\scripts\ablation_b_gate.py
+
 
 <!-- MEMORY_FIELDS
 {

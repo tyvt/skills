@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the user selected `先修复已读接口500再提交`, deciding that the mark-read API 500 defect must be fixed before commit/push and Zentao 1497 write-back.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: C 端登录态已解决，真实深链公告完成实机验证。以下是验证证据（均已自检图有效非空）：
@@ -18,6 +18,7 @@ On 2026-12-08, the user selected `先修复已读接口500再提交`, deciding t
 
 按前端验证门，需你确认后才提交推送 + 禅道 1497 回写附图。
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: {"answers":[{"id":"verify_gate","selected":["先修复已读接口500再提交"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

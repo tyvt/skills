@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, the assistant identified that row_price_position_fields(latest) could reintroduce the intraday close from the panel, and the user reported that D:\repository\fund\live_snapshot.py was updated again to fix the execution order.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: `row_price_position_fields` 从 panel 行读取 `close`，这样会把盘中值带回来。我来检查快照里的 panel 是否被更新。
@@ -58,6 +58,7 @@ On 2026-12-08, the assistant identified that row_price_position_fields(latest) c
 [Notice: 50 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=470; omitted=15; matched=484; failed=0.]
 **assistant [peer=github.com-tyvt-fund]**: 已确认：`**row_price_position_fields(latest)` 会从 panel 行重新计算 `close`。我会修正未更新 panel 后的执行顺序，避免它把盘中值带回来。
 **user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\live_snapshot.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

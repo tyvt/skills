@@ -1,3 +1,4 @@
+
 # Fund Chart Tooltip Daily Metrics Handoff (Hop 8)
 This entity records the 2026-12-08 fund repository hop 8 handoff state, implementation verification, and pre-commit validation gate for historical hover metrics.
 
@@ -27,6 +28,8 @@ This entity records the 2026-12-08 fund repository hop 8 handoff state, implemen
 - agent-browser is a `.cmd` wrapper, so MSYS bash direct exec returns 126 and `cmd.exe /c "agent-browser ..."` is required; opening with the URL hangs because the 10MB HTML and external quote requests never idle, so use `open --session X` blank page, then `network route '*' --abort --resource-type fetch/xhr`, then `navigate <url>`; pass `--session <name>` in each independent shell, do not job_kill browser sessions, and use viewport screenshots because `--full` loses hover tooltips; hop9 should use the cmd.exe wrapper and step navigation without more trial-and-error.
 - Do not rerun plan_review, human confirmation, pytest, node --check, regeneration, or data-layer verification; do not full-repo grep or read the whole `trade_inception_present.html`, only narrow grep; there was no `task-watchdog.ps1`, so long tasks use `ops_bash run_in_background` plus `job_output`.
 - Windows time uses `date +%Y%m%d-%H%M%S` in MSYS; schedule DTSTART uses `Get-Date -Format 'yyyyMMddTHHmmss'` with TZID=Asia/Shanghai in pwsh/host, calculated now +10-20s (<=30s) and later than the current time, target=new_once, and the new schedule appears at the top; a previous ask_user_question waited about 330s, so ask once with default options.
+
+
 
 
 <!-- MEMORY_FIELDS

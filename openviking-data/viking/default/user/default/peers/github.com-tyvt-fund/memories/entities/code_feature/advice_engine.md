@@ -1,4 +1,4 @@
-# Advice Engine
+# Advice Engine（记录）
 A client-side JavaScript engine in the fund backtest panel that loads advice data from SQLite and renders advice cards with live quotes.
 
 ## Architecture

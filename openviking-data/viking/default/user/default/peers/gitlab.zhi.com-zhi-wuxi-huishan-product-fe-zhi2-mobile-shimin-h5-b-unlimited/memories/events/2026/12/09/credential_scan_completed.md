@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, a scan of D:\repository\苏住房防汛C端 checked 1115 files, skipped 1006 (credential:3, excluded:32, pattern:998), and found 8 matches in login/avatar code; no hardcoded credentials were observed.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom=D:\repository\物业手持B端; cwdSource=workingDirectory.]
@@ -13,6 +13,7 @@ D:\repository\苏住房防汛C端\src\utils\portalData.ts:229 |     phone: first
 D:\repository\苏住房防汛C端\src\utils\portalData.ts:230 |     avatar: resolveMedia(loginUser?.avatar) || undefined,
 [Notice: 8 items displayed; complete=true; TruncatedBy: none; nextOffset=8; omitted=0; total=8; failed=0.]
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: No hardcoded credentials. Let me check the entity memory for flood-C account info.
+
 
 <!-- MEMORY_FIELDS
 {

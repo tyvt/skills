@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08 the user corrected the Zentao write-back target for the zt1497 budget/settlement deep-link work from story 1497 to task 3180 (backend) and task 3168 (frontend), both tasks rather than story or bug; this overrides all earlier documents, and write-back must use task three-elements, transaction SQL, and three embedded verification images.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...2 |
@@ -18,6 +18,7 @@ On 2026-12-08 the user corrected the Zentao write-back target for the zt1497 bud
 ...
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...[Notice: revision=130aa5d8f07830f6a27203b8fd0e48c5f6e2ad3e2de89c160e967b77b9bdbd96; bytes=9706.]
 20 | 3. **[P0] 禅道回写（新目标！）**：后端→**task 3180**，前端→**task 3168**。先读 `zt_action`/`zt_task` 确认现状，按 task 三要素（status=done + consumed/left 工时 + assignedTo=openedBy + zt_action 动作 finished/recordworkhour/assigned）事务 SQL 回写；...
+
 
 <!-- MEMORY_FIELDS
 {

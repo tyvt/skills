@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户要求对 _run_pwsh 做三处微调：合并环境变量（env={**os.environ, **env}）、cwd 不存在时回退 os.getcwd()、启动参数加 -ExecutionPolicy Bypass；助手提供了修改后的函数与调用处传参（ctx.get("env") or {}）。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 代码逻辑非常完美，shell=False 的安全设计很棒。为了确保 environment_context 里的环境变量能真实作用到 PowerShell 的子进程中，请对 _run_pwsh 和调用它的地方做两个微调：
@@ -49,6 +49,7 @@ content = _run_pwsh(command, ctx["cwd"], ctx.get("env") or {}, cfg.execution.pws
 ```
 
 子进程会继承当前 Python 进程的全部环境变量，编排器进程里的密钥也会进 PowerShell。`mock_execution: true` 时这条函数不会被调用。
+
 
 <!-- MEMORY_FIELDS
 {

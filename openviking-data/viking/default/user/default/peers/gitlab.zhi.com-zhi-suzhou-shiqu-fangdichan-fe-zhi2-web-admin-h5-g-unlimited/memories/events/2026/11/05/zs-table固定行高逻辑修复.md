@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05 修复 zs-table 的 getBaseTableHeight 中 fixedViewportRows 分支：原 `Math.max(renderedRows,1)` 按实际行数撑高表格导致不滚动，改为固定 `displayRows=this.tableTr`(5)，使 HomeTodoTable 待办列表超过 5 行时表体内滚动、表头固定；npm run build 通过（exit 0），产物输出 D:\repository\门户\dist。
 # 2026-11-05 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 限制5条，超过5条，加滚动条
@@ -36,6 +36,7 @@
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: dist 未在项目内，查看 vite 配置的 outDir（可能在仓库根或其他位置）。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: outDir = `rootDir + "/dist"`，rootDir 可能是仓库根。查一下。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: 产物在仓库根 `D:\repository\门户\dist`。确认。
+
 
 <!-- MEMORY_FIELDS
 {

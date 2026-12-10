@@ -1,5 +1,7 @@
-- When a batch verification task is large, first attempt parallel fanout through the orchestrator using its structured full path, having sub-agents read the selection file directly and grep the real repos for code evidence; check the orchestrator's available tools before delegating.
-- If the orchestrator fails, change form instead of retrying: run the verification in the main model via a batch-evidence script that extracts anchors from each candidate, greps the repos in one pass, and finalizes verdicts from a compact report.
+
+- 当批量校验任务较大时，先尝试通过编排器的结构化 full 路径并行扇出，让子代理直接读取选择文件并 grep 真实仓库取证；委派前先检查编排器的可用工具。
+- 若编排器失败，改变形态而非重试：在主模型中用批量取证脚本完成校验，该脚本从每个候选中抽取锚点、一次性 grep 仓库，并从紧凑报告定稿判定。
+
 
 <!-- MEMORY_FIELDS
 {

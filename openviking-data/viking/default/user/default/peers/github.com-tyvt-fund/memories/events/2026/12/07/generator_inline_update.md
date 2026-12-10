@@ -1,12 +1,14 @@
-# Summary
-On 2026-12-07, the assistant implemented the inline-advice/CDN changes in `backtest_html.py`, and the user reported the file was updated successfully three times.
-# 2026-12-07 (Monday) ChatLog:
-**assistant [peer=github.com-tyvt-fund]**: Now implementing. First the generator `backtest_html.py`:
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
+
+# 摘要
+2026-12-07，助手在 `backtest_html.py` 中实现了 inline-advice/CDN 改动，用户三次报告该文件更新成功。
+# 2026-12-07（星期一）ChatLog：
+**assistant [peer=github.com-tyvt-fund]**：现在开始实现。先是生成器 `backtest_html.py`：
+**user [peer=github.com-tyvt-fund]**：The file D:\repository\fund\backtest_html.py has been updated successfully.
 ...
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
+**user [peer=github.com-tyvt-fund]**：The file D:\repository\fund\backtest_html.py has been updated successfully.
 ...
-**user [peer=github.com-tyvt-fund]**: The file D:\repository\fund\backtest_html.py has been updated successfully.
+**user [peer=github.com-tyvt-fund]**：The file D:\repository\fund\backtest_html.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

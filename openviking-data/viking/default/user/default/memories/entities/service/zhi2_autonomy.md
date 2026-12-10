@@ -27,12 +27,10 @@ zhi2-autonomy is the Java Spring Boot backend for the suzhou-yuanqu-benefit V2H5
 - Minimal fix: add `getById` to `RemotePropertyContractService.java`, aligned with `GET /v2.0/property/propertyContract/{id}`, and add matching fallback in `RemotePropertyContractFallbackFactory.java` without changing the caller.
 - On 2026-12-08, `mvn -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests` achieved `BUILD SUCCESS` (18 modules), and the jar was rebuilt at 14:33.
 
+
+
 <!-- MEMORY_FIELDS
 {
-  "category": "service",
-  "name": "zhi2_autonomy",
-  "source_extraction_id": "ef3c0d627df648048cda27ad0dfa0f23",
-  "version": 5,
-  "memory_type": "entities"
+  "version": 1
 }
 -->

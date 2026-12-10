@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 苏住房防汛C端 dev 分支删除 login-design、systems 页面及路由，主登录页去掉「验证码登录」入口，登录成功/有 token 启动直接进入 home，首页横幅不再跳转子系统选择，构建通过，已推送 origin/dev 提交 3d7d8a3（2026-11-06）。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 将身份证号验证的登录页面和二级菜单选择页面迁移到D:\repository\门户H5目录，当前仓库清理。当前登录后直接进入首页。
@@ -32,6 +32,7 @@
 **部署**：按规范用本地 nginx UI 分别指向 `苏住房防汛C端/dist` 与 `门户H5/dist`（勿起 dev server）。
 
 **后续可选**：给 `门户H5` 配远程仓库并 push；子系统占位页改成真实外链或各业务 H5 地址。
+
 
 <!-- MEMORY_FIELDS
 {

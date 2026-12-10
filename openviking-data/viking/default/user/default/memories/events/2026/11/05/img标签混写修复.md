@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 全局排查并修复同类Invalid end tag问题，因批量替换图片组件把`<img />`和`</ZsImage>`混写，修复7处文件并修正畸形静态路径。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】bug
@@ -10,6 +10,7 @@
 【来源会话ID】e6b2c88e-db79-4d03-ada4-c17e191d6830
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

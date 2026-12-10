@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 确定 baseline 与 A/B 测试均在下个会话执行，本轮只交付代码+单测/selftest，不声明已生效/已降本。插件与 graph.py 需 profile 外重载生效；E1 默认关需显式开启验证。本会话未推送远端，仅本地 commit。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...按上面 3 个缺口补齐后，E2 和 E1 才是"能直接开工"的状态；现在这两处是"方向对、细节悬空"。
@@ -44,6 +44,7 @@
 **代码改动（2 个 commit，只提交本会话 6 个文件，遗留脏改动原样保留）**
 
 ### commit-1 `940be263` — E1 最小版（graph....
+
 
 <!-- MEMORY_FIELDS
 {

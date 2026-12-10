@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-12 助手定位 sign_video.vue 与 Bug 6538 同源：loading 遮罩仅在 send_subImgData 帧到达时清除，机型 S620A3DR/USB Camera RGB 不出帧致永久卡死。修复为握手成功后即置 loading=false 并显示占位；node --check 通过，本地构建成功（0 致命错误）。提交 47ab527e 并推送 origin/suqian-all-cunliangfang-dev-v1.0.0，禅道 6538 追加说明。
 # 2026-11-12 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suqian-shiqu-cunliangfang-fe-zhi0-web-admin-h5-g-unlimited]**: 还不行，人证比对之后，点视频签字加载不出来
@@ -116,6 +116,7 @@ My old_string had `flex-center` class which isn't there. Let me redo with exact 
 本地 `dist/web` 已是最新（含两处修复）。把新 `dist/web` 重新部署到 8991 站点后，刷新页面再走一遍「人证比对 → 视频签字」即可验证：视频签字弹窗不会再卡在「正在加载...」，「开始签字」可直接点击。
 
 > 提示：该机型不出 `send_subImgData` 帧，属客户端/机型层面的行为差异。当前修复保证**界面可用**（不再卡死），但若后续还希望看到实时预览画面，仍需现场核对该高拍仪客户端版本/出流配置——这是客户端线，可按需另排。需要我把 `dist/web` 部署到本地 nginx UI 站点验收吗？
+
 
 <!-- MEMORY_FIELDS
 {

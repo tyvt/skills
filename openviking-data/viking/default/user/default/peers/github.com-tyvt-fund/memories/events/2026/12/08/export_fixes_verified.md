@@ -1,3 +1,4 @@
+# 摘要
 # Summary
 On 2026-12-08, the approved fixes were implemented in the fund repository at D:\repository\fund: export_advice_sqlite.py now parses the price lookback from the condition name with an added re import; valuation_trend_sell.py gained a shared formatter normalizing NaN/inf/out-of-range pct_below_high to "—", wired into cyb_signal.py and cn_broad_signal.py. Python compilation passed, focused verification assertions passed, and all 32 tests passed.
 # 2026-12-08 (Tuesday) ChatLog:
@@ -53,6 +54,9 @@ D:\repository\fund\tests\test_valuation_trend_sell.py
 
 [exit code: 0]
 **assistant [peer=github.com-tyvt-fund]**: 32 passed. Let me run the full suite quickly for safety.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

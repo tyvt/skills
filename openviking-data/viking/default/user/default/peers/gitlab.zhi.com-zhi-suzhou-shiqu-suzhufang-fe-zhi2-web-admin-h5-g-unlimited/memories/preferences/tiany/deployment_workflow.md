@@ -1,7 +1,9 @@
-- Builds frontend changes into `dist` before deploying; does not start local dev servers (`npm run dev`, Vite, webpack serve, `next dev`).
-- Deploys through the local nginx UI: updates an existing site's root to the project `dist`, or adds a new site when none exists.
-- Uses the nginx-deployed site for E2E and integration testing, never a dev server.
-- Does not substitute `serve`, `live-server`, `http-server`, or `python -m http.server` for the nginx UI.
+
+- 部署前先将前端改动构建到 `dist`；不启动本地开发服务器（`npm run dev`、Vite、webpack serve、`next dev`）。
+- 通过本地 nginx UI 部署：将已有站点的根目录更新为项目 `dist`，若不存在则新增站点。
+- E2E 与集成测试使用 nginx 部署的站点，绝不使用开发服务器。
+- 不用 `serve`、`live-server`、`http-server` 或 `python -m http.server` 替代 nginx UI。
+
 
 <!-- MEMORY_FIELDS
 {

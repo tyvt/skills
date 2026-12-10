@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-25，用户要求 agent-browser 截图使用全屏并补充到 md 文档；助手在 agent-browser/SKILL.md 新增「Screenshots (verification)」小节，说明默认 screenshot 仅截视口、前端验证证据须用 --full / -f 全页截图并输出到 %TEMP% 带时间戳路径，指向 screenshot --help 且与 AGENTS.md 前端验证门一致；仓库仅 Markdown 未跑构建，未同步到 ~/.dsh 副本。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: agent-browser截图要截全屏，你补充到md文档
@@ -12,6 +12,7 @@
 - 指向 `agent-browser screenshot --help` 及其它选项；并提醒与 **AGENTS.md** 前端验证门（自检图、内嵌展示）一致。
 
 未跑构建：该仓库仅 Markdown skill 文档，无 npm build。若要同步到 `~/.dsh/skills/agent-browser/SKILL.md` 的副本，说一声我帮你对照路径。
+
 
 <!-- MEMORY_FIELDS
 {

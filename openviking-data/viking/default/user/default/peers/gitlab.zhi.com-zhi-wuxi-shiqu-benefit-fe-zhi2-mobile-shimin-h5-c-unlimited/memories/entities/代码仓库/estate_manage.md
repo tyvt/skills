@@ -1,4 +1,4 @@
-# estate-manage
+# estate-manage（实体记录）
 无锡市区小程序嵌入H5 对应的后端仓库；2026-11-30 核对 `develop/v2.6.2-wuxisanzi` 分支的业主决策接口实际返回。
 
 ## 决策 URL 接口
@@ -13,6 +13,17 @@
 ## 关联
 - 供 `zhi2-mobile-shimin-h5-c-unlimited`（子模块 `dev_wuxi-sfb`）首页「业主决策」跳转使用。
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-wuxi-shiqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited",
+  "category": "代码仓库",
+  "name": "estate_manage",
+  "source_extraction_id": "2c500c0158c14cbaa52c654b25b10c1f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

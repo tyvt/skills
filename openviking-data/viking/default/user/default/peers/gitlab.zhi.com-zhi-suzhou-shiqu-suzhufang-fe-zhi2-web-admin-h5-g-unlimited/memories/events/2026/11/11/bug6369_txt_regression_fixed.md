@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-11, bug 6369's second regression (downloaded files getting a .txt extension) was fixed in zhi2-web-admin. Root cause: after tiany switched downloads to the token-based downloadGet, saveBlobToFile rebuilt the Blob without MIME type and did not parse the Content-Disposition header for the real filename, while downloadAttachmentFile used only file.name or the URL last segment, missing extensions for old records with empty planFileName. Fix applied in -li's worktree (parent checkout D:\repository\苏住房G, submodule detached at 4763f71bac8a): in src/api/index.js, saveBlobToFile now preserves blob.type, with new extractFilenameFromDisposition and resolveDownloadName helpers, and downloadGet returns the raw response; in src/components/detail-template/detail-template.vue, getAttachmentDownloadName was added. Targeted ESLint reported zero new errors; user later chose to commit and push.
 # 2026-11-11 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Now update `downloadGet` to return the raw response so the `Content-Disposition` header reaches `saveBlobToFile`.
@@ -23,6 +23,7 @@ tiany 把下载切到带 token 的 `downloadGet` 后，下载「成功」了，�
 - **未验证**：真实账号/后端下载接口联调、浏览器点击下载后缀实际表现（无可用登录态与 fixture）；`downloadGet` 在 `returnRawResponse` 下对「status 200 但 JSON 错误体」的边界需按环境确认。
 
 按项目约定，未提交/推送。是否要落库？
+
 
 <!-- MEMORY_FIELDS
 {

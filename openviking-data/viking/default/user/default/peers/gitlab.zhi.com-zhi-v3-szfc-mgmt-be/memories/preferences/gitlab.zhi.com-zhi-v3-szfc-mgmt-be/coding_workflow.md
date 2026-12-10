@@ -1,6 +1,8 @@
-- Before any coding or style change, call todo_write first to list the plan of files and steps (multi-step changes marked in_progress/pending); edits are rejected until such a plan exists.
-- The plan-before-edit gate applies project-wide, in any project and under any cwd, before the first landed change.
-- Gates also require a build baseline before edits: run the frontend build and confirm it passes (EXIT=0) before landing changes.
+
+- 在任何代码或样式改动前，先调用 todo_write 列出文件和步骤的计划（多步改动标记为 in_progress/pending）；在计划存在前，编辑会被拒绝。
+- 计划先于编辑的门禁在所有项目、任何 cwd 下、首次落地改动前生效。
+- 门禁还要求在编辑前有构建基线：先运行前端构建并确认通过（EXIT=0），再落地改动。
+
 
 <!-- MEMORY_FIELDS
 {

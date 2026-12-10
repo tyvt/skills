@@ -1,3 +1,5 @@
+# 记录 BuildingTable.vue（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T01:48:31+08:00
@@ -13,6 +15,26 @@ verdict_note: 主组件 src/views/components/BuildingTable.vue 与 maintenance/c
 - 选房弹窗壳复用 zs-select-dialog，弹窗标题「楼盘表」、tab 文案「楼盘表视图」散落在 building/houseSplit、houseMerge、maintenance/*/ScopeSelectDialog 等处，收敛文案需逐处核对。
 ## 约定
 - 需要统一调整楼盘表样式/行为时以主组件为优先入口；两套实现、三套 tab 切换写法需注意改动漂移。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端组件",
+  "name": "BuildingTable.vue",
+  "source_extraction_id": "bac00bb0f43c43b58b0b15478530d125",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端组件",
+  "name": "BuildingTable.vue",
+  "source_extraction_id": "bac00bb0f43c43b58b0b15478530d125",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,98 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-755e6f91-c644-4d63-9a8a-801a1459a63b/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T01:35:30.769231+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/database_tool/dbx.md",
+                "memory_type": "entities",
+                "after": "# DBX\nDBX is the database query and writeback layer accessed through the `dbx` MCP tools.\n\n## Access\n- Use `mcp_gateway` with `server: \"dbx\"` only for listing tools; execution requires `tool`, `arguments`, and SQL as `sql`.\n- Include `connection_name` or `connection_id` on every `dbx_execute_query`; the standard connection is `新禅道`.\n- Using `tool: \"query\"` is invalid; use `tool: \"dbx_execute_query\"` with `arguments.sql`.\n- On Dameng, find tables with `ALL_TABLES` and columns with `ALL_TAB_COLUMNS` using the schema owner.\n- On New Zentao MySQL, inspect columns with `information_schema.COLUMNS`.\n\n## Query Behavior\n- `dbx_execute_query` supports semicolon-separated multi-statement SQL.\n- URLs map to tables: bug view to `zt_bug`, task view to `zt_task`, and story view to `zt_story` plus `zt_storyspec`.\n- Long `steps` and `comment` cells can be truncated in cell output.\n- `dbx_describe_table` requires an explicit owner; `ALL_TAB_COLUMNS` is preferred when available.\n\n## Writeback Behavior\n- Writes require a transaction: open a session with transactions enabled, begin, write, verify with SELECT, commit or rollback, and close.\n- Verify once more after commit without the session.\n- `INSERT zt_action` uses exactly 14 columns with `files` set to NULL; `extra` stores the resolution, `read` is backticked, and `vision` is `rnd`.\n- `product` may be a plain number or a comma-wrapped value matching other bugs in the product.\n- Read-only database connections reject write attempts."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/database/new_zentao.md",
+                "memory_type": "entities",
+                "after": "# New Zentao\nNew Zentao is the MySQL Zentao database instance used for DBX schema checks and writeback.\n\n## Tables\n- `zt_bug` fields include `id`, `title`, `status`, `severity`, `openedBy`, `openedDate`, `resolvedBy`, `resolvedDate`, `resolution`, `resolvedBuild`, `assignedTo`, `product`, `project`, and `execution`; it has `resolvedBuild`, not `build`.\n- `zt_story` has 78 observed columns, has `product`, and has no `project` or `execution`; columns include `parent`, `root`, `path`, `plan`, `status`, `assignedTo`, `openedBy`, `deadline`, `expectedFinishDate`, `expectedBeginDate`, `vision`, and `deleted`.\n- `zt_task` has 61 columns; relevant fields include `status`, `consumed`, `left`, `estimate`, `finishedBy`, `finishedDate`, `openedBy`, `assignedTo`, and `assignedDate`.\n- `zt_action` records actions and comments with `objectType`, `objectID`, `actor`, `action`, `date`, and `comment`.\n\n## Enums\n- Bug status progression is `active` to `resolved` to `closed`.\n- Bug resolutions are `bydesign`, `duplicate`, `external`, `fixed`, `notrepro`, `postponed`, `willnotfix`, and `productized`.\n- Task statuses are `wait`, `doing`, `done`, `closed`, `cancel`, and `pause`; completion is `done`, not `finished`.\n- Task actions include `finished`, `recordworkhour`, `assigned`, and `commented`; `commented` cannot replace the other three actions."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/script/zentao_resolve_script.md",
+                "memory_type": "entities",
+                "after": "# zentao-resolve.mjs\nzentao-resolve.mjs is the recommended local script for generating Zentao bug writeback commands.\n\n## Usage\n- The script is at `D:\\repository\\skills\\zentao-analyzer\\zentao-resolve.mjs`.\n- Prefer `node <script> <bugId> --comment-file <path>` or `node <script> <bugId> --comment-b64 <base64>`.\n- The positional `<commentHTML>` form is compatible only for short comments without quotes, newlines, or HTML.\n- The script converts apostrophes to doubled apostrophes and removes trailing newlines from file or base64 comments.\n- `--attach \"23494:png,23178:gif\"` appends embedded images, fills the `files` column, and attaches uploaded files to the bug.\n\n## Behavior\n- The script only prints the `mcp_gateway` sequence; it does not execute the sequence itself.\n- Generated steps include session open, begin transaction, UPDATE, INSERT, verification, commit, and close.\n- Every generated step must include `connection_name` and, when applicable, `session_id`.\n- The generated transaction sequence cannot be driven directly by a local plugin or offline script.\n- The script handles bugs only through `zt_bug` and `objectType='bug'`; it cannot write back task tickets."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/dbx_workflow.md",
+                "memory_type": "preferences",
+                "after": "- Read DBX reference material only for query or writeback work, not together with the main skill entry.\n- Investigate root causes in this order: symptom, real data, then code.\n- When field names, enums, or response structures are uncertain, verify the table structure and inspect a sample row before reading business code.\n- Merge related queries for the same connection and object into one multi-statement `dbx_execute_query`.\n- For long text, get `LENGTH`, compute the segment count, and retrieve all segments in one SQL statement; if it is still truncated, switch to `git log`.\n- For child tasks or empty descriptions, query the parent task and `zt_storyspec.spec`.\n- Read `zt_action` comments before editing a bug; later `commented` entries can override `steps`, and endpoint paths, inputs, and field names in comments must be copied verbatim.\n- For cross-project reuse, search with `git log --grep=<keyword>`.\n- Retry a prohibited DBX approach at most once; then switch SQL or tool."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/zentao_bug_writeback.md",
+                "memory_type": "preferences",
+                "after": "- Use `zentao-resolve.mjs` output as the only bug writeback template; do not handwrite INSERT statements.\n- Use `--comment-file` or `--comment-b64` when the comment contains apostrophes, newlines, or HTML; avoid positional comment arguments.\n- Write only to `新禅道`; never write to old Zentao.\n- Execute each generated `mcp_gateway` step with `connection_name` and the correct `session_id`.\n- Recheck `resolvedBy`, `resolvedDate`, and `resolution` after writeback.\n- Use HTML bug comments containing root cause, fix, and verification evidence such as build time, deployment site, and commit number."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/zentao_task_writeback.md",
+                "memory_type": "preferences",
+                "after": "- Treat task writeback as requiring completion, work-hour logging, and assignment to the creator; a `commented` action alone is insufficient.\n- Use `status='done'` for completed tasks, write `finishedBy` and `finishedDate`, set `left=0`, and keep `consumed` filled; do not use `finished`.\n- Log work hours by updating `zt_task.consumed`, `left`, and `estimate` and inserting `zt_taskestimate` rows with `account`, `work`, `date`, `left`, and `consumed`.\n- Assign the task back to `openedBy`, even when it is already assigned that way, and synchronize `assignedDate`.\n- Do not use `zentao-resolve.mjs` for tasks; use an independent transaction SQL flow or create a dedicated script only after `plan_review` and human confirmation."
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/frontend_verification_evidence.md",
+                "memory_type": "preferences",
+                "after": "- For frontend task or bug writeback, include agent-browser validation screenshots or GIFs in the Zentao comment; do not write back without evidence.\n- Capture multiple PNG frames and convert them to a GIF with `python zentao-analyzer/zentao_gif.py <frame_dir> <out.gif> --fps 5` using `D:\\ffmpeg-8.0.1-essentials_build\\bin\\ffmpeg.exe`.\n- Prefer embedded GIFs over video for Zentao comments because there is no established precedent for `<video>` tags in Zentao comments.\n- Upload screenshots or GIFs with `python zentao-analyzer/zentao_upload.py <path>` using the tested `/api.php/v1/files` endpoint, multipart field `imgFile`, `uid`, and a Token header.\n- Collect returned file IDs and extensions, show evidence to the user and get confirmation before uploading and writing back, then clean local artifacts only after the writeback is stored.\n- Stop and explain upload failures instead of silently continuing."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/events/2026/12/10/story_opened.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-11-23 18:12:58, lbh opened Zentao story 1546 titled \"【房产】C 端 新增住房租赁个人备案入口\" in product 77.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1546 | 【房产】C 端 新增住房租赁个人备案入口 | active | story | tiany | lbh | 77 | 1522 | projected | 2 | daizhichao | 2026-12-08 17:52:56 |\n(1 rows, 0ms)\n### Statement 2\n| id | actor | action | date | comment |\n|---|---|---|---|---|\n| 98238 | lbh | linked2project | 2026-11-23 18:12:58 |  |\n| 98239 | lbh | linked2execution | 2026-11-23 18:12:58 |  |\n| 98240 | lbh | opened | 2026-11-23 18:12:58 |  |..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/events/2026/12/10/story_assigned.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08 17:52:56, daizhichao assigned Zentao story 1546 to tiany; the story table also lists tiany as assignedTo.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1546 | 【房产】C 端 新增住房租赁个人备案入口 | active | story | tiany | lbh | 77 | 1522 | projected | 2 | daizhichao | 2026-12-08 17:52:56 |...\n...\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...| 107217 | 系统 | reviewpassed | 2026-12-08 15:51:33 |  |\n| 107424 | daizhichao | assigned | 2026-12-08 17:52:56 |  |..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/events/2026/12/10/story_review_passed.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-08 15:51:33, gcq reviewed Zentao story 1546 and the system recorded reviewpassed.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...| 106933 | hexiaofan | edited | 2026-12-08 13:20:55 | <p><span>指派田野</span></p> |\n| 107216 | gcq | reviewed | 2026-12-08 15:51:33 |  |\n| 107217 | 系统 | reviewpassed | 2026-12-08 15:51:33 |  |\n| 107424 | daizhichao | assigned | 2026-12-08 17:52:56 |  |..."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/events/2026/12/10/story_comment_notes.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-09 09:24:17, hexiaofan commented that the save draft button appears only after property-rights verification and that house information adds co-owner information; the comment included image fileID 26370.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...| 107702 | hexiaofan | commented | 2026-12-09 09:24:17 | <p><span>暂存按钮到产权核验后才显示</span></p><p><span>房源信息增加共有人信息</span></p><p><img src=\"/index.php?m=file&amp;f=read&amp;t=png&amp;fileID=26370\" alt=\"index.php?m=file&amp;f=read&amp;t=png&amp;fileID=26370\" /></p... [chars 0..200; next cell_char_offset=200] |\n(16 rows, 1ms)\n...\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: | seg | txt |\n|---|---|\n| 1 | <p><span>暂存按钮到产权核验后才显示</span></p><p><span>房源信息增加共有人信息</span></p><p><img src=\"/index.php?m=file&amp;f=read&amp;t=png&amp; |\n| 2 | fileID=26370\" alt=\"index.php?m=file&amp;f=read&amp;t=png&amp;fileID=26370\" /></p> |\n| 3 |  |\n(3 rows, 2ms)"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/zentao_story/story_1546.md",
+                "memory_type": "entities",
+                "after": "# Story 1546\nStory 1546 is an active Zentao story titled \"【房产】C 端 新增住房租赁个人备案入口\".\n## Current Fields\n- Status: active; type: story; stage: projected; version: 2.\n- Product: 77; module: 1522.\n- Assigned to tiany; opened by lbh; last edited by daizhichao on 2026-12-08 17:52:56.\n## Zentao Context\n- The action table records product \",77,\", project 200, and execution 201 for this story.\n- Image fileID 26370 appears in a story comment and is relevant to its evidence history."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/zentao_skill/zentao_analyzer.md",
+                "memory_type": "entities",
+                "after": "# Zentao Analyzer\nZentao Analyzer is a Zentao workflow toolkit linked from C:/Users/Administrator/.dsh/skills/zentao-analyzer/ to D:\\repository\\skills\\zentao-analyzer.\n## Attachment Storage\n- Attachments are stored under D:\\禅道附件\\<type>\\<id>\\, or ~/禅道附件 on non-Windows systems; ZENTAO_ATTACH_ROOT can override the root.\n- Attachments are no longer stored in the project directory; each object directory has an _index.json with sha1, size, and title.\n- Duplicate downloads reuse local files when size and sha1 match; --fast checks only size.\n- Mapping: bug→bug\\, task→task\\, story/requirement→story\\, and all other types to _other\\<type or unknown>\\<id>\\.\n## Download Contract\n- Query the file list with DBX: SELECT id,title,pathname,size FROM zt_file WHERE objectType='bug' AND objectID=<bugID> ORDER BY id;\n- Download with python zentao-analyzer/zentao_file.py --object-type bug --object-id 6576 --titles \"22802:fix.gif,22805:x.png\" 22802 22805 or with --sync-object 22802,22805.\n- stdout is OK <abs>, CACHE_HIT <abs>, or ERR <reason>; the absolute path can be passed to analyze_image.\n- Tokens use POST http://zentao-biz.zhi.com/api.php/v1/tokens with body {account,password}; downloads use GET /api.php/v1/files/<fileID> with Token header, not /download.\n- Credentials live in credentials.py; do not ask the user, use bare Invoke-WebRequest, or read internal URLs with vision. zt_user.password is md5(cleartext), so use an account with plaintext and do not use DB LOAD_FILE.\n## Upload and Evidence\n- Multi-frame GIFs use python zentao-analyzer/zentao_gif.py <frame_dir> <out.gif> --fps 5 --width 900; ffmpeg comes from $ZENTAO_FFMPEG or D:\\ffmpeg-8.0.1-essentials_build\\bin\\ffmpeg.exe.\n- Upload uses python zentao-analyzer/zentao_upload.py <file> and can attach with --object-type bug --object-id 6576; stdout is OK <fileID> <ext>.\n- Upload uses POST /api.php/v1/tokens and POST /api.php/v1/files with multipart field imgFile plus uid and Token header; using file yields HTTP 400.\n- PNG and GIF uploads were tested on 2026-11-19; uploaded rows initially have objectType='' and objectID=0.\n- Comment image format is <img src=\"{<fileID>.<ext>}\" alt=\"index.php?m=file&amp;f=read&amp;t=<ext>&amp;fileID=<fileID>\" />; zentao-resolve.mjs <bugId> --attach fileID:ext generates tags, writes comma-separated fileIDs to files, and attaches rows."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/zentao_script/zentao_resolve_mjs.md",
+                "memory_type": "entities",
+                "after": "# Zentao Resolve Script\nzentao-resolve.mjs is a Node.js script that generates a fixed bug-resolution writeback sequence for the new Zentao database.\n## Workflow\n- It wraps begin transaction, UPDATE zt_bug, INSERT zt_action, in-transaction verification, commit, and close session.\n- It accepts bugId plus comment as positional HTML, --comment-file, --comment-b64, or --attach fileID:ext values.\n- It warns that comments with apostrophes, newlines, or HTML should use comment-file or comment-b64 to avoid PowerShell quoting errors.\n- Every database call must include connection_name \"新禅道\".\n## Writeback Constraints\n- The generated update sets zt_bug status='resolved', resolution='fixed', resolvedBuild='trunk', resolvedBy=ACTOR, resolvedDate=NOW(), assignedTo=openedBy, and edit metadata.\n- The insert into zt_action uses 14 columns and stores files as comma-separated attachment IDs or NULL; the read column is escaped.\n- The script is hardcoded for bug resolved flow and is not applicable to story comment writeback; story 1546 needed a custom commented action insert instead."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/entities/database_table/zt_action.md",
+                "memory_type": "entities",
+                "after": "# Zt Action Table\nzt_action is the Zentao table that stores object actions and was checked for story comment writeback fields.\n## Schema\n- Columns are id, objectType, objectID, product, project, execution, actor, action, date, comment, files, extra, read, efforted, and vision.\n- Comment action 107702 uses objectType='story', objectID=1546, product=',77,', project=200, execution=201, actor=hexiaofan, action='commented', date=2026-12-09 09:24:17, files=NULL, extra='', read=0, efforted=0, and vision='rnd'.\n## Reusable Values\n- For story 1546, both actions 107702 and 107424 use product=',77,', project=200, and execution=201.\n- A custom story comment insert should mirror these object and context fields and use action='commented'."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-v3-szfc-mgmt-be/memories/events/2026/12/10/handoff_document_created.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, a handoff document was created for the story1546 fe-be-dev backend development chain at hop56 after the ceiling was hit and section 4 was found non-empty, triggering handoff to hop56 under the chain rules. The document records verified write-back key facts so the next hop does not repeat DB exploration. File created: D:\\plan\\苏州市房地产检测V3后端仓库\\HANDOFF-CHAIN-story1546-fe-be-dev-hop56-20261210-0930.md.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom=\"D:\\\\repository\\\\苏州市房地产检测V3后端仓库\"; cwdSource=\"workingDirectory\"]\nFN=20261210-0930\nDT=20261210T093036\n\n[exit code: 0]\n**assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 触顶，第 4 节非空 → 按链路规则交接 hop56。本会话已核实的回写关键事实需固化，避免下一跳重跑 DB 探查。写交接文档。\n**user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: <path>D:\\plan\\苏州市房地产检测V3后端仓库\\HANDOFF-CHAIN-story1546-fe-be-dev-hop56-20261210-0930.md</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 16,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

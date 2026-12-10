@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 As of 2026-12-08, output/backtest/trade_inception_present.html was an untracked generated artifact that still inlined pre-change advice_engine.js and window.__ADVICE_INLINE__ config containing dividend ladder_text/addon_ladder. It must be fully regenerated because backtest_html.py reads web/advice_engine.js inline and writes config through _config_payload(); refreshing only daily advice cards with push.py will not update inline JS/config. The identified full-page entry points were backtest_trade_signals.py save_result through save_backtest_html around line 1307 or backtest_buy_signals.py save_backtest_html around line 1332.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: ...26 | - 测试基线：改动前 54 passed；改动后相关 47 passed、全量 103 passed、新增 2 passed。
@@ -17,6 +17,7 @@ As of 2026-12-08, output/backtest/trade_inception_present.html was an untracked 
 59 | - HTML 产物是内联快照，只刷新当日卡片（push.py）不会更新内联 js/config，必须整页重生成。
 60 | - 工作区大量未提交改动，提交前一次性 `git status --short` 核对，勿误提交无关文件。
 61 | - 工具参数报错先加载 tool-call-hygiene；...
+
 
 <!-- MEMORY_FIELDS
 {

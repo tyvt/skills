@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, `MiniAppController.java` failed compilation because `CollUtil` was used at lines 135 and 147 without an import while nearby imports included `BeanUtil`, `ObjectUtil`, and `StrUtil`. The file was updated successfully with the missing import, and compilation then passed.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...=== errors ===
@@ -25,6 +25,7 @@ On 2026-12-08, `MiniAppController.java` failed compilation because `CollUtil` wa
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: The file D:\repository\estate-manage\zhi2-maintenance\zhi2-maintenance-server\src\main\java\com\zhishu\maintenance\miniapp\controller\MiniAppController.java has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
 started background job bash-1c6d2dfd03c74207 ("Rebuild maintenance after import fix")
+
 
 <!-- MEMORY_FIELDS
 {

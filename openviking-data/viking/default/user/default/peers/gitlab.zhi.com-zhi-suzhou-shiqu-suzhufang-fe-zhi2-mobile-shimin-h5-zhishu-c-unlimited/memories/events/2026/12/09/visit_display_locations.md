@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, while handling the C-end visit-count removal request, the assistant identified three display points: `src/pages/news/components/ListDetail.vue:8`, `src/pages_my/onlineService/QuestionDetail.vue:5`, and `src/pages_my/onlineService/ClassDetail.vue:11`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: C端不需要展示阅读次数，对应三个分支都要删除
@@ -257,6 +257,7 @@ D:\repository\苏住房C\zhi2-mobile-shimin\src\utils\syncVisitStat.js:41 |     
 59 |     },
 60 |     getDetail() {
 [Notice: 60 items displayed; complete=false; TruncatedBy: worker-limit; nextOffset=61; omitted=99; matched=159; failed=0.]
+
 
 <!-- MEMORY_FIELDS
 {

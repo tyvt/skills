@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-08, live verification showed announcement `2130202032359874561` titled `东湖大郡花园一期维修资金预算公示(深链测试)` first on the announcement page and confirmed that clicking it routed to `#/pages_sinking_fund/apply-list?projectId=64162&stage=Y`; valid screenshots were saved at `C:/Users/Administrator/AppData/Local/Temp/zt1497-verify-announcement-20261208-154440.png` and `C:/Users/Administrator/AppData/Local/Temp/zt1497-verify-deeplink-20261208-154632.png`.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -89,6 +89,7 @@ Presented C:\Users\Administrator\AppData\Local\Temp\zt1497-verify-deeplink-20261
 2. 新发现缺陷：点单条/「全部标为已读」时 `POST /property/msg/read` 返回 **500 签名校验失败**。根因——`announcementRead` 传数组，拦截器 `src/api/index.js:40-90` 只对 object/string body 加签，数组 body 被序列化成 `{"0":"..."}` 却以空 params 加签，网关验签不过。此缺陷在本次交付代码内，修复需改拦截器+重新构建部署。
 
 按前端验证门，需你确认后才提交推送 + 禅道 1497 回写附图。
+
 
 <!-- MEMORY_FIELDS
 {

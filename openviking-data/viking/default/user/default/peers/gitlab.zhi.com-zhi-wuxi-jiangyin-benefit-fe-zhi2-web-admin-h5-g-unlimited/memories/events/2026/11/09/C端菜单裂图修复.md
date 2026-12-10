@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 江阴H5 C端（共有资金菜单页 #/pages/menus）5个菜单图标裂图问题（禅道任务2330）已修复并关闭。根因为生产nginx响应头 Content-Security-Policy: default-src 'self' 无 img-src，Vite默认 assetsInlineLimit=4096 将约1KB小图内联为 data:image/png;base64 被CSP拦截。修复将 menus.vue 5图标改为 /static/images/home/menu_icon*.png 真实文件路径并去掉import，图标从 src/pages/static/ git rename 到 src/static/images/home/，vite.config.ts 设 build.assetsInlineLimit:0 全局禁止内联；构建验证菜单chunk从8475B降至1214B且 data:URL出现0次。2026-11-09 在 worktree 江阴H5-wt-2330/分支 fix/2330-menu-image-display 提交 db3b953，fast-forward 合并 main 并推送 origin/main。禅道回写 zt_task 2330 status=done、finishedBy=tiany、finishedDate=2026-11-09 09:28:30、assignedTo 回 zhouzhijing，新增 zt_action action=finished。遗留：生产站点 221.228.70.192:8448 需用户手动同步 dist 才生效；运行时生成的 data: 图片仍被CSP拦截，建议运维补 img-src 'self' data:。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-jiangyin-benefit-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=task&f=view&id=2330
@@ -29,6 +29,7 @@
 ### 两点需要你留意
 1. **生产站点尚未更新**：`221.228.70.192:8448` 不是本机 nginx 管理（本机站点只监听 8102），需要把 `D:\repository\江阴H5\dist` 发布到那台服务器，线上才会生效。
 2. **CSP 遗留项**：运行时生成的 `data:` 图片（登录图形验证码 `data:image/png;base64,${data}`、z-paging 空态图、echarts canvas 导出、uni loading 转圈）仍会被该 CSP 拦截，前端无法消除。建议运维在生产 nginx 补 `img-src 'self' data:;`。这属于服务端配置，本轮未改动。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,5 +1,6 @@
-# Summary
-The deploy-env dashboard was restarted on 2026-11-24: old process pid 24376 (running the old api.py) was killed, and the new process pid 20316 serves on port 18098 with `/api/state` returning HTTP 200 and no `peer_gateway` residue.
+
+# 摘要
+2026-11-24 重启 deploy-env 看板：旧进程 pid 24376（旧 api.py）已结束，新进程 pid 20316 在 18098 提供服务，`/api/state` 返回 HTTP 200 且无 `peer_gateway` 残留。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: nginx reloaded (new worker 1848 spawned at 17:08). Now let me handle the dashboard restart — check the old process and port state first.
 **assistant [peer=github.com-tyvt-skills]**: Confirmed old pid 24376 still running the old api.py. Let me kill it and restart with the cleaned api.py.
@@ -9,6 +10,7 @@ The deploy-env dashboard was restarted on 2026-11-24: old process pid 24376 (run
 **assistant [peer=github.com-tyvt-skills]**: The API has a fallback port 18099. Since old sockets are in TIME_WAIT on 18098, `pick_port`'s raw bind (no SO_REUSEADDR) may have failed, pushing it to 18099. Let me probe both ports and check the process.
 **assistant [peer=github.com-tyvt-skills]**: API is now healthy on 18098 (startup preheat just took a moment) — `/api/state` returns 200. Let me verify the state data has no peer-gateway residue, then load the agent-browser skill for the mandatory UI verification gate.
 **assistant [peer=github.com-tyvt-skills]**: The only "mismatches" are fdc-v3/portal which use IP gateways (pre-existing, unrelated to this migration). All 8 port-migration projects are correct. Let me update todos and load the agent-browser skill for the mandatory UI verification.
+
 
 <!-- MEMORY_FIELDS
 {

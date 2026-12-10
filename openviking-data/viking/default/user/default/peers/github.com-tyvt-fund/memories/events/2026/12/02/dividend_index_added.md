@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 中证红利 (000922) was added to trade_inception_present.html on 2026-12-02 by rerunning python backtest.py --mode trade --start 2015-01-01; no generation-logic change was needed because the dropdown and chart source from INDICES via collect_trade_chart_tables and advice cards source from push.refresh_panel. The regenerated HTML at D:/repository/fund/output/backtest/trade_inception_present.html (generated 2026-12-02 10:06:48) contains 000922 in the footer meta, dropdown option, DAILY_ADVICE_BY_CODE advice card (point 5,452.75, sh000922), ALL_DATA series, and backtest table (XIRR +9.0%). Config changes remain in commit 3ee6510; the HTML is a generated artifact and is generally not committed.
 # 2026-12-02 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-fund]**: trade_inception_present.html里面也要加上
@@ -23,6 +23,7 @@
 文件路径：`D:/repository/fund/output/backtest/trade_inception_present.html`（生成时间 **2026-12-02 10:06:48**）。
 
 配置改动仍在提交 **`3ee6510`**；HTML 为生成物，一般不入库。需要的话我可以帮你在浏览器里打开该面板核对下拉与联动，或顺带 **git push**。
+
 
 <!-- MEMORY_FIELDS
 {

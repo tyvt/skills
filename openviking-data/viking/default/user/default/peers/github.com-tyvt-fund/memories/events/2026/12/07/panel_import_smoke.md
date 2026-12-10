@@ -1,6 +1,7 @@
-# Summary
-On 2026-12-07, the panel-chain import smoke check reported OK for backtest, report, daily_sync_and_regen, data sync, core, realtime, live snapshot, index metadata, export_advice_sqlite, and signal modules.
-# 2026-12-07 (Monday) ChatLog:
+
+# 摘要
+2026-12-07，面板链路的导入冒烟检查报告 backtest、report、daily_sync_and_regen、data sync、core、realtime、live snapshot、index metadata、export_advice_sqlite 和 signal 模块均 OK。
+# 2026-12-07（星期一）聊天记录：
 **user [peer=github.com-tyvt-fund]**: [cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]
 === import smoke (panel chain) ===
 OK backtest
@@ -22,6 +23,7 @@ OK buy_amount_ranking
 OK signal_comparison
 OK signal_format
 OK signal_scoring...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# ZenTao Bug 7315 Missing On-Site Photo Tip
+# 禅道 Bug 7315 Missing On-Site Photo Tip
 ZenTao bug 7315 covers missing on-site photo prompts in all image-upload areas of the Su housing handheld H5 repair and service work orders; it was opened on 2026-12-07 and assigned to tiany.
 
 ## Bug Basics
@@ -28,7 +28,6 @@ ZenTao bug 7315 covers missing on-site photo prompts in all image-upload areas o
 - On 2026-12-07, a later repair-submit check with screenshot `C:/Users/Administrator/AppData/Local/Temp/zentao-7315/repair-submit-20261207-191742.png` reported page title `我要报修`, a light red/pink `现场拍照` beside `请上传图片`, and no `最多上传9张图片，每张图片不超过5M` or `请上传 大小不超过 5MB` upload prompts.
 - `record/add.vue`'s upload area appears in later step forms after selecting a patrol program; a 2026-12-07 source check showed line 144 with `{typeLabel}图片`, a required star, and `<text class="scene-photo-tip">现场拍照</text>`.
 - On 2026-12-07, `dist/assets/pages_facility-issue-detail.d05841ef.js` showed 5 occurrences of `最多上传9张图片，每张图片不超过5M，仅可上传jpg/jpeg/png` and 3 of `现场拍照`; `dist/assets/pages_facility-record-add.c0ac85ca.js` had 1 `现场拍照`, and `dist/assets/pages_facility-repair-submit.7f974355.js` had 1 `现场拍照` plus 1 `请上传图片`. UI login failed because `agent-browser click` caused a double request and consumed the captcha on the second request; login via API was validated with HTTP 200 and `accessToken`.
-
 
 <!-- MEMORY_FIELDS
 {

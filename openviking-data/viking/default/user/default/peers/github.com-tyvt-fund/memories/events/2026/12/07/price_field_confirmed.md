@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, the assistant confirmed from user-provided code searches that pct_below_high was defined on a 0-1 scale and that the backtest buy_fn was the injection point, then decided to patch is_buy_signal_row before importing the backtest module without touching production code.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=github.com-tyvt-fund]**: 第二轮要验证价格位置能否压住高点买入。先确认 `pct_below_high` 的定义尺度和回测注入点，再出计划。
@@ -16,6 +16,7 @@ D:\repository\fund\backtest_trade_signals.py:965 |         buy_fn = lambda r, c=
 **assistant [peer=github.com-tyvt-fund]**: 价格位置字段确认：`pct_below_high = 1 - close/252日高点`（`price_position.py:96`），0–1 小数，越大=离高点越远。回测注入点是 `backtest_trade_signals.py:533` 的 `buy_fn`。我用独立 worker 在 import 回测模块前 patch `is_buy_signal_row`，实现"原 B 判定 AND `pct_below_high≥floor`"，不碰生产代码。
 
 先列步骤。
+
 
 <!-- MEMORY_FIELDS
 {

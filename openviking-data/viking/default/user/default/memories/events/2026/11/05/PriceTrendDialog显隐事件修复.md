@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，产品2.0 修复 maintenance/maintenanceApply/components/PriceTrendDialog.vue：不再在 prop 上使用 v-model，改为 :visible 配合 @update:visible 控制对话框显隐。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】74b0cccb-98ed-4ca2-b756-cfe54408c16b
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

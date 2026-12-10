@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-07，助手将 snapshot-openviking-data.mjs 扩展为备份完整 user/default 树（含 memories、peers、sessions、skills、resources、privacy、摘要）以及 vectordb/ 与 backend_meta.json，并推送到 tyvt/skills 的 origin/main（提交 4cdcd7bf），共约 20154 文件 / 213 MB；备份 vectordb 时短暂停止 openviking-server 释放 LevelDB 文件锁后自动重启，/health 恢复正常。
 # 2026-11-07 (Saturday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 所有影响记忆质量的数据都要备份到git
@@ -47,6 +47,7 @@ node .\scripts\snapshot-openviking-memory.mjs --commit --push --reason manual
 本机 `~/.openviking` 仍有本地 git，但**无 remote**；**异地备份以 `tyvt/skills` 为准**。今后「所有影响记忆质量的数据」都走 **`openviking-data/`** 这一条线即可。
 
 若还要把**定时任务**改成每天同时跑 `snapshot-openviking-data`（而不只 memory），可以说一声我改 [`register-openviking-memory-schedule.ps1`](D:/repository/skills/scripts/register-openviking-memory-schedule.ps1)。
+
 
 <!-- MEMORY_FIELDS
 {

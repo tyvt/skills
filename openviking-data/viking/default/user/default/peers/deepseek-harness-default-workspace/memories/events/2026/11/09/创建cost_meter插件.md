@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-09助手创建 dsh-cost-meter 插件，监听 session/event 累加 usage 并在 agent/pre-step 前越阈值注入提醒；零依赖 host 实现，同批加载验证通过。
 # 2026-11-09 (Monday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 我需要除了操作习惯之外的一些可以落地到代码的优化，给我一些建议。看看能不能做什么skill或者插件
@@ -36,6 +36,7 @@ Cleanest: hook `agent/pre-step` and **push a notice message** so the model sees 
 Now let me write dsh-cost-meter: on `session/event` accumulate usage per session; on `agent/pre-step`, if thresholds crossed, append a notice message. Zero-dep, host-side.
 **assistant [peer=deepseek-harness-default-workspace]**: Now a selftest for cost-meter.
 **assistant [peer=deepseek-harness-default-workspace]**: Both plugins pass selftests. Now wire both into the profile: add to `package.json` dependencies + bundles, then `pnpm install`, then verify. Let me edit package.json.
+
 
 <!-- MEMORY_FIELDS
 {
