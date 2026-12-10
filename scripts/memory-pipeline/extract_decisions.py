@@ -37,14 +37,57 @@ ZH = list(_SIG["zh"])
 SKIP = [re.compile(p) for p in CFG["keywords"].get("skip_patterns", [])]
 MAX_PER_REPO = 20
 
+# 扩展分类（用户 2026-12-10 选定三类）；decision 路径/键完全不变。
+_CATS = CFG.get("categories", {})
+ISSUE_PATTERNS = [re.compile(p) for p in _CATS.get("issue_id_patterns", [])]
+CAT_RULES = {}
+for _cat, _cfg in _CATS.items():
+    if _cat == "issue_id_patterns":
+        continue
+    _sig = _cfg.get("signals", {})
+    CAT_RULES[_cat] = {
+        "uri": _cfg["uri_prefix"],
+        "en": [w.lower() for w in _sig.get("en", [])],
+        "zh": list(_sig.get("zh", [])),
+        "skip": [re.compile(p) for p in _cfg.get("skip_patterns", [])],
+        "limit": int(_cfg.get("limit", 5)),
+    }
+
+
+def extract_issue_ids(text):
+    """从 commit message 抽取禅道 bug/task id，按数值排序去重。"""
+    found = []
+    for rx in ISSUE_PATTERNS:
+        found.extend(rx.findall(text))
+    return sorted(set(found), key=lambda x: int(x))
+
+
+def classify_categories(subject, body):
+    """一条 commit 可命中多类；decision 由既有路径单独处理，不在此返回。"""
+    text = subject + " " + body
+    out = []
+    for cat, rule in CAT_RULES.items():
+        if any(rx.match(subject) for rx in rule["skip"]):
+            continue
+        if (any(w in text.lower() for w in rule["en"])
+                or any(w in text for w in rule["zh"])):
+            out.append(cat)
+    return out
+
 
 def _state_load():
+    s = {}
     if STATE.exists():
         try:
-            return json.loads(STATE.read_text(encoding="utf-8"))
+            s = json.loads(STATE.read_text(encoding="utf-8"))
         except Exception:
             pass
-    return {"done_sha": [], "decisions": {}}
+    # decision 两键语义不变；分类状态用独立键，不污染历史 decision 幂等。
+    s.setdefault("done_sha", [])
+    s.setdefault("decisions", {})
+    s.setdefault("category_done", [])    # 元素 f"{sha}:{cat}"：每 sha 每类只写一次
+    s.setdefault("category_keys", {})    # 元素 f"{cat}:{dedup_key}" -> did，跨类隔离
+    return s
 
 
 def _state_save(s):
@@ -96,10 +139,17 @@ def dedup_key(subject, body):
     return hashlib.sha1(" ".join(sorted(set(words))).encode("utf-8")).hexdigest()[:16]
 
 
-def make_memory(repo, sha, subject, body, date, ck):
+def make_memory(repo, sha, subject, body, date, ck, memory_type=None, source_issue=None):
     did = f"{re.sub(r'[^A-Za-z0-9_/-]+', '-', repo)}-{sha[:8]}"
     signals = [w for w in EN if w in subject.lower()] + [w for w in ZH if w in subject]
     line = ("决策背景：命中决策信号 " + ",".join(signals[:4]) + "。") if signals else ""
+    extra = ""
+    if memory_type:
+        # 类别 did 带类后缀：同一 commit 命中多类时 URI 不冲突；decision 路径不传此参数。
+        did = f"{did}-{memory_type}"
+        extra += f"memory_type: {memory_type}\n"
+        if source_issue:
+            extra += f"source_issue: {source_issue}\n"
     content = (
         f"---\n"
         f"decision_id: {did}\n"
@@ -107,6 +157,7 @@ def make_memory(repo, sha, subject, body, date, ck):
         f"commit_sha: {sha}\n"
         f"created: {date}\n"
         f"dedup_key: {ck}\n"
+        f"{extra}"
         f"---\n\n"
         f"# {subject}\n\n{line}\n\n{body[:1200]}\n"
     )
@@ -144,6 +195,17 @@ def _write_with_retry(uri, tmp, retries=3, delay=2):
             time.sleep(delay)
 
 
+def _write_commit(content, uri):
+    """把一条 memory 正文写入 uri；临时文件落在系统 tmp，不进项目目录。"""
+    with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as tf:
+        tf.write(content)
+        tmp = tf.name
+    try:
+        _write_with_retry(uri, tmp)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
 def process_repo(name, path, dry, limit, state):
     written = skipped = 0
     log = _git(path, "log", "--pretty=format:%H%x1f%ad%x1f%s%x1f%b%x1e",
@@ -156,34 +218,67 @@ def process_repo(name, path, dry, limit, state):
         if len(parts) < 4:
             continue
         sha, date, subject, body = parts[0], parts[1], parts[2], parts[3]
-        if sha in state["done_sha"] or not is_decision(subject + " " + body):
+        msg = subject + " " + body
+        if sha in state["done_sha"]:
             continue
-        ck = dedup_key(subject, body)
-        if ck in state["decisions"] or _ov_search_dup(ck):
+
+        # ---- decision 路径：原逻辑完全不变；命中即优先，不再写该 commit 的分类 ----
+        if is_decision(msg):
+            ck = dedup_key(subject, body)
+            if ck in state["decisions"] or _ov_search_dup(ck):
+                state["done_sha"].append(sha)
+                skipped += 1
+                continue
+            did, content = make_memory(name, sha, subject, body, date, ck)
+            _, errs = check(content)
+            if errs:
+                skipped += 1
+                continue
+            if dry:
+                print(f"[dry-run] ov write {URI_PREFIX}{did}.md  (repo={name} sha={sha[:8]} key={ck})")
+                written += 1
+                continue
+            _write_commit(content, f"{URI_PREFIX}{did}.md")
             state["done_sha"].append(sha)
-            skipped += 1
-            continue
-        did, content = make_memory(name, sha, subject, body, date, ck)
-        _, errs = check(content)
-        if errs:
-            skipped += 1
-            continue
-        if dry:
-            print(f"[dry-run] ov write {URI_PREFIX}{did}.md  (repo={name} sha={sha[:8]} key={ck})")
+            state["decisions"][ck] = did
             written += 1
+            if written >= limit:
+                break
             continue
-        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as tf:
-            tf.write(content)
-            tmp = tf.name
-        try:
-            _write_with_retry(f"{URI_PREFIX}{did}.md", tmp)
-        finally:
-            Path(tmp).unlink(missing_ok=True)
-        state["done_sha"].append(sha)
-        state["decisions"][ck] = did
-        written += 1
-        if written >= limit:
-            break
+
+        # ---- 分类路径：仅非 decision commit；多标签各写一条，键/state 与 decision 隔离 ----
+        cats = classify_categories(subject, body)
+        if not cats:
+            continue
+        issues = extract_issue_ids(msg)
+        src_issue = ",".join(issues) if issues else None
+        for cat in cats:
+            rule = CAT_RULES[cat]
+            marker = f"{sha}:{cat}"
+            if marker in state["category_done"]:
+                continue
+            cck = f"{cat}:{dedup_key(subject, body)}"
+            if cck in state["category_keys"] or _ov_search_dup(cck):
+                state["category_done"].append(marker)
+                skipped += 1
+                continue
+            did, content = make_memory(name, sha, subject, body, date, cck,
+                                       memory_type=cat, source_issue=src_issue)
+            _, errs = check(content)
+            if errs:
+                skipped += 1
+                continue
+            uri = f"{rule['uri']}{did}.md"
+            if dry:
+                print(f"[dry-run] ov write {uri}  (repo={name} sha={sha[:8]} cat={cat} key={cck} issue={src_issue or '-'})")
+                written += 1
+                continue
+            _write_commit(content, uri)
+            state["category_done"].append(marker)
+            state["category_keys"][cck] = did
+            written += 1
+            if written >= limit:
+                return written, skipped
     return written, skipped
 
 
@@ -202,7 +297,29 @@ def selftest():
     assert not _dedup_hit(echo, cue), "CLI 回显行不得算作查重命中"
     real = f'cmd: ov search --uri= -n 3 "dedup_key:{cue}"\n1. memory ...\n   dedup_key: {cue}\n'
     assert _dedup_hit(real, cue), "结果正文命中应判为重复"
-    print("selftest OK: 召回/跳过/去重归一/frontmatter/脱敏/查重回显过滤 六项通过")
+    # --- 扩展分类断言 ---
+    assert "bug_fix" in classify_categories("fix login crash", "修复报错 regression"), "bug_fix 召回漏判"
+    assert "bug_root_cause" in classify_categories("root cause is race", "由于死锁"), "root cause 召回漏判"
+    assert "config" in classify_categories("update nginx config", "端口 gateway"), "config 召回漏判"
+    assert "deploy_env" in classify_categories("deploy to prod", "上线发布"), "deploy_env 召回漏判"
+    assert classify_categories("chore(version): bump 1.2.3", "env config") == [], "config skip_patterns 失效"
+    assert extract_issue_ids("bug #40438 and zentao.zhi.com/bug-view-40866.html and 禅道任务 34370") == ["34370", "40438", "40866"], "禅道 id 抽取失效"
+    assert extract_issue_ids("no issue here") == [], "无 id 应返回空"
+    # 跨类去重隔离：同一 commit 正文，不同类的 cck 必须不同，且与 decision ck 不同。
+    base = dedup_key("修复登录报错", "由于竞态死锁 config nginx")
+    assert f"bug_fix:{base}" != f"config:{base}" != base, "跨类去重键未隔离"
+    # decision 键不变：不传 memory_type 时 did/content 与旧格式逐字一致（5 字段、无可选字段）。
+    did_d, content_d = make_memory("r", "a" * 40, "决定", "因为权衡后改为 X" * 3, "2026-12-10", "k")
+    assert did_d == "r-aaaaaaaa", "decision did 变形"
+    assert "memory_type:" not in content_d and "source_issue:" not in content_d, "decision 路径混入分类字段"
+    did_c, content_c = make_memory("r", "a" * 40, "修复 bug", "由于竞态导致崩溃" * 3, "2026-12-10", "k", "bug_fix", "40438")
+    assert did_c == "r-aaaaaaaa-bug_fix" and "memory_type: bug_fix" in content_c and "source_issue: 40438" in content_c, "分类字段注入失败"
+    _, errs = check(content_c)
+    assert not errs, errs
+    # 分类 state 默认值存在且 decision 两键不被污染。
+    st = _state_load()
+    assert all(k in st for k in ("done_sha", "decisions", "category_done", "category_keys")), "state 键缺失"
+    print("selftest OK: 原六项 + 三类召回/禅道id/跨类隔离/decision键不变/分类字段/state 通过")
 
 
 def main():
@@ -221,7 +338,8 @@ def main():
     if a.check:
         assert EN and ZH, "关键词表为空"
         repos = discover(a.only)
-        print(f"check OK: repos={len(repos)} keywords en={len(EN)} zh={len(ZH)} skip={len(SKIP)}")
+        print(f"check OK: repos={len(repos)} keywords en={len(EN)} zh={len(ZH)} skip={len(SKIP)} cats={len(CAT_RULES)} issuerx={len(ISSUE_PATTERNS)}")
+        print("分类:", ", ".join(CAT_RULES))
         print("样例:", ", ".join(n for n, _ in repos[:5]))
         return
 

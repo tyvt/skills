@@ -43,3 +43,31 @@ incremental:
   version_chain_field: decision_id
   supersedes_field: supersedes
   debounce_seconds: 300
+
+# 扩展提取（用户 2026-12-10 选定）：bug修复/root cause、禅道工单关联、配置/部署变更。
+# 决策路径（write.uri_prefix / dedup.primary_key）完全不变；本段仅驱动新增分类写入。
+categories:
+  issue_id_patterns:          # 抽样自 estate-manage-v3/skills 的 commit message
+    - '(?i)\bbug\s*#?\s*(\d{3,6})\b'
+    - 'zentao\.zhi\.com/(?:bug|task|story)-view-(\d+)'
+    - '禅道(?:任务|需求|bug)\s*#?\s*(\d{3,6})'
+  bug_fix:
+    uri_prefix: "viking://user/default/memories/entities/bug_fix/"
+    signals: {en: [fix, fixed, bug, regression, hotfix, crash], zh: [修复, 修好, 报错, 异常, 崩溃, 缺陷]}
+    skip_patterns: []
+    limit: 5
+  bug_root_cause:
+    uri_prefix: "viking://user/default/memories/entities/bug_root_cause/"
+    signals: {en: ["root cause", "caused by", race, deadlock], zh: [根因, 原因是, 由于, 竞态, 死锁]}
+    skip_patterns: []
+    limit: 5
+  config:
+    uri_prefix: "viking://user/default/memories/entities/config/"
+    signals: {en: [config, configure, env, nginx, port, gateway], zh: [配置, 环境变量, 端口, 网关, 域名]}
+    skip_patterns: ['^chore\(version\)']
+    limit: 5
+  deploy_env:
+    uri_prefix: "viking://user/default/memories/entities/deploy_env/"
+    signals: {en: [deploy, deployment, release], zh: [部署, 上线, 发布, 环境]}
+    skip_patterns: []
+    limit: 5
