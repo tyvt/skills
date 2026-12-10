@@ -1,0 +1,39 @@
+# 多仓库分层记忆提取管道 — Phase0 配置
+version: 0.1
+pipeline_root: D:/repository/skills
+
+# 目标仓库清单（Phase0 试点先填 1 个；platform 决定 Phase3 webhook 形态）
+repositories:
+  - name: <repo-name>
+    url: <git-url>
+    platform: gitlab        # gitlab | github | gitcode | gitee
+    branch: main
+    enabled: false          # 试点时改 true
+
+# 关键词初筛：中英双语；仅做候选召回，不做硬门槛（审核意见 P1-3）
+keywords:
+  decision_signals:
+    en: [because, instead of, workaround, "don't retry", trade-off, "decided to", "reverted to", idempotent]
+    zh: [因为, 改为, 规避, 不要重试, 权衡, 决定, 回退到, 幂等]
+  skip_patterns:            # 命中即跳过：版本号 / 格式化 / 纯文档
+    - "^chore\\(version\\)"
+    - "^docs?"
+    - "^(style|format):"
+
+# OpenViking 写入目标
+write:
+  uri_prefix: "viking://user/default/memories/entities/decisions/"
+  required_frontmatter: [decision_id, source_repo, commit_sha, created]
+  processing_mode: semantic_and_vectors
+
+# 去重：语义主键；AST 函数哈希仅标注重复模式（评审修订）
+dedup:
+  primary_key: "topic+conclusion 语义归一（ov search 查重）"
+  code_hash: auxiliary_only
+
+# 增量（Phase3）：SHA 幂等 + decision_id 版本链 + debounce（审核意见 P1-2）
+incremental:
+  idempotency_key: commit_sha
+  version_chain_field: decision_id
+  supersedes_field: supersedes
+  debounce_seconds: 300
