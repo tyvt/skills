@@ -1,3 +1,5 @@
+# zentao-resolve.mjs（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T07:54:40+08:00
@@ -15,6 +17,16 @@ DSH zentao-analyzer 技能下的固定 DBX 回写脚本，2026-11-10 降本审�
 
 ## 关系
 - DBX.md 回写段已改为「首选跑脚本，手工流程仅降级用」。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "脚本",
+  "name": "zentao_resolve_mjs",
+  "source_extraction_id": "7cbade9e69fc4f3fb8d82d9259412d8d",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

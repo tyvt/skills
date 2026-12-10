@@ -1,4 +1,4 @@
-# zhi2-maintenance
+# zhi2-maintenance（实体记录）
 zhi2-maintenance is a Java Spring Boot backend service in the 园区V2H5 system providing maintenance APIs and owner-facing miniapp interfaces.
 
 ## Deployment
@@ -26,12 +26,22 @@ zhi2-maintenance is a Java Spring Boot backend service in the 园区V2H5 system 
 - A 2026-12-08 database audit found zero UNLINKED applies with `biz_state=2/the_state=0`: every UNLINKED apply is `biz=0/the=1` (deleted), and every `biz=2/the=0` apply is LINKED, so no row satisfies `maintenance_project_code IS NULL` plus `bizState=2` plus `theState=0`.
 - Therefore `maintenanceApplyService.listProjectApply` returns `[]` for any `projectId`; the "select application" branch reached from budget/final-account announcement deep links is structurally unreachable, not a project-64162-only issue.
 
+## Configuration And Build
+- Spring application name is zhi2-maintenance; bean definition overriding is allowed; config file extension is yml.
+- Local startup requires `-Dfile.encoding=UTF-8` to avoid Nacos Chinese YAML `MalformedInputException`; Maven under MSYS requires `cmd.exe /c` because launching `mvn` through nohup failed with a Win32 error.
+- Nacos discovery and config server address is `nacos.${spring.profiles.active}.zhi.com`; username is nacos and password is stored as a privacy credential reference.
+- Nacos namespace for both discovery and config is `suzhou-yuanqu-benefit` on branch `develop/v2.6.2-yuanqu-wg`; branch `develop/v2.6.2-huishan` uses `wuxi-huishan-product`, which is wrong for the Suzhou Yuanqu benefit chain.
+- Parent sets `spring-cloud.version=2021.0.0` and `spring-cloud-alibaba.version=2021.1`; Nacos config/discovery starters resolve to 2021.1 and `nacos-client` to 2.0.4.
+- maven-jar-plugin adds a Class-Path manifest with `classpathPrefix=lib/` and `useUniqueVersions=false`; spring-boot-maven-plugin includes only dummy `nothing`, excluding normal JAR dependencies; maven-dependency-plugin copies dependencies to `${project.build.directory}/lib` during `prepare-package`.
+- Shared config data IDs are `application`, `shared-druid`, `shared-redis`, `shared-seata`, and `shared-sms`, each suffixed with `.${spring.cloud.nacos.config.file-extension}`.
+- Seata RPC logging level is error for `io.seata.core.rpc`; debug log path is `logs/${spring.application.name}/debug.log`.
+
 <!-- MEMORY_FIELDS
 {
   "category": "service",
   "name": "zhi2_maintenance",
-  "source_extraction_id": "4252a95ee8594ebfb71a4bd88c5d67a5",
-  "version": 6,
+  "source_extraction_id": "38695e9b739c4a668abb98a16a046383",
+  "version": 7,
   "memory_type": "entities"
 }
 -->

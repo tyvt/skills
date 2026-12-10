@@ -1,3 +1,5 @@
+# HANDOFF-CHAIN-bug6950-cancel-get-to-post-hop1（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T17:45:00+08:00

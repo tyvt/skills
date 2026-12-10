@@ -1,4 +1,4 @@
-# Suxiaofu
+# Suxiaofu（实体记录）
 HarmonyOS stageMode app at `D:\repository\suxiaofu` prepared for AppGallery release with Huawei production signing.
 
 ## Project Facts

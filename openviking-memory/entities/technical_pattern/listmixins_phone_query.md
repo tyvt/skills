@@ -1,3 +1,5 @@
+# ListMixins Phone Query Pattern（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T15:43:50+08:00

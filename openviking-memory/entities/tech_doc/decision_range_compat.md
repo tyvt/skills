@@ -1,4 +1,4 @@
-# Compatibilidade de criptografia na consulta de intervalo de decisão
+# Compatibilidade de criptografia na consulta de intervalo de decisão（记录）
 Investigação de 2026-12-09 no repositório estate-manage sobre a consulta de `decisionPlayerIdNumber` quando o login traz texto claro e o banco guarda ciphertext SM4.
 
 ## Contexto e objetivo

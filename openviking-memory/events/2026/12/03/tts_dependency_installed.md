@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-03, after the user reported 'No module named edge_tts', the missing dependency was identified: requirements.txt declared edge-tts>=6.1.9 but it had never been installed. edge-tts 7.4.2 was installed and source-side import edge_tts was verified.
 # 2026-12-03 (Thursday) ChatLog:
 **user**: No module named 'edge_tts'
@@ -13,6 +13,7 @@ On 2026-12-03, after the user reported 'No module named edge_tts', the missing d
 
 等安装完成：
 **assistant**: `edge-tts 7.4.2` 装好了。现在判断报错来源：用户报错很可能来自 exe（构建时环境无该模块，exe 未打包 edge_tts）。先验证源码侧导入已恢复，并检查 spec 是否已含 edge_tts（有，:9）→ 重建 exe 即可带上：
+
 
 <!-- MEMORY_FIELDS
 {

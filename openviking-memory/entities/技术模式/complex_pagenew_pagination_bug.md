@@ -1,3 +1,5 @@
+# Complex list wrong pageNew causes one row per page（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T04:57:18+08:00
@@ -23,6 +25,16 @@ In 苏住房G, multiple list requests mistakenly used POST /property/complex/pag
 - 所属项目：苏住房G
 - 验证证据：extracted source=cursor project=苏住房G
 - 来源会话：8bdf9717-be50-4471-8d56-923d2b2d1c5a
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "complex_pagenew_pagination_bug",
+  "source_extraction_id": "9d6a5afb1d8e4fd5a2e3955461234a78",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

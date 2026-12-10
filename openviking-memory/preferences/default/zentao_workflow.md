@@ -15,13 +15,14 @@
 - For `agent-browser` reproduction, first load `agent-browser skills get core`, use a11y snapshots and `@eN` refs to lock the page, record at least phenomenon, page, component, interface, and evidence path, and note site, login, browser, or non-reproducible failure reasons without blocking the plan; this read-only reproduction does not replace post-fix write-back or frontend validation gates.
 - When information is insufficient, check parent tasks (`parent`) and `zt_storyspec.spec`; use `git log --grep` for cross-project reuse.
 - Treat user-specified landing paths as hard constraints.
+- For bug reproduction that needs an address, account, or password, query the deployment panel first with `query_env.py <project> <env>` or the board `/api/state`, and take `frontend_url`, `backend_gateway`, and login information from it rather than guessing.
 
 <!-- MEMORY_FIELDS
 {
   "user": "default",
   "topic": "zentao_workflow",
-  "source_extraction_id": "a82a3403db584617918e040192b4af1e",
-  "version": 3,
+  "source_extraction_id": "606edb3592324417acdd65ab0919ab89",
+  "version": 4,
   "memory_type": "preferences"
 }
 -->

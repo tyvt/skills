@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-02，发现原 provider: ollama + model: bge-m3 导致 404 错误；修正为 provider: litellm、model: ollama/bge-m3、api_base: http://localhost:11434、api_key: no-key、dimension: 1024。
 # 2026-11-02 (Monday) ChatLog:
 **assistant**: 只剩 Embedding FAIL：`OpenAI API error: 404 page not found`。Ollama 现在 PASS（服务在跑），但 embedding 探活得到 404——说明 openviking 的 `ollama` embedder 走的路径和我测的 `/v1/embeddings` 不同，可能它把 api_base + 某路径拼成了不存在的 URL。
@@ -26,6 +26,7 @@ course全包搜 "ollama" 与 provider 工厂注册。
 **assistant**: 确认了 Ollama 的标准写法：`provider: litellm`、`model: <litellm_model>`（形如 `ollama/bge-m3`）、`api_key: "no-key"`、`api_base: http://localhost:11434`（**无 /v1**）。
 
 修正 ov.conf 的 embedding 块。注意 litellm provider 的 model 必须是 `ollama/bge-m3`。
+
 
 <!-- MEMORY_FIELDS
 {

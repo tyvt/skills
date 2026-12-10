@@ -1,3 +1,5 @@
+# vote.js misreads waiver location causing empty abstention param（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T22:42:08+08:00

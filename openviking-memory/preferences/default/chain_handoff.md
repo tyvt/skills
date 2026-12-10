@@ -1,6 +1,8 @@
-- Chain continuation prompts must not include maxHops and must not terminate due to hop count; termination only when section 4 incomplete items are cleared.
-- AGENTS.md P0 (2026-11-23) takes priority over older handoff-document rules that set maxHops=10 or hop>=10 termination.
-- Frontend validation gate: hold screenshot artifacts and do not declare a chain complete until the user confirms the verification gate.
+
+- 链式续接提示中不得包含 maxHops，也不得因跳数而终止；终止条件仅为第 4 节未完成项被清空。
+- AGENTS.md P0（2026-11-23）优先于设置 maxHops=10 或 hop>=10 终止的旧交接文档规则。
+- 前端验证门：保留截图产物，在用户确认验证门通过前不得宣告链路完成。
+
 
 <!-- MEMORY_FIELDS
 {

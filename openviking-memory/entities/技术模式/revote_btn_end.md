@@ -1,3 +1,5 @@
+# Revote Btn End Only（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T13:47:42+08:00
@@ -13,6 +15,16 @@ verdict_note: 太仓G ownerDecision/detail.vue 含 showRevote 与 decisionState 
 - 验证证据：extracted source=cursor session=01a8eeed-a239-440f-a22a-c0d4d152ab18
 - 涉及文件：ownerDecision/detail.vue、sortDecison/detail.vue、optionDecision/detail.vue、ownerDecision/index.vue、generalDecision/detail.vue、maintainDecision/detail.vue、router/index.js、sortDecison/index.vue
 - 所属项目：太仓G；来源会话：01a8eeed-a239-440f-a22a-c0d4d152ab18；代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "revote_btn_end",
+  "source_extraction_id": "753a048e5c3947b4b939168968e98562",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

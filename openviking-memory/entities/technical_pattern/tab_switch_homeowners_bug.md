@@ -1,3 +1,5 @@
+# Tab Switch Homeowners Info Bug（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T02:40:41+08:00

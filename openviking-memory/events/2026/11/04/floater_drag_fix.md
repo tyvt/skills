@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The HomeRobotFloater component in src/components/HomeRobotFloater/HomeRobotFloater.vue was adjusted: container changed to 114x152rpx, touch events update left/top (cover-view lacks transform support), release position cached in local storage key home_robot_floater_pos, and movement under 8px still triggers openHomeRobot click. The original 152x152 box with cover-image distorted the 50x67 vertical image jqr_2.png.
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】preference
@@ -8,6 +8,7 @@ The HomeRobotFloater component in src/components/HomeRobotFloater/HomeRobotFloat
 【涉及文件】D:/repository/苏住房C/zhi2-mobile-shimin/src/components/HomeRobotFloater/HomeRobotFloater.vue ; D:/repository/苏住房C/zhi2-mobile-shimin/src/pages/index/home.vue ; D:/repository/苏住房C/zhi2-mobile-shimin/src/utils/openAutomaticRobot.js ; D:/repository/苏住房C/zhi2-mobile-shimin/src/pages_tab/components/Home_Suzhufang.vue ; D:/repository/苏住房C/zhi2-mobile-shimin/src/utils/mainStaticPaths.js ; src/components/HomeRobotFloater/HomeRobotFloater.vue
 【来源会话ID】01a162cf-1392-70c5-a400-75f6929f5246
 【代码基线】none
+
 
 <!-- MEMORY_FIELDS
 {

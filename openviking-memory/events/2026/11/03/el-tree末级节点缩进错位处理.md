@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在苏住房G项目 zhi2-web-admin/src/views/system/regionBankAuth 的 type-left-tree（来源会话 042a2ba8，基线 864b409）发现：要求街道节点（最末级、无子节点）向右缩进一格，原用 display:none 隐藏 .el-tree-node__expand-icon 整块，因 el-tree 层级缩进靠图标盒子占位，去掉后该层文字左移、与上级同级。修复：对该层级写 `display: inline-block !important; visibility: hidden !important;` 保留占位仅隐藏图标内容，宽度仍由图标盒子提供，文字自然多缩进一格，无需补 padding（补 padding-left 会挤歪箭头列）。排查口径：el-tree 某层对齐不对先确认该层是否无 children，仅末级需此处理。
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】pattern
@@ -13,6 +13,7 @@
 【所属项目】苏住房G
 【来源会话ID】042a2ba8-8758-4813-bbd4-08a792c81b3c
 【代码基线】864b409
+
 
 <!-- MEMORY_FIELDS
 {

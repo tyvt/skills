@@ -1,3 +1,5 @@
+# langgraph-orchestrator（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T14:47:13+08:00
@@ -36,6 +38,16 @@ LangGraph+Magpie 多模型编排器，位于 D:\repository\skills\dsh\langgraph-
 
 ## 提交状态
 - 2026-11-25：commit c33d4395 已推送 origin/main，远端 SHA 与本地一致，工作区干净
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序/仓库",
+  "name": "langgraph-orchestrator",
+  "source_extraction_id": "2b023fef314a47ff8f7ffec192859473",
+  "version": 9,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 截至2026-11-05，用户确认修复函数式SelectDialog.open与组件版zs-select-dialog.vue不一致问题：去掉list-card线框、分页移至表格外独立行并补样式、底栏恢复居中、删除compact特例覆盖，保留clientPagination逻辑，刷新后与其他zs-select-dialog弹窗一致。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】bug
@@ -10,6 +10,7 @@
 【来源会话ID】81825ca3-8f1a-442f-a106-ef98a5c8c238
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

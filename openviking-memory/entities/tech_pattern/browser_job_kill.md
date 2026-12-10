@@ -1,4 +1,4 @@
-# Agent Browser Job Kill Risk
+# Agent 浏览器 Job Kill Risk
 When using agent-browser for real-device verification, job_kill can terminate Chrome and corrupt the browser session.
 
 ## Root Cause

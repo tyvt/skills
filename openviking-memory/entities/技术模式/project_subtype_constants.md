@@ -1,3 +1,5 @@
+# project subtype constants（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T08:26:24+08:00
@@ -18,6 +20,16 @@ verdict_note: 实机核对：引用文件 2/2 在 D-/repository 命中，关键�
 - 验证：d9d55de8 诉求1-2 定义 UI 与 projectSubType，最终结论只改两页及五级硬编码。
 - 涉及文件：zhi2-web-admin/src/views/property/complex/detail.vue、property/complexChange/detail.vue、components/projectTypeConstants.js。
 - 所属项目：园区公共收益；来源会话：d9d55de8-ed79-48f5-8bf7-19bf90a396e9；代码基线：7458acc
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "project_subtype_constants",
+  "source_extraction_id": "04f44256a020407aa30d82b50cc89746",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

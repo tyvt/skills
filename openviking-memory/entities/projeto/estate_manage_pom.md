@@ -1,4 +1,4 @@
-# estate-manage POM parent
+# estate-manage POM parent（记录）
 O repositório Maven estate-manage teve em 2026-12-09 um build falsamente verde causado por pais de POM incompatíveis e por um script de CI que escondeu a falha.
 
 ## Diagnóstico do build

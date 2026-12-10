@@ -1,4 +1,4 @@
-# Stock Dashboard Chart Fix Handoff
+# Stock Dashboard Chart Fix 交接
 This handoff chain records the 2026-11-30 chart-overlap and report-localization work on the stock dashboard.
 
 ## Goal And Scope

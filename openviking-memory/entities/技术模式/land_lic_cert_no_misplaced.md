@@ -1,3 +1,5 @@
+# Land use planning license property cert number misplaced（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T04:22:22+08:00
@@ -23,6 +25,16 @@ In 苏州市房地产监测V3, `BaseLandLicForm.vue` and `changeDetail.vue` plac
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：2ad09f88-3393-44cf-96b0-eda0601788c6
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "land_lic_cert_no_misplaced",
+  "source_extraction_id": "40b50386543f48a8aa414293683a2a75",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

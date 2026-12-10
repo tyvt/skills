@@ -1,4 +1,4 @@
-# zhi2-mobile-shimin
+# zhi2-mobile-shimin（实体记录）
 Su Housing owners' H5/uni-app Vue3 app for initiatives and signatures at D:\repository\苏住房C\zhi2-mobile-shimin, with backend transaction/push services on gitlab.zhi.com.
 
 ## Identity And Origin
@@ -14,22 +14,25 @@ Su Housing owners' H5/uni-app Vue3 app for initiatives and signatures at D:\repo
 - Gitee was an obsolete personal fork; correct destination was origin at gitlab.zhi.com. Deployment used nginx UI/admin port 9000, site 家园区一网通办H5.conf, D:\nginx, listen 8093, base `/wechatapph5/`, root project dist; main branch dev-v; bun and eslint installed at parent root required running there.
 
 ## Build And Scripts
-- H5 builds wrote to parent repo `../dist` (苏住房C/dist), while nginx served zhi2-mobile-shimin/dist; sync was required before local browser verification.
+- The project builds only to mp-weixin (package.json:5-6), with no H5 or App targets; build output was written to parent repo `../dist` (苏住房C/dist), while nginx served zhi2-mobile-shimin/dist, so sync was required before local browser verification.
 - package.json named `uni-preset-vue` version `0.0.0`; `dev` ran `uni -p mp-weixin --outDir ./dist`; `build` ran `uni build -p mp-weixin --outDir ../dist` then prune-main-static.mjs, merge-main-leaks.mjs, relocate-datetime-picker.mjs, relocate-z-paging.mjs, relocate-uni-icons.mjs, restore-main-vendor-deps.mjs, prune-component-wxss-leak.mjs, validate-dist.mjs, and prune-orphan-assets.mjs.
 - Other scripts: `compress:images` (`node scripts/compress-images.mjs`), `size:main` (`node scripts/size-main-package.mjs`), `size:owner` (`node scripts/size-owner-package.mjs`), `lint:fix` (`eslint --ext .js,.vue src/ --fix`), `type-check` (`vue-tsc --noEmit`), and `prepare` (`husky install`); lint-staged ran `npx eslint --fix` on `src/**/*.{js,vue}`.
 - Runtime dependencies: @dcloudio/uni-app, @dcloudio/uni-components, @dcloudio/uni-h5, and @dcloudio/uni-mp-weixin 3.0.0-3080720230703001; @dcloudio/uni-ui 1.4.28; dayjs 1.11.9; echarts 5.4.1; md5 2.3.0; pinia 2.0.32; vue 3.2.45; and z-paging ^2.8.8.
 - QuestionDetail is in pages_my at `#/pages_my/onlineService/QuestionDetail`; news detail also exists as `pages/news/detail`.
 
-## References
+## Verification And References
+- mp-weixin wxss/wxml output cannot be rendered in a browser, so agent-browser real-device screenshots are unavailable.
+- Verification uses a build plus a wxss/wxml artifact double-check; real-device visual acceptance for long titles, small screens, and enlarged system fonts is manual by the human.
+- Build checks include zero broken component references and validate-dist checks.
+- Package size checks passed: MAIN upload estimate 2007.2KB and pages_owner upload estimate 2037.1KB.
 - Visit-log details, technical patterns, UI precedents, and incidents are in `registros_zhi2_mobile`; planning conventions, front-end validation, and the 苏住房C write gate are in `plano_suzhufang_c`.
-
 
 <!-- MEMORY_FIELDS
 {
   "category": "project",
   "name": "zhi2_mobile_shimin",
-  "source_extraction_id": "2df856f20f6f49aa9a665799e11ff264",
-  "version": 33,
+  "source_extraction_id": "eb40d64555464553b511e1aa0731ae5f",
+  "version": 34,
   "memory_type": "entities"
 }
 -->

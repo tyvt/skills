@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在 2026-11-02，用户记录了文件 guaranteeDepositAgreement/detail.vue 中缺失的电话格式校验的修复。contactPhone 和 propertyContactPhone 的校验仅包含必填性，缺少格式校验。添加了全局正则 patterns.contactPhone 用于校验手机、固定电话和8位数字号码。涉及文件: d:/repository/榆林G/zhi2-web-admin/src/views/maintenance/guaranteeDepositAgreement/detail.vue, d:/repository/榆林G/zhi2-web-admin/src/views/company/companyManagement/components/detail.vue, d:/repository/榆林G/zhi2-web-admin/src/patterns/index.js, d:/repository/榆林G/zhi2-web-admin/src/mixins/detailMixins.js。来源: cursor 会话 ea514d30-3de8-4e8a-beb7-f0690c0e8a2b。
 # 2026-11-02 (Monday) ChatLog:
 **user**: 【记忆类型】bug
@@ -7,6 +7,7 @@
 【验证证据】extracted source=cursor session=ea514d30-3de8-4e8a-beb7-f0690c0e8a2b
 【涉及文件】d:/repository/榆林G/zhi2-web-admin/src/views/maintenance/guaranteeDepositAgreement/detail.vue ; d:/repository/榆林G/zhi2-web-admin/src/views/company/companyManagement/components/detail.vue ; d:/repository/榆林G/zhi2-web-admin/src/patterns/index.js ; d:/repository/榆林G/zhi2-web-admin/src/mixins/detailMixins.js ; guaranteeDepositAgreement/detail.vue
 【来源会话ID】ea514d30-3de8-4e8a-beb7-f0690c0e8a2b
+
 
 <!-- MEMORY_FIELDS
 {

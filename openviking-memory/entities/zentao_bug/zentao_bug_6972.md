@@ -1,4 +1,4 @@
-# Zentao Bug 6972
+# 禅道 Bug 6972
 Zentao bug 6972 is the resolved/fixed required-validation issue for the "Payee Account Opening Bank" field on the Huishan Phase II G zhi2-web-admin expenditure contract filing detail add page.
 
 ## Identity
@@ -9,7 +9,6 @@ Zentao bug 6972 is the resolved/fixed required-validation issue for the "Payee A
 ## Status
 - Zentao state was resolved/fixed on 2026-11-25, with resolvedBy tiany and assignedTo zhoudongdong; openedBy was zhoudongdong.
 - Audit status was valid as of 2026-11-28T17:52:46+08:00, confirming detail.vue contained the required item and the Zentao state matched the record.
-
 
 <!-- MEMORY_FIELDS
 {

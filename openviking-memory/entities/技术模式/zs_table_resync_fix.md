@@ -1,3 +1,5 @@
+# zs table resync fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T21:14:11+08:00
@@ -22,6 +24,16 @@ verdict_note: 实机核对：所属项目仓库命中记忆所述关键标识，
 - 验证：综合查询列表小计行对齐正常
 - 涉及文件：src/components/zs-table/zs-table.vue、zs-table-column/zs-table-column.vue、src/mixins/table.js；业务页 query/index.vue 未修改
 - 所属项目：园区公共收益；来源会话：e46fb06f-9444-4980-9554-1217995da3ec；代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "zs_table_resync_fix",
+  "source_extraction_id": "e1adb89c6aad4357a6a61f939a5b1749",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

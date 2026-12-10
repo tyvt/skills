@@ -1,3 +1,5 @@
+# Collapse Label-Left Bottom Spacing Reset（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T05:44:13+08:00

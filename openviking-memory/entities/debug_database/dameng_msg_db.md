@@ -1,4 +1,4 @@
-# Dameng SYS_MSG Debug Database
+# Dameng SYS_MSG Debug 数据库
 A Dameng test database used to probe COMMON_FRAMEWORK.SYS_MSG msgUrl rows for 园区V2H5 zt1497 announcement testing.
 
 ## Connection

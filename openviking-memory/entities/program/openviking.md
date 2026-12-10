@@ -1,3 +1,5 @@
+# OpenViking Memory Server（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T06:16:07+08:00

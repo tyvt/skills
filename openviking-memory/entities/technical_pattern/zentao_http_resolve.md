@@ -1,3 +1,10 @@
+# 禅道 HTTP Resolution
+
+---
+audit_status: valid
+last_checked: 2026-12-10T15:12:52+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # Zentao HTTP Resolution
 Zentao bug resolution from active to resolved with a solution requires HTTP form submission; DBX bypasses must also write `zt_action` in the same transaction.
 
@@ -21,7 +28,6 @@ Zentao bug resolution from active to resolved with a solution requires HTTP form
 - Solution comments use three parts: root cause (mechanism), fix (file/interface/field), and commit ID.
 - `assignedTo` follows "who reported it verifies it" by returning to the reporter; state this choice in reports.
 - Parse zui-create component JSON with regex extraction → `html.unescape` → `json.loads` → select `items` by `name`.
-
 
 <!-- MEMORY_FIELDS
 {

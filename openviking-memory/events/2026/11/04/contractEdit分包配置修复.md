@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户将 contractEdit 加入 src/constants/rent/subPackages.js 的 pages 数组（位于 myContractDetail 后），修复分包页面未注册导致的 page not found；需重新跑 pnpm dev:mp-weixin 生成 pages.json，之后跳转 /pages-rent/contractEdit?id=xxx 正常打开编辑页。报告于 2026-11-04。
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】bug
@@ -10,6 +10,7 @@
 【来源会话ID】a4715fcd-270b-447b-81e1-9e8eccd9d56c
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

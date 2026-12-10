@@ -1,3 +1,5 @@
+# zs-dialog scroll mode causes content clipping on specific branch（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T22:20:01+08:00

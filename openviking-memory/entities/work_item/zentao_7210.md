@@ -1,4 +1,4 @@
-# ZenTao 7210
+# 禅道 7210
 ZenTao 7210 removed interest fields from the owner account opening-detail dialog on 2026-12-03.
 ## Change
 - Excluding a template in OpenDetailDialog.vue removed "是否结息/结息类型" from view and edit modes in owner account "开户详情".
@@ -8,7 +8,6 @@ ZenTao 7210 removed interest fields from the owner account opening-detail dialog
 - Submodule 7c752d5f was pushed to develop/v2.6.2-suzhufang-maintain.
 - The parent pointer was not updated.
 - ZenTao was resolved/fixed with fileID 25560.
-
 
 <!-- MEMORY_FIELDS
 {

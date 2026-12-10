@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-12-07, the release build still failed at SignHap with error 00303116 after .sign\sign-config.json5 was removed and the directory was empty; the assistant concluded DevEco required encrypted signing passwords of at least 32 characters and began investigating the encryption method.
 # 2026-12-07 (Monday) ChatLog:
 **user**: > hvigor [33mWARN: A configuration with the same name 'default' exists in sign-config.json5. The configuration in sign-config.json5 takes precedence.[39m
@@ -65,6 +66,7 @@ Collect output with job_output, or stop the command with job_kill. job_kill term
 **assistant**: The recursive search over the whole DevEco Studio dir is too slow. Let me kill it and check the error code definition, then decide the encryption approach.
 **user**: requested cancellation of job bash-0d7744aff4344b5b
 **assistant**: The <32-char check means DevEco requires **encrypted** passwords (`0000001B...` format), not plaintext. Let me check memory and the web for the encryption method.
+
 
 <!-- MEMORY_FIELDS
 {

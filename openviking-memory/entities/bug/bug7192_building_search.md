@@ -1,4 +1,4 @@
-# Bug 7192 Fuzzy Building Number Search
+# Bug 7192 Fuzzy Building Number Search（记录）
 Owner committee election voting details cannot fuzzy-search building numbers in the decision range; the root cause is an exact-match SQL filter in the backend mapper.
 
 ## Description
@@ -20,7 +20,6 @@ Owner committee election voting details cannot fuzzy-search building numbers in 
 ## Chain State
 - chain_id=bug7192-表决详情楼幢号模糊搜索, hop=1 of maxHops=10, with eight unfinished items; the chain continues.
 - A markdown handoff was written for hop=2 and scheduled with a fresh DTSTART; no production code was changed.
-
 
 <!-- MEMORY_FIELDS
 {

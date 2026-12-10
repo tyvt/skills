@@ -1,3 +1,6 @@
+# 需求 1596 交接 Chain
+
+
 # Requirement 1596 Handoff Chain
 This handoff chain records committee-count three-end redesign build, registration, capture attempts, evidence, and next hops for Requirement 1596.
 

@@ -1,18 +1,20 @@
-# Dota2Helper Chinese Name Table Wipe
-The Dota2Helper database lost its original 3710 Chinese names when `upsert_names` ran a full DELETE instead of a merge.
 
-## Root Cause
-- `upsert_names` used full DELETE semantics, removing 127 original Chinese hero names (category `hero`) and 3583 name entries (category `name`) from the database.
-- The `.bad` backup database still held the original names, confirming the wipe had occurred.
-- After the wipe, `name_map` contained only ability and item id mappings, with no Chinese hero names left.
+# Dota2Helper 中文名称表清空事故
+当 upsert_names 执行全表 DELETE 而非合并时，Dota2Helper 数据库丢失了原有的 3710 个中文名称。
 
-## Fix
-- Replaced the full-delete behavior in `refresh_hero_builds` with `merge_names` semantics so refreshes cannot wipe the name table again.
-- Restored names from backup to a total of 7440 entries: 3710 original plus 3730 id mappings.
-- Updated the GUI dropdown to read Chinese names from the `hero` category; `to_zh('Anti-Mage')` correctly returns `敌法师`, and the console mojibake was only an encoding artifact.
+## 根因
+- upsert_names 采用全量 DELETE 语义，从数据库中删除了 127 个原有中文英雄名称（类别 hero）与 3583 条名称记录（类别 name）。
+- .bad 备份数据库仍保留着原始名称，证实清空确实发生过。
+- 清空后，name_map 只剩技能与物品 id 映射，不再有任何中文英雄名称。
 
-## Project Context
-- Project: Dota2Helper at D:/plan/dota2-helper/, chain_id Dota2HelperHeroBuild.
+## 修复
+- 把 refresh_hero_builds 中的全删行为替换为 merge_names 语义，使刷新不会再清空名称表。
+- 从备份恢复名称，总计 7440 条：3710 条原始名称加 3730 条 id 映射。
+- 更新 GUI 下拉框，从 hero 类别读取中文名称；to_zh('Anti-Mage') 正确返回 敌法师，控制台乱码仅是编码显示问题。
+
+## 项目背景
+- 项目：Dota2Helper，位于 D:/plan/dota2-helper/，chain_id Dota2HelperHeroBuild。
+
 
 <!-- MEMORY_FIELDS
 {

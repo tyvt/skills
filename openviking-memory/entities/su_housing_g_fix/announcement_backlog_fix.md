@@ -1,4 +1,4 @@
-# ZenTao 7106 announcement and backlog fix
+# 禅道 7106 announcement and backlog fix
 苏住房G property handheld B-end fix for ZenTao 7106: the announcement publish unit rendered the literal "发布单位", and clicking back caused a 404 on /property/backlog/statistics.
 
 ## Problem and scope

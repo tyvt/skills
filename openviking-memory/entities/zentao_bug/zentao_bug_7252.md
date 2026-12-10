@@ -1,4 +1,4 @@
-# ZenTao Bug 7252/7253 Flood Five-Subject Pre-Flood Inspection Split
+# 禅道 Bug 7252/7253 Flood Five-Subject Pre-Flood Inspection Split
 Suzhou flood C-end H5 (zhi2-mobile-query-h5-c) task to dynamically show pre-flood inspection entries by G-end menu permissions, jump with subject, and use /v2.0 API paths; as of 2026-12-04 it is at handoff chain bug7252-flood-five-subject hop7, with the post-change build passed and the frontend verification gate still pending.
 
 ## Goal And Scope
@@ -17,7 +17,6 @@ Suzhou flood C-end H5 (zhi2-mobile-query-h5-c) task to dynamically show pre-floo
 - Section 4 todo 1 (post-change build with watchdog confirming exit 0): done.
 - Section 4 todo 2 (frontend verification gate): deploy panel address → agent-browser real-machine verification of multi-card + subject jump + Network assertions → screenshot self-check → send session → user confirmation; the agent-browser skill was being loaded and verification had not started.
 - Section 4 todo 3: after user confirmation, commit/push dev, write back ZenTao 7252/7253 with screenshots, then clean artifacts.
-
 
 <!-- MEMORY_FIELDS
 {

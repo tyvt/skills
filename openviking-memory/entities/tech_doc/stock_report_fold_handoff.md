@@ -1,4 +1,4 @@
-# Stock Dashboard Report Fold Handoff
+# Stock Dashboard Report Fold 交接
 This handoff chain records the 2026-11-30 fold-table data merge and the later 2026 quarterly-report fix on the stock dashboard.
 
 ## Requirements And Data
@@ -28,7 +28,6 @@ This handoff chain records the 2026-11-30 fold-table data merge and the later 20
 - No annual row means no total row for 2026, which was expected; `has2026=False` in static grep was a false negative because 2026 is generated at runtime by JS.
 - The stale browser-open job was killed, 13 TEMP artifacts with the `stock-` prefix were deleted after a TEMP scan and direct glob check, and final checks confirmed the fix logic in both files.
 - The chain terminated with section 4 cleared and no next hop.
-
 
 <!-- MEMORY_FIELDS
 {

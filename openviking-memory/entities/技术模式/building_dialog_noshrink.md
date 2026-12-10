@@ -1,3 +1,5 @@
+# building dialog noshrink（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T07:48:09+08:00
@@ -31,6 +33,16 @@ verdict_note: views/components/BuildingTable.vue-220/229 命中 flex-shrink-0、
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区公共收益
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "building_dialog_noshrink",
+  "source_extraction_id": "ccbd39c039a14bdfb4f33ad7c92e7d5f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

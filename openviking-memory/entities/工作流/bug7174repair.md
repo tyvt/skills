@@ -1,4 +1,4 @@
-# bug7174repair
+# bug7174repair（实体记录）
 `chain_id=bug7174repair` 是围绕禅道 bug 7174 的多跳修复链路，按交接文档第 4 节待办推进至实质完成。
 
 ## 链路规则与目标
@@ -16,6 +16,16 @@
 ## 收尾
 - §4 待办实质完成：P0/P1/P3 已完成，P2 未重试但保留等价验证。
 - §4 不再排 hop5；若需补“报事报修详情 ImageGrid”实机录屏，需先解决 8187 token/详情数据加载，可另开单。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "工作流",
+  "name": "bug7174repair",
+  "source_extraction_id": "91de78ea610d4ec8bf881ed9cada6cba",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

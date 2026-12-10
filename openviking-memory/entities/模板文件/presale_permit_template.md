@@ -1,3 +1,5 @@
+# presale-permit-template.docx（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T17:48:52+08:00
@@ -16,6 +18,16 @@ verdict_note: zhi3-presale 中 PresaleDocRenderEngine.java 与 resources/templat
 ## Relations
 - 属于 苏州市房地产检测V3后端仓库 的 zhi3-presale 子仓
 - 修复提交为 5db26c36，仅改动此文件
+
+<!-- MEMORY_FIELDS
+{
+  "category": "模板文件",
+  "name": "presale_permit_template",
+  "source_extraction_id": "cf26555d96ca43f2a272f26cfe3a0f2c",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

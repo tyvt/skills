@@ -1,3 +1,5 @@
+# Receipt Button Outside Disabled Form（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T21:56:02+08:00

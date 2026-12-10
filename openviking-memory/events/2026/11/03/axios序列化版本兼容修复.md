@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在苏住房G项目 zhi2-web-admin 前端中，列表页 created 阶段调用 getList 时直接抛出 AxiosError: options must be an object，列表空白。根因为项目实际使用 axios 0.28，而请求封装里传了老版本的函数签名 paramsSerializer，新版把 serializer 当对象处理从而报错。修复方式为移除 request.js 中的自定义 paramsSerializer，改为在 getQueryParams 里手工将数组参数 join 成逗号串（如 propertyTypes=low,multi、complexIds=1,2,3），不再出现 xxx[] 键。来源会话 466205e5，代码基线 4fad664。
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug

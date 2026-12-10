@@ -1,7 +1,10 @@
+# Suzhou Housing G-end（记录）
+
+
 # Suzhou Housing G-end
 The project is the Suzhou Housing G-end management H5 front end built around the zhi2-web-admin submodule.
 
-## Scope and Structure
+## 范围 and Structure
 - The local workspace is `D:/repository/苏住房G`, the submodule is `D:/repository/苏住房G/zhi2-web-admin`, and the project shares the submodule with the portal project while keeping branches and deployment independent.
 - It covers real estate contracts, enterprise registration, monthly reports, evaluation, asset/fund panoramic supervision, and accumulated debugging/refactoring/bugfix workflows; it has six company pages under `src/views/company/`.
 - Routes are registered dynamically from backend menus and file paths act as route paths such as `company/companyManagement/property`; list/detail code builds REST paths through `src/mixins/table.js` as `/${moduleName}/${businessName}/${apiSuffix}`, with no separate `src/api/company/*.js` definitions.
@@ -35,6 +38,16 @@ The project is the Suzhou Housing G-end management H5 front end built around the
 - On 2026-11-13 `vite.config.js` `svgoOptions` changed from only `removeViewBox` to preset-default with `removeViewBox:false`; 410 SVG icons went from about 1804KB to about 727KB, `npm run build` from about 150 seconds to 107.5 seconds (about 28% saving), and icon symbols with viewBox remained complete.
 - Audit notes: 2026-11-27T10:42:53+08:00 marked the entity valid after 23/35 core symbol hits in the Yuanqu public benefits repository for accountcancel, accountopen, accountquery, and accrefund; 2026-11-26T22:46:08+08:00 marked the project valid because commits 8992db265, cc496589e, 1b3c7f6c5, and 1df2da437 plus terminalUser.js/passwordReset.js were found; 2026-11-27T21:57:26+08:00 marked deployment facts valid after vite-build.mjs, the zhi2-web-admin submodule, and dist path were found, while the svgoOptions detail was not directly present in current build config.
 - As of 2026-12-07, other branch log entries included 72ca65acd for bug 7283 public-link login dialog, 86b82df2a for zs-table `container-height` dialog-table scrolling, 7c752d5fc for ZenTao 7210 removal of the interest settlement field from account opening details, and e34218dcf for elevator account opening tree-node empty-name fallback; browser reproduction in this session was blocked by `net::ERR_BLOCKED_BY_CLIENT` with no interactive elements, and a background browser job cancellation was requested.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "software_project",
+  "name": "苏住房G",
+  "source_extraction_id": "188ebb4c8c2d4a09aac084bf12693b2e",
+  "version": 5,
+  "memory_type": "entities"
+}
+-->
 
 
 <!-- MEMORY_FIELDS

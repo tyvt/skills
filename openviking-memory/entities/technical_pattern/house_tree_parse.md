@@ -1,3 +1,5 @@
+# House Select Dialog tree param missing and list parse heuristic bug（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T17:12:56+08:00

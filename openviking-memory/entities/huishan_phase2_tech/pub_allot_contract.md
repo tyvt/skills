@@ -1,12 +1,15 @@
+# Fund Allotment No-Contract Frontend（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T09:15:05+08:00
 verdict_note: filterZeroRemain、remainApplyAmount、contractReservedAmount、haveWithdrawAmount 均命中，pubAllotNotice 等文件齐全
 ---
+
 # Fund Allotment No-Contract Frontend
 Huishan Phase 2G zhi2-web-admin Zentao task 2393 implemented no-contract fund allotment applications and multiple withdrawals against one contract.
 
-## Requirements and Changes
+## 需求 and Changes
 - Zentao task 2393: "Frontend [Huishan Property Management] Fund Allotment Supports No-Contract Application and Multiple Contract Withdrawals".
 - Branch: `develop/v2.6.2-huishan`; project: Huishan Phase 2G / zhi2-web-admin.
 - Reference: Suzhufang G task 2104 commits `dbd161219+7b937cd63` (`pubAllotNotice/detail.vue`, `index.vue`, `pubExpenditureContract/detail.vue`) were ported by three-way `git merge-file`.

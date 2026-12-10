@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The full merge of develop/v2.6.1 to develop/v2.6.2 had many conflicts; the team switched to cherry-picking fix commits 666278cd7 and 199b0430b into develop/v2.6.2 and develop/v2.6.2-yulin. Local env/.env proxy changes were identified as dev config and not committed; workspace was switched back to develop/v2.6.1.
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】workflow

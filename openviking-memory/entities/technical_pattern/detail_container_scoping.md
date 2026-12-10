@@ -1,3 +1,5 @@
+# Detail Container Height Scoping Fix（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T13:15:28+08:00

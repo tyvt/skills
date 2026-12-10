@@ -1,3 +1,5 @@
+# litellm（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T10:44:26+08:00
@@ -14,6 +16,16 @@ verdict_note: 工具/偏好/知识类记忆，核心符号在 skills 与 OpenVik
 ## 配置映射
 - 正确写法：provider: litellm, model: ollama/bge-m3, api_key: "no-key", api_base: http://localhost:11434
 - provider: "ollama" 不在 litellm 触发条件内，会导致 404 错误
+
+<!-- MEMORY_FIELDS
+{
+  "category": "模型桥接库",
+  "name": "litellm",
+  "source_extraction_id": "7e51d92889ed442aba7030e94557ef24",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

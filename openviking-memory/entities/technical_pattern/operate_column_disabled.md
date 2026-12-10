@@ -1,3 +1,5 @@
+# zs-operate-column Disabled Still Triggers Delete（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-25T19:35:42+08:00

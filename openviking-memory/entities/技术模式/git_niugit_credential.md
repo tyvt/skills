@@ -1,4 +1,4 @@
-# niugit Credential Helper Failure
+# niugit Credential Helper 失败
 DSH Web niugit push failed when PATH lacked standard Git bin and the configured credential.helper=manager could not find git-credential-manager.exe, causing 'credential-manager is not a git command' and frequent timeouts with exit 124.
 
 ## Diagnosis
@@ -19,6 +19,26 @@ DSH Web niugit push failed when PATH lacked standard Git bin and the configured 
 - New sessions need no DSH Web restart because the prepared shell changed; niubash reinstall/rebuild requires rerunning the copy or maintenance script C:\Users\Administrator\.dsh\scripts\ensure-niubash-git-credential.sh (pending user confirmation because plan-gate was not saved).
 - Uncommitted changes and untracked anomalies in the 防汛C端 workspace were unrelated to push.
 - As of 2026-11-30, global credential.helper was permanently changed from manager to wincred; the manager alias and PATH workarounds are no longer needed, so push directly.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "git_niugit_credential",
+  "source_extraction_id": "41d340c646e04068b6134bfc5f807945",
+  "version": 9,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "git_niugit_credential",
+  "source_extraction_id": "41d340c646e04068b6134bfc5f807945",
+  "version": 9,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

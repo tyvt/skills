@@ -1,4 +1,4 @@
-# Suzhou Flood-Control C-End API-Mocked E2E
+# Suzhou Flood-Control C-End API-Mocked E2E（记录）
 API-mocked Playwright E2E tests for the Suzhou flood-control C-end H5 run without a real backend or login state.
 
 ## Test Setup
@@ -15,6 +15,16 @@ API-mocked Playwright E2E tests for the Suzhou flood-control C-end H5 run withou
 - `src/utils/request.ts` persists the token under key `flood-token-v1` through `getToken`/`setToken`/`clearToken` backed by `authStorage`, and sends it as `Authorization: Bearer <token>` with a `zhi-project-id` header.
 - URL token parameters are supported: `peekUrlToken` reads `?token=xxx` or `#/...?token=xxx` after trim, tolerates failed `decodeURIComponent`, takes the first repeated token, and returns null when missing or empty; `stripUrlToken` removes it.
 - The e2e scan listed `remote.spec.ts` and `visual.spec.ts` plus `bug6956-dual-session.spec.ts`, `ios-input-zoom.spec.ts`, `monthly-report-3098.spec.ts`, `portal-richtext.spec.ts`, and `shuzhi-permission.spec.ts`.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "zhi2_flood_mocked_e2e",
+  "source_extraction_id": "4a06f96375084979b9fd7a6566e04795",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户在产品2.0项目的 zhi2-web-admin 中修复了 Vite 接口代理失效问题。原因：VITE_APP_BASE_API 配置为 api/v2.0（无前导斜杠），而浏览器请求路径以 /api/v2.0/ 开头；Vite 用 req.url.startsWith(代理key) 匹配，导致代理规则永远匹配不上，请求落到前端静态资源。修改：在 vite.config.js 增加 normalizeProxyContext，将 api/v2.0 规范化为 /api/v2.0 再作为代理 key，与 req.url 一致。涉及文件 vite.config.js、env/.env、src/api/index.js、src/utils/request.js、env、package.js 等。完成于 2026-11-05。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】317d62ff-fec1-4cf3-a02d-1ac604d82396
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

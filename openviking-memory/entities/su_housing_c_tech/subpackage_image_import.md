@@ -1,3 +1,5 @@
+# Subpackage Image Relative Path Mis-resolved to Main Package（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T13:48:02+08:00

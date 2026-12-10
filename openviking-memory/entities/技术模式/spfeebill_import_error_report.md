@@ -1,3 +1,5 @@
+# spfeebill import error report（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T15:12:57+08:00
@@ -28,6 +30,16 @@ verdict_note: 产品2.0 downloadGet@main.js、errorReportUrl/errorSummary@import
 - 文件：`spFeeBill/components/import.vue`、`importUploadDialog.vue`
 - 所属项目：产品2.0；来源会话：17074586-b181-47e4-98de-bff948d7a54e、a10aadfb-a1ed-4720-8d24-06f8099d14c1、e7bc06b9-bcea-4473-b16e-d02f4f8e8045；代码基线：none
 - 验证证据：extracted source=cursor project=产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "spfeebill_import_error_report",
+  "source_extraction_id": "93fc02dc1e89499999a4e056d2d8c26e",
+  "version": 3,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# ZenTao 1552 Watermark Handoff
+# 禅道 1552 Watermark 交接
 ZenTao story 1552 required property handheld repair/report work orders and inspection/maintenance/annual-check photos to force camera capture plus time/detailed-address watermarks, with "定位失败" shown when location fails and time always generated; the owner side was already done and the B side copied it; on 2026-12-02 hop7 completed ZenTao attachment writeback and artifact cleanup, terminating the chain with no next hop.
 
 ## Requirements and chain

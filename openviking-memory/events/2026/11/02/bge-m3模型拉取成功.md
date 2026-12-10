@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-02，course 指示拉取 bge-m3 嵌入模型（约 1.2GB、1024 维），成功落入 Ollama，验证两种接口均返回 1024 维向量。
 # 2026-11-02 (Monday) ChatLog:
 **assistant**: Ollama 服务已跑（11434，v0.40.13），无模型。拉 `bge-m3`（1024维，中文强，约 1.2GB）。后台。
@@ -9,6 +9,7 @@ course拉取 bge-m3 模型。
 先确认 bge-m3 拉取进度和 Ollama 的 embedding 接口行为。
 **assistant**: 还在下载中（模型列表还空）。继续等，给足时间。
 **assistant**: bge-m3 拉取成功（1.2GB 完成，success）。exit 1 只是进度条 stderr。验证模型存在并测 embedding 接口。
+
 
 <!-- MEMORY_FIELDS
 {

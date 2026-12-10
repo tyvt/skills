@@ -1,4 +1,4 @@
-# Bug 7174 Repair Upload
+# Bug 7174 Repair Upload（记录）
 ZenTao 7174 on 2026-12-02 concerned repair upload broken images and DB paths in zhi2-mobile-shimin.
 
 ## Code Paths
@@ -15,7 +15,6 @@ ZenTao 7174 on 2026-12-02 concerned repair upload broken images and DB paths in 
 - `uni build` succeeded and `http://localhost:8187/` served the latest build version `d6a0786f`.
 - The panel test account could fill forms but was blocked by arithmetic captcha `0+2=?` with `type="number"` allowing digits only, so the fix did not land and was handed off hop1/10 with `HANDOFF-CHAIN-bug7174repair-hop1-20261202-1825.md`, schedule 18:25:04 / `schedule-28203e14`, and session `session-30a00185`.
 - After login, the next step was to decide relative resolution versus object missing, then change `ZsUploader` rawUrl/emit/delete matching and perhaps `ImageGrid.preview`, rebuild, screenshot, confirm, push, and write back.
-
 
 <!-- MEMORY_FIELDS
 {

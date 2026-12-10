@@ -1,3 +1,5 @@
+# spfeebill import back fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T19:16:20+08:00
@@ -20,6 +22,16 @@ verdict_note: 产品2.0 spFeeBill/components/import.vue 命中 navigateBack、ba
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "spfeebill_import_back_fix",
+  "source_extraction_id": "0c68f37893bd423c9f021395ed8710bb",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

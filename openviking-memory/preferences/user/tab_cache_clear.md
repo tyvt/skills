@@ -3,8 +3,10 @@ audit_status: valid
 last_checked: 2026-11-29T17:45:55+08:00
 verdict_note: 苏住房C useBoundProjects.js 含 clearProjectInfo/projectList，utils/tabBar.js 含 onTabPageShow，缓存清理描述属实
 ---
-- In useBoundProjects.js, when the bound community list API returns empty, call userStore.clearProjectInfo() to clear the cached community info and keep projectList as a module-level singleton.
-- In tabBar.js, add onTabPageShow() that on each of the five tab pages' onShow uniformly requests the bound community list and clears the empty cache.
+
+- 在 useBoundProjects.js 中，当已绑定小区列表接口返回空时，调用 userStore.clearProjectInfo() 清除缓存的小区信息，并保持 projectList 为模块级单例。
+- 在 tabBar.js 中，新增 onTabPageShow()，在五个 tab 页面的 onShow 中统一请求已绑定小区列表并清除空缓存。
+
 
 <!-- MEMORY_FIELDS
 {

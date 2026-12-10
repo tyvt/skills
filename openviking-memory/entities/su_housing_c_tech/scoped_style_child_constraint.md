@@ -1,3 +1,5 @@
+# Mini-program parent scoped style cannot constrain child component（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T19:17:18+08:00

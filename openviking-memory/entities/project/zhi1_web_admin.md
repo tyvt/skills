@@ -1,4 +1,4 @@
-# zhi1_web_admin
+# zhi1 web admin（实体记录）
 zhi1-web-admin é o submódulo frontend da plataforma imobiliária Suzhou Taicang Wuguan, cobrindo registro/login, verificação de largura e limpeza de entrega pai/submódulo.
 
 ## Contexto do projeto

@@ -1,3 +1,5 @@
+# dsh-harness-dev-context（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T23:43:36+08:00
@@ -20,6 +22,16 @@ DSH 的开发模式上下文插件，为能检视与扩展 DSH 自身的 agent �
 ## 状态
 - 2026-11-14 已在 `~/.dsh/profiles/web/cordis.patch.yml` 末尾禁用（disabled: true），dump 校验通过，待手动重启验证预期节省 500–600 token/步。
 - 定位过程：用户指出系统提示 1.7k 中有无意义内容后，先排除 dsh-system-prompt（includeHarnessIdentity:false 已关、harness identity 仅 “You are an AI agent.”）与 dsh-persona（prefix 为空），再定位到该插件。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "插件",
+  "name": "dsh_harness_dev_context",
+  "source_extraction_id": "c1ce226d81f64754ab4e8bd1b7ab0720",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

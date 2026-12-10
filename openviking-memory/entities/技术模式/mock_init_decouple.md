@@ -1,3 +1,5 @@
+# mock init decouple（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T06:49:48+08:00
@@ -17,6 +19,16 @@ verdict_note: 园区物管2.0 assetPanorama/fundPanorama 及 createEmptyPanorama
 ## 验证与归属
 - 验证：会话 0d12bfa5 用户要求「使用接口时默认不要展示 mock」；结论写明虽 USE_MOCK_DATA=false，data() 仍 cloneMockCards() 导致先显示 mock 再更新
 - 涉及文件：assetPanorama/index.vue、assetPanorama/mock.js、fundPanorama/index.vue；所属项目：园区物管2.0；代码基线：6a4835a08
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "mock_init_decouple",
+  "source_extraction_id": "a1f1b35f47af4915ad79cae6583607ea",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

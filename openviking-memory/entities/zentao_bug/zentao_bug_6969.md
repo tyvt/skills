@@ -1,4 +1,4 @@
-# ZenTao Bug 6969
+# 禅道 Bug 6969
 ZenTao bug 6969, "history-page all-work-orders counts skeleton does not disappear", was root-caused, fixed, built, and verified on 2026-11-25 in zhi2-mobile-query-h5-c with user confirmation; ZenTao resolved/fixed image writeback followed the same day, while git push remained blocked pending credentials, in chain_id bug6969-suzhufang hop3.
 
 ## Audit and issue

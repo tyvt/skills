@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在苏州市房地产监测V3项目中，已在 zhi2-web-admin/src/api/company/companyApply.js 补全机构备案相关 API（包括 getCompanyApplyCertificateInfo 等）。截至2026-11-06，本地 npm run build 不再报 getCompanyApplyCertificateInfo is not exported，但约2分钟后因无关问题（agentTab.vue 从 @/api/system 导入错误）失败。
 # 2026-11-06 (Friday) ChatLog:
 **user**: 【记忆类型】pattern
@@ -10,6 +10,7 @@
 【来源会话ID】8570c278-55c3-4b1f-94fe-2e52d9744baf
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

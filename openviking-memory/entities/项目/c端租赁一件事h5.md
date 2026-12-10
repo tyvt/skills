@@ -29,13 +29,14 @@ story1546 C 端租赁前后端同步任务的前端新仓与 12 页 H5；后端�
 - 达梦 USER_COL_COMMENTS 无 DATA_TYPE（查列用 USER_TAB_COLUMNS）；master.xml 新增脚本自加 changeSet+columnExists 守卫；_review.json 与 RegulatorProjectBuildMapper.xml 前序产物勿动；PYTHONIOENCODING=utf-8；ops_grep glob 是数组。
 - 2026-12-09 移动视口对比完成：12 页布局均还原设计稿、默认栏生效、main 无错位；用户两次判验证门不通过（「仍不通过，需返工」），唯一真实缺陷为 stepHouseInfo/stepLeaser 的 v-model 字面量外露（模板移植缺陷，非视口问题）；根因=stepHouseInfo.vue:91/95（form.coOwners[0].name、form.coOwners[0].idNo）、stepLeaser.vue:75/81/104/130/134（form.signDate、form.startDate、form.rent、form.area、form.remark）共 7 处 v-model 写在 <input ...> 闭合标签后成文本节点，须移入标签内作属性。
 - 2026-12-09 会话成本 191k 超 150k 阈值，按链路规则交接 hop20；下跳直接修 7 处并重验，勿重复诊断。
+- Em 2026-12-10, o plano de incremento foi revisado (verdict=pass, score 96, plan_sha256 97d5648dfb9414a103c8956d0cd1e1c075d469a3400bc9b9e55c3cab918dbf91, v1, modelo workbuddy/hy4flash-free), confirmado pelo usuário ("确认实施") e marcado como aprovado; a correção de linha única foi aplicada em stepHouseInfo.vue e o build de verificação passou. O plano de verificação deve explicitar e2e e ui_screenshot e incluir regressão da alternância sim→não→sim quanto a valor e editabilidade do campo.
 
 <!-- MEMORY_FIELDS
 {
   "category": "项目",
   "name": "C端租赁一件事H5",
-  "source_extraction_id": "f22ad5e424d846c6b6a2950211fc63fa",
-  "version": 10,
+  "source_extraction_id": "a58cdcc23ce944f0a26713e60db22a59",
+  "version": 11,
   "memory_type": "entities"
 }
 -->

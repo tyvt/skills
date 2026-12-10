@@ -1,3 +1,5 @@
+# permit dialog func（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T09:18:09+08:00
@@ -19,6 +21,16 @@ verdict_note: permitSelectConstants.js 存在并导出 buildPermitSelectDialogOp
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：ab72e6c1-ca61-4d4b-a2cd-bdb43518c52a
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "permit_dialog_func",
+  "source_extraction_id": "ecf2b490657f45b9bed88b23d9e2450a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

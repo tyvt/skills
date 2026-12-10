@@ -1,3 +1,5 @@
+# route meta circular dep（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T07:10:54+08:00
@@ -19,6 +21,16 @@ verdict_note: 苏住房G worktree 源码命中 RECTIFICATION_NOTICE_LIST_FILE_PA
 - 验证：会话 a19337fd HIGH 审查结论 tagsView.js 顶层 import sidebarActivePath 导致环；filePath.startsWith 过宽、未用 router 导入加剧依赖。仓库实现：tagsView.js 只引 @/views/evaluation/rectificationNotice/routeMeta，sidebarActivePath.js 保留 ruoyi 依赖并 re-export；routeMeta.js 用 filePath === RECTIFICATION_NOTICE_LIST_FILE_PATH 严格相等 + 路径正则双判定。
 - 涉及文件：zhi2-web-admin/src/views/evaluation/rectificationNotice/routeMeta.js、zhi2-web-admin/src/views/evaluation/rectificationNotice/constants.js、zhi2-web-admin/src/utils/sidebarActivePath.js、zhi2-web-admin/src/store/modules/tagsView.js、zhi2-web-admin/src/components/ListOperationButtonContainer/index.vue
 - 所属项目：苏住房G；来源会话：a19337fd-e97d-478d-a10f-deee6d572a15；代码基线：315702f
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "route_meta_circular_dep",
+  "source_extraction_id": "3a85eaede4c4445db42f39130147b4c2",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

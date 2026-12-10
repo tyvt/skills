@@ -1,4 +1,4 @@
-# Company Change Save Payload Fix
+# Company Change Save Payload Fix（记录）
 Suzhou Real Estate Monitoring V3 fixed the missing administrativeArea parameter in /company/companyRecordChange/add by standardizing the save payload through companyBasicInfoShared.js.
 ## Problem
 - /company/companyRecordChange/add requires administrativeArea and must not receive provinceCityArea, as noted in companyRecord.js.
@@ -14,7 +14,6 @@ Suzhou Real Estate Monitoring V3 fixed the missing administrativeArea parameter 
 - Validation evidence: extracted source=cursor project=Suzhou Real Estate Monitoring V3.
 - Files involved: companyRecord.js, companyBasicInfoShared.js, toB/companyRecord/detail.vue, and companyRecordAgency/change/detail.vue.
 - Project: Suzhou Real Estate Monitoring V3; source session ID: edb3ac8c-9101-4ea8-871a-f3e115e70ff8; code baseline: none.
-
 
 <!-- MEMORY_FIELDS
 {

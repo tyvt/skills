@@ -1,4 +1,4 @@
-# Dividend Index Chart vs Intraday Price Caliber Gap
+# Dividend Index Chart vs Intraday Price Caliber Gap（记录）
 In the fund backtest project, the HTML chart level is about twice the intraday suggestion-card price because the two displays use different index calibers, not because of a data error.
 
 ## Symptom And Root Cause

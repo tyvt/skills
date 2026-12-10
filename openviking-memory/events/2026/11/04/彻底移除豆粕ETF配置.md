@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-04 在 index.html 中彻底移除豆粕ETF(159985)配置：从 savedTargetAllocation、allEtfCodes、etfNameMap、DEVIATION_THRESHOLD_MAP 删除对应项，页面不再拉取行情及显示。已检查无 linter 报错。来源会话 7df4151d-0bd9-481e-9050-c6497d096212。
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】bug
@@ -10,6 +10,7 @@
 【来源会话ID】7df4151d-0bd9-481e-9050-c6497d096212
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

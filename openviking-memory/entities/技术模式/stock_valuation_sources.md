@@ -1,4 +1,4 @@
-# Stock Valuation Data Sources
+# Stock Valuation Data Sources（记录）
 Data sources and pipeline for PE/PB/ROE valuation history used by the stock K-line dashboard pages 600900 and 003816.
 
 ## Public Sources
@@ -15,6 +15,16 @@ Data sources and pipeline for PE/PB/ROE valuation history used by the stock K-li
 - Missing `roe_weighted` values: 600900 has 1 row (2016-12-31); 003816 has 17 pre-IPO rows (2015 to 2019-03, before its 2019-08 listing).
 - Browser caching of `data/*.js` required a fresh browser session to load the new `valuation` and `roe` keys.
 - Local `kline` rows contain only date/open/close/high/low/vol/amount/turnover; `dividend` has only 7 ex-dividend records.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "stock_valuation_sources",
+  "source_extraction_id": "09800bab19f94c94af153fdd51caf0da",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

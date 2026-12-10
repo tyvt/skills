@@ -1,3 +1,5 @@
+# Non-modal Dialog Keeps Stale Data When Switching Rows（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T05:46:57+08:00

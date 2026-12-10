@@ -1,3 +1,5 @@
+# Paste Image Auto-upload Pattern（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T14:40:20+08:00

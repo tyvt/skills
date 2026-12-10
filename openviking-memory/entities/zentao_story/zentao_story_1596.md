@@ -1,4 +1,4 @@
-# Zentao Story 1596 Committee Count Three-End Revamp
+# 禅道 Story 1596 Committee Count Three-End Revamp
 Zentao story 1596 is the develop/v2.6.2 three-end revamp of committee-election committee counts, advanced on 2026-12-02 through hop18 with C-end login and environment verification done, while real-device screenshots and submission remain pending.
 
 ## Requirements And Acceptance
@@ -15,7 +15,6 @@ Zentao story 1596 is the develop/v2.6.2 three-end revamp of committee-election c
 - hop18: C-end target account login succeeded, panel recheck and C-range code recheck completed; cost hit 153k (>150k), triggering P0 stop-loss, handoff written and hop19 scheduled (14:59:20, target=new).
 - Pending: C-end detail page `X~Y` range real-device screenshot plus frontend verification gate (screenshot → self-check → present+embed → user confirmation); detail page not yet opened.
 - Pending: submission/push/Zentao, forbidden per user's "暂不处理" instruction.
-
 
 <!-- MEMORY_FIELDS
 {

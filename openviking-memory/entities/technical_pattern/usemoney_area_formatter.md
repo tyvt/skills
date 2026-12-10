@@ -1,3 +1,5 @@
+# UseMoney Apply Dialog Area Columns Need Dictionary Formatter（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T03:19:32+08:00

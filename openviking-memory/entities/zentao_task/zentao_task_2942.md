@@ -1,4 +1,4 @@
-# ZenTao Task 2942
+# 禅道 任务 2942
 ZenTao task 2942 is a rescue-work-order fill dialog task for selecting the property-management area and warning item.
 
 ## Requirements And Audit
@@ -27,7 +27,6 @@ ZenTao task 2942 is a rescue-work-order fill dialog task for selecting the prope
 - The next schedule was `schedule-417f9435-a506-431f-a524-01c1acbe4f0c` at 11:07:08 (+15 sec), `new_once`.
 - Pending items were form contact/phone screenshots, verification-gate confirmation, commit/push, and ZenTao #2942 image writeback.
 - The default was to continue with commit unless the user said not to submit.
-
 
 <!-- MEMORY_FIELDS
 {

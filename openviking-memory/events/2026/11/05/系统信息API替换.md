@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户将微信小程序弃用 API wx.getSystemInfoSync 替换为 wx.getWindowInfo 等新接口，新增 utils/system-info.js 工具，替换业务代码12处调用。所属项目苏住房C。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】38194afa-6f69-47b8-afec-2cec1a1ae8ae
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

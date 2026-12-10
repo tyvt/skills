@@ -1,3 +1,5 @@
+# spfeebill collection pay qr（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T09:03:57+08:00
@@ -22,6 +24,16 @@ verdict_note: collectionDialog.vue 命中 queryOrderStatus、createFromBill、pa
 
 ## 验证与归属
 - 验证证据：extracted source=cursor project=产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "spfeebill_collection_pay_qr",
+  "source_extraction_id": "0c68f37893bd423c9f021395ed8710bb",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

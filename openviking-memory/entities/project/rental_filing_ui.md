@@ -1,4 +1,4 @@
-# Personal Housing Rental Filing C-End
+# Personal Housing Rental Filing C-End（记录）
 This is the C-end personal housing rental filing UI work with design pages, an empty target H5 repository, and a reference frontend under 宿迁苏服办.
 
 ## Paths
@@ -15,7 +15,6 @@ This is the C-end personal housing rental filing UI work with design pages, an e
 - Lease flow pages are under D:/repository/宿迁苏服办/src/pages/leaseContract, including addAgent.vue, addPersonInfo.vue, contractInfo.vue, detailAgent.vue, detailAnnex.vue, detailLeaser.vue, houseInfo.vue, illustrate.vue, index.vue, stepAnnex.vue, stepHouseInfo.vue, stepLeaser.vue, stepStipulation.vue, and stepTenantry.vue.
 - Related pages include src/pages/applicationRecord (index.vue, detail.vue, components), publishHouse (errorTip.vue, publishStatus.vue, type.vue, verification.vue), and commonNew components (ImageUploader.vue, ZsButton.vue, ZsImage.vue, ZsPicker.vue, ZsVideo.vue, baseCard.vue, bottomBtn.vue, stepSchedule.vue).
 - API files exposed by src/api include common.js, config.js, file.js, gateway.js, index.js, publishHouse.js, and modules; common.js mainly contains login, dictionary, presale, house-price, transaction, contract, and createsign requests.
-
 
 <!-- MEMORY_FIELDS
 {

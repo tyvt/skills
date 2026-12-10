@@ -1,3 +1,10 @@
+# estate-manage（实体记录）
+
+---
+audit_status: valid
+last_checked: 2026-12-10T15:09:51+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # estate-manage
 后端仓库，禅道需求 1596 业委会选举委员数三端改造的后端工作区与业委会自治模块所在。
 

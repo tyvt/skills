@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在 certificate 目录下，现有 28 个 Vue 文件，其中 20 个完成了迁移，8 个 index.vue 无需改动。在 detail.vue 中，operation-container 被替换为 operation-btn-group，添加了 moduleName:'presale'、businessName、primaryKey，移除了独立的 zs-attachment 和 zs-print。Cursor 会话 5a8c8d9e-bdb0-4660-b439-a10862f22116。
 # 2026-11-04 (星期三) ChatLog:
 **user**: 【记忆类型】fact
@@ -8,6 +8,7 @@
 【涉及文件】D:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/buildinginfo/detail.vue ; D:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/certificate/conLandLic/detail.vue ; D:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/certificate/conLandLic/index.vue ; D:/repository/产品2.0/zhi2-web-admin/src/components/OperationBtnGroup/index.vue ; D:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/certificate/conLandLic/components/BaseLandLicForm.vue ; D:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/certificate/conLandLic/components/SearchLand.vue ; D:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/certificate/conLandLic/components/LandTable.vue ; D:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/certificate/consLic/detail.vue
 【来源会话ID】5a8c8d9e-bdb0-4660-b439-a10862f22116
 【代码基线】none
+
 
 <!-- MEMORY_FIELDS
 {

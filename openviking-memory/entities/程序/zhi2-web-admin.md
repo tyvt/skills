@@ -1,3 +1,5 @@
+# zhi2-web-admin（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T23:43:04+08:00
@@ -21,6 +23,16 @@ verdict_note: 门户仓含marketMonitor/dashboard.css等市场监测面板结构
 ## Deployment
 - 本地 nginx 127.0.0.1:8105 托管 dist 自测；「门户.conf」端口 8092 root 指向 dist 验证。
 - 2026-11-09 字体修复：worktree 8c5bfa8e2 → 合并 10bfe920a → 父仓 gitlink 99058ef。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "zhi2-web-admin",
+  "source_extraction_id": "e0c486589cb34a44bec67637b523409d",
+  "version": 13,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

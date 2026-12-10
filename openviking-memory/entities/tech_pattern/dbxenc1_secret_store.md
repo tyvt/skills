@@ -1,3 +1,5 @@
+# DBX local secret store (dbxenc1)（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T02:45:53+08:00

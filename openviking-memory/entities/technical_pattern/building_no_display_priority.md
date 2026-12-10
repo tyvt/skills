@@ -1,3 +1,5 @@
+# Building number display prioritizes buildingNo with buildingCode fallback（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T08:23:48+08:00

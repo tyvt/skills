@@ -1,12 +1,15 @@
+# OpenViking 快照 Backup
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T11:33:57+08:00
 verdict_note: skills/scripts 下 run-openviking-snapshots.ps1 与 snapshot-memory-migration-archive.mjs 均存在
 ---
+
 # OpenViking Snapshot Backup
 `run-openviking-snapshots.ps1` is the wrapper that snapshots and git-pushes the OpenViking memory data.
 
-## Description
+## 说明
 - Windows scheduled task `OpenViking-Memory-Snapshot` runs it daily at 03:00 with `-Reason scheduled -Push`
 - Mirrors `data/viking/default/user/default/`, `data/vectordb/`, `backend_meta.json` into `skills/openviking-data/` (robocopy /MIR guard, zero-fill on memory `.md`)
 - A third step (added 2026-11-09) runs `scripts/snapshot-memory-migration-archive.mjs`, mirroring `memory-migration/out/` into the separate top-level `memory-migration-archive/` (raw exports) via `robocopy /MIR` with the same source-too-small skip-/PURGE guard and zero-fill protection as vectordb, committing into its own git history so `openviking-data/` stays a pure mirror; archive-local `README.md`/`.snapshot-meta.json` are excluded via `/XF`

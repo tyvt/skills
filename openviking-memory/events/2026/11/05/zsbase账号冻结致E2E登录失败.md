@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，用户将 zhi2-web-admin 的 e2e/.env.e2e 管理端账号改为 zsbase（密码仍为 ZS001Aa!，与 PLAYWRIGHT_LOGIN_* 一致），并用 loginAsAdmin() 重跑 4 条列表 E2E。后端已能识别 zsbase，但登录返回「对不起，您的账号：zsbase 已冻结」，另 1 条并行 worker 报「用户密码错误」。用例卡在登录，无法验证末页 list-card 空白/auto-height。用户建议在测试环境解冻 zsbase 或换未冻结管理员账号写入 PLAYWRIGHT_ADMIN_USER/PASSWORD，或本机保存会话后跑测。涉及文件：e2e/list/list-last-page-mock.spec.js 等。所属项目：苏州市房地产监测V3。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】bug

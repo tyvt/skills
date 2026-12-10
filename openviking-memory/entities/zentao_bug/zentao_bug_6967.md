@@ -1,3 +1,5 @@
+# 禅道 Bug 6967
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T10:15:26+08:00

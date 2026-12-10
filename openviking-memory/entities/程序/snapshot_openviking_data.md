@@ -1,3 +1,5 @@
+# snapshot openviking data（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T07:15:36+08:00
@@ -19,6 +21,16 @@ OpenViking 全量质量 data 快照脚本，由 Windows 计划任务每日 03:00
 ## 关系
 - 被 `run-openviking-snapshots.ps1` 包装，作为每日计划任务顺序①执行
 - 与 `snapshot-openviking-memory.mjs` 并列由计划任务每天 03:00 调用双快照
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "snapshot_openviking_data",
+  "source_extraction_id": "f266dccd453d4f7d81a90cdf60055fe6",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

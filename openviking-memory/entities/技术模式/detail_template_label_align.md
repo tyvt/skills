@@ -1,3 +1,5 @@
+# detail template label align（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T18:22:57+08:00
@@ -15,6 +17,16 @@ verdict_note: 园区物管2.0 detail-template.vue的.detail-label默认text-alig
 ## 验证与归属
 - 验证证据：extracted source=cursor project=园区物管2.0
 - 涉及文件：zhi2-web-admin/src/components/detail-template/detail-template.vue；所属项目：园区物管2.0；来源会话 a563fde7-487c-404f-a47e-ae62b28abbc3。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "detail_template_label_align",
+  "source_extraction_id": "57a4873f974d4683bd6bc4d140393662",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

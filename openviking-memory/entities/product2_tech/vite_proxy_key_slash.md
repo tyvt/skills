@@ -1,3 +1,5 @@
+# Vite proxy key missing leading slash causes proxy failure（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T01:13:01+08:00

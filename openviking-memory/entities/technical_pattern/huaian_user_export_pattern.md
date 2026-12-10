@@ -1,3 +1,5 @@
+# Huaian User Export Pattern（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T15:41:45+08:00

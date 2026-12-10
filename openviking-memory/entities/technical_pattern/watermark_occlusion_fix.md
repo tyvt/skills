@@ -1,3 +1,5 @@
+# Watermark Occlusion By High Z-index Components（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T22:15:08+08:00

@@ -1,3 +1,5 @@
+# candidate subtable guard（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T20:50:34+08:00
@@ -15,6 +17,16 @@ verdict_note: candidateCollect/CandidateTable.vue 实存，含 bizState/备案/�
 - 验证：迁移业主自治后用户补充需主表 bizState=2 才能操作子表；需求原文要求备案成功且征集期内可维护。
 - 涉及文件：zhi2-web-admin/src/views/autonomy/candidateCollect/components/CandidateTable.vue、detail.vue
 - 所属项目：园区公共收益；来源会话：9188dc08-2eb6-4f25-a62a-99cd041edbf7；代码基线：191094f
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "candidate_subtable_guard",
+  "source_extraction_id": "04f44256a020407aa30d82b50cc89746",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

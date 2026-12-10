@@ -1,3 +1,5 @@
+# dialog emit refresh（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T09:12:58+08:00
@@ -21,6 +23,16 @@ A dialog calling the parent component method via `this.$parent` after submit was
 - 所属项目：园区公共收益
 - 验证证据：extracted source=cursor project=园区公共收益
 - 来源会话：efcad380-fb66-4184-a744-9ea41461ecde
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "dialog_emit_refresh",
+  "source_extraction_id": "5106496ed8504ce0a2fa830793207d6b",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

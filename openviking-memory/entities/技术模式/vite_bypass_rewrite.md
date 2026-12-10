@@ -1,3 +1,5 @@
+# vite bypass rewrite（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T23:26:13+08:00
@@ -20,6 +22,16 @@ verdict_note: 产品2.0 vite.config.js 命中 options.rewrite 与 frontend-proxy
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "vite_bypass_rewrite",
+  "source_extraction_id": "5ba2dade06d048a48e78322216a00bde",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

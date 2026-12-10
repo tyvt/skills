@@ -1,3 +1,5 @@
+# WorkBuddy scheduled checkin migrated to pi-web via wbipc（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T14:16:48+08:00

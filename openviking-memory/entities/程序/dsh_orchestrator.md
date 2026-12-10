@@ -1,3 +1,5 @@
+# dsh-orchestrator（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T18:53:16+08:00
@@ -27,13 +29,24 @@ DSH 的 LangGraph 编排器入口插件，symlinked 到 ~/.dsh/，零依赖。
 ## 诊断与工具
 - 脚本 D:\repository\skills\dsh\langgraph-orchestrator\scripts\cost_bill.py 可聚合 .sessions/*.costs.jsonl 打印《工具 × 模型 × Token 消耗账单》 (as of 2026-11-10)
 - 缓存未命中排查：会话 4aa52982 与 5b8643ac 的未命中发生在宿主 cursor/grok-4.7@256k，并非 file_reader；真正回传命令输出的是 pwsh，其已有头尾各 1000 字 _clip (as of 2026-11-10)
+- task-watchdog.ps1（em dsh/scripts/）não aceita o parâmetro WorkDir; seus parâmetros são Name, Command, LogPath, StatePath, IntervalSeconds e StallSeconds. Para definir o diretório de trabalho, use cd dentro de Command (observado em 2026-12-10).
 
 <!-- MEMORY_FIELDS
 {
   "category": "程序",
   "name": "dsh_orchestrator",
-  "source_extraction_id": "266e30ba55914128804a7266270dd40f",
-  "version": 5,
+  "source_extraction_id": "a58cdcc23ce944f0a26713e60db22a59",
+  "version": 6,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序",
+  "name": "dsh_orchestrator",
+  "source_extraction_id": "a58cdcc23ce944f0a26713e60db22a59",
+  "version": 6,
   "memory_type": "entities"
 }
 -->

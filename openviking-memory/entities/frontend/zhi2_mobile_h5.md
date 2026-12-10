@@ -1,4 +1,4 @@
-# zhi2-mobile-h5
+# zhi2-mobile-h5（实体记录）
 zhi2-mobile-h5 is the H5 frontend app for the 园区V2H5 (Suzhou Yuanqu benefit) system, checked out at `D:\repository\园区V2H5`.
 
 ## Announcement Routing

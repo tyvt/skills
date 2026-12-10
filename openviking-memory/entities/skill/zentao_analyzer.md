@@ -1,3 +1,6 @@
+# zentao-analyzer（实体记录）
+
+
 # zentao-analyzer
 The zentao-analyzer skill supports ZenTao defect root-cause analysis, evidence collection, and disciplined task/bug writeback.
 
@@ -20,8 +23,9 @@ The zentao-analyzer skill supports ZenTao defect root-cause analysis, evidence c
 - Use `mcp__magpie-vision__analyze_image` text descriptions, not `read_image`; do not use screenshots for column widths, visibility, or single-field details.
 - `getTrueInfo.fieldName` is a backend mapping name (`idNumber→legalPersonIdNumber`, `phone→contactPhone`); when mapping is unknown, confirm `companyRecordId` is actually in the detail response (grep/print) before calling `getCompanyRecordDetail(companyRecordId)`, otherwise the fix is a no-op.
 - If information is insufficient, query parent tasks (`parent`) and `zt_storyspec.spec`; use `git log --grep` for cross-project history; credentials live in `credentials.py` and must not be requested from the user, used via bare `Invoke-WebRequest`, or read with vision from internal URLs.
-- Describe `zt_action`/`zt_bug` before querying because column names differ from expectations; on 2026-12-01 bug7153 reference paths were restricted, but the known DBX flow still queried bug/comments/steps and long steps were read in chunks.
+- Describe `zt_action`/`zt_bug` before querying because column names differ from expectations; on 2026-12-01 bug7153 reference paths were restricted, but the known DBX flow still queried bug/comments/steps and long steps were read in chunks; as of 2026-12-10 `zt_bug` has no `priority` column and selecting it raises ERROR 1054.
 - The `新禅道` DB behaves as MySQL (ERROR 1146), not Dameng: `ALL_TAB_COLUMNS` is unavailable, so use `DESCRIBE <table>` instead. `zt_story` has `title` not `name`, and story spec text is in `zt_storyspec`.
+- Web login redirects any request to the password-change page, so binary downloads must use ZenTao REST v1 Token: POST `/api.php/v1/tokens` with `{account,password}` returns a 201 token, then GET `/api.php/v1/files/<fileID>` with a `Token` header (not the `/download` endpoint); `zt_user.password` stores md5 of the plaintext.
 
 ## Workflow And Writeback
 - User-specified landing locations are hard constraints; temporary files go outside the project; the 2026-11-26 full task flow is plan file, todo check gate, plan-review score, user confirmation (`approved_sha256`), implementation, build, timestamped screenshot-based frontend validation, and ZenTao writeback.
@@ -34,8 +38,8 @@ The zentao-analyzer skill supports ZenTao defect root-cause analysis, evidence c
 {
   "category": "skill",
   "name": "zentao_analyzer",
-  "source_extraction_id": "abf7c0aaa7384de8921316f5abeb82c4",
-  "version": 22,
+  "source_extraction_id": "606edb3592324417acdd65ab0919ab89",
+  "version": 24,
   "memory_type": "entities"
 }
 -->

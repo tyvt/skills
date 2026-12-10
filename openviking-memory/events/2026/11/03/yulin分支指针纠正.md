@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 develop/v2.6.2-yulin 父仓库提交 d32ba38，子模块指针从误指的主干 SHA dac8a93 修正为分支自有 SHA 298ed67。
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】pattern

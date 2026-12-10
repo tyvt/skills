@@ -1,3 +1,5 @@
+# Scoped style cannot constrain child component（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T06:54:51+08:00

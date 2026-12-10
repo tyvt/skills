@@ -1,3 +1,5 @@
+# benefit receipt fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T05:33:21+08:00
@@ -24,6 +26,16 @@ verdict_note: pubBankReceiptApply/detail.vue-328 rowKey-'projectId'，与记忆�
 ## 验证与归属
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "benefit_receipt_fix",
+  "source_extraction_id": "cdd213eb2a634e3fb3eece7b8099cf7a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

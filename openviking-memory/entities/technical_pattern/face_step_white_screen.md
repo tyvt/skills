@@ -1,3 +1,5 @@
+# FaceStep White Screen from Empty Array Truthiness（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T01:15:08+08:00

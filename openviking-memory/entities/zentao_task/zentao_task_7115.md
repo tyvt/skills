@@ -1,4 +1,4 @@
-# ZenTao Bug 7115 Multi-Issue Vote Result Maintenance
+# 禅道 Bug 7115 Multi-Issue Vote Result Maintenance
 ZenTao bug 7115 concerns the owner-autonomy multi-issue vote flow where, after a vote completes, clicking confirm while maintaining vote results has no effect; the fix is built but real-machine verification and delivery remain pending.
 
 ## Goal and Completion Criteria

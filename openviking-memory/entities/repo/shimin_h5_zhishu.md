@@ -1,13 +1,16 @@
-# shimin_h5_zhishu
-The shimin_h5_zhishu repository is the Suzhou Yuanqu housing citizen H5 Zhishu C frontend at GitLab path `zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c`, using branch `dev-v0`, no submodules, and both timestamp and version tag schemes.
+# shimin h5 zhishu（实体记录）
 
-## Audit And Identity
+
+# shimin_h5_zhishu
+shimin_h5_zhishu 仓库是苏州园区房改公民 H5 知数 C 端前端，GitLab 路径 `zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c`, using branch `dev-v0`, no submodules, and both timestamp and version tag schemes.
+
+## 审计与标识
 - Audit was valid as of 2026-11-26T22:16:03+08:00.
 - The repository actually had four timestamp tags `202611061622`, `202611091537`, `202611121822`, and `202611131658`; the tag convention was true.
 - Current working branch was `dev-v0`, with no submodule handling required; HEAD was `e81b937` (lockfile fix).
 - The owning project was Suzhou Yuanqu housing fe zhi2 mobile citizen h5 zhishu c.
 
-## Tag Conventions
+## 标签约定
 - Timestamp tags use local time `YYYYMMDDHHmm` (e.g., `202611061622`) and are annotated tags with descriptions/tag objects that are pushed to origin with local/remote consistency.
 - Version tags use `suzhou-yuanqu-homeland-vX.Y.Z` (e.g., `suzhou-yuanqu-homeland-v1.40.21`).
 - Care-mode fix commit `39ce63a` was tagged annotated `202611061622`; previous latest tag was `202611061437`.

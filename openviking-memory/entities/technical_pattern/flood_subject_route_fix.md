@@ -1,4 +1,4 @@
-# Flood Subject Route Matching Fix
+# Flood Subject Route Matching Fix（记录）
 The flood inspection dynamic entry and subject jump failed for super admins because route matching used short `path` values; 2026-12-04 diagnosis, fix, build, and push completed.
 
 ## Symptoms and Root Cause
@@ -19,7 +19,6 @@ The flood inspection dynamic entry and subject jump failed for super admins beca
 ## Pending
 - ZenTao 7252/7253 screenshot write-back remained pending: the frontend verification gate forbade write-back without verification screenshots; the user needed to redeploy, self-test five entries, and send screenshots, or explicitly confirm no write-back.
 - The component/path fix was outside the original plan; the assistant first produced a concise plan and waited for user confirmation before implementation, and review and delivery were subsequently completed.
-
 
 <!-- MEMORY_FIELDS
 {

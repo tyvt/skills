@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-07, entry/obfuscation-rules.txt was created because release builds referenced it and its absence had caused error 00304036.
 # 2026-12-07 (Monday) ChatLog:
 **user**: ...json5:3` bundleName → com.zhishu.suxiaofu。
@@ -8,6 +8,7 @@ On 2026-12-07, entry/obfuscation-rules.txt was created because release builds re
 54 |
 55 | ## 已知坑与禁止重做
 56 | - 不要把明文密码写进 build-profile....
+
 
 <!-- MEMORY_FIELDS
 {

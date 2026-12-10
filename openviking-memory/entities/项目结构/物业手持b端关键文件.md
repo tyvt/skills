@@ -1,3 +1,5 @@
+# Property Handheld B Terminal Key Files（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T10:28:58+08:00
@@ -23,6 +25,16 @@ Property Handheld B Terminal repository contains core workbench, inspection, fac
 - Project: 物业手持B端.
 - Source session ID: `44acf323-b57a-4493-a6bb-8786b84965af`.
 - Code baseline: none.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "项目结构",
+  "name": "物业手持B端关键文件",
+  "source_extraction_id": "bc6d452cfd124739aafa9f85145de753",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

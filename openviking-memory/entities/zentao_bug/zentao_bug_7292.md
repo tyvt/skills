@@ -1,4 +1,4 @@
-# Zentao Bug 7292
+# 禅道 Bug 7292
 Zentao bug 7292 was a C-end mobile query H5 issue where submitting the Suzhou housing flood-control form redirected to `Select subsystem`; it was root-caused, fixed, verified, pushed, and written back to Zentao on 2026-12-05.
 
 ## Problem and Root Cause
@@ -22,7 +22,6 @@ Zentao bug 7292 was a C-end mobile query H5 issue where submitting the Suzhou ho
 - Timestamped screenshot `bug7292-verify-20261205-102250.png` (1256×652 PNG) was self-checked, shown in session, and user-confirmed; earlier full submission replay was blocked by login requiring captcha plus SMS, so verification used a direct form URL.
 - Cleanup: browser job closed, `$env:TEMP/zentao-7292/` deleted and verified, git status clean.
 - Chain: hop1 hard-handoff doc `D:/plan/苏住房防汛C端/HANDOFF-CHAIN-bug7292-returnurl-source-gate-hop1-20261205-1020.md`; hop2 ended after four todos completed and did not schedule hop5; a later `ImageGrid` recording would require 8187 token/detail data and a separate ticket.
-
 
 <!-- MEMORY_FIELDS
 {

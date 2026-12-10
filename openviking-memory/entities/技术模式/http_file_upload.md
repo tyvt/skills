@@ -1,3 +1,5 @@
+# http file upload（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T17:03:32+08:00
@@ -22,6 +24,16 @@ H5 项目接入 file 上传并和现有 http 行为对齐，uni.uploadFile 复�
 - 验证证据：extracted source=cursor project=H5
 - 来源会话ID：03f4ca48-ccd0-4b81-a7c1-40a64931718d
 - 代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "http_file_upload",
+  "source_extraction_id": "f465183229974b809c45bcccc793f620",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

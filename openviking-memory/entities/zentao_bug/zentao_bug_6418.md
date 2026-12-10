@@ -1,4 +1,4 @@
-# ZenTao Bug 6418
+# 禅道 Bug 6418
 ZenTao bug 6418 tracked the Ref8443 demo-data issue, a reopened pending/submitted filter defect, a backend-fix reassignment, and the final frontend fix with write-back.
 
 ## Description

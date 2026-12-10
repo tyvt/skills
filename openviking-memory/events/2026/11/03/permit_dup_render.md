@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-03, a bug was fixed where `PermitPlanPanel.vue`'s '预售方案' section used `AnnexUpload` without passing a `bus`, defaulting to route `ysxksq`, which loaded the same attachments as '要件上传' `AppendixPackageSection`, causing duplicate rendering. The fix removed the embedded `AnnexUpload` from `PermitPlanPanel.vue`, kept the `DetailTemplate` summary and maintenance entry, and moved plan attachments to `presale/permit/plan/detail.vue` for independent maintenance. Verification source: 苏州市房地产监测V3-rest/015.md.
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug

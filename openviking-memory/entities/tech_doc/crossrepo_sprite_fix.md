@@ -1,4 +1,4 @@
-# Cross-Repository Sprite Namespace Fix
+# Cross-Repository Sprite Namespace Fix（记录）
 Completed 2026-11-30 task that replaced `xmlns:link` with `xmlns:xlink` across every affected repository under `D:\repository` and pushed all changes with verified SHAs.
 
 ## Scope and Root Cause

@@ -1,3 +1,5 @@
+# OpenViking（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T00:13:47+08:00
@@ -25,6 +27,16 @@ verdict_note: 本机 GET /health 返回 status ok、version 0.5.5；max_concurre
 
 ## 可观测性
 - 缺口：find 8 次检索错误（success 43/error 8）；request_audit 仅聚合计数无详情；404 来自 16 条 __unmatched__ 探测路径、5 次重复拉取不存在的 profile.md 与 1 次 POST，409 为重复 create session，405 为用错 HTTP 方法。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "本地AI系统",
+  "name": "openviking",
+  "source_extraction_id": "9a23e3b04e214d1a96c862b7fb95579b",
+  "version": 16,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

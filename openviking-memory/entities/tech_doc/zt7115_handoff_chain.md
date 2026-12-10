@@ -1,4 +1,4 @@
-# ZenTao 7115 Vote Fix Handoff Chain
+# 禅道 7115 Vote Fix 交接 Chain
 This document records handoff-chain metadata, verification decisions, and scheduling for the ZenTao 7115 multi-issue vote fix in Huishan Phase 2G zhi2-web-admin.
 
 ## Chain Metadata

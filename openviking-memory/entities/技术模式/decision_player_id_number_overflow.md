@@ -1,4 +1,4 @@
-# Decision Participant ID Number Length Overflow
+# Decision Participant ID Number Length Overflow（记录）
 During autonomy voting-rights updates, an owner ID number's SM4-encrypted ciphertext exceeds the t_decision_player.id_number column width, causing batch-insert failure; this is not duplicate data or a unique-key conflict. The root cause is ciphertext length exceeding the target column, not an abnormally long source ID number.
 
 ## Root Cause And Call Chain
@@ -25,6 +25,26 @@ During autonomy voting-rights updates, an owner ID number's SM4-encrypted cipher
 - This side's DBX connects only to Huishan/Suzhou housing etc. DBs, not the Xishan production DB; 64/256 are values measured in similar DBs, so treat the production DB's ALL_TAB_COLUMNS measurement as authoritative; if production is already 256 but still errors, check whether the value exceeds 256.
 - The ID number is personal sensitive information; recommend minimizing circulation after checking.
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "decision_player_id_number_overflow",
+  "source_extraction_id": "36be3d73e15a41fc8a76e49a14226017",
+  "version": 3,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "decision_player_id_number_overflow",
+  "source_extraction_id": "36be3d73e15a41fc8a76e49a14226017",
+  "version": 3,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

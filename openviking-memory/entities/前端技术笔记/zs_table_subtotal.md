@@ -1,3 +1,5 @@
+# zs-table subtotal pattern（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T00:50:23+08:00
@@ -12,6 +14,16 @@ A Vue table technique for showing a summed subtotal row on contract filing list 
 ## Scope
 - Applies to resourcesLeaseContractFiling, assetsLeaseContractFiling, parkingSpaceContractFiling list pages.
 - Remove redundant ">" from zs-table markup.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "vue_concept",
+  "name": "zs_table_subtotal",
+  "source_extraction_id": "e0181ed368f74bb2ace2c92ca2241393",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 用户在 index.html 仅移除有色ETF大成(159980)的配置（savedTargetAllocation、allEtfCodes、etfNameMap、DEVIATION_THRESHOLD_MAP），保留 savedTransactions 中所有 159980 交易记录。文件无 linter 报错。
 # 2026-11-06 (Friday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】651e7d06-ffe4-4db5-aa88-cd6aae30725e
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

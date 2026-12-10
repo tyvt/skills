@@ -1,14 +1,15 @@
-# Yuanqu Announcement Validation on 2026-12-08
-Live frontend validation event for the park H5 announcement deep link and apply-list data.
 
-## Validation Evidence
-- On 2026-12-08, live validation used announcement `2130202032359874561` and deep-linked to `#/pages_sinking_fund/apply-list?projectId=64162&stage=Y`.
-- `GET /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=64162` returned `{"code":200,"data":[]}`, so the apply-list showed `暂无维修申请记录` (no repair application records).
-- Live frontend validation produced valid announcement and deep-link screenshots.
+# 园区公告验证（2026-12-08）
+园区 H5 公告深链与申请列表数据的实机前端验证事件。
 
-## User Decisions
-- Commit/push and Zentao write-back stayed pending after the user chose to fix the read API 500 first.
-- Later on 2026-12-08, the user rejected the type 2/type 3 deep-link data result and asked to continue verifying that data.
+## 验证证据
+- 2026-12-08 实机验证使用公告 `2130202032359874561`，并深链跳转至 `#/pages_sinking_fund/apply-list?projectId=64162&stage=Y`。
+- `GET /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=64162` 返回 `{"code":200,"data":[]}`，因此申请列表显示 `暂无维修申请记录`（无维修申请记录）。
+- 实机前端验证产出了有效的公告与深链截图。
+
+## 用户决策
+- 用户选择先修复读取接口 500 错误，因此提交/推送与禅道回写保持待定。
+- 2026-12-08 稍晚，用户否决了 type 2/type 3 的深链数据结果，并要求继续核验该数据。
 
 
 <!-- MEMORY_FIELDS

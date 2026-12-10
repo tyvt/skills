@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-04, the building type display bug was fixed: `buildType` returning code `4` previously used the non-standard `BUILDING_TYPE` dict, causing `dictFormatter` to fail. Columns in `AveragePriceTable.vue`, `BuildRecordTable.vue`, and `historicalPrice.vue` were changed to `type="dict"` with `dict-url="building_type"`.
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】bug
@@ -8,6 +8,7 @@ On 2026-11-04, the building type display bug was fixed: `buildType` returning co
 【涉及文件】d:/repository/产品2.0/zhi2-web-admin/src/views/commercialHousingSales/priceFiling/recordPriceMngSuzhou/components/PriceTable.vue ; d:/repository/产品2.0/zhi2-web-admin/src/views/commercialHousingSales/priceFiling/recordPriceMngSuzhou/detail.vue ; d:/repository/产品2.0/zhi2-web-admin/src/api/pricemng/recordPriceMng.js ; d:/repository/产品2.0/zhi2-web-admin/src/views/commercialHousingSales/priceFiling/recordPriceMngSuzhou/components/AveragePriceTable.vue ; d:/repository/产品2.0/zhi2-web-admin/src/views/commercialHousingSales/priceFiling/recordPriceMngSuzhou/components/BuildRecordTable.vue ; d:/repository/产品2.0/zhi2-web-admin/src/mixins/listMixins.js ; d:/repository/产品2.0/zhi2-web-admin/src/views/building/complexSearch/components/rangeTable.vue ; d:/repository/产品2.0/zhi2-web-admin/src/mixins/table.js
 【来源会话ID】8a65f99f-f4d2-49e6-95b8-be726f98fc46
 【代码基线】none
+
 
 <!-- MEMORY_FIELDS
 {

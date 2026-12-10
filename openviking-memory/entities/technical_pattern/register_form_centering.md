@@ -1,3 +1,5 @@
+# Registration Page Narrow Form and Button Bar Must Center（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T11:16:52+08:00

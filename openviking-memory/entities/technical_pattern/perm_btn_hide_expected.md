@@ -1,3 +1,5 @@
+# Permission-Based Button Hiding Is Expected（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T13:04:37+08:00

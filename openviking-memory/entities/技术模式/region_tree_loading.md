@@ -1,3 +1,5 @@
+# region tree loading（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T01:49:06+08:00
@@ -17,6 +19,16 @@ verdict_note: 园区物管2.0 命中 regionTree/RegionTreeLayout/treeLoading/get
 ## 验证与归属
 - 验证：会话 190c0ade 用户要求左侧树请求时「暂无数据改为加载中」；实现在 regionTree.vue 的 treeLoading + 动态 empty-text + getDeptList 流程
 - 涉及文件：regionTree.vue、RegionTreeLayout.vue；所属项目：园区物管2.0；代码基线：7fe15a8cb
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "region_tree_loading",
+  "source_extraction_id": "a1f1b35f47af4915ad79cae6583607ea",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

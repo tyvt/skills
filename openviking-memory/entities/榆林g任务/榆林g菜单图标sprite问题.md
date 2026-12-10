@@ -1,4 +1,4 @@
-# Yulin G Menu Sprite Namespace Issue
+# Yulin G Menu Sprite Namespace Issue（记录）
 The "Yulin G menu icon sprite cache busting" task: the UAT menu-management icon dropdown showed text only without graphics; the root cause was a wrong sprite.svg namespace prefix. On 2026-11-30 hop7 applied the fix and pushed, terminating the chain.
 
 ## Description
@@ -25,6 +25,16 @@ The "Yulin G menu icon sprite cache busting" task: the UAT menu-management icon 
 - Cleaned up temp screenshots, `.task-state`, and 3 root garbage files; the submodule still has dirty build artifacts `public/version.json` and `report.html` (excluded from commit, left as-is).
 - All unfinished items cleared, no next hop. hop6 handoff `HANDOFF-CHAIN-榆林G菜单图标sprite缓存破坏-hop6-20261130-1125.md` handed to hop7 via `schedule-fcbcf686` (03:26:46Z, new session).
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "榆林G任务",
+  "name": "榆林G菜单图标sprite问题",
+  "source_extraction_id": "066147d735cf475dba7767c345961465",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

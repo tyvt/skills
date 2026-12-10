@@ -1,4 +1,4 @@
-# Stock K-Line Render Fix
+# Stock K-Line Render Fix（记录）
 Diagnosis and fix for stock 003816 K-line page failing to render after a batch chart refactor.
 
 ## Problem
@@ -16,6 +16,26 @@ Diagnosis and fix for stock 003816 K-line page failing to render after a batch c
 
 ## Lesson
 - When batch-editing multiple files, verify that helper declarations are inserted in every file, not only the series and axis references.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "kline_render_fix",
+  "source_extraction_id": "09800bab19f94c94af153fdd51caf0da",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "kline_render_fix",
+  "source_extraction_id": "09800bab19f94c94af153fdd51caf0da",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

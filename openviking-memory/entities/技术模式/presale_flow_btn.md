@@ -1,3 +1,5 @@
+# Presale Flow Btn（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T05:48:45+08:00
@@ -27,6 +29,16 @@ verdict_note: OperationBtnGroup/index.vue 命中 data-testid=flow-view-btn 与 s
 - 验证证据: src=苏州市房地产监测V3-rest/025.md
 - 会话: 3042833a-7ef3-4a0c-a806-d3d5885f5ff1
 - 所属项目: 苏州市房地产监测V3; baseline: none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "presale_flow_btn",
+  "source_extraction_id": "2541e120aaed44a78ac4d8041d820fd0",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

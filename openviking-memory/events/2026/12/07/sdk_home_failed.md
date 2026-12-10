@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 On 2026-12-07, the hvigor release build failed twice with configuration error 00303217 because DEVECO_SDK_HOME was invalid; the assistant concluded that a Windows-format SDK path was needed.
 # 2026-12-07 (Monday) ChatLog:
 **user**: ...[39m
@@ -52,6 +53,7 @@ EXIT=-1
 EXIT=-1
 
 [exit code: 0]
+
 
 <!-- MEMORY_FIELDS
 {

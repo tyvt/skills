@@ -1,3 +1,5 @@
+# Institution-side change attachment busCode mapped by institution type（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T17:18:13+08:00

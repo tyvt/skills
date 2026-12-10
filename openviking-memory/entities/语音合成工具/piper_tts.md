@@ -1,4 +1,4 @@
-# Piper TTS
+# Piper TTS（记录）
 Piper 是由 rhasspy 社区维护的本地离线语音合成工具，适合在 CPU 上实时播报。
 
 ## 定位与许可
@@ -16,6 +16,16 @@ Piper 是由 rhasspy 社区维护的本地离线语音合成工具，适合在 C
 ## 局限
 - 中文音色数量少于 edge-tts 在线服务。
 - 如果重点是大量中文音色和音质，edge-tts 更合适但需要联网。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "语音合成工具",
+  "name": "piper_tts",
+  "source_extraction_id": "96e1e4fec054489fb17d13cd17056ec6",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

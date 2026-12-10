@@ -1,3 +1,5 @@
+# StepConfirm missing OPTION branch causes blank content（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T17:12:34+08:00

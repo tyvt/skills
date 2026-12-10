@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Both the `/index` static route and `flowable/todo` interface route set `affix: true`, and `TagsView` additionally pinned `path === 'index'`, causing duplicate pinned todo-task tags. Fixed by removing the static `/index` affix in `permission.js` and adjusting `filterAffixTags` to pin only one tag matching `homeRoutePath`, deleting the `path === 'index'` special case.
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug

@@ -1,4 +1,6 @@
-- Prefers Chinese labels in the Dota2Helper hero dropdown; English hero names such as `Anti-Mage` should display as Chinese names such as `敌法师`.
+
+- 偏好 Dota2Helper 英雄下拉框使用中文标签；英文名如 `Anti-Mage` 应显示为中文名如 `敌法师`。
+
 
 <!-- MEMORY_FIELDS
 {

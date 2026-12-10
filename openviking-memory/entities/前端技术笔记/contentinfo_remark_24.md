@@ -1,3 +1,5 @@
+# ContentInfo Remark Layout 24（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T14:39:30+08:00
@@ -21,6 +23,16 @@ verdict_note: 产品2.0 autonomy/change/property/detail.vue 精确命中，conte
 - 所属项目：产品2.0
 - 验证证据：extracted source=cursor project=产品2.0
 - 来源会话：667f57c4-46bf-4026-b4cf-866c7a9cab67
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端技术笔记",
+  "name": "contentinfo_remark_24",
+  "source_extraction_id": "e1e9f73408db4b68b85692c1f86358e5",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

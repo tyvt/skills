@@ -1,3 +1,5 @@
+# token-optimizer（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T09:45:50+08:00

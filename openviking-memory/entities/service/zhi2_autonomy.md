@@ -1,4 +1,4 @@
-# zhi2-autonomy
+# zhi2-autonomy（实体记录）
 zhi2-autonomy is the Java Spring Boot backend for the suzhou-yuanqu-benefit V2H5 property-management system, providing autonomy, decision, and publicity APIs.
 
 ## Deployment and Nacos
@@ -29,10 +29,6 @@ zhi2-autonomy is the Java Spring Boot backend for the suzhou-yuanqu-benefit V2H5
 
 <!-- MEMORY_FIELDS
 {
-  "category": "service",
-  "name": "zhi2_autonomy",
-  "source_extraction_id": "ef3c0d627df648048cda27ad0dfa0f23",
-  "version": 5,
-  "memory_type": "entities"
+  "version": 1
 }
 -->

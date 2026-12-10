@@ -1,5 +1,4 @@
-# Git Credential Manager PATH Fix
-
+# Git Credential Manager PATH Fix（记录）
 In the MSYS shell used for Suzhufang git operations, git fetch and push hang because the configured credential helper manager is not on PATH.
 
 ## Symptom

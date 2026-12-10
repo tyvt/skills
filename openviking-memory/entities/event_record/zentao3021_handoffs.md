@@ -1,16 +1,17 @@
-# Zentao 3021 Handoffs
-This record tracks the cost-cap handoff documents and schedules for task 3021.
 
-## Documents
-- The current hop inherited `HANDOFF-CHAIN-zentao3021-floorplan-padding-unify-hop1-20261202-113931.md`, opened around 11:40:35, with hop=1/10.
-- Cost cap triggered handoff to hop2 via `HANDOFF-CHAIN-zentao3021-floorplan-padding-unify-hop2-20261202-1148.md`.
-- The hop2 round had no commit and no writeback; the P0 final delivery was completed in hop5.
-- A 150k cost cap triggered hop3 handoff via `D:/plan/苏州市房地产监测V3/HANDOFF-CHAIN-zentao3021-floorplan-padding-unify-hop3-20261202-1155.md` with 9 sections covering build success evidence, logged session, route clues, and known traps.
+# 禅道 3021 交接记录
+本记录跟踪任务 3021 的成本上限交接文档与排程。
 
-## Schedules and Todos
-- The hop2 schedule was `schedule-8a7216f0-f7d4-4fa7-a224-be77bddc99ae`, session `session-b03901d4`, at 11:48:51.
-- Hop2 todos were to rebuild dist when memory was free, restore 8103 to 200, take 6-entry screenshots, obtain user confirmation, submit/push and write back to Zentao task 3021 with images, then clean artifacts.
-- Hop3 was scheduled as `schedule-7c2afecd`, delivered at 11:56:21 local time, with `new_once` starting a new session and status active.
+## 文档
+- 当前跳继承了 HANDOFF-CHAIN-zentao3021-floorplan-padding-unify-hop1-20261202-113931.md，于约 11:40:35 开启，hop=1/10。
+- 成本上限触发通过 HANDOFF-CHAIN-zentao3021-floorplan-padding-unify-hop2-20261202-1148.md 交接到 hop2。
+- hop2 这一轮没有提交也没有回写；P0 最终交付在 hop5 完成。
+- 150k 成本上限通过 D:/plan/苏州市房地产监测V3/HANDOFF-CHAIN-zentao3021-floorplan-padding-unify-hop3-20261202-1155.md 触发 hop3 交接，该文档含 9 节，涵盖构建成功证据、已记录会话、路由线索与已知坑。
+
+## 排程与待办
+- hop2 的排程为 schedule-8a7216f0-f7d4-4fa7-a224-be77bddc99ae，会话 session-b03901d4，时间 11:48:51。
+- hop2 待办是内存空闲时重建 dist、把 8103 恢复为 200、拍 6 条截图、获取用户确认、提交/推送并带图回写禅道任务 3021，然后清理产物。
+- hop3 排程为 schedule-7c2afecd，本地时间 11:56:21 投递，使用 new_once 开启新会话，状态为 active。
 
 
 <!-- MEMORY_FIELDS

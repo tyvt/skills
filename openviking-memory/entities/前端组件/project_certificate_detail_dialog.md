@@ -1,3 +1,5 @@
+# ProjectCertificateDetailDialog（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T04:56:37+08:00
@@ -19,6 +21,16 @@ verdict_note: 苏州市房地产监测V3 实存 ProjectCertificateDetailDialog.v
 ## 相关文件
 - 修改文件：ProjectCertificateDetailDialog.vue
 - 关联样式：detail-form.scss 全局规则、index.scss 中 .presale-detail-section-stack 宽度规则
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端组件",
+  "name": "project_certificate_detail_dialog",
+  "source_extraction_id": "ec3b7501f743451aba57e020c9762d0b",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

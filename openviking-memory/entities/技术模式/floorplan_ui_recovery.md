@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-12-10T15:13:53+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # 楼盘表应用 UI 恢复（hop11）
 2026-12-03 在 zhi3-web-admin 的 floorplan-hop8-ui-align 链路 hop11 中恢复被 2026-12-02 reset 冲掉的楼盘表 UI，涉及三个文件，最终提交前验证卡在用户未说明的问题。
 

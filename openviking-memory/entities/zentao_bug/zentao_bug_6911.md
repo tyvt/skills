@@ -1,3 +1,5 @@
+# 禅道 Bug 6911: rectification task PDF signature images
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T15:52:52+08:00

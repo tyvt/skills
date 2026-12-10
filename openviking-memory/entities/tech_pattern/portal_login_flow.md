@@ -1,4 +1,4 @@
-# Portal SSO Auth Flow
+# Portal SSO Auth Flow（记录）
 The 物业手持B端 and 苏住房防汛C端 projects share ticket-based portal SSO and route-guard patterns.
 
 ## Route Guard

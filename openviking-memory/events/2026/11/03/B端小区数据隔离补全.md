@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在苏住房G项目 zhi2-web-admin 中，B 端企业从业人员登录后，物业服务人员、收费标准、物业费账单、年度预算、支用合同、保单管理、用款申请、支取通知书等 9 个模块看到全量数据（选择区域弹窗列出全部 2624 条）而非授权小区。根因为这些模块只按机构维度过滤，登录时选中的小区只存在 store 未拼入请求。做法：以 isBTerminalPractitioner 判定入口（不能用 terminalType 判空），在 utils/projectContext.js 抽 applyBTerminalProjectFilter()，mixins/bTerminalProjectMixin.js 统一注入 projectId 与 complexId 双参数、区域弹窗带同双参数、新增页区域字段自动回填并 regionLocked 禁止改。来源会话 8aa7c044，基线 805ea8c。
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug
@@ -9,6 +9,7 @@
 【所属项目】苏住房G
 【来源会话ID】8aa7c044-e925-4a4e-ba97-9a655aee1d58
 【代码基线】805ea8c
+
 
 <!-- MEMORY_FIELDS
 {

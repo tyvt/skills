@@ -1,3 +1,5 @@
+# 禅道 Bug 6964: blank signatures in rectification task PDF
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T23:44:01+08:00

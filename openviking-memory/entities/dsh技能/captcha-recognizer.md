@@ -1,4 +1,4 @@
-# captcha-recognizer
+# captcha-recognizer（实体记录）
 Skill DSH para reconhecer CAPTCHA de imagem, aritmético ou alfanumérico, usada por Playwright/E2E e login automatizado.
 
 ## Local e scripts
@@ -29,6 +29,16 @@ Skill DSH para reconhecer CAPTCHA de imagem, aritmético ou alfanumérico, usada
 - 2026-12-09: causa confirmada — o guard de CLI `import.meta.url === new URL('file://${process.argv[1]}').href` falha com caminho Windows, então `main()` nunca executa (exit=0, sem output) mesmo com gateway HTTP 200; o script exporta `normalizeAnswer`/`parseArgs`; contorno: chamar o gateway de visão diretamente ou importar essas funções.
 - 2026-12-09: visão direta reconheceu CAPTCHA `6-6=?` como `0` no H5 de teste 8182 após o solver falhar; formulário uni-app preenchido com `type` (não `fill`).
 - 2026-12-07: `solve-captcha.mjs` teve HTTP 400 do gateway (`invalid_request_error`/fornecedor `400101`); visão direta da imagem funcionou.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH技能",
+  "name": "captcha-recognizer",
+  "source_extraction_id": "65e4187c547a4546a61e3a4a3b19d331",
+  "version": 6,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

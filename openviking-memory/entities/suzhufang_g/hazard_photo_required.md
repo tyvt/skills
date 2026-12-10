@@ -1,5 +1,4 @@
-# Hazard Disposal Feedback Photo Required
-
+# Hazard Disposal Feedback Photo Required（记录）
 In Suzhufang G, the hazard disposal feedback dialog's disposal photo field was made required and its extra hint removed in both feedback and completion modes.
 
 ## Requirement
@@ -19,7 +18,6 @@ In Suzhufang G, the hazard disposal feedback dialog's disposal photo field was m
 
 ## Attribution
 - Project: Suzhufang G (zhi2-web-admin-h5-g-unlimited); chain_id=bug7100-hazard-photo-required.
-
 
 <!-- MEMORY_FIELDS
 {

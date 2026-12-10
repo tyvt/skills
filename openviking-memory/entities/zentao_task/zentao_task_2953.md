@@ -1,5 +1,4 @@
-# ZenTao Task 2953 Workbench Entries And Jumps
-
+# 禅道 任务 2953 Workbench Entries And Jumps
 ZenTao task 2953/story1548 requires four entry, filtering, and jump changes in the workbench and H5; code and validation were completed, but commit and writeback remained pending.
 
 ## Requirements
@@ -24,7 +23,6 @@ ZenTao task 2953/story1548 requires four entry, filtering, and jump changes in t
 ## Commit Status
 - The user confirmed validation and authorized commit/push and ZenTao writeback without a second question, but commit and writeback remained pending.
 - Cost-threshold handoff details were stored in the chain entity.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# Subject column width unset triggers content-based measurement（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T17:53:16+08:00

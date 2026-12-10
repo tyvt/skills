@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，在 淮安物管（分支 develop/v2.6.1-huaian），删除未跟踪的 .trae/ 并追加 .gitignore 屏蔽块，提交 fc512d0 并推送（保留修改后的子模块）。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 检查一下D:\repository所有的前端项目仓库，如果有.workbuddy相关的目录，全部移除，并补充在git ignore里面，.cursor和其他类似的，都要处理，遇到不确认的和我确认
@@ -21,6 +21,7 @@ Let me track this and execute.
 
 **无需提交的两处：**
 - `门户` — `.workbuddy` 原本就已在 `....
+
 
 <!-- MEMORY_FIELDS
 {

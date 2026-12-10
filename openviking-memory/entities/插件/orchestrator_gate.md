@@ -1,3 +1,5 @@
+# orchestrator-gate（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T15:44:51+08:00
@@ -19,6 +21,16 @@ DSH 本地 host 工具插件，拦截式强制所有对话经编排器执行（�
 
 ## 关系
 - 与 dsh-orchestrator 插件协同；设计文档 dsh/orchestrator-gate/DESIGN.md
+
+<!-- MEMORY_FIELDS
+{
+  "category": "插件",
+  "name": "orchestrator_gate",
+  "source_extraction_id": "22ff556503114a24b450c66086241fcd",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

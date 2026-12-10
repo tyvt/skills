@@ -1,4 +1,4 @@
-# User Statistics Project Detail Link Bug
+# User Statistics Project Detail Link Bug（记录）
 The Property Management Area column in user statistics was changed from plain text into a link that opens project details.
 
 ## Description

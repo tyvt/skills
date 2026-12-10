@@ -1,3 +1,5 @@
+# Nav-Bar Slot Tab-Line Left Align Causing Tab Not Centered（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T22:40:45+08:00

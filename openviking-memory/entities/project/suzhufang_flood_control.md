@@ -1,25 +1,40 @@
-# Suzhou Housing Flood-Control C-End
-Frontend project for the Suzhou housing flood-control C-end (苏住房防汛C端) at D:\repository\苏住房防汛C端, served locally at http://localhost:8187/#/.
+# Suzhou Housing Flood-Control C-End（记录）
+The Suzhou Housing Flood-Control C-end mobile query H5 is a uni-app/Vue3 H5 and miniprogram frontend at `D:\repository\苏住房防汛C端`, with GitLab `suzhufang-fe/zhi2-mobile-query-h5-c`, served by nginx from its dist directory and locally at `http://localhost:8187/#/`.
 
-## Description
-- uni-app/Vue3 H5 plus miniprogram frontend; on 2026-12-08 the dev branch was checked out with a clean worktree.
-- The local test site depends on external 苏服办 login and gateway access.
+## Repository And Delivery
+- The active branch is `dev`; the main checkout is on `dev`, not detached, and changes are made directly in the main checkout; on 2026-12-08 the dev branch had a clean worktree.
+- The dist root is `D:\repository\苏住房防汛C端\dist`; nginx reads it directly; `防汛C端.conf` listens on 8161 with root `D:/repository/苏住房防汛C端/dist`; preview `localhost:8162` reads `dist` directly and on 2026-11-25 pointed to the new build; rebuilding updates the test site.
+- The local test site depends on external 苏服办 login and gateway access; local backend changes usually do not affect real-device validation; `mvn compile` locally requires sibling jars `zhi2-property-api` and `common-framework-api` installed in the local Maven repository.
+- On 2026-11-27, nginx 8095 with upstream `192.168.1.31` served another app, with property home and phone/SMS login and no brand name, not this repository's `dist`; this project's `dist` is served by 8161/8162.
+- Delivery facts include `fix/home-visual-20261114` (`a8f6c97652f4ae242135198bc2e3e335f73b527d`) pushed, the login brand changing on 2026-11-27 from `苏州市服务监管平台` to `苏小服` in commit `be74c68` pushed to `origin/dev`, and the three rescue work-order pages verified, committed and pushed on 2026-11-24 with dev HEAD `3516f598` covering `pages.json` plus `index/form/detail.vue`, four files total.
 
-## Monthly Report Feature
-- pages.json defines four monthly-report pages: pages/monthly-report/index (物业管理信息月报), stats (统计详情), detail (详情), and form (填报).
-- src/api/monthlyReport.ts exposes property/monthlyReport/page, detail, save, saveDraft, submit and property/monthlyReportStat/page, detail; saveType='1' triggers history-accumulation recalculation, saveDraft is not declared by the backend so mobile uses local storage, and submit takes only id.
-- E2E coverage lives in tests/e2e/monthly-report-3098.spec.ts.
+## Engineering And Pages
+- On 2026-11-04 `home/index.vue` used `.scroll-tabs` + `BottomNav`; the C-end feed included a carousel, tasks, study corner, and news list; a 2026-11-16 requirement specified flood-stage popups with `物业管理区域` and `预警事项`, selected values in list headers, and the popup style from the provided HTML; on 2026-11-14 the skeleton mapped banner to API `title/image` with a brand fallback, tasks to home task summaries preserving `source/date/category`, and linked the list to the C-end API; among five lower items only "我的" maps to "个人中心".
+- Each task uses a Git worktree without `node_modules`, joined to the main repository by junction; the flow is verify, merge `dev`, and clean; `worktree-snapshot` isolates before commit, `submodule-commit` confirms and pushes, and a background build with exit 0 generated `dist`.
+- `bun run build demo` uses seed data when `usePortalApi()` is false; `uni build -m test` remotely uses `.env.test`; the project uses bun and has no ESLint CLI, and Vitest covers `tests/**/*.test.ts`; remote mocks fix the `bizState→status` mapping; syntax validation uses baseline and post-change builds with exit code 0 as the criterion.
+- Rescue work-order pages are `index.vue`, `detail.vue`, and `form.vue` configured in `src/pages.json`; all three use standard `navigationBarTitleText` without `navigationStyle:custom` and navigate with `uni.navigateTo`; H5 output has no visible navigation bar DOM (`.uni-page-head` absent), normal titles, and about 8px top padding.
+- `mine/index.vue` has a blue-gradient `.user-card`, white `.menu-card`, skeleton `.mine-body`, and data from `portalData.ts fetchMine`; `data/index.vue` uses static DOM from `ref-assets.ts` `REF_SEC0~REF_SEC5` generated automatically and not to be edited manually; labels/metrics were fixed and now bind only unique title text (region, region area, enterprise count), while the detail subgrid and property evaluation remain design drafts because APIs are missing.
 
-## Verification Constraint
-- On 2026-12-08 browser reproduction on localhost:8187 was blocked because the external 苏服办 gateway POST https://ydzt.jszwfw.gov.cn/api-gateway/jpaas-jags-server/interface/gateway.do (interface_id szffluzm-yhcq) failed with Network Error ("苏服办登录失败", "loadMenu error"); DB evidence and screenshots were used instead.
+## Interfaces And Data
+- Rescue list API is `/api/v2.0/safety/flood/rescue/page`; detail API is `/api/v2.0/safety/flood/rescue/{id}`; list image field `attachUrl` is split with `split(',')` in `mapRow`; data-URL commas prevent image rendering, so real PNG URLs are required; on 2026-11-24 rescue detail involved `raw:true` not unwrapped and inconsistent log/region names.
+- `useFloodStore().login` calls `/v2.0/security/auth/login` and returns `nickName/userName/userId/phone/roles`; captcha placeholder is `请输入图形验证码`; `request.ts` uses `flood-token-v1` and `flood-login-user-v1` with `roles/roleKeys/deptId`, and injecting both keys simulates login; browser needs a hash query to bypass stale lazy chunk `pages-home-index.*.js`, hash changes do not trigger `onShow`, role switching requires a full reload, and `onShow` must be imported from `@dcloudio/uni-app` or TS2305 occurs.
+- `src/utils/request.ts` token key is `flood-token-v1`; base URL comes from `VITE_API_BASE_URL` (recommended `/api`) with fallback to `VITE_AUTH_BASE_URL`; `src/utils/upload.ts` derives API_BASE from `VITE_API_BASE_URL ?? VITE_AUTH_BASE_URL` and PROXY_TARGET from `VITE_API_PROXY_TARGET || DEFAULT_API_PROXY_TARGET`, consistent with `vite.config.ts`; `request(..., {raw:true})` returns `{code,msg,data}` and `portal.ts detail()` unwraps `data`; deploy must set `VITE_API_BASE_URL` or `VITE_AUTH_BASE_URL`.
+- `usePortalApi()` requests lists only when the API base is non-empty and a token exists; preview sets `VITE_API_BASE_URL=/api` and intercepts responses; `GET /v2.0/system/region/list(parentCode=320500)` without login returns `JsonResult<List<SysRegionVo>>` with `{regionName,regionCode,level,parentCode}`; on 2026-11-11 `getKeyData/getBenefitData/getRepairData/getSunshineOverview/getRegionList` were added in the same pattern.
+- Monthly report pages in `pages.json` are `pages/monthly-report/index` (物业管理信息月报), `stats` (统计详情), `detail` (详情), and `form` (填报); on 2026-12-10 each page item had only `path` and `style.navigationBarTitleText`, with no route-level `busCode`/`meta`; `src/api/monthlyReport.ts` exposes `property/monthlyReport/page`, `detail`, `save`, `saveDraft`, `submit`, and `property/monthlyReportStat/page`, `detail`.
 
+## Verification And Monthly Reports
+- Frontend validation gate requires real-device screenshot evidence first, then user confirmation, then commit/push; temporary artifacts are cleaned after push; browser mocks need a simple pattern without `--allow-origin` because route URLs include the `/api` prefix; on 2026-11-25 build and unit tests passed, deploy panel and validation with two accounts were executed, and the corrected `dist` was deployed to the test site.
+- Audits were valid on 2026-11-27T07:44:25+08:00 (`request.ts`/`home/index.vue` hit; `request.ts` lines 175/187 hit `flood-token-v1`/`flood-login-user-v1`; source contained `scroll-tabs` and `BottomNav`) and on 2026-11-27T23:18:00+08:00 (valid and compatible with the 2026-11-27 record); on 2026-11-27 visual E2E used dedicated `playwright.visual.config.ts` because the default config only matched remote/portal-richtext, `PLAYWRIGHT_CHROMIUM_EXECUTABLE` selected local Chromium, five suite failures were pre-existing, and type errors in `store/user.ts`, `utils/index.ts`, and `responseDecrypt.ts` were pre-existing.
+- Browser reproduction on 2026-12-08 at `localhost:8187` was blocked because the external 苏服办 gateway POST `https://ydzt.jszwfw.gov.cn/api-gateway/jpaas-jags-server/interface/gateway.do` (`interface_id szffluzm-yhcq`) failed with Network Error (`苏服办登录失败`, `loadMenu error`), so DB evidence and screenshots were used; on 2026-12-10 verification required hash routing (direct `/pages/monthly-report/detail?id=...` loaded home, `http://localhost:8150/#/pages/monthly-report/detail?id=...` reached detail) and a route mock for `POST /api/v2.0/property/monthlyReport/detail` before navigation; `agent-browser` `open`/`hash-set` could hang, so page state was checked in a fresh shell and `job_kill` was avoided because it terminates the process tree including the attached browser daemon.
+- `src/api/monthlyReport.ts` uses `saveType='1'` to trigger history-accumulation recalculation; `saveDraft` comes from backend task 2294 (skips required-field validation, uses the same value table as formal save, and the detail endpoint backfills draft data from the same source); `submit` takes `id` plus `busCode 'monthlyReport'` (`MONTHLY_REPORT_BUS_CODE`, matching the `SYS_MENU` `BUS_CODE` for the property monthly report detail menu with `MENU_ID=2094951571484495903` and Su Housing G `route.meta.busCode`; without it the backend workflow reports "business code cannot be empty" and rejects submission); E2E coverage is in `tests/e2e/monthly-report-3098.spec.ts`.
+- On 2026-12-10, `src/pages/monthly-report/detail.vue` and `stats.vue` render `node.itemName` directly from backend data with no unit suffix, so these pages show unitless labels; it remained unresolved whether the API returns a `unit` field or a frontend unit mapping is needed; expected monthly-report UI and table-layout facts are stored in the `monthly_report_detail` and `report_items_table` entity cards, and detailed request/auth/URL-resolution facts are stored in the `flood_request_config` entity card.
 
 <!-- MEMORY_FIELDS
 {
   "category": "project",
   "name": "suzhufang_flood_control",
-  "source_extraction_id": "a43dadf8eea14218871cd4a86c4131e6",
-  "version": 1,
+  "source_extraction_id": "4ae9e5502a994dd1b4145b772a69ab33",
+  "version": 7,
   "memory_type": "entities"
 }
 -->

@@ -1,3 +1,5 @@
+# search form flex（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T18:22:43+08:00
@@ -20,6 +22,16 @@ verdict_note: DictDataDialog.vue、zs-dialog.vue、detail-form.scss 在产品2.0
 - 所属项目：苏州市房地产监测V3
 - 验证证据：extracted source=cursor project=苏州市房地产监测V3
 - 来源会话：f3c35b72-3629-4796-b668-c4d4ead84829
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "search_form_flex",
+  "source_extraction_id": "ecf2b490657f45b9bed88b23d9e2450a",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

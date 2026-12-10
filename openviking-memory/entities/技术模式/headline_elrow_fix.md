@@ -1,3 +1,5 @@
+# headline elrow fix（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T09:09:18+08:00
@@ -20,6 +22,16 @@ Headline 组件内样式强制 .el-form 为 flex 布局干扰 el-row/el-col 栅�
 - 涉及文件：zs-dialog.vue 及四个弹窗文件（含 ParkingAssetDialog）
 - 来源会话：97653fff-f2d2-435c-8326-b9e61dce841d
 - 代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "headline_elrow_fix",
+  "source_extraction_id": "283032af46cb4317908e542b78aaeac1",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

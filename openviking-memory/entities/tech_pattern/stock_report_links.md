@@ -1,4 +1,4 @@
-# Stock Report Links
+# Stock Report Links（记录）
 The stock dashboard report tables localize Juchao (巨潮) financial reports by linking dates to local PDF files.
 
 ## Localization Behavior
@@ -11,7 +11,6 @@ The stock dashboard report tables localize Juchao (巨潮) financial reports by 
 - 600900.html showed 142 report links with target=_blank.
 - 600900's first report link was 2026-10-31 -> reports/600900/1225648852.pdf.
 - 600900's last report link was 2004-03-31 -> reports/600900/13856145.pdf.
-
 
 <!-- MEMORY_FIELDS
 {

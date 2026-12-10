@@ -1,3 +1,5 @@
+# politics status zero（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T05:48:33+08:00
@@ -15,6 +17,16 @@ verdict_note: CandidateDialog.vue 命中 showPartyCertificate/politicsStatus '0'
 - 验证：用户纠正 dictValue 0 是党员后，showPartyCertificate 从 == '01' 改为 String()==='0'，并更新变更监听与后端契约。
 - 涉及文件：zhi2-web-admin/src/views/autonomy/candidateCollect/components/CandidateDialog.vue、detail.vue
 - 所属项目：园区公共收益；来源会话：9188dc08-2eb6-4f25-a62a-99cd041edbf7；代码基线：191094f
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "politics_status_zero",
+  "source_extraction_id": "04f44256a020407aa30d82b50cc89746",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

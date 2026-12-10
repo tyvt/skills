@@ -1,4 +1,4 @@
-# Zendao 1558 Reading Statistics Backend
+# Zendao 1558 Reading Statistics Backend（记录）
 This project adds reading count and unique reader statistics to the Learning Garden backend for Zendao 1558 and continues through a hop-based handoff chain.
 
 ## Goal And Acceptance
@@ -26,7 +26,6 @@ This project adds reading count and unique reader statistics to the Learning Gar
 - 2026-12-02 09:48-09:56 hop handed off to hop18 at cost ceiling 28k unhinted step / 152k session with §4 non-empty and no maxHops: logged-in C端 session `task-4382d7d38d88` had 住房服务 only query tools, 工作台 only inspection tools, homepage only two news articles with no more link, and the homepage flood-safety article `id=2085668835393298433&type=article` was not the target.
 - Read-only curl located target article `2104459757774024706`, '关于切实做好中秋、国庆双节期间住宅小区安全管理工作的通知', type=1 政策法规, in 学习园地 list (type=study, first tab 政策法规), dated 2026-09-28 (@e92); opening C端 detail did not increment count (company dev gateway still uv1/pv2) because C端 detail chain `fetchDetail`→`articleDetail`→`GET /v2.0/article/richText/{id}` (`RichTextController:96`) only reads counts and no `recordVisit`/visitLog call exists in C端 src; the real `POST /visitLog/record` is fired by G端 `visitLogMixin.js` detail-view mixin; approved C端 plan `c-visitlog-track-only.md` references `PolicyDetail.vue`/`syncVisitStat.js` absent from C端 repo, so next hop must locate G端 repo.
 - Navigation pitfalls: SPA hash-only `open` does not re-navigate (force reload), use `back` not `go-back`, pipe eval via `eval --stdin` heredoc/temp file to avoid MSYS semicolon mangling, and browser commands may hang ~120s (use background + job_output); handoff doc written and hop18 scheduled with no maxHops, minimal prompt, new_once, DTSTART ~15s ahead.
-
 
 <!-- MEMORY_FIELDS
 {

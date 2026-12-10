@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 15 Vue files (except property/complex/index.vue) were migrated into the RegionTreeLayout component on 2026-11-02, spanning benefit and property directory pages such as assetLeaseApply, complexChange, pubParkingRate, parkingManage, assetsLeaseContractFiling, and pubHousePartChange. Source cursor session 38d04607-ad49-4ec4-b96b-def4a3dbe6b0.
 # 2026-11-02 (Monday) ChatLog:
 **user**: 【记忆类型】fact
@@ -8,6 +8,7 @@
 【涉及文件】d:/repository/园区物管2.0/zhi2-web-admin/src/views/property/complex/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/property/complex/components/RegionTreeLayout.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/benefit/assetLeaseApply/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/property/complexChange/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/benefit/pubParkingRate/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/benefit/parkingManage/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/benefit/assetsLeaseContractFiling/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/benefit/pubHousePartChange/index.vue
 【来源会话ID】38d04607-ad49-4ec4-b96b-def4a3dbe6b0
 【代码基线】none
+
 
 <!-- MEMORY_FIELDS
 {

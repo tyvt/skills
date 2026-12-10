@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 indexMore.vue called listRecommendProject with URL type directly as halfYearAgo, but backend enum for latest property is 2, causing empty data. Added HALF_YEAR_AGO_MAP in indexMore.vue to map page type to correct API param. Source session 86696cb3-e77a-4306-8d93-2aa391d79f46.
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】fact

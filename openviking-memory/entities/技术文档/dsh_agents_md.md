@@ -1,3 +1,5 @@
+# 文档：D:\repository\skills\dsh\AGENTS.md
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T12:46:13+08:00
@@ -35,6 +37,16 @@ dsh 技能的代理行为说明文档，规定代码与系统运维工作的默�
 - 2026-11-10 本地提交 e2414c3b（仅 AGENTS.md 与 DBX.md，未推送）
 - 2026-11-10 bug6369 复盘，AGENTS.md 第 9 条与 DBX.md 禁忌变更随提交 86279dd0 合入 skills 仓库（仅提交未推送）
 - 2026-11-14 A 批 4 段规则文本落地，本地提交 6ce87699（仅 AGENTS.md，+4 行，未推送，main 分支 ahead 1）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术文档",
+  "name": "dsh_agents_md",
+  "source_extraction_id": "972b193013f44921a17a1d47850db51e",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

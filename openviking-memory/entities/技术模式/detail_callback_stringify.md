@@ -1,3 +1,5 @@
+# detail callback stringify（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T23:17:48+08:00
@@ -17,6 +19,16 @@ verdict_note: ownerCommitteeWorker/detail.vue 命中；detailCallback（detailMi
 - 验证：dd85a874 诉求4「当前状态显示了数字0」、诉求5-6 要求回退 BusinessType 改动，最终保留字符串化与兜底。
 - 涉及文件：zhi2-web-admin/src/views/autonomy/ownerCommitteeWorker/detail.vue
 - 所属项目：园区公共收益；来源会话：dd85a874-0175-478e-81cc-c4afa02d3b86；代码基线：635e747
+
+<!-- MEMORY_FIELDS
+{
+  "category": "技术模式",
+  "name": "detail_callback_stringify",
+  "source_extraction_id": "04f44256a020407aa30d82b50cc89746",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

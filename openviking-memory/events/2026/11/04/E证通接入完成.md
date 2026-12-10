@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 昆山市民 uni-app 小程序于本次开发完成腾讯云 E 证通接入，替换了原先微信小程序原生的 uni.startFacialRecognitionVerify 人脸识别流程。主要变更包括：在 pages.json 中注册 E 证通中转页 mp_ecard_sdk/index/index；将原生微信页面（.wxml/.js）改为 uni-app 的 index.vue 以保证可编译；在 App.vue 的 onLaunch 中调用 initEid() 初始化 SDK，并在 onShow 中排除从 eID 数字身份小程序（appid wx0e2cb0b052a91c92）返回的场景以避免 SDK 回调冲突；新增 src/pages/common/useEidVerify.js 统一处理获取 EidToken、调用 startEid() 跳转 eID 小程序核身、核身后提交 eidToken 校验；在 src/api/modules/estate.js 新增 getEidToken 与 faceRecognition 接口。所属项目：昆山市民。
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】preference
@@ -10,6 +10,7 @@
 【来源会话ID】557ceece-0aee-4751-ad10-916eb7fccb30
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

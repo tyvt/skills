@@ -1,3 +1,8 @@
+---
+audit_status: valid
+last_checked: 2026-12-10T15:01:49+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # 禅道缺陷 6956
 禅道缺陷 6956「H5 多标签登录态互相覆盖」已完成按标签隔离修复、验证、禅道回写与清理。
 

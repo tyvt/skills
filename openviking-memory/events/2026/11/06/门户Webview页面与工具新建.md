@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 新建 utils/portal-h5-webview.js 集中维护与原 externalWebview 一致的逻辑：getPortalH5WebViewBaseUrl（按小程序环境/NODE_ENV 选 H5 根地址）、buildWebViewUrlWithHashRoute（拼 # 后路由与 query）、buildPortalH5FlatQuery（对齐原 getWebViewMergedParamMap，读 portal-user 的 token 与快照，去掉 miniRoute/openMiniRoute）、buildPortalH5WebViewSrc（得到最终 web-view 的 src）、getPortalH5WebviewNavigateUrl（供其它页拼跳转地址）；并新建 pages/webview/portalH5Webview.vue 全屏承载 web-view（src 为 webViewSrc），onLoad 读取 miniRoute（兼容 openMiniRoute）。
 # 2026-11-06 (Friday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】5c68c6ac-0836-4b0f-83d0-9a13e307e434
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

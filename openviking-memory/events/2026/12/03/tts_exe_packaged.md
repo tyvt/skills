@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-03, dist/Dota2Helper.exe was rebuilt with edge_tts included; the PYZ contained 14 edge_tts modules, the warn file had no edge-related warnings, and exe selftest returned GUI_SELFTEST_OK. Real online voice output through Microsoft speech service was not tested.
 # 2026-12-03 (Thursday) ChatLog:
 **user**: No module named 'edge_tts'
@@ -44,6 +44,7 @@ On 2026-12-03, dist/Dota2Helper.exe was rebuilt with edge_tts included; the PYZ 
 - exe 自检 `GUI_SELFTEST_OK`，打包环境可正常启动。
 
 **待定项**：edge-tts 为在线合成，实际出声需联网访问微软语音服务；本机未做真实联网播报验证（只验证模块已打包、惰性导入不失败）。你现在重新打开 `dist/Dota2Helper.exe` 点"测试播报"即可确认。
+
 
 <!-- MEMORY_FIELDS
 {

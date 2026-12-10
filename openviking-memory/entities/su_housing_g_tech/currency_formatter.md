@@ -1,4 +1,4 @@
-# Currency Formatter
+# Currency Formatter（记录）
 The 苏住房G frontend has a currency formatter utility used by table formatters to normalize, round, and add thousands separators.
 
 ## Formatter Behavior
@@ -15,7 +15,6 @@ The 苏住房G frontend has a currency formatter utility used by table formatter
 - `percentFormatter` returns `cellValue + '%'`.
 - `amountFormatter` calls `currencyFormatter(cellValue, 2, 2, '0.00')`.
 - `tenThousandFormatter` is documented as a ten-thousand-unit formatter with thousands separators, two decimal places, and blank display for zero.
-
 
 <!-- MEMORY_FIELDS
 {

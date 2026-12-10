@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，用户修复企业基本信息变更-资质信息回显相关 E2E 并使其通过（5条约1.6分钟）。修改 company-helpers.js、institution-helpers.js：企业变更页用 requirement-grid 宫格上传带*卡片，无配置跳过；company-record-change.spec.js 提交后改用 gotoCompanyInfoView 刷新并断言在途审核。前端 toB/companyRecord/detail.vue 与 registerQualification.js 兜底逻辑未改。当前 E2E 企业 91320506MA1X901519 在 /company/qualification/pageNo 接口环境未阻断。涉及文件：company-helpers.js、institution-helpers.js、company-record-change.spec.js、toB/companyRecord/detail.vue。所属项目：苏州市房地产监测V3。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】pattern
@@ -10,6 +10,7 @@
 【来源会话ID】19d37368-a31d-41a5-9880-9f1ccae0e31d
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

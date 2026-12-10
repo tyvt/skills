@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The B-end hid the left 'property management area' selector but `complexId` was not auto-bound from `$store.getters.currentProjectId`, causing 'add' validation to fail. Fixed by adding `resolveComplexFromProject()` in `facility/index.vue` to auto-fill `complexId`/`complexName` from the top nav, called in `init` and `handleAdd`, and optimizing B-end prompt text.
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug

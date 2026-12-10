@@ -1,4 +1,4 @@
-# Read Count Display Removal
+# Read Count Display Removal（记录）
 Su Housing C C-end removal of the "Read count (total readers): PV (UV)" display is a three-parent-repository handoff chain, chain_id=苏住房C-C端移除阅读次数三分支, hop=2/10.
 
 ## Goals And Acceptance
@@ -20,7 +20,6 @@ Su Housing C C-end removal of the "Read count (total readers): PV (UV)" display 
 - Order: fix husky permissions or use `git -c core.hooksPath=/dev/null commit` to obtain mainline A / mp B → push both submodule lines → update gitlinks on the three parent branches, commit, and push → verify with `ls-remote` → clean temporary worktrees, artifacts, and screenshots; gitlinks must point to descendant commits and not be hand-edited.
 - Do not mix in `src/api/visitLog.js` (another person's parallel visitlog-post-body chain changing params to body); do not rebase (a divergence attempt failed); `GIT_EDITOR=true` must be reset in each new shell.
 - Agent-browser output had already been obtained, so do not run `open` again after `job_kill`; cost was 1.06M, so do not rerun exploration, build, or verification. In this chain, nginx was started with `cd D:/nginx && ./nginx.exe -p D:/nginx/`.
-
 
 <!-- MEMORY_FIELDS
 {

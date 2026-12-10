@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-02, redundant no-effect border-removal and pseudo-element-disable rules for the subtotal row fixed footer were deleted from zs-operate-column.vue, zs-table.vue, and index.scss. Only the fixed-column subtotal row right mask in src/styles/index.scss was kept; styles were simplified with no linter errors. Source cursor session b8984fca-6e80-4b6b-83e7-0bb37bf3a26f.
 # 2026-11-02 (Monday) ChatLog:
 **user**: 【记忆类型】bug
@@ -8,6 +8,7 @@ On 2026-11-02, redundant no-effect border-removal and pseudo-element-disable rul
 【涉及文件】d:/repository/园区物管2.0/zhi2-web-admin/src/views/benefit/pubProjectAccount/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/maintenance/accountType/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/maintenance/accountOpen/owner/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/mixins/table.js ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/maintenance/facility/index.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/maintenance/facility/components/RangeTable.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/maintenance/facility/components/RangeBuildingTable.vue ; d:/repository/园区物管2.0/zhi2-web-admin/src/views/maintenance/accountOpen/owner/components/OpenDetailTable.vue
 【来源会话ID】b8984fca-6e80-4b6b-83e7-0bb37bf3a26f
 【代码基线】none
+
 
 <!-- MEMORY_FIELDS
 {

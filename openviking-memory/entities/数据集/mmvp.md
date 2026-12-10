@@ -1,3 +1,5 @@
+# MMVP（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T16:18:10+08:00
@@ -18,6 +20,16 @@ Multimodal Visual Patterns benchmark，专探模型是否真"看见"细节的 VL
 
 ## 评测要点
 - 可计算更严格的配对准确率（pair_id = Index // 2）；若一系列模型配对准确率普遍偏低，说明视觉编码器存在系统性盲区
+
+<!-- MEMORY_FIELDS
+{
+  "category": "数据集",
+  "name": "MMVP",
+  "source_extraction_id": "bb930be7292541f3a4af8f2f7896e920",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

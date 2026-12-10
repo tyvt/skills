@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 A bug where `disabled: this.disableButton` passed a method reference that lost `this` context, causing `bizState` checks to fail and making single-row delete clickable in non-pending states. Fixed by adding a `canOperate` computed property in `houseTable.vue` (checking `bizState == 0 || bizState == '0'`) and binding delete via arrow functions `disabled: () => !this.canOperate` and `visible: () => this.canOperate`.
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug

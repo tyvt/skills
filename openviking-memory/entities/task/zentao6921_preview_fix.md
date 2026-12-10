@@ -1,3 +1,5 @@
+# 禅道 6921 Progress-Image Preview Fix
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T16:16:19+08:00

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 在 repository 项目的 VoteResult.vue 中，回退了 chart-wrapper 外层容器、min-width 和 overflow-x 相关样式，恢复原有 chart-class 网格布局，仅保留 ECharts 防遮挡改动（label.position='inside'、labelLine.show=false）。原有 echarts.use 类型报错非本次引入。来源会话 54f3b184-cdb6-47a2-9bf5-1daa14edc44c。
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】54f3b184-cdb6-47a2-9bf5-1daa14edc44c
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

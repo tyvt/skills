@@ -1,3 +1,5 @@
+# controller bench（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T16:47:57+08:00
@@ -17,6 +19,16 @@ controller-bench 是 D:\repository\skills\controller-bench 下的主控模型批
 - 拒绝校准（reject calibration）检验模型是否拒绝不应执行的工具调用
 - 幻觉工具题检验模型是否误判 execute_tools 等工具
 - 2026-11-13 曾在 commit 4eae5751 跑过一轮 16 候选、总花费 $3.96 的基准（详见事件记忆）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "程序工具",
+  "name": "controller_bench",
+  "source_extraction_id": "a8f596e6caa44c1f997b8900addef7bc",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

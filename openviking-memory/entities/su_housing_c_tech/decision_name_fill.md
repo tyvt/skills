@@ -1,3 +1,5 @@
+# Decision Option Records Lack Player Name Needs Detail API（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T12:45:38+08:00

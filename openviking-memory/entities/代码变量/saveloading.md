@@ -1,3 +1,5 @@
+# saveLoading（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T10:46:19+08:00
@@ -16,6 +18,16 @@ verdict_note: 在苏住房G仓源码命中核心符号(6/6)operationbtngroup,pro
 ## 验证与归属
 - 所属项目：苏住房G
 - 验证证据：extracted source=cursor project=苏住房G
+
+<!-- MEMORY_FIELDS
+{
+  "category": "代码变量",
+  "name": "saveLoading",
+  "source_extraction_id": "8f365bc283fd409392b11ad789db912c",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# ZenTao Bug 7372
+# 禅道 Bug 7372
 Zentao bug 7372 reports missing work-content titles in the property management monthly report fill form of the Suzhou housing C-end admin app.
 
 ## Basic Information

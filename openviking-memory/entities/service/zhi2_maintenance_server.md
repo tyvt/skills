@@ -1,4 +1,4 @@
-# zhi2 Maintenance Server
+# zhi2 Maintenance Server（记录）
 Backend maintenance service involved in fund-usage and miniapp account checks for 园区V2H5.
 
 ## Process
@@ -7,7 +7,6 @@ Backend maintenance service involved in fund-usage and miniapp account checks fo
 ## Endpoint Findings
 - hop20 corrected the maintenance problem to stale `172.10.12.20:9605` missing `listProjectApplyByProjectId`, which the user removed.
 - `maintenance/miniapp/account/dealPage` and `detail` returned 404.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# Subpackage Cross-Package Static Resource Error（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-28T03:15:49+08:00

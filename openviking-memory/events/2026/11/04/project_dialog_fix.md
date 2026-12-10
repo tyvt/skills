@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-11-04, `ProjectDialog.vue` was fixed: the default interface was changed from `/building/projectinfo/page` to `/building/project/page`, `bizState` was set to `2` to align with `SelectDialog`, and `el-table-column` was replaced with `zs-table-column` with a `doLayout()` call to fix the column width collapse.
 # 2026-11-04 (Wednesday) ChatLog:
 **user**: 【记忆类型】fact
@@ -8,6 +8,7 @@ On 2026-11-04, `ProjectDialog.vue` was fixed: the default interface was changed 
 【涉及文件】d:/repository/产品2.0/zhi2-web-admin/src/views/commercialHousingSales/priceFiling/recordPriceMngSuzhou/detail.vue ; d:/repository/产品2.0/zhi2-web-admin/src/api/pricemng/recordPriceMng.js ; d:/repository/产品2.0/zhi2-web-admin/src/views/components/ProjectDialog.vue ; d:/repository/产品2.0/zhi2-web-admin/src/views/projectManagement/buildinginfo/changeDetail.vue ; d:/repository/产品2.0/zhi2-web-admin/src/views/building/building/index.vue ; d:/repository/产品2.0/zhi2-web-admin/src/views/building/project/index.vue ; d:/repository/产品2.0/zhi2-web-admin/src/components/zs-select-dialog/zs-select-dialog-func.vue ; d:/repository/产品2.0/zhi2-web-admin/src/components/ProjectDialog/index.vue
 【来源会话ID】2968a509-de10-4547-8a3b-9515e436aa52
 【代码基线】none
+
 
 <!-- MEMORY_FIELDS
 {

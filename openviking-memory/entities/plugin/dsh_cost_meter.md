@@ -1,3 +1,5 @@
+# dsh-cost-meter（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T13:22:54+08:00

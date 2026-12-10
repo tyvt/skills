@@ -1,4 +1,4 @@
-# zhi2-property
+# zhi2-property（实体记录）
 zhi2-property é um submódulo backend de imóveis em `D:\repository\estate-manage\zhi2-property`, usado pela consulta de avisos do projeto 家园区一网通办.
 
 ## Visão geral

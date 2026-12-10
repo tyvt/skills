@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-05，用户修复了泰兴小程序中 ZsImage.vue 的 ReferenceError 报错。根因为 IMAGE_BASE 仅在 #ifdef MP-WEIXIN 内导入，但在 H5 等其他端仍执行 let base = IMAGE_BASE 导致变量未定义。已将代码改为 const base = typeof IMAGE_BASE !== 'undefined' ? IMAGE_BASE : ''，非小程序端回退为空字符串，lint 无新增报错。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】b909b7c3-6c81-4e91-a2a1-7af56e7c6fa6
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

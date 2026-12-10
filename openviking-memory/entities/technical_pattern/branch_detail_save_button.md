@@ -1,3 +1,5 @@
+# Branch Detail Save Button Gating（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-27T22:15:26+08:00

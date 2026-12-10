@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-11-03，执行 zhi2-web-admin 开发企业注册 7 个 E2E 文件共 24 条用例，23 通过 1 跳过 0 失败；company-register.spec.js 因 saveAndSubmit 返回非 200（后端未就绪）触发 test.skip，属预期跳过而非失败。
 # 2026-11-03 (Tuesday) ChatLog:
 **user**: 【记忆类型】bug

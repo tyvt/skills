@@ -1,3 +1,5 @@
+# Owner card w-500 truncates and background occludes text（记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-26T21:09:18+08:00

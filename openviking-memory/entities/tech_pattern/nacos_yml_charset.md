@@ -1,21 +1,23 @@
-# Nacos Yml Charset Startup Failure
-Local zhi2-maintenance startup fails when Nacos-loaded yml configs with Chinese comments trigger charset errors and missing datasource config.
 
-## Parse Errors
-- On 2026-12-08 14:05:25, starting zhi2-maintenance logged `YAMLException: java.nio.charset.MalformedInputException: Input length = 1` from `NacosPropertySourceBuilder.loadNacosData` for dataIds zhi2-maintenance.yml, application.yml, and shared-seata.yml (data beginning with the Chinese comment `# spring配置`).
-- Nacos property source parse errors appeared at 2026-12-08T14:05:25.585+08:00 and 14:05:25.643.
+# Nacos Yml 字符集启动失败
+当 Nacos 加载的带中文注释的 yml 配置触发字符集错误和数据源配置缺失时，本地 zhi2-maintenance 启动失败。
 
-## Startup Failure
-- Context initialization was cancelled with `UnsatisfiedDependencyException` for `sqlSessionUtil` -> `sqlSessionFactory` -> `dataSource`, ending in `CannotFindDataSourceException: dynamic-datasource can not find primary datasource`; "Application run failed" followed at 2026-12-08 14:05:31.
-- Seata's NettyClientChannelManager logged `Failed to get available servers: service.vgroupMapping.default_tx_group configuration item is required` (`ConfigNotFoundException`).
+## 解析错误
+- 2026-12-08 14:05:25，启动 zhi2-maintenance 时，`NacosPropertySourceBuilder.loadNacosData` 针对 dataId zhi2-maintenance.yml、application.yml 和 shared-seata.yml（数据以中文注释 `# spring配置` 开头）记录了 `YAMLException: java.nio.charset.MalformedInputException: Input length = 1`。
+- Nacos 属性源解析错误出现在 2026-12-08T14:05:25.585+08:00 和 14:05:25.643。
 
-## Config Checks
-- The Nacos config endpoint returned http=200; maint.yml was 2954 bytes and application.yml 2042 bytes, both valid UTF-8, no BOM, LF endings (application.yml contained Chinese comments such as sentinel and feign config notes).
-- `iconv` was unavailable ("niu: line 1: iconv: command not found"); maint.yml tail showed `environment: suzhou-yuanqu-homeland`.
-- A Python one-liner used to fetch Nacos configs hit `SyntaxError: unterminated string literal` from a Windows temp path.
+## 启动失败
+- 上下文初始化被取消，出现 `sqlSessionUtil` -> `sqlSessionFactory` -> `dataSource` 的 `UnsatisfiedDependencyException`，最终以 `CannotFindDataSourceException: dynamic-datasource can not find primary datasource` 结束；随后在 2026-12-08 14:05:31 出现“Application run failed”。
+- Seata 的 NettyClientChannelManager 记录了 `Failed to get available servers: service.vgroupMapping.default_tx_group configuration item is required`（`ConfigNotFoundException`）。
 
-## Server Target
-- The maintenance server was started as background job `bash-245aa307f5bc456a` ("Start zhi2-maintenance server"), with a port-9605 check after startup.
+## 配置检查
+- Nacos 配置端点返回 http=200；maint.yml 为 2954 字节、application.yml 为 2042 字节，均为有效 UTF-8、无 BOM、LF 换行（application.yml 含中文注释，如 sentinel 和 feign 配置说明）。
+- `iconv` 不可用（“niu: line 1: iconv: command not found”）；maint.yml 尾部显示 `environment: suzhou-yuanqu-homeland`。
+- 一个用于拉取 Nacos 配置的 Python 单行脚本因 Windows 临时路径触发了 `SyntaxError: unterminated string literal`。
+
+## 服务器目标
+- 维护服务器作为后台任务 `bash-245aa307f5bc456a`（“Start zhi2-maintenance server”）启动，启动后检查 9605 端口。
+
 
 <!-- MEMORY_FIELDS
 {

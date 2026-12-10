@@ -1,4 +1,4 @@
-# Suzhou Housing flood-control C-end real API gateway and proxy configuration
+# Suzhou Housing flood-control C-end real API gateway and proxy configuration（记录）
 The flood-control C-end H5 (`zhi2-mobile-query-h5-c-unlimited`, source session 2026-11-11) real-API testing details cover gateway addresses, proxy traps, and auth status.
 
 ## Gateway And Local Configuration

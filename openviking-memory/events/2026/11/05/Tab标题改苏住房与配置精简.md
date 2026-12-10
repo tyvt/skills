@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 苏住房C 将5个tab页标题改为“苏住房”，隐藏navbar，并按网关文档移除未用环境变量、将固定值改为代码默认，dispatcher.js 写死默认值。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact
@@ -10,6 +10,7 @@
 【来源会话ID】0f1c6af9-9dca-4fad-8282-c48ebf2f048d
 【代码基线】none
 【语言要求】请用简体中文抽取并写入记忆，不要输出葡萄牙语或其他语言。
+
 
 <!-- MEMORY_FIELDS
 {

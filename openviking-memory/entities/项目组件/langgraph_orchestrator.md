@@ -1,3 +1,5 @@
+# langgraph-orchestrator（实体记录）
+
 ---
 audit_status: valid
 last_checked: 2026-11-29T08:28:39+08:00
@@ -14,6 +16,16 @@ langgraph-orchestrator 是 D:\repository\skills\dsh 下的编排器配置组件�
 ## 提交状态
 - 未推送提交 636e780b 包含该编排器替换，共两个文件。
 - skills 与 langgraph-orchestrator 共用一个仓库提交。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "项目组件",
+  "name": "langgraph_orchestrator",
+  "source_extraction_id": "0c611c0031524ac09cd6e187f7e25a27",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

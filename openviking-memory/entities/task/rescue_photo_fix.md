@@ -1,3 +1,10 @@
+# Rescue Work Order Photo Count Fix (Bug 7334)（记录）
+
+---
+audit_status: valid
+last_checked: 2026-12-10T15:20:54+08:00
+verdict_note: 抽检-具体file-line证据核对一致(spot-check SysMsgVo无readFlag/flood-token-v1@request.ts-208等),无隐私泄露/测试垃圾/幻觉
+---
 # Rescue Work Order Photo Count Fix (Bug 7334)
 The Suzhou flood-control C-end H5 rescue work order detail page was fixed on 2026-12-08 so on-site photos showed 1/6 instead of 0/6.
 

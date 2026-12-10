@@ -1,21 +1,21 @@
-# Gate de plano antes de alterações de código
-Regra global do orquestrador registrada em 2026-12-09: toda alteração de código ou estilo exige plano e lista de tarefas antes da gravação em disco.
+# Plan Gate Before Code Changes（记录）
+Global orchestrator rule recorded on 2026-12-09: every code or style change requires a plan and todo list before being written to disk.
 
-## Regra
-- Mudanças de codificação ou estilo devem primeiro produzir um plano e só depois ser gravadas ("编码/样式改动必须先出计划，再落盘").
-- Antes da primeira alteração é obrigatório chamar `todo_write` com as tarefas da rodada (etapas múltiplas devem ser marcadas `in_progress`/`pending`) e repetir a edição depois.
-- A cobertura é global: vale para qualquer projeto e qualquer diretório de trabalho, não só o repositório estate-manage.
+## Rule
+- Code or style changes must first produce a plan before they are written.
+- Before the first change it is mandatory to call `todo_write` with the round's tasks, mark multi-step work as `in_progress` or `pending`, and retry the edit afterward.
+- Coverage is global: it applies to any project and any working directory, not only the estate-manage repository.
 
-## Aplicação prática
-- O gate bloqueou em 2026-12-09 a escrita de `D:\plan\estate-manage\self-decision-range-compat-20261209.md` até existirem plano e `todo_write`.
-- Para projetos Java como estate-manage, a linha de base de compilação é Maven (`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`), não npm.
+## Practical Application
+- On 2026-12-09, the gate blocked writing `D:\plan\estate-manage\self-decision-range-compat-20261209.md` until a plan and `todo_write` existed.
+- For Java projects such as estate-manage, the compile baseline is Maven (`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`), not npm.
 
 <!-- MEMORY_FIELDS
 {
   "category": "tech_doc",
   "name": "change_plan_gate",
-  "source_extraction_id": "2cacfc69e0d94b429ad09c66bcd77f9c",
-  "version": 1,
+  "source_extraction_id": "eb40d64555464553b511e1aa0731ae5f",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

@@ -1,4 +1,4 @@
-# Monthly Report Stats Sticky Table
+# Monthly Report Stats Sticky Table（记录）
 On 2026-12-07, monthly-report/stats detail in the Suzhou flood-control C-end H5 was identified as `src/pages/monthly-report/stats.vue`, titled "Property Management Information Monthly Report Statistics Details".
 
 ## Layout
@@ -9,7 +9,6 @@ On 2026-12-07, monthly-report/stats detail in the Suzhou flood-control C-end H5 
 ## Validation
 - Sticky header and first column were verified in a 390x844 mobile viewport after simultaneous vertical and horizontal scrolling with headTop=0, firstLeft=0, cornerLeft=0, and opaque backgrounds.
 - The user confirmed "验证通过" and a build finished with exit code 0.
-
 
 <!-- MEMORY_FIELDS
 {
