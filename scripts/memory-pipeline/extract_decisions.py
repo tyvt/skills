@@ -139,7 +139,46 @@ def dedup_key(subject, body):
     return hashlib.sha1(" ".join(sorted(set(words))).encode("utf-8")).hexdigest()[:16]
 
 
-def make_memory(repo, sha, subject, body, date, ck, memory_type=None, source_issue=None):
+def _changed_files(cwd, sha):
+    """列出 sha 变更文件（前 12 个）；重命名取新路径，异常回退空串并告警。"""
+    try:
+        out = _git(cwd, "show", "--stat", "--format=", sha)
+    except Exception as e:
+        out = ""
+        print(f"[changed-files] warn: git failed for {cwd.name}@{sha[:8]}: {e}", file=sys.stderr)
+    files = []
+    for line in out.splitlines():
+        if "=>" in line:                      # rename：new path 取 => 右侧
+            left, right = line.split("=>", 1)
+            right = right.split("|", 1)[0].strip().strip("{} ").strip()
+            brace = left.rfind("{")           # {old => new} 形态补回目录前缀
+            if brace >= 0:
+                prefix = left[:brace].strip()
+                if prefix:
+                    right = prefix + right
+            files.append(right)
+        elif "|" in line:
+            files.append(line.split("|", 1)[0].strip())
+    files = [f for f in files if f][:12]
+    if not files:
+        print(f"[changed-files] warn: no file list for {cwd.name}@{sha[:8]}", file=sys.stderr)
+    return ",".join(files)
+
+
+def parse_cat_filter(raw):
+    """解析逗号分隔 --cat 并校验白名单；返回 list 或 None，非法值抛 ValueError。"""
+    if not raw:
+        return None
+    allowed = set(CAT_RULES) | {"decision"}
+    cats = [c.strip() for c in raw.split(",") if c.strip()]
+    bad = [c for c in cats if c not in allowed]
+    if bad:
+        raise ValueError(f"--cat 非法值: {', '.join(bad)}；可选: {', '.join(sorted(allowed))}")
+    return cats
+
+
+def make_memory(repo, sha, subject, body, date, ck, memory_type=None, source_issue=None,
+                changed_files=None):
     did = f"{re.sub(r'[^A-Za-z0-9_/-]+', '-', repo)}-{sha[:8]}"
     signals = [w for w in EN if w in subject.lower()] + [w for w in ZH if w in subject]
     line = ("决策背景：命中决策信号 " + ",".join(signals[:4]) + "。") if signals else ""
@@ -150,6 +189,8 @@ def make_memory(repo, sha, subject, body, date, ck, memory_type=None, source_iss
         extra += f"memory_type: {memory_type}\n"
         if source_issue:
             extra += f"source_issue: {source_issue}\n"
+        if changed_files:
+            extra += f"changed_files: {changed_files}\n"
     content = (
         f"---\n"
         f"decision_id: {did}\n"
@@ -180,11 +221,16 @@ def _ov_search_dup(ck):
 
 
 def _write_with_retry(uri, tmp, retries=3, delay=2):
-    """写入记忆；仅对瞬时 API Error 重试，避免掩盖参数/权限错误。"""
+    """写入记忆（不带 --wait，规避服务端语义处理假超时）；返回是否提交成功。
+    真实参数/权限错误仍重试有限次后抛出；超时错误交回读判定，不在此阻塞。"""
     for attempt in range(1, retries + 1):
         try:
-            ov(["write", uri, "--from-file", tmp, "--wait"])
-            return
+            ov(["write", uri, "--from-file", tmp])   # 去 --wait：提交即返回，落库由 verify_written 校验
+            return True
+        except subprocess.TimeoutExpired:
+            # 提交可能已到达服务端；不视为成功也不中断，交回读判定。
+            print(f"[pending] uri={uri} write timeout -> defer to readback", file=sys.stderr)
+            return False
         except RuntimeError as e:
             msg = str(e)
             transient = "OpenViking API Error" in msg or "timeout" in msg.lower()
@@ -195,19 +241,47 @@ def _write_with_retry(uri, tmp, retries=3, delay=2):
             time.sleep(delay)
 
 
+def verify_written(uris, retries=3, delay=2):
+    """分批回读 URI 校验落库；失败项有限重试，最终失败记入 verify_failed 返回。"""
+    failed = []
+    for i in range(0, len(uris), 20):
+        batch = uris[i:i + 20]
+        for uri in batch:
+            ok = False
+            for attempt in range(1, retries + 1):
+                try:
+                    out = ov(["read", uri])
+                    if out and "NOT_FOUND" not in out and "not found" not in out.lower():
+                        ok = True
+                        break
+                except Exception:
+                    pass
+                if attempt < retries:
+                    time.sleep(delay)
+            if not ok:
+                failed.append(uri)
+                print(f"[verify-failed] uri={uri} 经 {retries} 次回读未确认落库", file=sys.stderr)
+    if failed:
+        print(f"[verify-summary] failed={len(failed)} / total={len(uris)}", file=sys.stderr)
+    return failed
+
+
 def _write_commit(content, uri):
-    """把一条 memory 正文写入 uri；临时文件落在系统 tmp，不进项目目录。"""
+    """把一条 memory 正文写入 uri；返回提交是否成功。临时文件落在系统 tmp。"""
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as tf:
         tf.write(content)
         tmp = tf.name
     try:
-        _write_with_retry(uri, tmp)
+        return _write_with_retry(uri, tmp)
     finally:
         Path(tmp).unlink(missing_ok=True)
 
 
-def process_repo(name, path, dry, limit, state):
+def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=None):
     written = skipped = 0
+    if pending_uris is None:
+        pending_uris = []
+    want_decision = cats_filter is None or "decision" in cats_filter
     log = _git(path, "log", "--pretty=format:%H%x1f%ad%x1f%s%x1f%b%x1e",
                "--date=short")
     for rec in log.split("\x1e"):
@@ -223,7 +297,7 @@ def process_repo(name, path, dry, limit, state):
             continue
 
         # ---- decision 路径：原逻辑完全不变；命中即优先，不再写该 commit 的分类 ----
-        if is_decision(msg):
+        if want_decision and is_decision(msg):
             ck = dedup_key(subject, body)
             if ck in state["decisions"] or _ov_search_dup(ck):
                 state["done_sha"].append(sha)
@@ -238,7 +312,9 @@ def process_repo(name, path, dry, limit, state):
                 print(f"[dry-run] ov write {URI_PREFIX}{did}.md  (repo={name} sha={sha[:8]} key={ck})")
                 written += 1
                 continue
-            _write_commit(content, f"{URI_PREFIX}{did}.md")
+            uri = f"{URI_PREFIX}{did}.md"
+            _write_commit(content, uri)
+            pending_uris.append(uri)          # 提交即返回，URI 交回读统一校验
             state["done_sha"].append(sha)
             state["decisions"][ck] = did
             written += 1
@@ -248,6 +324,8 @@ def process_repo(name, path, dry, limit, state):
 
         # ---- 分类路径：仅非 decision commit；多标签各写一条，键/state 与 decision 隔离 ----
         cats = classify_categories(subject, body)
+        if cats_filter is not None:           # --cat 仅列分类时，未选中的类不写
+            cats = [c for c in cats if c in cats_filter]
         if not cats:
             continue
         issues = extract_issue_ids(msg)
@@ -262,8 +340,10 @@ def process_repo(name, path, dry, limit, state):
                 state["category_done"].append(marker)
                 skipped += 1
                 continue
+            cf = _changed_files(path, sha) if cat == "bug_root_cause" else None
             did, content = make_memory(name, sha, subject, body, date, cck,
-                                       memory_type=cat, source_issue=src_issue)
+                                       memory_type=cat, source_issue=src_issue,
+                                       changed_files=cf)
             _, errs = check(content)
             if errs:
                 skipped += 1
@@ -274,6 +354,7 @@ def process_repo(name, path, dry, limit, state):
                 written += 1
                 continue
             _write_commit(content, uri)
+            pending_uris.append(uri)          # 提交即返回，URI 交回读统一校验
             state["category_done"].append(marker)
             state["category_keys"][cck] = did
             written += 1
@@ -319,7 +400,82 @@ def selftest():
     # 分类 state 默认值存在且 decision 两键不被污染。
     st = _state_load()
     assert all(k in st for k in ("done_sha", "decisions", "category_done", "category_keys")), "state 键缺失"
-    print("selftest OK: 原六项 + 三类召回/禅道id/跨类隔离/decision键不变/分类字段/state 通过")
+    # --- v3 扩展断言（离线 stub，不联网、不写磁盘状态）---
+    import contextlib, io
+    _keys = ("_git", "ov", "is_decision", "classify_categories",
+             "_ov_search_dup", "check", "_write_commit")
+    _saved = {k: globals()[k] for k in _keys}
+    try:
+        # 1) _changed_files 解析：rename / 空格路径 / 合并空输出 / git 失败回退
+        def fake_git(cwd, *args):
+            return fake_git.out
+        fake_git.out = (" src/{old.py => new.py}   | 2 +-\n"
+                        " some dir/a b.py          | 3 +\n"
+                        " old2.py => new2.py       | 1 +")
+        globals()["_git"] = fake_git
+        cf = _changed_files(Path("r"), "a" * 40)
+        assert "src/new.py" in cf and "some dir/a b.py" in cf and "new2.py" in cf, f"rename/空格路径解析失效: {cf}"
+        fake_git.out = ""                          # 合并提交：git show 无输出
+        assert _changed_files(Path("r"), "a" * 40) == "", "合并空输出应回退空串"
+        def boom(cwd, *args):
+            raise RuntimeError("git fail")
+        globals()["_git"] = boom
+        assert _changed_files(Path("r"), "a" * 40) == "", "git 失败应回退空串并告警"
+
+        # 2) --cat 白名单校验
+        assert parse_cat_filter(None) is None
+        assert parse_cat_filter("bug_fix, config") == ["bug_fix", "config"]
+        assert parse_cat_filter("decision") == ["decision"]
+        try:
+            parse_cat_filter("bogus")
+            assert False, "非法 --cat 未抛错"
+        except ValueError:
+            pass
+
+        # 3) cats_filter 双路过滤 + pending_uris 收集 + decision dry-run 快照
+        A, B = "a" * 40, "b" * 40
+        log = (f"{A}\x1f2026-12-10\x1fDEC 决定\x1fbecause race\x1e"
+               f"{B}\x1f2026-12-10\x1fCAT fix\x1fbecause bug\x1e")
+        globals()["_git"] = lambda cwd, *args: log
+        globals()["is_decision"] = lambda m: "DEC" in m
+        globals()["classify_categories"] = lambda s, b: ["bug_fix"] if "CAT" in s else []
+        globals()["_ov_search_dup"] = lambda ck: False
+        globals()["check"] = lambda content: ({}, [])
+        captured = []
+        globals()["_write_commit"] = lambda content, uri: captured.append(uri) or True
+        def fresh():
+            return {"done_sha": [], "decisions": {}, "category_done": [], "category_keys": {}}
+        captured.clear(); p = []
+        process_repo("r", Path("r"), False, 20, fresh(), cats_filter=["decision"], pending_uris=p)
+        assert len(captured) == 1 and captured[0].startswith(URI_PREFIX) and len(p) == 1, "仅 decision 过滤失效"
+        captured.clear(); p = []
+        process_repo("r", Path("r"), False, 20, fresh(), cats_filter=["bug_fix"], pending_uris=p)
+        assert len(captured) == 1 and "-bug_fix.md" in captured[0] and len(p) == 1, "仅分类过滤失效"
+        captured.clear(); p = []
+        process_repo("r", Path("r"), False, 20, fresh(), cats_filter=None, pending_uris=p)
+        assert len(captured) == 2 and len(p) == 2, "默认全类应写两条"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            process_repo("r", Path("r"), True, 20, fresh(), cats_filter=["decision"], pending_uris=[])
+        snap = buf.getvalue()
+        assert URI_PREFIX in snap and "changed_files" not in snap, f"decision dry-run 快照变化: {snap}"
+
+        # 4) TimeoutExpired 交回读：返回 False 不抛
+        globals()["ov"] = lambda args: (_ for _ in ()).throw(subprocess.TimeoutExpired(args, 1))
+        assert _write_with_retry("u", "/tmp/x") is False, "TimeoutExpired 应返回 False 交回读"
+
+        # 5) verify_written 失败注入与 verify_failed
+        cnt = {"n": 0}
+        def flaky(args):
+            cnt["n"] += 1
+            return "" if cnt["n"] <= 2 else "memory found"
+        globals()["ov"] = flaky
+        assert verify_written(["u1"], retries=3, delay=0) == [], "前两次失败应重试后成功"
+        globals()["ov"] = lambda args: ""
+        assert verify_written(["u1", "u2"], retries=2, delay=0) == ["u1", "u2"], "恒失败应记入 verify_failed"
+    finally:
+        globals().update(_saved)
+    print("selftest OK: 原六项 + 三类召回/禅道id/跨类隔离/decision键不变/分类字段/state + v3(rename/白名单/cats双路/pending/timeout/回读) 通过")
 
 
 def main():
@@ -330,7 +486,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="只打印将写命令")
     ap.add_argument("--wait", action="store_true", help="实际执行写入")
     ap.add_argument("--limit", type=int, default=MAX_PER_REPO, help="每仓最多决策数")
+    ap.add_argument("--cat", help="按类过滤（逗号分隔）：bug_fix/bug_root_cause/config/deploy_env/decision；默认全类")
     a = ap.parse_args()
+
+    try:
+        cats_filter = parse_cat_filter(a.cat)
+    except ValueError as e:
+        ap.error(str(e))
 
     if a.selftest:
         selftest()
@@ -339,7 +501,7 @@ def main():
         assert EN and ZH, "关键词表为空"
         repos = discover(a.only)
         print(f"check OK: repos={len(repos)} keywords en={len(EN)} zh={len(ZH)} skip={len(SKIP)} cats={len(CAT_RULES)} issuerx={len(ISSUE_PATTERNS)}")
-        print("分类:", ", ".join(CAT_RULES))
+        print("分类:", ", ".join(list(CAT_RULES) + ["decision"]))
         print("样例:", ", ".join(n for n, _ in repos[:5]))
         return
 
@@ -349,14 +511,21 @@ def main():
         print("未发现目标仓库", file=sys.stderr)
         sys.exit(1)
     tw = ts = 0
+    pending_uris = []
     for name, path in repos:
-        w, s = process_repo(name, path, a.dry_run, a.limit, state)
+        w, s = process_repo(name, path, a.dry_run, a.limit, state,
+                            cats_filter=cats_filter, pending_uris=pending_uris)
         tw += w
         ts += s
         print(f"[{name}] written={w} skipped={s}")
         if not a.dry_run:
             _state_save(state)
     print(f"[summary] repos={len(repos)} written={tw} skipped={ts}")
+    if not a.dry_run and pending_uris:
+        failed = verify_written(pending_uris)
+        print(f"[verify] pending_uris={len(pending_uris)} verify_failed={len(failed)}")
+        for u in failed:
+            print(f"[verify-failed-list] {u}")
 
 
 if __name__ == "__main__":
