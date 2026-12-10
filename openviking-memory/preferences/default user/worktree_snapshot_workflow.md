@@ -4,7 +4,7 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
+  "user": "默认用户",
   "topic": "worktree_snapshot_workflow",
   "source_extraction_id": "33c39ad2b33941bfbc8ec7055f27a9b4",
   "version": 1,

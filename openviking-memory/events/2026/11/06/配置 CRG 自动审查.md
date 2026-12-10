@@ -1,4 +1,4 @@
-# Summary
+# 配置 CRG 自动审查
 已为 Cursor 全局配置 CRG（Code Review Graph）自动审查：全局规则 ~/.cursor/rules/code-review-graph-auto.mdc 规定在 ≥3 个文件或 ≥80 行变更、或提到 review/影响范围时优先走 CRG；sessionStart Hook ~/.cursor/hooks.json 在每次新开 Agent 会话时检查 git diff HEAD，超过阈值则注入「请用 CRG」上下文；阈值可在 C:\Users\Administrator\.cursor\hooks\crg-diff-check.py 顶部通过 FILE_THRESHOLD 与 LINE_THRESHOLD 修改。当前 crg-daemon 已在运行，文件变更时自动更新代码图，改动大时自动调 MCP 且只看相关文件；完全无人值守 review 因 Cursor 无原生能力暂不可行。
 # 2026-11-06 (Friday) ChatLog:
 **user**: 【记忆类型】preference

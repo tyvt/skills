@@ -1,4 +1,4 @@
-# Summary
+# Falha de assinatura no deploy do HAP（记录）
 Em 2026-12-07, o deploy do HAP com.zhishu.suxiaofu para o dispositivo falhou com o codigo 9568320 "no signature file" porque o build-profile.json5 nao referenciava signingConfig "default"; o assistente diagnosticou a causa e planejou restaurar a referencia.
 # 2026-12-07 (Monday) ChatLog:
 **user**: Install Failed: error: failed to install bundle.

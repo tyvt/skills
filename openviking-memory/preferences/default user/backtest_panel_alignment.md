@@ -3,7 +3,7 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
+  "user": "默认用户",
   "topic": "backtest_panel_alignment",
   "source_extraction_id": "cb74885b1c5e476ab4eec1916722b864",
   "version": 1,

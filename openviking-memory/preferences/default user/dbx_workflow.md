@@ -11,7 +11,7 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
+  "user": "默认用户",
   "topic": "dbx_workflow",
   "source_extraction_id": "4a4a1bb3532e4fef98132e327109731a",
   "version": 1,

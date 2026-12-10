@@ -1,4 +1,4 @@
-# Summary
+# zhi2-web Vue插槽嵌套修复
 2026-11-05，产品2.0（zhi2-web）完成多处 Vue 模板插槽嵌套与 v-if 修复：maintenance/initiation/detail.vue 与 maintenance/maintenanceProject/detail.vue 将误置于 #prepend 内的 #append 改为同级；property/complex/components/StatisticsDialog.vue 让 #title 仅包标题并提前闭合、主体放入默认插槽、#footer 与 #title 同级；property/complexDeliveryApply/detail.vue 将 -if 改为 v-if，并把 <template #footer> 移出 form-box 作为 zs-dialog 直接子节点。
 # 2026-11-05 (Thursday) ChatLog:
 **user**: 【记忆类型】fact

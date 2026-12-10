@@ -7,7 +7,7 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
+  "user": "默认用户",
   "topic": "zentao_task_writeback",
   "source_extraction_id": "4a4a1bb3532e4fef98132e327109731a",
   "version": 1,

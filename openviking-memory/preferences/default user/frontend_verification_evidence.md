@@ -8,8 +8,8 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
-  "topic": "frontend_verification_evidence",
+  "user": "默认用户",
+  "topic": "frontend_验证_evidence",
   "source_extraction_id": "4a4a1bb3532e4fef98132e327109731a",
   "version": 1,
   "memory_type": "preferences"

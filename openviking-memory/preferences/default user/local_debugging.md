@@ -3,7 +3,7 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
+  "user": "默认用户",
   "topic": "local_debugging",
   "source_extraction_id": "4d3e0eeb57844944989aee91deb5ebaa",
   "version": 1,

@@ -1,16 +1,17 @@
-# 默认用户
-- 当前用户使用默认 DSH Web 身份 `deepseek-harness-default-workspace` (as of 2026-11-11)
-- 当前用户是一名程序员 (as of 2026-11-25)
-- 当前用户生日为 3 月 15 日 (as of 2026-11-02)
+# 用户画像
+- Usa a identidade DSH Web padrão `deepseek-harness-default-workspace` (as of 2026-11-11)
+- É programador (as of 2026-11-25)
+- O aniversário é em 15 de março (as of 2026-11-02)
 
 <!-- MEMORY_FIELDS
 {
-  "source_extraction_id": "0faed85bb7f44aba98f5b9fc1994b5eb",
-  "source_extraction_ids": [
-    "19979054df914fa9b64d97dcb5ca721b",
-    "cc54e62e505b44bb80397d98358c9851"
+  "source_extraction_id": "1bcf45a51b84461c9a9ef39b061b0794",
+  "source_抽取ion_id": "c2199faad5d74e5f812f40fbd8298135",
+  "source_抽取ion_ids": [
+    "64f7f32e1151485c9407dec9a587b49c",
+    "9a0cd941f234488893bc68f8d54bd7ca"
   ],
-  "version": 168,
+  "version": 176,
   "memory_type": "profile"
 }
 -->
