@@ -147,7 +147,7 @@ def _write_with_retry(uri, tmp, retries=3, delay=2):
 def process_repo(name, path, dry, limit, state):
     written = skipped = 0
     log = _git(path, "log", "--pretty=format:%H%x1f%ad%x1f%s%x1f%b%x1e",
-               "--date=short", "-n", "200")
+               "--date=short")
     for rec in log.split("\x1e"):
         rec = rec.strip()
         if not rec:
