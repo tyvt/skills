@@ -1,0 +1,54 @@
+# ��ֿ������ȡ�ܵ� ���� hop3
+
+## ����ԭ������ֵ֤��
+- `[cost-meter]` ���Ự��Ч�ɱ� 160k��>150k�������� output 5k��>3k����`[reasoning-watchdog]` �澯���� session-handoff ��һ�ڴ������ڲ���߽����ĵ����ӡ�
+- ����ʱ������ commit/build/ǰ����֤��/ask �ȴ��С�`extract_decisions.py` �� write �� orchestrator-gate �ܣ����Ựδ `todo_write`����δ���̣�ת���졣
+
+## ԭʼĿ��
+�û�ԭ������Ҫ������ȫ����ȡ���䡭�������������󡹡���������һ�ݿ�ִ�е�ʵʩ�ƻ�������ȷ��ʵʩ������ɨ���嵥������ Phase1+2 ȫ���������տھ���������׼�ƻ��ֽ׶���ض�ֿ�ֲ������ȡ���ֲ���ȡ��ȥ�����ȡ�������������
+
+## �����
+- �������󡢼ƻ�������Phase0��config discovery �Ρ�import_repos.py������ MicroCommunityWeb ���루�� hop1/hop2 �ĵ��������ܣ���
+- ����ȷ�ϣ�hop2 �ĺ�̨ job ��Ự������ʧ��`job_list` �����񣩣�`ov ls viking://~/resources/repos --output json` ���� MicroCommunityWeb������ docs/public/src ������hop2 ��������β���޲����뵼��֡�
+- ��죨ԭ����3��ͨ����`mcp__openviking__search("MicroCommunityWeb ������������ ��Ŀ�ܹ�")` ���� `install.md`��`docs/.abstract.md`��`docs/�����߿�������ָ��.md`��83%����
+- ȫ������������Ϊ**����Ự�� OS ����**��PID=33072��`Start-Process python import_repos.py --wait`����־ `C:\Users\Administrator\.dsh\cache\memory-pipeline\import_full.out.log` / `.err.log`������ 6s ʱ alive=True������ `[discover] targets=122 (sub=72,main=50)` �� `[import 2/122] estate-manage/zhi2-autonomy`��skip-existing ��Ч��MicroCommunityWeb Ϊ SKIP�����ý��̿罻�Ӽ������У���һ������̽��������ȡ�
+
+## δ���
+1. ̽ PID 33072 �������־���ȣ�`Get-Process -Id 33072` + `Get-Content import_full.out.log -Tail`���������˳����� `[summary] total/done/skipped/failed` ��ȫ���ɰܣ�ʧ������ `python import_repos.py --only <repo> --wait` ���������ž� `import_state.json`����ʧ��̬ failed=1, ts=11:15:55����
+2. д `extract_decisions.py`��Phase2��������������������뵫 write �� gate �ܡ�δ���̡�**��һ������ǰ������ `todo_write` �г����ָĶ��ļ�/���裨in_progress��**���� `write`������ھ��� hop2 ��4�ڵ�4���� `D:\plan\skills\session-96956cc5-...md` ��29�� Step3������ `write_memory.py` �� `ov()/check()`/`URI_PREFIX`��config �� keywords/dedup/incremental �Ρ�
+3. �� `python extract_decisions.py --check` �� `--only <repo> --dry-run` �� ���� `--wait`�������� `--wait --limit 20`����� 20 �� VALID �ʡ�
+4. Phase3 �������ȷ����webhook ͳһ�¼���ʽ+commit_sha �ݵ�+decision_id �汾�� supersedes+debounce 300s������������Ʋ�ʵ�֡�
+5. 3 ����� P1 ��ʵ���ؼ��ʽ��ٻز���Ӳ�ż� / ȥ�ؼ� topic+conclusion �����һ / �����ݵȣ���
+
+## �ؼ�������Լ��
+- chain_id=��ֿ������ȡ�ܵ���hop=3��maxHops=10��ԭʼĿ��=����2�ڣ�����ж�=Phase1+2 ȫ���ű���ز���ͨ������������ȡ��Phase3 ���ȷ����
+- ��ȷ�ϣ��ܵ���� `D:\repository\skills\scripts\memory-pipeline`����ƽ̨��ϣ��ύ�����ͣ�122 Ŀ�꣨69 ��ģ��չ��+50 ���֣�ʵ���� sub=72/main=50������ģ�����ȣ���̨����+������
+- P0������Ķ�ǰ�ƻ��� approved+human_confirmed���ƻ� `session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md` �����㣬approved_sha256=ae9a4501652a728bd7c84285a37efd77b637ca964768b456bc9e0d2faf762198������**���Ự���� todo_write �� orchestrator-gate**��worktree �����ύ��repo-safety����д���� `ov` CLI ���� memory_store�������� `{{ov_privacy:...}}`����Ŀ¼ glob/grep �߱��������������ļ���
+- �����ų� `*-wt-*`������ worktree������ֹ����/�Ķ���
+- Python �ű��� npm build��build-gate ��ʾ�����ã���Ϊ��δִ�У��� Python �ű�������
+
+## �ļ�ê��
+- �ƻ���`D:\plan\skills\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md`��approved+confirmed����
+- `config.yaml`��discovery/keywords/dedup/incremental �Σ���`import_repos.py:1-205`��`write_memory.py:1-90`��`ov()`/`check()`/`URI_PREFIX`����
+- ��д��`extract_decisions.py`���в����ڣ���
+- ����̬��`import_full.out.log`/`.err.log`��ȫ��������ȣ���`extract_state.json`�������ɣ���`import_state.json` ��̬����š�
+- �������ĵ���`D:\plan\skills\HANDOFF-CHAIN-��ֿ������ȡ�ܵ�-hop3-20261210-1125.md`��
+
+## ��֤״̬
+- Phase0��search ���� 91%��ͨ����Phase1 ������MicroCommunityWeb ����ұ��� search ������У�ͨ����
+- ȫ�����룺���� PID 33072 �����У����� 6s ʱ alive������ 2/122����**δȷ������ rc**��
+- Phase2���ű�δ���̡�δ���С�Phase3��δʵ��/δ��֤��build��δִ�У��� Python����
+
+## ��֪�����ֹ����
+- ��ֹ `mcp__openviking__memory_store`���޴˹��ߣ���д���� `ov` CLI��
+- ��Ŀ¼ glob��path=��������/`D:\`���� agent-guard �ܣ������� grep �� orchestrator-gate�����������ļ����߱�������
+- `ov add-resource` ������ `ov()` ͳһǰ�� `ov`��`build_cmd` �����ٴ� `ov`������ `ov ov` rc=2���������ޣ�����ˡ�
+- `--reason` �����ڿ���̨���뵫 ov �������ա�find/search ���� Ollama ����ʧ�ܣ�ʧ�ܼ�����̬�����ԡ�
+- �ύ�߶��� worktree��repo-safety������·���ݴ棬�� `git add -A`��
+- ����д `extract_decisions.py` �� gate �ܵĸ����Ǳ��Ựδ `todo_write`������һ�����ļ�ǰ�Ȳ� todo_write����ԭ������ write��
+
+## �»Ự��һ��
+1. �Ȼر������� 5 �� chain Ԫ��Ϣ���ر�Ŀ�꣨Phase1+2 ȫ������� 4 �� 5 ����죻ȷ�� hop=3/maxHops=10��δ��ɷǿա����ӡ��� 4 �ڿջ� hop��10 ��ر���·��ֹ�Ҳ�����һ����
+2. ̽ PID 33072 ���/������ `[summary]`����־����6�ڣ���ʧ���� `--only` �������� `todo_write` ��д `extract_decisions.py` ���� check/dry-run/����/������졣
+3. ��ɺ󰴱� skill ���� hop4��DTSTART ����+15�롢target=new_once�������4�������ر���·��ֹ�����ų̡�
+

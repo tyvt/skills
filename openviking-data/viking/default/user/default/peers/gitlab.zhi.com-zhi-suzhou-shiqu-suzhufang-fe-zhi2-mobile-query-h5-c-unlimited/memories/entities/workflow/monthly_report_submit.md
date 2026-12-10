@@ -1,3 +1,6 @@
+# Monthly Report Submit Workflow（记录）
+
+
 # Monthly Report Submit Workflow
 The monthly report submit workflow is the C-end and backend path for submitting a monthly report into the Flowable approval process.
 
@@ -19,7 +22,6 @@ The monthly report submit workflow is the C-end and backend path for submitting 
 - As inspected on 2026-12-10, `src/api/common.js` defines a `busCodes` map for attachment APIs, but no monthly-report code was shown in that map.
 - Queries for flow config by the monthly-report submit API returned 0 rows, and the compiled monthly-report asset had no `busCode` pattern.
 - The inspected backend submit method did not derive `busCode`, so the submit will be rejected by flow validation unless a `busCode` is supplied or derived before `startProcessInstance`.
-
 
 
 <!-- MEMORY_FIELDS

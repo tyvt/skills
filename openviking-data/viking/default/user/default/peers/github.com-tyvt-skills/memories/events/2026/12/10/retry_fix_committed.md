@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, commit b0c0d0b20 was created locally for the memory-pipeline Phase 2 batch decision extraction and ov write transient-error retry fix; it changed config.yaml, extract_decisions.py, and import_repos.py with 3 files changed, 463 insertions, and 7 deletions.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: scripts/memory-pipeline/config.yaml size=1944 nul=0
@@ -16,6 +16,7 @@ scripts/memory-pipeline/import_repos.py size=8129 nul=0
  create mode 100644 scripts/memory-pipeline/import_repos.py
 commit rc=0
 **assistant [peer=github.com-tyvt-skills]**: Committed locally (`b0c0d0b20`). Zero-fill check passed (nul=0 for all). Now push, then clean the diagnostic file.
+
 
 <!-- MEMORY_FIELDS
 {

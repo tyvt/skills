@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 szfc-mgmt 的 Maven 打包构建于 2026-12-10 09:05:36 开始，于 2026-12-10 09:06:02 结束，结果为 BUILD SUCCESS、退出码 0；总耗时 24.102 秒。
 # 2026-12-10（周四）聊天记录：
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: === package start 09:05:36 ===

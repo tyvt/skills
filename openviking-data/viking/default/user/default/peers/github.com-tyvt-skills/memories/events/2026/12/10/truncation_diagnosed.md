@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, after a TEMP diagnostic import error was fixed with a sys.path correction, a diagnostic found REPOS 141, TOTAL_DECISIONS_ALL_COMMITS 1934, LIMIT20_TRUNCATED 0, and N200_TRUNCATED 45; git log -n 200 was identified as the truncation source.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 每个仓库都要提取完整啊
@@ -64,6 +64,7 @@ N200_TRUNCATED 45
 - 真正的瓶颈是 `extract_decisions.py:133` 的 **`git log -n 200`**：141 仓里有 **45 仓被截断**，全量共 **1934 条决策**，只看最近 200 commit 会漏掉大量历史决策。例如 `产品2.0/zhi2-web-admin` 全量 107 条、只扫到 9 条；`苏州市房地产监测V3` 全量 162 条、扫到 0 条。
 
 所以"每仓完整提取"要去掉 `-n 200`，并把每仓上限放开。改一行代码 + 用已有 `--limit` 参数放开上限即可。
+
 
 <!-- MEMORY_FIELDS
 {

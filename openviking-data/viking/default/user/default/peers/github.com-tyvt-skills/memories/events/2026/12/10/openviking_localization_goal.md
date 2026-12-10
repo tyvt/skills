@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the peer set the OpenViking full-memory localization goal: rescan and write back all files, including peer copies, titles, and abstracts, while synchronizing the effective space and skills memory backups. The peer confirmed scope included all events and peer preferences, with filenames and URI slugs unchanged and a git commit and push after snapshot synchronization.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...新增产出＝澄清 sidecar 快照冲突 + 精化待办分类并导出清单。
@@ -9,6 +9,7 @@ On 2026-12-10, the peer set the OpenViking full-memory localization goal: rescan
 
 ## 已完成
 - 历史跳（hop1-4，不重做）：磁盘全量扫描/备份/写回形态验证/恢复演练；...
+
 
 <!-- MEMORY_FIELDS
 {

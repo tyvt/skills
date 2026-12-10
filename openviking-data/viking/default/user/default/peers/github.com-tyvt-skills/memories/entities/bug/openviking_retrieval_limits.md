@@ -1,25 +1,38 @@
-# OpenViking 检索链路限制（v0.5.5）
-OpenViking 0.5.5 在消费端存在分层检索门控与关键词检索能力边界，导致新写入的记忆难以被 find/search 召回。
+# openviking retrieval limits（实体记录）
 
-## 分层检索门控
-- 2026-12-10 发现：文件级 embedding 已生成并入库，但 find/search 只返回目录级 .abstract.md，不返回文件级结果；根因指向递归搜索阶段父目录 L0/L1 摘要未命中时遍历到不了子文件
-- bug_root_cause/ 下新写入的 6 条样本在分类 find 里几乎不出现，多数查询只返回 .overview 和一条旧记忆（删除_ID_不匹配.md）
-- 2026-12-10 实测：ov overview 的 bug_root_cause 概览只列出 delete_id_mismatch，而 ov tree 能看到新写入的多个文件（zhi2-web-admin、data-property 等），印证文件在库但概览陈旧
-- 若 embedding 模型在写入前后变动或服务波动（如 Ollama 不可用），向量空间一致性也可能受影响，但更可能是目录摘要门控
-- 排查：用 ov grep 搜独特 changed_files 值确认文件在库；用 ov overview 查看目录 L1 概览是否反映新条目；概览陈旧时用 reindex 的 semantic_and_vectors 模式刷新子树
 
-## 关键词检索限制
-- keywords 搜索报不支持不是配置错误：BM25 目前仅支持云端 VikingDB/volcengine 后端，本地 Ollama + local engine 在请求边界被拒绝
-- find 走纯向量语义搜索，不经过 BM25；CLI 层无法做"带/不带 changed_files 过滤"的 A/B
-- 离线重排脚本（读 frontmatter 再加权）是当前条件下唯一可行的验证与消费方式
+# openviking_retrieval_limits
+
+技术记忆（openviking_retrieval_limits）。
+
+# OpenViking Retrieval Limits
+OpenViking 0.5.5 has consumer-side retrieval gates and keyword-search limits that make newly written memories hard to recall.
+
+## Retrieval Gating
+- 2026-12-10: file-level embeddings exist and are stored, but find/search return only directory-level `.abstract.md` files, not file-level results.
+- The likely root cause is recursive search: when parent directory L0/L1 summaries miss, traversal never reaches child files.
+- Six new `bug_root_cause/` samples rarely appeared in category find; most queries returned only `.overview` and the old `delete_id_mismatch` memory.
+- `ov overview` for `bug_root_cause` listed only `delete_id_mismatch`, while `ov tree` showed new files such as `zhi2-web-admin` and `data-property`, proving stale overviews.
+- If the embedding model changes around writes or services fluctuate, for example Ollama is unavailable, vector consistency can also be affected, but directory-summary gating is more likely.
+
+## Keyword And Validation Limits
+- `keywords` search being unsupported is not a configuration error: BM25 is only supported by cloud VikingDB/volcengine backends, while local Ollama + local engine is rejected at the request boundary.
+- `find` uses pure vector semantic search and does not pass through BM25; the CLI cannot run an A/B test with and without a `changed_files` filter.
+- The offline rerank script, which reads frontmatter and applies weighting, is currently the only feasible validation and consumption method.
+
+## Diagnosis
+- Use `ov grep` on unique `changed_files` values to confirm a file is stored.
+- Use `ov overview` to check whether directory L1 summaries reflect new entries.
+- When the overview is stale, use `ov reindex ... --mode semantic_and_vectors` to refresh the subtree.
+
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "bug",
   "name": "openviking_retrieval_limits",
-  "source_extraction_id": "4c25876664e84aa69ad0027844493449",
-  "version": 1,
+  "source_extraction_id": "dcb8fa0b6b8042968028f6322cb50683",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

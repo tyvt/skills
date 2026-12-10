@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-10 完成 6 条带 changed_files 的 bug_root_cause 小样本 A/B：对比仅看标题与标题+changed_files 路径词重排，zs-table 表格底部空白案例排名从 #6 提升到 #2，其余锚点（RLockUtil、AppropriateTable 删除 ID、DecisionRangeTable、permission.js 登录）不变；结论是 changed_files 对标题/正文弱但路径词对得上的 case 有明显价值、但依赖消费层，ov find 无法自动消费该字段。产物 scripts/memory-pipeline/changed_files_ab.py 与 changed_files_ab_report.json 可复跑但未提交。
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: **结论：**在 `bug_root_cause` 小样本里，`changed_files` 对「标题/正文很弱、但路径词能对上」的 case 有明显价值（例如 zs-table **#6→#2**）；**不能指望只靠 `ov find` 自动吃到这个字段**（分类下新条目不进前 2 名、关键词检索不可用）。全量仍建议保留字段，优先用于 Agent 侧重排/二次过滤；**405 条 decision retrofit 应排在 bug_root_cause 全量验证之后，且仅补 ≤10 文件的条目。**
@@ -38,6 +38,7 @@
 3. **若验证持续有效**：再开 retrofit，规则：**仅 `memory_type=bug_root_cause` 或 decision 且 `len(changed_files)≤10`**；大 decision 不补，避免噪音。
 4. **你若要我再做一步**：写进 `session-<id>.md` 计划（纯分析/文档可不走 plan_review），或直接在管道旁加 `rerank_memories.py` 供 Agent 调用——你选一项即可。
 **user [peer=github.com-tyvt-skills]**: 你的 A/B 结论是准确的，而且它暴露出的核心问题不在你的提取管道，而在 OpenViking 当前版本的检索链路。你接下来最该做的，不是继续堆提取量，也不是急着 retrofit，而是**先解决“新记忆检索不到”这个消费端瓶颈**，否则 `changed_files` 的价值永远无法在真实工作流中兑现。...
+
 
 <!-- MEMORY_FIELDS
 {

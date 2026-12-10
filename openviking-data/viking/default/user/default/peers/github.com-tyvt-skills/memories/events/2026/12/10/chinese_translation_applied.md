@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 In the OpenViking full-memory Chinese translation chain (chain_id=OpenViking全量记忆中文化并同步快照), body texts at idx 205-224 (batch11, 20 items) were translated into Chinese and written back on 2026-12-10; the apply step returned ok=20/fail=0/skip=0 and trans_status advanced from 205 to 225 lines.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ## 交接原因与阈值证据
@@ -13,6 +13,7 @@ In the OpenViking full-memory Chinese translation chain (chain_id=OpenViking全�
 - hop1-15（不重做）：磁盘全量扫描/备份/写回形态验证/恢复演练；5683 篇 Summary 标题中文化；2536/2536 sidecar 中文化；vectors_only reindex 不覆盖中文验证；hook5 分类精化 4 清单；端到端流水线+试点；正文 idx 0–204 逐批写回（batch1-10）。
 - **hop16 新增**：正文 idx 205–224（batch11）20 条写回。`ov_export_nat.py 205 20` → `to_translate_batch.json` → 主模型直译经 `ov_write_b11.py`（20/20 hasCJK=True、noCJK=[]；反引号 token 逐字校验 lostTokens={}；213 的"太仓G"为正常中文路径按 token 原样保留）→ `ov_assemble_batch.py translations_batch11.json assembled_batch11.json` → `ov_apply_trans.py <abs> --apply`，`APPLY=True {'ok':20,'fail':0,'skip':0}`。trans_status 现 225 行。
 - hop16 验证：`mcp_gateway(openviking, read)` uris 抽查 soul.md / rental_v0_repo.md / windows_tooling.md，均中文落地；反引号 token、`D:\...\`、`C:\Program Files\...`、`$env:PYTHONIOENCODING='utf-8'`、`nginx -p D:\nginx -c <wrap> -t` 等原样保留。...
+
 
 <!-- MEMORY_FIELDS
 {

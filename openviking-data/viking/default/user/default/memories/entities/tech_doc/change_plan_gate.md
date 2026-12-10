@@ -1,25 +1,21 @@
-# 摘要
-# Plan Gate Before Code Changes
-Global orchestrator rule recorded on 2026-12-09: every code or style change requires a plan and todo list before being written to disk.
+# change_plan_gate
+全局编排规则：编码或样式改动在落盘前必须先制定计划并通过 `todo_write` 列出待办，否则会被编排门禁拒绝。
 
-## Rule
-- Code or style changes must first produce a plan before they are written.
-- Before the first change it is mandatory to call `todo_write` with the round's tasks, mark multi-step work as `in_progress` or `pending`, and retry the edit afterward.
-- Coverage is global: it applies to any project and any working directory, not only the estate-manage repository.
+## 规则
+- 编码或样式改动必须先出计划，再落盘。
+- 首次改动前必须调用 `todo_write` 列出本轮任务，多步改动标记为 `in_progress` 或 `pending`，随后重试编辑。
+- 规则为全项目覆盖：适用于任何项目和任何工作目录，不限于 estate-manage 仓库。
 
-## Practical Application
-- On 2026-12-09, the gate blocked writing `D:\plan\estate-manage\self-decision-range-compat-20261209.md` until a plan and `todo_write` existed.
-- For Java projects such as estate-manage, the compile baseline is Maven (`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`), not npm.
-
-
-（保留英文技术项。）
+## 应用记录
+- 2026-12-09，门禁阻止写入 `D:\plan\estate-manage\self-decision-range-compat-20261209.md`，直到提供计划和 `todo_write`。
+- 对于 estate-manage 等 Java 项目，编译基线为 Maven（`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`），而非 npm。
 
 <!-- MEMORY_FIELDS
 {
   "category": "tech_doc",
   "name": "change_plan_gate",
-  "source_extraction_id": "eb40d64555464553b511e1aa0731ae5f",
-  "version": 2,
+  "source_extraction_id": "9ececa41772a4b28a7a366b8b47b41a1",
+  "version": 4,
   "memory_type": "entities"
 }
 -->

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, commit 80530bde1e added PV/UV read-count tracking for six Learning Garden detail page types. It added visitLogMixin to rich-text, problem, and video detail views; mapped rich-text types through toBizType with unmapped types returning null and not tracked; set problem pages to bizType 6; and displayed a view-mode 'Read count (total readers)' field using visitPv and visitUv.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 80530bde1e feat(article): 学习园地六类详情页阅读次数PV/UV埋点
@@ -110,6 +110,7 @@ index bf9a194f20..48ff19edf1 100644
    name: 'VideoDetail',
 -  mixins: [de
 [token-guard] 结果已截断；logRef=fa4238cdd2fb48fe922fb3991d68eacf，用 p0_log_read 窄读（2000字符/40行）。
+
 
 <!-- MEMORY_FIELDS
 {

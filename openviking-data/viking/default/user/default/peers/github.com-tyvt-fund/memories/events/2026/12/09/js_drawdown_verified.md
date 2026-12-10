@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 2026-12-09，用户报告了更新后的提取文件和 JS 校验输出；在有保证金的案例中，JS 与 Python 在 -70%、未回本、距结束 3 天上一致，在精确峰值回本案例中约 -20%、2 天回本也一致；助手表示两个 JS 案例都通过，并转入浏览器验证。
 # 2026-12-09（周三）聊天记录：
 **user [peer=github.com-tyvt-fund]**: 文件 C:\Users\Administrator\AppData\Local\Temp\extract_dd_js.py 已成功更新。

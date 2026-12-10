@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 计划文件 D:\plan\fund\20261208-1120-buy-ceiling-relation.md 于 2026-12-08 更新成功。
 # 2026-12-08（星期二）ChatLog：
 **assistant [peer=github.com-tyvt-fund]**：已确认：实施、仅提交（不推送）。让我敲定计划记录，并在编辑前检查仓库基线。

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the user approved switching the dense embedding provider from litellm to openai, with api_base http://127.0.0.1:11434/v1, model bge-m3-ov, and dimension 1024, to resolve the embedding failures. Implementation was pending while the assistant gathered restart and configuration details before drafting the plan.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: **结论**：不是 Ollama／bge-m3 模型的问题，是 OpenViking 0.5.5 的 litellm 异步嵌入客户端跨事件循环关闭，引发连接断连级联失败。服务进程没挂（watchdog 每分钟报健康），挂的是嵌入调用。
@@ -12,6 +12,7 @@ On 2026-12-10, the user approved switching the dense embedding provider from lit
 **建议方案**：dense provider 从 `litellm` 切到 `openai`，`api_base` 指向 `http://127.0.0.1:11434/v1`，model `bge-m3-ov`、dimension 1024（端点已验证可用）。性能项（另建 ctx 4096 短文本模型、OLLAMA_NUM_PARALLEL/FLASH_ATTENTION）有截断风险且历史结论是不建议无独显环境改，暂不优先。
 **user [peer=github.com-tyvt-skills]**: {"answers":[{"id":"fix_choice","selected":["切换 provider 到 openai（推荐）"]}]}
 **assistant [peer=github.com-tyvt-skills]**: User approved the fix. Per the plan gate, I'll gather the exact restart procedure, config validation rules, and session/plan paths before drafting the plan.
+
 
 <!-- MEMORY_FIELDS
 {

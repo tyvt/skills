@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, single-file ESLint for `src/views/toB/agencyRecord/detail.vue` in `D:\repository\苏州市房地产监测V3\zhi2-web-admin` exited 0; output contained only an npm workspace-config warning, and the assistant confirmed that no ESLint errors were produced.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 工作目录: D:\repository\苏州市房地产监测V3\zhi2-web-admin (workdir)
@@ -30,6 +30,7 @@ node.exe : npm warn config ignoring workspace config at D:\repository\苏州市�
 [Tokens] Prompt: 2596, Completion: 2593
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ESLint 已通过。接着跑 `npm run build`，并查清 9002 与 B 端机构账号以便实机复验。
+
 
 <!-- MEMORY_FIELDS
 {

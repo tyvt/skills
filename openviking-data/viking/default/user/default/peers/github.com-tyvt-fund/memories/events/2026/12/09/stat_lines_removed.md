@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 2026-12-09，一次本地 diff 显示 backtest_html.py 相比 HEAD 在 stat 区域删除了 12 行。
 # 2026-12-09（星期三）ChatLog：
 **user [peer=github.com-tyvt-fund]**：[cwd: resolvedFrom="D:\\repository\\fund"; cwdSource="workingDirectory"]

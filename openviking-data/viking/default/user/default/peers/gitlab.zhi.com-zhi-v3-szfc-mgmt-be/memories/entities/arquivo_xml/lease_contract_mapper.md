@@ -1,5 +1,4 @@
-# 摘要
-# LeaseContractMapper.xml
+# LeaseContractMapper.xml（实体记录）
 É o mapper XML do contrato de locação com updates customizados e mapeamento automático.
 
 ## Consultas e updates
@@ -10,8 +9,6 @@
 ## Alterações
 - Em 2026-12-09, foi registrado que o XML do mapper não exigia alterações para os novos campos após a DDL.
 
-
-（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

@@ -1,37 +1,34 @@
-# 苏州租赁一件事 H5 story1546 环境
-story1546 租赁一件事 H5 的本地集成环境和验证记录，与苏房V3通用集成环境分开。
+# Story1546 Lease H5 Environment（记录）
+Local integration environment and verification record for the story1546 lease H5 project, separate from the general Sufang V3 integration environment.
 
-## 本地环境
-- 前端仓库为 `D:/repository/苏州市区租赁一件事H5`；`src/api/request.js` 读取 `VITE_BASE_API`，2026-12-09 已创建 `.env` 并启动后台 `build:h5` 以嵌入 API base。
-- 2026-12-09 UI 验证 URL 为 `http://127.0.0.1:8202/?cb=1653#/pages/leaseContract/index`，agent-browser viewport 为 390x844。
-- 2026-12-09 因未注入 `VITE_BASE_API`，首页出现请求失败 toast；可见 Vue 字面量和该 toast 被判定为数据绑定缺口，不是布局缺陷。
-- 2026-12-09 的登录/405 改路由结论当时尚未记录；story1546 的独立截图在当天稍后生成。
+## Repository And Runtime
+- Frontend repository is `D:/repository/苏州市区租赁一件事H5`; package name is `suzhou-lease-one-thing-h5`, version `1.0.0`, private, described as "苏州市区租赁一件事 C端 H5 (Story1546 苏服办个人住房租赁备案)".
+- Scripts are `dev:h5` = `uni -p h5`, `build:h5` = `uni build -p h5`, and `build` = `uni build -p h5`; engines require Node `>=22.12.0`.
+- `src/api/request.js` reads `VITE_BASE_API`; on 2026-12-09 `.env` was created and a background `build:h5` was started to embed the API base.
+- Observed dependencies include `@dcloudio/uni-app`, `@dcloudio/uni-components`, and `@dcloudio/uni-h5` at `3.0.0-5030920261208002`, `@dcloudio/uni-ui` `1.5.12`, `pinia` `2.0.36`, and `vue` `3.4.21`.
+- Dev dependencies include `@dcloudio/vite-plugin-uni` `3.0.0-5030920261208001`, `@dcloudio/uni-cli-shared` and `@dcloudio/uni-stacktracey` `3.0.0-5030920261208002`, `@dcloudio/types` `3.4.31`, `sass` `1.109.0`, and `vite` `5.2.8`; `@dcloudio/uni-push` is overridden to `3.0.0-5030920261208001`.
 
-## 滚动穿透修复
-- 2026-12-10 在 `src/pages/leaseContract` 的 6 个遮罩上全局加入 `@touchmove.stop.prevent` + `@wheel.stop.prevent`：index.vue:152、propertyVerify.vue:114、stepAnnex.vue:239、stepHouseInfo.vue:170、stepLeaser.vue:165、stepTenantry.vue:143；未改接口/身份逻辑。
-- 2026-12-10 发现仅改变 hash 内 `?t=` 不会刷新 SPA，旧构建会残留弹窗并阻断点击；需在 hash 前放 cache-buster 并用 `?cb=202612103900#/pages/leaseContract/index` 做真刷新。
-- 2026-12-10 新构建通过 `npm run build`（exit 0）；实机弹窗打开时 `wheel`/`touchmove` 均 `defaultPrevented=true`，真实滚轮 `scrollY` 保持 100，关闭后恢复为 100→350；截图保存/展示后用户确认「验证通过」。
-- 截图 `C:\Users\Administrator\AppData\Local\Temp\lease-scrollfix-final-20261210-164029.png` 已用于验证，随后与 `lease-scrollfix-modal-open-20261210-162958.png` 及 `lease-scrollfix-task-state` 目录一起删除并复核。
+## Bootstrap And UI Verification
+- `vite.config.js` registers `@dcloudio/vite-plugin-uni` through `plugins: [uni()]`; `src/main.js` creates a Vue SSR app, installs Pinia, and returns it.
+- `src/App.vue` logs "苏州市区租赁一件事 H5 启动" on launch and uses a transparent `.app-root` slot so each page controls its own `max-w-[390px] mx-auto` layout and background.
+- On 2026-12-09, UI verification used `http://127.0.0.1:8202/?cb=1653#/pages/leaseContract/index` with an agent-browser viewport of 390x844; without `VITE_BASE_API` injection, the homepage showed a request-failure toast.
+- Visible Vue literals plus the request-failure toast were judged a data-binding gap rather than a layout defect; the login/405 route conclusion was not recorded at the time, and story1546 independent screenshots were generated later that day.
 
-## 提交与清理
-- 2026-12-10 本地提交 `a5f1205`：`fix(lease): 全局修复弹窗打开时背景滚动穿透（遮罩拦截 wheel/touchmove）`，6 个 tracked 页面文件共 6 行变更。
-- 仓库无远端，提交仅保留本地；预存 untracked 文件 `certificate.vue`、`detailLeaser.vue`、`detailTenantry.vue`、`repeatRecord.vue`、`selectIdentity.vue` 未触碰。
-- 2026-12-10 清理后项目 `.task-state` 为 False、tracked 工作区干净；todo 为 0 pending、0 in progress、5 completed。
-
-## 待办
-- 2026-12-10 用户新增全局修改要求：弹窗点击「确定」进入下一页前必须先关闭；当前后退返回时弹窗仍打开，需全局修复（尚未实现）。
-
+## Related Work
+- Scroll-lock details are stored in `scroll_lock_fix`; placeholder-visibility work in `placeholder_css_task`; commit/workspace cleanup in `build_commit_state`.
+- Page behavior is stored in `lease_contract_index` and `add_person_info`; global visual tokens in `lease_design_tokens` and UI copy in `lease_ui_content`; workflow gates in `change_plan_gate`.
+- Tailwind/PostCSS setup and Material Icons replacement are stored in `tailwind_setup`.
 
 <!-- MEMORY_FIELDS
 {
   "category": "租赁H5环境",
   "name": "story1546_lease_h5",
+  "source_extraction_id": "6aac1e20576a46b08c955bada4434e6d",
   "source_extraction_ids": [
     "c7a702b5fadd4ae2a1e68b36f63588da",
     "fe24d887fe5342169556eb7cb71eb47a"
   ],
-  "version": 2,
-  "source_extraction_id": "ee18edd1e494464ab733c70a8666fe63",
+  "version": 5,
   "memory_type": "entities"
 }
 -->

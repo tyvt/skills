@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the user decided that during the memory Chinese-ization product names, identifiers, code, paths, commands, branch names, and version numbers must be kept unchanged and only natural language translated. Translation batches were limited to at most 20 items to avoid output drift. Write-back was to send body text without MEMORY_FIELDS using API wait=False per URI, followed by a batched vectors_only reindex, and because /content/write returns 400 for the sessions subtree or non-ASCII URIs, those had to be edited directly on disk in the live store.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...- 按 AGENTS.md P0：链式 prompt **不设 maxHops**，链路终止只看第 4 节清空与否，与跳数无关。
@@ -8,6 +8,7 @@ On 2026-12-10, the user decided that during the memory Chinese-ization product n
 - reindex `vectors_only` 安全；whole-tree 会 cursor 早停，分批。
 - **≤20/批**：translate 批次大小上限，避免单次 completion 过长失真。
 - 首次 on-disk 写会被 orchestrator-gate 拦，须先 `todo_write` 列出计划再重试写；...
+
 
 <!-- MEMORY_FIELDS
 {

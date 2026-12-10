@@ -1,4 +1,4 @@
-# AttachmentBusCode.java
+# AttachmentBusCode.java（实体记录）
 Classe de constantes em `common-api/src/main/java/com/zhishu/commonApi/file/api/attachment/constant/AttachmentBusCode.java` que define códigos de negócio para anexos de registro imobiliário.
 
 ## Códigos de locação

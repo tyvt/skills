@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-10，github.com-tyvt-skills 接续“OpenViking全量记忆中文化并同步快照”项目的 hop14/hop15 交接，并向用户回报目标与待办。用户原目标为对全量文件（含所有 peer 副本、标题、abstract）重扫后写回，并注意实际生效空间与 skills 目录记忆备份两侧同步；确认翻译范围为全部（含 events/peer preferences）、不改文件名/URI slug、快照同步后提交并推送。截至该日正文已中文化 idx 0–164（trans_status 165 行；hop14 完成 idx 145–164，APPLY=True ok=20/fail=0/skip=0），中文 sidecar 2536/2536 与 Summary 标题 5683 篇已完成不重做；剩余正文 idx 165–531（367 篇）、标题 1121 条、reindex、复扫验收、双侧快照同步、git 提交推送与 TEMP 清理。完成判定为磁盘复扫 CANDIDATES=0 且 SIDECAR_FOREIGN=0（白名单除外）+ 双侧快照同步 + git 提交推送；链路不设 maxHops，仅以未完成项清空为终止条件。
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 确认选项：翻译范围=全部（含 events/peer preferences）；不改文件名/URI slug；快照同步后提交并推送。
@@ -68,6 +68,7 @@
 已完成（不重做）：Summary 标题 5683 篇、sidecar 2536/2536、正文 idx 0–164。
 
 先核验流水线脚本与当前进度状态，再推进 batch9。
+
 
 <!-- MEMORY_FIELDS
 {

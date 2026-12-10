@@ -1,3 +1,6 @@
+# Taicang G Parent Repo（记录）
+
+
 # Taicang G Parent Repo
 The Taicang G parent Git repository at `D:\repository\太仓G` tracks the `zhi1-web-admin` frontend submodule and is pushed after submodule changes by bumping the gitlink.
 
@@ -10,9 +13,8 @@ The Taicang G parent Git repository at `D:\repository\太仓G` tracks the `zhi1-
 
 ## Workflow
 - Parent pushes follow fetch/rebase/check steps with the git-ab wrapper and scoped parent status queries.
-- Parent gitlink commits use messages such as `chore(submodule): 更新 zhi1-web-admin（...）` on `suzhou-taicang-wuguan-main-v1.26`.
+- Parent gitlink 提交s use messages such as `chore(submodule): 更新 zhi1-web-admin（...）` on `suzhou-taicang-wuguan-main-v1.26`.
 - The parent repo is pushed after submodule changes by bumping the gitlink.
-
 
 
 <!-- MEMORY_FIELDS

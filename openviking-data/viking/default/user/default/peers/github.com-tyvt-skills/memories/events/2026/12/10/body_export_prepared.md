@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the next OpenViking body translation batch was exported to `C:\Users\ADMINI~1\AppData\Local\Temp\ov_disk_scan\to_translate_batch.json`; it contained 20 records with indices 205-224.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: exported 20 -> C:\Users\ADMINI~1\AppData\Local\Temp\ov_disk_scan\to_translate_batch.json
@@ -11,6 +11,7 @@ KEYS=205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223
 ...
 **user [peer=github.com-tyvt-skills]**: <path>C:\Users\Administrator\AppData\Local\Temp\ov_disk_scan\to_translate_batch.json</path>
 <type>file</type>...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 2026-11-30，一次记忆审计回写运行打印了 BATCHES_WRITTEN=1，随后失败并报 AttributeError：从 C:\Users\Administrator\.dsh\cache\memory-audit\writeback.py 通过 httpx 和 click 导入 openviking_cli.client.sync_http.SyncHTTPClient 时，inspect 模块没有 cleandoc 属性。
 # 2026-12-10（周四）聊天记录：
 **user [peer=github.com-tyvt-skills]**: ...02|3bd22ece5c23abff|profile.md|159|# default

@@ -1,4 +1,4 @@
-# Normalização de URI com espaços no OpenViking
+# Normalização de URI com espaços no OpenViking（记录）
 O ov CLI e o servidor OpenViking normalizam nomes de leaf com espaços ou `~` (espaço vira underscore, `~` é truncado), fazendo a escrita na URI original parecer falha quando na verdade gravou numa cópia com underscore.
 
 ## Gatilho e sintomas

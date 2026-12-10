@@ -17,6 +17,7 @@
 - Essa ausência causava HTTP 500 no selectById dos endpoints 3.3/3.5/3.10; o log hop35 registrava 无效的列名[APPLICANT_TYPE].
 - O worktree usado nessas verificações foi 苏州市房地产检测V3后端仓库-wt-story1546-cend.
 
+
 <!-- MEMORY_FIELDS
 {
   "version": 1

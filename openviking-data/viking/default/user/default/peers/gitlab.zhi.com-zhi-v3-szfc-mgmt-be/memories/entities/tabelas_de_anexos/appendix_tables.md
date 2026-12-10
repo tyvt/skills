@@ -1,5 +1,4 @@
-# 摘要
-# Tabelas de anexos
+# Tabelas de anexos（记录）
 Tabelas de configuração de anexos listadas para os owners `COMMON-FRAMEWORK-PORTAL` e `COMMON_FRAMEWORK`.
 
 ## Tabelas
@@ -10,9 +9,6 @@ Tabelas de configuração de anexos listadas para os owners `COMMON-FRAMEWORK-PO
 - A consulta de owners e tabelas de anexos retornou 10 linhas.
 - Os dois owners usam o mesmo conjunto de cinco tabelas de anexos.
 
-
-
-（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

@@ -1,3 +1,5 @@
+# zhi2-web-admin-d9d48dc4（实体记录）
+
 ---
 decision_id: -/zhi2-web-admin-d9d48dc4
 source_repo: 园区公共收益/zhi2-web-admin
@@ -6,6 +8,11 @@ created: 2026-06-30
 dedup_key: 7920776af5da5e4d
 ---
 
+
+# zhi2-web-admin-d9d48dc4
+
+技术记忆（zhi2-web-admin-d9d48dc4）。
+
 # Refactor area mixin and account info component
 
 
@@ -13,7 +20,6 @@ dedup_key: 7920776af5da5e4d
 - Removed unused zoneList and related methods from area mixin to streamline code.
 - Introduced constant options for organ types, company types, and yes/no selections in account info component for better maintainability.
 - Updated account info component to use predefined options instead of fetching from the server, enhancing performance.
-
 
 
 <!-- MEMORY_FIELDS

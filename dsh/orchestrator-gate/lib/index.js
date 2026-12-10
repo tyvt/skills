@@ -16,7 +16,7 @@ export const name = "orchestrator-gate";
 // `cannot get property "tools" without inject`，apply 中断、插件不激活、守卫生效不了。
 export const inject = ["tools"];
 
-import { hasReadRange, validExecution, policy } from '../../shared/p0-policy.mjs';
+import { hasReadRange, validExecution, policy } from './p0-policy.mjs';
 
 /** 方案 B：规则开关不进 config。 */
 export const RULES = {

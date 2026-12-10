@@ -1,3 +1,10 @@
+# one stop draft（实体记录）
+
+
+# one_stop_draft
+
+技术记忆（one_stop_draft）。
+
 # OneStopDraft
 Componente de rascunho one-stop em `zhi3-presale/src/main/java/com/zhishu/presale/permit/onestop`, usado por solicitações de permissão de venda.
 
@@ -13,7 +20,6 @@ Componente de rascunho one-stop em `zhi3-presale/src/main/java/com/zhishu/presal
 ## Mapper
 - `OneStopDraftMapper extends BaseMapper<OneStopDraftRecord>` e importa `OneStopDraftRecord` e `OneStopDraftVo`.
 - O mapper declara `selectDraftBuildings(@Param("saleRecordId") Long saleRecordId)`, `insertDraft(OneStopDraftRecord record)` e `updateDraft(OneStopDraftRecord record)`.
-
 
 <!-- MEMORY_FIELDS
 {

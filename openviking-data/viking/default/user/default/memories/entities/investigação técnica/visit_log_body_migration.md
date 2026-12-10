@@ -1,4 +1,4 @@
-# Migração do record de log de visitas para parâmetros no body
+# Migração do record de log de visitas para parâmetros no body（记录）
 
 Em 2026-12-09, uma investigação confirmou que a troca do endpoint `/article/visitLog/record` de parâmetros na query para parâmetros no body só foi aplicada no G-end; o C-end e o flood-prevention C-end continuam enviando a query.
 

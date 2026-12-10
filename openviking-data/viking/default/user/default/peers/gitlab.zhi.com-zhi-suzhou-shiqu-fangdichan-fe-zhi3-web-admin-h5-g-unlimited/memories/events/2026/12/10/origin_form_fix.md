@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, during the bug7389 masked-phone investigation, `originForm` assignments in agency detail forms were inspected and `toB/agencyRecord/detail.vue` was updated so unchanged backend-masked phone values skip format validation.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Found 2 matches
@@ -78,6 +78,7 @@ zhi2-web-admin/src/views/company/companyRecordAgency/change/detail.vue
 Line 212:         if (value === this.originForm[field] || value === this.beforeForm[field]) {
 Line 275:         this.originForm = { ...this.form }
 Line 308:         this.originForm = { ...this.form }
+
 
 <!-- MEMORY_FIELDS
 {

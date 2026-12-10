@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, a `stash pop` during the parent repository rebase created a `UU env/.env` conflict from legacy stash `temp env changes`; `env/.env` was restored to HEAD, `worktrees/` was left untouched, and both legacy stash entries `temp env changes` and `temp env` were preserved.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: === stash (跟踪改动) ===
@@ -61,6 +61,7 @@ env\.env:9:>>>>>>> Stashed changes
 stash@{0}: On develop/v2.6.2-suzhufang: temp env changes
 stash@{1}: On develop/v2.6.2: temp env
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 环境已恢复到 pop 前干净状态，遗留 stash 完整保留。现在提交父仓 gitlink（仅 zhi2-web-admin）。
+
 
 <!-- MEMORY_FIELDS
 {

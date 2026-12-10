@@ -1,3 +1,6 @@
+# trans status.jsonl（实体记录）
+
+
 # trans_status.jsonl
 Arquivo de retomada usado por `ov_apply_trans.py` para registrar URIs já processados e o modo de escrita.
 
@@ -8,7 +11,7 @@ Arquivo de retomada usado por `ov_apply_trans.py` para registrar URIs já proces
 ## Estado observado
 - Em 2026-12-10, o final do arquivo mostrava sucesso para `viking://user/default/memories/entities/code_repository/yuanqu_v2h5.md`.
 - Em 2026-12-10, o final do arquivo mostrava sucesso para `viking://user/default/memories/preferences/default/chain_handoff.md`.
-- Em 2026-12-10, o final do arquivo mostrava sucesso para `viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/preferences/default/frontend_deployment.md`.
+- Em 2026-12-10, o final do arquivo mostrava sucesso para `viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/preferences/default/frontend_部署.md`.
 - Em 2026-12-10, `clean_english_todo.json` continha `TOTAL 532`.
 
 ## Relação

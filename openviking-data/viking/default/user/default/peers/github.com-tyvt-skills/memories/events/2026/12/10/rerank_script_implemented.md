@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, implemented `rerank_memories.py` in the skills memory-pipeline with consumer-layer path/title reranking and automatic `ov grep` pool expansion when `find` returned few results; fixed multi-line URI parsing from `ov grep` output after testing with zs-table and RLockUtil queries.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 概览仍只列 `delete_id_mismatch`（检索门控已证实）。正在实现 Agent 可用的 `rerank_memories.py`，并加入可选的 `grep` 扩召回。
@@ -56,6 +56,7 @@ find=1 grep_expand=0 pool=1
 **user [peer=github.com-tyvt-skills]**: The file D:\repository\skills\scripts\memory-pipeline\rerank_memories.py has been updated successfully.
 **user [peer=github.com-tyvt-skills]**: The file D:\repository\skills\scripts\memory-pipeline\rerank_memories.py has been updated successfully.
 **user [peer=github.com-tyvt-skills]**: The file D:\repository\skills\scripts\memory-pipeline\rerank_memories.py has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

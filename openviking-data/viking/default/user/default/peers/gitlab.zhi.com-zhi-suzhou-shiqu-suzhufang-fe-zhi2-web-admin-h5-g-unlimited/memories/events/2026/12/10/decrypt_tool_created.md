@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The file D:\repository\苏住房G\decrypt-tool.html was created on 2026-12-10 as a standalone decrypt tool.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: I have everything needed and verified the algorithm end-to-end. Now I'll create a single self-contained HTML file (embedded CryptoJS + pure-JS BigInt RSA, no CDN, works offline). First the template with a placeholder for the library:
@@ -8,6 +8,7 @@ The file D:\repository\苏住房G\decrypt-tool.html was created on 2026-12-10 as
 <content>
 Created file
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

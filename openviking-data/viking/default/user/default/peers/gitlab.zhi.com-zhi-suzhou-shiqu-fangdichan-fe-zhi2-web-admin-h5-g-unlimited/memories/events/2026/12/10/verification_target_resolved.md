@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the frontend verification target for the fresh D:/repository/门户/dist build was resolved to portal prod at http://localhost:8094, not fdc-v3 prod at http://localhost:8104, because port 8104 served stale D:/repository/苏州市房地产监测V3/dist artifacts dated 2026/12/9 while portal-prod.conf served the fresh workspace dist on 8094; HTTP probes returned 200 for both ports.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: {
@@ -98,6 +98,7 @@ ProcessName : nginx
 ---probe 8104---
 8104 status=200 len=5099
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: Confirmed: port 8094 serves `D:/repository/门户/dist` (my fresh build), 8104 serves the stale other project. I'll verify at 8094. Setting up browser session and opening the page at 1920×1080.
+
 
 <!-- MEMORY_FIELDS
 {

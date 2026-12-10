@@ -42,22 +42,21 @@ gateway:
   base_url: http://127.0.0.1:3425/v1   # 本机 magpie 网关(OpenAI 兼容)
   api_key: magpie
   request_timeout: 120
-  max_retries_per_model: 1             # 每个模型内部重试次数
+  max_retries_per_model: 0             # 每个模型内部重试次数(0=fail-fast)
   failure_cooldown: 600                # 失败模型冷却秒数
 
 tools:
   planner:                             # 工具名
     description: 复杂任务的规划与推理
-    max_tokens: 4096
+    max_tokens: 8192
     models:                            # 有序模型池：第 1 个是主，后面是备用
-      - model: cursor/grok-4.7@256k    # 主
-      - model: workbuddy-ai/hy4free    # 备1
-      - model: auto/hy3                # 备2
-      - model: autoclaw-cn/zai_glm-5.3-flash   # 备3
+      - model: workbuddy/deepseek-v4.1-flash   # 主
+      - model: auto/deepseek-v4.1-flash        # 备1
 ```
 
-- 模型名即 magpie `/v1/models` 暴露的 id（本机当前 13 个）。
+- 模型名即 magpie `/v1/models` 暴露的 id。
 - 每个模型可单独覆盖 `temperature` / `max_tokens` / `timeout` / `retry_on`。
+- **reasoning 模型的 `max_tokens` 不能设得太低**：deepseek 系模型审一份完整计划时 reasoning 会吃掉 7k–13k token，若 `max_tokens=2048` 则预算全耗在 reasoning 上、`content` 为空，网关返回 `502 empty reply`。审阅/规划类工具建议 `8192`。
 
 ## 使用
 

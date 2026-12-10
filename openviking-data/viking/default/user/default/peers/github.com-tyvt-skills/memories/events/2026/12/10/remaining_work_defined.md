@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the outstanding work was defined as translating 1121 titles in batches of at most 20, translating 532 clean English bodies in batches of at most 20 while preserving 52 mojibake bodies, running batched vectors_only reindex, rescanning with ov_disk_scan.py against live store and API reads, synchronizing both snapshots, committing and pushing with GIT_EDITOR=true, and cleaning TEMP only after path-prefix validation.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...## 未完成
@@ -11,6 +11,7 @@ On 2026-12-10, the outstanding work was defined as translating 1121 titles in ba
 7. **清理 TEMP**：`ov_*` 脚本/logs/`ov_disk_scan/`，删前校验路径前缀。
 
 ## 关键决策与约束...
+
 
 <!-- MEMORY_FIELDS
 {

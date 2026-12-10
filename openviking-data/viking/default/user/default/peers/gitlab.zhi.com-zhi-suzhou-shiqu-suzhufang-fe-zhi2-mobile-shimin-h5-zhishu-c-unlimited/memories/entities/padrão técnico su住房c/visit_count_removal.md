@@ -1,4 +1,4 @@
-# Remoção da UI de contagem de visitas
+# Remoção da UI de contagem de visitas（记录）
 Tarefa frontend de 2026-12-09 para remover a exibição "阅读次数（共阅读人数）" das três branches do pai 苏住房C, com plano gravado e revisão pendente.
 
 ## Contexto

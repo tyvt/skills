@@ -1,3 +1,6 @@
+# US Trend Fuse Tooltip（记录）
+
+
 # US Trend Fuse Tooltip
 A hover tooltip in the fund backtest panel for the US trend-fuse advice-card condition note.
 
@@ -10,7 +13,6 @@ A hover tooltip in the fund backtest panel for the US trend-fuse advice-card con
 ## Verified Scope
 - NDX and SPX were the verified cards, each carrying `data-tip="距近252日高点"`.
 - A real hover returned `hovered:true` with tooltip content `距近252日高点`.
-
 
 
 <!-- MEMORY_FIELDS

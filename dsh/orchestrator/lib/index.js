@@ -385,7 +385,7 @@ export function apply(ctx, config) {
     'op="full" (default): use workdir + execution {program,args} for a deterministic known command without model calls; otherwise decompose request with model pools. Execution requires absolute workdir. Use log_ref for quota-limited log reads.',
     'op="tool": run a single named tool on its pool.',
     'op="list": list configured tools and their model pools.',
-    'op="plan_review": submit a Markdown plan (arg `plan`) for strict review by the plan_reviewer model pool (current: workbuddy/deepseek-v4.1-flash); returns verdict pass|reject, score, issues, suggestions. Any edit/write must be preceded by an approved AND human-confirmed plan under D:\\plan/<workspace>; use plan_review, then ask_user_question for final confirmation.',
+    'op="plan_review": submit a Markdown plan (arg `plan`) for strict review by the plan_reviewer model pool (current: cursor/grok-4.7@256k); returns verdict pass|reject, score, issues, suggestions. Any edit/write must be preceded by an approved AND human-confirmed plan under D:\\plan/<workspace>; use plan_review, then ask_user_question for final confirmation.',
     `op="tool" requires tool ∈ {${TOOL_NAMES.join(', ')}}.`,
     'Use this when a task benefits from multiple specialized models or from failover across backup models.',
   ].join(' ')

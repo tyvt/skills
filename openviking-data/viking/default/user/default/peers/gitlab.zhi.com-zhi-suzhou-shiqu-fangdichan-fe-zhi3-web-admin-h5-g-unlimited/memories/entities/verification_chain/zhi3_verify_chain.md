@@ -1,4 +1,4 @@
-# zhi3 Verification Chain
+# zhi3 验证 Chain
 Local and real-browser verification chain for the zhi3 personnel-change UI; this chain was previously referenced as `zhi3_local_verify_chain`.
 
 ## Local Verification
@@ -13,7 +13,6 @@ Local and real-browser verification chain for the zhi3 personnel-change UI; this
 - Handoff docs: `HANDOFF-CHAIN-zentao6891-personnel-change-ui-hop2-20261124-1009.md` had 9 sections and chain_id/hop=2/maxHops=10; `HANDOFF-CHAIN-zentao6891-personnel-change-ui-hop7-20261124-1312.md` had 9 sections, with section 4 unfinished items and section 6 startup template.
 - hop7 cost 1.01M and triggered P0 hard handoff.
 - hop8 schedule `schedule-fb1dd7dd…` was triggered on 2026-11-24 13:13 in a new session and had pending dev-DB credentials, residual java PID `27748`, and `estate-manange-v3` worktree cleanup.
-
 
 <!-- MEMORY_FIELDS
 {

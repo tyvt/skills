@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, commit 533e673d titled "feat(menu): SysMenu查询支持perms权限字符搜索" was successfully cherry-picked onto develop/v2.6.2-suzhufang with no conflicts; 3 files changed with 7 insertions and 1 deletion.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [develop/v2.6.2-suzhufang 533e673d] feat(menu): SysMenu查询支持perms权限字符搜索
@@ -11,6 +11,7 @@ CHERRYPICK_EXIT=0
 533e673d feat(menu): SysMenu查询支持perms权限字符搜索
 7156f83e 3198 【苏住房】学习园地新增附件上传及下载功能
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: cherry-pick 成功（533e673d，无冲突）。推送前查 ahead/behind，然后 push。
+
 
 <!-- MEMORY_FIELDS
 {

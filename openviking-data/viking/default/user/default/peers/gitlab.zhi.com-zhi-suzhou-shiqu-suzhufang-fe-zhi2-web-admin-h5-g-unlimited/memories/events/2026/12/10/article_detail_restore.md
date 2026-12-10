@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the assistant restored the article reading-statistic changes in `src/views/article/components/detail.vue`, `src/views/article/problem/detail.vue`, and `src/views/article/video/detail.vue`; tool results confirmed each file was updated successfully after import/mixins, computed `visitBizType`, and field-insertion edits.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 三文件锚点全部确认。现在按第 6 节逐处恢复。先改 `components/detail.vue`（import+mixins 连续区合并为一次 edit，computed 与字段各一次）。
@@ -15,6 +15,7 @@ On 2026-12-10, the assistant restored the article reading-statistic changes in `
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The file D:\repository\苏住房G\zhi2-web-admin\src\views\article\video\detail.vue has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The file D:\repository\苏住房G\zhi2-web-admin\src\views\article\video\detail.vue has been updated successfully.
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 三文件全部恢复完成。先跑 ESLint 校验（短命令，前台即可），确认无语法问题再进验证门。
+
 
 <!-- MEMORY_FIELDS
 {

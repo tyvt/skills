@@ -1,3 +1,8 @@
+
+# 分析实时行情并渲染建议卡片_advice_engine_js
+
+技术记忆（分析实时行情并渲染建议卡片_advice_engine_js）。
+
 # advice_engine.js
 Script JavaScript que analisa cotações em tempo real da Tencent e renderiza o cartão de recomendações, sendo embutido pelo backtest_html.py no HTML de backtest gerado.
 

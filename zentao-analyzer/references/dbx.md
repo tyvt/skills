@@ -67,6 +67,19 @@ node D:\repository\skills\zentao-analyzer\zentao-resolve.mjs <bugId> <commentHTM
 3. 回写：把 `id:ext` 列表传给 `zentao-resolve.mjs ... --attach "23494:png,23178:gif"`，脚本自动在 comment 追加 `<img src="{id.ext}" alt="...fileID=id" />`（禅道内嵌格式，DB 实证 4398 条）、`files` 列写逗号分隔 fileID、并 `UPDATE zt_file` 把附件挂到 bug。
 4. 时序：会话展示证据 → 用户确认 → 上传+回写落库 → 最后清理本地产物。上传失败（`ERR`）必须停下说明，禁止静默略过。细节见 `references/attach.md`。
 
+### task 类工单回写（三要素硬约束，禁止只备注）
+
+用户明确要求：task 工单回写**不能只留一条 `commented` 备注**，必须完成 + 填工时 + 指派创建人。现有 `zentao-resolve.mjs` 全程 `zt_bug` / `objectType='bug'`，**只支持 bug，不能拿来回写 task**；task 回写走独立事务 SQL（模板见附录 A）或新建专用脚本（新建 .mjs 属代码改动，需 plan_review + 人工确认）。
+
+字段与枚举（新禅道 MariaDB/MySQL，实测；查列用 `information_schema.COLUMNS`，无 `ALL_TAB_COLUMNS`）：
+- 表 `zt_task`：`status, consumed, left, estimate, finishedBy, finishedDate, openedBy, assignedTo, assignedDate, ...`（共 61 列）。
+- **完成**：`status='done'`（真实枚举 `wait/doing/done/closed/cancel/pause`，**完成=done，不是 finished**）；写 `finishedBy`/`finishedDate`，`left=0`、`consumed` 已填。
+- **填工时**：更新 `zt_task.consumed`/`left`/`estimate`；工时明细写 `zt_taskestimate(task,date,left,consumed,account,work,order)`（`account`=操作人、`work`=工作内容）；动作 `recordworkhour`。
+- **指派创建人**：`assignedTo = openedBy`（即便当前已相等也显式写），`assignedDate` 同步。
+- `zt_action`（`objectType='task'`）动作：`finished`（完成）、`recordworkhour`（记工时）、`assigned`（指派）；`commented`（备注）**不能替代以上三要素**。
+
+事务内按附录 A 步骤做 UPDATE + INSERT，SELECT 复核 `status/consumed/left/assignedTo` 已落库后再 commit。
+
 ## 表结构速查
 
 - `zt_bug`：`id,title,status,severity,openedBy,openedDate,resolvedBy,resolvedDate,resolution,resolvedBuild,assignedTo,product,project,execution`（是 `resolvedBuild`，没有 `build`）。

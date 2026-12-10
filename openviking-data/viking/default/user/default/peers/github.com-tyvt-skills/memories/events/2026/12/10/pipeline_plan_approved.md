@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the extract pipeline optimization plan was approved with human_confirmed=true, review_verdict=pass, and review_score=88. The plan covered removing the fake write timeout with readback verification, adding root-cause changed-files signals, and adding category filtering. Its approved_sha256 was bfa1863da810f0c1854039064c567057fc257233f9a5eeb514bda8ddbdd5f49a.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ---
@@ -35,6 +35,7 @@ approved_sha256: bfa1863da810f0c1854039064c567057fc257233f9a5eeb514bda8ddbdd5f49
 - 单仓 `--cat config --dry-run` 抽验其它类未受影响；非法 `--cat` 值验证报错退出；`memory_audit.py stats` 无回归。
 - 改动落 Git 主仓（已 push 基线），逐路径暂存、零填充核对、`GIT_EDITOR=true`，commit 后 `git push -q origin main`，核对 `ls-remote`。
 - build 不适用（纯 Python）；前端验证门不适用。
+
 
 <!-- MEMORY_FIELDS
 {

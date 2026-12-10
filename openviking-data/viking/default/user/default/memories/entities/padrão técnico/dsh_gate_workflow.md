@@ -1,3 +1,10 @@
+# dsh gate workflow（实体记录）
+
+
+# dsh_gate_workflow
+
+技术记忆（dsh_gate_workflow）。
+
 # Fluxo de portões de alteração DSH
 O fluxo de portões DSH (plan-gate e orchestrator-gate) exige plano aprovado, confirmado pelo usuário e tarefas listadas antes de permitir alterações de código.
 
@@ -19,7 +26,6 @@ O fluxo de portões DSH (plan-gate e orchestrator-gate) exige plano aprovado, co
 
 ## Localização do plano
 - Diretório padrão `D:\plan\<nome do workspace>\<sessionId>.md`, com `DSH_PLAN_ROOT` como alternativa e fallback para `<root>/.plan`.
-
 
 <!-- MEMORY_FIELDS
 {

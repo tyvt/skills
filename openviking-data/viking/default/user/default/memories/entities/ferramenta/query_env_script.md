@@ -1,3 +1,6 @@
+# query_env.py (deploy-env)（记录）
+
+
 # query_env.py (deploy-env)
 Script de consulta somente leitura do registro de ambientes de deploy, com `registry.sqlite` no mesmo diretório do script, saída em JSON UTF-8 e uso típico em consultas de ambientes.
 
@@ -20,8 +23,6 @@ Script de consulta somente leitura do registro de ambientes de deploy, com `regi
 ## Ressalvas de execução
 - Nesta máquina os comandos rodam em shell parecido com Bash (`niu -c`), então sintaxe PowerShell como `$env:...; & 'python.exe'` falha com `syntax error near unexpected token &`.
 - Usar sintaxe Bash para o comando de consulta.
-
-
 
 
 <!-- MEMORY_FIELDS

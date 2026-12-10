@@ -1,4 +1,4 @@
-# zhi2_autonomy
+# zhi2 autonomy（实体记录）
 Backend Java do módulo de autonomia imobiliária que consulta decisões, participantes e respostas de votação.
 
 ## Estrutura
@@ -24,8 +24,6 @@ Backend Java do módulo de autonomia imobiliária que consulta decisões, partic
 ## Capacidade de filtro
 - Como `DecisionPlayer` guarda `idNumber` e `decisionRangeId`, o backend consegue inferir os intervalos do usuário autenticado a partir de `idNumber + decisionId`, sem exigir `rangeId` do frontend.
 - Existe `DecisionRangeController`/`DecisionRangeService.listDecisionRangeIds`, e `APPDecisionService.listDecisionRangeIdByManageId` retorna `Map<Long, List<Long>>` para gestão.
-
-
 
 
 <!-- MEMORY_FIELDS

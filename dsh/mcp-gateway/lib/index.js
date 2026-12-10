@@ -27,6 +27,7 @@
 
 import { Config } from './config.js'
 import { connect } from './stdio.js'
+import { precheckCall } from './precheck.js'
 
 export { Config }
 
@@ -168,6 +169,10 @@ export function apply(ctx, config) {
       if (typeof rawArguments !== 'object' || Array.isArray(rawArguments)) {
         throw new Error('mcp_gateway: arguments must be an object')
       }
+      // 审计 F2：发送前对 INSERT 做列数 vs 值数预校验，不匹配直接抛出可读错误，
+      // 不等 MySQL 报 Column count doesn't match（seq 614 白烧一步）。
+      const precheck = precheckCall(serverName, args.tool, rawArguments)
+      if (precheck !== null) throw new Error(precheck)
       const result = await conn.callTool(args.tool, rawArguments, config.toolCallTimeoutMs, exec.signal)
       const text = projectContent(result)
       if (result?.isError === true) {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the user requested cancellation of the external retry loop after pass 1, when each full rescan took about seven minutes and state had reached done_sha 171 and 143 decisions.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...md --wait
@@ -13,6 +13,7 @@ done_sha 171 decisions 143
 **assistant [peer=github.com-tyvt-skills]**: 全量跑暴露新的健壮性缺陷：单条偶发 3 次重试全失败就 `raise` 终止**整轮遍历**，导致每轮从第 1 仓重扫（7 分钟/轮），在服务端限流下无法收敛。
 
 不动仓库代码（避开计划门），改用**外部逐仓驱动**：每仓独立调用现有脚本（内部已有重试），单仓失败只重试该仓、已写条靠 dedup 幂等跳过，不影响其它仓。驱动脚本放 TEMP。
+
 
 <!-- MEMORY_FIELDS
 {

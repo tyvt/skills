@@ -12,14 +12,15 @@
 - Do not exclude the entire `skills` repository when checking snapshot scripts that legitimately live under `skills/scripts`; exclude only memory-copy directories unless the decisive hits are archive or mirror hits.
 - 候选清单很大（约 70KB）时用脚本先生成紧凑摘要，不要整篇读入以免撑爆上下文；若摘要输出被输出预算截断，分段读取补全后再判定全部条目。
 - 校验脚本报错时先重跑一次干净紧凑的核对；按审计规则「无法证明有效即判 INVALID」，不确定项仍无法证实即判 INVALID。
+- 使用 grep 时必须给出明确的窄路径（不能省略 path 或指向工作区根），include 只写一个 glob；若连目标目录都无法确定，先用 mcp__openviking__search（mode=context, detail=abstract）定位文件，不要全仓 grep。
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "audit_scope_exclusions",
-  "source_extraction_id": "5d5beebf78c24e34bcdd7b93a68d7afe",
+  "source_extraction_id": "b6350555c3064269b3eabb814791d9ab",
   "peer_id": "github.com-tyvt-skills",
-  "version": 5,
+  "version": 6,
   "memory_type": "preferences"
 }
 -->

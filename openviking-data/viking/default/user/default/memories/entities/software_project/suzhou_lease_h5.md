@@ -1,4 +1,4 @@
-# Suzhou Lease H5
+# Suzhou Lease H5（记录）
 苏州市区租赁一件事H5 is a rental-service uni-app H5 project for Suzhou lease contract filing, registered in deploy-env with a local deployment used for property-verification development and served on nginx port 8202 with hash routing.
 
 ## Deployment
@@ -20,7 +20,6 @@
 - On 2026-12-10, `@wheel.stop.prevent` was added to six overlays (touchmove=6, wheel=6), and recompilation passed with exit 0; changed files were `src/pages/leaseContract/index.vue`, `propertyVerify.vue`, `stepAnnex.vue`, `stepHouseInfo.vue`, `stepLeaser.vue`, and `stepTenantry.vue`, with one line changed per file and 6 insertions plus 6 deletions total.
 - Role modal uses id `role-select-modal`; draft confirmation modals use id `draft-confirm-modal` with `role="dialog"` and `aria-modal="true"`; masks use `fixed inset-0 z-50`.
 - The change followed a plan that passed review with verdict pass, score 85, and no P0 issues, then was human-confirmed through `plan_confirm` with "Confirm Implementation" on 2026-12-10.
-
 
 <!-- MEMORY_FIELDS
 {

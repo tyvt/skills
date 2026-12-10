@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, `common-framework` switched from `DETACHED@db6bfc34` to `develop/v2.6.2-suzhufang-dev`, carrying five dirty files; three menu files were targets and `SysMsgListVo.java` plus `bootstrap.yml` were non-target changes to preserve.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 前端两仓远端 SHA 均匹配本地（子模块 1808cacb7 / 父仓 f74a23c）。前端完成。
@@ -19,6 +19,7 @@ CHECKOUT_EXIT=0
  M common-framework-server/src/main/java/com/zhishu/system/msg/domain/SysMsgListVo.java
  M common-framework-server/src/main/resources/bootstrap.yml
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 已切到 suzhufang-dev，5 个改动完整携带。只 add 3 个目标文件（排除 SysMsgListVo.java / bootstrap.yml），提交前先确认 git diff 内容正确。
+
 
 <!-- MEMORY_FIELDS
 {

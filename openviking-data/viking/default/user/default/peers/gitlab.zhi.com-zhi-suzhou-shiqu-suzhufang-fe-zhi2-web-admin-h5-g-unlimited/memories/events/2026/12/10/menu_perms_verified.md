@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the frontend verification gate for the menu-permission search in the Suzhou housing admin frontend passed. The permission-character search box rendered, entering publicQuery set queryParams.perms='publicQuery', and the request went to /system/menu/list. A single-quote here-string avoided PowerShell expanding $parent, and __vue__ was found on the input's parent so all such DOM nodes were traversed. The dev backend had not deployed the change, so results remained unfiltered, consistent with the handoff document; backend filtering had passed mvn compile.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: "[\"人员属性统计 0 visitor:statisticsVisitor:statisticsVisitor 显示 正常\",\"当日入馆人数统计 0 visitor:statisticsBooking:entryOfNow 显示 正常\",\"工作中心 0 index 显示 正常\",\"授权范围删除 0 company:operatorAuthRange:remove company:operatorAuthRange:list 显示 正常\",\"每月入馆人数统计 0 visitor:statisticsBooking:visitorOfMonth 显示 正常\",\"当日预约人数统计 0 visitor:statisticsBooking:bookingOfNow 显示 正常\",\"数据管理 0 to-C 显示 停用\",\"数据大屏 1 sjdp 显示 正常\",\"会计科目 1 accountingSubject 显示 正常\",\"期初余额 2 initialBalance 显示 正常\",\"行业管理 2 institution 显示 正常\",\"项目管理 3 property 显示 正常\",\"凭证管理 3 voucherManage 显示 正常\",\"共有资金 4 ShFund 显示 正常\",\"凭证审核 4 voucherAudit 显示 正常\",\"业主自治 4 autonomy:regulation:list autonomy 显示 正常\",\"阳光物业 5 sunshineProperty 显示 正常\",\"结账管理 5 checkoutManage 显示 正常\",\"账务管理 6 reconciliation 隐藏 正常\",\"公共查询 6 publicQuery 显示 正常\",\"设施设备 7 facility 显示 正常\",\"预约系统 11 visitor 隐藏 正常\",\"维修资金 12 maintenance 隐藏 正常\",\"公共信息 37 to-C 显示 正常\",\"楼盘表 38 building 显示 正常\",\"云守护 88 cloudguardian 显示 正常\",\"物业考评 90 survey 隐藏 正常\",\"投诉信访 95 petition 隐藏 正常\",\"企业管理 100 toB 显示 正常\",\"房源发布 100 to-B 隐藏 正常\",\"动迁小区日常管理 125 relocationDaily 显示 正常\",\"系统管理 700 system 显示 正常\",\"系统监控 800 monitor 显示 正常\",\"安全管理 850 safety 显示 正常\",\"系统工具 900 tool 显示 正常\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\",\"新增 编辑 删除\"]"
@@ -55,6 +55,7 @@ image/png image, 1256x581 px, 247165 bytes
 说明：dev 远程网关后端未部署本次改动（交接文档已记录），故搜索后列表未实际按 perms 过滤——后端过滤逻辑已通过 `mvn compile` 静态编译，需后端部署后联调确认真实过滤。前端验证门聚焦的搜索框渲染与前端传参均已通过。
 
 请确认前端验证是否通过。
+
 
 <!-- MEMORY_FIELDS
 {

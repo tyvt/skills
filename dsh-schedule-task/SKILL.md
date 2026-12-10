@@ -19,7 +19,6 @@ description: 在 DSH Web 里创建/列出/修改/删除自动化（定时）任�
 3. **standard 预设须已启用 `tool-schedule`**：配置在 `C:\Users\Administrator\.dsh\profiles\web\cordis.patch.yml` 的 `preset-standard` 插件列表，`tool-schedule` 下不应有 `disabled: true`（`full-tools` 预设亦无此禁用）。
 4. **必须由主 agent 调用**：工具显式拒绝 delegated subagent（`subagent_session`），子代理建不了。
 5. **投递目标由 `target` 决定**：`this_session` 投递到创建会话（Web 列表在该会话可见）；`new_once` / `new` 投递到新建会话，可在非创建会话产生新会话。是否「换会话看不到」取决于 `target` 与涉及会话，不再是绝对行为。
-
 ## 四个工具（运行时真实签名）
 
 运行时暴露四个工具：`schedule_create`、`schedule_list`、`schedule_edit`、`schedule_view`。旧文档的六选择器与两个已废弃的变更工具在运行时**都不存在**，勿照抄旧文档。

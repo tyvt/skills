@@ -16,6 +16,7 @@ Projeto de desenvolvimento sincronizado de frontend e backend para o sistema de 
 - Para DDL, usar o driver Dameng em C:/Users/Administrator/.m2/repository/com/dameng/DmJdbcDriver18/8.1.3.62/DmJdbcDriver18-8.1.3.62.jar com JDK D:/sdk/apps/temurin21-jdk/21.0.13-9.0/bin/.
 - Mudanças futuras no código do projeto devem seguir o gate de planejamento dsh-plan-gate.
 
+
 <!-- MEMORY_FIELDS
 {
   "version": 1

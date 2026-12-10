@@ -1,4 +1,4 @@
-# Vínculos e APIs de publicidade da demanda 1497
+# Vínculos e APIs de publicidade da demanda 1497（记录）
 Cartão técnico sobre os campos de relacionamento e os endpoints C-end/G-end usados pela demanda 1497 do ZenTao.
 
 ## Campos De Relacionamento

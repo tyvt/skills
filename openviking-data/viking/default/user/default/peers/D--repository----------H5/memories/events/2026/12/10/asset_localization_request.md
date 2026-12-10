@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 On 2026-12-10, the user requested that the Suzhou leasing H5 stop using CDN assets, use local dependencies, use browser default fonts everywhere, and avoid font packages.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=D--repository----------H5]**: 不要使用cdn，使用本地依赖，字体全部改成浏览器默认字体，不要使用字体包
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Notas de build do frontend da demanda 1497
+# Notas de build do frontend da demanda 1497（记录）
 Cartão técnico com restrições reutilizáveis do frontend `D:\repository\园区V2H5` para a demanda 1497 do ZenTao.
 
 ## Componentes E Build
@@ -12,6 +12,16 @@ Cartão técnico com restrições reutilizáveis do frontend `D:\repository\园�
 
 
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "padrão técnico",
+  "name": "zt1497_build_notes",
+  "source_extraction_id": "eda5fd6812734ec5a5fa9cfc8e74be9f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

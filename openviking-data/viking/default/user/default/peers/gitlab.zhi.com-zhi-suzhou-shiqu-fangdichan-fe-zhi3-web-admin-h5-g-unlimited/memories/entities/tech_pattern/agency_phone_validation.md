@@ -20,16 +20,16 @@ zhi3 中介档案变更表单用可复用的联系电话校验器校验法人电
 
 ## Origin Form Initialization
 - `originForm` must be initialized for the phone validator's unchanged-value skip check to work on backend-masked phone values such as `136****5155`.
-- In `zhi2-web-admin/src/views/toB/agencyRecord/detail.vue`, `originForm` was assigned at lines 311 and 341 via `Object.assign({}, this.form)`; the file was updated on 2026-12-10.
+- 2026-12-10 的 bug7389 修复在 `zhi2-web-admin/src/views/toB/agencyRecord/detail.vue` 新增 `beforeForm` 基线（第 42 行通过 `:before-form` 传入，约第 330-331、348-352 行初始化），第 277 行校验器判断 `value === this.originForm[field] || value === this.beforeForm[field]`，使未改动的后端脱敏电话（如 `135****2217`）通过校验；`originForm` 通过 `Object.assign({}, this.form)` 在约第 331、361 行赋值。
 - In `zhi2-web-admin/src/views/company/companyRecordAgency/change/detail.vue`, `originForm` is assigned at lines 275 and 308 via `{ ...this.form }`, and read by the validator at line 212 (`value === this.originForm[field] || value === this.beforeForm[field]`).
 
 <!-- MEMORY_FIELDS
 {
   "category": "tech_pattern",
   "name": "agency_phone_validation",
-  "source_extraction_id": "60492fb5cc534b94abf0868242f9bceb",
+  "source_extraction_id": "d30c7addd2af4008aeaa779955b97150",
   "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
-  "version": 2,
+  "version": 3,
   "memory_type": "entities"
 }
 -->

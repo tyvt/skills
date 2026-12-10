@@ -1,4 +1,4 @@
-# Request Utility
+# Request Utility（记录）
 `src/utils/request.js` is the zhi2-web-admin axios request utility that handles authentication dialogs, null normalization, and conditional encryption.
 
 ## Imports And Guards

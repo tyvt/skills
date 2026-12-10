@@ -1,5 +1,11 @@
-- Prefers the Suzhou leasing H5 frontend to avoid CDN-hosted dependencies and use local dependencies instead.
+# frontend dependencies（实体记录）
 
+
+# frontend_dependencies
+
+技术记忆（frontend_dependencies）。
+
+- Prefers the Suzhou leasing H5 frontend to avoid CDN-hosted dependencies and use local dependencies instead.
 
 <!-- MEMORY_FIELDS
 {

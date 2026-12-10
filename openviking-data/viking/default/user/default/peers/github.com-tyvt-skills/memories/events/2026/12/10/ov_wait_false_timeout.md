@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, `ov write --wait` was found to systematically time out after about 60 seconds even though the write landed and the memory was readable; a plain `ov write` without `--wait` succeeded in about 1 second. This false-timeout acknowledgment bug made the decision-extraction driver loop without advancing its saved state.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: WRITE FAIL elapsed=60.1s err=ov write viking://user/default/memories/entities/decisions/estate-manage/data-property-1d4e8751.md --from-file C:\Users\ADMINI~1\AppData\Local\Temp\tmppntq_ev1.md --wait
@@ -25,6 +25,7 @@ elapsed_ms=971 exit=0
 **assistant [peer=github.com-tyvt-skills]**: **Root cause confirmed**: `ov write --wait` systematically times out at 60s (PID 33072 is idle, not saturating), but the write **lands** — the memory is readable, and a plain `ov write` (no `--wait`) succeeds in ~1s. The driver loops on false timeouts and never advances state because `process_repo` saves state only after a full repo completes.
 
 The doc's driver is therefore non-convergent as-is. I'll run a TEMP driver that reuses all of `extract_decisions.py`'s content/URI/dedup/state logic but overrides only the broken `--wait` acknowledgement — no repo files touched.
+
 
 <!-- MEMORY_FIELDS
 {

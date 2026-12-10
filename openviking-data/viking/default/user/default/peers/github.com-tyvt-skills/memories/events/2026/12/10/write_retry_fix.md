@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the plan review passed at 82/100 and `extract_decisions.py` gained `_write_with_retry`, which retries transient errors 3 times with a 2-second delay and logs them; `py_compile` and the six selftests returned rc=0.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...1: # 多仓库记忆提取管道 全量补提 交接 hop1
@@ -13,6 +13,7 @@ On 2026-12-10, the plan review passed at 82/100 and `extract_decisions.py` gaine
 10: ## 已完成
 11: - 批量写入重试修复：计划审核 PASS 82/100，`extract_decisions.py` 新增 `_write_with_retry`（仅瞬时错误重试 3 次/2s + 日志），`py_compile` rc=0、`--selftest` 六项 rc=0。
 12: - `--limit 20` 批量收敛：`[summary] repos=141 written=20 skipped=0` rc=0。...
+
 
 <!-- MEMORY_FIELDS
 {

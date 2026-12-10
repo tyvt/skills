@@ -1,3 +1,6 @@
+# Backend do Suzhufang（记录）
+
+
 # Backend do Suzhufang
 Repositório backend Java multi-módulo do Suzhufang citado durante a investigação da consulta de menus do painel administrativo.
 
@@ -15,7 +18,6 @@ Repositório backend Java multi-módulo do Suzhufang citado durante a investiga�
 - `SysMenuQueryDto` contém `parentId`, `menuId`, `menuName`, `menuTypes`, `busCode`, `visible`, `status`, `ifUseAuth`, `isMuluOrBusCodeNotEmpty`, `busCodeNotEmpty`, `homePage`, `iconColor`, `backgroundColor` e `picture`.
 - Os comentários do DTO descrevem `menuTypes` como tipos `M` para diretório, `C` para menu e `F` para botão.
 - Os comentários também indicam codificações `0`/`1` para `visible`, `status`, `ifUseAuth`, `isMuluOrBusCodeNotEmpty`, `busCodeNotEmpty` e `homePage`, além de `iconColor`, `backgroundColor` e `picture` como campos visuais.
-
 
 
 <!-- MEMORY_FIELDS

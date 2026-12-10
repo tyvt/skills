@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the assistant diagnosed that OpenViking 0.5.5's litellm asynchronous embedding client closing across event loops caused the mass embedding failures, not Ollama or the bge-m3-ov model. server.log recorded 19,772 "Server disconnected", 15,819 "attached to a different loop", and 32,233 "Embedding failed" events, and RetryEmbedder's three retries all failed. The defect is a direct litellm.aembedding() call at litellm_embedders.py:209.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: [stderr]
@@ -19,6 +19,7 @@ Line |
 - 代码定位：`litellm_embedders.py:209` 裸调 `litellm.aembedding()`；`openai_embedders.py:190` 用 `LoopScopedAsyncClientCache` 且 `:154` 允许本地无 key 的 `api_base`，可绕开该问题。
 
 **建议方案**：dense provider 从 `litellm` 切到 `openai`，`api_base` 指向 `http://127.0.0.1:11434/v1`，model `bge-m3-ov`、dimension 1024（端点已验证可用）。性能项（另建 ctx 4096 短文本模型、OLLAMA_NUM_PARALLEL/FLASH_ATTENTION）有截断风险且历史结论是不建议无独显环境改，暂不优先。
+
 
 <!-- MEMORY_FIELDS
 {

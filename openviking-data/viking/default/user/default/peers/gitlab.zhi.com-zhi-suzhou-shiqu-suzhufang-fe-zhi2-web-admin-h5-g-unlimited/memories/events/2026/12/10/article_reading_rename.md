@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, commit 94f49c7c1 was reported as a `fix(article)` that moved the reading statistic field after the title and renamed it to `阅读人次` in `src/views/article/components/detail.vue`, `src/views/article/problem/detail.vue`, and `src/views/article/video/detail.vue`; the new value format was `${this.visitPv}次（共${this.visitUv}人）` and the old label was `阅读次数（共阅读人数）`.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 94f49c7c1 fix(article): 阅读统计字段移至标题后并改名为阅读人次
@@ -119,6 +119,7 @@ index 48ff19edf..11535541f 100644
 -        v
 [token-guard] 结果已截断；logRef=2e07149bcea549258c7034ccbc0d36f3，用 p0_log_read 窄读（2000字符/40行）。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 拿到改名后的准确字段格式。现在读取三文件当前实际内容（git status 干净、行号锚点有效），确认精确插入点。用 pwsh 带行号输出，避免脱敏。
+
 
 <!-- MEMORY_FIELDS
 {

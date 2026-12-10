@@ -1,4 +1,4 @@
-# Dota2HelperGui handoff reference
+# Dota2HelperGui handoff reference（记录）
 This note records the dedicated-chain location for a Dota2HelperGui handoff.
 
 ## Event Facts
@@ -7,7 +7,6 @@ This note records the dedicated-chain location for a Dota2HelperGui handoff.
 
 ## Storage
 - The event is recorded in the dedicated Dota2HelperGui chain entity.
-
 
 <!-- MEMORY_FIELDS
 {

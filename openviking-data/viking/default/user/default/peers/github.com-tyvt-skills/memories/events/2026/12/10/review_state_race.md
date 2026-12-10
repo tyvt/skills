@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, concurrent sessions writing the shared _review.json (D:\plan\skills\_review.json) caused repeated 'ValueError: review state changed during review; retry' failures during plan review. The assistant first retried with a fresh state snapshot, then switched to a bounded in-process retry loop so the review could commit between races.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...123:     for old in same:
@@ -14,6 +14,7 @@ C:\Program Files\Python310\lib\site-packages\langgraph\checkpoint\base\__init__.
 ...
 **assistant [peer=github.com-tyvt-skills]**: Another session is writing the shared review state concurrently. I'll switch form to a bounded in-process retry loop so the review can commit between races.
 **user [peer=github.com-tyvt-skills]**: started background job pwsh-4d4f2acc53b54718
+
 
 <!-- MEMORY_FIELDS
 {

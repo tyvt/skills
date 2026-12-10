@@ -1,0 +1,52 @@
+# �����غɣ�OpenViking �������Ļ�
+
+## ����ԭ������ֵ֤��
+- ������P0 Ӳ���� `[handoff-required]`�����Ự�ۼƵ�Ч�ɱ� 1.06M > �Զ����ӵ�λ 1.00M����λ mid������ 10 ������`[cost-meter]` 1.06M > 1.00M��
+- ����ʱ�̣�2026-12-10 10:44 +08:00��
+
+## ԭʼĿ��
+�û�ԭ������openviking�ļ��������кܶ�Ӣ�ĵģ��Ҳ�ϣ�����ִ�Ӣ�ĵġ���
+��Χ������ `ask_user_question` ȷ�ϣ��١�����ƫ�� + ���������������������ѡ��ȫ�ľ�����������������234 ƪ���Ĵ����ļ���ȫ����ɼ������ģ��������ﱣ��ԭ�ģ�֮��д�� OpenViking�����տھ���entities ��ԭ 234 ƪ�����ļ������ľ������ġ������Ǵ�Ӣ�ġ�
+
+## �����
+- ƫ�ù����Ѹ��£�`viking://user/default/memories/preferences/user/����д������ƫ��.md` ׷�ӡ���Ҫ���ִ�Ӣ�ĵ����ݣ�����һ�ɼ������ģ�URI slug/����Ҳ�����ġ���
+- ɨ��ű���`C:\Users\Administrator\.dsh\cache\memory-audit\scan_foreign_memory.py`���븴�� TEMP ���б� inspect shadow������� `foreign-memory-scan.json`��6000 ƪ�� 381 ƪ���������ģ�entities 234 ƪΪĿ�꣬events 84 + preferences 61 ���ڱ��η�Χ��
+- �����嵥��`to-translate.json`��234 ƪ uri+ԭ�ģ���ȱʧ�嵥 `to-translate-miss.json`��122 ƪ����
+- ����ű���`translate_worker.py`�������棬JSON �ض�ʧ�ࣩܶ��`translate_one.py`����ƪ�棬�ȶ�����ǰ���ã������� `http://127.0.0.1:3425/v1/chat/completions`��ģ�� `workbuddy/hy4flash`����ѳ� hy4flash-free �� 429����
+- ���Ľ����`translated.json`������ 10:44 ���� 163 ƪ������ 113 ƪ�������� 100% �����ģ�frontmatter/�������ﱣ����ȷ��
+- д�ؽű���`writeback.py`������ TEMP ���У����ϵ� `writeback-log.json` 115 ������д�� 115 ƪ����ƪд������ `mcp__openviking__read` ��֤���ı����ģ�zentao_bug_6379.md����
+
+## δ��ɣ������ȼ���
+1. �ȷ��� job `pwsh-0abc6a3bc1a24b70` ����ʣ�ࣨ163��234��Լ 71 ƪ������ job �������� `translate_one.py` ���ܣ����� to-translate-miss.json���ϵ�ϲ��� translated.json����
+2. ����ȫ����ɺ����� `writeback.py`������ TEMP��������������д�أ���ǰд�� 115���貹 ~119 ƪ����
+3. ��д 3 �� Ollama ˲��ʧ���`vite_cursor_inspector.md`��`msys_temp_paths.md`���������䣩��`detail_flow_patterns.md`������ writeback-log ɾ����Ӧ uri ������д�ء�
+4. ����У�飺��� 234 ƪ�������к����ġ�frontmatter ������ͳ�� translated.json �� writeback-log ���� 234��
+5. ����ѡ���û�δ����ȷ�ϣ�URI slug ���Ļ���234 ƪ�ļ�����ΪӢ�� slug��ƫ����Ҫ��URI slug �����ġ����������� 234 URI ���ոߣ�����������ɻر�ʱѯ���û��Ƿ񵥶�����
+
+## �ؼ�������Լ��
+- chain_id=ov�������Ļ���hop=1��maxHops=10��ԭʼĿ��=�û�ԭ������2�ڣ�����ж�=`translated.json` �� 234 ƪ�� 234 ƪ����д�� OpenViking �ҳ������ĺ����ġ�
+- �û���ȷ�ϣ�ȫ�ľ������ǽ��������Ļ������������ﱣ��ԭ�ġ�
+- ����д events��ԭʼ�Ự��־���� preferences ƫ�ü������ġ�
+- P0��������̨ job ���С������� `pwsh-0abc6a3bc1a24b70`��running����д�� `pwsh-54c3b1d0fd0a4e67`��completed����
+
+## �ļ�ê��
+- ƫ�ã�`viking://user/default/memories/preferences/user/����д������ƫ��.md`���� edit����
+- �ű�Ŀ¼��`C:\Users\Administrator\.dsh\cache\memory-audit\`��translate_one.py / writeback.py / translated.json / writeback-log.json / to-translate.json / to-translate-miss.json / foreign-memory-scan.json��
+- �޴���ֿ�Ķ������� plan_review / approved_sha256��
+
+## ��֤״̬
+- ������������ͨ�������� 113/113 �������к����ģ�frontmatter �����ﱣ������
+- д�أ�115/234 ��д�أ�1 ƪ�� mcp read ȷ�ϳ����ģ�3 ���� Ollama embedding ����˲��ʧ�ܴ���д��
+- build/test��δִ�У����������ݲ������޴��빹������
+
+## ��֪�����ֹ����
+- `C:\Users\Administrator\.dsh\cache\memory-audit\` Ŀ¼�� inspect.py �� shadow �ļ���python �ű����븴�Ƶ� `$env:TEMP` ���У����� `AttributeError: module 'inspect' has no attribute 'cleandoc'`��
+- ����̨ GBK��python ����������� `$env:PYTHONIOENCODING='utf-8'`������ UnicodeEncodeError��
+- `translate_worker.py` ����=8/10 ʱ����� max_tokens ���� JSONDecodeError �����������ã�ֻ�� `translate_one.py`������=1����
+- ��ѳ� `workbuddy/hy4flash-free` ���� 429������ `workbuddy/hy4flash`��
+- OpenViking MCP `read` �� cache Ŀ¼��·������� memory hook �ĺ�̨��־��generated_at... BATCHES_WRITTEN�����ǲ����Ϊ�Ǵ���
+
+## �»Ự��һ��
+1. �Ȼر��ӵ���Ŀ�꣨234 ƪ�����ļ���ȫ�ľ���+д�أ�����죨��4��5��������ļ���5�� chain Ԫ��Ϣ������4��δ�����Ϊ�ջ� hop��10���ر���·��ֹ��������һ����
+2. �鷭�� job��`job_output pwsh-0abc6a3bc1a24b70`����δ��ɼ�����/���� `python <TEMP>\translate_one.py`��ֱ�� `translated.json` �� 234��
+3. ���� `writeback.py` �� TEMP ���У���д���� writeback-log �� 234���ٰ���4�ڵ�3�д 3 ��ʧ�������У�顣

@@ -11,6 +11,7 @@
 - Para tarefas frontend, exige validação real com agent-browser, evidência em vídeo/captura e confirmação do usuário antes de commit/push ou gravação no ZenTao.
 - Perguntas de submissão não devem aparecer na rodada de confirmação do plano.
 
+
 <!-- MEMORY_FIELDS
 {
   "version": 1

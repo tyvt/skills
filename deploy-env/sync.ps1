@@ -48,7 +48,7 @@ try {
     Write-Output ("BACKUP=" + $bak)
 
     # ---- 1.5) sync 前探活快照（用于退化对比）----
-    $pre = & $py -c "import sys,json; sys.path.insert(0,r'$root'); from dashboard.api import probe_http, load_registry; rows,_=load_registry(); print(json.dumps({r['frontend_url']: probe_http(r['frontend_url'],3.0) for r in rows if r['status']=='enabled'}))" 2>$null
+    $pre = & $py -c "import sys,json; sys.path.insert(0,r'$root'); from dashboard.api import probe_http, load_registry; rows,_,_=load_registry(); print(json.dumps({r['frontend_url']: probe_http(r['frontend_url'],3.0) for r in rows if r['status']=='enabled'}))" 2>$null
     $preMap = $pre | ConvertFrom-Json -AsHashtable
 
     # ---- 2) 由注册表重新生成 env-sites 片段 ----
@@ -105,7 +105,7 @@ try {
     }
     if ($SimulateBadFragment) { Remove-Item (Join-Path $envSites 'zz-bad.conf') -Force }
     if ($deployed -gt 0) {
-        $probe = & $py -c "import sys,json; sys.path.insert(0,r'$root'); from dashboard.api import probe_http, load_registry; rows,_=load_registry(); print(json.dumps({r['frontend_url']: probe_http(r['frontend_url'],3.0) for r in rows if r['status']=='enabled'}))" 2>$null
+        $probe = & $py -c "import sys,json; sys.path.insert(0,r'$root'); from dashboard.api import probe_http, load_registry; rows,_,_=load_registry(); print(json.dumps({r['frontend_url']: probe_http(r['frontend_url'],3.0) for r in rows if r['status']=='enabled'}))" 2>$null
         $postMap = $probe | ConvertFrom-Json -AsHashtable
         $badUrls = @($postMap.Keys | Where-Object { $postMap[$_] -eq 'down' -and $preMap[$_] -and $preMap[$_] -ne 'down' })
         if ($badUrls.Count -gt 0) {

@@ -1,4 +1,4 @@
-# szfc-v3-wt-prefund-new
+# szfc-v3-wt-prefund-new（实体记录）
 
 房产监管资金（预售资金监管）前端项目，基于 zhi2-web-admin 子模块的 worktree 检出。
 

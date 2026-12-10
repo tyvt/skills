@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 2026-12-10 用户追问后端父仓是否已关联提交，助手确认此前遗漏并补提交：后端父仓 `develop/v2.6.2-suzhufang` 原 behind=4，先 `pull --rebase`（HEAD→`27b21966`），git stash 不保存子模块指针变更（No local changes to save）但 rebase 保留工作区状态；随后提交 `67a072de`，将 common-framework gitlink 从 `7156f83e` 更新到 `533e673d`（本次 cherry-pick 提交），已推送且本地/远端 SHA 一致；只暂存 common-framework 一个指针，其余 11 个脏子模块指针为既有状态未纳入。此前助手曾以「既有状态、文档未明确要求」判断不提交，经核查 `88ad4291` 是 `-suzhufang` 历史祖先且到 `533e673d` 线性前进无分叉后纠正。
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 后端父仓关联提交了吗
@@ -113,6 +113,7 @@ PUSH_EXIT=0
 - 只暂存了 `common-framework` 一个指针；其余 11 个脏子模块指针是既有状态，未纳入本次提交
 
 补充说明：`git stash` 在此不保存子模块指针变更（"No local changes to save"），但 rebase 保留了子模块工作区状态，gitlink diff 完整保留，未丢改动。
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,5 +1,4 @@
-# 摘要
-# SYS_FLOW_CONFIG
+# SYS FLOW CONFIG（实体记录）
 Tabela de configuração de fluxo de aprovação observada no banco do sistema.
 
 ## Colunas
@@ -11,9 +10,6 @@ Tabela de configuração de fluxo de aprovação observada no banco do sistema.
 - A consulta de colunas retornou 12 colunas em `SYS_FLOW_CONFIG`.
 - Uma consulta por `BUS_CODE`, `SUBMIT_API`, `APPROVAL_API`, `PROC_DEF_ID`, `FLOW_NAME` e `DEPT_ID` não retornou linhas em 2026-12-08.
 
-
-
-（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,56 @@
+# HANDOFF-CHAIN �Ż����ƴ��� logo ϵͳ���ö��� �� hop1
+
+## ����ԭ������ֵ֤��
+`[handoff-required] P0 Ӳ����ָ����Ự�ۼƵ�Ч�ɱ� 1.00M ��Խ���Զ����ӵ�λ 1.00M����λ mid������ 10 ����`��`[cost-meter] ���Ự��Ч�ɱ� 1.00M��>1.00M��`�����ڲ���߽磨�����һ�� grep + read ȡ֤��δ���κ��ļ���δ����֤�ţ����ɽ��ӡ�
+
+## ԭʼĿ��
+�û�ԭ���������������������logo��Ϊ��ԭ���Ĵ���һ������ϵͳ���������ȡ��չʾҲ�ĳ���ȫһ���������տھ�����Ǩ�Ƶ����ƴ������Ͻ� logo �롸ԭ���Ĵ�����һ�¡���ͬ����ϵͳ���ö�ȡ��չʾ��ʽ���ߴ�/����/object-fit/ʧ�ܶ��ף���ȫ��ͬ����ǰ�� UI �Ķ������߼ƻ����� + ǰ����֤�š�
+
+## �����
+1. ǰ������3239Ǩ����ȫ����ɲ���β��E2E ���ƶ� 98.22% PASS����ģ�� `127d45969` / ���� `a0f9152` �����ͣ�����3239 status=done + ��ʱ6h + ͼ fileID=26630���������㡣**������δ�Ķ��κ���Ŀ�ļ�**��
+2. խ��λ��grep `src/views/property/marketMonitor`��14 ���У���`components/MarketHeader.vue` Ϊ logo ���������
+3. �� `MarketHeader.vue:11-33`��`<div class="w-8 h-8 flex items-center justify-center shrink-0 overflow-hidden">` �� `<img v-if="sysLogo" :src="resolvePublicAssetUrl(sysLogo)" class="w-full h-full object-contain" alt="" @error="onLogoError"/>`��`v-else` �������� svg��viewBox `0 0 28 28`��class `w-5 h-5 text-white`����
+4. �� `MarketHeader.vue:163/171-191`��`logoFailed: false`��computed `sysLogo()` ȡ `this.platformConfig.sysLogo`��ʧ�ܻ��˿մ�����`onLogoError()` �� `logoFailed=true`��mounted ������һ��ƽ̨��������store ����ȥ�أ���
+
+## δ��ɣ������ȼ���
+1. **[����] ��λ��ԭ���Ĵ���������ʵ��**��ȷ�ϲ��ն�����Ŀ����������ҳ�� / �ο� HTML `market-monitor.v2.html` / git ��ʷ�ɰ棩���õ��� logo ��ȡ��Դ + չʾ��ʽ֤�ݣ��ļ�:�кţ�����ǰֻȷ���������ƴ����Լ���ʵ�֣���δȷ�ϲ����
+2. �Ա����߲��죨�ߴ� `w-8 h-8`��`object-contain`��`overflow-hidden`��ʧ�ܶ��� svg����ȷ��Ҫ�ĵľ����ֶΡ�
+3. **�ƻ�����**��ǰ�� UI �Ķ�����ǰ�����½� Markdown �ƻ� �� ֱ���Ž� `jsonbridge` �� `plan_reviewer` ��� �� `ask_user_question` �˹�ȷ�� �� �Ŷ����롣ǰ�� approved �ƻ�ֻ��������ɵ�Ǩ�ƣ������Ǳ� logo �Ķ�����ֹ����/��д��
+4. �� `MarketHeader.vue` logo չʾ��������Դһ�� + չʾ��ȫһ������
+5. **ǰ����֤��**��agent-browser 1920��1080 ȫҳ��ͼ�� `$env:TEMP\...-YYYYMMDD-HHMMSS.png` �� `read_image` �Լ� �� `present` + ������Ƕͼ����б�ܾ���·���������š������Լ죩�� `ask_user_question` �û�ȷ�� �� ���ύ���͡����������������ӣ������á���������������ʡ���
+6. �ύ���ͣ���ģ�� + ���֣��� submodule-commit�����������̲��
+
+## �ؼ�������Լ��
+`chain_id=�Ż����ƴ���logoϵͳ���ö���`��`hop=1`��`maxHops=10`��`ԭʼĿ��=���������������logo��Ϊ��ԭ���Ĵ���һ������ϵͳ���������ȡ��չʾҲ�ĳ���ȫһ��`��`����ж�=���ƴ��� logo ����ա�ԭ���Ĵ�����չʾ��ȫһ�£�ͬϵͳ������Դ + ͬ��ʽ��+ ǰ����֤���û�ȷ�� + �����ύ���� + ��������`��
+- �����������ǰ������3239��ǰ������ֹ��ɣ����ʿ����� hop=1��
+- P0 ǰ����֤�ţ��޽�ͼ֤�� / �û�δȷ��ǰ��ֹ�ύ���͡�
+- �ƻ��������κ� UI �Ķ�ǰ���¼ƻ��� plan_reviewer ��� + �˹�ȷ�ϣ�`dsh-plan-gate` ���� edit/write ǰУ�顣
+- ̽�����ɣ�δ֪������ `dsh-explore`����֪ `marketMonitor` Ŀ¼���ô� path ��խ grep/glob�����Ự���� grep ̽����`orchestrate {op:full}` ǰ�������ء�����ʧ�ܡ���������ͬ��̬��`glob/grep` ָ�ֿ���ᱻ agent-guard �ܣ���ָ������Ŀ¼��
+- ������д�����������������������������������������������ӣ���������д�� task ��Ҫ������ SQL + comment ��ͼ��
+- ��ֹ�ύ `env/.env`��`public/version.json`������ģ����� `git status`��commit/rebase ���� `GIT_EDITOR=true`��
+- �����ų���һ���� 30 ����������DTSTART ��ǰ +10~20 �룬`Get-Date` �������ã���30 �룩��`target=new_once`���»Ự����ʾ���б������
+
+## �ļ�ê��
+- ���ģ�`zhi2-web-admin/src/views/property/marketMonitor/components/MarketHeader.vue:11-33`��logo img չʾ����`:163/171-191`��sysLogo / onLogoError����
+- �ο� HTML��`C:\Users\Administrator\.dsh\attachments\v1\files\21\21af34a1090dd8195e40c0130b83d0a0e70aa5c57181f5f44ad72b9027a40f36\market-monitor.v2.html`��1.49MB���г������������� pwsh `IndexOf/Substring` ��ȷ��ȡ����
+- ǰ���ƻ�������ʷ�ο��������ã���`D:\plan\�Ż�\session-b3a89c13-4661-40c2-ae11-99cddae328df.md`��approved_sha256=`4deec883c43f5db5f042afba17b916c3efd9b54312c21da0f07bc0312dfc2b44`��
+
+## ��֤״̬
+- ������ǰ������ exit=0��������δ�Ĵ����δ�ܣ�δִ�У�ԭ��δ�Ķ�����
+- E2E��ǰ�� 2 passed / 98.22%��������δ��֤��δִ�У�ԭ������������δ�Ĵ��룩��
+- ʵ�� agent-browser��ǰ��ͨ������ͼ��Ự��������δִ�У�ԭ����δ���� UI �Ķ�����
+- �ύ / ������д��ǰ������ɣ�������δִ�У�ԭ�򣺴��ƻ����� + ��֤�ţ���
+
+## ��֪�����ֹ����
+- `TrendBoard.vue:109-111` ����ǰ������ lint-staged �޸�������ˡ�E2E spec `open(page)` ����д���Ѹ� `openTrend(page)`������ˡ�
+- `orchestrate {op:full}` ̽��ǰ�����ء�����ʧ�ܡ���������ͬ��̬���ο� HTML 1.49MB �г�����������
+- `magpie-vision.analyze_image` ǰ���� actual-1920.png ���� 2 �γ�ʱ������ `read_image` �� pwsh + pngjs ȷ���Է�����
+- rebase �ӣ�`public/version.json`������������ύ���� `git checkout --` ������`.task-state/` δ����Ŀ¼����ʱ�Ƴ������� rebase �� unstaged changes����ģ�� gitlink ��ͻ�� `git update-index --cacheinfo "160000,<���SHA>,zhi2-web-admin"` ȡ����ύ�����ָ�ָ�룻rebase ��Ĭ�� autocrlf���� `-c core.autocrlf=false` ���� unstaged����
+- Playwright chromium 1161 ��װ�ã������� `npx playwright install`��
+- ǰ����֤��ͼ·���� `$env:TEMP\mm-...-YYYYMMDD-HHMMSS.png`����Ƕ����б�ܾ���·�� + ������ + �����Լ죻ͼ���û�ȷ��ǰ��ɾ��
+
+## �»Ự��һ��
+1. �Ȼر���ӵ���Ŀ������죨��2��ԭʼĿ�� + ��4��δ��ɣ�����������������һ��������5�� chain Ԫ��Ϣ����4�ڷǿ��� hop=1<10 �� ������
+2. ��λ������� `src/views/property/marketMonitor` ����Ŀ��������Ŀ¼խ grep logo + ��ο� HTML���õ���ԭ���Ĵ�����logo ��ȡ��Դ��չʾ��ʽ֤�ݣ��ļ�:�кţ����뵱ǰ `MarketHeader.vue:11-33` �Աȡ�
+3. ������ Markdown �ƻ� �� ֱ���Ž� `plan_reviewer` ��� �� `ask_user_question` �˹�ȷ�� �� �� `MarketHeader.vue` �� ǰ����֤�ţ���ͼ��Ự + �û�ȷ�ϣ��� �ύ���͡����ٴδ������� skill ���� hop=2��
+

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the acceptance comparison found reranking hit the expected anchors in 4/4 queries while native find hit 1/4; queries covered RLockUtil, AppropriateTable planDetailId, zs-table fill-height, and DecisionRangeTable rowSelectable.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: QUERY RLockUtil
@@ -18,6 +18,7 @@ FIND_HIT False RERANK_HIT True
 FIND0 viking://user/default/memories/entities/bug_root_cause/删除_ID_不匹配.md
 RR0 viking://user/default/memories/entities/bug_root_cause/-G/zhi1-web-admin-0ae4ef90-bug_root_cause.md
 **assistant [peer=github.com-tyvt-skills]**: 验收已跑通：重排 4/4 命中锚点，原生 `find` 仅 1/4。接着查清 7 条写入失败原因，并统计是否已达 20–30 条。
+
 
 <!-- MEMORY_FIELDS
 {

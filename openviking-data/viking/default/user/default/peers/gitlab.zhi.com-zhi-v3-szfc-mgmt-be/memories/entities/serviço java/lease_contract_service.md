@@ -1,4 +1,4 @@
-# LeaseContractServiceImpl
+# LeaseContractServiceImpl（实体记录）
 É o serviço de aplicação que implementa verificação e salvamento de contratos de locação.
 
 ## Métodos observados

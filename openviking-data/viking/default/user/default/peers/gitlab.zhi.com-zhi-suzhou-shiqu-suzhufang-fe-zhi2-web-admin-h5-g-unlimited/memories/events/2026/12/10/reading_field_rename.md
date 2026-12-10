@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 Commit 2d29ed648 was reported with the article fix to move the reading statistic field after the title and rename it to "reading person-times"; it changed src/views/article/components/detail.vue, src/views/article/problem/detail.vue, and src/views/article/video/detail.vue, totaling 3 files changed with 36 insertions and 36 deletions.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: === 94f49c7c1 改动文件 ===
@@ -69,6 +69,7 @@ index f943aceaf..08fe22ed0 100644
 +        label: '阅读人次',
 +        value: `${this.visitPv}次（共${this.visitUv}人）`,
 +        layout: {
+
 
 <!-- MEMORY_FIELDS
 {

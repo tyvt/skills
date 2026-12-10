@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the full-history extraction run hit repeated OpenViking API errors and Request Timeouts and stopped in estate-manage/data-property when one write failed all three retries, exiting with code 1.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: [stderr]
@@ -52,6 +52,7 @@ RuntimeError: ov 失败: write viking://user/default/memories/entities/decisions
 ╭─ Request Timeout ──────────
 [status: completed, exit code: 1]
 **assistant [peer=github.com-tyvt-skills]**: 全量写入量激增导致服务端限流更严重（同一条连续 3 次 fail），但重试日志显示大部分超时后能推进。不重复读同一个 job——改用外层循环（轮间给服务端恢复时间），并把进度写日志，之后读日志尾部监控。
+
 
 <!-- MEMORY_FIELDS
 {

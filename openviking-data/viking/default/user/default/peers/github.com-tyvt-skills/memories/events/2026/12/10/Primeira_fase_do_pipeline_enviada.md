@@ -1,10 +1,9 @@
 # 摘要
-# Summary
-Em 2026-12-10, a camada de escrita do pipeline de memória foi implementada (config.yaml e write_memory.py, 39 e 98 linhas), passou em py_compile e nos testes --check/--dry-run, e foi confirmada no commit 0b2cbd59e; a branch phase0-memory-pipeline e a main foram enviadas ao remoto e o worktree removido.
+Em 2026-12-10, a camada de escrita do pipeline de memória foi implementada (config.yaml e write_memory.py, 39 e 98 linhas), passou em py_compile e nos testes --check/--dry-run, e foi confirmada no 提交 0b2cbd59e; a branch phase0-memory-pipeline e a main foram enviadas ao remoto e o worktree removido.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: syntax OK
-У��ͨ��: decision_id=phase0-selftest-20261210 source_repo=skills commit_sha=4d336540a204
-У��ͨ��: decision_id=phase0-selftest-20261210 source_repo=skills commit_sha=4d336540a204...
+У��ͨ��: decision_id=phase0-selftest-20261210 source_repo=skills 提交_sha=4d336540a204
+У��ͨ��: decision_id=phase0-selftest-20261210 source_repo=skills 提交_sha=4d336540a204...
 ...
 **user [peer=github.com-tyvt-skills]**: Name            Length
 ----            ------
@@ -30,8 +29,6 @@ PUSH_MAIN_EXIT=0
 WT_REMOVE_EXIT=0
 D:/repository/skills  0b2cbd59e [main]
 
-
-（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

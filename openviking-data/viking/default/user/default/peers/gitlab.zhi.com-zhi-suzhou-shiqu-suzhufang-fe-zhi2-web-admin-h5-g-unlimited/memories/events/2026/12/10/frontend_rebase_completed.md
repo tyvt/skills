@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the frontend submodule was stashed with untracked `.task-state/`, pulled with `git pull --rebase` while starting behind by 3 commits, and the stash was popped successfully before committing.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 前端 ahead=0 behind=3，需先 `git pull --rebase`。但工作区有本次改动 `index.vue` 和 `.task-state/`。rebase 前需 stash 脏文件（`.task-state/` 是过程产物，protected）。按顺序：先 stash 本次改动 → pull --rebase → pop → 提交。
@@ -15,6 +15,7 @@ PULL_EXIT=0
 no changes added to commit (use "git add" and/or "git commit -a")
 Dropped refs/stash@{0} (0d70d0f938dcd8c271166dd7daba386482228477)
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: pull --rebase 成功，stash pop 恢复改动。确认改动仍在、rebase 后 ahead/behind 正常，然后 lint + add + commit。
+
 
 <!-- MEMORY_FIELDS
 {

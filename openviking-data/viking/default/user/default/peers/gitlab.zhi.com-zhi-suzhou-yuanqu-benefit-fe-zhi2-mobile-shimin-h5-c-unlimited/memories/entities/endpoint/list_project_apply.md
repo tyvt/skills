@@ -1,3 +1,6 @@
+# ListProjectApply do C-end de Yuanqu（记录）
+
+
 # ListProjectApply do C-end de Yuanqu
 Cadeia, comportamento e diagnóstico do endpoint de publicação de orçamento estimado usado pelo C-end de Yuanqu.
 
@@ -28,7 +31,6 @@ Cadeia, comportamento e diagnóstico do endpoint de publicação de orçamento e
 - Em 2026-12-08, com processos Java locais ativos, o log registrou `FeignException$NotFound` em `GET http://zhi2-maintenance/v2.0/maintenance/miniapp/owner/listProjectApplyByProjectId?projectId=64162` às 17:10:32.620+08:00, com `path` `/v2.0/maintenance/miniapp/owner/listProjectApplyByProjectId`.
 - A exceção passou por `PublicityOwnerServiceImpl.listProjectApply` em `PublicityOwnerServiceImpl.java:114` e `PublicityOwnerController.listProjectApply` em `PublicityOwnerController.java:43`, e autonomy retornou `{"code":500,"msg":"系统异常"}`.
 - Commits relacionados: `58b8e44` (bug 6925: uma publicação de orçamento ainda não concluída podia ser aberta e mostrava erro de rede) e `c3c8330` (bug 6927: a explicação da publicação não aparecia nos detalhes da publicação de orçamento).
-
 
 
 <!-- MEMORY_FIELDS

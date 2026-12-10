@@ -1,4 +1,4 @@
-# Agency Phone Mask Validation Bug
+# Agency Phone Mask Validation Bug（记录）
 This bug covers masked phone numbers failing format validation during agency account changes.
 
 ## Symptoms And Evidence
@@ -12,7 +12,6 @@ This bug covers masked phone numbers failing format validation during agency acc
 - `companyRecordAgency/change/detail.vue` validates `legalPersonPhone` and similar `officePhone` fields with the `patterns.contactPhone` regex.
 - Interface-returned masked phone values such as `136****5155` contain `*`, so the regex inevitably marks them invalid.
 - `originForm` is initialized in `src/mixins/form.js` as cached original form values.
-
 
 <!-- MEMORY_FIELDS
 {

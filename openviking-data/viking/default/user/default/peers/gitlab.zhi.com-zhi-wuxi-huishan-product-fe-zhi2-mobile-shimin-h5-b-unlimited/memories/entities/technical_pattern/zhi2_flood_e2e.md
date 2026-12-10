@@ -1,3 +1,6 @@
+# zhi2 flood e2e（实体记录）
+
+
 # zhi2_flood_e2e
 This card records the configuration, login injection, locator conventions, and defects found and fixed during real-backend E2E testing of Suzhufang Flood Control C End.
 
@@ -18,10 +21,8 @@ This card records the configuration, login injection, locator conventions, and d
 - uni-app placeholders are on the `uni-input` wrapper, not the `<input>` attribute, so `getByPlaceholder` fails; the inspection page has only one text input, so use `locator('input').first()` and fill `小`.
 - Property-area options are `.complex-option` (role=button); after selection assert `.complex-picked-text`; numeric items use stepper `增加` until `.stepper-value` is 8; template item labels use `.sec-item-label`.
 - Detail label `物业管理区域` is an independent `.detail-row-label` without a colon, with value in `.detail-row-value`; assert by label text, not by a colon regex.
-- On 2026-11-03, 19-digit snowflake IDs (eventId/templateItemId/complexId) lost precision through JS `Number()` (2117093674846941186 became 2117093674846941200), causing a backend `预警不存在` error; `submitInspectionRemote` was changed to `String()` and save/submit/detail then all returned 200.
+- 于 2026-11-03, 19-digit snowflake IDs (eventId/templateItemId/complexId) lost precision through JS `Number()` (2117093674846941186 became 2117093674846941200), causing a backend `预警不存在` error; `submitInspectionRemote` was changed to `String()` and save/submit/detail then all returned 200.
 - history-to-detail missed `kind`, causing help requests to use the wrong API; this was fixed; API validation with string IDs returned save 200, submit 200, and detail with `inspectionNo=XZXJ20261103000005`, `complexName=天地华城小区`, and items filled to 8; task-2 five scenarios passed 3/3 twice (1+2, 3, 4+5).
-
-
 
 
 <!-- MEMORY_FIELDS

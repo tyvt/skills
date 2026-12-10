@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, after `ov find` returned empty results, the empty output was suspected to be an output parsing issue and the search approach was switched to MCP `find`; a run for 'zs-table 表格空白' returned 2 results.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: `ov find` 返回空，可能是输出解析问题。正在查看原始输出并改用 MCP `find`。
@@ -14,6 +14,7 @@ Ranked by relevance · limit 6 final results
 2. memory · Level 1 · score 0.685
    viking://user/default/memories/entities/bug_root_cause/.overview.md
    # Entities Overview **Category:** bug_root_cause - [delete_id_mismatch](./delete_id_mismatch.md)
+
 
 <!-- MEMORY_FIELDS
 {

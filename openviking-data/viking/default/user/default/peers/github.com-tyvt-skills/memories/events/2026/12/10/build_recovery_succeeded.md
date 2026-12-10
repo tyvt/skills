@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 The task 3021 memory window improved to available 13G/31G and swap 17G, compared with handoff used 28G/32G and swap 49G/52G. A 2.4GB node PID 18248 belonged to the DSH harness (`dsh/lib/bin.js web`) and could not be reclaimed; with no watchdog script, the build was rerun in the background with logs. The build succeeded with exit 0 at 11:50 local time using log `.task-state/build-hop2.log`; `dist/index.html` was generated, assets numbered 2788 files, and `http://localhost:8103/` recovered from 403 to 200.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...1: viking://user/default/memories/entities/event_record/zentao3021_build_recovery.md
@@ -20,7 +21,6 @@ The task 3021 memory window improved to available 13G/31G and swap 17G, compared
 
 (End of file - total 16 lines)
 </content>
-
 
 
 <!-- MEMORY_FIELDS

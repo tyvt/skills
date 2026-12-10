@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the assistant completed wiring three changes into scripts/memory-pipeline/extract_decisions.py: main() now validates a --cat whitelist (invalid values exit 2), passes cats_filter and pending_uris, and runs verify_written readback after writing; only the bug_root_cause category path calls _changed_files(path, sha), whose git rename and {old => new} parsing was fixed with a git-failure warning; decision and category write URIs are collected into pending_uris.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: pwsh-a5194211982840c0 [pwsh] killed — cd 'D:\repository\skills\scripts\memory-pipeline' 2>$null; cd 'D:\repository\skills\scripts\memory-pipeline' -ErrorAction SilentlyContinue; cd 'D:\repository\skills\scripts\memory-pipeline' -ErrorAction SilentlyContinue; cd 'D:\repository\skills\scripts\memory-pipeline'; $env:PYTHONIOENCODING='utf-8'; python extract_decisions.py --help > $null 2>&1; python extract_decisions....
@@ -15,6 +15,7 @@ On 2026-12-10, the assistant completed wiring three changes into scripts/memory-
 
 **验证证据**：
 - `py_compile` + `--selftest` 全绿...
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Captcha Login Script
+# Captcha Login Script（记录）
 `D:\repository\skills\captcha-recognizer\scripts\captcha-login.mjs` automates repeated captcha login and optional logout rounds for a configured frontend.
 
 ## Login Flow

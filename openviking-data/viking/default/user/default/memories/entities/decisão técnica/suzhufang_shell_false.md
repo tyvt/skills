@@ -1,4 +1,4 @@
-# suzhufang-spawn-sync-shell-false
+# suzhufang-spawn-sync-shell-false（实体记录）
 Decisão técnica do repositório 苏住房G de usar shell=false na chamada spawnSync ao gerar o sprite de ícones.
 
 ## Contexto

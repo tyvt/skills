@@ -27,25 +27,15 @@ Pontos estáveis do login real com conta distrital no H5 administrativo de imóv
 - Em 2026-12-07 (8103): usuário e senha preenchidos primeiro; `img.login-code-img` em base64 (160×60) decodificado e lido por visão, `0-0=?` respondeu `0`, enviado na mesma rodada com sucesso; sessão nova não reproduziu travamento de snapshot antigo; falha 400 do gateway em `solve-captcha.mjs` caiu para visão direta.
 - On 2026-12-09, in workspace D:/repository/苏州市房地产监测V3, CAPTCHA code endpoint checks returned: POST /v3.0/code code=405, POST /api/v3.0/code code=200, POST /code code=405, GET /v3.0/code code=200; only the /api-prefixed path accepted POST.
 - On 2026-12-10, CAPTCHA login attempts submitted answers 1 and 0; the sequence ended with a 验证码错误 (verification code error) dialog after a wrong-code submission.
+- On 2026-12-10, `POST /api/v3.0/code` returned HTTP 200 with a base64 captcha image, while direct `/v3.0/security/auth/code` and `/v3.0/code` attempts returned HTTP 405 Not Allowed.
 
 <!-- MEMORY_FIELDS
 {
   "category": "技术模式",
   "name": "zhi3_h5_captcha_login",
-  "source_extraction_id": "33c766c9a36f41b0afdbda1d66cff78e",
+  "source_extraction_id": "41529fb69d9f437bbfed0c0a4bef6502",
   "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
-  "version": 10,
-  "memory_type": "entities"
-}
--->
-
-<!-- MEMORY_FIELDS
-{
-  "category": "技术模式",
-  "name": "zhi3_h5_captcha_login",
-  "source_extraction_id": "33c766c9a36f41b0afdbda1d66cff78e",
-  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited",
-  "version": 10,
+  "version": 11,
   "memory_type": "entities"
 }
 -->

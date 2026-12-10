@@ -1,5 +1,11 @@
-- Prefers all fonts in the Suzhou leasing H5 frontend to use browser defaults; do not use font packages.
+# frontend fonts（实体记录）
 
+
+# frontend_fonts
+
+技术记忆（frontend_fonts）。
+
+- Prefers all fonts in the Suzhou leasing H5 frontend to use browser defaults; do not use font packages.
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The user requested a full rescan and Chinese translation of all OpenViking memory files, including all peer copies, titles, and abstracts, with write-back and synchronization between the live store and the skills-directory memory backups; the confirmed scope covers all memory types including events and peer preferences, filenames and URI slugs remain unchanged, followed by snapshot sync and git commit/push.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...## 原始目标
@@ -7,6 +7,7 @@ The user requested a full rescan and Chinese translation of all OpenViking memor
 
 ## 已完成
 - hop1-15（不重做）：磁盘全量扫描/备份/写回形态验证/恢复演练；5683 篇 Summary 标题中文化；2536/2536 sidecar 中文化；...
+
 
 <!-- MEMORY_FIELDS
 {

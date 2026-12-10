@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 The handoff reported that frontend permission-code search behavior and backend API integration had not been verified, and the final verification screenshot had not been produced.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: ...git diff 三后端+一前端核对无误。
@@ -8,6 +8,7 @@ The handoff reported that frontend permission-code search behavior and backend A
   49:
   50: ## 已知坑与禁止重做
   51: - 部署面板 project key 是 `suzhufang-g`（不是「苏住房G」），local 后端 8080 已挂，用 dev=8166（远程网关 HTTP 200）做浏览器验证。...
+
 
 <!-- MEMORY_FIELDS
 {

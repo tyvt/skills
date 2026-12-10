@@ -1,4 +1,10 @@
-# 摘要
+# fluxo de commit de submódulo（记录）
+
+
+# fluxo de commit de submódulo
+
+技术记忆（fluxo de commit de submódulo）。
+
 - Segue a lista de verificação do skill submodule-commit sem escrever explicações e sem montar manualmente `@{u}`, `head` ou `tail`.
 - Define `$env:GIT_EDITOR='true'` antes de cada commit; quando o checkout principal está em DETACHED, edita e commita no worktree da branch, verificando antes o worktree-snapshot.
 - Antes de agir e novamente antes de push, verifica ahead/behind com o script encapsulado `node D:\repository\skills\submodule-commit\scripts\git-ab.mjs <worktree> --fetch <branch>` (saída `ahead=X behind=Y`), em vez de ler manualmente as colunas de `git rev-list --left-right --count` (auditoria P3-14: já leu `0 1` invertido e executou um rebase vazio extra).
@@ -11,8 +17,17 @@
 - Após o push, faz `git -C <checkout principal> fetch origin <branch>` e alinha o checkout principal ao SHA recém-enviado sem editar arquivos diretamente em checkout DETACHED; no repositório pai, `git -C <pai> add <submódulo>` e `git commit`, com fetch e rebase antes do push.
 - Confere os SHAs nas duas pontas com `git ls-remote origin <branch>`.
 
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited",
+  "user": "tiany",
+  "topic": "Fluxo de commit de submódulo",
+  "source_extraction_id": "529c6f36823442809d56f92ddbe18448",
+  "version": 1,
+  "memory_type": "preferences"
+}
+-->
 
-（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

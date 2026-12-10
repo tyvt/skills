@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, while investigating the missing visit API calls, the assistant found the likely cause: the components, problem, and video detail pages each define their own detailCallback, overriding visitLogMixin's detailCallback that calls getVisitCount and recordVisit. The user supplied visitLogMixin.js and those detail pages for inspection.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: <path>D:\repository\苏住房G\zhi2-web-admin\src\mixins\visitLogMixin.js</path>
@@ -112,6 +112,7 @@ On 2026-12-10, while investigating the missing visit API calls, the assistant fo
   91: <script>import detailMixins fro
 [token-guard] 结果已截断；logRef=2912194daea34c94b2ec876b55ab8a43，用 p0_log_read 窄读（2000字符/40行）。
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: Found the likely root cause: each page defines its **own** `detailCallback`, which in Vue overrides the mixin's method. Let me read those implementations and the `detailMixins` contract.
+
 
 <!-- MEMORY_FIELDS
 {

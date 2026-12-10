@@ -1,4 +1,4 @@
-# API V3 URL Normalization
+# API V3 URL Normalization（记录）
 `src/utils/apiV3Normalize.js` converts V2 REST-style URLs to POST requests with body parameters as a project-wide request interceptor fallback.
 
 ## Purpose

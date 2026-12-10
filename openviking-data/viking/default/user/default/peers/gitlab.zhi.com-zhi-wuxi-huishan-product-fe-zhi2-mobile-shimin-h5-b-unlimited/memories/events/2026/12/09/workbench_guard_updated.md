@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, `src/pages/workbench/index.vue` was updated so the `ensureLogin` guard redirects through `redirectToLogin` instead of directly using `uni.reLaunch({ url: LOGIN_PAGE })`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...66 | const ensureLogin = () => {
@@ -8,6 +8,7 @@ On 2026-12-09, `src/pages/workbench/index.vue` was updated so the `ensureLogin` 
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: Now the workbench `ensureLogin` guard at line 68 — replace direct reLaunch with `redirectToLogin`.
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\repository\物业手持B端\src\pages\workbench\index.vue has been updated successfully.
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: The file D:\repository\物业手持B端\src\pages\workbench\index.vue has been updated successfully.
+
 
 <!-- MEMORY_FIELDS
 {

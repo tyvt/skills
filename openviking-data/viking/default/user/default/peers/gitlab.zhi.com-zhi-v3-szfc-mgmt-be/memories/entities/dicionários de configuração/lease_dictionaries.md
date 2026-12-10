@@ -1,4 +1,4 @@
-# Dicionários de locação
+# Dicionários de locação（记录）
 Valores de dicionário usados por contratos de locação no sistema.
 
 ## Canais

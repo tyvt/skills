@@ -1,3 +1,6 @@
+# Bug Root Cause Consumption Chain（记录）
+
+
 # Bug Root Cause Consumption Chain
 The bug_root_cause consumption-layer small-batch extraction chain is a github.com-tyvt-skills handoff chain for validating changed_files value and exposing OpenViking retrieval-chain problems.
 
@@ -9,7 +12,7 @@ The bug_root_cause consumption-layer small-batch extraction chain is a github.co
 - New-session first step: read section 5 chain metadata, report the goal plus section 4 unfinished work without repeating section 3, and continue while unfinished and hop<10.
 
 ## Current Status
-- The handoff was triggered on 2026-12-10 because equivalent session cost was 1.01M, above the 1.00M mid tier; before P0 the user confirmed five streamlining items: commit scripts, small batch plus reindex, async reindex, `--fallback-grep`, and postponing full/retrofit work.
+- The handoff was triggered on 2026-12-10 because equivalent session cost was 1.01M, above the 1.00M mid tier; before P0 the 用户已确认 five streamlining items: commit scripts, small batch plus reindex, async reindex, `--fallback-grep`, and postponing full/retrofit work.
 - Small-batch extraction to 20–30 records, reindex batching, and formal find-top5 acceptance had not been run at handoff; about 6 records already had `changed_files`.
 - Small extraction must choose multiple repository types such as frontend, backend, and config-heavy repos, use `--cat bug_root_cause --limit`, and keep `verify_written` at 0.
 - After each batch, run `ov reindex viking://user/default/memories/entities/bug_root_cause/ --mode semantic_and_vectors --wait false`, check L1 growth with `ov overview`, and do not block on completion; log stderr because embedding/Ollama fluctuation may slow or fail reindex.
@@ -26,8 +29,6 @@ The bug_root_cause consumption-layer small-batch extraction chain is a github.co
 - File anchors are `scripts/memory-pipeline/rerank_memories.py`, `scripts/memory-pipeline/changed_files_ab.py`, and `scripts/memory-pipeline/extract_decisions.py`; `extract_decisions.py` was already in main, while rerank and A/B scripts were the new consumer-side tools.
 - In hop2, `extract_decisions.py` was inspected narrowly before real writes; `discover()` expands submodules first, supports `--only <name|group/name>`, and excludes worktree/ignore directories; 141 repositories were discovered, including estate-manage modules and zhi2-web-admin repositories.
 - In hop2 dry runs, `estate-manage/zhi2-evaluation`, `estate-manage/data-property`, and `estate-manage-v3/data-property` produced no candidates; a dry run for zhi2-web-admin produced one `bug_root_cause` candidate (`zhi2-web-admin-c2c645d8`, sha `c2c645d8`) and reported 18 repos, 12 written, 2 skipped; next step was real writes for the zhi2-web-admin group and subtree inspection.
-
-
 
 
 <!-- MEMORY_FIELDS

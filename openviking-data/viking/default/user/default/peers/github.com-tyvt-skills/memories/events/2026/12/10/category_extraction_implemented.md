@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the peer extended scripts/memory-pipeline/extract_decisions.py with classification categories (bug_fix, bug_root_cause, config, deploy_env), Zentao issue-ID extraction, cross-category dedup isolation, new state keys (category_done, category_keys), config skip_patterns handling, and expanded selftests; the file was updated successfully through several edits and work continued on adding offline stub assertions.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: assert not is_decision("chore(version): bump 1.2.3"), "跳过模式失效"
@@ -245,6 +245,7 @@ if __name__ == "__main__":
 **user [peer=github.com-tyvt-skills]**: The file D:\repository\skills\scripts\memory-pipeline\extract_decisions.py has been updated successfully.
 **user [peer=github.com-tyvt-skills]**: The file D:\repository\skills\scripts\memory-pipeline\extract_decisions.py has been updated successfully.
 **assistant [peer=github.com-tyvt-skills]**: Now extend `selftest()` with offline stub assertions (item 3).
+
 
 <!-- MEMORY_FIELDS
 {

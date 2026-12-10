@@ -1,4 +1,4 @@
-# zhi3-web-admin-h5
+# zhi3-web-admin-h5（实体记录）
 zhi3-web-admin-h5 is Suzhou Housing's frontend admin project (H5 plus portal admin web), covering enterprise access confirmation, agency personnel changes, and county todo routing.
 
 ## Project And Checks
@@ -22,7 +22,6 @@ zhi3-web-admin-h5 is Suzhou Housing's frontend admin project (H5 plus portal adm
 ## Separate Records
 - Local 8098 personnel-change verification, backend HTTP 400 defect findings, outstanding verification actions, and handoff documents are in the `zhi3_verify_chain` entity, previously referenced as `zhi3_local_verify_chain`.
 - Bug 6962 CSS, captcha, and closure details are in the `zentao_bug_6962` entity.
-
 
 <!-- MEMORY_FIELDS
 {

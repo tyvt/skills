@@ -41,6 +41,18 @@ agent-browser skills get agentcore         # AWS Bedrock AgentCore cloud browser
 
 Run `agent-browser skills list` to see everything available on the installed version.
 
+## Screenshots (verification)
+
+- Default `agent-browser screenshot [path]` captures only the **viewport** (what is on screen), not content below the fold or outside the visible window.
+- For **frontend verification evidence** (bugs, UI fixes, deploy checks), always capture the **full page**:
+
+```bash
+agent-browser screenshot --full "C:/Users/<you>/AppData/Local/Temp/verify-YYYYMMDD-HHMMSS.png"
+```
+
+- Short form: `--full` / `-f`. See `agent-browser screenshot --help` for `--annotate`, `--if-changed`, and output format options.
+- After saving under `%TEMP%` / `$env:TEMP`, self-check the image (`read_image` / `analyze_image`) before embedding in chat per workspace **AGENTS.md** frontend verification rules.
+
 ## Why agent-browser
 
 - Fast native Rust CLI, not a Node.js wrapper

@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the B-end verification target was `http://58.210.252.230:9002/#/jjjg/companyAdmin/2130242984375042050?formMode=view&id=2130242984375042050&companyAdminChangeId=2130242984375042050`; the login page showed user/institution tabs and username/password/captcha fields, but `openviking/privacy_resolve` returned NOT_FOUND for `credential/deploy_env-fdc-v3-uat-biz`, and the institution login tab was clicked.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: http://58.210.252.230:9002/#/jjjg/companyAdmin/2130242984375042050?formMode=view&id=2130242984375042050&companyAdminChangeId=2130242984375042050
@@ -37,6 +37,7 @@ NOT_FOUND: Privacy config not found: credential/deploy_env-fdc-v3-uat-biz
   "error": null,
   "success": true
 }
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 2026-12-07，在确认所有 is_buy_signal 调用点都为三只分红指数提供了 pct_below_high 之后，价格闸门的改动被应用到 config/dividend.py、dividend_data.py、core.py 和 tests/test_dividend_b_gate.py。
 # 2026-12-07（周一）聊天记录：
 **assistant [peer=github.com-tyvt-fund]**: 所有调用点已核实：实时路径（`is_buy_signal_row`）和 `drop_to_buy` 都为三只指数提供了 `pct_below_high`。现在开始实施。

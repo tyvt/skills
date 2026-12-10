@@ -1,0 +1,155 @@
+commit 3ee6510a3cf5886a6289ad5acbe39b785b8052c0
+Author: ty <example@example.com>
+Date:   Wed Dec 2 10:03:00 2026 +0800
+
+    feat(dividend): register CSI Dividend index 000922 with H00922 TR mapping
+
+ buy_amount_config.py    |  1 +
+ config/buy_amount.py    |  1 +
+ config/dividend.py      |  7 +++++++
+ config/indices.py       |  2 ++
+ index_meta.py           |  2 ++
+ realtime_quote.py       |  1 +
+ signal_param_catalog.py | 39 +++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 53 insertions(+)
+commit 3ee6510a3cf5886a6289ad5acbe39b785b8052c0
+Author: ty <example@example.com>
+Date:   Wed Dec 2 10:03:00 2026 +0800
+
+    feat(dividend): register CSI Dividend index 000922 with H00922 TR mapping
+
+diff --git a/buy_amount_config.py b/buy_amount_config.py
+index c69058c..b79b2e0 100644
+--- a/buy_amount_config.py
++++ b/buy_amount_config.py
+@@ -11,6 +11,7 @@ from buy_amount_change import (
+ 
+ ALL_BUY_INDEX_CODES = (
+     "H30269",
++    "000922",
+     "000688",
+     "399006",
+     "NDX",
+diff --git a/config/buy_amount.py b/config/buy_amount.py
+index fd711c6..f8b7599 100644
+--- a/config/buy_amount.py
++++ b/config/buy_amount.py
+@@ -46,6 +46,7 @@ BUY_AMOUNT_BASE_BY_CODE = {
+     "399006": _env_float("399006_BUY_AMOUNT", BUY_AMOUNT_DEFAULT),
+     "000688": _env_float("000688_BUY_AMOUNT", BUY_AMOUNT_DEFAULT),
+     "H30269": _env_float("H30269_BUY_AMOUNT", BUY_AMOUNT_DEFAULT),
++    "000922": _env_float("000922_BUY_AMOUNT", BUY_AMOUNT_DEFAULT),
+ }
+ 
+ 
+diff --git a/config/dividend.py b/config/dividend.py
+index e5e9c00..17c33f5 100644
+--- a/config/dividend.py
++++ b/config/dividend.py
+@@ -128,6 +128,13 @@ _DIVIDEND_PER_INDEX_DEFAULTS = {
+         "buy_max_above_low_pct": 0.06,
+         "buy_min_drawdown_from_high_pct": 0.10,
+     },
++    # 000922：首期复用 H30269 四项，待单独回测微调
++    "000922": {
++        "buy_spread_percentile_min": 40,
++        "buy_pe_percentile_max": 74,
++        "buy_max_above_low_pct": 0.06,
++        "buy_min_drawdown_from_high_pct": 0.10,
++    },
+ }
+ 
+ 
+diff --git a/config/indices.py b/config/indices.py
+index 477543d..5faf040 100644
+--- a/config/indices.py
++++ b/config/indices.py
+@@ -2,11 +2,13 @@
+ 
+ INDICES = [
+     {"code": "H30269", "name": "中证红利低波动"},
++    {"code": "000922", "name": "中证红利"},
+ ]
+ 
+ # 红利价格指数 → 中证全收益指数（分红再投资，同源 csindex-home/perf API）
+ DIVIDEND_TOTAL_RETURN_INDEX = {
+     "H30269": "H20269",
++    "000922": "H00922",
+ }
+ 
+ 
+diff --git a/index_meta.py b/index_meta.py
+index 52a5b39..00375be 100644
+--- a/index_meta.py
++++ b/index_meta.py
+@@ -15,6 +15,8 @@ from config import (
+ INDEX_BASE_DATES: dict[str, str] = {
+     "H30269": "20081231",
+     "H20269": "20081231",
++    "000922": "20041231",
++    "H00922": "20041231",
+     "000906": "20070115",
+     "000688": "20200723",
+     "399006": "20100601",
+diff --git a/realtime_quote.py b/realtime_quote.py
+index b43b9af..86df89f 100644
+--- a/realtime_quote.py
++++ b/realtime_quote.py
+@@ -14,6 +14,7 @@ from data_cache import offline_mode_enabled
+ # 指数代码 -> 腾讯行情代码（无实时源的指数不在此表）
+ TENCENT_SYMBOL_BY_INDEX: dict[str, str] = {
+     "H30269": "csH30269",
++    "000922": "sh000922",
+     "000688": "sh000688",
+     "399006": "sz399006",
+     "NDX": "usNDX",
+diff --git a/signal_param_catalog.py b/signal_param_catalog.py
+index 115b33d..76b7651 100644
+--- a/signal_param_catalog.py
++++ b/signal_param_catalog.py
+@@ -160,6 +160,45 @@ def build_signal_param_catalog() -> list[SignalParam]:
+         ),
+     ])
+ 
++    div_buy_922 = config.get_dividend_signal_config("000922")
++    params.extend([
++        _dividend(
++            "000922", "buy_spread_min", "BUY_SPREAD_MIN",
++            div_buy_922["buy_spread_min"],
++            side="buy", label="000922 绝对利差买",
++            sweep=_sweep(div_buy_922["buy_spread_min"], (-0.006, 0, 0.006)),
++            higher_is_looser=True,
++        ),
++        _dividend(
++            "000922", "buy_spread_percentile_min", "BUY_SPREAD_PERCENTILE_MIN",
++            div_buy_922["buy_spread_percentile_min"],
++            side="buy", label="000922 利差分位买",
++            sweep=_sweep(div_buy_922["buy_spread_percentile_min"], (-8, 0, 8)),
++            higher_is_looser=True,
++        ),
++        _dividend(
++            "000922", "buy_pe_percentile_max", "BUY_PE_PERCENTILE_MAX",
++            div_buy_922["buy_pe_percentile_max"],
++            side="buy", label="000922 PE分位买",
++            sweep=_sweep(div_buy_922["buy_pe_percentile_max"], (-6, 0, 6)),
++            higher_is_looser=True,
++        ),
++        _dividend(
++            "000922", "buy_max_above_low_pct", "BUY_MAX_ABOVE_LOW_PCT",
++            div_buy_922["buy_max_above_low_pct"],
++            side="buy", label="000922 距低点涨幅买",
++            sweep=_sweep(div_buy_922["buy_max_above_low_pct"], (-0.02, 0, 0.02)),
++            higher_is_looser=True,
++        ),
++        _dividend(
++            "000922", "buy_min_drawdown_from_high_pct", "BUY_MIN_DRAWDOWN_FROM_HIGH_PCT",
++            div_buy_922["buy_min_drawdown_from_high_pct"],
++            side="buy", label="000922 距高点回撤买",
++            sweep=_sweep(div_buy_922["buy_min_drawdown_from_high_pct"], (-0.04, 0, 0.04)),
++            higher_is_looser=False,
++        ),
++    ])
++
+     for code in ("000688",):
+         cfg = _load_cn_defaults(code)
+         params.extend([

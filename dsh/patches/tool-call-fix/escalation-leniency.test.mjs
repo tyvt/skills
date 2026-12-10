@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { validateEscalationArgs } from 'file:///D:/nvm/v22.23.2/node_modules/@deepseek-ai/dsh-sandbox/lib/index.js';
+import { validateEscalationArgs } from 'file:///D:/nvm/nodejs/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-sandbox/lib/index.js';
 
 // Lenient recovery for stray `justification` (no sandbox_permissions request).
 // These are the ESCALATION_ARGS failures seen in today's sessions — the model

@@ -17,7 +17,7 @@
  */
 
 /** Cordis 插件身份与注入。tools 提供 tools/post-execute 事件。 */
-import { policy, capText, hasReadRange, redact } from '../../shared/p0-policy.mjs';
+import { policy, capText, hasReadRange, redact } from './p0-policy.mjs';
 import { randomUUID } from 'node:crypto';
 
 export const name = "token-guard";

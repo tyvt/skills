@@ -1,0 +1,871 @@
+
+us_index_data.py:17:    BUY_TREND_SLOPE_LOOKBACK_DAYS,
+us_index_data.py:20:    NDX_FORWARD_PE_URL,
+us_index_data.py:21:    NDX_INDEX,
+us_index_data.py:25:from data_cache import (
+us_index_data.py:28:    get_or_fetch_us_json,
+us_index_data.py:30:    load_json,
+us_index_data.py:34:    save_json,
+us_index_data.py:36:    us_cache_path,
+us_index_data.py:38:from market_data import compute_percentile, rolling_percentile_series
+us_index_data.py:53:US_INDEX_SPECS: dict[str, dict[str, Any]] = {
+us_index_data.py:54:    "ndx": {
+us_index_data.py:55:        "index": NDX_INDEX,
+us_index_data.py:56:        "forward_pe_url": NDX_FORWARD_PE_URL,
+us_index_data.py:57:        "pe_cache": "ndx_forward_pe.json",
+us_index_data.py:59:        "akshare_symbol": ".NDX",
+us_index_data.py:60:        "price_cache": "ndx_price_akshare.csv",
+us_index_data.py:61:        "dividend_proxy": config.NDX_DIVIDEND_PROXY_SYMBOL,
+us_index_data.py:62:        "dividend_cache": "ndx_qqq_dividend_yield.json",
+us_index_data.py:69:def _cfg(key: str, suffix: str):
+us_index_data.py:70:    return getattr(config, f"{key.upper()}_{suffix}")
+us_index_data.py:73:def _spec(key: str) -> dict[str, Any]:
+us_index_data.py:74:    if key not in US_INDEX_SPECS:
+us_index_data.py:76:    return US_INDEX_SPECS[key]
+us_index_data.py:79:def _history_start(key: str):
+us_index_data.py:84:def _data_start(key: str):
+us_index_data.py:88:    code = _spec(key)["index"]["code"]
+us_index_data.py:95:def _filter_since(frame, date_col="date", *, key: str):
+us_index_data.py:101:def trim_us_index_cache() -> list[str]:
+us_index_data.py:106:    ndx_cut = pd.Timestamp(get_index_base_date_iso(NDX_INDEX["code"]))
+us_index_data.py:107:    earliest_us = ndx_cut
+us_index_data.py:109:    def _trim_csv(name: str, cutoff: pd.Timestamp, date_col: str | None = None):
+us_index_data.py:110:        path = us_cache_path(name)
+us_index_data.py:114:            frame = pd.read_csv(path)
+us_index_data.py:127:            lines.append(
+us_index_data.py:131:    def _trim_pe_json(name: str, cutoff: pd.Timestamp):
+us_index_data.py:132:        path = us_cache_path(name)
+us_index_data.py:133:        payload = load_json(path)
+us_index_data.py:137:        for series_key in ("trailing", "forward"):
+us_index_data.py:148:            save_json(path, payload)
+us_index_data.py:149:            lines.append(f"  {name}: �Ѳü��� {cutoff.date()}")
+us_index_data.py:151:    _trim_csv("fred_NASDAQ100.csv", ndx_cut, "observation_date")
+us_index_data.py:152:    _trim_csv("ndx_price_akshare.csv", ndx_cut)
+us_index_data.py:153:    _trim_pe_json("ndx_forward_pe.json", ndx_cut)
+us_index_data.py:155:    _trim_csv("fred_DGS10.csv", earliest_us, "observation_date")
+us_index_data.py:156:    _trim_csv("us10y_akshare.csv", earliest_us)
+us_index_data.py:161:def _fetch_json(url, timeout=REQUEST_TIMEOUT):
+us_index_data.py:164:    return response.json()
+us_index_data.py:167:def _fred_network_timeout() -> int:
+us_index_data.py:168:    return min(5, max(_cfg("ndx", "FRED_NETWORK_TIMEOUT"), REQUEST_TIMEOUT))
+us_index_data.py:171:def _load_fred_csv_text(series_id: str, *, allow_network: bool = True) -> str:
+us_index_data.py:172:    """��ȡ FRED CSV�����ȵ��ջ��棬������̳�ʱˢ�£�ʧ�ܻ�����ʷ���档"""
+us_index_data.py:173:    cache_name = f"fred_{series_id}.csv"
+us_index_data.py:174:    path = us_cache_path(cache_name)
+us_index_data.py:175:    cached_text = load_text(path)
+us_index_data.py:180:        if not cached_text:
+us_index_data.py:181:            raise RuntimeError(f"FUND_OFFLINE=1: missing FRED {series_id} cache at {path}")
+us_index_data.py:182:        return cached_text
+us_index_data.py:184:    if is_fresh_today(path) and cached_text:
+us_index_data.py:185:        return cached_text
+us_index_data.py:189:            config.fred_csv_url(series_id),
+us_index_data.py:198:        if cached_text:
+us_index_data.py:199:            return cached_text
+us_index_data.py:203:def fetch_fred_series(series_id, start_date=None, *, allow_network=True):
+us_index_data.py:204:    """�� FRED ��ȡ CSV�������ѻ�����ֱ�Ӷ�ȡ��"""
+us_index_data.py:205:    text = _load_fred_csv_text(series_id, allow_network=allow_network)
+us_index_data.py:207:    frame = pd.read_csv(StringIO(text))
+us_index_data.py:214:        start_date = _data_start("ndx")
+us_index_data.py:219:def _fetch_us10y_from_akshare():
+us_index_data.py:221:        import akshare as ak
+us_index_data.py:230:    return get_or_fetch_us_dataframe("us10y_akshare.csv", _download)
+us_index_data.py:233:def fetch_us10y_history(*, key: str = "ndx"):
+us_index_data.py:242:            out = _fetch_us10y_from_akshare()
+us_index_data.py:246:                f"FRED 10Y source: {fred_error}; AkShare fallback: {fallback_error}"
+us_index_data.py:250:def fetch_pe_payload(key: str):
+us_index_data.py:251:    spec = _spec(key)
+us_index_data.py:252:    payload = get_or_fetch_us_json(
+us_index_data.py:253:        spec["pe_cache"],
+us_index_data.py:254:        lambda: _fetch_json(
+us_index_data.py:255:            spec["forward_pe_url"],
+us_index_data.py:261:    forward = pd.DataFrame(payload.get("forward") or [])
+us_index_data.py:262:    if trailing.empty and forward.empty:
+us_index_data.py:263:        raise RuntimeError(f"�޷���ȡ{spec['index']['name']} PE ����")
+us_index_data.py:265:    for frame in (trailing, forward):
+us_index_data.py:274:    forward = _filter_since(forward, key=key)
+us_index_data.py:280:        "forward": forward.reset_index(drop=True),
+us_index_data.py:284:def _fetch_price_from_akshare(key: str):
+us_index_data.py:285:    spec = _spec(key)
+us_index_data.py:288:        import akshare as ak
+us_index_data.py:290:        frame = ak.index_us_stock_sina(symbol=spec["akshare_symbol"])
+us_index_data.py:296:    return get_or_fetch_us_dataframe(spec["price_cache"], _download)
+us_index_data.py:299:def fetch_price_history(key: str):
+us_index_data.py:300:    """�۸���ʷ��FRED ���ǻ�����ʼ�Σ�akshare ���벢���ǽ��ڣ����¸���ʱ����"""
+us_index_data.py:301:    spec = _spec(key)
+us_index_data.py:307:        fred = fetch_fred_series(spec["fred_price_series"], start_date=start)
+us_index_data.py:311:        source_errors.append(str(exc))
+us_index_data.py:314:        ak = _fetch_price_from_akshare(key)
+us_index_data.py:323:        source_errors.append(str(exc))
+us_index_data.py:327:        raise RuntimeError(f"�޷���ȡ{spec['index']['name']}�۸���ʷ: {details}")
+us_index_data.py:334:def fetch_dividend_yield_proxy(key: str):
+us_index_data.py:335:    spec = _spec(key)
+us_index_data.py:338:        url = NASDAQ_ETF_SUMMARY_URL.format(symbol=spec["dividend_proxy"])
+us_index_data.py:339:        payload = _fetch_json(url, timeout=_cfg(key, "FRED_NETWORK_TIMEOUT"))
+us_index_data.py:348:        data = get_or_fetch_us_json(spec["dividend_cache"], _fetch)
+us_index_data.py:355:def implied_earnings_growth(trailing_pe, forward_pe):
+us_index_data.py:356:    if trailing_pe is None or forward_pe is None or forward_pe <= 0:
+us_index_data.py:358:    return trailing_pe / forward_pe - 1
+us_index_data.py:361:def _load_us_valuation_sources(key: str):
+us_index_data.py:363:        pe_future = executor.submit(fetch_pe_payload, key)
+us_index_data.py:366:        return pe_future.result(), price_future.result(), us10y_future.result()
+us_index_data.py:369:def build_valuation_panel(key: str, sources=None):
+us_index_data.py:371:        pe_payload, prices, us10y = _load_us_valuation_sources(key)
+us_index_data.py:373:        pe_payload, prices, us10y = sources
+us_index_data.py:375:    forward = pe_payload["forward"].copy()
+us_index_data.py:376:    forward = forward.rename(columns={"value": "forward_pe"})
+us_index_data.py:377:    forward["month"] = forward["date"].dt.to_period("M")
+us_index_data.py:379:    prices["month"] = prices["date"].dt.to_period("M")
+us_index_data.py:386:    panel = forward.merge(month_prices, on="month", how="left", suffixes=("_pe", "_px"))
+us_index_data.py:387:    panel = panel.dropna(subset=["forward_pe", "close"])
+us_index_data.py:388:    panel["implied_earnings"] = panel["close"] / panel["forward_pe"]
+us_index_data.py:389:    panel["earnings_yield"] = 1 / panel["forward_pe"]
+us_index_data.py:390:    panel = panel.sort_values("date_pe").reset_index(drop=True)
+us_index_data.py:393:        panel.sort_values("date_pe"),
+us_index_data.py:395:        left_on="date_pe",
+us_index_data.py:399:    panel["date"] = panel["date_pe"]
+us_index_data.py:400:    return panel, pe_payload
+us_index_data.py:403:def compute_historical_earnings_growth(panel, key: str, years=5):
+us_index_data.py:404:    spec = _spec(key)
+us_index_data.py:405:    min_rows = spec["hist_growth_min_months"](years)
+us_index_data.py:422:def attach_percentiles(panel, key: str):
+us_index_data.py:426:    window = _cfg(key, "PERCENTILE_WINDOW")
+us_index_data.py:427:    min_days = _cfg(key, "PERCENTILE_MIN_DAYS")
+us_index_data.py:429:    out["forward_pe_percentile"] = rolling_percentile_series(
+us_index_data.py:430:        out["forward_pe"], window, min_days
+us_index_data.py:432:    out["us10y_percentile"] = rolling_percentile_series(
+us_index_data.py:438:def attach_daily_percentiles(panel, key: str):
+us_index_data.py:442:    window = _cfg(key, "DAILY_PERCENTILE_WINDOW")
+us_index_data.py:443:    min_days = _cfg(key, "DAILY_PERCENTILE_MIN_DAYS")
+us_index_data.py:445:    out["forward_pe_percentile"] = rolling_percentile_series(
+us_index_data.py:446:        out["forward_pe"], window, min_days
+us_index_data.py:448:    out["us10y_percentile"] = rolling_percentile_series(
+us_index_data.py:451:    out["trailing_pe_percentile"] = rolling_percentile_series(
+us_index_data.py:452:        out["trailing_pe"], window, min_days
+us_index_data.py:454:    lookback = _cfg(key, "BUY_RATE_SLOPE_LOOKBACK_DAYS")
+us_index_data.py:455:    out["us10y_slope"] = out["us10y"] - out["us10y"].shift(lookback)
+us_index_data.py:459:def _scale_pe_by_price(panel, pe_col, anchor_date_col, prices):
+us_index_data.py:460:    if pe_col not in panel.columns or anchor_date_col not in panel.columns:
+us_index_data.py:472:        panel[pe_col].notna()
+us_index_data.py:477:    panel.loc[valid, pe_col] = panel.loc[valid, pe_col] * (
+us_index_data.py:483:def build_daily_valuation_panel(key: str, sources=None):
+us_index_data.py:485:        pe_payload, prices, us10y = _load_us_valuation_sources(key)
+us_index_data.py:487:        pe_payload, prices, us10y = sources
+us_index_data.py:490:    daily["date"] = pd.to_datetime(daily["date"], errors="coerce").astype("datetime64[ns]")
+us_index_data.py:492:    us10y_sorted["date"] = pd.to_datetime(us10y_sorted["date"], errors="coerce").astype("datetime6
+4[ns]")
+us_index_data.py:500:    forward = pe_payload["forward"].copy()
+us_index_data.py:501:    if not forward.empty:
+us_index_data.py:502:        forward = forward.rename(columns={"value": "forward_pe", "date": "fwd_date"})
+us_index_data.py:503:        forward = forward.sort_values("fwd_date")
+us_index_data.py:504:        forward["fwd_date"] = pd.to_datetime(forward["fwd_date"], errors="coerce").astype(
+us_index_data.py:509:            forward[["fwd_date", "forward_pe"]],
+us_index_data.py:515:    trailing = pe_payload["trailing"].copy()
+us_index_data.py:517:        trailing = trailing.rename(columns={"value": "trailing_pe", "date": "trail_date"})
+us_index_data.py:519:        trailing["trail_date"] = pd.to_datetime(trailing["trail_date"], errors="coerce").astype(
+us_index_data.py:524:            trailing[["trail_date", "trailing_pe"]],
+us_index_data.py:530:    daily = _scale_pe_by_price(daily, "forward_pe", "fwd_date", prices)
+us_index_data.py:531:    daily = _scale_pe_by_price(daily, "trailing_pe", "trail_date", prices)
+us_index_data.py:533:        lambda row: implied_earnings_growth(row.get("trailing_pe"), row.get("forward_pe")),
+us_index_data.py:536:    daily = attach_daily_percentiles(daily, key)
+us_index_data.py:545:        slope_lookback=BUY_TREND_SLOPE_LOOKBACK_DAYS,
+us_index_data.py:547:    return daily, pe_payload
+us_index_data.py:550:def fetch_snapshot(key: str, expected_growth=None):
+us_index_data.py:551:    from data_cache import run_memo
+us_index_data.py:553:    growth_key = "default" if expected_growth is None else str(expected_growth)
+us_index_data.py:556:        lambda: _fetch_snapshot_uncached(key, expected_growth),
+us_index_data.py:560:def _fetch_snapshot_uncached(key: str, expected_growth=None):
+us_index_data.py:561:    spec = _spec(key)
+us_index_data.py:563:    daily, pe_payload = build_daily_valuation_panel(key, sources=sources)
+us_index_data.py:565:        raise RuntimeError(spec["runtime_error"])
+us_index_data.py:571:    trailing_pe = (
+us_index_data.py:572:        float(latest["trailing_pe"])
+us_index_data.py:573:        if pd.notna(latest.get("trailing_pe"))
+us_index_data.py:576:    forward_pe = (
+us_index_data.py:577:        float(latest["forward_pe"])
+us_index_data.py:578:        if pd.notna(latest.get("forward_pe"))
+us_index_data.py:584:        else implied_earnings_growth(trailing_pe, forward_pe)
+us_index_data.py:587:    trailing_history = pe_payload["trailing"]
+us_index_data.py:588:    trailing_pe_percentile = latest.get("trailing_pe_percentile")
+us_index_data.py:589:    if trailing_pe_percentile is None and (
+us_index_data.py:591:        and trailing_pe is not None
+us_index_data.py:594:        trailing_pe_percentile = compute_percentile(
+us_index_data.py:595:            trailing_history["value"], trailing_pe
+us_index_data.py:598:    index_meta = spec["index"]
+us_index_data.py:604:        "trailing_pe": trailing_pe,
+us_index_data.py:605:        "forward_pe": forward_pe,
+us_index_data.py:606:        "trailing_pe_percentile": trailing_pe_percentile,
+us_index_data.py:607:        "forward_pe_percentile": latest.get("forward_pe_percentile"),
+us_index_data.py:610:        "expected_growth": expected_growth,
+us_index_data.py:611:        "dividend_yield": fetch_dividend_yield_proxy(key),
+us_index_data.py:613:        "us10y_percentile": latest.get("us10y_percentile"),
+us_index_data.py:614:        "us10y_slope": (
+us_index_data.py:615:            float(latest["us10y_slope"])
+us_index_data.py:616:            if pd.notna(latest.get("us10y_slope"))
+us_index_data.py:634:        "ma_slope_pct": (
+us_index_data.py:635:            float(latest["ma_slope_pct"])
+us_index_data.py:636:            if pd.notna(latest.get("ma_slope_pct"))
+us_index_data.py:640:        "history_days": int(daily["forward_pe"].notna().sum()),
+us_index_data.py:644:        "pe_source": pe_payload.get("source"),
+us_index_data.py:648:    from us_index_signal import resolve_expected_growth
+us_index_data.py:650:    snapshot["expected_growth"] = resolve_expected_growth(key, snapshot)
+.cursor/rules/backtest-after-threshold-change.mdc:21:python backtest.py -m inception
+.cursor/rules/backtest-after-threshold-change.mdc:24:python backtest.py -m buy
+.cursor/rules/backtest-after-threshold-change.mdc:25:python backtest.py -m trade
+.cursor/rules/backtest-after-threshold-change.mdc:34:- 开发调试报告仍用 `python report.py`；全量回测用于验证历史表现与图表
+.cursor/rules/no-test-push.mdc:11:- **仅**运行 `python report.py` 检查控制台报告输出
+.cursor/rules/no-test-push.mdc:18:python report.py
+.cursor/rules/no-test-push.mdc:19:python report.py -m dividend --index H30269
+.cursor/rules/no-test-push.mdc:20:python report.py -m cn_broad
+.cursor/rules/no-test-push.mdc:21:python report.py -m cyb
+.cursor/rules/no-test-push.mdc:24:python push.py
+.gitignore:2:__pycache__/
+.gitignore:25:cache/
+.gitignore:26:config/cache/
+.gitignore:48:.pytest_cache/
+.gitignore:49:.mypy_cache/
+.gitignore:50:.ruff_cache/
+.plan/2026-11-17-sell-rules-fix.md:36:- 重跑 python backtest.py --mode buy，断言 ALL_DATA 中 399006 sells==[]、H30269 sells==[]、000688 sells 非空、NDX 不变。
+DATA_SOURCES.md:7:python data_sources.py
+DATA_SOURCES.md:29:    CSV[(cache/)]
+DATA_SOURCES.md:43:| 1 | `sync_data_cache.py` | 公网 → `cache/` CSV/JSON |
+DATA_SOURCES.md:44:| 2 | `duckdb_cache.py` | CSV → DuckDB |
+DATA_SOURCES.md:49:- 首次或日常联网更新运行 `python sync_data_cache.py`。同步会按数据项重试一次，继续处理其他指数，并在末尾列出失败项；有任何缺项时返回非零状态。
+DATA_SOURCES.md:50:- 运行 `python sync_data_cache.py --check-local` 可仅检查当前缓存，不访问网络。该命令通过报告/估值使用的相同数据读取函数检查中证、国债、创业板和美股数据。
+DATA_SOURCES.md:52:- 手工补充数据时，将供应商数据按相同字段整理成相同 CSV/JSON 格式，并放到错误信息提示的 `cache/` 路径；完成后重新运行 `--check-local`。不要把未覆盖的数据项当作完整同步。
+DATA_SOURCES.md:75:| `fred_us10y` | 美国 10Y 国债 DGS10 | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10` | 日频 | `us_index_data.fetch_us10y_history` |
+DATA_SOURCES.md:82:## 三、美股指数（NDX）
+DATA_SOURCES.md:86:| `hom_ndx_forward_pe` | 纳指 100 TTM / Forward PE | `https://historyofmarket.com/api/ndx/forward-pe.json` | TTM 日频 / Forward 月频 | `us_index_data.fetch_pe_payload` |
+DATA_SOURCES.md:87:| `fred_nasdaq100` | 纳指 100 价格指数 | `…/fredgraph.csv?id=NASDAQ100` | 日频 | `us_index_data.fetch_price_history` |
+DATA_SOURCES.md:88:| `sina_us_ndx` | 纳指 100 日 K | `…/staticdata/us/.NDX` | 日频 | 交叉校验 / 近期补齐 |
+DATA_SOURCES.md:89:| `nasdaq_qqq_summary` | QQQ 股息率代理 NDX | `https://api.nasdaq.com/api/quote/QQQ/summary?assetclass=etf` | 日频 | 辅助展示 |
+DATA_SOURCES.md:91:**环境变量**：`NDX_FORWARD_PE_URL`、`FRED_CSV_BASE_URL`
+DATA_SOURCES.md:93:**本地缓存**：`cache/us/*_forward_pe.json`、`*_price_*.csv`
+DATA_SOURCES.md:101:| `cache/cn/index_perf_<code>.csv` | `date`、`close`、`rolling_pe`、`trading_value` |
+DATA_SOURCES.md:102:| `cache/cn/indicator_<code>.csv` | `date`、`pe`、`dividend_yield`（全收益指数无此文件） |
+DATA_SOURCES.md:103:| `cache/cyb/cyb_pe_szse.csv` | `date`、`index_close`、`pe` |
+DATA_SOURCES.md:104:| `cache/cyb/cyb_pb.csv` | `date`、`pb`、`pb_equal`、`pb_median` |
+DATA_SOURCES.md:105:| `cache/cyb/cyb_dividend.csv` | `date`、`dividend_yield` |
+DATA_SOURCES.md:106:| `cache/cyb/cyb_price.csv` | `date`、`close` |
+DATA_SOURCES.md:107:| `cache/us/ndx_forward_pe.json`、`cache/us/spx_forward_pe.json` | `current`、`trailing`、`forward`；历史记录含 `date`、`value` |
+DATA_SOURCES.md:108:| `cache/us/ndx_price_akshare.csv`、`cache/us/spx_price_akshare.csv` | `date`、`close` |
+DATA_SOURCES.md:109:| `cache/us/fred_NASDAQ100.csv`、`cache/us/fred_DGS10.csv` | FRED CSV 原始字段 `observation_date` 与对应序列值 |
+DATA_SOURCES.md:110:| `cache/us/us10y_akshare.csv` | `date`、`us10y` |
+DATA_SOURCES.md:111:| `cache/us/ndx_qqq_dividend_yield.json`、`cache/us/spx_spy_dividend_yield.json` | NASDAQ QQQ/SPY 摘要接口原始 JSON |
+DATA_SOURCES.md:134:| `tencent_quote` | 指数 / 个股实时价 | `https://qt.gtimg.cn/q={代码}`（批量逗号分隔） | `realtime_quote`（H30269、399006、NDX 等） |
+DATA_SOURCES.md:146:| 同步 | `python sync_stockdb_to_duckdb.py`（建议收盘后 17:30 定时任务） |
+DATA_SOURCES.md:192:| `NDX_FORWARD_PE_URL` | History of Market |
+README.md:11:| 美股 | NDX | 纳斯达克100 | 仅买入 |
+README.md:40:python report.py
+README.md:46:python push.py
+README.md:55:先拉取六只指数及其估值所需历史数据到 `cache/`：
+README.md:58:python sync_data_cache.py
+README.md:64:python sync_data_cache.py --check-local
+README.md:71:python report.py
+README.md:88:.\.venv-vectorbt\Scripts\python.exe -m pip install -r requirements-vectorbt.txt
+README.md:115:```python
+README.md:132:.\.venv-vectorbt\Scripts\python.exe -m jupyter lab
+README.md:156:python report.py
+README.md:159:python report.py -m cn_broad
+README.md:160:python report.py -m cyb
+README.md:161:python report.py -m us
+README.md:164:python report.py -m cyb --growth 0.35
+README.md:167:python report.py -m us --us-growth 0.15
+README.md:181:python push.py
+README.md:182:python push.py --quiet
+README.md:187:**自动刷新面板**：每次通过 `backtest.py` 跑回测成功后，会自动刷新当日建议卡片到 `trade_inception_present.html`（等价于执行一次 `push.py` 的面板刷新），无需再单独运行 `push.py`。加 `--no-refresh-panel` 可跳过；面板刷新失败仅告警、不影响回测结果。独立手动刷新仍用 `python push.py`。
+README.md:194:python sync_market_duckdb.py
+README.md:195:python sync_market_duckdb.py --force      # 强制刷新公网缓存
+README.md:196:python sync_market_duckdb.py --import-only  # 仅将 cache/ 导入 DuckDB
+README.md:202:python sync_data_cache.py
+README.md:203:python sync_data_cache.py --force
+README.md:223:python scripts/factor_snapshot_builder.py --full
+README.md:226:python scripts/factor_snapshot_builder.py --incremental
+README.md:229:python scripts/factor_snapshot_builder.py --start 2024-01-01 --end 2024-12-31
+README.md:232:python scripts/factor_snapshot_builder.py --factors dividend_yield,volatility_60d
+README.md:235:python scripts/factor_snapshot_builder.py --full --force
+README.md:236:python scripts/factor_snapshot_builder.py --full --resume
+README.md:239:python scripts/factor_snapshot_builder.py --full --output data/parquet/factors/snapshots_alt
+README.md:246:```python
+README.md:260:python scripts/factor_snapshot_inspector.py --date-range
+README.md:261:python scripts/factor_snapshot_inspector.py --coverage 2024-12-31
+README.md:262:python scripts/factor_snapshot_inspector.py --stats 2024-12-31
+README.md:263:python scripts/factor_snapshot_inspector.py --status
+README.md:264:python scripts/verify_snapshots.py --full
+README.md:282:python backtest.py
+README.md:283:python backtest.py -m trade --start 2015-01-01
+README.md:286:仅买入回测（原 `-m buy`）已移除：直接运行 `python backtest_buy_signals.py` 仅输出下线提示。
+README.md:288:**指标/阈值调整后**：须跑买卖口径全量回测并重新生成 HTML，执行 `python backtest.py -m trade`（或 `-m inception`），输出 `trade_inception_present.html`（当日建议面板亦指向此文件）。
+README.md:297:| 纳指100 | NDX | 4,175 | 614 | 14.7% | 约每 7 个交易日 1 次 |
+README.md:307:- **实盘**（`buy_amount_allocation.py`）：按各指数**当前区间位置**（越低权重越高）、**买入就绪度**（强度分或条件达标比例）、**历史策略收益**加权，在**当年剩余可用额度**内分配单次买入金额；结果按日缓存至 `cache/position_allocation.json`。
+README.md:339:| NDX | 纳指100 | **29** |
+README.md:375:python backtest_trade_signals.py
+README.md:392:| `sync_data_cache.py` | 仅预拉/增量更新公网 CSV 缓存（不写入 DuckDB）。 |
+README.md:431:| 美股 | `us_index_data.py` | `us_index_signal.py` | NDX |
+README.md:442:| `data_cache.py` | 历史数据本地缓存（A 股 / 美股分目录，按日刷新）。 |
+README.md:469:| `logs/` | **仅运行时日志**（如 `push.log`、`sync_cache.log`，由定时任务追加写入）。 |
+README.md:470:| `cache/` | 外部数据本地缓存：A 股（`cache/cn/`）、创业板（`cache/cyb/`）、美股（`cache/us/`），及 `position_allocation.json`（当日买入额度分配），按日刷新。 |
+README.md:498:**分指数独立变量**：宽基通过 `get_cn_broad_signal_config(code)`（`CN_BROAD_{代码}_*` 环境变量）；创业板/纳指为 `CYB_*` / `NDX_*`（含 `BUY_TREND_*`、`BUY_MID_RANGE_*` 等）。默认值见 `config/cn_broad.py` 中 `_CN_BROAD_PER_INDEX_DEFAULTS` 与 `config/` 下各模块常量。
+README.md:542:| 纳斯达克 100 | NDX | Forward PE 分位 **≤ 87%**（无则 TTM **≤ 98%**）；PEG **≤ 2.5**（TTM 退化为 **≤ 1.5**）；10Y 利率分位 **≤ 99%**；21 日利率升幅 **≤ 40bp**；近1年区间 **≤ 68%**；MA 趋势过滤 |
+README.md:544:- **PEG 增速回退**：显式配置 → 隐含增速 → 5 年历史增速 → 兜底（NDX 19%）。详见下文「美股估值数据与 PEG 回退逻辑」。
+README.md:547:- **卖出（回测）**：移动止盈（NDX 浮盈 **≥ 50%** 后回撤 **≥ 12%**）+ 估值卖点（Forward PE 分位 **≥ 88%** 且距低点 **≥ 30%**），可用 `US_INDEX_SELL_ENABLED=false` 关闭。
+README.md:548:- **环境变量前缀**：`NDX_*`。
+README.md:564:├── report.py / push.py / sync_market_duckdb.py / sync_data_cache.py
+README.md:567:├── us_index_data.py / us_index_signal.py
+README.md:575:├── index_meta.py / data_sources.py / data_cache.py
+README.md:586:├── cache/                 # 外部数据缓存（cn / cyb / us / position_allocation.json）
+README.md:595:- 调试时**仅运行** `python report.py` 查看输出，避免频繁触发微信推送。
+README.md:632:| Forward / TTM PE | [historyofmarket.com](https://historyofmarket.com) JSON API | 月度序列，按日向前填充；本地缓存 `cache/us/*_forward_pe.json` |
+README.md:649:1. 命令行 `--us-growth` / 环境变量 `NDX_EXPECTED_GROWTH`
+README.md:652:4. **兜底**：NDX **19%**（`NDX_FALLBACK_EXPECTED_GROWTH` 等）
+README.md:656:- 有 Forward PE → `PEG = forward_pe / (增速 × 100)`，对比 `NDX_BUY_PEG_FORWARD_MAX`（默认 2.5）
+README.md:657:- 无 Forward → `PEG(TTM) = trailing_pe / (历史或兜底增速 × 100)`，对比 `NDX_BUY_PEG_HIST_MAX`（默认 1.5）
+README.md:659:高增速（NDX > 20%）时 Forward PEG 上限 +0.2；近1年低位再放宽 +0.5。
+README.md:665:除利率**分位** ≤ 99% 外，新增 **21 日利率升幅** ≤ 40bp（`NDX_BUY_RATE_MAX_SLOPE=0.004`）。2022 年式利率急升阶段即使分位不高也会拦截买入。
+README.md:784:python scripts\export_to_parquet.py --scope all --resume --start 2000-01-01
+README.md:787:python scripts\export_to_parquet.py --scope a_share --resume
+README.md:790:python scripts\export_to_parquet.py --force-meta
+README.md:837:.\.venv-vectorbt\Scripts\python.exe scripts\run_factor_diagnosis.py --factor dividend_yield --start 2010-01-01 --report
+README.md:840:.\.venv-vectorbt\Scripts\python.exe scripts\run_factor_diagnosis.py --all --report
+README.md:843:.\.venv-vectorbt\Scripts\python.exe scripts\verify_factor_diagnosis.py
+README.md:844:.\.venv-vectorbt\Scripts\python.exe scripts\verify_factor_diagnosis.py --full
+alphapurify_bridge/adapters/__init__.py:3:from .cache import FactorDataCache
+alphapurify_bridge/adapters/cache.py:1:"""Small thread-safe in-memory caches for factor diagnosis data."""
+alphapurify_bridge/adapters/cache.py:14:    """Bounded LRU cache keyed by factor/date/configuration tuples.
+alphapurify_bridge/adapters/cache.py:16:    The cache is deliberately process-local: it accelerates notebook sessions and
+alphapurify_bridge/adapters/snapshot_adapter.py:16:from alphapurify_bridge.adapters.cache import FactorDataCache
+alphapurify_bridge/adapters/snapshot_adapter.py:163:        cache_enabled: bool = True,
+alphapurify_bridge/adapters/snapshot_adapter.py:169:        self.cache_enabled = bool(cache_enabled)
+alphapurify_bridge/adapters/snapshot_adapter.py:171:        self._snapshot_cache = FactorDataCache[pd.DataFrame](max_entries=8)
+alphapurify_bridge/adapters/snapshot_adapter.py:172:        self._return_cache = FactorDataCache[pd.DataFrame](max_entries=16)
+alphapurify_bridge/adapters/snapshot_adapter.py:173:        self._diagnostic_cache = FactorDataCache[dict[str, object]](max_entries=64)
+alphapurify_bridge/adapters/snapshot_adapter.py:206:        cached = self._snapshot_cache.get(key)
+alphapurify_bridge/adapters/snapshot_adapter.py:207:        if cached is None:
+alphapurify_bridge/adapters/snapshot_adapter.py:209:            for cached_key, candidate in self._snapshot_cache.items():
+alphapurify_bridge/adapters/snapshot_adapter.py:210:                cached_names, cached_start, cached_end = cached_key
+alphapurify_bridge/adapters/snapshot_adapter.py:211:                if cached_start == start_date and cached_end == end_date and requested.issubset(cached_names):
+alphapurify_bridge/adapters/snapshot_adapter.py:213:        if cached is None:
+alphapurify_bridge/adapters/snapshot_adapter.py:214:            cached = load_snapshots(
+alphapurify_bridge/adapters/snapshot_adapter.py:220:            cached["trade_date"] = pd.to_datetime(cached["trade_date"]).dt.normalize()
+alphapurify_bridge/adapters/snapshot_adapter.py:221:            cached["symbol"] = cached["symbol"].astype(str).str.zfill(6)
+alphapurify_bridge/adapters/snapshot_adapter.py:222:            if self.cache_enabled:
+alphapurify_bridge/adapters/snapshot_adapter.py:223:                self._snapshot_cache.set(key, cached)
+alphapurify_bridge/adapters/snapshot_adapter.py:224:        return cached.copy(deep=False)
+alphapurify_bridge/adapters/snapshot_adapter.py:250:        cached = self._return_cache.get(key)
+alphapurify_bridge/adapters/snapshot_adapter.py:251:        if cached is not None:
+alphapurify_bridge/adapters/snapshot_adapter.py:252:            return cached.copy(deep=False)
+alphapurify_bridge/adapters/snapshot_adapter.py:297:            cached = con.execute(query, params).to_arrow_table().to_pandas(date_as_object=False)
+alphapurify_bridge/adapters/snapshot_adapter.py:298:        cached["trade_date"] = pd.to_datetime(cached["trade_date"]).dt.normalize()
+alphapurify_bridge/adapters/snapshot_adapter.py:299:        if self.cache_enabled:
+alphapurify_bridge/adapters/snapshot_adapter.py:300:            self._return_cache.set(key, cached)
+alphapurify_bridge/adapters/snapshot_adapter.py:301:        return cached.copy(deep=False)
+alphapurify_bridge/adapters/snapshot_adapter.py:377:        cache_configuration = (
+alphapurify_bridge/adapters/snapshot_adapter.py:387:        cached_aggregate = self._diagnostic_cache.get_factor_data(
+alphapurify_bridge/adapters/snapshot_adapter.py:388:            factor_name, start, end, *cache_configuration
+alphapurify_bridge/adapters/snapshot_adapter.py:390:        if cached_aggregate is not None:
+alphapurify_bridge/adapters/snapshot_adapter.py:402:                "cache_hits": [factor_name],
+alphapurify_bridge/adapters/snapshot_adapter.py:405:            return cached_aggregate
+alphapurify_bridge/adapters/snapshot_adapter.py:567:        if self.cache_enabled:
+alphapurify_bridge/adapters/snapshot_adapter.py:568:            self._diagnostic_cache.set_factor_data(
+alphapurify_bridge/adapters/snapshot_adapter.py:569:                factor_name, start, end, result, *cache_configuration
+alphapurify_bridge/adapters/snapshot_adapter.py:609:        def cache_configuration(name: str) -> tuple[object, ...]:
+alphapurify_bridge/adapters/snapshot_adapter.py:622:        cache_hits: list[str] = []
+alphapurify_bridge/adapters/snapshot_adapter.py:625:            cached = self._diagnostic_cache.get_factor_data(
+alphapurify_bridge/adapters/snapshot_adapter.py:626:                name, start, end, *cache_configuration(name)
+alphapurify_bridge/adapters/snapshot_adapter.py:628:            if cached is None:
+alphapurify_bridge/adapters/snapshot_adapter.py:631:                output[name] = cached
+alphapurify_bridge/adapters/snapshot_adapter.py:632:                cache_hits.append(name)
+alphapurify_bridge/adapters/snapshot_adapter.py:645:                "cache_hits": cache_hits,
+alphapurify_bridge/adapters/snapshot_adapter.py:702:            name: {"metrics": 0.0} for name in cache_hits
+alphapurify_bridge/adapters/snapshot_adapter.py:727:                if self.cache_enabled:
+alphapurify_bridge/adapters/snapshot_adapter.py:728:                    self._diagnostic_cache.set_factor_data(
+alphapurify_bridge/adapters/snapshot_adapter.py:729:                        name, start, end, output[name], *cache_configuration(name)
+alphapurify_bridge/adapters/snapshot_adapter.py:742:            "cache_hits": cache_hits,
+alphapurify_bridge/adapters/snapshot_adapter.py:747:    def clear_cache(self) -> None:
+alphapurify_bridge/adapters/snapshot_adapter.py:748:        self._snapshot_cache.clear()
+alphapurify_bridge/adapters/snapshot_adapter.py:749:        self._return_cache.clear()
+alphapurify_bridge/adapters/snapshot_adapter.py:750:        self._diagnostic_cache.clear()
+alphapurify_bridge/utils/neutralization.py:13:    The project cache uses ``code, industry`` while the public helper contract
+backtest.py:15:    "inception": "分指数买卖回测（等同 python backtest.py --mode trade）",
+backtest.py:40:        "--no-refresh-panel",
+backtest.py:52:    if rc == 0 and not args.no_refresh_panel:
+backtest.py:54:            from push import refresh_panel
+backtest.py:56:            path = refresh_panel()
+backtest_buy_signals.py:23:    NDX_INDEX,
+backtest_buy_signals.py:38:from us_index_data import (
+backtest_buy_signals.py:624:US_INDEX_META = {"ndx": NDX_INDEX}
+backtest_buy_signals.py:1431:    print("仅买入回测已移除，请改用: python backtest.py --mode trade")
+backtest_html.py:175:def refresh_daily_advice(path, modules=None, *, generate=None):
+backtest_html.py:948:    function refreshAdviceSidecar() {{
+backtest_html.py:969:      setInterval(refreshAdviceSidecar, 120000);
+backtest_trade_signals.py:258:def _signal_cache_key(row):
+backtest_trade_signals.py:267:def _cached_signal_pair(eval_pair_fn):
+backtest_trade_signals.py:269:    cache = {}
+backtest_trade_signals.py:272:        key = _signal_cache_key(row)
+backtest_trade_signals.py:273:        hit = cache.get(key)
+backtest_trade_signals.py:276:            cache[key] = hit
+backtest_trade_signals.py:304:    return _cached_signal_pair(lambda row, c=index_code: _cn_broad_signals(row, c))
+backtest_trade_signals.py:332:    return _cached_signal_pair(_cyb_signals)
+buy_amount_allocation.py:80:def _load_allocation_disk_cache(fingerprint: str):
+buy_amount_allocation.py:81:    from data_cache import load_json
+buy_amount_allocation.py:93:def _save_allocation_disk_cache(fingerprint: str, result: dict) -> None:
+buy_amount_allocation.py:94:    from data_cache import save_json
+buy_amount_allocation.py:182:            from us_index_data import fetch_snapshot
+buy_amount_allocation.py:206:        code = {"ndx": "NDX"}[key]
+buy_amount_allocation.py:265:    from buy_amount_ranking import _data_cache_fingerprint
+buy_amount_allocation.py:269:        f"{_data_cache_fingerprint()}#live:{_live_quotes_fingerprint(live_quotes)}"
+buy_amount_allocation.py:297:        disk = _load_allocation_disk_cache(light_fp)
+buy_amount_allocation.py:393:    _save_allocation_disk_cache(light_fp, result)
+buy_amount_config.py:17:    "NDX",
+buy_amount_ranking.py:22:def _load_ranking_disk_cache(fingerprint: str):
+buy_amount_ranking.py:23:    from data_cache import load_json
+buy_amount_ranking.py:50:def _save_ranking_disk_cache(fingerprint: str, result: dict) -> None:
+buy_amount_ranking.py:51:    from data_cache import save_json
+buy_amount_ranking.py:101:def _data_cache_fingerprint() -> str:
+buy_amount_ranking.py:172:    fingerprint = _data_cache_fingerprint()
+buy_amount_ranking.py:183:        disk_cached = _load_ranking_disk_cache(fingerprint)
+buy_amount_ranking.py:184:        if disk_cached is not None:
+buy_amount_ranking.py:188:                "result": disk_cached,
+buy_amount_ranking.py:190:            return disk_cached
+buy_amount_ranking.py:202:    fingerprint = _data_cache_fingerprint()
+buy_amount_ranking.py:279:    _save_ranking_disk_cache(fingerprint, result)
+cn_broad_data.py:146:    from data_cache import run_memo
+cn_broad_data.py:149:        return _fetch_cn_broad_snapshot_uncached(index_code, bond_history)
+cn_broad_data.py:154:def _fetch_cn_broad_snapshot_uncached(index_code, bond_history=None):
+config/alphapurify/diagnosis_config.yaml:17:    industry_data_path: cache/dividend_lowvol/stock_industry_sw_l1.csv
+config/buy_amount.py:45:    "NDX": _env_float("NDX_BUY_AMOUNT", BUY_AMOUNT_DEFAULT),
+config/cn_broad.py:3:from functools import lru_cache
+config/cn_broad.py:115:@lru_cache(maxsize=None)
+config/indices.py:26:NDX_INDEX = {"code": "NDX", "name": "纳斯达克100"}
+config/indices.py:27:NDX_MARKET_DATA_START = "2010-01-01"
+config/paths.py:10:DATA_CACHE_DIR = PROJECT_DIR / "cache"
+config/signal.py:17:    for c in os.environ.get("BUY_COOLDOWN_DISABLED_CODES", "NDX").split(",")
+config/us.py:11:# --- 纳斯达克 100（NDX）---
+config/us.py:13:NDX_FORWARD_PE_URL = _env_str(
+config/us.py:14:    "NDX_FORWARD_PE_URL",
+config/us.py:17:NDX_DIVIDEND_PROXY_SYMBOL = _env_str("NDX_DIVIDEND_PROXY_SYMBOL", "QQQ")
+config/us.py:18:NDX_EXPECTED_GROWTH = _env_float("NDX_EXPECTED_GROWTH", 0.0) or None
+config/us.py:19:NDX_FALLBACK_EXPECTED_GROWTH = _env_float("NDX_FALLBACK_EXPECTED_GROWTH", 0.19)
+config/us.py:20:NDX_BUY_FORWARD_PE_PERCENTILE_MAX = _env_float(
+config/us.py:21:    "NDX_BUY_FORWARD_PE_PERCENTILE_MAX", 87
+config/us.py:23:NDX_BUY_RATE_PERCENTILE_MAX = _env_float("NDX_BUY_RATE_PERCENTILE_MAX", 99)
+config/us.py:24:NDX_BUY_RATE_SLOPE_LOOKBACK_DAYS = _env_int("NDX_BUY_RATE_SLOPE_LOOKBACK_DAYS", 21)
+config/us.py:25:NDX_BUY_RATE_MAX_SLOPE = _env_float("NDX_BUY_RATE_MAX_SLOPE", 0.004)
+config/us.py:26:NDX_HISTORY_YEARS = _env_int("NDX_HISTORY_YEARS", 10)
+config/us.py:27:NDX_PERCENTILE_WINDOW = _env_int("NDX_PERCENTILE_WINDOW", 120)
+config/us.py:28:NDX_PERCENTILE_MIN_DAYS = _env_int("NDX_PERCENTILE_MIN_DAYS", 24)
+config/us.py:29:NDX_DAILY_PERCENTILE_WINDOW = _env_int("NDX_DAILY_PERCENTILE_WINDOW", 2520)
+config/us.py:30:NDX_DAILY_PERCENTILE_MIN_DAYS = _env_int("NDX_DAILY_PERCENTILE_MIN_DAYS", 252)
+config/us.py:31:NDX_FRED_NETWORK_TIMEOUT = _env_int("NDX_FRED_NETWORK_TIMEOUT", 10)
+config/us.py:32:NDX_BUY_MAX_ABOVE_LOW_PCT = _env_float("NDX_BUY_MAX_ABOVE_LOW_PCT", 0.38)
+config/us.py:33:NDX_BUY_LOW_LOOKBACK_DAYS = _env_int("NDX_BUY_LOW_LOOKBACK_DAYS", 90)
+config/us.py:34:NDX_BUY_HIGH_LOOKBACK_DAYS = _env_int("NDX_BUY_HIGH_LOOKBACK_DAYS", 252)
+config/us.py:35:NDX_BUY_MIN_DRAWDOWN_FROM_HIGH_PCT = _env_float(
+config/us.py:36:    "NDX_BUY_MIN_DRAWDOWN_FROM_HIGH_PCT", 0.0
+config/us.py:38:NDX_BUY_MAX_YEAR_RANGE_PCT = _env_float("NDX_BUY_MAX_YEAR_RANGE_PCT", 0.68)
+config/us.py:39:NDX_BUY_MID_RANGE_POSITION_PCT = _env_float(
+config/us.py:40:    "NDX_BUY_MID_RANGE_POSITION_PCT", 0.45
+config/us.py:42:NDX_BUY_MID_RANGE_MAX_ABOVE_LOW_PCT = _env_float(
+config/us.py:43:    "NDX_BUY_MID_RANGE_MAX_ABOVE_LOW_PCT", 0.10
+config/us.py:45:NDX_BUY_TREND_MA_DAYS = _env_int("NDX_BUY_TREND_MA_DAYS", BUY_TREND_MA_DAYS)
+config/us.py:46:NDX_BUY_TREND_SLOPE_LOOKBACK_DAYS = _env_int(
+config/us.py:47:    "NDX_BUY_TREND_SLOPE_LOOKBACK_DAYS", BUY_TREND_SLOPE_LOOKBACK_DAYS
+config/us.py:49:NDX_BUY_TREND_MIN_MA_SLOPE_PCT = _env_float(
+config/us.py:50:    "NDX_BUY_TREND_MIN_MA_SLOPE_PCT", -0.02
+config/us.py:52:NDX_BUY_TREND_DOWNTREND_MAX_RANGE_PCT = _env_float(
+config/us.py:53:    "NDX_BUY_TREND_DOWNTREND_MAX_RANGE_PCT", 0.30
+config/us.py:55:NDX_BUY_NEAR_YEAR_LOW_RANGE_PCT = _env_float(
+config/us.py:56:    "NDX_BUY_NEAR_YEAR_LOW_RANGE_PCT", BUY_NEAR_YEAR_LOW_RANGE_PCT
+config/us.py:58:NDX_BUY_NEAR_YEAR_LOW_PE_RELAX = _env_float(
+config/us.py:59:    "NDX_BUY_NEAR_YEAR_LOW_PE_RELAX", BUY_NEAR_YEAR_LOW_PE_RELAX
+config/us.py:61:NDX_BUY_NEAR_YEAR_LOW_RATE_RELAX = _env_float(
+config/us.py:62:    "NDX_BUY_NEAR_YEAR_LOW_RATE_RELAX", 12
+config/vectorbt/backtest_config.yaml:17:  cache_enabled: true
+config/vectorbt/backtest_config.yaml:18:  cache_dir: cache/vectorbt
+cyb_data.py:17:from data_cache import get_or_fetch_dataframe
+cyb_data.py:315:    from data_cache import run_memo
+cyb_data.py:318:    return run_memo(f"cyb:{growth_key}", lambda: _fetch_cyb_snapshot_uncached(expected_growth))
+cyb_data.py:321:def _fetch_cyb_snapshot_uncached(expected_growth=None):
+daily_sync_and_regen.py:10:    python daily_sync_and_regen.py              # 正式：同步 → 判定 → 条件重生成
+daily_sync_and_regen.py:11:    python daily_sync_and_regen.py --dry-run    # 只判定并打印，不实际同步/回测
+daily_sync_and_regen.py:13:日志：output/daily_sync_and_regen.log（追加，位于 .gitignore 的 output/ 下）。
+daily_sync_and_regen.py:25:LOG_PATH = ROOT / "output" / "daily_sync_and_regen.log"
+daily_sync_and_regen.py:62:def should_regenerate(before: str | None, after: str | None) -> bool:
+daily_sync_and_regen.py:109:    if should_regenerate(before, after):
+data_cache.py:24:    """Return whether callers must use local caches without network access."""
+data_cache.py:33:def _raise_missing_offline_cache(kind: str, key: str, path: Path) -> None:
+data_cache.py:35:        f"FUND_OFFLINE=1: missing {kind} cache '{key}' at {path}"
+data_cache.py:66:def cache_path(key: str, ext: str = ".csv", *, subdir: str = "") -> Path:
+data_cache.py:72:def us_cache_path(name: str) -> Path:
+data_cache.py:86:    from duckdb_cache import ensure_duckdb_cache_ready, infer_cache_params, load_dataframe_from_duckdb
+data_cache.py:88:    ensure_duckdb_cache_ready()
+data_cache.py:90:    key, subdir, us = infer_cache_params(path)
+data_cache.py:92:        cached = load_dataframe_from_duckdb(key, subdir=subdir, us=us)
+data_cache.py:93:        if cached is not None and not cached.empty:
+data_cache.py:96:                    if col in cached.columns:
+data_cache.py:97:                        cached[col] = pd.to_datetime(
+data_cache.py:98:                            cached[col], errors="coerce"
+data_cache.py:100:            return cached
+data_cache.py:115:    from duckdb_cache import infer_cache_params, sync_dataframe_to_duckdb
+data_cache.py:117:    key, subdir, us = infer_cache_params(path)
+data_cache.py:125:    from duckdb_cache import infer_cache_params, load_json_from_duckdb
+data_cache.py:127:    key, subdir, us = infer_cache_params(path)
+data_cache.py:129:        from duckdb_cache import load_json_from_duckdb
+data_cache.py:131:        cached = load_json_from_duckdb(key, subdir=subdir, us=us)
+data_cache.py:132:        if cached is not None:
+data_cache.py:133:            return cached
+data_cache.py:148:    from duckdb_cache import infer_cache_params, sync_json_to_duckdb
+data_cache.py:150:    key, subdir, us = infer_cache_params(path)
+data_cache.py:176:    cached: pd.DataFrame | None,
+data_cache.py:182:    if cached is None or cached.empty:
+data_cache.py:185:        return cached.copy()
+data_cache.py:187:    left = cached.copy()
+data_cache.py:201:    # 保留 datetime64，供 merge_asof 等对齐；勿转为 python date（object dtype 会触发 pandas 报错）
+data_cache.py:216:    path = cache_path(key, ".csv", subdir=subdir)
+data_cache.py:217:    cached = load_dataframe(path, parse_dates=parse_dates)
+data_cache.py:220:        if cached is None or cached.empty:
+data_cache.py:221:            _raise_missing_offline_cache("dataframe", key, path)
+data_cache.py:222:        return cached
+data_cache.py:224:    if not force and is_fresh_today(path) and cached is not None and not cached.empty:
+data_cache.py:225:        return cached
+data_cache.py:230:        if cached is not None and not cached.empty:
+data_cache.py:231:            return cached
+data_cache.py:235:        return cached
+data_cache.py:237:    merged = merge_dataframes_by_date(cached, fresh, date_col=date_col)
+data_cache.py:251:    path = cache_path(key, ".json", subdir=subdir)
+data_cache.py:252:    cached = load_json(path)
+data_cache.py:254:        if cached is None and fallback_path and fallback_path.exists():
+data_cache.py:255:            cached = load_json(fallback_path)
+data_cache.py:256:        if cached is None:
+data_cache.py:257:            _raise_missing_offline_cache("JSON", key, path)
+data_cache.py:258:        return cached
+data_cache.py:259:    if not force and is_fresh_today(path) and cached is not None:
+data_cache.py:260:        return cached
+data_cache.py:267:        if cached is not None:
+data_cache.py:268:            return cached
+data_cache.py:270:            cached = load_json(fallback_path)
+data_cache.py:271:            if cached is not None:
+data_cache.py:272:                return cached
+data_cache.py:284:    path = us_cache_path(name if name.endswith(".csv") else f"{name}.csv")
+data_cache.py:285:    cached = load_dataframe(path, parse_dates=parse_dates)
+data_cache.py:288:        if cached is None or cached.empty:
+data_cache.py:289:            _raise_missing_offline_cache("US dataframe", name, path)
+data_cache.py:290:        return cached
+data_cache.py:292:    if not force and is_fresh_today(path) and cached is not None and not cached.empty:
+data_cache.py:293:        return cached
+data_cache.py:298:        if cached is not None and not cached.empty:
+data_cache.py:299:            return cached
+data_cache.py:303:        return cached
+data_cache.py:305:    merged = merge_dataframes_by_date(cached, fresh, date_col=date_col)
+data_cache.py:312:    path = us_cache_path(name)
+data_cache.py:313:    cached = load_json(path)
+data_cache.py:315:        if cached is None:
+data_cache.py:316:            _raise_missing_offline_cache("US JSON", name, path)
+data_cache.py:317:        return cached
+data_cache.py:318:    if not force and is_fresh_today(path) and cached is not None:
+data_cache.py:319:        return cached
+data_cache.py:325:        if cached is not None:
+data_cache.py:326:            return cached
+data_sources.py:56:HISTORY_OF_MARKET_NDX_FORWARD_PE_URL = (
+data_sources.py:64:"""纳斯达克 ETF 摘要（用于 QQQ 股息率代理 NDX）"""
+data_sources.py:87:"""美股指数静态历史数据。symbol 示例：.INX（标普 500）、.NDX（纳斯达克 100）"""
+data_sources.py:230:        "used_by": ["us_index_data.fetch_us10y_history"],
+data_sources.py:237:        "url": HISTORY_OF_MARKET_NDX_FORWARD_PE_URL,
+data_sources.py:241:        "used_by": ["us_index_data.fetch_pe_payload", "us_index_signal"],
+data_sources.py:242:        "env_override": "NDX_FORWARD_PE_URL",
+data_sources.py:252:        "used_by": ["us_index_data.fetch_dividend_yield_proxy（ndx）"],
+data_sources.py:253:        "env_override": "NDX_DIVIDEND_PROXY_SYMBOL",
+data_sources.py:254:        "notes": "以 QQQ 股息率近似 NDX；成长指数分红参考价值有限，仅作辅助展示。",
+data_sources.py:263:        "used_by": ["美股宽基回测（纳斯达克 100，基日 1985-01-31）", "us_index_data.fetch_price_history"],
+data_sources.py:270:        "url": sina_us_index_url(".NDX"),
+data_sources.py:275:        "akshare": "ak.index_us_stock_sina(symbol='.NDX')",
+data_sources.py:358:        "notes": "非公网 HTTP；需本机运行 StockDB 服务。同步脚本：python sync_stockdb_to_duckdb.py。",
+data_sources.py:388:        "used_by": ["us_index_data.fetch_us10y_history（FRED 失败时回退）"],
+dividend_data.py:347:    from data_cache import run_memo
+dividend_data.py:352:        lambda: _evaluate_buy_signal_uncached(
+dividend_data.py:358:def _evaluate_buy_signal_uncached(
+docs/duckdb.md:7:本项目将行情与缓存数据统一存入 DuckDB，与 `cache/` 目录 CSV/JSON **双写**，读取时**优先 DuckDB**，不可用时回退 CSV。
+docs/duckdb.md:112:| `cyb_pe_monthly` | `cache/cyb/cyb_pe_szse.csv` | index_close, pe |
+docs/duckdb.md:113:| `cyb_board` | `cache/cyb/cyb_pb.csv`、`cyb_dividend.csv` | pb, pb_equal, pb_median, dividend_yield |
+docs/duckdb.md:114:| `cyb_index` | `cache/cyb/cyb_price.csv` | open, high, low, close, volume |
+docs/duckdb.md:129:| `cache/cn/bond_yield_history.csv` | bond_yield |
+docs/duckdb.md:161:`duckdb_cache.py` 负责双写/回读，映射规则：
+docs/duckdb.md:165:| `cache/cn/bond_yield_history.csv` | `cn_bond_yield:cn` |
+docs/duckdb.md:166:| `cache/cn/index_perf_{code}.csv` | `cn_index_perf:{code}` |
+docs/duckdb.md:167:| `cache/cn/indicator_{code}.csv` | `cn_index_indicator` 表 |
+docs/duckdb.md:168:| `cache/cyb/cyb_*.csv` | `cyb_pe_monthly` / `cyb_board` / `cyb_index` |
+docs/duckdb.md:169:| `cache/us/*.csv` | `us_index_daily` / `us10y` / `fred` |
+docs/duckdb.md:170:| `cache/us/*.json` | `kv_snapshot` + 部分写入 `us_index_pe` |
+docs/duckdb.md:180:python sync_market_duckdb.py
+docs/duckdb.md:183:python sync_market_duckdb.py --force
+docs/duckdb.md:186:python sync_market_duckdb.py --network-only    # 国债/中证/创业板/美股
+docs/duckdb.md:187:python sync_market_duckdb.py --stockdb-only    # StockDB 不复权 + 前复权 close
+docs/duckdb.md:188:python sync_market_duckdb.py --import-only     # 仅 CSV → DuckDB
+docs/duckdb.md:191:python sync_stockdb_to_duckdb.py
+docs/duckdb.md:192:python sync_stockdb_to_duckdb.py --qfq-only    # 仅前复权 close
+docs/duckdb.md:203:# 从 cache/ 一次性导入 CSV/JSON
+docs/duckdb.md:204:python sync_market_duckdb.py --import-only
+docs/duckdb.md:207:python sync_stockdb_to_duckdb.py --force
+docs/duckdb.md:210:python scripts/verify_duckdb.py
+docs/duckdb.md:213:`sync_data_cache.py` 仍可用于仅更新公网 CSV 缓存（不写入 DuckDB）。
+docs/duckdb.md:222:| `duckdb_cache.py` | CSV 缓存与 DuckDB 的双写/回读映射 |
+docs/duckdb.md:224:| `data_cache.py` | 统一缓存层，自动优先读 DuckDB |
+docs/duckdb.md:228:```python
+docs/stockdb_vs_rqalpha.md:33:| `INDX`（指数） | 8,048 | 含宽基、行业、主题等 |
+docs/stockdb_vs_rqalpha.md:86:| 指数 `INDX` | `datetime, open, high, low, close, volume, total_turnover`（**7**，无涨跌停） |
+docs/stockdb_vs_rqalpha.md:391:- StockDB 接口文档：`D:\repository\stockdb\调用方式\python\AI策略python开发接口文档.md`
+duckdb_cache.py:1:"""CSV 缓存键与 DuckDB 统一时序模型的映射；供 data_cache 双写/回读。"""
+duckdb_cache.py:26:def ensure_duckdb_cache_ready(*, verbose: bool = False) -> bool:
+duckdb_cache.py:129:def infer_cache_params(path: Path) -> tuple[str, str, bool]:
+duckdb_cache.py:353:def import_csv_tree(cache_root: Path | None = None) -> list[str]:
+duckdb_cache.py:354:    """一次性把 cache/cn、cache/cyb、cache/us 导入 DuckDB。"""
+duckdb_cache.py:357:    root = cache_root or DATA_CACHE_DIR
+duckdb_market.py:19:from duckdb_cache import ensure_duckdb_cache_ready
+duckdb_market.py:57:    return ensure_duckdb_cache_ready()
+index_meta.py:9:    NDX_INDEX,
+index_meta.py:10:    NDX_MARKET_DATA_START,
+index_meta.py:23:    "NDX": NDX_MARKET_DATA_START.replace("-", ""),
+index_meta.py:76:    labels.append((NDX_INDEX["code"], NDX_INDEX["name"]))
+live_snapshot.py:41:    if index_code == "NDX":
+live_snapshot.py:42:        from us_index_data import _cfg
+market_data.py:24:from data_cache import get_or_fetch_dataframe, get_or_fetch_json
+market_data.py:105:    from data_cache import cache_path, is_fresh_today, load_dataframe, merge_dataframes_by_date, save_dataframe
+market_data.py:109:    path = cache_path(key, subdir="cn")
+market_data.py:110:    cached = load_dataframe(path)
+market_data.py:111:    if cached is not None and not cached.empty:
+market_data.py:112:        cached = cached.copy()
+market_data.py:113:        cached["date"] = pd.to_datetime(cached["date"]).dt.date
+market_data.py:115:    if not force and is_fresh_today(path) and cached is not None and not cached.empty:
+market_data.py:116:        return cached
+market_data.py:122:    if cached is None or cached.empty:
+market_data.py:125:        dmin = pd.to_datetime(cached["date"]).min().date()
+market_data.py:126:        dmax = pd.to_datetime(cached["date"]).max().date()
+market_data.py:135:    merged = cached
+market_data.py:151:    return cached
+market_data.py:217:    from data_cache import cache_path, load_dataframe, save_dataframe
+market_data.py:219:    path = cache_path("bond_yield_history", subdir="cn")
+market_data.py:220:    cached = load_dataframe(path)
+market_data.py:221:    if cached is not None and len(cached) < 2000:
+market_data.py:224:            if fresh is not None and len(fresh) > len(cached):
+notebooks/01_Data_Exploration.ipynb:117:   "language": "python",
+notebooks/01_Data_Exploration.ipynb:118:   "name": "python3"
+notebooks/01_Data_Exploration.ipynb:121:   "name": "python",
+notebooks/04_Factor_Combination.ipynb:125:   "language": "python",
+notebooks/04_Factor_Combination.ipynb:126:   "name": "python3"
+notebooks/04_Factor_Combination.ipynb:129:   "name": "python",
+notebooks/06_Factor_Diagnosis.ipynb:75:  "kernelspec": {"display_name": "Python 3 (.venv-vectorbt)", "language": "python", "name": "python3"},
+notebooks/06_Factor_Diagnosis.ipynb:76:  "language_info": {"name": "python", "version": "3.10"}
+notebooks/templates/backtest_template.ipynb:94:   "language": "python",
+notebooks/templates/backtest_template.ipynb:95:   "name": "python3"
+notebooks/templates/backtest_template.ipynb:98:   "name": "python",
+push.example.env:16:# NDX_BUY_AMOUNT=100
+push.example.env:30:# BUY_COOLDOWN_DISABLED_CODES=NDX
+push.example.env:75:# --- 纳斯达克 100 NDX ---
+push.example.env:76:# NDX_BUY_FORWARD_PE_PERCENTILE_MAX=75
+push.example.env:77:# NDX_BUY_RATE_PERCENTILE_MAX=99
+push.example.env:78:# NDX_FALLBACK_EXPECTED_GROWTH=0.19
+push.example.env:79:# NDX_BUY_MAX_ABOVE_LOW_PCT=0.14
+push.example.env:80:# NDX_BUY_LOW_LOOKBACK_DAYS=90
+push.example.env:81:# NDX_BUY_MIN_DRAWDOWN_FROM_HIGH_PCT=0.10
+push.example.env:82:# NDX_BUY_MAX_YEAR_RANGE_PCT=0.68
+push.example.env:87:# NDX_FORWARD_PE_URL=https://historyofmarket.com/api/ndx/forward-pe.json
+push.py:11:    refresh_daily_advice,
+push.py:19:def refresh_panel(modules=None):
+push.py:21:    path = refresh_daily_advice(PANEL_PATH, modules=modules)
+push.py:52:        path = refresh_panel(modules=args.modules)
+realtime_quote.py:12:from data_cache import offline_mode_enabled
+realtime_quote.py:20:    "NDX": "usNDX",
+report.py:115:    from us_index_data import fetch_snapshot
+report.py:119:    code = {"ndx": "NDX"}[key]
+report.py:162:    from data_cache import clear_run_memo
+run_push.bat:5:python "%~dp0push.py" >> "%~dp0logs\push.log" 2>&1
+run_report.bat:5:python "%~dp0report.py" %*
+run_sync_market_duckdb.bat:6:python "%~dp0sync_market_duckdb.py" >> "%~dp0logs\sync_market_duckdb.log" 2>&1
+run_sync_stockdb.bat:6:python "%~dp0sync_stockdb_to_duckdb.py" >> "%~dp0logs\sync_stockdb.log" 2>&1
+run_sync_then_optimize.bat:7:python "%~dp0scripts\run_sync_then_optimize.py" %*
+scripts/archive_output.bat:17:echo 完成。重跑回测: python backtest.py -m inception
+scripts/backtest_excluding_year.py:1:#!/usr/bin/env python
+scripts/backtest_volatility_quantiles.py:1:#!/usr/bin/env python
+scripts/backtest_with_deployment.py:1:#!/usr/bin/env python
+scripts/compare_ablation_results.py:1:#!/usr/bin/env python
+scripts/compare_perf_baselines.py:1:#!/usr/bin/env python
+scripts/compute_decay_rate.py:1:#!/usr/bin/env python
+scripts/compute_factor_t_stats.py:1:#!/usr/bin/env python
+scripts/compute_holding_matrix.py:1:#!/usr/bin/env python
+scripts/data_crosscheck.py:16:from data_cache import get_or_fetch_dataframe, get_or_fetch_us_json
+scripts/data_crosscheck.py:208:    """Barron's Birinyi Forward PE 最新快照（SPX / NDX，周频）。"""
+scripts/data_crosscheck.py:311:    from us_index_data import fetch_pe_payload
+scripts/export_to_parquet.py:1:#!/usr/bin/env python
+scripts/export_to_parquet.py:7:  python scripts/export_to_parquet.py --scope all --resume
+scripts/export_to_parquet.py:8:  python scripts/export_to_parquet.py --scope a_share --resume
+scripts/export_to_parquet.py:9:  python scripts/export_to_parquet.py --limit 100
+scripts/export_to_parquet.py:204:def _save_stock_codes_cache(codes: list[str], scope: str) -> None:
+scripts/export_to_parquet.py:234:                _save_stock_codes_cache(codes, scope)
+scripts/export_to_parquet.py:244:def _list_codes_from_cache_file(scope: str = "all") -> list[str]:
+scripts/export_to_parquet.py:251:    cached_scope = data.get("scope") if isinstance(data, dict) else None
+scripts/export_to_parquet.py:252:    if scope == "all" and cached_scope != "all":
+scripts/export_to_parquet.py:255:            cached_scope or "（无）",
+scripts/export_to_parquet.py:258:    if cached_scope and cached_scope != scope:
+scripts/export_to_parquet.py:261:            cached_scope,
+scripts/export_to_parquet.py:315:        "cache": lambda: _list_codes_from_cache_file(scope),
+scripts/export_to_parquet.py:322:        order = ["stockdb", "cache", "parquet_securities", "bundle"]
+scripts/export_to_parquet.py:646:        if item.get("type") not in ("CS", "INDX"):
+scripts/export_to_parquet.py:975:        choices=["stockdb", "cache", "parquet_securities", "bundle"],
+scripts/factor_builder.py:38:RISK_CSV_PATH = ROOT / "cache" / "dividend_lowvol" / "risk_hist_merged.csv"
+scripts/factor_builder.py:39:INDUSTRY_CSV_PATH = ROOT / "cache" / "dividend_lowvol" / "stock_industry_sw_l1.csv"
+scripts/factor_builder.py:89:                "cache/dividend_lowvol/risk_hist_merged.csv",
+scripts/factor_builder.py:90:                "cache/dividend_lowvol/stock_industry_sw_l1.csv",
+scripts/factor_builder.py:101:                "cache/dividend_lowvol/risk_hist_merged.csv",
+scripts/factor_builder.py:102:                "cache/dividend_lowvol/stock_industry_sw_l1.csv",
+scripts/factor_builder.py:112:            "depends_on": ["cache/dividend_lowvol/risk_hist_merged.csv"],
+scripts/factor_builder.py:646:def _refresh_manifest_stats(
+scripts/factor_builder.py:723:    _refresh_manifest_stats(con, manifest, factor_name, computed_at)
+scripts/factor_builder_extended.py:37:INDUSTRY_PATH = ROOT / "cache" / "dividend_lowvol" / "stock_industry_sw_l1.csv"
+scripts/factor_builder_extended.py:38:LEGACY_FINANCIAL_CACHE = ROOT / "cache" / "fusion_v2" / "fundamentals"
+scripts/factor_builder_extended.py:269:def _cache_path(table_name: str, period: str) -> Path:
+scripts/factor_builder_extended.py:273:def _legacy_cache_path(table_name: str, period: str) -> Path:
+scripts/factor_builder_extended.py:333:def _duckdb_period_cached(table_name: str, period: str) -> bool:
+scripts/factor_builder_extended.py:372:def _import_legacy_financial_cache() -> None:
+scripts/factor_builder_extended.py:381:            target = _cache_path(table_name, period)
+scripts/factor_builder_extended.py:433:    refresh: bool = False,
+scripts/factor_builder_extended.py:436:    _import_legacy_financial_cache()
+scripts/factor_builder_extended.py:442:            target = _cache_path(table_name, period)
+scripts/factor_builder_extended.py:444:            if target.is_file() and not refresh:
+scripts/factor_builder_extended.py:446:            elif not refresh:
+scripts/factor_builder_extended.py:450:            if frame.empty or refresh:
+scripts/factor_builder_extended.py:791:                "cache/dividend_lowvol/stock_industry_sw_l1.csv",
+scripts/factor_builder_extended.py:808:    refresh_fundamentals: bool = False,
+scripts/factor_builder_extended.py:821:            start, end, refresh=refresh_fundamentals, retries=retries
+scripts/factor_builder_extended.py:863:    parser.add_argument("--refresh-fundamentals", action="store_true")
+scripts/factor_builder_extended.py:874:        refresh_fundamentals=args.refresh_fundamentals,
+scripts/factor_quantile_diagnosis.py:1:#!/usr/bin/env python
+scripts/incremental_capital_test.py:1:#!/usr/bin/env python
+scripts/run_factor_diagnosis.py:1:#!/usr/bin/env python
+scripts/scan_fusion_weights_extended.py:1:#!/usr/bin/env python
+scripts/sync_parquet.bat:8:echo 仅 A 股：python scripts\export_to_parquet.py --scope a_share --resume
+scripts/sync_parquet.bat:9:echo 试点：python scripts\export_to_parquet.py --limit 100
+scripts/sync_parquet.bat:12:python scripts\export_to_parquet.py %*
+scripts/update_orthogonality_report.py:1:#!/usr/bin/env python
+scripts/validate_data_baostock.py:311:def check_bond_yield(*, refresh: bool = False) -> dict:
+scripts/validate_data_baostock.py:313:    if refresh:
+scripts/validate_data_baostock.py:315:        from data_cache import cache_path, save_dataframe
+scripts/validate_data_baostock.py:325:            save_dataframe(cache_path("bond_yield_history", subdir="cn"), fresh)
+scripts/validate_data_baostock.py:445:        "--refresh-bond",
+scripts/validate_data_baostock.py:551:    bond = check_bond_yield(refresh=args.refresh_bond)
+scripts/validate_data_baostock.py:623:    if not args.refresh_bond:
+scripts/validate_data_baostock.py:625:        print("提示: 若国债行数仍偏少，请运行 python scripts/validate_data_baostock.py --refresh-bond")
+scripts/verify_duckdb.py:12:from duckdb_cache import ensure_duckdb_cache_ready
+scripts/verify_duckdb.py:25:    if not ensure_duckdb_cache_ready(verbose=True):
+scripts/verify_factor_diagnosis.py:1:#!/usr/bin/env python
+scripts/walk_forward_validation.py:1:#!/usr/bin/env python
+scripts/walk_forward_validation.py:9:  python scripts/walk_forward_validation.py --window 3 --step 1
+setup_sync_task.bat:45:echo   python sync_market_duckdb.py
+setup_sync_task.bat:47:echo   python sync_stockdb_to_duckdb.py
+setup_task.bat:64:echo   python report.py
+setup_task.bat:66:echo   python push.py
+signal_backtest_overlay.py:12:def clear_signal_caches() -> None:
+signal_backtest_overlay.py:13:    if hasattr(config.get_cn_broad_signal_config, "cache_clear"):
+signal_backtest_overlay.py:14:        config.get_cn_broad_signal_config.cache_clear()
+signal_backtest_overlay.py:45:        clear_signal_caches()
+signal_backtest_overlay.py:63:        clear_signal_caches()
+sync_data_cache.py:10:from data_cache import offline_mode_enabled
+sync_data_cache.py:26:from us_index_data import (
+sync_data_cache.py:32:    trim_us_index_cache,
+sync_data_cache.py:143:    _sync_step("美股缓存整理", trim_us_index_cache, failures)
+sync_data_cache.py:221:    print("  请运行统一同步: python sync_market_duckdb.py")
+sync_data_cache.py:222:    print("  （或收盘后 StockDB: python sync_stockdb_to_duckdb.py）")
+sync_data_cache.py:223:    print("\n缓存目录: cache/（当日已同步则跳过重拉，次日自动增量更新）")
+sync_market_duckdb.py:4:推荐入口（替代单独调用 sync_data_cache / sync_stockdb / import_cache）::
+sync_market_duckdb.py:6:    python sync_market_duckdb.py              # 全量日常同步
+sync_market_duckdb.py:7:    python sync_market_duckdb.py --force      # 强制刷新公网缓存
+sync_market_duckdb.py:8:    python sync_market_duckdb.py --stockdb-only
+sync_market_duckdb.py:9:    python sync_market_duckdb.py --import-only
+sync_market_duckdb.py:20:from duckdb_cache import import_csv_tree
+sync_market_duckdb.py:29:    # sync_data_cache 末尾 DuckDB 段由本脚本统一处理，避免重复
+sync_market_duckdb.py:30:    from sync_data_cache import (
+sync_market_duckdb.py:68:def _phase_import_cache() -> None:
+sync_market_duckdb.py:72:    print("\n[cache/cn + cyb + us]", flush=True)
+sync_market_duckdb.py:105:    import_cache: bool = True,
+sync_market_duckdb.py:114:    if import_cache:
+sync_market_duckdb.py:115:        _phase_import_cache()
+sync_market_duckdb.py:158:            _phase_import_cache()
+sync_market_duckdb.py:164:                import_cache=True,
+sync_stockdb_to_duckdb.py:116:        cached = _list_codes_from_duckdb(conn, scope)
+sync_stockdb_to_duckdb.py:117:        if cached:
+sync_stockdb_to_duckdb.py:118:            print(f"  StockDB 列表失败，回退 DuckDB 已注册 {len(cached)} 只: {exc}", flush=True)
+sync_stockdb_to_duckdb.py:119:            return cached, "duckdb"
+tests/test_alphapurify_bridge.py:86:def test_industry_neutralization_supports_cache_schema_and_preserves_index(tmp_path):
+tests/test_alphapurify_bridge.py:175:def test_factor_data_cache_is_bounded_lru():
+tests/test_alphapurify_bridge.py:176:    cache = FactorDataCache[int](max_entries=2)
+tests/test_alphapurify_bridge.py:177:    cache.set("a", 1)
+tests/test_alphapurify_bridge.py:178:    cache.set("b", 2)
+tests/test_alphapurify_bridge.py:179:    assert cache.get("a") == 1
+tests/test_alphapurify_bridge.py:180:    cache.set("c", 3)
+tests/test_alphapurify_bridge.py:181:    assert cache.get("b") is None
+tests/test_alphapurify_bridge.py:182:    assert cache.get("a") == 1
+tests/test_alphapurify_bridge.py:183:    assert cache.get("c") == 3
+tests/test_alphapurify_bridge.py:186:def test_factor_data_cache_supports_factor_date_keys():
+tests/test_alphapurify_bridge.py:187:    cache = FactorDataCache[dict](max_entries=2)
+tests/test_alphapurify_bridge.py:188:    cache.set_factor_data("alpha", "2024-01-01", "2024-01-31", {"rows": 10}, (1, 5), 10)
+tests/test_alphapurify_bridge.py:189:    assert cache.get_factor_data("alpha", "2024-01-01", "2024-01-31", (1, 5), 10) == {"rows": 10}
+tests/test_alphapurify_bridge.py:190:    assert cache.get_factor_data("alpha", "2024-02-01", "2024-02-29", (1, 5), 10) is None
+tests/test_alphapurify_bridge.py:236:def test_runner_profile_reports_cache_hit_without_changing_values(tmp_path):
+tests/test_vectorbt_workbench.py:74:def test_all_workbench_notebooks_have_valid_python_cells():
+us_index_data.py:20:    NDX_FORWARD_PE_URL,
+us_index_data.py:21:    NDX_INDEX,
+us_index_data.py:25:from data_cache import (
+us_index_data.py:36:    us_cache_path,
+us_index_data.py:55:        "index": NDX_INDEX,
+us_index_data.py:56:        "forward_pe_url": NDX_FORWARD_PE_URL,
+us_index_data.py:57:        "pe_cache": "ndx_forward_pe.json",
+us_index_data.py:59:        "akshare_symbol": ".NDX",
+us_index_data.py:60:        "price_cache": "ndx_price_akshare.csv",
+us_index_data.py:61:        "dividend_proxy": config.NDX_DIVIDEND_PROXY_SYMBOL,
+us_index_data.py:62:        "dividend_cache": "ndx_qqq_dividend_yield.json",
+us_index_data.py:101:def trim_us_index_cache() -> list[str]:
+us_index_data.py:106:    ndx_cut = pd.Timestamp(get_index_base_date_iso(NDX_INDEX["code"]))
+us_index_data.py:110:        path = us_cache_path(name)
+us_index_data.py:132:        path = us_cache_path(name)
+us_index_data.py:173:    cache_name = f"fred_{series_id}.csv"
+us_index_data.py:174:    path = us_cache_path(cache_name)
+us_index_data.py:175:    cached_text = load_text(path)
+us_index_data.py:180:        if not cached_text:
+us_index_data.py:181:            raise RuntimeError(f"FUND_OFFLINE=1: missing FRED {series_id} cache at {path}")
+us_index_data.py:182:        return cached_text
+us_index_data.py:184:    if is_fresh_today(path) and cached_text:
+us_index_data.py:185:        return cached_text
+us_index_data.py:198:        if cached_text:
+us_index_data.py:199:            return cached_text
+us_index_data.py:253:        spec["pe_cache"],
+us_index_data.py:296:    return get_or_fetch_us_dataframe(spec["price_cache"], _download)
+us_index_data.py:348:        data = get_or_fetch_us_json(spec["dividend_cache"], _fetch)
+us_index_data.py:551:    from data_cache import run_memo
+us_index_data.py:556:        lambda: _fetch_snapshot_uncached(key, expected_growth),
+us_index_data.py:560:def _fetch_snapshot_uncached(key: str, expected_growth=None):
+vbt/adapters/data_loader.py:61:        financial_history_path: str | Path = ROOT / "cache/dividend_lowvol/risk_hist_merged.csv",
+vbt/adapters/data_loader.py:64:        cache_enabled: bool = True,
+vbt/adapters/data_loader.py:65:        cache_dir: str | Path = ROOT / "cache/vectorbt",
+vbt/adapters/data_loader.py:71:        self.cache_enabled = bool(cache_enabled)
+vbt/adapters/data_loader.py:72:        self.cache_dir = Path(cache_dir).resolve()
+vbt/adapters/data_loader.py:76:        self._cache: dict[tuple, VBTData] = {}
+vbt/adapters/data_loader.py:77:        self._aligned_cache: dict[tuple, VBTData] = {}
+vbt/adapters/data_loader.py:113:        if self.cache_enabled and key in self._cache:
+vbt/adapters/data_loader.py:114:            return self._cache[key]
+vbt/adapters/data_loader.py:229:        self.price_loader._long_cache.clear()
+vbt/adapters/data_loader.py:231:        if self.cache_enabled:
+vbt/adapters/data_loader.py:232:            self._cache[key] = result
+vbt/adapters/price_loader.py:5:from functools import lru_cache
+vbt/adapters/price_loader.py:18:DEFAULT_INDUSTRY_PATH = ROOT / "cache/dividend_lowvol/stock_industry_sw_l1.csv"
+vbt/adapters/price_loader.py:73:        self._long_cache: dict[tuple, pd.DataFrame] = {}
+vbt/adapters/price_loader.py:90:        cached = self._long_cache.get(key)
+vbt/adapters/price_loader.py:91:        if cached is not None:
+vbt/adapters/price_loader.py:92:            return cached.copy()
+vbt/adapters/price_loader.py:127:        self._long_cache[key] = frame
+vbt/adapters/price_loader.py:174:    @lru_cache(maxsize=8)
+vbt/adapters/price_loader.py:186:    @lru_cache(maxsize=1)
+vbt/adapters/price_loader.py:196:    @lru_cache(maxsize=1)
+vbt/adapters/price_loader.py:218:    @lru_cache(maxsize=1)
+vbt/adapters/price_loader.py:247:    @lru_cache(maxsize=1)
+vbt/engine/parameter_scan.py:188:        # Threads share the read-only factor matrices and the strategy's rank cache,
+vbt/engine/parameter_scan.py:198:        # The complete-rule context includes production caches and temporary
+
+

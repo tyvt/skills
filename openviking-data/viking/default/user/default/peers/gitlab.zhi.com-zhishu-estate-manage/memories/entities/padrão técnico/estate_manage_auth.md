@@ -1,3 +1,6 @@
+# estate manage auth（实体记录）
+
+
 # estate_manage_auth
 O fluxo de autenticação do estate-manage valida tokens JWT consultando a sessão de login no Redis antes de aceitar chamadas de API.
 
@@ -16,7 +19,6 @@ O fluxo de autenticação do estate-manage valida tokens JWT consultando a sess�
 - Em 2026-12-09, os tokens `0fd415cb` e `1bd40baf` tinham assinatura JWT válida, mas suas sessões não existiam no Redis conectado ao gateway e ao serviço local; a causa foi ambiente de emissão/session Redis diferente, não expiração do token nem código do zhi2-autonomy.
 - Para evitar 401 nesse cenário, é necessário fazer login pela página frontend correspondente ao gateway, para que a sessão do novo token seja gravada no mesmo Redis usado pelo backend.
 - O usuário corrigiu que o serviço iniciado localmente não precisa de alterações Redis; alterações locais de hosts e portproxy feitas para depuração foram revertidas, e os logs locais subsequentes mostraram `RedisCommandTimeoutException` e falha de reconexão a `redis:6379` após essa remoção.
-
 
 <!-- MEMORY_FIELDS
 {

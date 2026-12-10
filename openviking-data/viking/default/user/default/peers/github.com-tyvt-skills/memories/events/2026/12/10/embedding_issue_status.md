@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the user reported recurring OpenViking embedding crashes and suspected the Ollama vector model. Verification showed that the earlier max_concurrent=2 mitigation and bge-m3-ov LiteLLM embedding config were already active, while service checks did not identify a root cause or fix.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我发现我的ollama的向量模型可能有问题，openving在embding的时候很容器挂了，你排查一下是不是，看看有没有什么解决方法，因为我感觉模型占用的CPU和内存并不高，有没有提升空间？
@@ -64,6 +64,7 @@ ollama app 13040 968.52
 </content>
 ...
 **assistant [peer=github.com-tyvt-skills]**: Config shows `max_concurrent: 2` is already applied — so the old mitigation is in place, yet crashes persist. Let me get exact log line counts and inspect the most recent entries.
+
 
 <!-- MEMORY_FIELDS
 {

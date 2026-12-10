@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the handoff recorded that body indices 165-204 had been translated and written back in batches 9 and 10; each apply reported ok=20, fail=0, skip=0, and trans_status advanced to 205.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...3: - hop15 接续 hop14 未完成项：正文 idx 165–184（batch9）与 185–204（batch10）共 40 条中文化写回成功（两次 APPLY=True ok=20/fail=0/skip=0），trans_status 165→205 行。
@@ -9,6 +9,7 @@ On 2026-12-10, the handoff recorded that body indices 165-204 had been translate
 ...
 **user [peer=github.com-tyvt-skills]**: ...15: - hop14（不重做）：正文 idx 145–164 写回，trans_status 145→165。
 16: - **hop15 新增**：正文 idx 165–184（batch9）+ 185–204（batch10）共 40 条写回。`ov_export_nat.py <off> 20` → `to_translate_batch.json` → 主模型直译经 `ov_write_b9.py` / `ov_write_b10.py`（均 20/20 hasCJK=True、noCJK=[]；反引号 token 逐字校验 lostTokens={}；197 的 U+2192 箭头从原文 `ord(c)==0x2192` 抽取原样保留）→ `ov_assemble_batch.py <绝对路径> assembled_batchN.json` → `ov_apply_trans.py <绝对路径> --apply`，两次均 `APPLY=True {'ok':20,'fail':0,'skip':0} total=20`。trans_status 现 205 行。...
+
 
 <!-- MEMORY_FIELDS
 {

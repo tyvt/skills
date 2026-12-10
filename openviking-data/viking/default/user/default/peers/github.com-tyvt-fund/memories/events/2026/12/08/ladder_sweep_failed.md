@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 加仓阶梯参数敏感性扫描于 2026-12-08 失败，报 KeyError '000688'，因为对 config.get_addon_ladder 的全局补丁也影响了非分红指数 000688（科创50）。
 # 2026-12-08（周二）聊天记录：
 **user [peer=github.com-tyvt-fund]**: EXIT=1

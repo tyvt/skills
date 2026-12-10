@@ -1,3 +1,6 @@
+# Agency Record Change Detail（记录）
+
+
 # Agency Record Change Detail
 AgencyRecordChangeDetail is the Vue detail page for agency institution record change applications and records in zhi2-web-admin.
 
@@ -23,6 +26,7 @@ AgencyRecordChangeDetail is the Vue detail page for agency institution record ch
 ## Validation Rules
 - Required fields: `companyName`, `uniformSocialCreditCode`, `administrativeArea`, `companyType`, `registeredAddress`, `registeredAssets`, `legalPersonName`, `legalPersonIdType`, `legalPersonIdNumber`, `legalPersonPhone`, `adminName`, `adminPhone`, `adminIdType`, and `adminIdNumber`; `legalPersonPhone` and `officePhone` use `patterns.contactPhone` with message `请输入正确的联系电话`.
 - When `isLeaseOrgan` is false, `brandId` is required; `officePhone` has only the `contactPhone` pattern rule.
+
 
 <!-- MEMORY_FIELDS
 {

@@ -1,14 +1,17 @@
-# HANDOFF-CHAIN-story1546-fe-be-dev-hop24
-2026-12-09 read hop24 nine-section handoff for the story1546 C-end rental full-stack task, recording the mock similarity verification state and its front-end gate boundaries.
+# HANDOFF-CHAIN-story1546-fe-be-dev-hop24（实体记录）
 
-## Handoff and goal
+
+# HANDOFF-CHAIN-story1546-fe-be-dev-hop24
+2026-12-09 read hop24 nine-section handoff for the story1546 C-end rental full-stack task, recording the mock similarity 验证 state and its front-end gate boundaries.
+
+## 交接 and goal
 - Path `D:/plan/苏州市房地产检测V3后端仓库/HANDOFF-CHAIN-story1546-fe-be-dev-hop24-20261209-1731.md`; revision=`911393b2d070c0035cdf7b8d68f4a1b80944e42ad680865949129f90188f928b`, 15181 bytes, 88 lines; previous evidence is in hop22.
 - chain_id=story1546-fe-be-dev, hop=24; hop23 triggered handoff by 150k>150k equivalent cost (including cache reread), 4k output>3k, and reasoning-watchdog; step boundary with no build/commit/ask in progress.
 - Original goal verbatim: "synchronously start front-end and back-end development".
 - Acceptance: 7 back-end compiles, 12-page front-end gate (screenshot comparison 100% restores the design, navbar follows the user's new default-bar decision), and 3.1–3.11 API integration.
 - hop21 user instruction, then current P0: "use mock data to compare similarity page by page".
 
-## Completed verification
+## Completed 验证
 - 24 PNGs compared design vs implementation mock states (`$TEMP/story1546-verify/hop23-mock-20261209-172827/`): design/impl for 12 pages, 390×844 viewport, including `collage-all.png` (1240×5562) and `collage-data3.png` (664×2334).
 - Mock injection confirmed by DOM index using native setter plus input/change events, not placeholders; stepHouseInfo returned `{filled:10,total:10}`; scripts are in `$TEMP/story1546-verify/hop23-mocks/`, reusable batch script `$TEMP/ab-mock-compare.sh`.
 - Three reliable data-page similarities: stepHouseInfo about 95 (last digit 4 of ID number suspected truncation, needs zoom check), stepLeaser about 97 (only date separator / vs -), addPersonInfo about 98.
@@ -26,8 +29,6 @@
 - Schedule handoffs with DTSTART current+10–20 seconds (≤30s); hop24 used `date -u -d '+8 hours +15 seconds'`, target=new_once, and a prompt without maxHops.
 - Keep process artifacts in `$env:TEMP`; delete only after the screenshots enter the session and land in Zentao.
 - If section 4 remains non-empty at the next cost cap, hand off to hop25 only at a step boundary.
-
-
 
 
 <!-- MEMORY_FIELDS

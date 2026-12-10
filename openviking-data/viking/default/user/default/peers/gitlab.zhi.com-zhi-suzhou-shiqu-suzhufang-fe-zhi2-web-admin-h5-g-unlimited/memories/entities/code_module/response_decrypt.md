@@ -1,3 +1,6 @@
+# responseDecrypt.js（实体记录）
+
+
 # responseDecrypt.js
 `src/utils/responseDecrypt.js` decrypts expand.encrypt response payloads in the zhi2-web-admin project.
 
@@ -10,14 +13,13 @@
 ## Configuration
 - The RSA private key comes from `VITE_APP_EXPAND_ENCRYPT_PRIVATE_KEY`.
 - `resolvePrivateKeyPem` accepts PEM text or Base64 wrapped as PKCS8 or PKCS1.
-- On 2026-12-10, no `env` directory was found under `D:\repository\苏住房G\zhi2-web-admin`, so the private key value was not located there.
+- 于 2026-12-10, no `env` directory was found under `D:\repository\苏住房G\zhi2-web-admin`, so the private key value was not located there.
 
 ## Integration
 - The encrypted `system/user/getInfo` response observed on 2026-12-10 had string `data` and `key` fields.
 - `isExpandEncryptedResponse` treats `x-encrypt: "true"` or a body with string `key` and `data` fields and no `code` as encrypted.
 - `src/utils/request.js:206` calls `decryptExpandResponse(res.data)` in the response flow.
 - `decryptExpandResponse` throws explicit errors for missing private-key configuration, invalid RSA key format, RSA failure, and AES failure.
-
 
 
 <!-- MEMORY_FIELDS

@@ -1,5 +1,6 @@
-# 摘要
-# memory_audit.py
+# memory audit.py（实体记录）
+
+（技术记忆摘要，待细化翻译。）
 `memory_audit.py` is an existing Python script in the skills repository that audits OpenViking memories through the `ov` CLI.
 
 ## Connection Layer
@@ -13,15 +14,13 @@
 - Other memory-related scripts in the same directory include `memory_correction.py`, `register-openviking-memory-schedule.ps1`, and `run-openviking-snapshots.ps1`.
 
 
-（保留英文技术项。）
-
 <!-- MEMORY_FIELDS
 {
   "category": "python_script",
   "name": "memory_audit_script",
-  "source_extraction_id": "9fa338d42c6c4ec1bfb347a1fe055ed2",
+  "source_extraction_id": "bcb5c01322ec49c78954aa0c5b735d9e",
   "peer_id": "github.com-tyvt-skills",
-  "version": 2,
+  "version": 3,
   "memory_type": "entities"
 }
 -->

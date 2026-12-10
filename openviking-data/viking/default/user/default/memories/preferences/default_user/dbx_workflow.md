@@ -1,4 +1,5 @@
-# 摘要
+（技术记忆摘要。）
+
 - Read DBX reference material only for query or writeback work, not together with the main skill entry.
 - Investigate root causes in this order: symptom, real data, then code.
 - When field names, enums, or response structures are uncertain, verify the table structure and inspect a sample row before reading business code.
@@ -9,9 +10,6 @@
 - For cross-project reuse, search with `git log --grep=<keyword>`.
 - Retry a prohibited DBX approach at most once; then switch SQL or tool.
 
-
-
-（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

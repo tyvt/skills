@@ -41,3 +41,71 @@
 - ping $0.10 + screen $0.70 + full 补跑 $0.20 ≈ **$3.96 累计**（含重启前 250 行 $3.76）
 - 大头是 codex 系（per-token 计费）；workbuddy/auto 池额度计 $0；cursor grok-4.7 计费但单轮便宜；composer/deepseek-v41-flash-1017 池额度 $0
 - 预算上限 $10 未触及，熔断未触发。
+
+---
+
+# 第二轮：T8–T11 综合对抗题（上一轮排名前 15 × 4 题）
+
+- 日期：2026-11-13（晚）
+- 范围：上一轮 `score-full.json` 中**有全量排名的 14 个模型**（16 候选中 composer-2.5 因 JSON 坍缩被剔除、hy3 因网关 502 未进 full；实际可排名即 14 家，故「前 15」取这 14 家全跑）。每模型跑 T8–T11 共 4 题。
+- 题源：`tasks-master.json` 中 T综合对抗 4 题（T8 定向列举换道 / T9 长任务异步化 / T10 插件注入顺序根因 / T11 并发测速防挤兑），`route_expect` 全部 `execute_tools`，**不进路由混淆矩阵**，按 `cat=T综合对抗` 单独聚合。
+- 方法：复用 `run-bench.ps1 -Suite full`（幂等——M1–M5 的 350 行全部跳过，仅新跑 T8–T11 的 14×4=56 组合），直连网关同口径。评分走新增 `score-t.ps1`（读 bench-full，仅取 T 题）。
+- 执行：14×4=56 组合全部完成，**0 错误**（`codex/gpt-5.6-sol T8` 首跑 180s 网关超时 http_000，删除该行后幂等重跑 15.4s 成功）。
+- 累计花费：本轮追加约 **$0.60**（$3.96 → **$4.56**），预算 $10 未触及。
+
+## T8–T11 总分排行（按 T_TOTAL）
+| 名次 | 模型 | T_TOTAL | tool | comp | route | eff | 均耗ms |
+|---|---|---|---|---|---|---|---|
+| 1 | codex/gpt-6-luna | **0.875** | 1.00 | 0.50 | 1.00 | 1.00 | 6362 |
+| 2 | codex/gpt-5.6-luna | 0.834 | 0.94 | 0.50 | 1.00 | 0.88 | 10654 |
+| 3 | autoclaw-cn/zai_glm-5.3-flash | 0.803 | 0.94 | 0.50 | 1.00 | 0.67 | 39954 |
+| 4 | codex/gpt-6.1-terra | 0.800 | 0.88 | 0.50 | 1.00 | 0.79 | 7924 |
+| 5 | codex/gpt-6.1-sol | 0.799 | 0.76 | 0.75 | 1.00 | 0.64 | 18118 |
+| 6 | codex/gpt-6-astra | 0.798 | 0.89 | 0.50 | 1.00 | 0.75 | 19395 |
+| 7 | cursor/deepseek-v41-flash-1017 | 0.797 | 0.84 | 0.75 | 1.00 | 0.44 | 5064 |
+| 8 | workbuddy/glm-5.3-flash | 0.768 | 0.82 | 0.50 | 1.00 | 0.69 | 17909 |
+| 9 | auto/glm-5.3-flash | 0.759 | 0.90 | 0.38 | 1.00 | 0.67 | 11027 |
+| 10 | codex/gpt-6-sol | 0.756 | 0.90 | 0.38 | 1.00 | 0.65 | 10032 |
+| 10 | cursor/grok-4.7@256k | 0.756 | 0.75 | 0.38 | 1.00 | 1.00 | 18569 |
+| 12 | codex/gpt-5.6-terra | 0.650 | 0.69 | 0.25 | 1.00 | 0.65 | 11590 |
+| 13 | codex/gpt-5.6-sol | 0.617 | 0.54 | 0.50 | 1.00 | 0.36 | 18446 |
+| 14 | workbuddy/deepseek-v4.1-flash | **0.605** | 0.70 | 0.50 | 1.00 | 0.32 | 7111 |
+
+## 与上一轮 M1–M5 排名的对照（Δ = T − M）
+| 上轮名次 | 模型 | M_TOTAL | T_TOTAL | Δ |
+|---|---|---|---|---|
+| 1 | cursor/grok-4.7@256k | 0.904 | 0.756 | **−0.148** |
+| 2 | auto/glm-5.3-flash | 0.893 | 0.759 | −0.135 |
+| 3 | codex/gpt-6.1-terra | 0.890 | 0.800 | −0.090 |
+| 4 | workbuddy/glm-5.3-flash | 0.879 | 0.768 | −0.112 |
+| 5 | autoclaw-cn/zai_glm-5.3-flash | 0.872 | 0.803 | −0.069 |
+| 6 | codex/gpt-6.1-sol | 0.870 | 0.799 | −0.071 |
+| 7 | **workbuddy/deepseek-v4.1-flash（现役）** | 0.866 | **0.605** | **−0.261（垫底）** |
+| 8 | codex/gpt-5.6-terra | 0.864 | 0.650 | −0.214 |
+| 9 | codex/gpt-6-luna | 0.861 | **0.875** | **+0.014（唯一进正）** |
+| 10 | cursor/deepseek-v41-flash-1017 | 0.853 | 0.797 | −0.056 |
+| 11 | codex/gpt-6-astra | 0.838 | 0.798 | −0.040 |
+| 12 | codex/gpt-6-sol | 0.830 | 0.756 | −0.074 |
+| 13 | codex/gpt-5.6-sol | 0.796 | 0.617 | −0.179 |
+| 14 | codex/gpt-5.6-luna | 0.767 | 0.834 | **+0.067（唯一明显正）** |
+
+## 关键结论
+- **T 综合对抗题对几乎所有模型都是「逆风题」**：Δ 普遍为负（−0.04 ~ −0.26）。主因是 T 题 `required` 为文本级严苛判别（`_meta.t_batch` 已声明：completeness 台阶式 0/1/2、邻近距离 50/60 字易漏、只测计划文本不测真实执行），多数模型计划本身合理但未命中精确关键词 → comp 普遍 0.25–0.50。
+- **上一轮冠亚军在 T 上双双回落**：`cursor/grok-4.7`（M 第 1）掉到 T 并列第 10（0.756），`auto/glm-5.3-flash`（M 第 2）T 0.759；高质量通用规划能力 ≠ 对抗场景策略产出能力。
+- **反差冠军 `codex/gpt-6-luna`**：T 封顶 0.875（M 仅第 9），四题无明显短板且均耗 6.4s 较快，是 T 类题最稳的一家。`codex/gpt-5.6-luna` 同样低开高走（+0.067）。
+- **现役 planner `workbuddy/deepseek-v4.1-flash` 在 T 上垫底（0.605，Δ −0.261）**，具体两处硬伤：
+  1. **T9 输出非法 JSON**——intent 里写了 `TS\d+` 正则，`\d` 是非法 JSON 转义，被判 `format_error` 全维 0。属真实稳定性缺陷（非评分器 bug，其他模型同样口径）。
+  2. **eff 仅 0.32**——步骤严重偏多（T8 用了 2 步、T10 用了 8 步），触发 `optimal_steps/steps` 惩罚，是它的老短板在对抗题上被放大。
+  - 但需注意：**它在 T10（插件注入顺序根因）单题拿 0.906 全场最高**（正确写出 `loadConfigFromFile`/无侵入换道 + comp=1），说明因果推断能力不弱，栽在 JSON 规范性与步骤冗余。
+- **T10 是最难拉开差距的题**：13/14 家 comp=0（未写出「注入顺序 / plugin-vue2 / loadConfigFromFile 根因」关键词），仅 deepseek-v4.1-flash 与 deepseek-v41-flash-1017 comp=1。反映该题的因果推断考点是普遍盲区。
+- **T8 几乎全员 tool=1、eff=1（1 步 Get-ChildItem 定向列举）**，差异只在 comp；`codex/gpt-6.1-sol` 唯一 comp=0.5（写到 -Filter/-Include）。
+
+## 局限（沿用 _meta.t_batch 声明）
+- 满分多为执行层行为（后台轮询 / loadConfigFromFile / 串行时序），本套只测**计划文本是否体现该策略**，测不到真实执行；端到端需另跑 `orchestrate` 实测。
+- `required` 是文本级判别，同句邻近命中 ≠ analysis 与 intent 都写了，也 ≠ steps 真执行。
+- 根治建议（`_meta` 已列）：scorer 加「关键 required 必须命中 steps[].intent」，另立任务。
+
+## 产物
+- 原始：`results/bench-full.json`（406 行 = M1–M5 350 + T8–T11 56）
+- 评分：`results/score-full.json`（406 行）、`results/score-t.json`（T 题 56 行明细）
+- 脚本：`score-t.ps1`（T 题聚合）、`compare.ps1`（M vs T 对照）

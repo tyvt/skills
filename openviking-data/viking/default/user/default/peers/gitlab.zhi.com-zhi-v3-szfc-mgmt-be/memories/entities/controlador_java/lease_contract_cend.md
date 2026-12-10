@@ -17,6 +17,7 @@
 - statusLabel mapeia bizState=2 ou approveState=2 para 已备案, approveState entre 3 e 9 para 已驳回, bizState=1 para 审核中 e o restante para 待提交.
 - buildProgress gera quatro nós: 提交申请 sempre 已完成; 系统受理 已完成 se bizState 1 ou 2; 区县审核 已完成 com approveState=2, 处理中 se approveState não nulo e não 0; 备案完成 已完成 somente com approveState=2.
 
+
 <!-- MEMORY_FIELDS
 {
   "version": 1

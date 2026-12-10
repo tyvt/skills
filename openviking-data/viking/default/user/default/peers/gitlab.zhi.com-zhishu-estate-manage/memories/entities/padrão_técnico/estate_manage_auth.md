@@ -1,4 +1,4 @@
-# estate_manage_auth
+# estate manage auth（实体记录）
 O fluxo de autenticação do estate-manage valida tokens JWT consultando a sessão de login no Redis antes de aceitar chamadas de API.
 
 ## Fluxo de validação
@@ -19,6 +19,17 @@ O fluxo de autenticação do estate-manage valida tokens JWT consultando a sess�
 
 
 
+
+<!-- MEMORY_FIELDS
+{
+  "peer_id": "gitlab.zhi.com-zhishu-estate-manage",
+  "category": "padrão técnico",
+  "name": "estate_manage_auth",
+  "source_extraction_id": "d098c05c76ce4cbd8e3e4b9d4c4a2287",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

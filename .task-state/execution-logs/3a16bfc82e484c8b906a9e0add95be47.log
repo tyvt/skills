@@ -1,0 +1,55 @@
+## ����ԭ������ֵ֤��
+- `[cost-meter]` ���Ự��Ч�ɱ� >150k���� cache �ض�����hop19 ��� batch14 д�ز���֤���ڲ���߽罻�ӡ�
+- hop19 ���� hop18 δ�������� idx 265�C284��batch14��20 �����Ļ�д�سɹ���APPLY=True ok=20/fail=0/skip=0����trans_status 265��285 �С�
+
+## ԭʼĿ��
+�û�ԭ������ȫ���ļ��������� peer ���������⡢abstract������ɨһ����д�أ�ע��ʵ����Ч�Ŀռ�� skills Ŀ¼����ļ��䱸�����⣬����Ҫͬ����
+ȷ��ѡ����뷶Χ=ȫ������ events/peer preferences���������ļ���/URI slug������ͬ�����ύ�����͡�
+
+## �����
+- hop1-18����������������ȫ��ɨ��/����/д����̬��֤/�ָ�������5683 ƪ Summary �������Ļ���2536/2536 sidecar ���Ļ���vectors_only reindex ������������֤��hook5 ���ྫ�� 4 �嵥���˵�����ˮ��+�Ե㣻���� idx 0�C264 ����д�أ�batch1-13����
+- **hop19 ����**������ idx 265�C284��batch14��20 ��д�ء��ű� `%TEMP%\ov_write_b14.py` �� `@@Tn@@` ռλ����ԭ�����ֻ������ token���� CJK ·�� mojibake `d:/repository/��ס��C/...` 6 ����`tool==="pwsh"`��`{{ov_privacy:...}}`��URL���������ȣ���`noCJK=[] lostTokens={}` �� `python ov_assemble_batch.py <abs>\translations_batch14.json assembled_batch14.json` �� `python ov_apply_trans.py <abs>\assembled_batch14.json --apply`��`APPLY=True {'ok':20,'fail':0,'skip':0}`��trans_status �� 285 �У�ȫ ok����
+- hop19 ��֤��API read ��� idx 265/269/277/283/284��status=ok �� hasCJK=True��len 536/615/763/940/511����
+
+## δ���
+1. **ʣ���������Ļ�**��clean_english_todo.json 532 ƪ�������ǰ 285��idx 0�C284����ʣ�� idx 285�C531��247 ƪ������ˮ�� ��20/����������һ�� `python ov_export_nat.py 285 20` �� batch15����
+2. **ʣ��������Ļ�**��titles_todo.json 1121 ������Ʒ��/��ʶ��/����/·��/����/��֧��/�汾��ԭ��������ֻ����Ȼ���ԡ���20/�������� assemble + apply��
+3. **reindex**��ȫ��д�غ�� affected URI �� `/api/v1/content/reindex`��mode=vectors_only, wait=true��������
+4. **��ɨ����**������ `%TEMP%\ov_disk_scan.py`��ȷ�� CANDIDATES/SIDECAR_FOREIGN ���� 0 ���ʣ���������ֲ���� API read��**������ live store ���� + API read Ϊ׼��abstracts.json �Ƿ���ǰ����**��
+5. **����ͬ��**��own space `scripts/snapshot-openviking-memory.mjs`��peers �� `scripts/snapshot-openviking-data.mjs`����� skills/openviking-data/������ user/default ������ peers����
+6. **�ύ����**��git �ύ�����ͣ�GIT_EDITOR=true����
+7. **���� TEMP**��`ov_*` �ű�/logs/`ov_disk_scan/`��ɾǰУ��·��ǰ׺��
+
+## �ؼ�������Լ��
+`chain_id=OpenVikingȫ���������Ļ���ͬ������`��`hop=19`�����ļ�����һ�� hop20����`ԭʼĿ��`=���� 2 �����֣�`����ж�`=���̸�ɨ CANDIDATES=0 �� SIDECAR_FOREIGN=0����Ʒ��/��ʶ��/mojibake ���������⣩+ ˫�����ͬ�� + git �ύ���͡�
+- �� AGENTS.md P0����ʽ prompt **���� maxHops**����·��ֹֻ���ڡ�δ��ɡ����Ƿ���գ��������޹أ��κ�һ�������򵽴��������� / �꡸���һ����������ֹ��
+- д����̬����**����** MEMORY_FIELDS �����ģ�API �� `wait=False`���� URI����ĩβͳһ reindex��
+- ��Ʒ��/��ʶ��/����/·��/����/���� mojibake �ֽ�**ԭ������**��ֻ����Ȼ���ԡ��Ƽ� `ov_write_b13.py`/`ov_write_b14.py` �� `@@Tn@@` ռλ�������� `to_translate_batch.json` ԭ�İ�������˳����򻯳�ȡ token ��������ش�ʧ�棻�ű��� assert `noCJK=[] lostTokens={}` �� apply��
+- **API д����**��sessions/ ���� + URI ���� ASCII �� `/content/write` 400���������ֱ�� live store `...\user\default\<rel_path>`��ov_apply_trans.py ���Զ�������
+- reindex `vectors_only` ��ȫ��whole-tree �� cursor ��ͣ��������
+- **��20/��**��translate ���δ�С���ޣ����ⵥ�� completion ����ʧ�档
+- ������д %TEMP% ������ live store����Դ��Ķ���build �����ã�����δִ�У���build-gate ��ʾ�����ã���ֹ����� npm build��
+- ���Ự��Ҫ���Ӵ���������ֱ���ƽ���һ�� export �� ���� �� assemble �� apply ѭ����
+- �����ĵ�д�����ų̺�ȷ���»Ự�����ڻỰ�б������P0����
+
+## �ļ�ê��
+- ��������`D:\repository\skills`����һ����`D:\plan\skills\HANDOFF-CHAIN-OpenVikingȫ���������Ļ���ͬ������-hop18-20261210-1547.md`��
+- ɨ�����Ŀ¼��`%TEMP%\ov_disk_scan\`��batch14 ���� `translations_batch14.json` / `assembled_batch14.json` / `ov_write_b14.py`��
+- ��ˮ�߽ű���`ov_export_nat.py`����������`ov_write_bNN.py`������+@@Tn@@����+assert����`ov_assemble_batch.py`����װ full_content����`ov_apply_trans.py --apply`��д��+trans_status �ϵ���������
+
+## ��֤״̬
+- batch14 д�أ�APPLY=True ok=20/fail=0/skip=0��API read ��� 5 �� status=ok hasCJK=True��������δִ�У�������Դ��Ķ���build �����ã���
+- ��ǰ��֤״̬=��ͨ����batch14������ʧ�����ɨ����/reindex/����ͬ��/�ύ ��δִ�У�����δ��ɡ���
+
+## ��֪�����ֹ����
+- ��Ҫ���� hop1-18 ���������� 5683/sidecar 2536/���� idx 0�C264���� hop19 �� idx 265�C284��
+- `ov_assemble_batch.py`/`ov_apply_trans.py` �������þ���·��ָ�� `%TEMP%\ov_disk_scan\` �µ��ļ������·���� FileNotFoundError����
+- API read `result` �ֶ���ֱ���ַ������� dict.content��������̨���� mojibake ��Ϊ��ʾ���룬����ʵΪ UTF-8���� hasCJK �����ж����ɡ�
+- item 283 �Ⱥ� mojibake ������ token����ס��C���������� `@@Tn@@` ռλ�������ֹ�ִ���¼��
+- ��Ҫ�� build-gate ��ʾ�� npm build��������Դ��Ķ�����
+
+## �»Ự��һ��
+1. �ȶ����ļ���ԭʼĿ�꡹�롸�ؼ�������Լ�����ڲ����û��ر�Ŀ������죻�ڡ�δ��ɡ��ڷǿ� �� ����������ֹ������ maxHops������һ�������� 5 �� chain Ԫ��Ϣ��
+2. ����δ��ɡ���˳�򣺴� clean_english_todo.json idx 285 ������ˮ�ߣ�`python ov_export_nat.py 285 20` �� ��ģ��ֱ��(�� @@Tn@@ ռλ����,�� ov_write_b14.py) �� `python ov_assemble_batch.py <abs> assembled_batch15.json` �� `python ov_apply_trans.py <abs> --apply`����������д�����ģ����� titles_todo ���⣨��Ʒ��/��ʶ��ԭ������ reindex �� ��ɨ���գ�live store Ϊ׼���� snapshot-data/memory ͬ�� �� git �ύ���ͣ�GIT_EDITOR=true���� ���� TEMP��
+3. ���� sidecar 2536/2536 + Summary ���� 5683 ����ɣ���Ҫ������ֻ����ʣ�����/���� + ��β��
+

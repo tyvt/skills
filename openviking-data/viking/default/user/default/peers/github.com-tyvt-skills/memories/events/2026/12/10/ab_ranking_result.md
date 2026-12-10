@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, changed_files_ab.py reported improved 0, worse 0, same 1, anchor_not_in_pool 3, rerank sort_key baseline_rank - 4*path_bonus, and that ov find does not support frontmatter filtering; anchors data-property, delete-id, zs-table, and decision-range each had pool 12, with only delete-id ranked 2 in both baseline and rerank while the other three anchors were not in the pool.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: {"improved": 0, "worse": 0, "same": 1, "anchor_not_in_pool": 3, "note": "rerank sort_key = baseline_rank - 4*path_bonus; ov find 不支持 frontmatter 过滤"}
@@ -84,6 +84,7 @@ On 2026-12-10, changed_files_ab.py reported improved 0, worse 0, same 1, anchor_
 73:         },
 7
 [token-guard] 结果已截断；logRef=6552c95729a5481ab83ae842971b6dce，用 p0_log_read 窄读（2000字符/40行）。
+
 
 <!-- MEMORY_FIELDS
 {

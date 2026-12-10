@@ -1,4 +1,5 @@
-# Summary
+
+# 摘要
 The task 3021 build failed five times across default, silent-deprecation, pure-JS Sass, and low-memory LOW_MEMORY_BUILD variants in the Sass native layer with `memory allocation failed` and exit codes -1073740791/-529697949; the pre-change 10:15 baseline also failed. Memory pressure reached used 28G/32G with swap nearly full, supporting environmental Sass OOM backed by the 2026-11-05 `构建失败esbuild中断.md` record and not introduced by the change. Failed builds used `emptyOutDir`, clearing `dist/index.html` and assets and making port 8103 return 403. A previous UAT login to 8103 was obscured by guide and "page unauthorized or nonexistent" overlays, so no clean screenshot was obtained and the conclusion relied on source audit; temporary screenshots were cleared.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...1: viking://user/default/memories/entities/event_record/zentao3021_build_recovery.md
@@ -20,7 +21,6 @@ The task 3021 build failed five times across default, silent-deprecation, pure-J
 
 (End of file - total 16 lines)
 </content>
-
 
 
 <!-- MEMORY_FIELDS

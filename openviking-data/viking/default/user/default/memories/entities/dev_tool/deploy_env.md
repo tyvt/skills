@@ -1,4 +1,4 @@
-# Deploy Env
+# Deploy Env（记录）
 deploy-env is a DSH multi-environment deployment query and login skill: one dist build switches API targets by access port, with a same-origin frontend and zero environment awareness; switching environments changes ports without code changes or nginx restart.
 
 ## Registry And Identity
@@ -23,7 +23,6 @@ deploy-env is a DSH multi-environment deployment query and login skill: one dist
 
 ## Workflow
 - For bug reproduction requiring addresses, accounts, or passwords, first query `query_env.py <project> <env>` or dashboard `/api/state` for `frontend_url`, `backend_gateway`, and `login_user`; use those values rather than guessing.
-
 
 <!-- MEMORY_FIELDS
 {

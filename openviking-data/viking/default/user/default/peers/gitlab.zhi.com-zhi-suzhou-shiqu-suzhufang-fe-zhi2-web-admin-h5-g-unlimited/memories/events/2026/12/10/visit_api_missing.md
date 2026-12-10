@@ -1,7 +1,8 @@
-# Summary
+# 摘要
 On 2026-12-10, the user reported that the reading-count query and new-visit-record interfaces were still not being called even though the fields were displayed, so the earlier reading-count-recovery completion was incomplete.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 不太对，查询人次和新增记录的接口都没有调用
+
 
 <!-- MEMORY_FIELDS
 {

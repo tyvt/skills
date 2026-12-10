@@ -1,4 +1,4 @@
-# dsh ops rejection
+# dsh ops rejection（记录）
 The 2026-12-09 credential-location dsh-ops access failures are a handoff pitfall.
 
 ## Evidence
@@ -7,7 +7,6 @@ The 2026-12-09 credential-location dsh-ops access failures are a handoff pitfall
 ## Response
 - Do not retry or bypass those actions.
 - Changing the DSH permission selector also fails.
-
 
 <!-- MEMORY_FIELDS
 {

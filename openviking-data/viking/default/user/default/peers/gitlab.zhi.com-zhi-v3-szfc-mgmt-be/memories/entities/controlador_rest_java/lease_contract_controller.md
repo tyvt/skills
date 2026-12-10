@@ -10,6 +10,7 @@
 - `buildProgress(bizState, approveState)` gera os nós "提交申请", "系统受理", "区县审核" e "备案完成", usando bizState e approveState para marcar "已完成", "处理中" ou "待办理" (linhas 260-275).
 - `node(name, state)` preenche `CendProgressNode` com nodeName e state (linhas 279-282).
 
+
 <!-- MEMORY_FIELDS
 {
   "version": 1

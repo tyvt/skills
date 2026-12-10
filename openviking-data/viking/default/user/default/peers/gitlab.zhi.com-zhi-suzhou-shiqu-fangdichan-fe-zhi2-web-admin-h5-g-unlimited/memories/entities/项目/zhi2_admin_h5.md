@@ -1,4 +1,4 @@
-# zhi2-admin-h5
+# zhi2-admin-h5（实体记录）
 Suzhou real estate regulation platform back-office H5 frontend (admin + non-admin brokerage/dev-enterprise internal homepages); local nginx port 8092.
 
 ## Layout & Components

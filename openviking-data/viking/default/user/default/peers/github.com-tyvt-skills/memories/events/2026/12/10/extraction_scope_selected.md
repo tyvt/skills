@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the user selected three commit-message extraction categories for the memory pipeline: bug fixes/root cause, ZenTao ticket associations, and config/deployment changes, after the assistant proposed them ordered by implementation cost.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: 可以。当前管道只吃了一种数据源——**git commit message 里的"决策"**（被 `config.yaml: keywords.decision_signals` 召回，`skip_patterns` 还主动排除了版本号/文档/格式化）。同一批仓库里还有多类信息没提取，而且多数在记忆库里**已有成熟分类**（证据：OpenViking `entities/` 下已有 `bug_fix`、`bug_root_cause`、`api`、`database_table`、`config`、`deploy_env`、`build_process`、`component` 等目录），不是凭空造类别。
@@ -17,6 +17,7 @@ On 2026-12-10, the user selected three commit-message extraction categories for 
 
 要我扩展吗？
 **user [peer=github.com-tyvt-skills]**: {"answers":[{"id":"extract_scope","selected":["bug修复/root cause（推荐）","禅道工单关联","配置/部署变更"]}]}
+
 
 <!-- MEMORY_FIELDS
 {

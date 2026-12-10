@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-09, the review identified a P1 risk that portal return URL validation only described a suffix whitelist and did not define exact hostname or subdomain boundaries; an endsWith check could accept `evil-zhishusz.com`, and the suggestion was to allow only http(s), exact hosts or clear subdomains, and reject malformed URLs.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...## 计划审核结果：✅ PASS（审核通过）
@@ -14,6 +14,7 @@ On 2026-12-09, the review identified a P1 risk that portal return URL validation
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...1. 细化回跳校验：限制 http(s)、精确 host 或明确子域边界，拒绝异常 URL。
 2. e2e 每次退出后重新建立回跳标记，分别验证首页、工作台、统计概览、组织架构。
 3. 补充 unit 覆盖白名单拒绝、一次性消费、signOut 失败清态和 onShow 竞态。...
+
 
 <!-- MEMORY_FIELDS
 {

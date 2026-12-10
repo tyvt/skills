@@ -1,3 +1,5 @@
+# data-property-041fcb42（实体记录）
+
 ---
 decision_id: estate-manage/data-property-041fcb42
 source_repo: estate-manage/data-property
@@ -5,6 +7,11 @@ commit_sha: 041fcb42667d91013cc0339f33ba47495925f839
 created: 2026-02-02
 dedup_key: fd36539cb75230f4
 ---
+
+
+# data-property-041fcb42
+
+技术记忆（data-property-041fcb42）。
 
 # ``` refactor(allocation): 优化维修资金分配服务的资金校验机制
 
@@ -18,8 +25,6 @@ dedup_key: fd36539cb75230f4
 - 添加分摊金额一致性校验，确保分摊=专户+自筹、专户=本金+利息
 - 优化支用申请中的金额计算逻辑，支持多清册汇总处理
 ```
-
-
 
 
 <!-- MEMORY_FIELDS

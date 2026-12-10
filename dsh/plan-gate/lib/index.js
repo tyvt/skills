@@ -2,7 +2,7 @@
  * dsh-plan-gate —— 计划审批门（零依赖本地插件，仿 dsh-orchestrator-gate）。
  *
  * 规则：任何「修改 / 修复 / 实现 / 配置改动」落地前，必须先产出 Markdown 计划，
- * 经 reviewer（workbuddy/deepseek-v4.1-flash）审核通过，且经用户人工确认，方可落盘。
+ * 经 reviewer（cursor/grok-4.7@256k）审核通过，且经用户人工确认，方可落盘。
  *
  * 本门在 edit / write / apply_patch 等改动类工具执行前检查：
  *   - 仓库根 .plan/<sessionId>.md 是否存在（或 .plan/ 下任一已放行的计划文件）；

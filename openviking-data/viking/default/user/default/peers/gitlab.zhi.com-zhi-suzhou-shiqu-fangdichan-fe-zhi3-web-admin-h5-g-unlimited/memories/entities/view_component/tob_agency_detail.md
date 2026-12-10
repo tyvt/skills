@@ -1,4 +1,4 @@
-# TOB Agency Record Detail
+# TOB Agency Record Detail（记录）
 `D:\repository\苏州市房地产监测V3\zhi2-web-admin\src\views\toB\agencyRecord\detail.vue` is the B-end agency record detail shell that toggles between basic-info display and in-page change editing.
 
 ## Template

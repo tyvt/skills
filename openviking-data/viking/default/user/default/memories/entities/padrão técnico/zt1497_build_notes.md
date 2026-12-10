@@ -1,3 +1,6 @@
+# Notas de build do frontend da demanda 1497（记录）
+
+
 # Notas de build do frontend da demanda 1497
 Cartão técnico com restrições reutilizáveis do frontend `D:\repository\园区V2H5` para a demanda 1497 do ZenTao.
 
@@ -9,7 +12,6 @@ Cartão técnico com restrições reutilizáveis do frontend `D:\repository\园�
 ## Evidência A Não Refazer
 - Não refazer análise de interfaces backend ②③, verificação de campos de `SysMsgVo`, nem leitura integral do ZenTao 106206; essas evidências estão no hop7.
 - Documentos de handoff: `D:/plan/家园区一网通办/HANDOFF-CHAIN-zt1497公示推送实施-hop8-20261208-0912.md` e `session-zt1497-hop9-planB-20261208-1045.md`.
-
 
 <!-- MEMORY_FIELDS
 {

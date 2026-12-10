@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the assistant diagnosed that step 3 and step 4 bottom navigation buttons lacked @click bindings and step 5's submit button also lacked @click; next(), go(), and submitForm() already existed but were unbound, and the pages were registered in pages.json so routing and z-paging were not the cause.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=D--repository----------H5]**: **根因已定位**：底部导航按钮缺失 `@click` 绑定。5 步中步骤 3、4 完全缺失，步骤 5 的提交按钮也缺失。继续查清各文件的函数与路由，避免误补。
@@ -96,6 +96,7 @@ Line 247:           暂存后可在「我的备案申请」待提交列表中随
 **根因**：不是 z-paging 遮挡、也不是路由问题（页面都已在 pages.json 注册）。是步骤 3/4/5 的按钮模板里**漏写了事件绑定**——`script` 里其实已经定义了 `next()`、`go()`、`submitForm()`，只是没绑到 `<button>` 上，所以点击完全无响应。步骤 1、2 写法正确可作为参照。
 
 修复方式很明确：给缺失的按钮补上对应的 `@click`（第 3、4 步上一步/下一步，第 5 步提交），与第 1、2 步保持同一写法。
+
 
 <!-- MEMORY_FIELDS
 {

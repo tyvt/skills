@@ -1,3 +1,6 @@
+# Memory Pipeline Optimization（记录）
+
+
 # Memory Pipeline Optimization
 A durable card for the 2026-12-10 memory-pipeline optimization plan, approved design, implementation state, validation, and write precedents.
 
@@ -26,9 +29,7 @@ A durable card for the 2026-12-10 memory-pipeline optimization plan, approved de
 - Code changes were committed and pushed to Git; memory bodies were written to OpenViking.
 - On 2026-12-10, optimized `extract_decisions.py` was committed as `c93b060cf82ee47d98764292d80048d04a10e511` with message `feat(memory-pipeline): 去 --wait 假超时 + 根因文件列表信号 + --cat 按类过滤` and pushed to `origin/main` with LOCAL=REMOTE and MATCH=True.
 - Only `extract_decisions.py` was staged; the diff was 182 insertions and 13 deletions, the decision path was structurally unchanged, zero NUL bytes were present, and todos ended at 0 pending / 0 in progress / 6 completed.
-- Validation plan required py_compile plus `--selftest`, small `estate-manage-v3 --cat bug_root_cause --limit 3` run with changed_files/root-location checks, `verify_written` readback of batch URIs, `config --dry-run` spot check, invalid `--cat` rejection, `memory_audit.py stats` without regression, and staged commit/push of only `extract_decisions.py` with `GIT_EDITOR=true`, `git push -q origin main`, and `ls-remote` verification; build and frontend checks were not applicable.
-
-
+- Validation plan required py_compile plus `--selftest`, small `estate-manage-v3 --cat bug_root_cause --limit 3` run with changed_files/root-location checks, `verify_written` readback of batch URIs, `config --dry-run` spot check, invalid `--cat` rejection, `memory_audit.py stats` without regression, and staged commit/push of only `extract_decisions.py` with `GIT_EDITOR=true`, `git push -q origin main`, and `ls-remote` 验证; build and frontend checks were not applicable.
 
 
 <!-- MEMORY_FIELDS

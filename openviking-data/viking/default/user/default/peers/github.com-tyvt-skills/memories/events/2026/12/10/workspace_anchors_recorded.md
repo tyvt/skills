@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the peer recorded the workspace D:\repository\skills, previous hop file D:\plan\skills\HANDOFF-CHAIN-OpenViking全量记忆中文化并同步快照-hop4-20261210-1429.md, scan artifacts under %TEMP%\ov_disk_scan, and snapshot scripts scripts\snapshot-openviking-data.mjs for all peers and scripts\snapshot-openviking-memory.mjs for own space. The approved plan was D:\plan\skills\session-f4374313-ace3-4749-9cce-22cc521598f9.md, and the new todo lists and helper scripts were under %TEMP%.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...## 文件锚点
@@ -20,6 +20,7 @@ On 2026-12-10, the peer recorded the workspace D:\repository\skills, previous ho
 - 脚本：`%TEMP%\ov_bulk_title.py`（Summary 标题，已用）、`ov_sidecar_det.py`/`ov_sidecar_disk.py`（sidecar，已用）、`ov_free18_apply.py`（自由 sidecar，已用）；需新建标题/正文 LLM 翻译写回脚本。
 - 快照：`D:\repository\skills\scripts\snapshot-openviking-data.mjs`(:115-126 全树含 peers)、`snapshot-openviking-memory.mjs`(:16-26 own only)。
 - 计划：`D:\plan\skills\session-f4374313-ace3-4749-9cce-22cc521598f9.md`（approved）。...
+
 
 <!-- MEMORY_FIELDS
 {

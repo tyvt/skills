@@ -1,0 +1,42 @@
+## ����ԭ������ֵ֤��
+- `[cost-meter]` ���Ự��Ч�ɱ� >150k���� cache �ض�����batch12 apply+��֤��ɺ��ڲ���߽罻�ӡ�
+- hop17 ���� hop16 δ�������� idx 225�C244��batch12��20 �����Ļ�д�سɹ���APPLY=True ok=20/fail=0/skip=0����trans_status 225��245 �С�
+
+## ԭʼĿ��
+�û�ԭ������ȫ���ļ��������� peer ���������⡢abstract������ɨһ����д�أ�ע��ʵ����Ч�Ŀռ�� skills Ŀ¼����ļ��䱸�����⣬����Ҫͬ����
+ȷ��ѡ����뷶Χ=ȫ������ events/peer preferences���������ļ���/URI slug������ͬ�����ύ�����͡�
+
+## �����
+- hop1-16����������������ȫ��ɨ��/����/д����̬��֤/�ָ�������5683 ƪ Summary �������Ļ���2536/2536 sidecar ���Ļ���vectors_only reindex ������������֤��hook5 ���ྫ�� 4 �嵥���˵�����ˮ��+�Ե㣻���� idx 0�C224 ����д�أ�batch1-11����
+- **hop17 ����**������ idx 225�C244��batch12��20 ��д�ء�`ov_export_nat.py 225 20` �� `to_translate_batch.json` �� ��ģ��ֱ�뾭 `ov_write_b12.py`��20/20 hasCJK=True��noCJK=[]�������� token ����У�� lostTokens={}��`D:\repository\̫��G`��`{{ov_privacy:...}}`��`http://192.168.1.14:802/...`��`.isNull(maintenanceProjectCode)` ��ԭ���������� `ov_assemble_batch.py translations_batch12.json assembled_batch12.json` �� `ov_apply_trans.py <abs> --apply`��`APPLY=True {'ok':20,'fail':0,'skip':0}`��trans_status �� 245 �С�
+- hop17 ��֤��`mcp__openviking__read` uris ��� listprojectapply_empty_cause.md / deploy_env_credentials.md / taicang_g.md / inline_script_verified.md����������أ������� token �� `D:\...` ·��ԭ��������
+
+## δ���
+1. **ʣ���������Ļ�**��clean_english_todo.json 532 ƪ�������ǰ 245��idx 0�C244����ʣ�� idx 245�C531��287 ƪ������ˮ�� ��20/����������һ�� ov_export_nat.py 245 20 �� batch13����
+2. **ʣ��������Ļ�**��titles_todo.json 1121 ������Ʒ��/��ʶ��/����/·��/����/��֧��/�汾��ԭ��������ֻ����Ȼ���ԡ���20/�������� assemble + apply��
+3. **reindex**��ȫ��д�غ�� affected URI �� `/api/v1/content/reindex`��mode=vectors_only, wait=true��������
+4. **��ɨ����**������ `%TEMP%\ov_disk_scan.py`��ȷ�� CANDIDATES/SIDECAR_FOREIGN ���� 0 ���ʣ���������ֲ���� API read��**������ live store ���� + API read Ϊ׼��abstracts.json �Ƿ���ǰ����**��
+5. **����ͬ��**��own space `scripts/snapshot-openviking-memory.mjs`��peers �� `scripts/snapshot-openviking-data.mjs`����� skills/openviking-data/������ user/default ������ peers����
+6. **�ύ����**��git �ύ�����ͣ�GIT_EDITOR=true����
+7. **���� TEMP**��`ov_*` �ű�/logs/`ov_disk_scan/`��ɾǰУ��·��ǰ׺��
+
+## �ؼ�������Լ��
+`chain_id=OpenVikingȫ���������Ļ���ͬ������`��`hop=17`�����ļ�����һ�� hop18����`����ж�`=���̸�ɨ CANDIDATES=0 �� SIDECAR_FOREIGN=0����Ʒ��/��ʶ��/mojibake ���������⣩+ ˫�����ͬ�� + git �ύ���͡�
+- �� AGENTS.md P0����ʽ prompt **���� maxHops**����·��ֹֻ���ڡ�δ��ɡ����Ƿ���գ��������޹أ��κ�һ�������򵽴� maxHops / �꡸���һ����������ֹ��
+- д����̬����**����** MEMORY_FIELDS �����ģ�API �� `wait=False`���� URI����ĩβͳһ reindex��
+- ��Ʒ��/��ʶ��/����/·��/����/���� mojibake �ֽ�**ԭ������**��ֻ����Ȼ���ԡ�mojibake �� `bt_all(k, marker)` �� `to_translate_batch.json` ԭ�ķ������ڳ��򻯳�ȡ����ֹ�ش������ڷǷ�����������ţ��� U+2192 ��ͷ���� `[c for c in nat(k) if ord(c)==0x2192]` ���ֳ�ȡ�����Ľű��� assert ������ token �㶪ʧ��hop15/16/17 �ѹ̻� `lostTokens` У�飩��
+- **API д����**��sessions/ ���� + URI ���� ASCII �� `/content/write` 400���������ֱ�� live store `...\user\default\<rel_path>`��ov_apply_trans.py ���Զ�������
+- reindex `vectors_only` ��ȫ��whole-tree �� cursor ��ͣ��������
+- **��20/��**��translate ���δ�С���ޣ����ⵥ�� completion ����ʧ�档
+- �״� on-disk д�ᱻ orchestrator-gate �������� `todo_write` �г��ƻ�������д��������д %TEMP% ������ live store����Դ��Ķ���build �����ã�����δִ�У���build-gate ��ʾ�����ã���ֹ����� npm build��
+- ���Ự��Ҫ���Ӵ���������ֱ���ƽ���һ�� export �� ���� �� assemble �� apply ѭ����
+
+## �ļ�ê��
+- ��������`D:\repository\skills`����һ����`D:\plan\skills\HANDOFF-CHAIN-OpenVikingȫ���������Ļ���ͬ������-hop16-20261210-1535.md`��
+- ɨ����`%TEMP%\ov_disk_scan\`
+
+## �»Ự��һ��
+1. �ȶ����ļ���ԭʼĿ�꡹�롸�ؼ�������Լ�����ڲ����û��ر�Ŀ������죻�ڡ�δ��ɡ��ڷǿ� �� ����������ֹ������ maxHops����
+2. ����δ��ɡ���˳�򣺴� clean_english_todo.json idx 245 ������ˮ�ߣ�ov_export_nat.py 245 20 �� ��ģ��ֱ�� �� ov_assemble_batch.py �� ov_apply_trans.py --apply����������д�����ģ����� titles_todo ���⣨��Ʒ��/��ʶ��ԭ������ reindex �� ��ɨ���գ�live store Ϊ׼���� snapshot-data/memory ͬ�� �� git �ύ���ͣ�GIT_EDITOR=true���� ���� TEMP��
+3. ���� sidecar 2536/2536 + Summary ���� 5683 ����ɣ���Ҫ������ֻ����ʣ�����/���� + ��β��
+

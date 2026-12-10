@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the peer warned not to rerun recursive fs/ls or HTTP tree scans and to use ov_disk_scan.py instead. The peer also required the main session not to add pure reasoning steps and to advance deterministic or batch actions; the completed sidecar and Summary-title work was explicitly not to be redone.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...- 剩余标题/正文翻译、reindex 全量、复扫、快照同步、提交推送：未执行。
@@ -12,6 +12,7 @@ On 2026-12-10, the peer warned not to rerun recursive fs/ls or HTTP tree scans a
 - 不要对 sessions/ 子树或非 ASCII URI 走 API（400）；直接磁盘改 live store。
 - reindex `vectors_only` 安全；whole-tree 会 cursor 早停，分批。
 - 主会话不要叠加纯推理步；推进下一个确定性/批量动作。...
+
 
 <!-- MEMORY_FIELDS
 {

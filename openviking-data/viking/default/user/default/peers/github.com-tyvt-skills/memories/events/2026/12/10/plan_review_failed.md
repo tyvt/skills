@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, github.com-tyvt-skills ran the plan review through the direct `python -m src.jsonbridge` bridge as background job pwsh-bf8a2922af83426c; the job finished with exit code 1 and `ValueError: review state changed during review; retry`, and `_review.json` recorded verified=false with reason "无验证证据，fail-closed" (no verification evidence, fail-closed) and gap "无验证证据" (no verification evidence), so the review did not pass and a retry was indicated.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Found the bridge. Sending the plan for senior-model review via the direct bridge (no 120s wrapper timeout).
@@ -16,6 +16,7 @@ C:\Program Files\Python310\lib\site-packages\langgraph\checkpoint\base\__init__.
 
 (End of file - total 1 lines)
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

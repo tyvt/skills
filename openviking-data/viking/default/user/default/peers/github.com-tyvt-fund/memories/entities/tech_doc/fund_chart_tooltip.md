@@ -1,19 +1,21 @@
+# Fund Chart Tooltip Daily Metrics 交接 (Hop 8)
 
-# Fund Chart Tooltip Daily Metrics Handoff (Hop 8)
-This entity records the 2026-12-08 fund repository hop 8 handoff state, implementation verification, and pre-commit validation gate for historical hover metrics.
+
+# Fund Chart Tooltip Daily Metrics 交接 (Hop 8)
+This entity records the 2026-12-08 fund repository hop 8 handoff state, implementation 验证, and pre-提交 validation gate for historical hover metrics.
 
 ## Chain And Status
 - chain_id=fund-chart-tooltip-daily-metrics; current hop=8/maxHops=10; current document `D:/plan/fund/HANDOFF-CHAIN-fund-chart-tooltip-daily-metrics-hop8-20261208-1548.md` had 72 lines, revision `73e9d17118c05c5bb6caf12a87ca48401ea843669087c600511763e71e289e7f`, bytes=11452; session time was 2026-12-08 07:50-07:51, cwd=`D:/repository/fund`; the document was authoritative and this chain followed maxHops=10.
-- This hop handed off at a clean step boundary because cumulative equivalent cost 1.01M crossed the 1.00M mid tier with a 10-hop cap; browser validation was blocked by tool issues, not mid commit/build/ask; the validation gate only decides whether commit is allowed and does not prevent truthful handoff; hop1-hop7 were archived and must not be redone.
+- This hop handed off at a clean step boundary because cumulative equivalent cost 1.01M crossed the 1.00M mid tier with a 10-hop cap; browser validation was blocked by tool issues, not mid 提交/build/ask; the validation gate only decides whether 提交 is allowed and does not prevent truthful handoff; hop1-hop7 were archived and must not be redone.
 - Historical hop7 document `D:/plan/fund/HANDOFF-CHAIN-fund-chart-tooltip-daily-metrics-hop7-20261208-1533.md` had 78 lines, revision `97deb0cb…`, bytes=12136, session 2026-12-08 07:34; it was delivered by schedule-1fe126d3-4a2d-41e0-b573-328a27d4c263 (RRULE DAILY COUNT=1, DTSTART Asia/Shanghai 2026-12-08 15:34:19) to session-fc392ba7-a44b-447a-b413-fd757cd8e6a3, deliveredAt 2026-12-08T07:34:20.797Z, status=ended.
 - Approved plan `D:/plan/fund/20261208-1522-chart-tooltip-real-daily-metrics.md` was approved, human_confirmed true, approved_sha256=f1034de098acc445523c30ce0557d75c81cdab73e7476e17fb89aa5d43b8bb5c, approved_version 1, plan_review PASS 84/100; do not rerun plan_review or human confirmation.
-- Current code, tests, regeneration, and data-layer verification had all passed but were uncommitted; worktree master was dirty, HEAD `799eba367a5c`, with dirty files including hop4 half-work, this hop's changes, and regenerated HTML; before commit use submodule-commit/repo-safety scope checks; if the cap is hit again with section 4 unfinished and hop<10, hand off hop9 with document path, section 9, chain meta, and one-sentence goal; if section 4 is clear or hop>=10, terminate without scheduling.
+- Current code, tests, regeneration, and data-layer 验证 had all passed but were un提交ted; worktree master was dirty, HEAD `799eba367a5c`, with dirty files including hop4 half-work, this hop's changes, and regenerated HTML; before 提交 use submodule-提交/repo-safety scope checks; if the cap is hit again with section 4 unfinished and hop<10, hand off hop9 with document path, section 9, chain meta, and one-sentence goal; if section 4 is clear or hop>=10, terminate without scheduling.
 
 ## Acceptance And Completion
 - The user wanted chart hover to show all same-day metrics with each metric on one line; each index has different metrics; US and dividend indices have no doubling logic, only dual-innovation indices do; historical dates show that day's values; a buy day must show conditions met then, not today's non-compliant values.
 - Acceptance: hovering historical trading day D shows D's true metric readings (different per index), D's pass state (buy day shows conditions met at that time), D's change percentage, and D's dual-innovation multiplier only for 399006/000688; dividend and US indices have no multiplier row; the hop4 "today's values unchanged" rule is invalid.
 - Three early rules were confirmed and must not be asked again: each index has different metrics, dividend/US have no multiplier, and historical dates use true values; the changePct and dual-innovation multiplier rule (only 399006/000688) is unchanged.
-- Completion required frontend hover multi-date screenshots in-session plus user confirmation plus code committed and pushed plus temporary cleanup; pytest, node --check, regeneration, and data-layer verification had passed and must not be redone.
+- Completion required frontend hover multi-date screenshots in-session plus user confirmation plus code 提交ted and pushed plus temporary cleanup; pytest, node --check, regeneration, and data-layer 验证 had passed and must not be redone.
 
 ## Implementation And Verification
 - Daily criteria generator landed in `backtest_buy_signals.py`: L518 `_daily_criteria_snapshot` (row to evaluator snapshot with `row_field` daily values), L565 `_criteria_to_rows` (filter applicable and flatten display_rows), L589 `_dividend_daily_criteria` (dividend bool evaluator self-assembles detail and B gate reads `describe_dividend_b_gate`), L645 `daily_conditions_by_code(code,panel,kind,...)` with kind in cn_broad/cyb/us/dividend and exceptions/missing columns returning [] without hard failure.
@@ -24,12 +26,10 @@ This entity records the 2026-12-08 fund repository hop 8 handoff state, implemen
 
 ## Validation Gate And Pitfalls
 - Frontend gate: use agent-browser to open `file:///D:/repository/fund/output/backtest/trade_inception_present.html`, hover the same index on a buy day and a non-buy day, confirm tooltip metric readings change by date, buy day shows conditions met then, and dividend/US have no multiplier row; save viewport screenshots to `$env:TEMP` with timestamps, self-check with read_image/analyze_image, present and embed the forward-slash absolute path `<C:/Users/用户/AppData/Local/Temp/图-YYYYMMDD-HHMMSS.png>` in the body, then ask_user_question.
-- After confirmation: show screenshots and get user confirmation before committing; no Zentao link or writeback; confirmation authorizes commit and push with no second commit-method question; if the user says not to commit, follow that; delete repository `.tmp_fundchart_verify.sh`, and clean `$env:TEMP` evidence such as fc_test.png/fundchart_verify.log only after user confirmation and commit.
+- After confirmation: show screenshots and get user confirmation before 提交ting; no Zentao link or writeback; confirmation authorizes 提交 and push with no second 提交-method question; if the user says not to 提交, follow that; delete repository `.tmp_fundchart_verify.sh`, and clean `$env:TEMP` evidence such as fc_test.png/fundchart_verify.log only after user confirmation and 提交.
 - agent-browser is a `.cmd` wrapper, so MSYS bash direct exec returns 126 and `cmd.exe /c "agent-browser ..."` is required; opening with the URL hangs because the 10MB HTML and external quote requests never idle, so use `open --session X` blank page, then `network route '*' --abort --resource-type fetch/xhr`, then `navigate <url>`; pass `--session <name>` in each independent shell, do not job_kill browser sessions, and use viewport screenshots because `--full` loses hover tooltips; hop9 should use the cmd.exe wrapper and step navigation without more trial-and-error.
-- Do not rerun plan_review, human confirmation, pytest, node --check, regeneration, or data-layer verification; do not full-repo grep or read the whole `trade_inception_present.html`, only narrow grep; there was no `task-watchdog.ps1`, so long tasks use `ops_bash run_in_background` plus `job_output`.
+- Do not rerun plan_review, human confirmation, pytest, node --check, regeneration, or data-layer 验证; do not full-repo grep or read the whole `trade_inception_present.html`, only narrow grep; there was no `task-watchdog.ps1`, so long tasks use `ops_bash run_in_background` plus `job_output`.
 - Windows time uses `date +%Y%m%d-%H%M%S` in MSYS; schedule DTSTART uses `Get-Date -Format 'yyyyMMddTHHmmss'` with TZID=Asia/Shanghai in pwsh/host, calculated now +10-20s (<=30s) and later than the current time, target=new_once, and the new schedule appears at the top; a previous ask_user_question waited about 330s, so ask once with default options.
-
-
 
 
 <!-- MEMORY_FIELDS

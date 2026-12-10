@@ -1,8 +1,9 @@
-# Summary
+# 摘要
 On 2026-12-10, an external retry loop was started with up to 15 rounds and a 10-second cooldown, logging each pass and monitoring the log tail instead of repeatedly waiting on the same job.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: started background job pwsh-615c0828d174455a
 **assistant [peer=github.com-tyvt-skills]**: 后台循环已启动（最多 15 轮，轮间冷却 10s）。改用读日志尾部监控进度（换形态，不重复同一 wait）。
+
 
 <!-- MEMORY_FIELDS
 {

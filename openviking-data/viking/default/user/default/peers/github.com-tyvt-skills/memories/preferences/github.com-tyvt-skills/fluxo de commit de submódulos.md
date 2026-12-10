@@ -1,3 +1,10 @@
+# fluxo de 提交 de submódulos
+
+
+# fluxo de commit de submódulos
+
+技术记忆（fluxo de commit de submódulos）。
+
 - Prefere seguir a checklist de `submodule-commit` sem escrever explicações e sem montar manualmente `@{u}`, `head` ou `tail`.
 - Prefere definir `$env:GIT_EDITOR='true'` antes de commitar.
 - Prefere verificar ahead/behind com `node D:\repository\skills\submodule-commit\scripts\git-ab.mjs <worktree> --fetch <branch>`, antes de editar ou commitar e novamente antes de push, em vez de ler colunas de `git rev-list --left-right --count`.
@@ -6,7 +13,6 @@
 - Prefere resolver conflitos de gitlink do submódulo adotando o commit descendente, sem editar o ponteiro manualmente.
 - Prefere, após commit, executar build e conferir `version.json.gitHash == git rev-parse HEAD`, refazendo o build se houver divergência.
 - Prefere alinhar o checkout principal ao SHA enviado e concluir a verificação final com `git ls-remote origin <branch>` nas duas pontas.
-
 
 <!-- MEMORY_FIELDS
 {

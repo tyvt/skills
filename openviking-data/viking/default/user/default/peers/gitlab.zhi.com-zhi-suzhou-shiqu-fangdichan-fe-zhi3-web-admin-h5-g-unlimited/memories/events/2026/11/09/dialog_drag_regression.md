@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 ImageViewer 中的 X 按钮调用 el-dialog 的 handleClose（发出 update:visible=false），但某次回归提交中加入的 v-dialogDrag 指令吞掉了关闭按钮的点击。zs-dialog 使用同一指令却能正常关闭，因为它的 visible 是一个普通 data 属性，而 ImageViewer 将 :visible.sync 耦合到了由 store 支撑的 computed。标准的稳妥修复是阻止拖拽从关闭按钮上开始。
 # 2026-11-09（周一）聊天记录：
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 该文件被压缩成了几行很长的代码，因此 grep 会返回整行。我通过定位字符串偏移量来提取 `el-dialog` 关闭处理器的实际上下文。

@@ -1,4 +1,4 @@
-# LeaseContract.java
+# LeaseContract.java（实体记录）
 Classe de domínio em `zhi3-presale/src/main/java/com/zhishu/presale/leaseContract/contract/domain/LeaseContract.java` que mapeia a tabela `t_lease_contract` de registro de contratos de locação.
 
 ## Identificação

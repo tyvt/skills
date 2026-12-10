@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, investigation of the B-end agency basic information edit page identified that toB/agencyRecord/detail.vue validates legalPersonPhone with pattern: this.patterns.contactPhone and does not skip validation for masked original values, unlike the change detail page.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...257:         legalPersonPhone: [
@@ -9,6 +9,7 @@ On 2026-12-10, investigation of the B-end agency basic information edit page ide
 262:         officePhone: [{ pattern: this.patterns....
 ...
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 已定位根因：`toB/agencyRecord/detail.vue` 的 `legalPersonPhone` 仍用 `pattern: this.patterns.contactPhone`，未像变更页那样对脱敏原值跳过校验。
+
 
 <!-- MEMORY_FIELDS
 {

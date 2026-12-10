@@ -17,6 +17,7 @@ O sistema estate-manage publica avisos (公告) somente pela API interna addFini
 - `addFinishedMsg` insere uma linha em sys_msg com msgUrl; a abordagem considerada mais confiável foi chamá-la diretamente no jar do serviço system, mas ele está remoto (atrás de 192.168.1.30).
 - Alternativa levantada: usar um endpoint add/publish do SysMsgController G-end, que exige token G-end com as permissões correspondentes.
 
+
 <!-- MEMORY_FIELDS
 {
   "version": 1

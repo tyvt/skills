@@ -1,4 +1,4 @@
-# Zentao Bug 6962
+# 禅道 Bug 6962
 Zentao Bug 6962 covered approval-dialog width and captcha verification issues in the zhi3 admin frontend.
 
 ## Pre-closure Findings
@@ -14,7 +14,6 @@ Zentao Bug 6962 covered approval-dialog width and captcha verification issues in
 - The 8103 captcha was a 160x60 JPEG mis-saved as gif; clicking the captcha changed the image and mismatched refs/code; a named archive `.gif` was actually JFIF.
 - The `captcha-recognizer` default model failed and needed a cursor model; final submission set the value once in eval.
 - Bug 6962 closure status supersedes the earlier unfinished state: it was fully closed on 2026-11-25 with resolved/fixed write-back, attached image, git pushes, and cleanup.
-
 
 <!-- MEMORY_FIELDS
 {

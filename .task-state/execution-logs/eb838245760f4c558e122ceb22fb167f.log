@@ -1,0 +1,1438 @@
+
+config\indices.py:31:CN_BROAD_INDICES = [
+config\cn_broad.py:3:from functools import lru_cache
+config\cn_broad.py:16:_CN_BROAD_CFG_SUFFIX = {
+config\cn_broad.py:115:@lru_cache(maxsize=None)
+config\cn_broad.py:116:def get_cn_broad_signal_config(index_code):
+config\cn_broad.py:122:    for key, suffix in _CN_BROAD_CFG_SUFFIX.items():
+backtest.py:10:    "trade": "backtest_trade_signals",
+backtest.py:42:        help="�ز�ɹ����Զ�ˢ�µ��ս������ trade_inception_present.html",
+backtest_buy_signals.py:14:from cn_broad_signal import evaluate_cn_broad_buy, vectorized_cn_broad_buy_mask
+backtest_buy_signals.py:19:    CN_BROAD_INDICES,
+backtest_buy_signals.py:36:from cyb_data import build_cyb_valuation_panel, fetch_cyb_price_history
+backtest_buy_signals.py:37:from cyb_signal import evaluate_cyb_signal
+backtest_buy_signals.py:44:from us_index_signal import is_buy as is_us_index_buy
+backtest_buy_signals.py:45:from us_index_signal import resolve_expected_growth
+backtest_buy_signals.py:48:CN_BROAD_BACKTEST_INDICES = CN_BROAD_INDICES
+backtest_buy_signals.py:80:def _excluded_signal_row(
+backtest_buy_signals.py:112:    return _excluded_signal_row(
+backtest_buy_signals.py:123:    "�������ԣ�����ֹӯ + ��ֵ���㣩�� `backtest_trade_signals.py` ����� "
+backtest_buy_signals.py:144:            from config.dividend import DIVIDEND_SIGNAL_HISTORY_START
+backtest_buy_signals.py:145:            from dividend_data import build_signal_history
+backtest_buy_signals.py:147:            start = get_index_base_date(index_code) or DIVIDEND_SIGNAL_HISTORY_START
+backtest_buy_signals.py:148:            self._dividend[index_code] = build_signal_history(
+backtest_buy_signals.py:179:            prices = fetch_cyb_price_history()
+backtest_buy_signals.py:688:    buy_fn = lambda r: evaluate_cyb_signal(  # noqa: E731
+backtest_buy_signals.py:700:            "recent_signal_buy_avg": r.get("recent_signal_buy_avg"),
+backtest_buy_signals.py:777:        "buy_fn": lambda r: evaluate_cyb_signal(
+backtest_buy_signals.py:916:            from backtest_trade_signals import (
+backtest_buy_signals.py:1153:def _buy_signal_totals(rows):
+backtest_buy_signals.py:1221:    totals = _buy_signal_totals(rows)
+backtest_buy_signals.py:1385:        totals = _buy_signal_totals(rows)
+backtest_buy_signals.py:1417:        totals = _buy_signal_totals(rows)
+backtest_html.py:48:def _advice_signal_class(signal_short):
+backtest_html.py:49:    if signal_short == "����":
+backtest_html.py:51:    if signal_short == "����":
+backtest_html.py:57:_REASON_SIGNALS = {
+backtest_html.py:81:        signal = str(s.get("signal_short") or "")
+backtest_html.py:83:        reason = _REASON_SIGNALS.get(signal, "���ź����λ���о���")
+backtest_html.py:91:            "signal": signal,
+backtest_html.py:92:            "signalClass": _advice_signal_class(signal),
+backtest_html.py:106:    payload = {
+backtest_html.py:112:        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+backtest_html.py:152:        inner = '<p class="advice-empty">���ս����ˢ�£����� push.py ���±����飩��</p>'
+backtest_html.py:291:def build_chart_payload(daily_tables: list[dict]) -> dict:
+backtest_html.py:293:    payload = {}
+backtest_html.py:296:        payload[code] = {
+backtest_html.py:301:    return payload
+backtest_html.py:348:    payload = build_chart_payload(daily_tables)
+backtest_html.py:349:    if not payload:
+backtest_html.py:359:    codes = sort_codes_by_return(list(payload.keys()), return_pct_by_code)
+backtest_html.py:362:        {d for s in payload.values() for d in s["dates"] if d}
+backtest_html.py:368:    data_json = json.dumps(payload, ensure_ascii=False)
+backtest_html.py:373:        f'<option value="{escape(c)}">{escape(payload[c]["name"])} ({escape(c)})</option>'
+backtest_html.py:447:    const ALL_DATA = {data_json};
+backtest_html.py:770:      const series = ALL_DATA[code];
+backtest_html.py:874:      const signal = escapeHtml(data.signal || '��');
+backtest_html.py:876:      const sigClass = data.signalClass || 'sig-hold';
+backtest_html.py:880:        + `<span class="advice-badge">${{signal}}</span></div>`
+backtest_html.py:918:      const prev = document.getElementById('tencent-quote-loader');
+backtest_html.py:921:      s.id = 'tencent-quote-loader';
+backtest_html.py:923:      s.onload = () => {{
+backtest_html.py:950:      const stem = (location.pathname.split('/').pop() || 'trade_inception_present.html').replace(
+/\.html?$/i, '');
+backtest_html.py:952:      fetch(url + '?_=' + Date.now())
+backtest_html.py:973:      const series = ALL_DATA[indexSelect.value];
+backtest_html.py:983:      applyPeriod(periodSelect.value, ALL_DATA[indexSelect.value]);
+backtest_html.py:987:      const series = ALL_DATA[indexSelect.value];
+backtest_html.py:994:      applyPeriod(DEFAULT_PERIOD, ALL_DATA[indexSelect.value]);
+backtest_html.py:998:    applyPeriod(DEFAULT_PERIOD, ALL_DATA[DEFAULT_CODE]);
+backtest_trade_signals.py:8:from backtest_buy_signals import (
+backtest_trade_signals.py:19:from cn_broad_signal import evaluate_cn_broad_buy
+backtest_trade_signals.py:32:    get_cn_broad_signal_config,
+backtest_trade_signals.py:40:from cyb_signal import evaluate_cyb_signal
+backtest_trade_signals.py:41:from dividend_data import is_buy_signal_row
+backtest_trade_signals.py:157:def _cn_broad_trailing_cfg(code):
+backtest_trade_signals.py:163:def _cyb_trailing_cfg():
+backtest_trade_signals.py:169:def _us_trailing_cfg(key):
+backtest_trade_signals.py:186:    """�� backtest_buy_signals һ�£����ź�������Ӧ����ȴ�ڣ�������������"""
+backtest_trade_signals.py:228:    trailing_cfg=None,
+backtest_trade_signals.py:233:    if has_sell and trailing_cfg is not None:
+backtest_trade_signals.py:242:            trailing_cfg=trailing_cfg,
+backtest_trade_signals.py:260:def _signal_cache_key(row):
+backtest_trade_signals.py:269:def _cached_signal_pair(eval_pair_fn):
+backtest_trade_signals.py:271:    cache = {}
+backtest_trade_signals.py:274:        key = _signal_cache_key(row)
+backtest_trade_signals.py:275:        hit = cache.get(key)
+backtest_trade_signals.py:278:            cache[key] = hit
+backtest_trade_signals.py:300:def _cn_broad_signals(row, index_code):
+backtest_trade_signals.py:305:def _cn_broad_signal_fns(index_code):
+backtest_trade_signals.py:306:    return _cached_signal_pair(lambda row, c=index_code: _cn_broad_signals(row, c))
+backtest_trade_signals.py:309:def _cyb_signals(row):
+backtest_trade_signals.py:312:    ev = evaluate_cyb_signal(
+backtest_trade_signals.py:325:            "recent_signal_buy_avg": row_field(row, "recent_signal_buy_avg"),
+backtest_trade_signals.py:333:def _cyb_signal_fns():
+backtest_trade_signals.py:334:    return _cached_signal_pair(_cyb_signals)
+backtest_trade_signals.py:503:    from backtest_buy_signals import get_panels
+backtest_trade_signals.py:504:    from buy_amount_ranking import _preload_ranking_panels
+backtest_trade_signals.py:509:    _preload_ranking_panels(panels)
+backtest_trade_signals.py:518:        buy_fn = lambda r, c=code: is_buy_signal_row(r, c)  # noqa: E731
+backtest_trade_signals.py:577:        trail_cfg = _cn_broad_trailing_cfg(code) if sell_on else None
+backtest_trade_signals.py:578:        buy_fn, sell_fn = _cn_broad_signal_fns(code)
+backtest_trade_signals.py:604:            trailing_cfg=trail_cfg,
+backtest_trade_signals.py:637:    cyb_buy, cyb_sell = _cyb_signal_fns()
+backtest_trade_signals.py:665:            trailing_cfg=_cyb_trailing_cfg(),
+backtest_trade_signals.py:714:        trail_cfg = _us_trailing_cfg(key) if sell_on else None
+backtest_trade_signals.py:724:            trailing_cfg=trail_cfg,
+backtest_trade_signals.py:780:        trail_cfg = _cn_broad_trailing_cfg(code)
+backtest_trade_signals.py:781:        if trail_cfg:
+backtest_trade_signals.py:791:                trailing_cfg=trail_cfg,
+backtest_trade_signals.py:799:        trail_cfg = _cyb_trailing_cfg()
+backtest_trade_signals.py:800:        if trail_cfg:
+backtest_trade_signals.py:810:                trailing_cfg=trail_cfg,
+backtest_trade_signals.py:819:        trail_cfg = _us_trailing_cfg(key)
+backtest_trade_signals.py:820:        if trail_cfg:
+backtest_trade_signals.py:830:                trailing_cfg=trail_cfg,
+backtest_trade_signals.py:887:    from backtest_buy_signals import (
+backtest_trade_signals.py:894:    from backtest_buy_signals import get_panels
+backtest_trade_signals.py:908:        from backtest_buy_signals import BacktestRange, _chart_simulate_amount
+backtest_trade_signals.py:950:        buy_fn = lambda r, c=code: is_buy_signal_row(r, c)  # noqa: E731
+backtest_trade_signals.py:963:        buy_fn, _ = _cn_broad_signal_fns(code)
+backtest_trade_signals.py:981:    cyb_buy, _ = _cyb_signal_fns()
+backtest_trade_signals.py:1083:        cfg = get_cn_broad_signal_config(item["code"])
+backtest_trade_signals.py:1098:        import config as _cfg
+backtest_trade_signals.py:1101:        fwd_pe_max = getattr(_cfg, f"{prefix}_BUY_FORWARD_PE_PERCENTILE_MAX")
+backtest_trade_signals.py:1102:        yr_max = getattr(_cfg, f"{prefix}_BUY_MAX_YEAR_RANGE_PCT")
+backtest_trade_signals.py:1334:    from backtest_buy_signals import configure_stdout_utf8
+backtest_trade_signals.py:1366:    from backtest_buy_signals import get_panels
+backtest_trade_signals.py:1367:    from buy_amount_ranking import _preload_ranking_panels
+backtest_trade_signals.py:1371:    _preload_ranking_panels(panels)
+buy_amount_allocation.py:18:_ALLOCATION_CACHE: dict | None = None
+buy_amount_allocation.py:23:    from config import DATA_CACHE_DIR
+buy_amount_allocation.py:25:    return DATA_CACHE_DIR / _ALLOCATION_DISK_NAME
+buy_amount_allocation.py:35:def _readiness_factor(signal_eval: dict) -> float:
+buy_amount_allocation.py:36:    strength = signal_eval.get("signal_strength")
+buy_amount_allocation.py:39:    if signal_eval.get("is_buy"):
+buy_amount_allocation.py:41:    passed = signal_eval.get("score")
+buy_amount_allocation.py:42:    total = signal_eval.get("total")
+buy_amount_allocation.py:45:            c for c in signal_eval.get("criteria", []) if c.get("applicable", True)
+buy_amount_allocation.py:63:    signal_eval: dict,
+buy_amount_allocation.py:70:    readiness = _readiness_factor(signal_eval)
+buy_amount_allocation.py:73:    if not signal_eval.get("is_buy"):
+buy_amount_allocation.py:80:def _load_allocation_disk_cache(fingerprint: str):
+buy_amount_allocation.py:81:    from data_cache import load_json
+buy_amount_allocation.py:83:    payload = load_json(_allocation_disk_path())
+buy_amount_allocation.py:84:    if not payload:
+buy_amount_allocation.py:86:    if payload.get("day") != date.today().isoformat():
+buy_amount_allocation.py:88:    if payload.get("fingerprint") != fingerprint:
+buy_amount_allocation.py:90:    return payload.get("result")
+buy_amount_allocation.py:93:def _save_allocation_disk_cache(fingerprint: str, result: dict) -> None:
+buy_amount_allocation.py:94:    from data_cache import save_json
+buy_amount_allocation.py:96:    payload = {
+buy_amount_allocation.py:105:            "result": payload,
+buy_amount_allocation.py:110:def _fetch_one_index_state(task: dict, live_quotes=None) -> dict | None:
+buy_amount_allocation.py:116:            from core import build_dividend_signal_eval
+buy_amount_allocation.py:117:            from dividend_data import evaluate_buy_signal, get_index_data
+buy_amount_allocation.py:129:            buy_eval = evaluate_buy_signal(
+buy_amount_allocation.py:140:            signal_eval = build_dividend_signal_eval(
+buy_amount_allocation.py:147:                "signal_eval": signal_eval,
+buy_amount_allocation.py:151:            from cn_broad_data import fetch_cn_broad_snapshot
+buy_amount_allocation.py:152:            from cn_broad_signal import evaluate_cn_broad_buy
+buy_amount_allocation.py:156:            snapshot = fetch_cn_broad_snapshot(code, bond_history)
+buy_amount_allocation.py:158:            signal_eval = evaluate_cn_broad_buy(snapshot)
+buy_amount_allocation.py:163:                "signal_eval": signal_eval,
+buy_amount_allocation.py:168:            from cyb_data import fetch_cyb_snapshot
+buy_amount_allocation.py:169:            from cyb_signal import evaluate_cyb_signal
+buy_amount_allocation.py:175:            snapshot = fetch_cyb_snapshot(expected_growth=cyb_growth)
+buy_amount_allocation.py:177:            signal_eval = evaluate_cyb_signal(snapshot)
+buy_amount_allocation.py:178:            return {"code": code, "name": "��ҵ��ָ", "snapshot": snapshot, "signal_eval":
+ signal_eval}
+buy_amount_allocation.py:182:            from us_index_data import fetch_snapshot
+buy_amount_allocation.py:183:            from us_index_signal import evaluate_signal
+buy_amount_allocation.py:186:            snapshot = fetch_snapshot(key, expected_growth=task.get("us_growth"))
+buy_amount_allocation.py:188:            signal_eval = evaluate_signal(key, snapshot)
+buy_amount_allocation.py:190:            return {"code": code, "name": name, "snapshot": snapshot, "signal_eval": signa
+l_eval}
+buy_amount_allocation.py:197:    from config import CN_BROAD_INDICES, INDICES, US_INDEX_KEYS
+buy_amount_allocation.py:202:    for item in CN_BROAD_INDICES:
+buy_amount_allocation.py:230:                lambda task: _fetch_one_index_state(task, live_quotes),
+buy_amount_allocation.py:265:    from buy_amount_ranking import _data_cache_fingerprint
+buy_amount_allocation.py:269:        f"{_data_cache_fingerprint()}#live:{_live_quotes_fingerprint(live_quotes)}"
+buy_amount_allocation.py:282:    global _ALLOCATION_CACHE
+buy_amount_allocation.py:292:    if not force and _ALLOCATION_CACHE is not None and _ALLOCATION_CACHE.get("day") == tod
+ay:
+buy_amount_allocation.py:293:        if live_quotes is None or _ALLOCATION_CACHE.get("fingerprint") == light_fp:
+buy_amount_allocation.py:294:            return _ALLOCATION_CACHE["result"]
+buy_amount_allocation.py:297:        disk = _load_allocation_disk_cache(light_fp)
+buy_amount_allocation.py:299:            _ALLOCATION_CACHE = {
+buy_amount_allocation.py:325:            row["signal_eval"],
+buy_amount_allocation.py:349:        sig = row["signal_eval"] if row else {}
+buy_amount_allocation.py:352:        signal_cap = 250.0 if sig.get("is_buy") else 120.0
+buy_amount_allocation.py:355:            round(min(raw_amt, cap_amt, remaining_budget * 0.08, signal_cap)),
+buy_amount_allocation.py:392:    _ALLOCATION_CACHE = {"day": today, "fingerprint": light_fp, "result": result}
+buy_amount_allocation.py:393:    _save_allocation_disk_cache(light_fp, result)
+buy_amount_allocation.py:442:    from backtest_buy_signals import default_backtest_range, get_panels
+buy_amount_allocation.py:443:    from buy_amount_ranking import _iter_configs, _preload_ranking_panels
+buy_amount_allocation.py:447:    _preload_ranking_panels(panels)
+buy_amount_config.py:92:def enrich_signal_buy_amount(index_code, snapshot, signal_eval):
+buy_amount_config.py:100:    out = dict(signal_eval)
+buy_amount_ranking.py:12:_RANKING_CACHE: dict | None = None
+buy_amount_ranking.py:17:    from config import DATA_CACHE_DIR
+buy_amount_ranking.py:19:    return DATA_CACHE_DIR / _RANKING_DISK_NAME
+buy_amount_ranking.py:22:def _load_ranking_disk_cache(fingerprint: str):
+buy_amount_ranking.py:23:    from data_cache import load_json
+buy_amount_ranking.py:25:    payload = load_json(_ranking_disk_path())
+buy_amount_ranking.py:26:    if not payload:
+buy_amount_ranking.py:28:    if payload.get("day") != date.today().isoformat():
+buy_amount_ranking.py:30:    if payload.get("fingerprint") != fingerprint:
+buy_amount_ranking.py:32:    rows = payload.get("rows") or []
+buy_amount_ranking.py:33:    excluded = payload.get("excluded_codes") or []
+buy_amount_ranking.py:36:        "returns": {k: float(v) for k, v in (payload.get("returns") or {}).items()},
+buy_amount_ranking.py:38:            k: int(v) for k, v in (payload.get("buy_counts") or {}).items()
+buy_amount_ranking.py:41:        "by_code": {k: float(v) for k, v in (payload.get("by_code") or {}).items()},
+buy_amount_ranking.py:43:            k: float(v) for k, v in (payload.get("reference_by_code") or {}).items()
+buy_amount_ranking.py:45:        "as_of": payload.get("as_of"),
+buy_amount_ranking.py:46:        "exclude_bottom_n": int(payload.get("exclude_bottom_n") or 0),
+buy_amount_ranking.py:50:def _save_ranking_disk_cache(fingerprint: str, result: dict) -> None:
+buy_amount_ranking.py:51:    from data_cache import save_json
+buy_amount_ranking.py:70:def _preload_ranking_panels(panels) -> None:
+buy_amount_ranking.py:74:    from backtest_buy_signals import CN_BROAD_BACKTEST_INDICES
+buy_amount_ranking.py:93:_CACHE_FINGERPRINT_SKIP = frozenset(
+buy_amount_ranking.py:101:def _data_cache_fingerprint() -> str:
+buy_amount_ranking.py:103:    from config import DATA_CACHE_DIR, US_DATA_CACHE_DIR
+buy_amount_ranking.py:106:    for root in (DATA_CACHE_DIR, US_DATA_CACHE_DIR):
+buy_amount_ranking.py:112:            if path.name in _CACHE_FINGERPRINT_SKIP:
+buy_amount_ranking.py:122:    from backtest_buy_signals import _iter_backtest_configs
+buy_amount_ranking.py:134:    from backtest_buy_signals import _simulate_dca_returns
+buy_amount_ranking.py:164:    global _RANKING_CACHE
+buy_amount_ranking.py:165:    from backtest_buy_signals import default_backtest_range, get_panels
+buy_amount_ranking.py:172:    fingerprint = _data_cache_fingerprint()
+buy_amount_ranking.py:176:        and _RANKING_CACHE is not None
+buy_amount_ranking.py:177:        and _RANKING_CACHE.get("day") == today
+buy_amount_ranking.py:178:        and _RANKING_CACHE.get("fingerprint") == fingerprint
+buy_amount_ranking.py:180:        return _RANKING_CACHE["result"]
+buy_amount_ranking.py:183:        disk_cached = _load_ranking_disk_cache(fingerprint)
+buy_amount_ranking.py:184:        if disk_cached is not None:
+buy_amount_ranking.py:185:            _RANKING_CACHE = {
+buy_amount_ranking.py:188:                "result": disk_cached,
+buy_amount_ranking.py:190:            return disk_cached
+buy_amount_ranking.py:194:        and _RANKING_CACHE is not None
+buy_amount_ranking.py:195:        and _RANKING_CACHE.get("fingerprint") == fingerprint
+buy_amount_ranking.py:197:        return _RANKING_CACHE["result"]
+buy_amount_ranking.py:201:    _preload_ranking_panels(panels)
+buy_amount_ranking.py:202:    fingerprint = _data_cache_fingerprint()
+buy_amount_ranking.py:278:    _RANKING_CACHE = {"fingerprint": fingerprint, "day": today, "result": result}
+buy_amount_ranking.py:279:    _save_ranking_disk_cache(fingerprint, result)
+buy_cooldown.py:21:    last_price = snapshot.get("last_buy_signal_price")
+buy_cooldown.py:23:        last_price = resolve_last_buy_signal_price(snapshot)
+buy_cooldown.py:128:def resolve_last_buy_signal_price(
+buy_cooldown.py:137:    price = snapshot.get("last_buy_signal_price")
+buy_cooldown.py:146:        BUY_SIGNAL_COL,
+buy_cooldown.py:147:        attach_buy_signal_column,
+buy_cooldown.py:148:        last_buy_signal_price_from_column,
+buy_cooldown.py:152:    if buy_eval_fn is not None and BUY_SIGNAL_COL not in panel.columns:
+buy_cooldown.py:153:        work = attach_buy_signal_column(
+buy_cooldown.py:154:            panel, buy_eval_fn, row_snapshot_fn, col=BUY_SIGNAL_COL
+buy_cooldown.py:157:    col = BUY_SIGNAL_COL if BUY_SIGNAL_COL in work.columns else None
+buy_cooldown.py:160:    return last_buy_signal_price_from_column(work, col=col, close_col=close_col)
+buy_cooldown.py:180:        BUY_SIGNAL_COL,
+buy_cooldown.py:181:        attach_buy_signal_column,
+buy_cooldown.py:186:    if buy_eval_fn is not None and BUY_SIGNAL_COL not in panel.columns:
+buy_cooldown.py:187:        work = attach_buy_signal_column(
+buy_cooldown.py:188:            panel, buy_eval_fn, row_snapshot_fn, col=BUY_SIGNAL_COL
+buy_cooldown.py:191:    col = BUY_SIGNAL_COL if BUY_SIGNAL_COL in work.columns else None
+buy_cooldown.py:219:    from sell_trailing import BUY_SIGNAL_COL, attach_buy_signal_column
+buy_cooldown.py:228:    if BUY_SIGNAL_COL not in panel.columns:
+buy_cooldown.py:229:        work = attach_buy_signal_column(
+buy_cooldown.py:230:            panel, buy_eval_fn, row_snapshot_fn, col=BUY_SIGNAL_COL
+buy_cooldown.py:232:    if BUY_SIGNAL_COL not in work.columns:
+buy_cooldown.py:234:    return work[BUY_SIGNAL_COL].astype(bool)
+cn_broad_data.py:8:    get_cn_broad_signal_config,
+cn_broad_data.py:21:from signal_format import merge_history_meta
+cn_broad_data.py:118:    cfg = get_cn_broad_signal_config(index_code)
+cn_broad_data.py:144:def fetch_cn_broad_snapshot(index_code, bond_history=None):
+cn_broad_data.py:146:    from data_cache import run_memo
+cn_broad_data.py:149:        return _fetch_cn_broad_snapshot_uncached(index_code, bond_history)
+cn_broad_data.py:154:def _fetch_cn_broad_snapshot_uncached(index_code, bond_history=None):
+cn_broad_data.py:171:    cfg = get_cn_broad_signal_config(index_code)
+cn_broad_data.py:221:    from cn_broad_signal import evaluate_cn_broad_buy
+cn_broad_data.py:223:        attach_buy_signal_column,
+cn_broad_data.py:225:        compute_recent_signal_buy_avg_from_column,
+cn_broad_data.py:245:    panel = attach_buy_signal_column(panel, _buy_eval, _row_snap)
+cn_broad_data.py:247:    snapshot["recent_signal_buy_avg"] = compute_recent_signal_buy_avg_from_column(
+cn_broad_data.py:252:    from sell_trailing import last_buy_signal_price_from_column
+cn_broad_data.py:254:    snapshot["last_buy_signal_price"] = last_buy_signal_price_from_column(panel)
+cn_broad_signal.py:6:from buy_amount_config import enrich_signal_buy_amount
+cn_broad_signal.py:7:from config import cn_broad_sell_enabled, get_cn_broad_signal_config
+cn_broad_signal.py:26:from signal_format import (
+cn_broad_signal.py:27:    SIGNAL_BUY,
+cn_broad_signal.py:28:    SIGNAL_HOLD,
+cn_broad_signal.py:29:    SIGNAL_SELL,
+cn_broad_signal.py:30:    append_signal_block,
+cn_broad_signal.py:37:def _resolve_cn_broad_signal_short(is_buy, is_sell):
+cn_broad_signal.py:39:        return SIGNAL_BUY
+cn_broad_signal.py:41:        return SIGNAL_SELL
+cn_broad_signal.py:42:    return SIGNAL_HOLD
+cn_broad_signal.py:62:        cost_basis=snapshot.get("recent_signal_buy_avg"),
+cn_broad_signal.py:89:    cfg = get_cn_broad_signal_config(index_code)
+cn_broad_signal.py:188:            cost_basis=snapshot.get("recent_signal_buy_avg"),
+cn_broad_signal.py:222:        "signal_short": _resolve_cn_broad_signal_short(is_buy, is_sell),
+cn_broad_signal.py:240:    cfg = get_cn_broad_signal_config(index_code)
+cn_broad_signal.py:326:    cfg = get_cn_broad_signal_config(snapshot["code"])
+cn_broad_signal.py:379:    from signal_enrich import build_section_dict, enrich_signal_eval
+cn_broad_signal.py:381:    buy_eval = enrich_signal_eval(snapshot, buy_eval)
+cn_broad_signal.py:382:    buy_eval = enrich_signal_buy_amount(snapshot["code"], snapshot, buy_eval)
+cn_broad_signal.py:398:    append_signal_block(lines, buy_eval, module)
+core.py:6:    get_dividend_signal_config,
+core.py:13:    evaluate_buy_signal,
+core.py:23:from signal_format import (
+core.py:24:    SIGNAL_BUY,
+core.py:25:    SIGNAL_HOLD,
+core.py:26:    SIGNAL_NO_DATA,
+core.py:27:    append_signal_block,
+core.py:30:    log_fetch_done,
+core.py:36:def build_dividend_signal_eval(index_code, buy_eval, spread, spread_pct, pe_pct):
+core.py:46:    cfg = get_dividend_signal_config(index_code)
+core.py:159:    signal_short = SIGNAL_BUY if is_buy else SIGNAL_HOLD
+core.py:168:        "signal_short": signal_short,
+core.py:186:            "signal_short": SIGNAL_NO_DATA,
+core.py:191:        append_signal_block(lines, no_data_eval, "dividend")
+core.py:196:            "signal_short": SIGNAL_NO_DATA,
+core.py:199:    buy_eval = evaluate_buy_signal(
+core.py:222:    signal_eval = build_dividend_signal_eval(
+core.py:228:    cfg = get_dividend_signal_config(index_code)
+core.py:253:        is_buy=signal_eval.get("is_buy"),
+core.py:258:    signal_eval["drop_to_buy"] = drop
+core.py:259:    signal_eval["rise_breaks_buy"] = rise_breaks
+core.py:260:    signal_eval["drop_to_buy_line"] = buy_line
+core.py:261:    signal_eval["buy_trigger_line"] = buy_line
+core.py:263:    from buy_amount_config import enrich_signal_buy_amount
+core.py:264:    from dividend_data import is_buy_signal_row
+core.py:266:    from signal_enrich import build_section_dict, enrich_signal_eval
+core.py:269:        return {"is_buy": is_buy_signal_row(snap, index_code)}
+core.py:271:    signal_eval = enrich_signal_eval(
+core.py:273:        signal_eval,
+core.py:277:    signal_eval = enrich_signal_buy_amount(index_code, buy_eval, signal_eval)
+core.py:294:    append_signal_block(lines, signal_eval, "dividend")
+core.py:295:    log_fetch_done(
+core.py:303:    section = build_section_dict(buy_eval, signal_eval, lines)
+cyb_data.py:17:from data_cache import get_or_fetch_dataframe
+cyb_data.py:26:from signal_format import merge_history_meta
+cyb_data.py:33:def fetch_cyb_pe_szse_official():
+cyb_data.py:38:    def _fetch():
+cyb_data.py:48:    return get_or_fetch_dataframe("cyb_pe_szse", _fetch, subdir="cyb")
+cyb_data.py:51:def fetch_cyb_pe_history():
+cyb_data.py:52:    """��ҵ�� PE ��ʷ������ٷ��ھ����� fetch_cyb_pe_szse_official����"""
+cyb_data.py:53:    return fetch_cyb_pe_szse_official()
+cyb_data.py:56:def fetch_cyb_pb_history():
+cyb_data.py:58:    def _fetch():
+cyb_data.py:73:    return get_or_fetch_dataframe("cyb_pb", _fetch, subdir="cyb")
+cyb_data.py:76:def fetch_cyb_dividend_history():
+cyb_data.py:78:    def _fetch():
+cyb_data.py:87:    return get_or_fetch_dataframe("cyb_dividend", _fetch, subdir="cyb")
+cyb_data.py:90:def fetch_cyb_price_history():
+cyb_data.py:92:    def _fetch():
+cyb_data.py:99:    return get_or_fetch_dataframe("cyb_price", _fetch, subdir="cyb")
+cyb_data.py:108:    pb = fetch_cyb_pb_history()
+cyb_data.py:109:    pe = fetch_cyb_pe_szse_official()
+cyb_data.py:110:    dividend = fetch_cyb_dividend_history()
+cyb_data.py:111:    prices = fetch_cyb_price_history()
+cyb_data.py:313:def fetch_cyb_snapshot(expected_growth=None):
+cyb_data.py:315:    from data_cache import run_memo
+cyb_data.py:318:    return run_memo(f"cyb:{growth_key}", lambda: _fetch_cyb_snapshot_uncached(expected_growth))
+cyb_data.py:321:def _fetch_cyb_snapshot_uncached(expected_growth=None):
+cyb_data.py:328:    price_history = fetch_cyb_price_history()
+cyb_data.py:407:    from cyb_signal import evaluate_cyb_signal
+cyb_data.py:409:        attach_buy_signal_column,
+cyb_data.py:411:        compute_recent_signal_buy_avg_from_column,
+cyb_data.py:413:        last_buy_signal_price_from_column,
+cyb_data.py:429:    panel = attach_buy_signal_column(panel, evaluate_cyb_signal, _row_snap)
+cyb_data.py:430:    snapshot["recent_signal_buy_avg"] = compute_recent_signal_buy_avg_from_column(
+cyb_data.py:435:    snapshot["last_buy_signal_price"] = last_buy_signal_price_from_column(panel)
+cyb_signal.py:3:from buy_amount_config import enrich_signal_buy_amount
+cyb_signal.py:30:from signal_format import (
+cyb_signal.py:31:    SIGNAL_BUY,
+cyb_signal.py:32:    SIGNAL_HOLD,
+cyb_signal.py:33:    SIGNAL_SELL,
+cyb_signal.py:34:    append_signal_block,
+cyb_signal.py:69:        cost_basis=_snapshot_first(snapshot, "cost_basis", "recent_signal_buy_avg"),
+cyb_signal.py:92:def evaluate_cyb_signal(snapshot):
+cyb_signal.py:147:        cost_basis=snapshot.get("recent_signal_buy_avg"),
+cyb_signal.py:162:        signal_short = SIGNAL_BUY
+cyb_signal.py:165:        signal_short = SIGNAL_SELL
+cyb_signal.py:168:        signal_short = SIGNAL_HOLD
+cyb_signal.py:178:        "signal_short": signal_short,
+cyb_signal.py:184:def format_cyb_section(snapshot, signal_eval):
+cyb_signal.py:206:        is_buy=signal_eval.get("is_buy"),
+cyb_signal.py:212:        is_sell=signal_eval.get("is_sell"),
+cyb_signal.py:216:    signal_eval = {
+cyb_signal.py:217:        **signal_eval,
+cyb_signal.py:224:    from signal_enrich import build_section_dict, enrich_signal_eval
+cyb_signal.py:226:    signal_eval = enrich_signal_eval(snapshot, signal_eval)
+cyb_signal.py:241:    signal_eval = enrich_signal_buy_amount(snapshot["code"], snapshot, signal_eval)
+cyb_signal.py:242:    append_signal_block(lines, signal_eval, "cyb")
+cyb_signal.py:243:    return build_section_dict(snapshot, signal_eval, lines)
+daily_sync_and_regen.py:10:    python daily_sync_and_regen.py              # ��ʽ��ͬ�� �� �ж� �� ����������
+daily_sync_and_regen.py:11:    python daily_sync_and_regen.py --dry-run    # ֻ�ж�����ӡ����ʵ��ͬ��/�ز�
+daily_sync_and_regen.py:43:        row = conn.execute("SELECT max(trade_date) FROM ts_point").fetchone()
+data_cache.py:15:from config import DATA_CACHE_DIR, US_DATA_CACHE_DIR
+data_cache.py:17:CACHE_DIR = DATA_CACHE_DIR
+data_cache.py:18:US_CACHE_DIR = US_DATA_CACHE_DIR
+data_cache.py:24:    """Return whether callers must use local caches without network access."""
+data_cache.py:33:def _raise_missing_offline_cache(kind: str, key: str, path: Path) -> None:
+data_cache.py:35:        f"FUND_OFFLINE=1: missing {kind} cache '{key}' at {path}"
+data_cache.py:66:def cache_path(key: str, ext: str = ".csv", *, subdir: str = "") -> Path:
+data_cache.py:67:    base = CACHE_DIR / subdir if subdir else CACHE_DIR
+data_cache.py:72:def us_cache_path(name: str) -> Path:
+data_cache.py:73:    US_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+data_cache.py:74:    return US_CACHE_DIR / name
+data_cache.py:85:def load_dataframe(path: Path, parse_dates: list[str] | None = None) -> pd.DataFrame | None:
+data_cache.py:86:    from duckdb_cache import ensure_duckdb_cache_ready, infer_cache_params, load_dataframe_from_duckdb
+data_cache.py:88:    ensure_duckdb_cache_ready()
+data_cache.py:90:    key, subdir, us = infer_cache_params(path)
+data_cache.py:92:        cached = load_dataframe_from_duckdb(key, subdir=subdir, us=us)
+data_cache.py:93:        if cached is not None and not cached.empty:
+data_cache.py:96:                    if col in cached.columns:
+data_cache.py:97:                        cached[col] = pd.to_datetime(
+data_cache.py:98:                            cached[col], errors="coerce"
+data_cache.py:100:            return cached
+data_cache.py:115:    from duckdb_cache import infer_cache_params, sync_dataframe_to_duckdb
+data_cache.py:117:    key, subdir, us = infer_cache_params(path)
+data_cache.py:124:def load_json(path: Path):
+data_cache.py:125:    from duckdb_cache import infer_cache_params, load_json_from_duckdb
+data_cache.py:127:    key, subdir, us = infer_cache_params(path)
+data_cache.py:129:        from duckdb_cache import load_json_from_duckdb
+data_cache.py:131:        cached = load_json_from_duckdb(key, subdir=subdir, us=us)
+data_cache.py:132:        if cached is not None:
+data_cache.py:133:            return cached
+data_cache.py:140:        return json.loads(path.read_text(encoding="utf-8"))
+data_cache.py:145:def save_json(path: Path, payload) -> None:
+data_cache.py:147:    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+data_cache.py:148:    from duckdb_cache import infer_cache_params, sync_json_to_duckdb
+data_cache.py:150:    key, subdir, us = infer_cache_params(path)
+data_cache.py:152:        sync_json_to_duckdb(key, payload, subdir=subdir, us=us)
+data_cache.py:157:def load_text(path: Path) -> str | None:
+data_cache.py:176:    cached: pd.DataFrame | None,
+data_cache.py:182:    if cached is None or cached.empty:
+data_cache.py:185:        return cached.copy()
+data_cache.py:187:    left = cached.copy()
+data_cache.py:207:def get_or_fetch_dataframe(
+data_cache.py:209:    fetch_fn: Callable[[], pd.DataFrame | None],
+data_cache.py:216:    path = cache_path(key, ".csv", subdir=subdir)
+data_cache.py:217:    cached = load_dataframe(path, parse_dates=parse_dates)
+data_cache.py:220:        if cached is None or cached.empty:
+data_cache.py:221:            _raise_missing_offline_cache("dataframe", key, path)
+data_cache.py:222:        return cached
+data_cache.py:224:    if not force and is_fresh_today(path) and cached is not None and not cached.empty:
+data_cache.py:225:        return cached
+data_cache.py:228:        fresh = fetch_fn()
+data_cache.py:230:        if cached is not None and not cached.empty:
+data_cache.py:231:            return cached
+data_cache.py:235:        return cached
+data_cache.py:237:    merged = merge_dataframes_by_date(cached, fresh, date_col=date_col)
+data_cache.py:243:def get_or_fetch_json(
+data_cache.py:245:    fetch_fn: Callable[[], T],
+data_cache.py:251:    path = cache_path(key, ".json", subdir=subdir)
+data_cache.py:252:    cached = load_json(path)
+data_cache.py:254:        if cached is None and fallback_path and fallback_path.exists():
+data_cache.py:255:            cached = load_json(fallback_path)
+data_cache.py:256:        if cached is None:
+data_cache.py:257:            _raise_missing_offline_cache("JSON", key, path)
+data_cache.py:258:        return cached
+data_cache.py:259:    if not force and is_fresh_today(path) and cached is not None:
+data_cache.py:260:        return cached
+data_cache.py:263:        payload = fetch_fn()
+data_cache.py:264:        save_json(path, payload)
+data_cache.py:265:        return payload
+data_cache.py:267:        if cached is not None:
+data_cache.py:268:            return cached
+data_cache.py:270:            cached = load_json(fallback_path)
+data_cache.py:271:            if cached is not None:
+data_cache.py:272:                return cached
+data_cache.py:276:def get_or_fetch_us_dataframe(
+data_cache.py:278:    fetch_fn: Callable[[], pd.DataFrame | None],
+data_cache.py:284:    path = us_cache_path(name if name.endswith(".csv") else f"{name}.csv")
+data_cache.py:285:    cached = load_dataframe(path, parse_dates=parse_dates)
+data_cache.py:288:        if cached is None or cached.empty:
+data_cache.py:289:            _raise_missing_offline_cache("US dataframe", name, path)
+data_cache.py:290:        return cached
+data_cache.py:292:    if not force and is_fresh_today(path) and cached is not None and not cached.empty:
+data_cache.py:293:        return cached
+data_cache.py:296:        fresh = fetch_fn()
+data_cache.py:298:        if cached is not None and not cached.empty:
+data_cache.py:299:            return cached
+data_cache.py:303:        return cached
+data_cache.py:305:    merged = merge_dataframes_by_date(cached, fresh, date_col=date_col)
+data_cache.py:311:def get_or_fetch_us_json(name: str, fetch_fn: Callable[[], T], *, force: bool = False) -> T:
+data_cache.py:312:    path = us_cache_path(name)
+data_cache.py:313:    cached = load_json(path)
+data_cache.py:315:        if cached is None:
+data_cache.py:316:            _raise_missing_offline_cache("US JSON", name, path)
+data_cache.py:317:        return cached
+data_cache.py:318:    if not force and is_fresh_today(path) and cached is not None:
+data_cache.py:319:        return cached
+data_cache.py:321:        payload = fetch_fn()
+data_cache.py:322:        save_json(path, payload)
+data_cache.py:323:        return payload
+data_cache.py:325:        if cached is not None:
+data_cache.py:326:            return cached
+data_sources.py:19:    "uploads/file/autofile/indicator"
+data_sources.py:25:    "uploads/file/autofile/closeweight"
+data_sources.py:197:            "dividend_data.build_signal_history",
+data_sources.py:200:        "indices": "000001��000300��000688��H30269 ��",
+data_sources.py:238:        "used_by": ["us_index_data.fetch_us10y_history"],
+data_sources.py:249:        "used_by": ["us_index_data.fetch_pe_payload", "us_index_signal"],
+data_sources.py:260:        "used_by": ["us_index_data.fetch_pe_payload��spx��", "us_index_signal"],
+data_sources.py:271:        "used_by": ["us_index_data.fetch_price_history��spx��", "���ɿ����ز�"],
+data_sources.py:282:        "used_by": ["us_index_data.fetch_dividend_yield_proxy��ndx��"],
+data_sources.py:293:        "used_by": ["us_index_data.fetch_dividend_yield_proxy��spx��"],
+data_sources.py:304:        "used_by": ["���ɿ����ز⣨��˹��� 100������ 1985-01-31��", "us_index_data.fetch_price_his
+tory"],
+data_sources.py:351:            "cyb_data.fetch_cyb_price_history",
+data_sources.py:363:        "used_by": ["cyb_data.fetch_cyb_pe_history"],
+data_sources.py:374:        "used_by": ["cyb_data.fetch_cyb_pb_history"],
+data_sources.py:385:        "used_by": ["cyb_data.fetch_cyb_dividend_history"],
+data_sources.py:396:        "used_by": ["cyb_data.fetch_cyb_pe_szse_official"],
+data_sources.py:408:            "realtime_quote.fetch_live_quotes��ָ����",
+data_sources.py:453:        "used_by": ["us_index_data.fetch_us10y_history��FRED ʧ��ʱ���ˣ�"],
+data_sources.py:484:        "used_by": ["scripts.data_crosscheck.fetch_barrons_forward_pe_snapshot", "compare_us_forwar
+d_pe_sources"],
+dividend_data.py:14:    DIVIDEND_SIGNAL_HISTORY_START,
+dividend_data.py:15:    get_dividend_signal_config,
+dividend_data.py:38:from signal_format import panel_history_meta
+dividend_data.py:67:def build_signal_history(
+dividend_data.py:78:        start_date = get_index_base_date(index_code) or DIVIDEND_SIGNAL_HISTORY_START
+dividend_data.py:156:    cfg = get_dividend_signal_config(index_code)
+dividend_data.py:223:def is_buy_signal(
+dividend_data.py:237:    cfg = get_dividend_signal_config(index_code)
+dividend_data.py:328:def is_buy_signal_row(row, index_code):
+dividend_data.py:332:    return is_buy_signal(
+dividend_data.py:345:def evaluate_buy_signal(index_code, pe, dividend_yield, bond_yield, bond_history=None):
+dividend_data.py:347:    from data_cache import run_memo
+dividend_data.py:352:        lambda: _evaluate_buy_signal_uncached(
+dividend_data.py:358:def _evaluate_buy_signal_uncached(
+dividend_data.py:365:    panel = build_signal_history(index_code, bond_history=bond_history)
+dividend_data.py:435:        "is_buy": is_buy_signal_row(latest, index_code),
+dividend_data.py:444:    from signal_format import log_fetch_start
+dividend_data.py:448:        log_fetch_start(index["name"], index["code"])
+drop_to_buy.py:13:    get_cn_broad_signal_config,
+drop_to_buy.py:191:    from config import get_dividend_signal_config
+drop_to_buy.py:192:    from dividend_data import build_signal_history, is_buy_signal
+drop_to_buy.py:195:        panel = build_signal_history(index_code, bond_history=bond_history)
+drop_to_buy.py:204:    cfg = get_dividend_signal_config(index_code)
+drop_to_buy.py:242:        return is_buy_signal(
+drop_to_buy.py:255:    from cn_broad_signal import evaluate_cn_broad_buy
+drop_to_buy.py:262:    cfg = get_cn_broad_signal_config(index_code)
+drop_to_buy.py:326:    from us_index_signal import evaluate_signal
+drop_to_buy.py:347:    daily_window = _cfg_us(key, "DAILY_PERCENTILE_WINDOW")
+drop_to_buy.py:348:    daily_min_days = _cfg_us(key, "DAILY_PERCENTILE_MIN_DAYS")
+drop_to_buy.py:349:    low_lookback = _cfg_us(key, "BUY_LOW_LOOKBACK_DAYS")
+drop_to_buy.py:350:    high_lookback = _cfg_us(key, "BUY_HIGH_LOOKBACK_DAYS")
+drop_to_buy.py:351:    trend_ma_days = _cfg_us(key, "BUY_TREND_MA_DAYS")
+drop_to_buy.py:352:    trend_slope_days = _cfg_us(key, "BUY_TREND_SLOPE_LOOKBACK_DAYS")
+drop_to_buy.py:408:        return evaluate_signal(key, snap)["is_buy"]
+drop_to_buy.py:413:def _cfg_us(key, suffix):
+drop_to_buy.py:420:    from cyb_signal import evaluate_cyb_signal
+drop_to_buy.py:455:        return evaluate_cyb_signal(
+drop_to_buy.py:481:    from cn_broad_signal import evaluate_cn_broad_sell
+drop_to_buy.py:488:    cfg = get_cn_broad_signal_config(index_code)
+duckdb_cache.py:1:"""CSV ������� DuckDB ͳһʱ��ģ�͵�ӳ�䣻�� data_cache ˫д/�ض���"""
+duckdb_cache.py:11:from config import MARKET_DUCKDB_PATH, US_DATA_CACHE_DIR
+duckdb_cache.py:14:    load_cn_index_indicator,
+duckdb_cache.py:15:    load_kv_snapshot,
+duckdb_cache.py:16:    load_wide_frame,
+duckdb_cache.py:26:def ensure_duckdb_cache_ready(*, verbose: bool = False) -> bool:
+duckdb_cache.py:130:def infer_cache_params(path: Path) -> tuple[str, str, bool]:
+duckdb_cache.py:235:def load_dataframe_from_duckdb(
+duckdb_cache.py:247:                    return load_wide_frame(
+duckdb_cache.py:255:                    return load_wide_frame(
+duckdb_cache.py:263:                    return load_cn_index_indicator(conn, code)
+duckdb_cache.py:267:                return load_wide_frame(
+duckdb_cache.py:278:                    return load_wide_frame(
+duckdb_cache.py:285:                    return load_wide_frame(
+duckdb_cache.py:293:                    df = load_wide_frame(
+duckdb_cache.py:309:def sync_json_to_duckdb(key: str, payload, *, subdir: str = "", us: bool = False) -> None:
+duckdb_cache.py:310:    if not _ENABLED or payload is None:
+duckdb_cache.py:315:            upsert_kv_snapshot(conn, snapshot_key, payload)
+duckdb_cache.py:324:                    series = payload.get(pe_kind) or []
+duckdb_cache.py:343:def load_json_from_duckdb(key: str, *, subdir: str = "", us: bool = False):
+duckdb_cache.py:349:            return load_kv_snapshot(conn, snapshot_key)
+duckdb_cache.py:354:def import_csv_tree(cache_root: Path | None = None) -> list[str]:
+duckdb_cache.py:355:    """һ���԰� cache/cn��cache/cyb��cache/us ���� DuckDB��"""
+duckdb_cache.py:356:    from config import DATA_CACHE_DIR
+duckdb_cache.py:358:    root = cache_root or DATA_CACHE_DIR
+duckdb_cache.py:378:                payload = path.read_text(encoding="utf-8")
+duckdb_cache.py:383:                    json.loads(payload),
+duckdb_cache.py:391:    if US_DATA_CACHE_DIR.exists() and US_DATA_CACHE_DIR != root / "us":
+duckdb_cache.py:392:        for path in sorted(US_DATA_CACHE_DIR.glob("*")):
+duckdb_cache.py:405:                        json.loads(path.read_text(encoding="utf-8")),
+duckdb_market.py:19:from duckdb_cache import ensure_duckdb_cache_ready
+duckdb_market.py:29:    load_kv_snapshot,
+duckdb_market.py:31:    load_wide_frame,
+duckdb_market.py:57:    return ensure_duckdb_cache_ready()
+duckdb_market.py:87:        payload = load_kv_snapshot(conn, STOCK_CODES_SNAPSHOT)
+duckdb_market.py:89:        if isinstance(payload, dict):
+duckdb_market.py:91:            keys = payload.keys() if scope == "all" else A_SHARE_CATEGORIES
+duckdb_market.py:97:                items = payload.get(key)
+duckdb_market.py:113:        ).fetchall()
+duckdb_market.py:125:def load_trade_calendar(
+duckdb_market.py:157:        ).fetchall()
+duckdb_market.py:169:def load_stock_kline(
+duckdb_market.py:185:    codes = batch_load_stock_klines([code], start, end, fields=fields, fq=fq)
+duckdb_market.py:195:def batch_load_stock_klines(
+duckdb_market.py:277:        long_df = conn.execute(sql, params).fetchdf()
+duckdb_market.py:319:def load_index_kline(
+duckdb_market.py:345:            df = load_wide_frame(
+duckdb_store.py:81:    payload_json VARCHAR NOT NULL,
+duckdb_store.py:82:    fetched_at   TIMESTAMP NOT NULL
+duckdb_store.py:321:def load_wide_frame(
+duckdb_store.py:353:    long_df = conn.execute(sql, params).fetchdf()
+duckdb_store.py:385:    ).fetchall()
+duckdb_store.py:430:def load_cn_index_indicator(conn, index_code: str) -> pd.DataFrame | None:
+duckdb_store.py:439:    ).fetchdf()
+duckdb_store.py:446:def upsert_kv_snapshot(conn, key: str, payload: Any) -> None:
+duckdb_store.py:449:        INSERT OR REPLACE INTO kv_snapshot (snapshot_key, payload_json, fetched_at)
+duckdb_store.py:452:        [key, json.dumps(payload, ensure_ascii=False), datetime.now()],
+duckdb_store.py:456:def load_kv_snapshot(conn, key: str) -> Any | None:
+duckdb_store.py:458:        "SELECT payload_json FROM kv_snapshot WHERE snapshot_key = ?",
+duckdb_store.py:460:    ).fetchone()
+duckdb_store.py:464:        return json.loads(row[0])
+duckdb_store.py:533:    ).fetchone()
+duckdb_store.py:551:        ).fetchone()
+duckdb_store.py:553:        row = conn.execute("SELECT count(*) FROM ts_point").fetchone()
+factor_loader.py:1:"""Compatibility import for the factor loader documented at repository root."""
+factor_loader.py:3:from scripts.factor_loader import load_factor, load_factors
+factor_loader.py:5:__all__ = ["load_factor", "load_factors"]
+factor_snapshot_loader.py:1:"""Compatibility import for the snapshot loader documented at repository root."""
+factor_snapshot_loader.py:3:from scripts.factor_snapshot_loader import load_snapshot, load_snapshots
+factor_snapshot_loader.py:5:__all__ = ["load_snapshot", "load_snapshots"]
+index_meta.py:6:    CN_BROAD_INDICES,
+index_meta.py:51:    for item in CN_BROAD_INDICES:
+index_meta.py:77:    labels.extend((i["code"], i["name"]) for i in CN_BROAD_INDICES)
+live_snapshot.py:28:        get_cn_broad_signal_config,
+live_snapshot.py:29:        get_dividend_signal_config,
+live_snapshot.py:42:        from us_index_data import _cfg
+live_snapshot.py:46:            "low_lookback_days": _cfg(key, "BUY_LOW_LOOKBACK_DAYS"),
+live_snapshot.py:47:            "high_lookback_days": _cfg(key, "BUY_HIGH_LOOKBACK_DAYS"),
+live_snapshot.py:54:        cfg = get_dividend_signal_config(index_code)
+live_snapshot.py:64:    cfg = get_cn_broad_signal_config(index_code)
+market_data.py:24:from data_cache import get_or_fetch_dataframe, get_or_fetch_json
+market_data.py:38:def _fetch_indicator_history(index_code):
+market_data.py:67:        return get_or_fetch_dataframe(
+market_data.py:69:            lambda: _fetch_indicator_history(index_code),
+market_data.py:77:def _fetch_index_perf_history(index_code, start_date, end_date):
+market_data.py:88:    payload = response.json()
+market_data.py:89:    records = payload.get("data") or []
+market_data.py:103:def load_index_perf_history(index_code, force=False):
+market_data.py:105:    from data_cache import cache_path, is_fresh_today, load_dataframe, merge_dataframes_by_date, sav
+e_dataframe
+market_data.py:109:    path = cache_path(key, subdir="cn")
+market_data.py:110:    cached = load_dataframe(path)
+market_data.py:111:    if cached is not None and not cached.empty:
+market_data.py:112:        cached = cached.copy()
+market_data.py:113:        cached["date"] = pd.to_datetime(cached["date"]).dt.date
+market_data.py:115:    if not force and is_fresh_today(path) and cached is not None and not cached.empty:
+market_data.py:116:        return cached
+market_data.py:122:    if cached is None or cached.empty:
+market_data.py:125:        dmin = pd.to_datetime(cached["date"]).min().date()
+market_data.py:126:        dmax = pd.to_datetime(cached["date"]).max().date()
+market_data.py:135:    merged = cached
+market_data.py:140:            chunk = _fetch_index_perf_history(index_code, seg_start, seg_end)
+market_data.py:151:    return cached
+market_data.py:159:    full = load_index_perf_history(index_code)
+market_data.py:175:def _fetch_gov_bond_yield_history():
+market_data.py:193:        payload = response.json() or {}
+market_data.py:194:        result = payload.get("result") or {}
+market_data.py:217:    from data_cache import cache_path, load_dataframe, save_dataframe
+market_data.py:219:    path = cache_path("bond_yield_history", subdir="cn")
+market_data.py:220:    cached = load_dataframe(path)
+market_data.py:221:    if cached is not None and len(cached) < 2000:
+market_data.py:223:            fresh = _fetch_gov_bond_yield_history()
+market_data.py:224:            if fresh is not None and len(fresh) > len(cached):
+market_data.py:230:        history = get_or_fetch_dataframe(
+market_data.py:232:            _fetch_gov_bond_yield_history,
+market_data.py:243:    def _fetch():
+market_data.py:259:        data = get_or_fetch_json("bond_yield_latest", _fetch, subdir="cn")
+notify.py:9:    parts = [f"{section['code']}{section['signal_short']}" for section in sections]
+price_position.py:5:from signal_format import make_criterion
+push.py:2:���ս��鿨Ƭˢ�µ������ھ��ز���� trade_inception_present.html������ʷͼ������һ�� HTML��
+push.py:20:    """ˢ���������ĵ��ս��鿨Ƭ��������Ч���� push.py ��ز���ڹ��á�"""
+realtime_quote.py:12:from data_cache import offline_mode_enabled
+realtime_quote.py:44:    var_part, payload = line.split("=\"", 1)
+realtime_quote.py:45:    payload = payload.rstrip("\";\n\r")
+realtime_quote.py:46:    if not payload or payload == "pv_none_match=1":
+realtime_quote.py:52:    fields = payload.split("~")
+realtime_quote.py:77:def fetch_live_quotes(index_codes: Iterable[str] | None = None) -> dict[str, LiveQuote]:
+report.py:6:from config import CN_BROAD_INDICES, CYB_EXPECTED_GROWTH, US_INDEX_KEYS
+report.py:8:from signal_format import join_index_sections, log_fetch_done, log_fetch_start
+report.py:41:    log_fetch_done(
+report.py:58:    from cn_broad_data import fetch_cn_broad_snapshot
+report.py:59:    from cn_broad_signal import (
+report.py:66:    log_fetch_start(index_meta["name"], index_meta["code"])
+report.py:69:    snapshot = fetch_cn_broad_snapshot(index_meta["code"], bond_history)
+report.py:84:    with ThreadPoolExecutor(max_workers=len(CN_BROAD_INDICES)) as executor:
+report.py:90:                CN_BROAD_INDICES,
+report.py:98:    from cyb_data import fetch_cyb_snapshot
+report.py:99:    from cyb_signal import evaluate_cyb_signal, format_cyb_report, format_cyb_section
+report.py:104:    log_fetch_start("��ҵ��ָ", "399006")
+report.py:105:    snapshot = fetch_cyb_snapshot(expected_growth=expected_growth)
+report.py:108:    signal_eval = evaluate_cyb_signal(snapshot)
+report.py:109:    section = format_cyb_section(snapshot, signal_eval)
+report.py:115:    from us_index_data import fetch_snapshot
+report.py:116:    from us_index_signal import evaluate_signal, format_report, format_section
+report.py:120:    log_fetch_start(index_name, code)
+report.py:121:    snapshot = fetch_snapshot(key, expected_growth=expected_growth)
+report.py:124:    signal_eval = evaluate_signal(key, snapshot)
+report.py:125:    section = format_section(key, snapshot, signal_eval)
+report.py:162:    from data_cache import clear_run_memo
+report.py:163:    from realtime_quote import fetch_live_quotes
+report.py:166:    live_quotes = fetch_live_quotes()
+report.py:224:    from config import SIGNAL_COMPARISON_ENABLED
+report.py:225:    from signal_comparison import format_signal_comparison_table
+report.py:227:    if not SIGNAL_COMPARISON_ENABLED or len(sections) < 2:
+report.py:229:    table = format_signal_comparison_table(sections)
+sell_trailing.py:5:BUY_SIGNAL_COL = "_is_buy_signal"
+sell_trailing.py:16:def attach_buy_signal_column(panel, buy_eval_fn, row_snapshot_fn, col=BUY_SIGNAL_COL):
+sell_trailing.py:30:def compute_recent_signal_buy_avg_from_column(
+sell_trailing.py:32:    col=BUY_SIGNAL_COL,
+sell_trailing.py:48:    col=BUY_SIGNAL_COL,
+sell_trailing.py:63:def last_buy_date_from_column(panel, col=BUY_SIGNAL_COL, date_col="date"):
+sell_trailing.py:73:def last_buy_signal_price_from_column(
+sell_trailing.py:75:    col=BUY_SIGNAL_COL,
+sell_trailing.py:156:    trailing_cfg=None,
+sell_trailing.py:161:    from backtest_trade_signals import (
+sell_trailing.py:201:    trail = trailing_cfg or {}
+signal_backtest_overlay.py:12:def clear_signal_caches() -> None:
+signal_backtest_overlay.py:13:    if hasattr(config.get_cn_broad_signal_config, "cache_clear"):
+signal_backtest_overlay.py:14:        config.get_cn_broad_signal_config.cache_clear()
+signal_backtest_overlay.py:18:def signal_backtest_overlay(patches: dict | None):
+signal_backtest_overlay.py:39:            import cyb_signal as cyb_mod  # noqa: F811
+signal_backtest_overlay.py:45:        clear_signal_caches()
+signal_backtest_overlay.py:58:            import cyb_signal as cyb_mod
+signal_backtest_overlay.py:63:        clear_signal_caches()
+signal_comparison.py:5:from signal_format import pct_text
+signal_comparison.py:33:def format_signal_comparison_table(sections: list[dict]) -> str:
+signal_comparison.py:39:        signal = section.get("signal_short", "��")
+signal_comparison.py:40:        strength = section.get("signal_strength")
+signal_comparison.py:62:                signal,
+signal_comparison.py:88:        signal,
+signal_comparison.py:97:            f"| {code} | {name} | {signal} | {strength_text} | {tier} | "
+signal_enrich.py:9:    resolve_last_buy_signal_price,
+signal_enrich.py:14:    SIGNAL_NEAR_BUY_MARGIN_PCT,
+signal_enrich.py:15:    SIGNAL_STRENGTH_ELIGIBLE_MIN,
+signal_enrich.py:16:    SIGNAL_STRENGTH_STRONG_MIN,
+signal_enrich.py:18:from signal_format import (
+signal_enrich.py:19:    SIGNAL_BUY,
+signal_enrich.py:20:    SIGNAL_ELIGIBLE,
+signal_enrich.py:21:    SIGNAL_HOLD,
+signal_enrich.py:22:    SIGNAL_NEAR_BUY,
+signal_enrich.py:23:    SIGNAL_SELL,
+signal_enrich.py:26:from signal_scoring import compute_signal_strength, detect_near_buy
+signal_enrich.py:29:def enrich_signal_eval(
+signal_enrich.py:31:    signal_eval: dict,
+signal_enrich.py:38:    out = dict(signal_eval)
+signal_enrich.py:48:    strength = compute_signal_strength(snapshot, out)
+signal_enrich.py:49:    out["signal_strength"] = strength
+signal_enrich.py:58:    last_buy_price = resolve_last_buy_signal_price(
+signal_enrich.py:65:        out["last_buy_signal_price"] = last_buy_price
+signal_enrich.py:87:        margin_pct=SIGNAL_NEAR_BUY_MARGIN_PCT,
+signal_enrich.py:92:        out["signal_short"] = SIGNAL_SELL
+signal_enrich.py:99:        and strength >= SIGNAL_STRENGTH_STRONG_MIN
+signal_enrich.py:102:        not cooldown_ok or strength >= SIGNAL_STRENGTH_ELIGIBLE_MIN
+signal_enrich.py:106:        out["signal_short"] = SIGNAL_BUY
+signal_enrich.py:109:        out["signal_short"] = SIGNAL_ELIGIBLE
+signal_enrich.py:117:        elif strength < SIGNAL_STRENGTH_STRONG_MIN:
+signal_enrich.py:119:                f"�����Ѵ�꣬ǿ�� {strength} �֣������{SIGNAL_STRENGTH_STRONG_MIN}��"
+signal_enrich.py:122:        out["signal_short"] = SIGNAL_NEAR_BUY
+signal_enrich.py:125:        out["signal_short"] = SIGNAL_HOLD
+signal_enrich.py:131:def build_section_dict(snapshot: dict, signal_eval: dict, lines: list[str]) -> dict:
+signal_enrich.py:137:        "signal_short": signal_eval.get("signal_short"),
+signal_enrich.py:138:        "signal_strength": signal_eval.get("signal_strength"),
+signal_enrich.py:139:        "strength_tier": signal_eval.get("strength_tier"),
+signal_enrich.py:140:        "criteria_met": signal_eval.get("criteria_met"),
+signal_enrich.py:141:        "score": signal_eval.get("score"),
+signal_enrich.py:142:        "total": signal_eval.get("total"),
+signal_format.py:7:SIGNAL_BUY = "����"
+signal_format.py:8:SIGNAL_ELIGIBLE = "����"
+signal_format.py:9:SIGNAL_NEAR_BUY = "�ӽ�����"
+signal_format.py:10:SIGNAL_HOLD = "����"
+signal_format.py:11:SIGNAL_OVERVALUED = "�߹�"
+signal_format.py:12:SIGNAL_SELL = "��������"
+signal_format.py:13:SIGNAL_NO_DATA = "���ݲ�ȫ"
+signal_format.py:93:def log_fetch_start(name: str, code: str | None = None) -> None:
+signal_format.py:98:def log_fetch_done(
+signal_format.py:139:def resolve_action_hint(signal, module):
+signal_format.py:147:        (SIGNAL_BUY, "dividend"): "�ɿ��Ƿ����������ָ����ע���ɢ�����Ʋ�λ��",
+signal_format.py:148:        (SIGNAL_BUY, "kc50"): "�ɿ��Ƿ������ֿƴ�50����ծ�������ֵ����������",
+signal_format.py:149:        (SIGNAL_BUY, "cyb"): "�ɿ��Ƿ������봴ҵ�壻��ֵ����ʷƫ�����䡣",
+signal_format.py:150:        (SIGNAL_BUY, "ndx"): "�ɿ��Ƿ���������ָ 100����ֵ�����ʻ�����ϡ�",
+signal_format.py:151:        (SIGNAL_BUY, "spx"): "�ɿ��Ƿ���������� 500����ֵ�����ʻ�����ϡ�",
+signal_format.py:152:        (SIGNAL_ELIGIBLE, "dividend"): generic_eligible,
+signal_format.py:153:        (SIGNAL_ELIGIBLE, "kc50"): generic_eligible,
+signal_format.py:154:        (SIGNAL_ELIGIBLE, "cyb"): generic_eligible,
+signal_format.py:155:        (SIGNAL_ELIGIBLE, "ndx"): generic_eligible,
+signal_format.py:156:        (SIGNAL_ELIGIBLE, "spx"): generic_eligible,
+signal_format.py:157:        (SIGNAL_NEAR_BUY, "dividend"): generic_near,
+signal_format.py:158:        (SIGNAL_NEAR_BUY, "kc50"): generic_near,
+signal_format.py:159:        (SIGNAL_NEAR_BUY, "cyb"): generic_near,
+signal_format.py:160:        (SIGNAL_NEAR_BUY, "ndx"): generic_near,
+signal_format.py:161:        (SIGNAL_NEAR_BUY, "spx"): generic_near,
+signal_format.py:162:        (SIGNAL_HOLD, "dividend"): "�ݲ����룻�ȴ������ PE ��λ���ơ�",
+signal_format.py:163:        (SIGNAL_HOLD, "kc50"): generic_hold,
+signal_format.py:164:        (SIGNAL_HOLD, "cyb"): "�ݲ����룻�ȴ� PE/PB ��λ���ơ�",
+signal_format.py:165:        (SIGNAL_HOLD, "ndx"): "�ݲ����룻�ȴ� PE ��λ������������С�",
+signal_format.py:166:        (SIGNAL_HOLD, "spx"): "�ݲ����룻�ȴ� PE ��λ������������С�",
+signal_format.py:167:        (SIGNAL_SELL, "zz1000"): generic_sell,
+signal_format.py:168:        (SIGNAL_SELL, "kc50"): generic_sell,
+signal_format.py:169:        (SIGNAL_SELL, "cyb"): generic_sell,
+signal_format.py:170:        (SIGNAL_NO_DATA, "dividend"): generic_no_data,
+signal_format.py:171:        (SIGNAL_NO_DATA, "kc50"): generic_no_data,
+signal_format.py:172:        (SIGNAL_NO_DATA, "cyb"): generic_no_data,
+signal_format.py:173:        (SIGNAL_NO_DATA, "ndx"): generic_no_data,
+signal_format.py:174:        (SIGNAL_NO_DATA, "spx"): generic_no_data,
+signal_format.py:176:    return hints.get((signal, module), "���ϲ�λ�����ƫ�����о��ߡ�")
+signal_format.py:179:def append_signal_block(lines, signal_eval, module):
+signal_format.py:181:    signal = signal_eval.get("signal_short", SIGNAL_HOLD)
+signal_format.py:182:    criteria = [c for c in signal_eval.get("criteria", []) if c.get("applicable", True)]
+signal_format.py:187:        strength = signal_eval.get("signal_strength")
+signal_format.py:188:        tier = signal_eval.get("strength_tier")
+signal_format.py:191:            lines.append(f"�ź�: {signal} | ��� {passed}/{total}{tier_text}")
+signal_format.py:193:            lines.append(f"�ź�: {signal} | ��� {passed}/{total}")
+signal_format.py:195:        lines.append(f"�ź�: {signal}")
+signal_format.py:197:    if signal_eval.get("cooldown_note"):
+signal_format.py:198:        lines.append(signal_eval["cooldown_note"])
+signal_format.py:199:    if signal_eval.get("strength_note"):
+signal_format.py:200:        lines.append(signal_eval["strength_note"])
+signal_format.py:202:    drop_line = signal_eval.get("buy_trigger_line") or signal_eval.get("drop_to_buy_line")
+signal_format.py:203:    if drop_line and (signal_eval.get("is_buy") or signal_eval.get("criteria_met")):
+signal_format.py:206:    buy_amount_line = signal_eval.get("buy_amount_line")
+signal_format.py:210:    sell_line = signal_eval.get("sell_trigger_line")
+signal_format.py:211:    if sell_line and signal_eval.get("is_sell"):
+signal_format.py:218:    hint = signal_eval.get("action_hint") or resolve_action_hint(signal, module)
+signal_format.py:234:def section_has_trade_signal(section) -> bool:
+signal_format.py:236:    return section.get("signal_short") in (SIGNAL_BUY, SIGNAL_SELL)
+signal_format.py:239:def filter_trade_signal_sections(sections):
+signal_format.py:241:    return [section for section in sections if section_has_trade_signal(section)]
+signal_param_catalog.py:12:class SignalParam:
+signal_param_catalog.py:49:def _cn_broad(code: str, key: str, suffix: str, default: float, **kw) -> SignalParam:
+signal_param_catalog.py:52:    return SignalParam(
+signal_param_catalog.py:62:def _dividend(code: str, key: str, suffix: str, default: float, **kw) -> SignalParam:
+signal_param_catalog.py:65:    return SignalParam(
+signal_param_catalog.py:75:def _cyb(key: str, attr: str, default: float, **kw) -> SignalParam:
+signal_param_catalog.py:77:    return SignalParam(
+signal_param_catalog.py:87:def _us(key: str, us_key: str, suffix: str, default: float, **kw) -> SignalParam:
+signal_param_catalog.py:90:    return SignalParam(
+signal_param_catalog.py:102:) -> SignalParam:
+signal_param_catalog.py:105:    return SignalParam(
+signal_param_catalog.py:116:def _load_cn_defaults(code: str) -> dict:
+signal_param_catalog.py:117:    return config.get_cn_broad_signal_config(code)
+signal_param_catalog.py:120:def build_signal_param_catalog() -> list[SignalParam]:
+signal_param_catalog.py:122:    params: list[SignalParam] = []
+signal_param_catalog.py:124:    div_buy = config.get_dividend_signal_config("H30269")
+signal_param_catalog.py:163:    div_buy_922 = config.get_dividend_signal_config("000922")
+signal_param_catalog.py:203:        cfg = _load_cn_defaults(code)
+signal_param_catalog.py:291:        sell_cfg = config.get_us_index_sell_config(us_key)
+signal_param_catalog.py:320:                sell_cfg["sell_trailing_drawdown_pct"],
+signal_param_catalog.py:328:                sell_cfg["sell_min_unrealized_gain_pct"],
+signal_param_catalog.py:330:                sweep=_sweep(sell_cfg["sell_min_unrealized_gain_pct"], (-0.10, 0, 0.10)),
+signal_param_catalog.py:338:def catalog_by_id() -> dict[str, SignalParam]:
+signal_param_catalog.py:339:    return {p.id: p for p in build_signal_param_catalog()}
+signal_param_catalog.py:342:def ablate_value(param: SignalParam) -> float:
+signal_param_catalog.py:379:            for p in build_signal_param_catalog()
+signal_scoring.py:33:def _valuation_component(snapshot: dict, signal_eval: dict) -> float:
+signal_scoring.py:57:            for c in signal_eval.get("criteria", [])
+signal_scoring.py:109:def _readiness_component(signal_eval: dict) -> float:
+signal_scoring.py:111:    passed = signal_eval.get("score")
+signal_scoring.py:112:    total = signal_eval.get("total")
+signal_scoring.py:115:            c for c in signal_eval.get("criteria", []) if c.get("applicable", True)
+signal_scoring.py:124:def compute_signal_strength(snapshot: dict, signal_eval: dict) -> int:
+signal_scoring.py:127:        _valuation_component(snapshot, signal_eval)
+signal_scoring.py:130:        + _readiness_component(signal_eval)
+signal_scoring.py:161:def detect_near_buy(signal_eval: dict, *, margin_pct: float = 5.0) -> bool:
+signal_scoring.py:163:    if signal_eval.get("criteria_met") or signal_eval.get("is_sell"):
+signal_scoring.py:166:        c for c in signal_eval.get("criteria", []) if c.get("applicable", True)
+sync_data_cache.py:10:from data_cache import offline_mode_enabled
+sync_data_cache.py:13:    fetch_cyb_dividend_history,
+sync_data_cache.py:14:    fetch_cyb_pb_history,
+sync_data_cache.py:15:    fetch_cyb_pe_history,
+sync_data_cache.py:16:    fetch_cyb_price_history,
+sync_data_cache.py:23:    load_index_perf_history,
+sync_data_cache.py:28:    fetch_dividend_yield_proxy,
+sync_data_cache.py:29:    fetch_pe_payload,
+sync_data_cache.py:30:    fetch_price_history,
+sync_data_cache.py:31:    fetch_us10y_history,
+sync_data_cache.py:32:    trim_us_index_cache,
+sync_data_cache.py:39:def _sync_step(name: str, fetch, failures: list[str]):
+sync_data_cache.py:43:            value = fetch()
+sync_data_cache.py:83:            label, lambda code=code: load_index_perf_history(code, force=force), failures
+sync_data_cache.py:127:    for label, fetch in (
+sync_data_cache.py:128:        ("��ҵ�� PE", fetch_cyb_pe_history),
+sync_data_cache.py:129:        ("��ҵ�� PB", fetch_cyb_pb_history),
+sync_data_cache.py:130:        ("��ҵ���Ϣ��", fetch_cyb_dividend_history),
+sync_data_cache.py:131:        ("��ҵ��۸�", fetch_cyb_price_history),
+sync_data_cache.py:133:        value = _sync_step(label, fetch, failures)
+sync_data_cache.py:143:    _sync_step("���ɻ�������", trim_us_index_cache, failures)
+sync_data_cache.py:147:        pe = _sync_step(f"{upper} PE", lambda key=key: fetch_pe_payload(key), failures)
+sync_data_cache.py:149:        prices = _sync_step(f"{upper} �۸�", lambda key=key: fetch_price_history(key), failures)
+sync_data_cache.py:152:            f"{upper} 10Y", lambda key=key: fetch_us10y_history(key=key), failures
+sync_data_cache.py:156:            f"{upper} ��Ϣ��", lambda key=key: fetch_dividend_yield_proxy(key), failures
+sync_data_cache.py:223:    print("\n����Ŀ¼: cache/��������ͬ�������������������Զ��������£�")
+sync_market_duckdb.py:4:�Ƽ���ڣ������������ sync_data_cache / sync_stockdb / import_cache��::
+sync_market_duckdb.py:20:from duckdb_cache import import_csv_tree
+sync_market_duckdb.py:29:    # sync_data_cache ĩβ DuckDB ���ɱ��ű�ͳһ�����������ظ�
+sync_market_duckdb.py:30:    from sync_data_cache import (
+sync_market_duckdb.py:68:def _phase_import_cache() -> None:
+sync_market_duckdb.py:72:    print("\n[cache/cn + cyb + us]", flush=True)
+sync_market_duckdb.py:88:        ).fetchall()
+sync_market_duckdb.py:105:    import_cache: bool = True,
+sync_market_duckdb.py:114:    if import_cache:
+sync_market_duckdb.py:115:        _phase_import_cache()
+sync_market_duckdb.py:158:            _phase_import_cache()
+sync_market_duckdb.py:164:                import_cache=True,
+sync_stockdb_to_duckdb.py:22:    load_kv_snapshot,
+sync_stockdb_to_duckdb.py:41:FETCH_RETRIES = 3
+sync_stockdb_to_duckdb.py:42:FETCH_RETRY_DELAY = 2.0
+sync_stockdb_to_duckdb.py:56:def _codes_from_payload(payload: dict, scope: str) -> list[str]:
+sync_stockdb_to_duckdb.py:58:    keys = payload.keys() if scope == "all" else A_SHARE_CATEGORIES
+sync_stockdb_to_duckdb.py:60:        items = payload.get(key)
+sync_stockdb_to_duckdb.py:68:    for attempt in range(FETCH_RETRIES):
+sync_stockdb_to_duckdb.py:75:            payload = rd.get("��Ʊ����")
+sync_stockdb_to_duckdb.py:76:            if not payload:
+sync_stockdb_to_duckdb.py:78:            if not isinstance(payload, dict):
+sync_stockdb_to_duckdb.py:80:                    payload = dict(payload)
+sync_stockdb_to_duckdb.py:84:                upsert_kv_snapshot(conn, STOCK_CODES_SNAPSHOT, payload)
+sync_stockdb_to_duckdb.py:85:            return _codes_from_payload(payload, scope)
+sync_stockdb_to_duckdb.py:88:            if attempt + 1 < FETCH_RETRIES:
+sync_stockdb_to_duckdb.py:89:                time.sleep(FETCH_RETRY_DELAY * (attempt + 1))
+sync_stockdb_to_duckdb.py:98:    ).fetchall()
+sync_stockdb_to_duckdb.py:107:        payload = load_kv_snapshot(conn, STOCK_CODES_SNAPSHOT)
+sync_stockdb_to_duckdb.py:108:        if isinstance(payload, dict):
+sync_stockdb_to_duckdb.py:109:            codes = _codes_from_payload(payload, scope)
+sync_stockdb_to_duckdb.py:116:        cached = _list_codes_from_duckdb(conn, scope)
+sync_stockdb_to_duckdb.py:117:        if cached:
+sync_stockdb_to_duckdb.py:118:            print(f"  StockDB �б�ʧ�ܣ����� DuckDB ��ע�� {len(cached)} ֻ: {exc}", flus
+h=True)
+sync_stockdb_to_duckdb.py:119:            return cached, "duckdb"
+sync_stockdb_to_duckdb.py:215:def _fetch_kline(client, codes: list[str], start: str | None, end: str, *, fq=None) -> di
+ct[str, list]:
+sync_stockdb_to_duckdb.py:221:    for attempt in range(FETCH_RETRIES):
+sync_stockdb_to_duckdb.py:229:            if attempt + 1 < FETCH_RETRIES:
+sync_stockdb_to_duckdb.py:230:                time.sleep(FETCH_RETRY_DELAY * (attempt + 1))
+sync_stockdb_to_duckdb.py:234:def _fetch_kline_split(
+sync_stockdb_to_duckdb.py:241:        return _fetch_kline(client, codes, start, end, fq=fq)
+sync_stockdb_to_duckdb.py:246:        left = _fetch_kline_split(client, codes[:mid], start, end, fq=fq)
+sync_stockdb_to_duckdb.py:247:        right = _fetch_kline_split(client, codes[mid:], start, end, fq=fq)
+sync_stockdb_to_duckdb.py:252:def _fetch_kline_qfq_df(
+sync_stockdb_to_duckdb.py:265:    for attempt in range(FETCH_RETRIES):
+sync_stockdb_to_duckdb.py:275:            if attempt + 1 < FETCH_RETRIES:
+sync_stockdb_to_duckdb.py:276:                time.sleep(FETCH_RETRY_DELAY * (attempt + 1))
+sync_stockdb_to_duckdb.py:280:def _fetch_kline_qfq_split(
+sync_stockdb_to_duckdb.py:286:        return _fetch_kline_qfq_df(client, codes, start, end)
+sync_stockdb_to_duckdb.py:291:        left = _fetch_kline_qfq_split(client, codes[:mid], start, end)
+sync_stockdb_to_duckdb.py:292:        right = _fetch_kline_qfq_split(client, codes[mid:], start, end)
+sync_stockdb_to_duckdb.py:334:        ).fetchone()
+sync_stockdb_to_duckdb.py:426:                kline_dict = _fetch_kline_split(client, group_codes, start, today)
+sync_stockdb_to_duckdb.py:510:                points = _fetch_kline_qfq_split(client, group_codes, start, today)
+sync_stockdb_to_duckdb.py:560:        "--fetch-codes-only",
+sync_stockdb_to_duckdb.py:576:        if args.fetch_codes_only:
+us_index_data.py:28:from data_cache import (
+us_index_data.py:29:    get_or_fetch_us_dataframe,
+us_index_data.py:31:    get_or_fetch_us_json,
+us_index_data.py:33:    load_json,
+us_index_data.py:34:    load_text,
+us_index_data.py:39:    us_cache_path,
+us_index_data.py:49:from signal_format import merge_history_meta
+us_index_data.py:60:        "pe_cache": "ndx_forward_pe.json",
+us_index_data.py:63:        "price_cache": "ndx_price_akshare.csv",
+us_index_data.py:65:        "dividend_cache": "ndx_qqq_dividend_yield.json",
+us_index_data.py:72:        "pe_cache": "spx_forward_pe.json",
+us_index_data.py:75:        "price_cache": "spx_price_akshare.csv",
+us_index_data.py:77:        "dividend_cache": "spx_spy_dividend_yield.json",
+us_index_data.py:84:def _cfg(key: str, suffix: str):
+us_index_data.py:95:    years = _cfg(key, "HISTORY_YEARS")
+us_index_data.py:116:def trim_us_index_cache() -> list[str]:
+us_index_data.py:126:        path = us_cache_path(name)
+us_index_data.py:148:        path = us_cache_path(name)
+us_index_data.py:149:        payload = load_json(path)
+us_index_data.py:150:        if not payload:
+us_index_data.py:154:            rows = payload.get(series_key) or []
+us_index_data.py:161:                payload[series_key] = kept
+us_index_data.py:164:            save_json(path, payload)
+us_index_data.py:181:def _fetch_json(url, timeout=REQUEST_TIMEOUT):
+us_index_data.py:188:    return min(5, max(_cfg("ndx", "FRED_NETWORK_TIMEOUT"), REQUEST_TIMEOUT))
+us_index_data.py:191:def _load_fred_csv_text(series_id: str, *, allow_network: bool = True) -> str:
+us_index_data.py:193:    cache_name = f"fred_{series_id}.csv"
+us_index_data.py:194:    path = us_cache_path(cache_name)
+us_index_data.py:195:    cached_text = load_text(path)
+us_index_data.py:200:        if not cached_text:
+us_index_data.py:201:            raise RuntimeError(f"FUND_OFFLINE=1: missing FRED {series_id} cache at {path}")
+us_index_data.py:202:        return cached_text
+us_index_data.py:204:    if is_fresh_today(path) and cached_text:
+us_index_data.py:205:        return cached_text
+us_index_data.py:218:        if cached_text:
+us_index_data.py:219:            return cached_text
+us_index_data.py:223:def fetch_fred_series(series_id, start_date=None, *, allow_network=True):
+us_index_data.py:225:    text = _load_fred_csv_text(series_id, allow_network=allow_network)
+us_index_data.py:239:def _fetch_us10y_from_akshare():
+us_index_data.py:240:    def _download():
+us_index_data.py:250:    return get_or_fetch_us_dataframe("us10y_akshare.csv", _download)
+us_index_data.py:253:def fetch_us10y_history(*, key: str = "ndx"):
+us_index_data.py:257:        history = fetch_fred_series(FRED_US10Y_SERIES, start_date=start)
+us_index_data.py:262:            out = _fetch_us10y_from_akshare()
+us_index_data.py:270:def fetch_pe_payload(key: str):
+us_index_data.py:272:    payload = get_or_fetch_us_json(
+us_index_data.py:273:        spec["pe_cache"],
+us_index_data.py:274:        lambda: _fetch_json(
+us_index_data.py:276:            timeout=_cfg(key, "FRED_NETWORK_TIMEOUT"),
+us_index_data.py:279:    current = payload.get("current") or {}
+us_index_data.py:280:    trailing = pd.DataFrame(payload.get("trailing") or [])
+us_index_data.py:281:    forward = pd.DataFrame(payload.get("forward") or [])
+us_index_data.py:296:        "updated": payload.get("updated"),
+us_index_data.py:297:        "source": payload.get("source"),
+us_index_data.py:304:def _fetch_price_from_akshare(key: str):
+us_index_data.py:307:    def _download():
+us_index_data.py:316:    return get_or_fetch_us_dataframe(spec["price_cache"], _download)
+us_index_data.py:319:def fetch_price_history(key: str):
+us_index_data.py:327:        fred = fetch_fred_series(spec["fred_price_series"], start_date=start)
+us_index_data.py:334:        ak = _fetch_price_from_akshare(key)
+us_index_data.py:354:def fetch_dividend_yield_proxy(key: str):
+us_index_data.py:357:    def _fetch():
+us_index_data.py:359:        payload = _fetch_json(url, timeout=_cfg(key, "FRED_NETWORK_TIMEOUT"))
+us_index_data.py:360:        summary = (payload.get("data") or {}).get("summaryData") or {}
+us_index_data.py:368:        data = get_or_fetch_us_json(spec["dividend_cache"], _fetch)
+us_index_data.py:381:            timeout=_cfg(key, "FRED_NETWORK_TIMEOUT"),
+us_index_data.py:394:                    save_json(us_cache_path(spec["dividend_cache"]), data)
+us_index_data.py:408:def _load_us_valuation_sources(key: str):
+us_index_data.py:410:        pe_future = executor.submit(fetch_pe_payload, key)
+us_index_data.py:411:        price_future = executor.submit(fetch_price_history, key)
+us_index_data.py:412:        us10y_future = executor.submit(fetch_us10y_history, key=key)
+us_index_data.py:418:        pe_payload, prices, us10y = _load_us_valuation_sources(key)
+us_index_data.py:420:        pe_payload, prices, us10y = sources
+us_index_data.py:422:    forward = pe_payload["forward"].copy()
+us_index_data.py:447:    return panel, pe_payload
+us_index_data.py:473:    window = _cfg(key, "PERCENTILE_WINDOW")
+us_index_data.py:474:    min_days = _cfg(key, "PERCENTILE_MIN_DAYS")
+us_index_data.py:489:    window = _cfg(key, "DAILY_PERCENTILE_WINDOW")
+us_index_data.py:490:    min_days = _cfg(key, "DAILY_PERCENTILE_MIN_DAYS")
+us_index_data.py:501:    lookback = _cfg(key, "BUY_RATE_SLOPE_LOOKBACK_DAYS")
+us_index_data.py:532:        pe_payload, prices, us10y = _load_us_valuation_sources(key)
+us_index_data.py:534:        pe_payload, prices, us10y = sources
+us_index_data.py:547:    forward = pe_payload["forward"].copy()
+us_index_data.py:562:    trailing = pe_payload["trailing"].copy()
+us_index_data.py:584:    daily = attach_pct_above_low(daily, lookback_days=_cfg(key, "BUY_LOW_LOOKBACK_DAYS"))
+us_index_data.py:586:        daily, lookback_days=_cfg(key, "BUY_HIGH_LOOKBACK_DAYS")
+us_index_data.py:594:    return daily, pe_payload
+us_index_data.py:597:def fetch_snapshot(key: str, expected_growth=None):
+us_index_data.py:598:    from data_cache import run_memo
+us_index_data.py:603:        lambda: _fetch_snapshot_uncached(key, expected_growth),
+us_index_data.py:607:def _fetch_snapshot_uncached(key: str, expected_growth=None):
+us_index_data.py:609:    sources = _load_us_valuation_sources(key)
+us_index_data.py:610:    daily, pe_payload = build_daily_valuation_panel(key, sources=sources)
+us_index_data.py:634:    trailing_history = pe_payload["trailing"]
+us_index_data.py:658:        "dividend_yield": fetch_dividend_yield_proxy(key),
+us_index_data.py:686:        "history_years": _cfg(key, "HISTORY_YEARS"),
+us_index_data.py:691:        "pe_source": pe_payload.get("source"),
+us_index_data.py:692:        "high_lookback_days": _cfg(key, "BUY_HIGH_LOOKBACK_DAYS"),
+us_index_data.py:695:    from us_index_signal import resolve_expected_growth
+us_index_signal.py:3:from buy_amount_config import enrich_signal_buy_amount
+us_index_signal.py:13:from signal_format import (
+us_index_signal.py:14:    SIGNAL_BUY,
+us_index_signal.py:15:    SIGNAL_HOLD,
+us_index_signal.py:16:    append_signal_block,
+us_index_signal.py:23:def _cfg(key: str, suffix: str):
+us_index_signal.py:31:    configured = _cfg(key, "EXPECTED_GROWTH")
+us_index_signal.py:40:    return _cfg(key, "FALLBACK_EXPECTED_GROWTH")
+us_index_signal.py:43:def evaluate_signal(key: str, snapshot):
+us_index_signal.py:48:    near_low = is_near_year_low(year_range, _cfg(key, "BUY_NEAR_YEAR_LOW_RANGE_PCT"))
+us_index_signal.py:50:    pe_threshold = _cfg(key, "BUY_FORWARD_PE_PERCENTILE_MAX")
+us_index_signal.py:52:        pe_threshold = min(100.0, pe_threshold + _cfg(key, "BUY_NEAR_YEAR_LOW_PE_RELAX"))
+us_index_signal.py:59:    rate_max = _cfg(key, "BUY_RATE_PERCENTILE_MAX")
+us_index_signal.py:61:        rate_max = min(100.0, rate_max + _cfg(key, "BUY_NEAR_YEAR_LOW_RATE_RELAX"))
+us_index_signal.py:64:    slope_max = _cfg(key, "BUY_RATE_MAX_SLOPE")
+us_index_signal.py:65:    slope_lookback = _cfg(key, "BUY_RATE_SLOPE_LOOKBACK_DAYS")
+us_index_signal.py:99:        _cfg(key, "BUY_MAX_YEAR_RANGE_PCT"),
+us_index_signal.py:112:        and year_range_ok(year_range, _cfg(key, "BUY_MAX_YEAR_RANGE_PCT"))
+us_index_signal.py:115:    signal_short = SIGNAL_BUY if is_buy else SIGNAL_HOLD
+us_index_signal.py:120:        "signal_short": signal_short,
+us_index_signal.py:126:    return evaluate_signal(key, snapshot)["is_buy"]
+us_index_signal.py:129:def format_section(key: str, snapshot, signal_eval):
+us_index_signal.py:135:        max_year_range_pct=_cfg(key, "BUY_MAX_YEAR_RANGE_PCT"),
+us_index_signal.py:140:        is_buy=signal_eval.get("is_buy"),
+us_index_signal.py:145:    signal_eval = {
+us_index_signal.py:146:        **signal_eval,
+us_index_signal.py:168:    from signal_enrich import build_section_dict, enrich_signal_eval
+us_index_signal.py:170:    signal_eval = enrich_signal_eval(snapshot, signal_eval)
+us_index_signal.py:171:    signal_eval = enrich_signal_buy_amount(snapshot["code"], snapshot, signal_eval)
+us_index_signal.py:172:    append_signal_block(lines, signal_eval, key)
+us_index_signal.py:173:    return build_section_dict(snapshot, signal_eval, lines)
+scripts\backtest_excluding_year.py:29:    payload = json.loads(metrics_path.read_text(encoding="utf-8"))
+scripts\backtest_excluding_year.py:39:    turnover = payload["full_execution"].get("turnover_by_date", {})
+scripts\backtest_volatility_quantiles.py:5:the same point-in-time month-end signal and next-session execution conventio
+n,
+scripts\backtest_volatility_quantiles.py:28:from data.parquet_loader import load_trade_calendar
+scripts\backtest_volatility_quantiles.py:59:    """Build signal, entry and next-month exit dates for every signal cohor
+t."""
+scripts\backtest_volatility_quantiles.py:65:        pd.to_datetime(load_trade_calendar(start, calendar_end).index)
+scripts\backtest_volatility_quantiles.py:69:    for signal_date, path in entries:
+scripts\backtest_volatility_quantiles.py:70:        if signal_date not in positions.index:
+scripts\backtest_volatility_quantiles.py:72:        location = int(positions.loc[signal_date]) + 1
+scripts\backtest_volatility_quantiles.py:77:                "trade_date": pd.Timestamp(signal_date),
+scripts\backtest_volatility_quantiles.py:93:def load_monthly_observations(
+scripts\backtest_volatility_quantiles.py:96:    """Load factor values and next-rebalance returns without future-price f
+iltering."""
+scripts\backtest_volatility_quantiles.py:151:        observations = connection.execute(query).fetch_df()
+scripts\backtest_volatility_quantiles.py:384:        "signal_start": start,
+scripts\backtest_volatility_quantiles.py:385:        "signal_end": end,
+scripts\backtest_volatility_quantiles.py:445:    observations = load_monthly_observations(schedule, threads=args.thread
+s)
+scripts\backtest_with_deployment.py:28:    payload = json.loads(source.read_text(encoding="utf-8"))
+scripts\backtest_with_deployment.py:29:    selections = payload["full_execution"]["selected_symbols"]
+scripts\compare_ablation_results.py:18:def _load(path: str | Path) -> dict[str, Any]:
+scripts\compare_ablation_results.py:22:    payload = json.loads(target.read_text(encoding="utf-8"))
+scripts\compare_ablation_results.py:23:    if "metrics" not in payload or "full" not in payload["metrics"]:
+scripts\compare_ablation_results.py:25:    return payload
+scripts\compare_ablation_results.py:105:    frame = compare_three(_load(args.before), _load(args.band), _load(args.afte
+r))
+scripts\compare_perf_baselines.py:33:    records = [json.loads(line) for line in path.read_text(encoding="utf-8").split
+lines() if line.strip()]
+scripts\compare_perf_baselines.py:73:def _load(path: Path) -> dict[str, Any]:
+scripts\compare_perf_baselines.py:77:    payload = json.loads(target.read_text(encoding="utf-8"))
+scripts\compare_perf_baselines.py:78:    if not isinstance(payload, dict) or "single_factor" not in payload or "batch" 
+not in payload:
+scripts\compare_perf_baselines.py:80:    return payload
+scripts\compare_perf_baselines.py:88:    before = _load(args.before)
+scripts\compare_perf_baselines.py:89:    after = _load(args.after)
+scripts\compare_perf_baselines.py:100:        "data_load",
+scripts\compare_perf_baselines.py:137:- �Ż�ǰ����·������Ҫƿ����ָ��ۺϣ������Ժ�ʱΪ {float(before_stages.get('metr
+ics', 0.0)):.2f} �룻���ݼ���Ϊ {float(before_stages.get('data_load', 0.0)):.2f} �롣
+scripts\compute_factor_t_stats.py:25:    load_factor_panel,
+scripts\compute_factor_t_stats.py:26:    load_forward_returns,
+scripts\compute_factor_t_stats.py:114:    panel = load_factor_panel(start, end)
+scripts\compute_factor_t_stats.py:115:    forward = load_forward_returns(start, end)
+scripts\compute_holding_matrix.py:28:def load_latest_prices(symbols: Sequence[str], as_of: str) -> pd.Series:
+scripts\compute_holding_matrix.py:47:        ).fetchdf()
+scripts\compute_holding_matrix.py:86:    payload = json.loads(metrics_path.read_text(encoding="utf-8"))
+scripts\compute_holding_matrix.py:87:    selections = payload["full_execution"]["selected_symbols"]
+scripts\compute_holding_matrix.py:90:    prices = load_latest_prices(symbols, latest_date)
+scripts\data_crosscheck.py:16:from data_cache import get_or_fetch_dataframe, get_or_fetch_us_json
+scripts\data_crosscheck.py:28:BARRONS_FETCH_TIMEOUT = 60
+scripts\data_crosscheck.py:60:def _fetch_etf_close_sina(symbol: str, start: str, end: str) -> pd.DataFrame:
+scripts\data_crosscheck.py:94:        etf = _fetch_etf_close_sina(sina_symbol, start, end_s)
+scripts\data_crosscheck.py:140:def _fetch_html_via_curl(url: str, *, timeout: int = 60) -> str:
+scripts\data_crosscheck.py:207:def fetch_barrons_forward_pe_snapshot() -> dict:
+scripts\data_crosscheck.py:210:    def _download() -> dict:
+scripts\data_crosscheck.py:211:        html = _fetch_html_via_curl(BARRONS_PE_YIELDS_URL, timeout=BARRONS_FETCH_TIMEOUT
+)
+scripts\data_crosscheck.py:223:    return get_or_fetch_us_json("barrons_forward_pe_snapshot.json", _download)
+scripts\data_crosscheck.py:227:    snapshot = fetch_barrons_forward_pe_snapshot()
+scripts\data_crosscheck.py:256:    multpl = fetch_multpl_sp500_trailing_pe()
+scripts\data_crosscheck.py:289:def fetch_multpl_sp500_trailing_pe() -> pd.DataFrame:
+scripts\data_crosscheck.py:291:    def _download():
+scripts\data_crosscheck.py:306:    return get_or_fetch_dataframe("multpl_sp500_pe", _download, subdir="us")
+scripts\data_crosscheck.py:311:    from us_index_data import fetch_pe_payload
+scripts\data_crosscheck.py:316:    payload = fetch_pe_payload(key)
+scripts\data_crosscheck.py:317:    hom_forward = payload["forward"].copy()
+scripts\data_crosscheck.py:318:    hom_trailing = payload["trailing"].copy()
+scripts\data_crosscheck.py:369:    from cyb_data import fetch_cyb_pe_szse_official
+scripts\data_crosscheck.py:371:    cyb = fetch_cyb_pe_szse_official()
+scripts\export_to_parquet.py:62:    FETCH_RETRIES,
+scripts\export_to_parquet.py:63:    FETCH_RETRY_DELAY,
+scripts\export_to_parquet.py:98:STOCK_CODES_CACHE = "stock_codes.json"
+scripts\export_to_parquet.py:130:def _load_manifest() -> dict:
+scripts\export_to_parquet.py:136:            return json.load(f)
+scripts\export_to_parquet.py:194:def _codes_from_payload(payload: dict, scope: str = "all") -> list[str]:
+scripts\export_to_parquet.py:195:    keys = payload.keys() if scope == "all" else A_SHARE_CATEGORIES
+scripts\export_to_parquet.py:198:        items = payload.get(key)
+scripts\export_to_parquet.py:204:def _save_stock_codes_cache(codes: list[str], scope: str) -> None:
+scripts\export_to_parquet.py:205:    path = PARQUET_EXPORT_ROOT / DOMAIN_STOCK_META / STOCK_CODES_CACHE
+scripts\export_to_parquet.py:217:    for attempt in range(FETCH_RETRIES):
+scripts\export_to_parquet.py:224:            payload = rd.get("��Ʊ����")
+scripts\export_to_parquet.py:225:            if payload is None:
+scripts\export_to_parquet.py:227:            if not isinstance(payload, dict):
+scripts\export_to_parquet.py:229:                    payload = dict(payload)
+scripts\export_to_parquet.py:232:            codes = _codes_from_payload(payload, scope)
+scripts\export_to_parquet.py:234:                _save_stock_codes_cache(codes, scope)
+scripts\export_to_parquet.py:239:            if attempt + 1 < FETCH_RETRIES:
+scripts\export_to_parquet.py:240:                time.sleep(FETCH_RETRY_DELAY * (attempt + 1))
+scripts\export_to_parquet.py:244:def _list_codes_from_cache_file(scope: str = "all") -> list[str]:
+scripts\export_to_parquet.py:246:    path = PARQUET_EXPORT_ROOT / DOMAIN_STOCK_META / STOCK_CODES_CACHE
+scripts\export_to_parquet.py:250:        data = json.load(f)
+scripts\export_to_parquet.py:251:    cached_scope = data.get("scope") if isinstance(data, dict) else None
+scripts\export_to_parquet.py:252:    if scope == "all" and cached_scope != "all":
+scripts\export_to_parquet.py:255:            cached_scope or "���ޣ�",
+scripts\export_to_parquet.py:258:    if cached_scope and cached_scope != scope:
+scripts\export_to_parquet.py:261:            cached_scope,
+scripts\export_to_parquet.py:291:            items = pickle.load(f)
+scripts\export_to_parquet.py:315:        "cache": lambda: _list_codes_from_cache_file(scope),
+scripts\export_to_parquet.py:322:        order = ["stockdb", "cache", "parquet_securities", "bundle"]
+scripts\export_to_parquet.py:363:def _fetch_kline(
+scripts\export_to_parquet.py:384:    for attempt in range(FETCH_RETRIES):
+scripts\export_to_parquet.py:390:            time.sleep(FETCH_RETRY_DELAY * (attempt + 1))
+scripts\export_to_parquet.py:394:def _fetch_kline_split(client, codes: list[str], start: str, end: str, **kwargs) -> di
+ct:
+scripts\export_to_parquet.py:398:        return _fetch_kline(client, codes, start, end, **kwargs)
+scripts\export_to_parquet.py:403:        left = _fetch_kline_split(client, codes[:mid], start, end, **kwargs)
+scripts\export_to_parquet.py:404:        right = _fetch_kline_split(client, codes[mid:], start, end, **kwargs)
+scripts\export_to_parquet.py:631:    dates = np.load(bundle / "trading_dates.npy", allow_pickle=False)
+scripts\export_to_parquet.py:639:        instruments = pickle.load(f)
+scripts\export_to_parquet.py:804:    codes_to_fetch = []
+scripts\export_to_parquet.py:808:        codes_to_fetch.append(code)
+scripts\export_to_parquet.py:810:    if not codes_to_fetch:
+scripts\export_to_parquet.py:817:        len(codes_to_fetch),
+scripts\export_to_parquet.py:824:    kline_dict = _fetch_kline_split(client, codes_to_fetch, start, end, fq="bfq")
+scripts\export_to_parquet.py:829:    for i in range(0, len(codes_to_fetch), qfq_chunk):
+scripts\export_to_parquet.py:830:        chunk = codes_to_fetch[i : i + qfq_chunk]
+scripts\export_to_parquet.py:834:            min(i + qfq_chunk, len(codes_to_fetch)),
+scripts\export_to_parquet.py:835:            len(codes_to_fetch),
+scripts\export_to_parquet.py:838:            qfq_raw = _fetch_kline_split(
+scripts\export_to_parquet.py:850:                    qfq_one = _fetch_kline(
+scripts\export_to_parquet.py:858:    for code in tqdm(codes_to_fetch, desc=f"����{part_id}�ϲ�", leave=False):
+scripts\export_to_parquet.py:975:        choices=["stockdb", "cache", "parquet_securities", "bundle"],
+scripts\export_to_parquet.py:990:    manifest = _load_manifest()
+scripts\factor_builder.py:1:"""Build the first factor-mart datasets from the local Parquet data lake.
+scripts\factor_builder.py:3:The builder never changes source datasets.  Every output part contains exactly
+scripts\factor_builder.py:28:from alphapurify_bridge.utils import load_industry_mapping
+scripts\factor_builder.py:38:RISK_CSV_PATH = ROOT / "cache" / "dividend_lowvol" / "risk_hist_merged.csv"
+scripts\factor_builder.py:39:INDUSTRY_CSV_PATH = ROOT / "cache" / "dividend_lowvol" / "stock_industry_sw_l1.csv"
+scripts\factor_builder.py:89:                "cache/dividend_lowvol/risk_hist_merged.csv",
+scripts\factor_builder.py:90:                "cache/dividend_lowvol/stock_industry_sw_l1.csv",
+scripts\factor_builder.py:101:                "cache/dividend_lowvol/risk_hist_merged.csv",
+scripts\factor_builder.py:102:                "cache/dividend_lowvol/stock_industry_sw_l1.csv",
+scripts\factor_builder.py:112:            "depends_on": ["cache/dividend_lowvol/risk_hist_merged.csv"],
+scripts\factor_builder.py:146:def load_manifest() -> dict[str, object]:
+scripts\factor_builder.py:149:            manifest = json.load(fh)
+scripts\factor_builder.py:178:def load_stock_codes(limit: int | None = None) -> list[str]:
+scripts\factor_builder.py:180:        payload = json.load(fh)
+scripts\factor_builder.py:181:    raw_codes = payload.get("codes") if isinstance(payload, dict) else payload
+scripts\factor_builder.py:342:    WHERE symbol = '000300'
+scripts\factor_builder.py:608:        ).fetchone()[0]
+scripts\factor_builder.py:669:    ).fetchone()
+scripts\factor_builder.py:751:    symbols = load_stock_codes(args.limit)
+scripts\factor_builder.py:755:    manifest = load_manifest()
+scripts\factor_builder.py:774:        industry_mapping = load_industry_mapping(INDUSTRY_CSV_PATH)
+scripts\factor_builder_extended.py:37:INDUSTRY_PATH = ROOT / "cache" / "dividend_lowvol" / "stock_industry_sw_l1.csv"
+scripts\factor_builder_extended.py:38:LEGACY_FINANCIAL_CACHE = ROOT / "cache" / "fusion_v2" / "fundamentals"
+scripts\factor_builder_extended.py:269:def _cache_path(table_name: str, period: str) -> Path:
+scripts\factor_builder_extended.py:273:def _legacy_cache_path(table_name: str, period: str) -> Path:
+scripts\factor_builder_extended.py:274:    return LEGACY_FINANCIAL_CACHE / "stockdb" / table_name / f"{period}.parquet"
+scripts\factor_builder_extended.py:333:def _duckdb_period_cached(table_name: str, period: str) -> bool:
+scripts\factor_builder_extended.py:339:        ).fetchone()[0]
+scripts\factor_builder_extended.py:372:def _import_legacy_financial_cache() -> None:
+scripts\factor_builder_extended.py:373:    """Migrate already downloaded API partitions into the preferred Parquet lake
+."""
+scripts\factor_builder_extended.py:376:        directory = LEGACY_FINANCIAL_CACHE / "stockdb" / table_name
+scripts\factor_builder_extended.py:381:            target = _cache_path(table_name, period)
+scripts\factor_builder_extended.py:398:                ).fetchall()
+scripts\factor_builder_extended.py:406:            ).fetchdf()
+scripts\factor_builder_extended.py:424:            ).fetchdf()
+scripts\factor_builder_extended.py:436:    _import_legacy_financial_cache()
+scripts\factor_builder_extended.py:442:            target = _cache_path(table_name, period)
+scripts\factor_builder_extended.py:583:def _load_monthly_market(start: date, end: date) -> pd.DataFrame:
+scripts\factor_builder_extended.py:603:        market = con.execute(query).fetchdf()
+scripts\factor_builder_extended.py:610:def _load_monthly_reversals(start: date, end: date) -> pd.DataFrame:
+scripts\factor_builder_extended.py:634:        frame = con.execute(query).fetchdf()
+scripts\factor_builder_extended.py:667:    market_with_lookback = _load_monthly_market(start, end)
+scripts\factor_builder_extended.py:687:    reversals = _load_monthly_reversals(start, end)
+scripts\factor_builder_extended.py:778:        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+scripts\factor_builder_extended.py:791:                "cache/dividend_lowvol/stock_industry_sw_l1.csv",
+scripts\factor_builder_extended.py:825:    # Factor construction deliberately reloads the materialised local Parquet;
+scripts\factor_inspector.py:13:from factor_loader import FACTOR_ROOT, _load_manifest, _sql_path, _validate_factor_name
+scripts\factor_inspector.py:75:        ).fetchone()
+scripts\factor_inspector.py:110:        ).fetchone()
+scripts\factor_inspector.py:152:    manifest = _load_manifest()
+scripts\factor_loader.py:21:def _load_manifest() -> dict[str, object]:
+scripts\factor_loader.py:25:        return json.load(fh)
+scripts\factor_loader.py:101:def _fetch_dataframe(
+scripts\factor_loader.py:110:def load_factor(
+scripts\factor_loader.py:116:    """Load one factor as ``trade_date | symbol | value``."""
+scripts\factor_loader.py:118:    manifest = _load_manifest()
+scripts\factor_loader.py:134:        return _fetch_dataframe(con, query, params)
+scripts\factor_loader.py:137:def load_factors(
+scripts\factor_loader.py:143:    """Load factors into a wide table keyed by ``trade_date, symbol``."""
+scripts\factor_loader.py:148:    manifest = _load_manifest()
+scripts\factor_loader.py:187:        return _fetch_dataframe(con, query, params)
+scripts\factor_loader.py:190:__all__ = ["load_factor", "load_factors"]
+scripts\factor_orthogonality.py:25:from factor_snapshot_loader import load_snapshots
+scripts\factor_orthogonality.py:82:def load_factor_panel(start: date, end: date) -> pd.DataFrame:
+scripts\factor_orthogonality.py:83:    frame = load_snapshots(
+scripts\factor_orthogonality.py:90:    # Extended factors are monthly; retaining only their signal dates also
+scripts\factor_orthogonality.py:96:def load_forward_returns(start: date, end: date, horizon: int = 20) -> pd.DataFrame:
+scripts\factor_orthogonality.py:116:        ).fetchdf()
+scripts\factor_orthogonality.py:473:    factors = load_factor_panel(start, end)
+scripts\factor_orthogonality.py:474:    forward = load_forward_returns(start, end)
+scripts\factor_quantile_diagnosis.py:23:from data.parquet_loader import load_trade_calendar
+scripts\factor_quantile_diagnosis.py:56:    """Map month-end signals to next-session entry and a 20-session exit."""
+scripts\factor_quantile_diagnosis.py:62:        pd.to_datetime(load_trade_calendar(start, calendar_end).index)
+scripts\factor_quantile_diagnosis.py:67:    for signal_date, path in entries:
+scripts\factor_quantile_diagnosis.py:68:        if signal_date not in positions.index:
+scripts\factor_quantile_diagnosis.py:70:        entry_pos = int(positions.loc[signal_date]) + 1
+scripts\factor_quantile_diagnosis.py:76:                "trade_date": signal_date,
+scripts\factor_quantile_diagnosis.py:87:def load_forward_returns(
+scripts\factor_quantile_diagnosis.py:138:        result = con.execute(query).fetch_df()
+scripts\factor_quantile_diagnosis.py:282:    observations = load_forward_returns(factor_name, start, end, horizon=horiz
+on)
+scripts\factor_snapshot_builder.py:68:def _load_json(path: Path, *, required: bool = False) -> dict[str, object]:
+scripts\factor_snapshot_builder.py:74:        value = json.load(fh)
+scripts\factor_snapshot_builder.py:93:def load_source_manifest(factor_root: Path = FACTOR_ROOT) -> dict[str, object]:
+scripts\factor_snapshot_builder.py:94:    return _load_json(factor_root / "manifest.json", required=True)
+scripts\factor_snapshot_builder.py:97:def load_snapshot_manifest(output: Path = DEFAULT_OUTPUT) -> dict[str, object]:
+scripts\factor_snapshot_builder.py:98:    return _load_json(output / SNAPSHOT_MANIFEST_NAME)
+scripts\factor_snapshot_builder.py:214:        return [row[0] for row in con.execute(query).fetchall()]
+scripts\factor_snapshot_builder.py:269:    available = {row[0] for row in con.execute(f"DESCRIBE SELECT * FROM {source}
+").fetchall()}
+scripts\factor_snapshot_builder.py:280:def _build_year_worker(payload: dict[str, object]) -> dict[str, object]:
+scripts\factor_snapshot_builder.py:281:    factor_root = Path(str(payload["factor_root"]))
+scripts\factor_snapshot_builder.py:282:    output = Path(str(payload["output"]))
+scripts\factor_snapshot_builder.py:283:    staging = Path(str(payload["staging"]))
+scripts\factor_snapshot_builder.py:284:    year = int(payload["year"])
+scripts\factor_snapshot_builder.py:285:    lower = date.fromisoformat(str(payload["lower"]))
+scripts\factor_snapshot_builder.py:286:    upper = date.fromisoformat(str(payload["upper"]))
+scripts\factor_snapshot_builder.py:287:    selected = [str(value) for value in payload["selected"]]  # type: ignore[ind
+ex]
+scripts\factor_snapshot_builder.py:288:    final_factors = [str(value) for value in payload["final_factors"]]  # type: 
+ignore[index]
+scripts\factor_snapshot_builder.py:297:        con.execute(f"SET threads TO {int(payload['threads'])}")
+scripts\factor_snapshot_builder.py:298:        con.execute(f"SET memory_limit = '{str(payload['memory_limit'])}'")
+scripts\factor_snapshot_builder.py:334:            ).fetchall()
+scripts\factor_snapshot_builder.py:369:                    ).fetchone()[0]
+scripts\factor_snapshot_builder.py:465:    from factor_loader import load_factor
+scripts\factor_snapshot_builder.py:473:        frame = load_factor(factor_name, start=target_date, end=target_date)
+scripts\factor_snapshot_builder.py:525:    source_manifest = load_source_manifest(factor_root)
+scripts\factor_snapshot_builder.py:531:    snapshot_manifest = load_snapshot_manifest(output)
+scripts\factor_snapshot_builder.py:570:        checkpoint = _load_json(checkpoint_path)
+scripts\factor_snapshot_builder.py:607:            payloads = [
+scripts\factor_snapshot_builder.py:622:            with ProcessPoolExecutor(max_workers=min(args.workers, len(payloads)
+)) as executor:
+scripts\factor_snapshot_builder.py:623:                futures = {executor.submit(_build_year_worker, payload): payload
+ for payload in payloads}
+scripts\factor_snapshot_inspector.py:16:        load_snapshot_manifest,
+scripts\factor_snapshot_inspector.py:17:        load_source_manifest,
+scripts\factor_snapshot_inspector.py:22:    from factor_snapshot_loader import load_snapshot
+scripts\factor_snapshot_inspector.py:28:        load_snapshot_manifest,
+scripts\factor_snapshot_inspector.py:29:        load_source_manifest,
+scripts\factor_snapshot_inspector.py:34:    from scripts.factor_snapshot_loader import load_snapshot
+scripts\factor_snapshot_inspector.py:54:    frame = load_snapshot(target_date, snapshot_root=output)
+scripts\factor_snapshot_inspector.py:66:    frame = load_snapshot(target_date, snapshot_root=output)
+scripts\factor_snapshot_inspector.py:79:    source_manifest = load_source_manifest(FACTOR_ROOT)
+scripts\factor_snapshot_inspector.py:80:    snapshot_manifest = load_snapshot_manifest(output)
+scripts\factor_snapshot_loader.py:50:        value = json.load(fh)
+scripts\factor_snapshot_loader.py:98:    available = {row[0] for row in con.execute(f"DESCRIBE SELECT * FROM {source}")
+.fetchall()}
+scripts\factor_snapshot_loader.py:112:def _fetch(
+scripts\factor_snapshot_loader.py:121:def load_snapshot(
+scripts\factor_snapshot_loader.py:128:    """Load one cross section as ``symbol | factor1 | factor2 | ...``."""
+scripts\factor_snapshot_loader.py:151:    return _fetch(query, params)
+scripts\factor_snapshot_loader.py:154:def load_snapshots(
+scripts\factor_snapshot_loader.py:162:    """Load a date range as ``trade_date | symbol | factor1 | ...``."""
+scripts\factor_snapshot_loader.py:194:    return _fetch(query, params)
+scripts\factor_snapshot_loader.py:197:__all__ = ["load_snapshot", "load_snapshots"]
+scripts\incremental_capital_test.py:111:    payload = json.loads(metrics_path.read_text(encoding="utf-8"))
+scripts\incremental_capital_test.py:112:    selections = payload["full_execution"]["selected_symbols"]
+scripts\incremental_capital_test.py:118:    current_value = float(payload.get("config", {}).get("backtest", {}).get("in
+itial_capital", 100000.0))
+scripts\run_factor_diagnosis.py:18:from alphapurify_bridge.config import load_diagnosis_config, load_factor_registry
+scripts\run_factor_diagnosis.py:59:    config = load_diagnosis_config(args.config)
+scripts\run_factor_diagnosis.py:62:    registry = load_factor_registry(args.registry)
+scripts\scan_fusion_weights_extended.py:30:def load_selected(path: Path) -> tuple[list[str], dict[str, int]]:
+scripts\scan_fusion_weights_extended.py:31:    payload = json.loads(path.read_text(encoding="utf-8"))
+scripts\scan_fusion_weights_extended.py:32:    factors = [str(value) for value in payload["factors"]]
+scripts\scan_fusion_weights_extended.py:33:    directions = {str(k): int(v) for k, v in payload.get("directions", {}).i
+tems()}
+scripts\scan_fusion_weights_extended.py:39:def load_panel(factors: list[str], start: str, end: str) -> pd.DataFrame:
+scripts\scan_fusion_weights_extended.py:99:        frame = con.execute(sql).fetchdf()
+scripts\scan_fusion_weights_extended.py:213:    factors, directions = load_selected(ROOT / args.factors_file)
+scripts\scan_fusion_weights_extended.py:214:    print(f"Loading {len(factors)} factors...", flush=True)
+scripts\scan_fusion_weights_extended.py:215:    panel = load_panel(factors, args.start, args.end)
+scripts\validate_data_baostock.py:31:from cyb_data import fetch_cyb_pe_szse_official, fetch_cyb_price_history
+scripts\validate_data_baostock.py:45:from dividend_data import build_signal_history
+scripts\validate_data_baostock.py:79:def _fetch_baostock_kline(bs_code: str, start: str, end: str) -> pd.DataFrame:
+scripts\validate_data_baostock.py:119:def _load_project_close(index_code: str, source: str) -> pd.DataFrame:
+scripts\validate_data_baostock.py:137:        df = fetch_cyb_price_history()
+scripts\validate_data_baostock.py:173:    proj = _load_project_close(index_code, project_source)
+scripts\validate_data_baostock.py:175:    bs_df = _fetch_baostock_kline(bs_code, start, end_s)
+scripts\validate_data_baostock.py:315:        from data_cache import cache_path, save_dataframe
+scripts\validate_data_baostock.py:317:        from market_data import _fetch_gov_bond_yield_history
+scripts\validate_data_baostock.py:321:        fresh = _fetch_gov_bond_yield_history()
+scripts\validate_data_baostock.py:325:            save_dataframe(cache_path("bond_yield_history", subdir="cn"), fresh)
+scripts\validate_data_baostock.py:349:    panel = build_signal_history(INDICES[0]["code"])
+scripts\validate_data_baostock.py:387:        fetch_cyb_dividend_history,
+scripts\validate_data_baostock.py:389:        fetch_cyb_pb_history,
+scripts\validate_data_baostock.py:391:        fetch_cyb_price_history,
+scripts\validate_data_baostock.py:397:    pe = fetch_cyb_pe_szse_official()
+scripts\validate_data_baostock.py:399:    pb = fetch_cyb_pb_history()
+scripts\validate_data_baostock.py:401:    div = fetch_cyb_dividend_history()
+scripts\validate_data_baostock.py:403:    price = fetch_cyb_price_history()
+scripts\verify_duckdb.py:12:from duckdb_cache import ensure_duckdb_cache_ready
+scripts\verify_duckdb.py:13:from duckdb_market import list_a_share_codes, load_stock_kline, load_trade_calendar
+scripts\verify_duckdb.py:14:from duckdb_store import get_connection, load_kv_snapshot, point_count
+scripts\verify_duckdb.py:25:    if not ensure_duckdb_cache_ready(verbose=True):
+scripts\verify_duckdb.py:30:    print(f"���ݿ�: {conn.execute('SELECT current_database()').fetchone()}")
+scripts\verify_duckdb.py:36:    ).fetchone()[0]
+scripts\verify_duckdb.py:39:    ).fetchone()[0]
+scripts\verify_duckdb.py:46:    ).fetchone()
+scripts\verify_duckdb.py:54:    ).fetchone()[0]
+scripts\verify_duckdb.py:55:    kv = conn.execute("SELECT COUNT(*) FROM kv_snapshot").fetchone()[0]
+scripts\verify_duckdb.py:58:    ).fetchone()[0]
+scripts\verify_duckdb.py:61:    ).fetchone()[0]
+scripts\verify_duckdb.py:72:    snap = load_kv_snapshot(conn, STOCK_CODES_SNAPSHOT)
+scripts\verify_duckdb.py:82:    cal = load_trade_calendar("2024-01-01", "2024-12-31")
+scripts\verify_duckdb.py:85:    sample = load_stock_kline("600519", "2024-01-01", "2024-12-31")
+scripts\verify_factor_diagnosis.py:25:from alphapurify_bridge.config import load_diagnosis_config, load_factor_registry
+scripts\verify_factor_diagnosis.py:95:    config = deepcopy(load_diagnosis_config())
+scripts\verify_factor_diagnosis.py:186:        loaded = adapter.load_factor("dividend_yield", benchmark_start, benchmar
+k_end, horizon=1)
+scripts\verify_factor_diagnosis.py:190:                list(loaded.columns) == ["trade_date", "symbol", "factor_value",
+ "forward_return"]
+scripts\verify_factor_diagnosis.py:191:                and not loaded.empty,
+scripts\verify_factor_diagnosis.py:192:                f"rows={len(loaded):,}",
+scripts\verify_factor_diagnosis.py:198:                loaded["trade_date"].min() >= pd.Timestamp(benchmark_start)
+scripts\verify_factor_diagnosis.py:199:                and loaded["trade_date"].max() <= pd.Timestamp(benchmark_end),
+scripts\verify_factor_diagnosis.py:200:                f"{loaded['trade_date'].min().date()} ~ {loaded['trade_date'].ma
+x().date()}",
+scripts\verify_factor_diagnosis.py:237:        sample = loaded.dropna().sample(min(200_000, len(loaded)), random_state=
+20260826).copy()
+scripts\verify_factor_diagnosis.py:260:        registry = load_factor_registry()
+scripts\verify_snapshots.py:21:        load_snapshot_manifest,
+scripts\verify_snapshots.py:22:        load_source_manifest,
+scripts\verify_snapshots.py:26:    from factor_snapshot_loader import load_snapshot, load_snapshots
+scripts\verify_snapshots.py:32:        load_snapshot_manifest,
+scripts\verify_snapshots.py:33:        load_source_manifest,
+scripts\verify_snapshots.py:37:    from scripts.factor_snapshot_loader import load_snapshot, load_snapshots
+scripts\verify_snapshots.py:86:            ).fetchall()
+scripts\verify_snapshots.py:184:        row = con.execute(query).fetchone()
+scripts\verify_snapshots.py:185:        duplicates = int(con.execute(duplicate_query).fetchone()[0])
+scripts\verify_snapshots.py:200:    single = load_snapshot(single_date, snapshot_root=output)
+scripts\verify_snapshots.py:210:        multiple = load_snapshots(
+scripts\verify_snapshots.py:267:        f"| load_snapshot('{performance['single_date']}') | {single_seconds:.3f} �� | <
+ 0.5 �� | {_status(single_seconds < 0.5)} |",
+scripts\verify_snapshots.py:268:        f"| load_snapshots({performance['range_start']} ~ {performance['range_end']}) |
+ {multiple_seconds:.3f} �� | < 3 �� | {_status(multiple_ok)} |",
+scripts\verify_snapshots.py:309:    source_manifest = load_source_manifest(FACTOR_ROOT)
+scripts\verify_snapshots.py:310:    snapshot_manifest = load_snapshot_manifest(output)
+scripts\walk_forward_validation.py:23:from backtest_trade_signals import backtest_all  # noqa: E402
+scripts\walk_forward_validation.py:160:    payload = {"sell_mode": mode, "window_years": args.window, "step_years": arg
+s.step,
+scripts\walk_forward_validation.py:165:        json.dumps(payload, ensure_ascii=False, indent=2, default=str) + "\n", e
+ncoding="utf-8"
+
+

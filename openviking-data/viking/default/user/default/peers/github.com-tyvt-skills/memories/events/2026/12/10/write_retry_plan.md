@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, github.com-tyvt-skills approved a low-risk plan (session-c0e95e91, approved_version 1, human_confirmed true) to add retry with backoff to the direct `ov write` call at scripts/memory-pipeline/extract_decisions.py:162, because batch `extract_decisions.py --wait --limit 20` runs hit a transient OpenViking API Error on the 2nd or 3rd entry and the script exited without retry; identical manual `ov write` of the same content and URI returned rc=0 and single-repo `--only` succeeded, so the cause was judged to be server-side continuous-write rate limiting or jitter rather than a content or path problem. Supporting evidence: write_memory.py:30-34 raises RuntimeError on a nonzero return code, and _state_save at extract_decisions.py:222-223 leaves the repository's written SHA unflushed when a mid-write error occurs.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: <path>D:\plan\skills\session-c0e95e91-430b-45f9-9216-01c51b824bf6.md</path>
@@ -31,6 +31,7 @@ On 2026-12-10, github.com-tyvt-skills approved a low-risk plan (session-c0e95e91
 
 (Showing lines 1-24 of 40. Use offset=25 to continue.)
 </content>
+
 
 <!-- MEMORY_FIELDS
 {

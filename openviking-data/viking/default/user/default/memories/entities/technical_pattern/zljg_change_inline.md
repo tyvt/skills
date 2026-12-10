@@ -1,4 +1,4 @@
-# Rental Institution In-Page Change
+# Rental Institution In-Page Change（记录）
 Suzhou Real Estate Monitoring V3 changed rental institution "change" to switch view/edit within the current menu page instead of jumping to the agency menu path.
 
 ## Implementation
@@ -14,7 +14,6 @@ Suzhou Real Estate Monitoring V3 changed rental institution "change" to switch v
 - Verification evidence: extracted source `cursor`, project `Suzhou Real Estate Monitoring V3`.
 - Involved files: `zljg/companyRecord/detail.vue`, `zljg/agencyRecord/detail.vue`, `LeaseEntryNetworkSections.vue`, and `agencyBasicInfoContent.js`.
 - Project: Suzhou Real Estate Monitoring V3; source session ID `015a09b1-527e-4f9f-b78f-3ba02a284fe9`; code baseline `none`.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# ZenTao 7120 handoff
+# 禅道 7120 handoff
 The ZenTao 7120 handoff event occurred on 2026-12-01.
 
 ## Evidence
@@ -8,7 +8,6 @@ The ZenTao 7120 handoff event occurred on 2026-12-01.
 ## Constraints
 - There was no maxHops.
 - There was no final-hop marker.
-
 
 <!-- MEMORY_FIELDS
 {

@@ -1,0 +1,59 @@
+# HANDOFF-CHAIN ����3239 �Ż����ƴ���Ǩ�� �� hop2
+
+## ����ԭ������ֵ֤��
+`[handoff-required] P0 Ӳ����ָ����Ự�ۼƵ�Ч�ɱ� 1.00M ��Խ���Զ����ӵ�λ 1.00M����λ mid������ 10 ����`��`[cost-meter] ���Ự��Ч�ɱ� 1.00M��>1.00M��`�����ڲ���߽磨ECharts �汾̽��շ��أ����ɽ��ӡ�
+
+## ԭʼĿ��
+�û�ԭ������[File "market-monitor.v2.html" ...] http://zentao-biz.zhi.com/index.php?m=task&f=view&id=3239 �ο����룬Ǩ�Ƶ�����Ŀ����vueд��Ҫ��UI100%��ԭ��E2E���ԶԱ����ƶȡ�98%�������տھ���Vue Ǩ������3239�����ƴ�����3�С�3���߻��ͼ��+ ��������/���ݴ����л���UI 100% ��ԭ��E2E �������ƶȡ�98%��ǰ����֤�ţ�agent-browser ��ͼ��Ự+�û�ȷ�ϣ�ͨ������ύ����+��д��������ͼ����
+
+## �����
+1. ǰ��ȫ���������� hop1 �ĵ���3�ڣ�ԭ���̳У�����δ�Ķ��κ���Ŀ�ļ���
+2. **Playwright chromium 1161 ��װ�ɹ�**�������������`npx playwright install chromium` exit=0����־ `$env:TEMP\pw-install-chromium.log`��װ�� `chromium-1161` + `chromium_headless_shell-1161`��������; CDN 30s ��ʱ�Զ��б��þ���ɹ�����
+3. **E2E ��������**��`$env:PLAYWRIGHT_BASE_URL='http://127.0.0.1:8092'; npx playwright test tests/e2e/market-monitor-trend-similarity.spec.ts` �� �ṹ���� PASS��3�С�9ͼ+˫���л�+�㱨���������ƶȲ��� FAIL��`[mm-trend-similarity] 81.68% (diff=290855/1587600)`����־ `$env:TEMP\mm-trend-e2e.log`������ `test-results/mm-trend-similarity/{actual-1920.png,diff.png,comparison.json}`��
+4. **����λ���ؼ�����������**��������׼ PNG `tests/e2e/fixtures/market-monitor/trend-1920.png` ��**��������߿�� letterbox ��ͼ**�������ݿ� ~1770px���������� ~75px���������� ~42px�������� bbox��BASE x100..1765 y187..988��ֱ�� 1920��1080 ��Ⱦ x25..1854 y157..1028����ϵ `ScreenAdapter` �� `innerHeight��990~996` ���� scale��0.92������ͼΪ 1920��1080 ���¡�
+5. **Ǩ�Ʊ����ʵ�⣨ͬ�ӿ�ͬ������**���Ѳο� HTML��`C:\Users\Administrator\.dsh\attachments\v1\files\21\...\market-monitor.v2.html`���� Playwright �� 1920��1080 ��Ⱦ�������ǵ� Vue ҳ�Աȣ�FULL 1920��1080 sim=91.95%��**crop x15,y225,w1890,h840 sim=97.41% (diff=41072/1587600)**���� Vue Ǩ�Ʊ����Ѵ� 97.4%��ʣ�������ϸ��/������ߣ�ECharts 5.4.3 ��ο���Ƕ�汾��Ⱦ���� + ���忹��ݣ���
+6. **�ο� HTML �Լ��ԱȻ�׼Ҳ�ﲻ�� 98%**��spoof innerHeight=990 ʱ 93.87%��996 ʱ 92.62%��1080 ʱ 81.78%��**֤�� 98% �ż��Ը� letterbox ��׼���ɴ�**���Ǵ���ȱ�ݡ�
+
+## δ��ɣ������ȼ���
+1. **[��������] 98% �ż��ھ�����**����ǰ��׼ PNG �� letterbox���κ���ʵ���֣���ԭ HTML ��������� ~94%��Vue vs ԭ HTML ͬ���� 97.41%�������û��þ���ѡһ��(a) ���ܡ�Vue vs ԭ HTML ͬ�ӿ� ��98%�����ѻ�׼��Ϊͬ������ץ��ԭ HTML ��Ⱦͼ���� fixture �������û���ʾ��Ȩ����(b) �ſ���׼���ƶ��ż����ɴ��ֵ���� 95%����(c) ά��ԭ��׼������ E2E �Ȱ����������루spoof innerHeight + ���� crop�����ٱȡ��� `ask_user_question` һ�������壬�����и��ż��򻻻�׼��
+2. �û��þ��󣺰��þ����� E2E �ж���fixture/�ż�/crop ֮һ���������� PASS���� `test-results/mm-trend-similarity/comparison.json` ȷ�ϡ�
+3. ǰ����֤�ţ�agent-browser �� `http://127.0.0.1:8092/index.html#/market-monitor`����"���ƴ���"tab ��֤���о�ͼ��Ⱦ��1920��1080 ȫҳ��ͼ�� `$env:TEMP\mm-trend-YYYYMMDD-HHMMSS.png`��`read_image`/`analyze_image` �Լ���Ч��`present` + �������� `![��֤֤��](<C:/Users/Administrator/AppData/Local/Temp/mm-trend-...png>)`����б�ܼ����ž���·�������� ask_user_question ���û�ȷ�ϡ�
+4. �û�ȷ�Ϻ�git �ύ���ͣ���ģ�� zhi2-web-admin develop/v2.6.2-portal + ���֣�GIT_EDITOR=true��+ ��д����3239 comment��**���븽ͼ**���������� `http://zentao-biz.zhi.com`���ű� `node D:\repository\skills\zentao-analyzer\zentao-resolve.mjs 3239 --comment-file <utf8�ļ�>` ֻ��ӡ mcp_gateway �������ճ�ִ�У���
+5. ��β������ɾ `.task-state/`��$env:TEMP �� mm-*.png/mm-*.js ���̲���û�ȷ��+������д�󣩡��˶� git status ֻ��Ԥ���ļ���
+
+## �ؼ�������Լ��
+`chain_id=����3239�Ż����ƴ���Ǩ��`��`hop=2`��`maxHops=10`��`ԭʼĿ��=����2������`��`����ж�=E2E���ƶȰ��û��þ��ھ� PASS + agent-browser��ͼ��Ự���û�ȷ�� + �����ύ���� + ����3239��д��ͼ + ���̲�������`��
+- **P0 ǰ����֤��**���޽�ͼ֤��/�û�δȷ��ǰ��ֹ�ύ/����/��д������
+- **���������������**���û�����֤��ȷ��ͨ����Ĭ���ύ������+��д��������ֹ�ٵ�"���ύ/�ύ������/�ݲ�����"����ѯ�ʣ�������ʾ�ݲ�����
+- **�������Էſ��ż�/�滻��׼**��98% �ھ����û�����ԭ������4�ڵ�1��������û��þ�����ֹ���и� spec ���� FLOOR ���滻 fixture �ɻ졣
+- ������дֻ����������dbx ��������������������comment ������/������ `--comment-file`/`--comment-b64`��
+- ��ֹ�ύ `env/.env`��`public/version.json`������ģ����� `git status`���� `git status --short <��ģ��·��>`����commit/rebase ���� `GIT_EDITOR=true`��
+- �ƻ��� approved+�˹�ȷ�ϣ�`D:\plan\�Ż�\session-b3a89c13-4661-40c2-ae11-99cddae328df.md`��approved_sha256=4deec883c43f5db5f042afba17b916c3efd9b54312c21da0f07bc0312dfc2b44�����»Ự**������д�ƻ�**��
+
+## �ļ�ê��
+- `D:\plan\�Ż�\session-b3a89c13-4661-40c2-ae11-99cddae328df.md`��approved����
+- �Ѹģ�ǰ������`zhi2-web-admin/src/views/property/marketMonitor/index.vue`��`components/MarketHeader.vue`��`components/TrendBoard.vue`��`assets/trend-data.js`��`assets/trend.css`��`tests/e2e/market-monitor-trend-similarity.spec.ts`��`package.json`��`tests/e2e/fixtures/market-monitor/trend-1920.png`��
+- ����**δ���κ���Ŀ�ļ�**��ȫ�������ű����м�ͼ�� `C:\Users\Administrator\AppData\Local\Temp\mm-*.js` / `mm-*.png`�����̲����βɾ����
+
+## ��֤״̬
+- ����������/�ĺ�� exit=0��ǰ��֤�� `.task-state/build-baseline.log` / `build-after-ui.log`��������δ�Ĵ����δ���ܡ�
+- E2E��**�ṹ PASS�����ƶ� FAIL 81.68%**����׼ letterbox ���ɴ�Ǵ������⣩������4�ڵ�1����ߡ�
+- Ǩ�Ʊ��棺Vue vs ԭ HTML ͬ�ӿ� crop ���ƶ� **97.41%**��`$env:TEMP\mm-vue-vs-html-diff.png`���ű� `mm-direct-compare.js`����
+- ʵ�� agent-browser ��֤��**δִ��**�����ھ��þ�+E2E PASS����
+- �ύ/����/������д��**δִ��**������֤���û�ȷ�ϣ���
+
+## ��֪�����ֹ����
+- **��ֹ�ظ��� letterbox/���ζ������**����������� translation����40px����scale-affine��0.88~1.0����spoof innerHeight��990/996/1000��ȫ���޷��ѻ�׼���� 98%����� ~94%�������ۼ���4�ڵ�1�ֱ�����û����ɡ�
+- Playwright chromium 1161 ��װ�ã������� `npx playwright install`��
+- `magpie-vision.analyze_image` ������ actual-1920.png ���� 2 �γ�ʱ������ `read_image`����������ʾ���� pwsh+pngjs ȷ���Է�����
+- `orchestrate {op:full}` ̽�����ء�����ʧ�ܡ���������ͬ��̬��`glob/grep` ָ `zhi2-web-admin` �ֿ���ᱻ agent-guard �ܣ���ָ������Ŀ¼��
+- �ο� HTML 1.49MB �г�������ֹ�������� pwsh `IndexOf/Substring` ��ȷ��ȡ��
+- E2E spec �� `open(page)` ����д�Ѹ� `openTrend(page)`������ˡ�
+- `pixelmatch` �� ESM��CJS require �� `.default`��pngjs `bitblt` Խ����״�������ǰ����ñ߽硣
+- ���� desc �� DBX �� 200 �ַ���ͼƬ�������� magpie �����������ٲ顣
+
+## �»Ự��һ��
+1. �Ȼر���ӵ���Ŀ������죨��2��ԭʼĿ�� + ��4��δ��ɣ�����������������һ��������5�� chain Ԫ��Ϣ����4�ڷǿ��� hop=2<10 �� ������
+2. ��һ���£��� `ask_user_question` �ѵ�4�ڵ�1��� 98% �ھ���ѡ��Ļ�׼/�ſ��ż�/���������룩һ�������û��þ�����ֹ���и� spec��
+3. ���þ����������� E2E��PASS ����ǰ����֤�ţ���ͼ��Ự+�û�ȷ�ϣ����ύ����+������д��ͼ������������ٴδ������� skill ���� hop=3��
+

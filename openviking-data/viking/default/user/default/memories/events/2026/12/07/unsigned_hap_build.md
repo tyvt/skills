@@ -1,5 +1,5 @@
 
-# Summary
+# 摘要
 2026-12-07，为 D:\repository\suxiaofu 处的 HarmonyOS 项目启动了一个后台任务，以 release 模式构建未签名 HAP。
 # 2026-12-07（星期一）ChatLog：
 **assistant**：现在用 release 配置构建未签名 HAP（bundleName 已更新）。

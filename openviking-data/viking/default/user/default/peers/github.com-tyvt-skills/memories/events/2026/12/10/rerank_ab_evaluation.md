@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, an A/B evaluation compared baseline `ov find` with changed_files/path-weighted reranking using 3 known-answer queries: 'RLockUtil 分布式锁 死锁', 'AppropriateTable planDetailId fundPlanDetailId 删除', and 'zs-table fill-height 表格空白'. All baseline and reranked top3 results were empty, giving improved 0, same 3, worse 0.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: {
@@ -35,6 +35,7 @@ On 2026-12-10, an A/B evaluation compared baseline `ov find` with changed_files/
   "same": 3,
   "worse": 0
 }
+
 
 <!-- MEMORY_FIELDS
 {

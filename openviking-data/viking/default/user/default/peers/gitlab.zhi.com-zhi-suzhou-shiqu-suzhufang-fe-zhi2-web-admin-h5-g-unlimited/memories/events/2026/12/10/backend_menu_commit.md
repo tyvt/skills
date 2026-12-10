@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, `common-framework` commit `474a6cc0` (`feat(menu): SysMenu查询支持perms权限字符搜索`) added backend SysMenu perms search using exactly `SysMenuController.java`, `SysMenuQueryDto.java`, and `SysMenuServiceImpl.java`; `SysMsgListVo.java` and `bootstrap.yml` were excluded.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 已切到 suzhufang-dev，5 个改动完整携带。只 add 3 个目标文件（排除 SysMsgListVo.java / bootstrap.yml），提交前先确认 git diff 内容正确。
@@ -24,6 +24,7 @@ COMMIT_EXIT=0
 === 提交SHA ===
 474a6cc0
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 暂存区只有 3 目标文件，非目标 2 文件未纳入。提交完成（474a6cc0）。现在推送 suzhufang-dev 前查 ahead/behind。
+
 
 <!-- MEMORY_FIELDS
 {

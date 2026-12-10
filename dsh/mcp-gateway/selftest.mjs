@@ -138,5 +138,19 @@ for (const entry of disposers) if (entry.event === 'dispose') entry.handler()
 await new Promise((resolve) => setTimeout(resolve, 300))
 check('dispose 已挂载', disposers.some((entry) => entry.event === 'dispose'))
 
+// ---- 8. F2：INSERT 列数预校验（不启动 dbx，直接测纯函数） ----
+const { precheckInsert, precheckCall } = await import('./lib/precheck.js')
+const okInsert = "INSERT INTO zt_action (objectType,objectID,actor,action) VALUES ('bug',1,'tiany','resolved')"
+check('列数与值数一致 → 放行', precheckInsert(okInsert) === null)
+const badInsert = "INSERT INTO zt_action (objectType,objectID,actor,action) VALUES ('bug',1,'tiany')"
+check('列数与值数不一致 → 拦截', typeof precheckInsert(badInsert) === 'string' && precheckInsert(badInsert).includes('列清单 4 列'))
+check('zt_action 拦截提示点出常见漏项', /files 写 NULL/.test(precheckInsert(badInsert)))
+// 值里带逗号/括号/引号不误伤
+const tricky = "INSERT INTO t (a,b,c) VALUES ('x,y', 'f(z)', CONCAT('p','q'))"
+check('值里含逗号/括号/引号不误伤', precheckInsert(tricky) === null)
+check('非 INSERT 语句放行', precheckInsert('UPDATE zt_bug SET status=1') === null)
+check('precheckCall 只对 dbx query 生效', precheckCall('dbx', 'dbx_execute_query', { sql: badInsert }) !== null)
+check('precheckCall 对非 dbx server 放行', precheckCall('other', 'dbx_execute_query', { sql: badInsert }) === null)
+
 console.log(failures === 0 ? '\nALL GREEN' : `\n${failures} FAILURE(S)`)
 process.exit(failures === 0 ? 0 : 1)

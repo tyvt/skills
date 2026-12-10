@@ -1,4 +1,4 @@
-# Summary
+# 摘要
 On 2026-12-10, the menu management search was updated to support permission-character filtering. SysMenuQueryDto gained a perms field, SysMenuController and SysMenuServiceImpl applied perms filtering, and src/views/system/menu/index.vue added a perms query parameter, input, and search handling.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: The file D:\repository\苏住房后端\common-framework\common-framework-server\src\main\java\com\zhishu\system\menu\service\impl\SysMenuServiceImpl.java has been updated successfully.
@@ -82,6 +82,7 @@ index bc569fbb3c..5b5635f18c 100644
 
      },
      /** 重置按钮操作 */
+
 
 <!-- MEMORY_FIELDS
 {

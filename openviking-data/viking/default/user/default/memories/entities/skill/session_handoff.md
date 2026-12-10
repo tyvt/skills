@@ -1,4 +1,4 @@
-# session handoff
+# session handoff（记录）
 DSH P0 workflow: when cost is nearly exhausted or the user requests handoff, record unfinished state in a local document and schedule a new session; handoff only, without doing the new session's work.
 
 ## Triggers And Boundaries
@@ -18,6 +18,7 @@ DSH P0 workflow: when cost is nearly exhausted or the user requests handoff, rec
 ## Validation And Pitfalls
 - Known pitfalls: git-ab.mjs --fetch fails without network, so omit --fetch for local ahead/behind checks; never use git add -A; ALL_DATA is not a window global; agent-browser select @e3 is invalid for 930955, so use the full label.
 - schedule_create rejects DTSTART that is not strictly in the future with `not_future` ("rrule must contain an occurrence strictly in the future"); compute DTSTART fresh with Get-Date immediately before the call with enough buffer (observed 2026-12-10: DTSTART 174428 failed, then retried with 174527).
+
 
 <!-- MEMORY_FIELDS
 {
