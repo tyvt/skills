@@ -1,4 +1,4 @@
-# Summary
+# phone validation verified（记录）
 On 2026-12-09, real-machine verification confirmed the masked phone validation fix on the agency change detail page: masked value 137****6542 produced no validation error on blur, while illegal numbers still triggered the error message. Saving failed with a backend parameter error for both the masked value and the genuine full phone 13771896542, showing that error was unrelated to phone validation.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产监测V3"; cwdSource="workingDirectory"]

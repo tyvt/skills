@@ -1,4 +1,4 @@
-# Summary
+# Aprovação do plano de extração em camadas（记录）
 Em 2026-12-10, o plano de extração de memória em camadas para múltiplos repositórios (extração em camadas, deduplicação primeiro, orientado a incrementos) foi aprovado com pass (83 pontos, P0=0) e human_confirmed; o arquivo do plano fica em D:\plan\skills\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: pwsh-d1a7313c9ca94bc6 [pwsh] completed — $json = @'

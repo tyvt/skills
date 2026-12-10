@@ -1,4 +1,4 @@
-# Summary
+# Cambio de URL de mensajes de mantenimiento（记录）
 El 2026-12-08 se planificó modificar las URLs de mensajes de fondos de mantenimiento. Presupuesto(1)→Y y liquidación(3)→J usarán msgUrl=`/pages_sinking_fund/apply-list?projectId=<relBusinessId>&stage=Y|J`. El projectId debe tomarse de `publicityInfo.getRelBusinessId()` porque desde 2021 relBusinessCode ya no equivale al número de proyecto (13 registros por código vs 2432 por ID); la estimación mantiene su URL original. Se requiere nueva API en PublicityOwnerController/ServiceImpl para consultar solicitudes por proyecto+usuario validando el departamento del usuario, con lista vacía sin error si no hay permiso o projectId vacío. También se requieren métodos en api.js y ajustes en apply-list.vue para projectId+stage con selección múltiple o salto directo, confirmando salto a detail. Verificación: compilación backend, build y agent-browser.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom=D:\repository\园区V2H5; cwdSource=workingDirectory.]

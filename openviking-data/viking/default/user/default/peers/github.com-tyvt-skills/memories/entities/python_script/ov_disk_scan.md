@@ -25,11 +25,11 @@ A local Python script for scanning OpenViking Markdown files and preparing candi
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "python_script",
   "name": "ov_disk_scan",
-  "source_extraction_id": "ace29fffe3974e828ec339aae921a747",
-  "version": 1,
+  "peer_id": "github.com-tyvt-skills",
+  "source_extraction_id": "774ab5aaba494db7a823e494e0784113",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

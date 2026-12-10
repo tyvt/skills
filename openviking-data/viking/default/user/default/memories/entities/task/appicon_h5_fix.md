@@ -1,4 +1,4 @@
-# AppIcon H5 SVG Rendering Fix
+# AppIcon H5 SVG Rendering Fix（记录）
 Fix task in `D:/repository/苏州市区租赁一件事H5` where AppIcon embedded SVGs did not render on H5 and Tailwind text-size classes were not compiled into CSS.
 
 ## Diagnosis
@@ -12,7 +12,7 @@ Fix task in `D:/repository/苏州市区租赁一件事H5` where AppIcon embedded
 - A grep found `AppIcon` used at `src/pages/leaseContract/index.vue:146` as `<AppIcon :size="20" name="add" aria-hidden="true" />`.
 
 ## Verification
-- On 2026-12-10 `npm run build:h5` exited 0; appid-not-configured, uni-app update, and Sass deprecation warnings were non-fatal.
+- 于 2026-12-10 `npm run build:h5` exited 0; appid-not-configured, uni-app update, and Sass deprecation warnings were non-fatal.
 - UI check at `http://127.0.0.1:8772/#/` on 2026-12-10; screenshot saved to `C:/Users/Administrator/AppData/Local/Temp/suzhou-icons-fix-20261210-182203.png`.
 
 <!-- MEMORY_FIELDS

@@ -1,4 +1,4 @@
-# Summary
+# Teste seco confirmou roteamento correto（记录）
 Em 2026-12-10, o dry-run no repositório estate-manage-v3 confirmou roteamento correto para URIs bug_fix/config, chaves prefixadas, extração do id do zentao 40812 e precedência de decisões no skip.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...--- DRY-RUN estate-manage-v3 ---

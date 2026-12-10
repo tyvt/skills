@@ -1,4 +1,4 @@
-# Summary
+# Integração real pendente（记录）
 Em 2026-12-10, ficou pendente executar a integração real dos endpoints 3.1–3.11 com dados reais para resolver o erro "请求失败" do index; respostas 400 com payload vazio foram consideradas validação de negócio, não defeito.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...7 |

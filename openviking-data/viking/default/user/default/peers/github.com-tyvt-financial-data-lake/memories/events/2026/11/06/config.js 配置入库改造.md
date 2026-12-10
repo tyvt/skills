@@ -1,4 +1,4 @@
-# Summary
+# config.js 配置入库改造
 2026-11-06，用户提出把 config.js 并入 holding.sqlite，确定采用以 sqlite 为准、config.js 仅作首次导入源并在设置中新增「从 config.js 同步」按钮的方案。实现复用现有 setting(k,v) 表存储 cfg（整份 PANEL_CONFIG 的 JSON），把 CFG/RULES/TARGETS/TGT 改为可刷新，在 readState() 末尾调用 loadConfigFromDb() 按「库优先、缺失时导入 config.js」的优先级加载。改造后面板成为真正的单 HTML + 单个 sqlite，config.js 变为可选；node _selftest.js 的 39 项测试全绿，包括无 config.js 时仅靠库内 cfg 恢复 9 只目标。改动涉及 index.html、_selftest.js、README.md，并删除 panel_margin_metrics.js/.json 与 panel_margin_metrics.py；截至当时改动尚未提交，上次推送因断网未成功。
 # 2026-11-06 (Friday) ChatLog:
 **user [peer=github.com-tyvt-financial-data-lake]**: config.js能不能并入sqlite？

@@ -1,4 +1,4 @@
-# Summary
+# Identificação do vínculo correto da publicidade（记录）
 Em 2026-12-08, a análise de PublicityApiImpl, PublicityMaintenanceCallBackServiceImpl, PublicityServiceImpl, DecisionService e MiniAppController confirmou que, para registros após 2021, relBusinessCode não é confiavelmente o ID do projeto e relBusinessId é o campo correto. Também confirmou que listByStage filtra por relBusinessId, publicityType e estado válido, ordena por publicityId decrescente, e que orçamento/finalização não têm applyNo único e caem no detalhe genérico.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...scannedFiles=18; skippedFiles=0; skipReasons={}; matchedObserved=6; matchedTotal=6.]

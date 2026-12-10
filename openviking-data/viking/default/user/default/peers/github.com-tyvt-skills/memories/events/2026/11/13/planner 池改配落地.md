@@ -1,4 +1,4 @@
-# Summary
+# 所做变更
 2026-11-13，助手经 plan_review（PASS 74/100，0 P0）与用户人工确认（确认实施、仅提交不推送）后，将 planner.models 改为三个 codex 模型（各保留 max_tokens 8192），移除 auto/deepseek-v4.1-flash，以本地提交 29cf959e 落地（仅含 config.yaml 与计划文件，未卷入他人脏改动）。load_config 解析确认三模型顺序正确，pytest 148 passed（首跑 1 个 test_condense_plan order-dependent 偶发失败与改动无关）。
 # 2026-11-13 (Friday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Plan **PASS** (74/100, 0 P0). Reviewer raised 3 P1 gray-zone suggestions. Let me address the substantive ones before user confirmation:

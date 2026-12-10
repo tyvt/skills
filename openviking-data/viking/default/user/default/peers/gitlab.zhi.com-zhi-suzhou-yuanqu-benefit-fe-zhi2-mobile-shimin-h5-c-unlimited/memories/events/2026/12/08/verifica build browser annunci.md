@@ -1,4 +1,4 @@
-# Summary
+# verifica build browser annunci（记录）
 Durante la sessione del 2026-12-08, il piano prevedeva compilazione backend, npm run build e verifica agent-browser dei flussi budget/consuntivo e read/unread; dopo il superamento e la conferma dell'utente, il push sarebbe stato inviato e 禅道1497 aggiornato con le immagini, poi gli artefatti temporanei sarebbero stati puliti.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...]

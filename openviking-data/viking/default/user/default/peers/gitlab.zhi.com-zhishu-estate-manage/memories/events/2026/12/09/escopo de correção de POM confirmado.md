@@ -1,4 +1,4 @@
-# Summary
+# escopo de correção de POM confirmado（记录）
 Em 2026-12-09, o usuário escolheu corrigir a inconsistência do parent dos POMs e confirmou que os submódulos e o módulo pai estavam em `develop/v2.6.2`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: {"answers":[{"id":"scope","selected":["修复 POM 父级不一致"]},{"id":"direction","selected":[],"custom":"子模块也都是develop/v2.6.2，父模块也是develop/v2.6.2"}]}

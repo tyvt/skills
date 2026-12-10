@@ -1,4 +1,4 @@
-# Summary
+# vote 与 supervisory 页回归通过
 2026-11-24，回归验证复用同一组件的路由：vote 页请求 `decisionType=OWNERS` 保持不变；supervisory 页仍为 OWNERS 且带 businessType=1，第 305 行的独立条件未受影响。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-wuguan-fe-zhi1-web-admin-h5-g-unlimited]**: 核心断言通过：请求 `decisionType=MAINTAIN`，列表 542 条。回归验证 vote 页：

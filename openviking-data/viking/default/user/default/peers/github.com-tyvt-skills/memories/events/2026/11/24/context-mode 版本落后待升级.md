@@ -1,4 +1,4 @@
-# Summary
+# context-mode 版本落后待升级
 2026-11-24 巡检发现 context-mode 当前版本为 v1.0.169，已有 v2.2.2 可用；doctor 全项通过，判定为非故障，建议择机升级。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我升级了dsh web，和里面的安装的插件，检查一下是否所有工具和插件都功能正常

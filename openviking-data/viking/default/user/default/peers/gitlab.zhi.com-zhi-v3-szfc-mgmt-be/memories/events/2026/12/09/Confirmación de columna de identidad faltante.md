@@ -1,4 +1,4 @@
-# Summary
+# Confirmación de columna de identidad faltante（记录）
 El 2026-12-09, una consulta de solo lectura confirmó que la tabla T_LEASE_CONTRACT de la base Dameng dev «房地产监测V3» tiene 42 columnas y no incluye APPLICANT_TYPE/applicant_type; esto explica el error [无效的列名[APPLICANT_TYPE]] del log hop35 y los HTTP 500 en los endpoints 3.3/3.5/3.10 (selectById), descartando problemas de token o de lógica de código.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...| T_LEASE_CONTRACT | BDC_VERIFY_DATA | CLOB | 2147483647 | Y |

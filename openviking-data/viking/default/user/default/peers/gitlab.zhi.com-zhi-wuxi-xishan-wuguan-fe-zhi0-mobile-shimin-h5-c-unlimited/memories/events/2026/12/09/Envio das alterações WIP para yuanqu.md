@@ -1,4 +1,4 @@
-# Summary
+# Envio das alterações WIP para yuanqu（记录）
 Em 2026-12-09, o usuário corrigiu que as funcionalidades WIP em zhi2-maintenance e zhi2-property deviam ser enviadas ao ramo yuanqu e confirmou commit e push para origin/develop/v2.6.2-yuanqu-wg, após sincronização com o remoto.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 这写功能都应该提交到yuanqu分支上啊

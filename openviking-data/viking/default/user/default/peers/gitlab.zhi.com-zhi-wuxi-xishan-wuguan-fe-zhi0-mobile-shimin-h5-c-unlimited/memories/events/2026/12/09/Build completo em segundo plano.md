@@ -1,4 +1,4 @@
-# Summary
+# Build completo em segundo plano（记录）
 Em 2026-12-09, um mvn clean install completo foi iniciado em segundo plano com heap limitado a 1500m, Maven 3.9.16 e JDK 8; o log foi estate-manage-build-20261209.log e o reactor tinha 35 módulos, com compilação observada em common-utils e zhi2-autonomy-server.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: WIP 全部完好保留，工具链正常（Maven 3.9.16 / JDK 8）。记忆提示本机 JVM 内存曾不足，构建时调小堆。现在后台启动全模块 `mvn clean install`。

@@ -1,4 +1,4 @@
-# Summary
+# Seleção do repositório piloto（记录）
 Em 2026-12-10, o usuário selecionou D:\repository (todos os repositórios) e depois D:\repository\苏住房G como repositório piloto para a validação de escrita real da primeira fase do pipeline de memória.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: D:\repository

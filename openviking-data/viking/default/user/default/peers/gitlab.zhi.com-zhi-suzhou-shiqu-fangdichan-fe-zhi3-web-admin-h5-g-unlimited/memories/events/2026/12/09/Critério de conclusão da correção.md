@@ -1,4 +1,4 @@
-# Summary
+# Critério de conclusão da correção（记录）
 Em 2026-12-09, o documento definiu que a conclusão exige alterações frontend/backend, build aprovado, reprodução real de exclusão→resseleção ou justificativa por falta de conta, aprovação na porta de validação frontend e atualização no ZenTao.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...33 |

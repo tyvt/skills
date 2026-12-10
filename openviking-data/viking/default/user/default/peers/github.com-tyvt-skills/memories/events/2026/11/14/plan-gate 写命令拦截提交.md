@@ -1,4 +1,4 @@
-# Summary
+# 提交结果
 2026-11-14，github.com-tyvt-skills 提供提交信息后，将 dsh/plan-gate 的 git 写子命令拦截改动提交到 main 分支，提交为 6d38afdd「feat(plan-gate): 拦截 git 写子命令，需通过验证门禁凭证」，仅含 3 个文件（dsh/plan-gate/lib/index.js、cordis.patch.yml、selftest.mjs，+293/−3）。提交前确认 dsh/ 为主仓直接跟踪而非子模块 gitlink，工作区存在大量其他会话的脏文件，因此只按路径 stage 本次任务的 3 个文件，未使用 git add -A；使用 GIT_EDITOR=true 完成提交，未推送远端。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: feat(plan-gate): 拦截 git 写子命令，需通过验证门禁凭证

@@ -1,4 +1,4 @@
-# Summary
+# Commit e push da configuração de submódulos（记录）
 Em 2026-12-09, os 3 arquivos staged (`.gitignore` +1, `.gitmodules` com branch `develop/v2.6.2-yulin`, `pom.xml` com guava 20.0) foram commitados como `e6f1e4f` e enviados por fast-forward para `origin/develop/v2.6.2`, com SHA local e remoto iguais a `e6f1e4f25437613c6e99069deb25bf1ef3e67583`. Os 14 gitlinks de submódulos permaneceram na versão do rollback `a417922` (`zhi2-autonomy` = `38d71a9b285686e8c91ec2624a4028322c3f0093`). O script git-ab.mjs reportou ahead=2 por tracking ref local obsoleto, mas `git ls-remote` confirmou que o push era fast-forward de apenas 1 commit; nenhuma compilação foi executada.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: 提交推送

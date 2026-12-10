@@ -1,4 +1,4 @@
-# Summary
+# Resolução de bug no ZenTao（记录）
 Em 2026-12-07, durante uma transação ativa de banco de dados, a etapa 4 executou um UPDATE na tabela zt_bug alterando para resolved o status do bug cujo assignedTo e openedBy eram ambos lichandan; a consulta afetou 1 linha.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Transaction started.

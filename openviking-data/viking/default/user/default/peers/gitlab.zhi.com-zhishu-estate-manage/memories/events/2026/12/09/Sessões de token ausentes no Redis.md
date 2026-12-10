@@ -1,4 +1,4 @@
-# Summary
+# 401 最终结论
 Em 2026-12-09, os tokens antigo `0fd415cb` e novo `1bd40baf` retornaram 401 em `listDecisionView` e `getMaintainResult` porque, embora a assinatura JWT fosse válida, as chaves de sessão `login_tokens:user:<uuid>` não existiam no Redis usado pelo gateway `172.10.6.1:8080` e pelo serviço local 9606; a recomendação foi refazer login pela página frontend correspondente.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 新 token（`1bd40baf...`，与旧的不同）直接测网关。

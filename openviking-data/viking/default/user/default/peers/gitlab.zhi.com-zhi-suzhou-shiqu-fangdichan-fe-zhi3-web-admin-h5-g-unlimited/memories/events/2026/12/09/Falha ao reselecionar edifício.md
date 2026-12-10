@@ -1,4 +1,4 @@
-# Summary
+# Falha ao reselecionar edifício（记录）
 Em 2026-12-09, após a exclusão, o usuário abriu o diálogo do botão `选择`, mas a lista de edifícios permaneceu vazia e a espera por `粥粥2幢` expirou após 25 segundos.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产监测V3"; cwdSource="workingDirectory"]

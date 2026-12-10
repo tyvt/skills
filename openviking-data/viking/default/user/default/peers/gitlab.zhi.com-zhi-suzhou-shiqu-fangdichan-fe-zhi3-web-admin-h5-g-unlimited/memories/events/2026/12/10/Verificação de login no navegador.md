@@ -1,4 +1,4 @@
-# Summary
+# Verificação de login no navegador（记录）
 Em 2026-12-10, a verificação no navegador abriu `http://localhost:8098/#/login`, mostrou as abas `用户登录` e `机构登录` com campos de usuário, senha e captcha, e a navegação posterior chegou a `http://localhost:8098/#/home/todo`, exibindo `苏州市房地产综合服务平台` e o usuário `1207管理员`.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: - textbox "请输入用户名/身份证号码/手机号码" [ref=e1586]

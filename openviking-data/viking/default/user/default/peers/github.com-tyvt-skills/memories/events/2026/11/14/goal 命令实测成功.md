@@ -1,4 +1,4 @@
-# Summary
+# goal 命令实测成功
 2026-11-14，用户执行 /goal 命令后由原始日志坐实：会话 70d2180c 记录 command/run name="goal" source=user、command/done kind=success，返回 "No goal is currently set" 及用法提示，断言 C 通过——/goal 命令入口完好且不依赖 tool-goal 工具。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 先补断言 C/D，别急着开批2；补完确认无异常后，再出批2草案给我过目。

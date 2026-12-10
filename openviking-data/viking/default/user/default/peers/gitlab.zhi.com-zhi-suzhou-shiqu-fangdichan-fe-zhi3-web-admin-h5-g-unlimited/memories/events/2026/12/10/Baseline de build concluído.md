@@ -1,4 +1,4 @@
-# Summary
+# Baseline de build concluído（记录）
 Em 2026-12-10, a execução de `npm run build` em `D:/repository/苏州市房地产监测V3` para o workspace `zhi2-web-admin` concluiu com exit=0; a saída registrou `suzufang@1.0.0 build`, `npm run --workspace=zhi2-web-admin build`, `zhi2-web-admin@2.6.1 prebuild` e avisos de fallback do svgo para SVGs.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: Error: {"code":"ORCHESTRATION_REQUIRED","reason":"Set-Location 'D:\\repository\\苏州市房地产监测V3'; npm run build 2>&1 | Tee-Object -FilePath '.task-state/build-bug7389.log'","recommendation":{"tool":"orchestrate","arguments":{"op":"full","request":"build/lint: script build"}},"budgetChars":3200}

@@ -1,5 +1,6 @@
-# Summary
-用户于 2026-11-10 要求"接入DSH WEB"；助手将 LangGraph 编排器构建为 DSH host 工具插件 `dsh-orchestrator`，暴露 `orchestrate` 工具（含 list/tool/full 三种 op）。插件源码位于 D:epository\skills\dsh\orchestrator（软链 ~/.dsh/orchestrator），已加入 profile package.json 依赖与 bundles，`pnpm install` 链接成功，`--dump-config` 确认挂载。4/4 自测通过，op=full 真实跑通（grok-4.7@256k 规划→执行→汇总）。仅待用户手动重启 DSH Web（停 pid 20760 后 `dsh web`）即可在新会话生效。
+# 已完成：接入 DSH WEB
+用户于 2026-11-10 要求"接入DSH WEB"；助手将 LangGraph 编排器构建为 DSH host 工具插件 `dsh-orchestrator`，暴露 `orchestrate` 工具（含 list/tool/full 三种 op）。插件源码位于 D:
+epository\skills\dsh\orchestrator（软链 ~/.dsh/orchestrator），已加入 profile package.json 依赖与 bundles，`pnpm install` 链接成功，`--dump-config` 确认挂载。4/4 自测通过，op=full 真实跑通（grok-4.7@256k 规划→执行→汇总）。仅待用户手动重启 DSH Web（停 pid 20760 后 `dsh web`）即可在新会话生效。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 接入DSH WEB
 ...

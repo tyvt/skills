@@ -1,4 +1,4 @@
-# Summary
+# Correção do 提交 do ramo yuanqu no principal
 Em 2026-12-09, o usuário questionou por que o commit `1f283a68` (`feat(msg): 禅道1497公告已读未读-新增已读记录表与标记已读接口`, requisito do 园区) aparecia no checkout principal. Verificou-se que ele pertence apenas a `develop/v2.6.2-yuanqu-wg` e foi trazido ao branch principal pelo commit `092601d`; o rollback para `a417922` já o havia removido, restaurando o gitlink de `zhi2-property` para `797c6738`, confirmado também no commit enviado `e6f1e4f`. O usuário perguntou ainda se o empacotamento no GitLab usava apenas a分支 2.6.2 sem incluir requisitos do 园区, mas a verificaçãofinal ainda não foi respondida.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: Entering 'zhi2-property'

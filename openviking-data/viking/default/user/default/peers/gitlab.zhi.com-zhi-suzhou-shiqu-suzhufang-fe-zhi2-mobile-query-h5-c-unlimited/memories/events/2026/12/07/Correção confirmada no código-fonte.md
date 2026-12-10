@@ -1,4 +1,4 @@
-# Summary
+# Correção confirmada no código-fonte（记录）
 Em 2026-12-07, a leitura de `src/pages/home/index.vue` confirmou que os templates usavam `benefitTrend.months` e `repairTrend.months` e que os blocos computados convertiam `month` em rótulos como `7月`; o assistente concluiu que o código-fonte já continha a correção, mas o navegador ainda mostrava `2026-07`.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom=D:\repository\苏住房防汛C端; cwdSource=workingDirectory.]

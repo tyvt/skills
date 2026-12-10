@@ -1,4 +1,4 @@
-# Summary
+# iOS 输入框聚焦页面放大修复
 2026-12-04 用户要求全局修复 H5 在 iOS 聚焦输入框时页面放大的问题。根因为 iOS Safari 在聚焦 computed font-size 小于 16px 的输入框时自动放大页面，而该项目 `src/styles/theme.css` 中存在 13/14/15px 的输入框/文本域字号。用户否决了 `!important` 全覆盖方案，要求直接修改原值，且不用 rpx（rpx 随屏宽换算在窄屏会小于 16px，失去防放大效果）。最终把 6 处（第 110/113/116/248/371/420 行）字号直接改为固定 16px，无 `!important`；`npm run build` 通过（exit 0），构建产物确认含 `font-size:16px`；agent-browser 实机聚焦验证 computed font-size 为 16px、visualViewport.scale=1 保持不变，截图证据经用户确认通过；提交 `005d25a` 推送至 `main`（本地/远程 SHA 一致），无禅道链接故未回写。
 # 2026-12-04 (Friday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-mobile-admin-h5-b-unlimited]**: H5在iOS里面聚焦输入框页面会放大，全局修复一下

@@ -1,4 +1,4 @@
-# Summary
+# Build concluído após correção（记录）
 Em 2026-12-08, o build pós-correção foi concluído com EXIT=0; havia apenas avisos de depreciação do sass (`darken` em `uni-datetime-picker/calendar-item.vue:20`).
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房防汛C端"; cwdSource="workingDirectory"]

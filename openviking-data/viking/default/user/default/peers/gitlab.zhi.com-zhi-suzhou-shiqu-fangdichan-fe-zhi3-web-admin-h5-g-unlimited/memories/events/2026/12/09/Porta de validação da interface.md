@@ -1,4 +1,4 @@
-# Summary
+# Porta de validação da interface（记录）
 Em 2026-12-09, o documento exigiu que mudanças de UI/interação usem agent-browser, capturas em $env:TEMP com timestamp, caminho absoluto com barras normais, colchetes angulares e extensão .png/.jpg, apresentação e incorporação das imagens, confirmação do usuário, atualização do ZenTao com imagem e limpeza final.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...43 | - P0 前端任务验证门：UI/交互改动必须 agent-browser 实机验证 + 截图落 $env:TEMP（带时间戳、正斜杠绝对路径、尖括号包裹、.png/.jpg 后缀）→ present + 内嵌同发 → 用户确认 → 才回写禅道（comment 必须附图）→ 最后清理产物。顺序硬约束。

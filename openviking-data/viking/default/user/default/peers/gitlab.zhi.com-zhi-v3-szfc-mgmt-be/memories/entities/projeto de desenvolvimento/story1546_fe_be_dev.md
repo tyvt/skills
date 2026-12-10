@@ -1,4 +1,4 @@
-# story1546-fe-be-dev
+# story1546-fe-be-dev（实体记录）
 Projeto de desenvolvimento sincronizado de frontend e backend para o sistema de fiscalização imobiliária V3 de Suzhou.
 ## Escopo
 - Objetivo original do usuário: iniciar desenvolvimento frontend e backend em paralelo.

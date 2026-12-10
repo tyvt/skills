@@ -1,4 +1,4 @@
-# Summary
+# Decisão de tradução integral das memórias（记录）
 Em 2026-12-10, o usuário escolheu a tradução integral em lotes das memórias existentes em idioma estrangeiro, em vez de traduzir apenas os títulos, com o objetivo de eliminar memórias puramente em inglês.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: {"answers":[{"id":"depth","selected":["全文精翻（分批）"]}]}

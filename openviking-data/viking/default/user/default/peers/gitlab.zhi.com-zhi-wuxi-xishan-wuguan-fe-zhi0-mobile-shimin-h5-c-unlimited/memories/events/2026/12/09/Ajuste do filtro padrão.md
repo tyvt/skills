@@ -1,4 +1,4 @@
-# Summary
+# Ajuste do filtro padrão（记录）
 Em 2026-12-09, selectOptionH5 foi alterado para bloquear com listas vazias quando decisionRangeIds estiver vazio e para preencher DecisionResponse.setDecisionRangeIds(myRangeIds) antes da consulta de participantes. Para o fluxo administrativo, decisionRangeId enviado pelo navegador continuou sendo usado.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: V1 路径 `selectOptionH5` 同样按前端 rangeId 查参与者，需加自查 fail-closed 与 SQL 范围过滤。改两处：开头空范围拦截 + decisionResponse 加 setDecisionRangeIds。

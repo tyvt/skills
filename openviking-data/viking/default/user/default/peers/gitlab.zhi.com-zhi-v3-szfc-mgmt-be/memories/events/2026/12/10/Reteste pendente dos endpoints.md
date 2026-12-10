@@ -1,4 +1,4 @@
-# Summary
+# Reteste pendente dos endpoints（记录）
 Em 2026-12-10, ficou pendente repetir com um identificador de contrato real os endpoints 3.3 verificationInfo, 3.5 detail e 3.10 certificate em POST http://127.0.0.1:9213/leaseContract/c/... até retorno 200; a causa anterior de 500 por coluna ausente foi removida.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...后端编译主仓、G1/G2、hop10–13 移植、hop18–24 各项。

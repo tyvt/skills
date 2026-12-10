@@ -1,4 +1,4 @@
-# Summary
+# Consulta do registro de deploy da G（记录）
 Em 2026-12-09, a consulta ao registro de deploy listou suzhufang-g com local na porta 8165, test na 8167 e dev na 8166, todos usando D:/repository/苏住房G/dist e frontend_url localhost; o domínio unlimited.g.h5.admin.web.v2.suzhufang.shiqu.suzhou.test.zhi.com não apareceu na saída exibida.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房C"; cwdSource="workingDirectory"]

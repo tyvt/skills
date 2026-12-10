@@ -1,10 +1,11 @@
-# Summary
-On 2026-12-10, the peer reported DONE and exported `titles_todo=170` and `bodies_todo=103`.
+# 摘要
+于 2026-12-10, the peer reported DONE and exported `titles_todo=170` and `bodies_todo=103`.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...DONE
-    ('viking://user/default/peers/github.com-tyvt-skills/memories/entities/p', '# Entities Overview **Category:** programs  - [extract_decis')
-    ('viking://user/default/peers/github.com-tyvt-skills/memories/entities/s', '# Entities Overview **Category:** script  - [extract_decisio')
+    ('viking://user/default/peers/github.com-tyvt-skills/memories/entities/p', '# 实体概览 **类别：** programs  - [extract_decis')
+    ('viking://user/default/peers/github.com-tyvt-skills/memories/entities/s', '# 实体概览 **类别：** script  - [extract_decisio')
 == exported titles_todo=170 bodies_todo=103 ==
+
 
 <!-- MEMORY_FIELDS
 {

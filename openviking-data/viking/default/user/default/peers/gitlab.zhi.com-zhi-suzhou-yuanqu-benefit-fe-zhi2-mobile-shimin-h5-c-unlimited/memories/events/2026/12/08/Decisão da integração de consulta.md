@@ -1,4 +1,4 @@
-# Summary
+# Decisão da integração de consulta（记录）
 Em 2026-12-08, ficou decidido manter o endpoint externo em `zhi2-autonomy` (`PublicityOwnerController` e `PublicityOwnerServiceImpl`) e usar Feign para buscar os dados em `zhi2-maintenance`, preservando o local de implementação aprovado e evitando nova revisão do plano.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...relBusinessCode 不作 projectId（预算/决算用 relBusinessId）。

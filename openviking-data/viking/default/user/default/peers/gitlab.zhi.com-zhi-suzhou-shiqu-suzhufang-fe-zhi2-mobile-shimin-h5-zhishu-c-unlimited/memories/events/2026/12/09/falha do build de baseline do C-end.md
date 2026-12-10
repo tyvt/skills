@@ -1,4 +1,4 @@
-# Summary
+# falha do build de baseline do C-end（记录）
 Em 2026-12-09, o build de baseline do C-end (`build-baseline-c`, iniciado às 09:13:11+08:00) falhou após 49s com exitCode `-2147483645` durante o `uni build`; por ser anterior a qualquer alteração de código, é um problema pré-existente e o assistente passou a investigar o log completo.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [watchdog] build-baseline-c started at 2026-12-09T09:13:11.0655506+08:00 (pid=3884, log=D:\repository\苏住房C\zhi2-mobile-shimin\.task-state\build-baseline-c.log)

@@ -1,4 +1,4 @@
-# Summary
+# Seleção de solicitação na lista de fundos（记录）
 Em 2026-12-08, `src/pages_sinking_fund/apply-list.vue` passou a receber `projectId`/`stage`, mostrar um cabeçalho de estágio, escolher automaticamente quando havia uma solicitação ou abrir `uni.showActionSheet` quando havia várias, e navegar para `detail?applyId=&stage=`.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...data||res.rows` 经 `mapApplyRow` 映射；紧邻 `fetchApplyList` 之后。原 houseId 列表保持不变。

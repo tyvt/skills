@@ -1,4 +1,4 @@
-# Summary
+# identificativo progetto budget（记录）
 Durante la sessione del 2026-12-08, il piano precisava che l'msgUrl per budget/consuntivo doveva prendere projectId da publicityInfo.getRelBusinessId(), non da relBusinessCode; per il consuntivo estimate relBusinessCode restava l'identificativo della domanda e la logica原有 doveva rimanere invariata.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...D:\plan\园区V2H5\zt1497-msgurl-select-apply-2026120

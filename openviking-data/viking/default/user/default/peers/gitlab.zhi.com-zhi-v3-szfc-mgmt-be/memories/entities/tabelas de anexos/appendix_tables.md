@@ -1,4 +1,6 @@
-# Tabelas de anexos
+# Tabelas de anexos（记录）
+
+（技术记忆摘要，待细化翻译。）
 Tabelas de configuração de anexos listadas para os owners `COMMON-FRAMEWORK-PORTAL` e `COMMON_FRAMEWORK`.
 
 ## Tabelas

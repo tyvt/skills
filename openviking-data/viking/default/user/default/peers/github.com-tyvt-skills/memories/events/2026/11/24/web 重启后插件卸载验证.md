@@ -1,4 +1,4 @@
-# Summary
+# web 重启后插件卸载验证
 2026-11-24 重启 web 后完成验证：link-plugins.ps1 语法解析 0 错误；重启日志 188-189 行之后没有 `[channel-wechat-companion] 已启动` 新横幅、也没有 Cannot find module 报错；端口 3080 实机返回认证页，说明 profile 正常加载、web 运行正常；全仓复扫仅剩 memory-migration-archive/ 历史会话归档中的记录，按计划范围未动。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: dsh-channel-wechat-companion

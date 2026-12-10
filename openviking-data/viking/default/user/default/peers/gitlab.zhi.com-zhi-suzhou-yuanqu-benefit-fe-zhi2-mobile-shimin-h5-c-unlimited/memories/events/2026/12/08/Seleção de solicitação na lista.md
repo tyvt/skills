@@ -1,4 +1,4 @@
-# Summary
+# Seleção de solicitação na lista（记录）
 O plano propôs que src/pages_sinking_fund/api.js adicione consulta por projectId e preserve a consulta por houseId; apply-list.vue deve aceitar projectId e stage; com projectId, use a nova consulta por projeto, exiba popup para várias solicitações e vá direto ao detalhe para uma única; sem projectId, mantenha a lista por houseId; após confirmação, navegue para detail?applyId=<número da solicitação>&stage=Y|J.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...[Notice: revision=cce61890886cfbf5e8a64cd80a38ca65c3580b2dcfc7173976296640c583c9f9; bytes=6413.]

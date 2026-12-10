@@ -1,4 +1,4 @@
-# Summary
+# Início do nginx para verificação local（记录）
 Em 2026-12-09, o nginx foi iniciado no diretório D:\repository\苏州市房地产监测V3 para servir a build em 8103; a verificação retornou HTTP 200 e dois processos nginx.exe estavam ativos.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...moved to background job bash-4ff8f845f4354b8d ("Start nginx and verify port 8103")]

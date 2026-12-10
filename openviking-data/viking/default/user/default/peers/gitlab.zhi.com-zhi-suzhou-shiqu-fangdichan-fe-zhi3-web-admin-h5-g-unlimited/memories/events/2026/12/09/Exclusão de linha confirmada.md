@@ -1,4 +1,4 @@
-# Summary
+# Exclusão de linha confirmada（记录）
 Em 2026-12-09, a linha `粥粥2幢` foi selecionada, excluída com confirmação no diálogo e confirmada como removida após recarregamento da página de detalhes do plano `2130550332687302658`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产监测V3"; cwdSource="workingDirectory"]

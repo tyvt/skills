@@ -1,4 +1,4 @@
-# Summary
+# Resolução de conflito no MiniAppController（记录）
 Em 2026-12-08, o código foi adaptado à ramificação yuanqu, o conflito em MiniAppController.java foi resolvido e o status git mudou de UU para M.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...=== git status ===

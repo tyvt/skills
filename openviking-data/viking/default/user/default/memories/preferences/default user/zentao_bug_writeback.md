@@ -3,12 +3,12 @@
 - Write only to `新禅道`; never write to old Zentao.
 - Execute each generated `mcp_gateway` step with `connection_name` and the correct `session_id`.
 - Recheck `resolvedBy`, `resolvedDate`, and `resolution` after writeback.
-- Use HTML bug comments containing root cause, fix, and verification evidence such as build time, deployment site, and commit number.
+- Use HTML bug comments containing root cause, fix, and 验证 evidence such as build time, deployment site, and 提交 number.
 
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
+  "user": "默认用户",
   "topic": "zentao_bug_writeback",
   "source_extraction_id": "4a4a1bb3532e4fef98132e327109731a",
   "version": 1,

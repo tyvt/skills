@@ -1,4 +1,4 @@
-# Summary
+# Isolamento do fluxo do cliente（记录）
 Em 2026-12-09, a análise identificou getMaintainResult como entrada do cliente e getManageMaintainResult como entrada administrativa. APPDecisionServiceImpl.java foi atualizado para chamar selfDecisionRangeIds(decisionId) em getMaintainResult e usar decisionRangeIds != null como critério para aplicar fail-closed apenas ao fluxo do cliente, preservando o fluxo administrativo.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom=D:\repository\无锡锡山业主决策H5; cwdSource=workingDirectory.]

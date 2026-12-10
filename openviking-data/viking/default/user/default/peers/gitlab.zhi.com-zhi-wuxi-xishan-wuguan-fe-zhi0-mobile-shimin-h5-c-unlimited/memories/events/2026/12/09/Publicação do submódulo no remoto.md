@@ -1,4 +1,4 @@
-# Summary
+# Publicação do submódulo no remoto（记录）
 Em 2026-12-09, após confirmar que o submódulo zhi2-autonomy em develop/v2.6.2 estava ahead=1 e behind=0, o commit 38d71a9b foi enviado com sucesso para refs/heads/develop/v2.6.2 no remoto.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 等编译的同时,先推送子模块 develop/v2.6.2(代码已 cherry-pick 完成、diff 核对无误,推送不依赖编译结果;若编译失败再修)。先查 ahead/behind 再推。

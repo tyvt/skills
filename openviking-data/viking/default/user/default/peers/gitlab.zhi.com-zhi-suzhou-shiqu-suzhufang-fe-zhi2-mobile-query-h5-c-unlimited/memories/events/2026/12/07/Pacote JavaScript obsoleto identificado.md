@@ -1,4 +1,4 @@
-# Summary
+# Pacote JavaScript obsoleto identificado（记录）
 Em 2026-12-07, o navegador carregava `index-D1NLZ7a_.js` enquanto `dist/index.html` e o `index.html` servido apontavam `index-P5Q76_0m.js`; o assistente concluiu que o navegador usava um pacote JavaScript em cache obsoleto.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房防汛C端"; cwdSource="workingDirectory"]

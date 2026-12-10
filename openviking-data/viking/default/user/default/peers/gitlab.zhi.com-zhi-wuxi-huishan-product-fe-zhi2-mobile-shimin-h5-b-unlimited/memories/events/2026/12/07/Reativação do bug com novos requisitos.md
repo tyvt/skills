@@ -1,4 +1,4 @@
-# Summary
+# Reativação do bug com novos requisitos（记录）
 Em 2026-12-07 17:54:54, zhunan reativou o bug do ZenTao 7315 (activatedCount=1) com dois novos requisitos: a dica 「现场拍照」 deve ser vermelha, não rosa, e a dica de upload original deve ser removida agora que a dica 现场拍照 existe. O bug permanece ativo e atribuído a tiany, e iniciou-se o novo chain de handoff bug7315-redtip (hop=2/10) para a re-revisão.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: ...11 |

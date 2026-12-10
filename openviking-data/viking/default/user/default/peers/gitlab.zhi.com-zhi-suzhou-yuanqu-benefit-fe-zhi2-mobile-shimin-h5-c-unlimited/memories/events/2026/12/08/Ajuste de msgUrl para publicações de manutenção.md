@@ -1,4 +1,4 @@
-# Summary
+# Ajuste de msgUrl para publicações de manutenção（记录）
 O plano propôs ajustar as publicações de uso de fundos de manutenção: orçamento deve usar stage=Y e finalização stage=J em /pages_sinking_fund/apply-list?projectId=<relBusinessId>; estimativa deve manter exatamente /pages_sinking_fund/detail?applyId=<relBusinessCode>&stage=G; se relBusinessId estiver vazio, nenhuma URL deve ser gravada; msgType e displayLocation não devem mudar; após 2021, relBusinessCode não é o ID do projeto.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...[Notice: revision=cce61890886cfbf5e8a64cd80a38ca65c3580b2dcfc7173976296640c583c9f9; bytes=6413.]

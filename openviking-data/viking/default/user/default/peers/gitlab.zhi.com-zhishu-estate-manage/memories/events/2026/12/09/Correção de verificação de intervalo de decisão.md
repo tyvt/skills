@@ -1,4 +1,4 @@
-# Summary
+# Correção de verificação de intervalo de decisão（记录）
 Em 2026-12-09, ty fez o commit 38d71a9b (fix(decision)) que altera o backend de registros de decisão para autoverificar o intervalo de decisão do usuário logado, sem depender do rangeId do frontend; adiciona campo decisionRangeIds e retorno vazio fail-closed para intervalos vazios ou erros, possivelmente causando a ausência de dados na página.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]

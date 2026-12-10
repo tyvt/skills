@@ -1,4 +1,4 @@
-# Summary
+# 结果
 2026-11-30，执行 git push origin main 时 GitHub 连接被重置；ls-remote、curl 访问 GitHub 同样失败，而 baidu/gitee 可达，配置的本地代理 127.0.0.1:7890 未监听，判定为环境网络阻止推送；需网络恢复后执行 cd D:/repository/skills && git push origin main 补推。
 # 2026-11-30 (Monday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我最近抽查了所有openviking记忆，我希望清理里面无效的记忆，把相关的原始记录也清理了，然后同步到skills里面的对应目录也要清理干净。

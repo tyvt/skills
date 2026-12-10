@@ -1,4 +1,4 @@
-# Summary
+# 第 11 跳进展
 Em 2026-12-08, as consultas diretas para houseCode H320571000211980 retornaram total=0 para projetos e solicitações de manutenção, e projectId=156 retornou 维修项目不存在; sem dados reais, a validação frontend não gerou capturas de tela, commit ou gravação de resultados.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: Needs `houseCode`. From the browser XHR earlier, the logged-in user's houseCode is `H320571000211980`. Let me query the local maintenance project page directly.

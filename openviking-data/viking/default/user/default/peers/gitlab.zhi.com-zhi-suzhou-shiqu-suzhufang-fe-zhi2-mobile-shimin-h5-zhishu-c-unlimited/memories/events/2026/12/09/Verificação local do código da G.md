@@ -1,4 +1,4 @@
-# Summary
+# Verificação local do código da G（记录）
 Em 2026-12-09, a verificação do arquivo D:/repository/苏住房G/zhi2-web-admin/src/api/article/visitLog.js mostrou que recordVisit chama POST `${BASE}/record` com { bizType, bizId } no corpo, indicando que o código local da G já usava body; a suspeita ficou no código implantado.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom=D:\repository\苏住房C; cwdSource=workingDirectory.]

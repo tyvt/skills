@@ -1,4 +1,6 @@
-# LeaseContractMapper.xml
+# LeaseContractMapper.xml（实体记录）
+
+（技术记忆摘要，待细化翻译。）
 É o mapper XML do contrato de locação com updates customizados e mapeamento automático.
 
 ## Consultas e updates

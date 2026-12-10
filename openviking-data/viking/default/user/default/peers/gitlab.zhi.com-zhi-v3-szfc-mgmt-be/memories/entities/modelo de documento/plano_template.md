@@ -1,4 +1,4 @@
-# Modelo de Plano Técnico
+# Modelo de Plano Técnico（记录）
 É o template Markdown usado para planos técnicos e handoffs.
 
 ## Estrutura

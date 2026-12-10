@@ -1,4 +1,4 @@
-# Summary
+# Implementação da API de leitura de anúncios（记录）
 Em 2026-12-08, `zhi2-property` recebeu alterações não commitadas em `MsgController.java` e `MsgServiceImpl.java` para `POST /property/msg/read`, com `readFlag` 0=não lido e 1=lido.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...12 | - zhi2-property 已读后端（未提交，纳入交付）：`MsgController.java:43-69`、`MsgServiceImpl.java:79-193`；readFlag：0=未读 / 1=已读（`AnnouncementVo.java:25`、`MsgServiceImpl.java:154`）；`POST /property/msg/read` 入参 `List<Long> msgIds`。

@@ -1,4 +1,4 @@
-# Summary
+# nginx UI删除完成
 2026-11-24，因 database.db 被占用，先停止 nginx-ui 进程与计划任务，再做 87.1MB 临时备份，随后删除 D:\nginx-ui 目录、修改 nginx.conf 注释并通过 `nginx -t` 校验。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 部署面板还有几个优化，1不要后端服务，如果是查sqlite，直接用wasm的cdn，纯前端，之前持仓面板做过类似的。2.每个项目都分成，本地，公司开发，公司测试，客户测试，生产，这5个环境，端口分开，看板上要展示这些，分别代理到不同的网关。3有这个面板我不需要nginx UI这个项目了，可以移除。4未收录是什么意思，部署了就放到面板里面，坏了就移除。

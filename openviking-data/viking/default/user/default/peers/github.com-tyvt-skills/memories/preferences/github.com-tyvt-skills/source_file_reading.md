@@ -1,19 +1,17 @@
-
-- 只用 read 工具配 offset/limit 读取源文件；禁止用 pwsh Get-Content 读源文件，因为绕过 read 裁剪与 spill 会填满上下文.
-- 用 grep 在 HTML/JSON 中定位关键标签，用 read 继续读取 spill 文件，不用 pwsh 做二次转存.
-- 定位未知路径时先用单次 glob（如 **/.env* and **/permission.js); 禁止连续超过 3 次 Get-ChildItem 目录猜测.
-- 当关键源码行被工具脱敏（token/密码）时，不据掩码构造 edit 的 old_string；而是用脚本按行号重建，并用断言校验锚点.
-- 当精确路径读取被探索门禁拦截时，适用 "direct narrow read by main controller" 豁免，把形态从 read 改为 pwsh 对该单文件精确读取，不做整目录探索，也不放弃读取文档.
-- 当 glob 在受保护容器根（如 D:\repository or C:\Users\Administrator\.dsh), 改用 pwsh 做窄范围名称搜索并限制深度，不横扫工作区根目录.
-
+- Usa apenas a ferramenta read com offset/limit para ler arquivos-fonte; proíbe pwsh Get-Content para arquivos-fonte porque contorna a poda do read e o spill enche o contexto.
+- Usa grep para localizar tags-chave em HTML/JSON, continua lendo arquivos de spill com read e não usa pwsh para transferência secundária.
+- Ao localizar caminhos desconhecidos, primeiro usa um único glob (como **/.env* e **/permission.js); proíbe mais de 3 Get-ChildItem consecutivos para adivinhar diretórios.
+- Quando linhas-chave de código são mascaradas por ferramentas (token/senha), não constrói old_string de edit a partir da máscara; em vez disso, reconstrói por número de linha com script e valida âncoras com asserções.
+- Quando a leitura de caminho preciso é bloqueada pelo gate de exploração, aplica a isenção "direct 窄化 read by main controller", mudando de read para pwsh nesse arquivo único, sem exploração de diretório inteiro e sem desistir de ler o documento.
+- Quando glob é rejeitado em raízes de contêiner protegidas (como D:\repository ou C:\Users\Administrator\.dsh), usa pwsh com busca de nome de escopo estreito e profundidade limitada, sem varrer a raiz do workspace.
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "user": "github.com-tyvt-skills",
   "topic": "source_file_reading",
-  "source_extraction_id": "7f7eb3911112412b8e0c07cf29567ff3",
-  "version": 1,
+  "source_抽取ion_id": "1bcf45a51b84461c9a9ef39b061b0794",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
   "memory_type": "preferences"
 }
 -->

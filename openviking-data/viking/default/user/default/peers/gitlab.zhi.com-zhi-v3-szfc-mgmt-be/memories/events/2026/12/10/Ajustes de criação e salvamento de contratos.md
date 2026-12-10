@@ -1,4 +1,4 @@
-# Summary
+# Ajustes de criação e salvamento de contratos（记录）
 Em 2026-12-10, o assistente aplicou em LeaseContractServiceImpl.java ajustes para gravar campos na criação, atualizar no save apenas valores não nulos e herdar a criação em extensionSave; o usuário confirmou a atualização do arquivo.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: Now applying the ServiceImpl edits (建档落字段、save 非null更新、extensionSave 建档继承) and the Service interface `mine` declaration.

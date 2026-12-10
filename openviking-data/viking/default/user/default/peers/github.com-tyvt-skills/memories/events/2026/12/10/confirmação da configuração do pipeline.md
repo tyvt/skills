@@ -1,4 +1,4 @@
-# Summary
+# confirmação da configuração do pipeline（记录）
 Em 2026-12-10, foi confirmado que o pipeline ficará no repositório atual `D:\repository\skills`; a lista de repositórios alvo será fornecida por `config.yaml`, e a hospedagem mista exigirá um formato de evento unificado.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: <path>D:\plan\skills\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md</path>

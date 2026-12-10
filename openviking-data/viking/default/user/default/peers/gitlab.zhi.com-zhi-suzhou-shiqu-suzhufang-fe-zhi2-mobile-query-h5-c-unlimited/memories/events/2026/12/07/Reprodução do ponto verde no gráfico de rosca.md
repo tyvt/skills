@@ -1,4 +1,4 @@
-# Summary
+# Reprodução do ponto verde no gráfico de rosca（记录）
 Em 2026-12-07, o bug do gráfico de rosca foi reproduzido e confirmado na página inicial: com zero por cento, o anel aparece cinza claro e oco, sem progresso verde, mas com um pequeno ponto verde sólido no topo, às 12 horas, e o texto 0% em verde escuro no centro. A causa raiz identificada foi stroke-dasharray 0, 100 combinado com stroke-linecap round, que desenha o ponto arredondado mesmo com comprimento zero. O usuário confirmou visualmente o sintoma.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房防汛C端"; cwdSource="workingDirectory"]

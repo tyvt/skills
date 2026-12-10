@@ -1,4 +1,4 @@
-# Summary
+# Correção do preenchimento de fotos（记录）
 Em 2026-12-08, `rescueRowToRecord` em `src/stores/flood.ts` foi alterado para derivar `values.photos` a partir de `row.attachUrl`, com tratamento nulo-seguro de `values`. `FormValues` é `Record<string, unknown>` (flood.ts:10), então a atribuição é type-safe.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Now apply the narrow fix to `rescueRowToRecord`. I'll add `values.photos` derived from `row.attachUrl`, with null-safe handling of `values`.

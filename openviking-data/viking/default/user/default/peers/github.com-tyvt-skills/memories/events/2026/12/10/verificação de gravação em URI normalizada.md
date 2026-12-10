@@ -1,4 +1,4 @@
-# Summary
+# Aprovação do plano (plan-gate)（记录）
 Em 2026-12-10, três URIs com espaços no nome (dsh_gate_workflow.md, 需求_1497_的消息读取契约.md, plano_suzhufang_c.md) tiveram o frontmatter de auditoria gravado em URIs normalizadas (espaço trocado por underscore), confirmado por HASH_OK e audit_status=valid. Três eventos apply foram registrados manualmente e o dia fechou com 20/20 aplicações contabilizadas e nenhuma pendente.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=github.com-tyvt-skills]**: Key insight from history: space-URIs **do** get written, but the server normalizes the leaf (space→underscore), and the script's readback of the *original* URI shows no field → reports skip. The precedent (2026-11-28) is: verify the normalized URI has `audit_status=valid`, then backfill the apply event. Let me check the normalized counterparts of our 3.

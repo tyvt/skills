@@ -1,4 +1,4 @@
-# Summary
+# fundaudit sort fix（记录）
 On 2026-12-07, commit ab55da763 by ty fixed a blank page in the fundAudit list view by removing undefined remote-sort bindings from `zs-table-column` in `src/views/maintenance/fundAudit/index.vue`; the removed `:sort-order` and `:on-sort` bindings called `getSortOrder` and `handleRemoteSort`, which were undefined in that page.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房G"; cwdSource="workingDirectory"]

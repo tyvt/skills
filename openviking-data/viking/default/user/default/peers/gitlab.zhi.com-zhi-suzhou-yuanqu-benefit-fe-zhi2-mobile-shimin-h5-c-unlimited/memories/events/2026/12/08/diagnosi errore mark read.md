@@ -1,4 +1,4 @@
-# Summary
+# diagnosi errore mark read（记录）
 Durante la sessione del 2026-12-08, l'assistente ha identificato un bug reale nel codice consegnato in questa catena: announcementRead inviava un array, ma l'interceptor della richiesta firmava solo body object/string, quindi il gateway rifiutava la richiesta con errore 500; la correzione non era ancora stata decisa e andava confermato il comportamento del gateway.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...vue` | getList 映射 readFlag/msgId；列表局部渲染（不改公共 NoticeList）实现未读红点；已读状态筛选；批量标记已读调 `POST /property/msg/read`；点击条目单条标记已读 | build + agent-browser |

@@ -1,4 +1,4 @@
-# Summary
+# Falha de compilação por dependência ausente（记录）
 Em 2026-12-08, a recompilação falhou no módulo zhi2-property-api porque BuildingVO.java, TLpHouseinfoList.java, TLpHouseFloor.java e TLpUnitinfoList.java não encontraram com.zhishu.be.core.domain; foi identificado como problema preexistente de zhi2-property, não das alterações.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]

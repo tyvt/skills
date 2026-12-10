@@ -1,4 +1,4 @@
-# Summary
+# 链路状态
 Em 2026-12-09, o mesmo token retornou `无效的Token` tanto no gateway remoto quanto no 9606 local, indicando sessão de login expirada no servidor, não problema de código ou rota; sem token retorna `令牌不能为空` e token falso retorna 500. O usuário foi orientado a relogar e forneceu novo token para retestar `decisionId=2130548898501509120` na URL de listagem.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom="D:\\repository\\estate-manage"; cwdSource="workingDirectory"]

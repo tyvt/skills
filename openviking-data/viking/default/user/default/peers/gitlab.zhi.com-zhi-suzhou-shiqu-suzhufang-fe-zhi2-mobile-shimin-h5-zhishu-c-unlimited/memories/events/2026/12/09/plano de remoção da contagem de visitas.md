@@ -1,4 +1,4 @@
-# Summary
+# plano de remoção da contagem de visitas（记录）
 Em 2026-12-09, foi criado o plano `D:\plan\苏住房C\session-42b00d43-19a8-4ce0-9013-8d3179bc4294.md` para remover a UI '阅读次数（共阅读人数）' das branches `dev-sfb`, `suzhou-shiqu-suzhufang-main-v2.1` e `suzhou-shiqu-suzhufang-main-v2.1-mp` do pai 苏住房C; a revisão falhou com `review state changed during review` e precisa de retry.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 事实齐备。成本已严重超预算，我直接写精简计划并送审，不在推理中反复权衡。

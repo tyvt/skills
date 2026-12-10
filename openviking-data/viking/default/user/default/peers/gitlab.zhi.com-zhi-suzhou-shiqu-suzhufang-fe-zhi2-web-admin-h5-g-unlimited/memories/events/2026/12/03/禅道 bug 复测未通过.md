@@ -1,4 +1,4 @@
-# Summary
+# 禅道 bug 复测未通过
 2026-12-03，测试反馈禅道 bug 7213（右侧表格“楼幢”列内容空）和 7215（左侧树节点文字标签全空）复测仍不通过；两个 bug 当天均由 tiany 标记 resolved，属于新一轮复测失败。
 # 2026-12-03 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: http://zentao-biz.zhi.com/index.php?m=bug&f=view&bugID=7215#app=execution

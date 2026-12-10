@@ -1,4 +1,4 @@
-# Summary
+# Carregamento do jar verificado（记录）
 Em 2026-12-09, o jar `zhi3-prefund-3.0.0-SNAPSHOT.jar` tinha timestamp 13:23:18 e o processo Java 8644 iniciou às 13:25:35, indicando que o processo começou após a compilação do jar.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 弹 emptiness 需查根因：可能是新 jar 未被当前后端进程加载。先并行确认 jar 时间戳、进程启动时间、弹窗表格实际行数：

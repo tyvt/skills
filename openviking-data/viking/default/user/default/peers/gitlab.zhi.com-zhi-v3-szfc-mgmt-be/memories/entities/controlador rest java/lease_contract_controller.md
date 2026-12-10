@@ -1,4 +1,4 @@
-# LeaseContractCendController
+# LeaseContractCendController（实体记录）
 É o controlador REST que expõe operações C-end para contratos de locação.
 
 ## Endpoints

@@ -1,4 +1,4 @@
-# Summary
+# Aprovação do plano de aprofundamento do mine（记录）
 Em 2026-12-10, o plano 'Story1546 C端 mine 深化（APPLICANT_USER_ID 隔离 + 四态统计）' foi aprovado (status approved, human_confirmed true, risk low, review_override false, sha256 9ec73ae4bfe606ed7cc4dd5195cf86af25ceec2dde27b642cd341dd60fb60c08), sem necessidade de nova aprovação. Decisões-chave do plano: adicionar a coluna APPLICANT_USER_ID VARCHAR(64) na T_LEASE_CONTRACT via JDBC (dbx bloqueado por SQL_BLOCKED), mapear o campo applicantUserId na entidade LeaseContract, propagar currentUserId() nos endpoints de criação/save/extensionSave, e implementar mine com LambdaQueryWrapper em que userId nulo não filtra e retorna tudo (compatibilidade com mock SSO), além das estatísticas dos quatro estados. No momento da análise, existia apenas o scaffolding (DTOs/VOs e stub /mine com contagens zeradas), restando os passos 2 a 6.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: [cwd: resolvedFrom=D:\repository\苏州市房地产检测V3后端仓库; cwdSource=workingDirectory.]

@@ -1,4 +1,4 @@
-# Summary
+# Pendência da API de solicitações no backend（记录）
 Em 2026-12-08, a API do lado C para consultar solicitações por projeto e usuário ainda não estava implementada; os dados deveriam ficar em `zhi2-maintenance` e o endpoint externo em `zhi2-autonomy`.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...getList 映射 `msgId`/`readFlag`、`date` 用 dayjs。

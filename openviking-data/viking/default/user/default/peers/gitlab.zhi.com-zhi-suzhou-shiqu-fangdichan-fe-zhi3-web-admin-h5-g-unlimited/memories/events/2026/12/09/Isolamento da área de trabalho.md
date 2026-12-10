@@ -1,4 +1,4 @@
-# Summary
+# Isolamento da área de trabalho（记录）
 Em 2026-12-09, o documento definiu implementar na área principal develop/v3.0.0 e não tocar os três arquivos sujos do módulo de certificados, que pertencem a outra tarefa.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...顺序硬约束。

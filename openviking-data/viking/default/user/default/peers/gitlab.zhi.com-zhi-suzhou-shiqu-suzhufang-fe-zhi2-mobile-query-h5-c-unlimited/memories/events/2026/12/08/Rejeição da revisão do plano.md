@@ -1,4 +1,4 @@
-# Summary
+# 计划审核结果：❌ REJECT（打回修改）
 Em 2026-12-08, a revisão v1 do plano `苏住房防汛C端/12e23d3c3417.md` (approved_sha256 `c1e049e9284b5c9bbb0a8ef86fe0b404debbf065dbbc92ea34272c8879cb2ed5`, approved_version 1) foi rejeitada com 22/100 pelo modelo cursor/grok-4.7@256k, com 2 itens P0: corpo do plano ausente (sem os passos de preenchimento de `values.photos` por `rescueRowToRecord`, arquivos de dependência e formato dos campos) e nenhum `verify` nos passos de alteração (a foto do detalhe é frontend/UI, exigindo e2e ou ui_screenshot). O revisor havia lido o placeholder `plan` em vez do arquivo.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: {"plan_key":"苏住房防汛C端/12e23d3c3417.md","approved_sha256":"c1e049e9284b5c9bbb0a8ef86fe0b404debbf065dbbc92ea34272c8879cb2ed5","approved_version":1,"verdict":"reject"}

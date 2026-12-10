@@ -1,4 +1,4 @@
-# Summary
+# bug_root_cause 子树写入受阻
 2026-12-10，github.com-tyvt-skills 接续 bug_root_cause消费层与小批提取 hop6 时，向 viking://user/default/memories/entities/bug_root_cause/_probe-hop6.md 的写入探针仍返回 resource is busy；dry-run 锁定的 7 条待写记忆未实写，需等子树解锁后写入并重跑验收。
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: Found 7 matches

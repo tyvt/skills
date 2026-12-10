@@ -1,4 +1,4 @@
-# Summary
+# Verificação de logs da falha（记录）
 Durante a investigação da falha em 2026-12-09, o assistente verificou que o arquivo `debug.log` tinha 3853 linhas e terminava em 2026-12-09 17:30, sem conter a requisição real das 17:29:45; as linhas `ERROR` do `SqlSessionUtil` foram consideradas ruído de processamento em lote. Também apareceram no log exceções `FeignException$BadRequest` 400 para `http://common-framework/v2.0/msg/msg/sendDeptMsg` com resposta `{"code":1300,"msg":"服务器异常","data":null}`, `FeignException$ServiceUnavailable` 503 para `http://zhi2-property/api/property/obligee/queryByCertNumber` sem instância do serviço `zhi2-property`, e uma exceção desconhecida em `/v2.0/autonomy/AppDecision/listDecisionView` com `ServiceException: 查询失败`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...张国坚 12/9 17:29:52

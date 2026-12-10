@@ -1,4 +1,4 @@
-# Summary
+# Resposta vazia da API de edifícios（记录）
 Em 2026-12-09, a requisição `POST /api/v3.0/prefund/regBuild/selectListByFundPlan` para o plano `2130550332687302658` retornou status 200 com corpo `{"total":"0","rows":[]}`, confirmando que a lista de edifícios disponíveis estava vazia.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...[38484.868] GET http://127.0.0.1:8098/assets/zs-pagination-CCySlSyQ.css (Stylesheet) 200

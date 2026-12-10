@@ -1,4 +1,4 @@
-# Summary
+# Verificação de logout do terminal B（记录）
 Em 2026-12-09, no H5 de teste 8182, o login com conta 601117997 e CAPTCHA `0` (`6-6=?`) foi concluído; o perfil '我的' exibia nome `李翠萍` e organização `江苏诗漫林物业管理有限公司`, e o clique em `退出登录` abriu modal de confirmação '确认退出当前账号吗？' com botões `取消` e `退出`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: [cwd: resolvedFrom="D:\\repository\\物业手持B端"; cwdSource="workingDirectory"]

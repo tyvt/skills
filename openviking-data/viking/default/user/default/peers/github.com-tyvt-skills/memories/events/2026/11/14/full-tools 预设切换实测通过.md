@@ -1,4 +1,4 @@
-# Summary
+# D 结果 ✅
 2026-11-14，用户把新会话切到 full-tools 预设后实测通过断言 D：会话 8ac072fd（title 测试会话）工具数 46，schedule_* 4 个、goal 工具 3 个，精确恢复 schedule_create/edit/list/view 与 create_goal/get_goal/update_goal 共 7 个；与 standard 会话 794ca361（39 工具、schedule=0、goal=0）差集为空，一个不多一个不少。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 切完发了，新绘画

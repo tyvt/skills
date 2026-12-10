@@ -1,4 +1,4 @@
-# Summary
+# Consulta de solicitações por projeto（记录）
 O plano propôs adicionar uma interface no lado do cliente em PublicityOwnerController/PublicityOwnerServiceImpl para consultar solicitações de manutenção disponíveis por projeto e usuário, imitando listProjectApply; deve retornar número, nome, categoria e nome do objeto; projectId precisa ser validado contra o escopo de comunidade/projeto do usuário; sem permissão ou projectId vazio deve retornar lista vazia sem erro e sem vazar solicitações de outros projetos.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...[Notice: revision=cce61890886cfbf5e8a64cd80a38ca65c3580b2dcfc7173976296640c583c9f9; bytes=6413.]

@@ -1,4 +1,4 @@
-# Summary
+# 园区修复同步maintain 迁移方案确认
 2026-12-03，用户确认执行苏住房G zhi2-web-admin `-maintain` 子模块的园区修复同步 11 项手工迁移方案；工作树核实 `-maintain` 干净（dirty=0 @6d41333d3）可直接改、父仓 dirty=8 为已知垃圾文件且 screen-motion worktree 不碰；按 AGENTS.md 先出计划，session-313f3eb6… 计划经 plan_review 审核通过（verdict=pass，84 分，0 P0，3 条 P1），已回填 approved_sha256 与 human_confirmed；7007 判定 houseTable 不承载跳转逻辑，按 P1 建议默认跳过。
 # 2026-12-03 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 决定执行

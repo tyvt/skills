@@ -1,4 +1,4 @@
-# Summary
+# Adição do campo de intervalo ao DecisionView（记录）
 Em 2026-12-09, DecisionView.java foi atualizado com sucesso e recebeu o campo privado List<Long> decisionRangeIds, descrito como lista de IDs de intervalo de decisão da自查 do usuário autenticado, apenas para fluxo interno e sem confiar em parâmetros enviados pelo navegador.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: The file D:\repository\estate-manage\zhi2-autonomy\zhi2-autonomy-server\src\main\java\com\zhishu\autonomy\app\domain\appDto\DecisionView.java has been updated successfully.

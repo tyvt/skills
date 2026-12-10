@@ -1,4 +1,4 @@
-# Summary
+# Falha de compilação por dependências ausentes（记录）
 Em 2026-12-08, a compilação do front-end não foi concluída porque `node_modules` estava vazio e `npm run build` retornou `'uni' is not recognized`; era necessário executar `npm install` antes de validar os quatro arquivos alterados.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...缺依赖记「未执行+原因」。

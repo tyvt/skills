@@ -1,4 +1,4 @@
-# LeaseContract
+# LeaseContract（实体记录）
 É a entidade MyBatis-Plus da tabela de registro de contrato de locação t_lease_contract.
 
 ## Estrutura

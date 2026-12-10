@@ -1,4 +1,4 @@
-# Summary
+# 苏住房G test 环境注册
 2026-11-24 在部署注册表新增 `suzhufang-g/test` 环境，端口取 port_base+2=8167；密码通过 privacy 引用 `deploy_env-huishan-g-dev` 注入看板内存（明文不入库），看板 reveal 返回真实值。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 关键点已明确：`query_env.py` 按 `project`='苏住房G' 查（非 project_key），当前只有 local=8165。用户要"迁到 test 栏位"，test 端口应为 port_base+2=8167。需确认 upsert 写库逻辑与唯一约束，再决定迁移方式。读 upsert 核心段 + 索引。

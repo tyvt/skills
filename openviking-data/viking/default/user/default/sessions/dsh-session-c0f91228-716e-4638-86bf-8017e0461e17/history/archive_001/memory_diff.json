@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c0f91228-716e-4638-86bf-8017e0461e17/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T10:31:24.784557+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/entities/任务/zentao_bug_7389.md",
+                "memory_type": "entities",
+                "after": "# 禅道缺陷 7389 法定代表人脱敏电话校验\nB 端机构基本信息「变更编辑」保存时，对未改动的后端脱敏法定代表人联系电话误做明文手机号格式校验；2026-12-10 已修复并提交子模块与父仓，正在禅道回写 resolved/fixed。\n\n## 缺陷与根因\n- 禅道 bug 7389 属苏州市房地产监测 V3 项目；product=7、project=200、execution=201、openedBy=zhunan。\n- 现象：B 端机构基本信息页「变更编辑」保存时，法定代表人联系电话仍带后端脱敏值（如 135****2217），未改动却被按明文手机号格式校验，提示「请输入正确的法定代表人联系电话」。\n- 交接文档 `D:\\plan\\苏州市房地产监测V3\\HANDOFF-CHAIN-bug7389-phone-masked-validation-hop8-20261210-1824.md`（hop8）。\n- 干扰项：保存时若只报「请选择加盟品牌」，选「无」后再保存；与电话 bug 无关。\n\n## 修复与验证\n- 修复：`zhi2-web-admin` 的 `src/views/toB/agencyRecord/detail.vue` 增加 `contactPhoneValidator`，字段值与 `originForm`/`beforeForm` 原值一致时跳过格式校验（与 `companyRecordAgency/change/detail` 口径一致）。\n- 子模块 `8cbb1b214` 提交 `fix(toB): skip phone format validation for unchanged masked legal person phone`；父仓 gitlink 已更新。\n- 验证：本地 8098（dist，代理 9002），机构 `91110000375690917W`；菜单 经纪机构管理 → 机构基本信息 → 变更 → 编辑，脱敏电话未改点保存无联系电话误报，提示「操作成功」；截图 fileID 26743（png）。\n\n## 回写与环境坑\n- 回写走 `mcp_gateway server=dbx`（连接「新禅道」）事务：UPDATE `zt_bug` 为 status=resolved/resolution=fixed/resolvedBuild=trunk/resolvedBy=tiany/assignedTo=openedBy，INSERT `zt_action`（14 列、files='26743'），UPDATE `zt_file` 挂 bug/7389，复核后 commit；禁止 commit 前删除验证截图。\n- 2026-12-10 新会话接续 hop8：已开 DBX session 并 begin transaction，UPDATE zt_bug 影响 1 行；会话内未见 commit 完成确认。\n- 环境坑：浏览器机构登录验证码 vision 易超时，用 HTTP `loginOnce` + `sessionStorage Admin-Token` 再进 `#/index`；B 端机构基本信息路由为 `#/jjjg/companyRecord`，非裸 `#/toB/agencyRecord/detail`。\n- 父仓 rebase 子模块冲突时取子模块 `8cbb1b214` 指针。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/preferences/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/命令执行编排.md",
+                "memory_type": "preferences",
+                "after": "- 真正执行命令、构建、本地检索时必须用 orchestrate 的 op:\"full\"（会 generate_command→security_guard→_run_pwsh 真实执行并回传 exit/stdout/stderr），禁止宿主直接跑。\n- op:\"tool\" 只做纯文本加工，不会执行 pwsh，不能用来跑构建/命令/读盘，也不要用它回答\"我没有执行能力\"。\n- 若确需主控直接跑窄命令，先把范围缩到单文件/单模块再执行。\n- 调用 pwsh 工具必须同时提供 description 与 command 两个必需参数，否则报参数缺失、工具不执行。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited/memories/events/2026/12/10/机构变更编辑脱敏电话校验修复.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10，tiany 在禅道 zt_action 中记录 bug 7389 已解决（产品 7、项目 200、执行 201）。根因：B 端机构基本信息页「变更编辑」保存时，法定代表人联系电话仍带后端脱敏值（如 135****2217），未改动却被按明文手机号格式校验，提示「请输入正确的法定代表人联系电话」。修复：在 zhi2-web-admin 的 src/views/toB/agencyRecord/detail.vue 增加 contactPhoneValidator，当字段值与 originForm/beforeForm 原值一致时跳过格式校验，与 companyRecordAgency/change/detail 口径一致。验证：本地 8098（dist，代理 9002），机构 91110000375690917W，经「经纪机构管理 → 机构基本信息 → 变更 → 编辑」，脱敏电话未改点保存无联系电话误报，提示「操作成功」。提交：子模块 8cbb1b214（fix(toB): skip phone format validation for unchanged masked legal person phone），父仓 gitlink 已更新。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: INSERT INTO zt_action (objectType,objectID,product,project,execution,actor,action,date,comment,files,extra,`read`,efforted,vision) VALUES ('bug',7389,'7','200','201','tiany','resolved',NOW(),'<p><strong>根因</strong>：B 端机构基本信息页内「变更编辑」保存时，法定代表人联系电话仍带后端脱敏值（如 135****2217），未改动却被按明文手机号格式校验，提示「请输入正确的法定代表人联系电话」。</p>\n<p><strong>修复</strong>：zhi2-web-admin <code>src/views/toB/agencyRecord/detail.vue</code> 增加 <code>contactPhoneValidator</code>：当字段值与 <code>originForm</code>/<code>beforeForm</code> 原值一致时跳过格式校验（与 companyRecordAgency/change/detail 口径一致）。</p>\n<p><strong>验证</strong>：本地 8098（dist，代理 9002），机构 91110000375690917W；菜单 经纪机构管理 → 机构基本信息 → 变更 → 编辑，脱敏电话未改点保存，无联系电话误报，提示「操作成功」。</p>\n<p><strong>提交</strong>：子模块 <code>8cbb1b214</code> fix(toB): skip phone format validation for unchanged masked legal person phone；父仓 gitlink 已更新。</p><p><img src=\\"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

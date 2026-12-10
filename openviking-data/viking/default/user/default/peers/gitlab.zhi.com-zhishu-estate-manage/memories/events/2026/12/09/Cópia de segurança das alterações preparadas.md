@@ -1,4 +1,4 @@
-# Summary
+# Cópia de segurança das alterações preparadas（记录）
 Antes da reversão, o assistente verificou que .gitignore, .gitmodules e pom.xml eram alterações preparadas a preservar, que zhi2-property tinha apenas o arquivo não rastreado _review.json, e que as três alterações foram copiadas para /tmp/estate-manage-rb-bak-20261209; .gitignore adicionava /.workbuddy/, .gitmodules mudava ramificações para develop/v2.6.2-yulin e pom.xml adicionava guava 20.0.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 执行前必须保全未提交改动。先取证 `.gitignore`/`.gitmodules` 改动内容与 a417922 的差异，然后立即回退。

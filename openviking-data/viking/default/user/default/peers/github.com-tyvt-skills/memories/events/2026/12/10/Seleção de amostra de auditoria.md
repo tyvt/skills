@@ -1,4 +1,4 @@
-# Summary
+# Seleção de amostra de auditoria（记录）
 Em 2026-12-10, `memory_audit.py select` foi executado com sucesso e selecionou 20 memórias para auditoria entre 6199 memórias totais e 6198 elegíveis, gerando a lista de candidatos com hashes e URIs.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: usage: memory_audit.py [-h] {select,apply,stats} ...

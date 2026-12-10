@@ -1,4 +1,4 @@
-# Summary
+# Proxy da API identificado（记录）
 Em 2026-12-09, os detalhes da requisição `POST /prefund/regBuild/selectListByFundPlan` mostraram `x-proxy-url` apontando para `http://192.168.10.10:8080/v3.0/prefund/regBuild/selectListByFundPlan`, e foi observado que esse endereço não era o backend local `9214`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏州市房地产监测V3"; cwdSource="workingDirectory"]

@@ -1,4 +1,4 @@
-# Summary
+# nginx 生成脚本四处修复
 2026-11-24 为解除 `nginx -t` 阻塞并让全量 conf 可生成，修改 `gen_nginx_sites.ps1`：补 fdcApi 模板 v2.0 恒等 rewrite、Host 用网关域名、`root` 路径加引号（修太仓一网通办H5-dev.conf 空格路径报错）、跳过 `backend_gateway` 为空的记录（靖江商品房-local 空 proxy_pass）；重新生成 34 个 conf 后 `nginx -t` 通过并 reload 成功。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 现在重新生成 conf + reload + 验证。直接跑 gen 脚本（sync 的崩溃是探活对比 bug，会误回滚，绕过它直接 gen + nginx -t + reload 更稳）。但要保留 sync 的"legacy 冲突归档"行为——8165 与新 local conf 冲突：新生成的 苏住房G-local.conf(8165) 会与旧 sites-enabled/苏住房G.conf(8165) 重复 listen。先看旧 conf 是否还在、端口占用情况。

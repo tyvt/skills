@@ -1,4 +1,4 @@
-# Summary
+# Implementação do método mine no serviço（记录）
 Em 2026-12-10, o assistente confirmou java.util.* em LeaseContractServiceImpl.java, confirmou approveState em BaseApprovalDO e implementou mine no ServiceImpl com contagens por status, reconstruindo a wrapper base para cada contagem; o usuário confirmou a atualização do arquivo.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: I need to confirm `java.util.Map/HashMap/ArrayList` imports in ServiceImpl before writing `mine`. Quick narrow grep.

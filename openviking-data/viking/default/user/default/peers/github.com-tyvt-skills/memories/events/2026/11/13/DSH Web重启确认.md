@@ -1,4 +1,4 @@
-# Summary
+# DSH Web重启确认
 2026-11-13 用户询问是否需要重启，助手确认修改 config.yaml 更新 planner 池顺序（codex/gpt-6-luna → codex/gpt-5.6-luna → workbuddy/deepseek-v4.1-flash）后必须重启 DSH Web 才能生效；重启由用户执行，助手将在重启后通过 op:list 复验池结构。助手已提交 29cf959e，无后台任务，重启安全。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 需要重启吗

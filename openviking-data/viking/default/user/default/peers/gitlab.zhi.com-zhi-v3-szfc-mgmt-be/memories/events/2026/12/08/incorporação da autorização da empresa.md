@@ -1,4 +1,4 @@
-# Summary
+# incorporação da autorização da empresa（记录）
 Em 2026-10-12, a 公司授权委托书 foi incorporada ao pacote de registro, com configuração opcional e validação rigorosa pelo backend pelo nome da configuração quando o operador envia dados.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...java:170 |      * @deprecated 2026-10-12 需求收敛：租赁从业人员只保留 {@link #LEASE_PERSONNEL}（zlcyryba）一个

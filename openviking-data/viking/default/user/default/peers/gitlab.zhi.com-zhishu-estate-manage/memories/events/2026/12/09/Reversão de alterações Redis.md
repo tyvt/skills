@@ -1,4 +1,4 @@
-# Summary
+# Reversão de alterações Redis（记录）
 Em 2026-12-09, o usuário corrigiu que o serviço local não precisava de alterações Redis; a linha `127.0.0.1 redis` foi removida do hosts e a regra portproxy `127.0.0.1:6379 -> 192.168.1.100:16379` foi excluída, com verificação sem resíduos, enquanto o serviço na porta 9606 com PID 5072 continuou em LISTENING e registrado no Nacos.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: 你本地启动的服务不需要改动任何redis相关的东西

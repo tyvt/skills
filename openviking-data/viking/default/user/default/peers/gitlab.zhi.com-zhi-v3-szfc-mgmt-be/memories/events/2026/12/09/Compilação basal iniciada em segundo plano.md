@@ -1,4 +1,4 @@
-# Summary
+# Compilação basal iniciada em segundo plano（记录）
 Em 2026-12-09, uma compilação basal do módulo zhi3-presale foi iniciada em segundo plano com log fora do diretório do projeto, como etapa de preparação antes das alterações, e a exploração da B1 foi iniciada em paralelo.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 构建门禁要求先跑基线编译并落日志（不污染项目目录）。Maven 编译>30s，后台启动；同时加载探索 skill 为 B1 梳理接口与 Service 现状。

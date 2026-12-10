@@ -1,4 +1,4 @@
-# Summary
+# Encerramento de sessão na página de perfil（记录）
 Em 2026-12-08, durante a verificação do bug bug7335v-6dc9db39ac91, o usuário encerrou a sessão na página Perfil (我的) do aplicativo 物业手持B端; a aplicação permaneceu em http://localhost:8182/#/pages/profile/index e passou a exibir a ação «点击登录».
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-huishan-product-fe-zhi2-mobile-shimin-h5-b-unlimited]**: 点退出登录（会弹确认框），确认后应停留我的页并显示「点击登录」（7120 行为不变）。

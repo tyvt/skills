@@ -1,4 +1,4 @@
-# Summary
+# 结论：这是一条**假绿**流水线 —— 状态 success，但 Maven 构建实际失败
 Em 2026-12-09, diagnosticou-se que o pipeline do estate-manage reportava `success` enquanto o build Maven falhava; `maven-v2.0.1-build.sh` engolia erros FATAL, continuava o empacotamento e o tar.gz enviado tinha 171 bytes.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: [cwd: resolvedFrom=D:\repository\estate-manage; cwdSource=workingDirectory.]

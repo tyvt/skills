@@ -1,4 +1,4 @@
-# Summary
+# definição da chave de deduplicação（记录）
 Em 2026-12-10, a revisão definiu que decisões devem ser deduplicadas pela normalização semântica de `topic+conclusion` via `ov search`; hashes de função devem apenas anotar padrões de código repetidos e não servir como chave de fusão.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: <path>D:\plan\skills\session-96956cc5-1e10-46cd-bfef-7a76b20aadd6.md</path>

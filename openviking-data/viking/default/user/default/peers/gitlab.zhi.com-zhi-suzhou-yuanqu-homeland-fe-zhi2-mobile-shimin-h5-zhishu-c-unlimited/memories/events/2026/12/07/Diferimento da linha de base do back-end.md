@@ -1,4 +1,4 @@
-# Summary
+# Diferimento da linha de base do back-end（记录）
 Em 2026-12-07, o assistente decidiu avançar primeiro com a implementação front-end e manter a linha de base do back-end como obstáculo explícito, porque trocar de branch e fazer stash dos 13 submódulos era de alto risco.
 # 2026-12-07 (Monday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\家园区一网通办"; cwdSource="workingDirectory"]

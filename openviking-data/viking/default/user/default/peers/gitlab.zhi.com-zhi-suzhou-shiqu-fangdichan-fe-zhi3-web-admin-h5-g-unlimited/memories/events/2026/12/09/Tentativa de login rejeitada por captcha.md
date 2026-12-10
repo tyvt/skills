@@ -1,4 +1,4 @@
-# Summary
+# Tentativa de login rejeitada por captcha（记录）
 Em 2026-12-09, a primeira tentativa de login no painel 苏州市房地产综合服务平台 leu o captcha `6-4=?` e falhou com `验证码错误`; o diálogo de erro foi fechado para nova leitura.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 1) 验证码图片显示的是一个减法算式：**“6-4=?”**（蓝色手写风格字符）。

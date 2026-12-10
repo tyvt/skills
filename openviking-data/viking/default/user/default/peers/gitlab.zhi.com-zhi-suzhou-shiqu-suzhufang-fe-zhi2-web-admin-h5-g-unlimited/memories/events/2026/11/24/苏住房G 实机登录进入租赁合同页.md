@@ -1,4 +1,4 @@
-# Summary
+# 苏住房G 实机登录进入租赁合同页
 2026-11-24 在 8165 站点用部署账号（privacy `deploy_env-huishan-g-dev` 的 username）在登录页填表并按 Enter 提交登录成功，直接 navigate 到 `#/ShFund/leaseManagement/ggsy/resourcesLeaseContractFiling`（共有资金→公共收益→其他租赁合同），页面「新增」按钮可见。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 图片 src 是 `base64,undefined` —— 说明 session 里的登录页验证码没加载出来（可能之前 navigate 时接口还没修好加载失败）。现在接口已修好，刷新页面让它重新加载验证码。

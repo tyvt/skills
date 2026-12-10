@@ -1,4 +1,4 @@
-# Summary
+# Migração da correção de registros de decisão（记录）
 Em 2026-12-09, via git cherry-pick, o commit 466b6ca6 da branch huishan foi migrado para develop/v2.6.2, gerando o commit 38d71a9b: fix(decision): 决策记录后端自查登录人范围，不依赖前端rangeId. A correção faz o backend verificar a faixa do usuário logado sem depender do rangeId enviado pelo frontend. As alterações envolveram DecisionView.java e APPDecisionServiceImpl.java, com 54 inserções e 6 exclusões; a verificação de diff confirmou 16 marcadores de alteração, consistentes com a versão huishan.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: develop/v2.6.2 的代码结构与 huishan 一致（仅行号前移、V2 少了 `finalCtUserIdNumber` 变量但过滤逻辑同）。用 `git cherry-pick` 把 huishan 那笔提交 466b6ca6 直接迁移过来最省事且零手工误差——但两分支代码有差异，先试 cherry-pick，冲突则手工解，失败就 reset 回干净态再逐处 edit。

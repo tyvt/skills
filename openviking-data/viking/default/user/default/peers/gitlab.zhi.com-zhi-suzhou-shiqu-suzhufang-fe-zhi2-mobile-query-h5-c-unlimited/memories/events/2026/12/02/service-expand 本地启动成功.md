@@ -1,4 +1,4 @@
-# Summary
+# service-expand 本地启动成功
 2026-12-02，按负责人要求在本地启动 service-expand，namespace 使用 suzhou-shiqu-suzhufang-v2；JVM 加入 -Dfile.encoding=UTF-8 后启动成功：PID 31300，Tomcat 监听 9610，日志显示业务扩展模块启动成功，并注册到 Nacos（DEFAULT_GROUP@@service-expand 实例 192.168.1.129:9610 healthy=true，另有 192.168.1.116:9610）。
 # 2026-12-02 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 本地 service-expand 需要启动，namespace用suzhou-shiqu-suzhufang-v2

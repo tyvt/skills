@@ -1,4 +1,4 @@
-# Summary
+# Confirmação da causa raiz do estado vazio duplicado（记录）
 Em 2026-12-09, foi confirmado que `CardList.vue:8` renderiza internamente um `ZsEmpty`, enquanto `DecisionResult.vue:17` e páginas semelhantes adicionam outro fora do componente; com listas vazias, dois estados “sem dados” (“暂无数据”) aparecem juntos. A captura correspondia à página common, e a repetição também foi encontrada nas versões optional e sort. As rotas em `pages_owner` e `pages_ownerV2` foram verificadas.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 根因已定位清楚：`CardList.vue:8` 组件内部自带一个 `ZsEmpty` 空状态，而 `DecisionResult.vue:17` 在它外面又放了一个，列表为空时两者同时渲染，于是出现两个「暂无数据」。截图对应的是普通（common）决策结果页，同样的重复写法在「非遂住房」版和「多选决策」版也存在。

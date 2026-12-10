@@ -1,4 +1,4 @@
-# Summary
+# OpenViking 记忆全量中文化提案
 2026-12-10 起草 OpenViking 全量记忆中文化并同步 skills 快照的提案（状态 draft、human_confirmed=false、risk=medium、review_override=false）。此前一轮翻译仅覆盖 235 个去重 URI，而 DSH Web OpenViking Studio 读取服务端全量 viking:// 树约 6000 文件、44 个 peer 子树，仍有大量重复副本及英文/葡语 H1 标题与 abstract；381 个文件无中文（234 entities / 84 events / 61 preferences）。计划通过 1933 API 递归全量扫描、按 peer/目录分批（每批≤20）翻译并保留 frontmatter、代码块、路径、标识符，先试点写回再全量逐 URI 写回，并刷新 skills 下 openviking-memory/ 与 openviking-data/ 快照；验收要求复扫 FOREIGN=0 且抽样标题、正文、abstract 均为中文。本轮无源码改动，未执行构建。
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...13: 2026-12-10 已做一轮翻译，但只覆盖 235 个去重 URI。DSH Web 的 OpenViking Studio 文件系统浏览器读的是服务端全量 `viking://` 树（约 6000 文件、44 个 peer 子树），大量重复副本、H1 标题与 abstract 仍是英/葡语。需按全量口径重扫、翻译、写回，并把 skills 下快照同步到同一状态。

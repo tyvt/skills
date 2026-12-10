@@ -1,4 +1,4 @@
-# Summary
+# DSH Web git 推送修复
 2026-11-25 用户要求在 DSH Web 内配好 git 推送且不影响全局配置；将 niugit 自带 git-credential-wincred.exe 复制为 niubash prepared 目录的 git-credential-manager.exe，仅修改 .dsh 不动全局 git config，验证 git ls-remote 与 git push origin dev 正常；目标仓为 D:\repository\苏住房防汛C端（origin http://gitlab.zhi.com/zhi2-mobile-query-h5-c-unlimited.git，dev 与 origin/dev 同步）。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 你配置好，在dsh web里面要能用，也不要影响全局的

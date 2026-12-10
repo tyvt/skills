@@ -1,4 +1,4 @@
-# Summary
+# troca de branch do G-end para suzhufang（记录）
 Em 2026-12-09, o G-end (`zhi2-web-admin`) estava em `develop/v2.6.2-suzhufang-maintain` e foi trocado para `develop/v2.6.2-suzhufang` com dirty=0; o branch estava 1 commit atrás do origin, foi atualizado por fast-forward para o HEAD `4bf71aee1` ('task: 3183 【苏住房】协议签署增加“行政区划”查询、列表增加新增行政区划'), com 13 linhas removidas de `src/views/benefit/pubRegulatoryAgreement/index.vue`.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\苏住房C"; cwdSource="workingDirectory"]

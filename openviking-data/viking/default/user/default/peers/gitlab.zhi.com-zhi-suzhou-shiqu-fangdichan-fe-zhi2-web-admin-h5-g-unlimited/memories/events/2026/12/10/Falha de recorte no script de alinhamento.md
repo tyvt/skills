@@ -1,4 +1,4 @@
-# Summary
+# Falha de recorte no script de alinhamento（记录）
 Em 2026-12-10, o arquivo C:\Users\Administrator\AppData\Local\Temp\mm-align2.js foi criado, atualizado e executado, mas a execução terminou com código de saída 1 e erro "bitblt reading outside image" em PNG.bitblt chamado por crop, usando Node.js v22.23.2.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited]**: <path>C:\Users\Administrator\AppData\Local\Temp\mm-align2.js</path>

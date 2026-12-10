@@ -1,4 +1,4 @@
-# Summary
+# inclusão da interface de leitura no escopo（记录）
 Em 2026-12-08, o usuário selecionou incluir também a interface de status de leitura/não leitura no escopo. O assistente informou que isso ampliava o escopo e que atualizaria e revisaria o plano antes de programar, começando por levantar evidências da API de leitura do backend e do componente de lista de anúncios.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: {"answers":[{"id":"confirm","selected":["确认实施（推荐）"]},{"id":"branch","selected":["新建 yuanqu-wg 分支（推荐）"]},{"id":"scope_read","selected":["一并做"]}]}

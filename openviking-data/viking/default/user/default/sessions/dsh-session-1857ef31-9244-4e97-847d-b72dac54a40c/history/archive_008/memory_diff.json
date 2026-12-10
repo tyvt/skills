@@ -1,0 +1,36 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1857ef31-9244-4e97-847d-b72dac54a40c/history/archive_008",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T10:35:24.108073+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/task/lease_ref_import.md",
+                "memory_type": "entities",
+                "after": "# Lease Contract Vue Ref Import Batch\nOn 2026-12-10 a batch grep and update pass touched Vue pages under `src/pages/leaseContract/` in `D:/repository/苏州市区租赁一件事H5`.\n\n## Grep Results\n- 2026-12-10 grep found 55 matches across 10 Vue files; results were folded into a file list with line numbers and no line content.\n- Per-file match counts: stepAnnex.vue 11, stepLeaser.vue 8, addPersonInfo.vue 8, index.vue 7, stepTenantry.vue 6, stepHouseInfo.vue 6, propertyVerify.vue 5, detailLeaser.vue 2, certificate.vue 1, repeatRecord.vue 1.\n\n## File Updates And Inspection\n- On 2026-12-10 `index.vue`, `propertyVerify.vue`, and `stepAnnex.vue` under `src/pages/leaseContract/` were reported updated successfully.\n- Reads of `stepAnnex.vue`, `stepLeaser.vue`, `stepHouseInfo.vue`, and `stepTenantry.vue` show line 2 as `import { ref as __ref } from 'vue'`.\n- A read of `propertyVerify.vue` shows line 2 as `import { reactive, computed, ref } from 'vue'` with no `__ref` alias.\n\n## Workflow Note\n- On 2026-12-10 the orchestrator gate blocked after 5 consecutive greps and directed switching to spawn_teammate fan-out, workflow orchestration, or `orchestrate {op:\"full\"}` for batch searches."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/dev_tool/dsh_explore.md",
+                "memory_type": "entities",
+                "before": "# Dsh-Explore（实体记录）\ndsh-explore 是一项只读的代码探索技能，它将 unknown-root 搜索和批量查找委派给 subagents，返回 file:line 命中结果而不修改文件。\n\n## 使用时机\n- 未知根目录或未知层级的代码位置（AGENTS.md P0-2：先列出目录，然后使用 glob）。\n- 批量检索 3 个或更多相似对象，这需要强制 fan-out。\n- 预计至少需要 2 次试错尝试的搜索；agent-guard·exploration 会阻止 main session 的第 3 次同模式尝试。\n\n## 用法\n- 基准目录是 C:\\Users\\Administrator\\；相对于它解析相对路径（例如 dsh\\skills\\dsh-explore），并且仅按需加载所引用的资源。\n- Team Lead 场景：使用 spawn_teammate（context: fresh）启动一个只读探索 agent（read/grep/glob/pwsh 只读，无写入或命令执行工具）；prompt 必须说明目标、绝对根目录（不是整个 repo），以及最多 30 行的输出，包含 file:line、一行说明和推荐下一步的窄范围命令；如果未找到任何内容，写“未找到并附上已排除的关键词”并停止盲目搜索。\n- 通过 workflow 或多个 teammates 并行分派多个对象，而不是在 main session 中串行处理。\n- Orchestrator 场景（无 Team）：使用 orchestrate {op:\"full\"}，并请求仅定位和返回 file:line 以及摘要，不修改文件。\n\n## 约束\n- Subagent 输出最多 30 行；过长的结论会成为新一轮 context pollution。\n- main session 在获得行号后使用带 offset/limit 的局部读取，而不是完整读取（agent-guard·exploration 会阻止超过 300 行的完整读取）。\n- agent-guard exploration 规则在 subagent 会话中完全豁免（存在 header.parentSession），因此 agents 可以自由试错。",
+                "after": "# dsh-explore\ndsh-explore is a read-only code exploration skill that delegates unknown-root and batch lookups to subagents, returns file:line hits, and does not modify files.\n\n## Description\n- Added on 2026-11-13 in commit 5ff47355, located in the skills repository at dsh-explore/, and used to outsource host exploration steps to read-only subagents with conclusions of at most 30 lines.\n- Works with agent-guard exploration drift interception (M1) and the AGENTS.md exploration discipline update to form the exploration guidance system; unknown-root handling starts by listing directories with pwsh before glob.\n\n## When to Use\n- Use for unknown roots or unknown directory depth; AGENTS.md P0-2 says list directories first, then glob.\n- Use for batch retrieval of three or more similar objects, which requires fan-out.\n- Use when a search is expected to need at least two trial attempts; agent-guard exploration blocks the main session's third same-pattern attempt.\n- Prefer parallel workflows or multiple teammates over serial main-session handling when dispatching several objects.\n\n## Usage\n- Base directory is C:\\Users\\Administrator\\; resolve relative paths against it, for example dsh\\skills\\dsh-explore, and load referenced resources only as needed.\n- In Team Lead scenarios, use spawn_teammate(context: fresh) with a read-only agent using read/grep/glob/pwsh read-only and no write or command-execution tools.\n- The subagent prompt must state the goal, an absolute root that is not the whole repository, and a maximum of 30 output lines.\n- Request output with file:line matches, one-line explanations, recommended next narrow commands, and, when nothing is found, \"not found with excluded keywords\" followed by stopping blind search.\n- In orchestrator scenarios without a Team, use orchestrate {op: full} to locate and return only file:line matches and a summary without file modifications.\n\n## Constraints\n- Subagent conclusions are limited to 30 lines because longer results become a new round of context pollution.\n- After receiving line numbers, the main session uses offset/limit local reads rather than full reads; agent-guard exploration blocks full reads over 300 lines.\n- agent-guard exploration rules are fully exempt inside subagent sessions that have header.parentSession, so subagents may trial and error freely."
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/memories/entities/dev_tool/一项只读的代码探索技能_dsh_explore.md",
+                "memory_type": "entities",
+                "deleted_content": "# Dsh-Explore（实体记录）\ndsh-explore 是一项只读的代码探索技能，它将 unknown-root 搜索和批量查找委派给 subagents，返回 file:line 命中结果而不修改文件。\n\n## 使用时机\n- 未知根目录或未知层级的代码位置（AGENTS.md P0-2：先列出目录，然后使用 glob）。\n- 批量检索 3 个或更多相似对象，这需要强制 fan-out。\n- 预计至少需要 2 次试错尝试的搜索；agent-guard·exploration 会阻止 main session 的第 3 次同模式尝试。\n\n## 用法\n- 基准目录是 C:\\Users\\Administrator\\；相对于它解析相对路径（例如 dsh\\skills\\dsh-explore），并且仅按需加载所引用的资源。\n- Team Lead 场景：使用 spawn_teammate（context: fresh）启动一个只读探索 agent（read/grep/glob/pwsh 只读，无写入或命令执行工具）；prompt 必须说明目标、绝对根目录（不是整个 repo），以及最多 30 行的输出，包含 file:line、一行说明和推荐下一步的窄范围命令；如果未找到任何内容，写“未找到并附上已排除的关键词”并停止盲目搜索。\n- 通过 workflow 或多个 teammates 并行分派多个对象，而不是在 main session 中串行处理。\n- Orchestrator 场景（无 Team）：使用 orchestrate {op:\"full\"}，并请求仅定位和返回 file:line 以及摘要，不修改文件。\n\n## 约束\n- Subagent 输出最多 30 行；过长的结论会成为新一轮 context pollution。\n- main session 在获得行号后使用带 offset/limit 的局部读取，而不是完整读取（agent-guard·exploration 会阻止超过 300 行的完整读取）。\n- agent-guard exploration 规则在 subagent 会话中完全豁免（存在 header.parentSession），因此 agents 可以自由试错。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

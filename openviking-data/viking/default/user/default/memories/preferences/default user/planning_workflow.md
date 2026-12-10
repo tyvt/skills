@@ -3,7 +3,7 @@
 
 <!-- MEMORY_FIELDS
 {
-  "user": "Default User",
+  "user": "默认用户",
   "topic": "planning_workflow",
   "source_extraction_id": "80fc09684e21449d9136d7c0f895c034",
   "version": 1,

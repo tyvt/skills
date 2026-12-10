@@ -1,4 +1,4 @@
-# Publicação de Avisos no estate-manage
+# Publicação de Avisos no estate-manage（记录）
 O sistema estate-manage publica avisos (公告) somente pela API interna addFinishedMsg do serviço system; o MsgController do property apenas consulta e marca como lido.
 
 ## Pontos de Entrada

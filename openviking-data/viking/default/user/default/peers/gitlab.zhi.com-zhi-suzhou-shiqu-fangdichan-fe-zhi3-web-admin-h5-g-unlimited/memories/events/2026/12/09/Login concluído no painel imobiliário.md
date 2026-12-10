@@ -1,4 +1,4 @@
-# Summary
+# Login concluído no painel imobiliário（记录）
 Em 2026-12-09, após ler `0/8=?` como `0` e enviar a resposta na mesma rodada, o login em 苏州市房地产综合服务平台 foi concluído; a home mostrou a lista de pendências e os menus principais.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 验证码算式是 0/8=?，计算结果为 0。

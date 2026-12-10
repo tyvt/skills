@@ -1,4 +1,4 @@
-# Summary
+# Leitura de anúncios na lista（记录）
 Diante de tabela e interface de leitura já implementadas no backend mas não enviadas e do frontend ainda sem consumo de readFlag, o plano propôs implementar leitura/não leitura somente em src/pages_common/announcement/index.vue: mapear readFlag/msgId no getList, exibir ponto vermelho localmente, filtrar status de leitura e chamar POST /property/msg/read para marcar vários itens ou um item clicado como lido; NoticeList é compartilhado por seis páginas e não deve ser alterado; src/api/property.js deve adicionar announcementRead(msgIds).
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...[Notice: revision=cce61890886cfbf5e8a64cd80a38ca65c3580b2dcfc7173976296640c583c9f9; bytes=6413.]

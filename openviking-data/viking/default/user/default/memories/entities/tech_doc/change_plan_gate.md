@@ -1,4 +1,4 @@
-# change_plan_gate
+# change plan gate（实体记录）
 全局编排规则：编码或样式改动在落盘前必须先制定计划并通过 `todo_write` 列出待办，否则会被编排门禁拒绝。
 
 ## 规则
@@ -9,6 +9,7 @@
 ## 应用记录
 - 2026-12-09，门禁阻止写入 `D:\plan\estate-manage\self-decision-range-compat-20261209.md`，直到提供计划和 `todo_write`。
 - 对于 estate-manage 等 Java 项目，编译基线为 Maven（`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`），而非 npm。
+
 
 <!-- MEMORY_FIELDS
 {

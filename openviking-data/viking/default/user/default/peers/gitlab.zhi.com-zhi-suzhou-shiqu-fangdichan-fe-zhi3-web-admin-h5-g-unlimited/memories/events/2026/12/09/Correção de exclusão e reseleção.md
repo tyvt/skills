@@ -1,4 +1,4 @@
-# Summary
+# Correção de exclusão e reseleção（记录）
 Em 2026-12-09, o documento de transferência definiu corrigir o bug 7312 no qual, após uma exclusão bem-sucedida, o mesmo edifício não podia ser selecionado novamente ou a seleção não persistia; o usuário determinou alterar frontend e backend juntos.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...33 |

@@ -1,4 +1,4 @@
-# Summary
+# 重启后验证结果 ✅
 用户于 2026-11-10 重启 DSH Web，验证编排器从新路径 D:\repository\skills\dsh\langgraph-orchestrator 加载，op=list 正常返回，image_analyst 强制 cursor/deepseek-v41-flash-1017 全局生效，旧目录已删除，无遗留后台任务。
 # 2026-11-10 (Tuesday) ChatLog:
 **user [peer=deepseek-harness-default-workspace]**: 我重启了

@@ -1,4 +1,4 @@
-# Summary
+# Descoberta de instância obsoleta（记录）
 Em 2026-12-08, o x-proxy-url do HAR apontou para http://172.10.12.20:8080/v2.0/autonomy/publicity/owner/listProjectApply?projectId=156 e o Nacos listou duas instâncias saudáveis de zhi2-autonomy: 192.168.1.129:9606 e 172.10.12.20:9606; a instância remota antiga explicava os 404 do gateway, e tentativas repetidas retornaram {"code":500,"msg":"内部服务器错误"}.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]

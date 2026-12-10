@@ -1,4 +1,4 @@
-# Summary
+# gestione domande apply list（记录）
 Durante la sessione del 2026-12-08, il piano prevedeva che apply-list.vue ricevesse projectId e stage; con projectId avrebbe usato la nuova API con popup per più domande e salto diretto per una sola, senza projectId avrebbe mantenuto la lista houseId, e dopo conferma sarebbe andata a detail?applyId=<申请编号>&stage=<Y|J>, con verifica build e agent-browser.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...context follows.]

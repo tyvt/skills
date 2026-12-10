@@ -1,4 +1,4 @@
-# Summary
+# Troca para branch huishan（记录）
 Em 2026-12-09, o submódulo zhi2-autonomy foi trocado da branch develop/v2.6.2-yuanqu-wg para develop/v2.6.2-huishan, com área de trabalho limpa e HEAD inicial 079b8f7307b5 na branch anterior.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\无锡锡山业主决策H5"; cwdSource="workingDirectory"]

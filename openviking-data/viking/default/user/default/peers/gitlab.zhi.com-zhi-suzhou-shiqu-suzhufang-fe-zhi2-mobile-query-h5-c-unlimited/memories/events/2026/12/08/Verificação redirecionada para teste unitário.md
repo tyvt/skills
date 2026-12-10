@@ -1,4 +1,4 @@
-# Summary
+# Verificação redirecionada para teste unitário（记录）
 Em 2026-12-08, a verificação em máquina real foi bloqueada: a API `/v2.0/safety/flood/rescue/page` exige autenticação do app (curl sem credenciais retorna 404) e a ferramenta agent-browser não produzia saída nem screenshots (exit 0, diretório vazio). Foi decidido verificar a correção com um teste unitário focado no mapeamento `rescueRowToRecord`.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Build passes (EXIT=0). For real-device verification I need a rescue work order with a non-empty `attachUrl` that's reachable on this gateway. Let me query the list API to find one.

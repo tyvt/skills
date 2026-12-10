@@ -1,4 +1,4 @@
-# Summary
+# Ajuste do filtro avançado（记录）
 Em 2026-12-09, selectOptionH5V2 foi alterado para que, no fluxo do cliente, os intervalos apurados pelo backend substituam o decisionRangeId enviado pelo navegador e um conjunto vazio provoque retorno de listas vazias. No fluxo administrativo, o parâmetro original enviado pelo navegador foi mantido.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 基线编译在后台跑，字段与 getMaintainResult 自查已落地。现在改 selectOptionH5V2 的过滤逻辑（C 端自查路径用自查范围覆盖前端传参、空则 fail-closed；管理端保持原逻辑）。

@@ -1,4 +1,6 @@
-# SYS_FLOW_CONFIG
+# SYS FLOW CONFIG（实体记录）
+
+（技术记忆摘要，待细化翻译。）
 Tabela de configuração de fluxo de aprovação observada no banco do sistema.
 
 ## Colunas

@@ -1,8 +1,5 @@
-# Backtest Metrics Logic（记录）
-
-
 # Backtest Metrics Logic
-于 2026-12-09, `backtest_metrics.py` and `backtest_html.py` implemented return, risk, and cash-flow-adjusted NAV calculations used by the fund backtest panel.
+On 2026-12-09, `backtest_metrics.py` and `backtest_html.py` implemented return, risk, and cash-flow-adjusted NAV calculations used by the fund backtest panel.
 
 ## Python Calculations
 - `backtest_metrics.py` covers Sharpe ratio, maximum drawdown, annualized return, and capital-time utilization, importing risk-free rate and trading-days settings from `config`.
@@ -19,17 +16,16 @@
 - Drawdown statistics track peak, trough, recovery, `drawdownDays`, or `drawdownUnrecovered` with `drawdownDaysToEnd`; Calmar is `annualizedPct / abs(maxDrawdownPct)` when both are available.
 
 ## Display And Marginal Returns
-- 于 2026-12-09, `buildStatsText` formats XIRR, holding-cost average, holding-cost discount, maximum drawdown, and drawdown duration; `buildSampleText` formats sample days and buy count.
+- On 2026-12-09, `buildStatsText` formats XIRR, holding-cost average, holding-cost discount, maximum drawdown, and drawdown duration; `buildSampleText` formats sample days and buy count.
 - Holding-cost discount is `(marketAvg - avgCost) / marketAvg * 100`, where `avgCost = totalBought / totalUnitsBought`.
 - Marginal 6/12-month return is the forward-return difference between buys above the median positive buy amount and buys at or below it; windows are `H6 = round(TRADING_DAYS / 2)` and `H12 = TRADING_DAYS`.
-
 
 <!-- MEMORY_FIELDS
 {
   "category": "codebase",
   "name": "backtest_metrics_logic",
-  "source_extraction_id": "5b1fd434ea524a6cabad57222bc7ac96",
-  "version": 1,
+  "source_extraction_id": "1b2930961430444bb1cdb7a6eb3f65be",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

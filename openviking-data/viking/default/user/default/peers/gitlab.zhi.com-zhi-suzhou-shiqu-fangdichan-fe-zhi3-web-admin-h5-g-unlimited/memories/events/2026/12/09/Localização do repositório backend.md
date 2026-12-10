@@ -1,4 +1,4 @@
-# Summary
+# Localização do repositório backend（记录）
 Em 2026-12-09, buscas no projeto e nos documentos confirmaram o repositório backend em D:/repository/苏州市房地产检测V3后端仓库 e localizaram o código de fundplandetail no módulo zhi3-prefund, incluindo controller, domínio, DTOs, VO, mapper, service e impl.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...docs/本地联调指南.md:63:cd D:/repository/苏州市房地产检测V3后端仓库

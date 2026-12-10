@@ -1,4 +1,4 @@
-# Summary
+# planner 池改配请求
 用户于 2026-11-13 要求将 langgraph-orchestrator 的 config.yaml 中 planner.models 改为 [codex/gpt-6-luna, codex/gpt-5.6-luna, workbuddy/deepseek-v4.1-flash]，以保障编排器接到长任务（如 build/test）时由 gpt-6-luna 做拆解，保住时间成本（避免等待 2.5 分钟被超时打断）与步骤精简度。
 # 2026-11-13 (Friday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 第一层：编排器（LangGraph/Orchestrator）的 planner 池

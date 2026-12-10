@@ -1,4 +1,4 @@
-# Summary
+# Commit da remoção de limite de log（记录）
 Em 2026-12-10, o commit local `4513568ec` foi criado em `D:/repository/skills` com a mensagem `fix(memory-pipeline): 全量扫描去掉 -n 200 提交截断`, após validação com `nul_bytes=0` e preparação apenas do caminho `scripts/memory-pipeline/extract_decisions.py`.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ---pre-staged---

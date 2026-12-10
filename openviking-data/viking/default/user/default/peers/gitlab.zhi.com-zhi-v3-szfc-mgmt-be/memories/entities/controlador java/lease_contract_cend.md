@@ -1,4 +1,4 @@
-# LeaseContractCendController
+# LeaseContractCendController（实体记录）
 É o controlador C-end dos fluxos de contrato de locação no módulo zhi3-presale.
 
 ## Identidade e escopo

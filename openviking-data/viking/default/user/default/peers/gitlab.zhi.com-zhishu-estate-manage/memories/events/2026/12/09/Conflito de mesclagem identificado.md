@@ -1,4 +1,4 @@
-# Summary
+# Conflito de mesclagem identificado（记录）
 Após o usuário obter alterações do repositório, uma mesclagem ficou em andamento com MERGE_HEAD 167f31be e 14 gitlinks de submódulos em conflito UU; o pom.xml estava modificado, mas não em conflito.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: 我拉了一下代码，冲突了，我建议直接回退父模块到上一次关联zhi2-autonomy的时候，仅更新这个

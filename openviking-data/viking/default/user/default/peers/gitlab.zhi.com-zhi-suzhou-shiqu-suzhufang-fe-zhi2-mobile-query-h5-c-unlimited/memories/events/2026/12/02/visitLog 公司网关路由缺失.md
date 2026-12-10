@@ -1,4 +1,4 @@
-# Summary
+# visitLog 公司网关路由缺失
 2026-12-02，验证 UV 时发现前端经 8167 代理到公司测试网关后，/v2.0/article/visitLog 路径返回 404，而本地 9610 直连返回 uv=0/pv=1；确认真实接口为 POST /v2.0/article/visitLog/record 与 GET /v2.0/article/visitLog/count，需让 visitLog 请求到达本地 9610 才能完成 UV 验证。
 # 2026-12-02 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: 接着把 service-expand 启起来、走菜单入口完成 UV 验证

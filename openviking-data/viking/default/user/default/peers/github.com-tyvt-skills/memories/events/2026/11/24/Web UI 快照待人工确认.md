@@ -1,4 +1,4 @@
-# Summary
+# Web UI 快照待人工确认
 2026-11-24 用带 token 的 URL 打开 DSH Web UI 后，snapshot 返回 (no interactive elements)、get_title 无输出；进程与 HTTP 服务本身正常（401 证明认证在），判为可能是 SPA 未就绪或会话态问题，最终标注为待人工在本地浏览器打开 http://127.0.0.1:3080/?token=... 肉眼确认界面已渲染，属待确认项而非功能故障。
 # 2026-11-24 (Tuesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: 我升级了dsh web，和里面的安装的插件，检查一下是否所有工具和插件都功能正常

@@ -1,4 +1,4 @@
-# Summary
+# 父仓 gitlink 冲突解决与推送
 2026-11-24，父仓 zhi2-web-admin 提交子模块 gitlink 变更后 rebase 遇 gitlink 冲突，冲突三方为 base=9722a5aab、origin 侧=30e91add8、我方=9a324be7f；经 merge-base --is-ancestor 验证 origin 侧是我方提交的祖先，按 skill 规则取后代提交 9a324be7f 解决冲突，父仓提交 a04cda3 推送成功，被 stash 的 deploy/nginx.conf 并行 WIP 已恢复。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: 子模块已推送，远端 SHA 与 HEAD 一致。第 8 步父仓 gitlink 同步——父仓 behind=15 需先 rebase，先看父仓脏文件全貌：

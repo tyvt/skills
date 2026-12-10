@@ -1,4 +1,4 @@
-# Summary
+# openviking-autostart 纳入版本控制
 2026-11-25，用户要求处理 openviking-autostart 未入库的问题，助手确认该技能只有 SKILL.md（3445B）与 drill.ps1（2201B）两个文件、未被 .gitignore 影响，只把这一个目录 git add，状态从 ?? 变为 A，未触碰仓库里其他脏文件；同时指出历史提交 30209316 此前因 github.com:443 连接被拒而推送失败。
 # 2026-11-25 (Wednesday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: openviking-autostart的问题也处理一下

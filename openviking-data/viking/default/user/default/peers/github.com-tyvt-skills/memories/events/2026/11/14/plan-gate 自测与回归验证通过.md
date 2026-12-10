@@ -1,4 +1,4 @@
-# Summary
+# plan-gate 自测与回归验证通过
 2026-11-14，github.com-tyvt-skills 报告 plan-gate 改动验证结果：selftest 70/70 全部通过（新增 49 项），pytest 159 passed 无回归，JS 与 Python 两边的内容 sha256 哈希逐字节对拍结果为 MATCH。
 # 2026-11-14 (Saturday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: feat(plan-gate): 拦截 git 写子命令，需通过验证门禁凭证

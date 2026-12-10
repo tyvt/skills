@@ -1,4 +1,4 @@
-# Summary
+# Aprovação do plano de parâmetros por corpo（记录）
 Em 2026-12-09, o plano D:\plan\苏住房C\visitlog-post-body-session.md foi aprovado com confirmação humana para mudar `POST /v2.0/article/visitLog/record` de parâmetros query para body em backend, C端 e G端. A causa registrada foi o erro 1105 porque o backend usava `@RequestParam`; o plano previa `VisitLogRecordDto` com `@RequestBody @Validated`, `recordVisit` enviando `bizType`/`bizId` no corpo, `/count` mantido com `@RequestParam`, dist regenerado pelos builds e commits separados nos três repositórios sem push.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: [cwd: resolvedFrom=D:\repository\苏住房C; cwdSource=workingDirectory.]

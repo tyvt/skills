@@ -1,4 +1,4 @@
-# Summary
+# Leitura de anúncios na interface（记录）
 Em 2026-12-08, `src/api/property.js` e `src/pages_common/announcement/index.vue` foram alterados para chamar `announcementRead`, marcar anúncios como lidos, filtrar `all/unread/read` localmente, mostrar ponto vermelho e substituir o `NoticeList` comum por renderização local.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...16 |   3. `src/api/property.js`：新增 `announcementRead(msgIds)` → `api.post('/property/msg/read', msgIds)`。

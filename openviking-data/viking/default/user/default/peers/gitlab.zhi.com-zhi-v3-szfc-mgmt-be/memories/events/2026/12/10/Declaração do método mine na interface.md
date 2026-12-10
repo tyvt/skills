@@ -1,4 +1,4 @@
-# Summary
+# Declaração do método mine na interface（记录）
 Em 2026-12-10, o assistente adicionou a declaração de mine e os imports cend em LeaseContractService.java; o usuário confirmou as atualizações do arquivo.
 # 2026-12-10 (Thursday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: Confirmed `approveState` on BaseApprovalDO. Now writing the `mine` method (using `this.count(wrapper)` per status with a cloned base wrapper — no double query mistakes), plus the Service interface declaration.

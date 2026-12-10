@@ -1,52 +1,32 @@
 # deploy-env（实体记录）
 
----
-audit_status: valid
-last_checked: 2026-11-29T15:22:17+08:00
-verdict_note: skills 命中 upsert_env.py、api.py、registry.sqlite，deploy_env 组件描述属实。
----
-# deploy-env
-deploy-env 是 D:\repository\skills 中的部署环境相关组件，涉及仪表盘、注册表接口和 AGENTS.md 部署面板配置。
+deploy-env is a deployment environment component in D:\repository\skills covering the dashboard, registry API, and AGENTS.md deployment panel; the skills directory contains upsert_env.py, api.py, and registry.sqlite.
 
-## 提交记录
-- 2026-11-24 已推送 28ed9a70。
-- 2026-11-24 已推送 d72eab21。
-- 2026-11-24 已推送 d55ae787。
+## Commits
+- Three commits were pushed on 2026-11-24: 28ed9a70, d72eab21, d55ae787.
+- 28ed9a70 involved a plaintext dashboard password in dashboard/api.py and index.html.
+- d55ae787 involved the AGENTS.md P0 deployment panel block, upsert_env.py, POST /api/registry/upsert, and two SKILL.md sections.
+- Unpushed work 1a86b32b involves index.html gateway line breaks and registry.sqlite.
 
-## 关注点与未推送工作
-- 28ed9a70 涉及 dashboard/api.py 和 index.html 中的明文仪表盘密码。
-- d55ae787 涉及 AGENTS.md 的 P0 部署面板块、upsert_env.py、POST /api/registry/upsert 和两处 SKILL.md 章节。
-- 未推送工作 1a86b32b 涉及 index.html 网关换行和 registry.sqlite。
+## Registry And Config
+- registry.sqlite is the single source of project identity and environments, with three tables: projects(key/display_name/aliases/status), env_registry(project_key/display_name/project/env/port/port_base/dist_root/backend_gateway/frontend_url/login_user/secret_ref/status/updated_at; UNIQUE(project_key,env) and unique port index), and env_accounts(project_key/env/role/role_label/username/secret_ref/login_selector/sort_order; UNIQUE(project_key,env,role), multiple roles per env); env_registry.project_key references projects.key.
+- Dedup: fdc-v3 (display=苏州市房地产监测V3) has 6 envs; env 8098, originally "苏州市房地产监测V3/local", was reattached as fdc-v3/local-8098 preserving the site; "榆林G bug6220" was merged into "榆林G" (key=yulin-g).
+- gen_nginx_sites.ps1 generates nginx sites from the registry into D:\nginx\conf\env-sites\*.conf (one server{} per project×env), with a top-level include in D:\nginx\conf\nginx.conf and archived fragments in D:\nginx\conf\sites-archive\; config is not kept in repo project directories.
+- migrate_projects.py is idempotent with backup and audit.
 
-## 注册表与配置
-- registry.sqlite 是项目身份与环境唯一来源，含三表：projects(key/display_name/aliases/status)、env_registry(project_key/display_name/project/env/port/port_base/dist_root/backend_gateway/frontend_url/login_user/login_selector/secret_ref/status/updated_at；UNIQUE(project_key,env) 与 port 唯一索引)、env_accounts(project_key/env/role/role_label/username/secret_ref/login_selector/sort_order；UNIQUE(project_key,env,role)，一环境多角色)；env_registry.project_key→projects.key。
-- 去重归并：fdc-v3（display=苏州市房地产监测V3）含 6 个 env，其中 8098 原「苏州市房地产监测V3/local」改挂 fdc-v3/local-8098 保留站点；「榆林G bug6220」归并为「榆林G」（key=yulin-g）。
-- nginx 站点由 `gen_nginx_sites.ps1` 依注册表生成 `D:\nginx\conf\env-sites\*.conf`（每 project×env 一个 server{}），顶层 include 写入 `D:\nginx\conf\nginx.conf`，归档片段在 `D:\nginx\conf\sites-archive\`，配置不放本仓项目目录内。
-- 迁移脚本 `migrate_projects.py` 幂等、带备份与审计。
-
-## 查询与密码
-- 查询入口：加载 skill("deploy-env") 后先设 `$env:PYTHONIOENCODING='utf-8'`，再运行 `C:\Program Files\Python310\python.exe D:\repository\skills\deploy-env\query_env.py <project> <env>`，按 project+env 精确取一行，返回 UTF-8 JSON（port/frontend_url/backend_gateway/login_user/secret_ref/secret_ref_path/password_resolved/password）；查不到返回 error 且退出码 1。
-- `resolve_password()` 仅从 secret_ref 解析隐私路径 `deploy_env/<project>/<env>/password`；login_user 为空时 password_resolved=false、password=null，不返回假密码。
-- 密码绝不入库：secret_ref 只存占位符，单环境 `{{ov_privacy:deploy_env/<project>/<env>/password}}`、多角色 `{{ov_privacy:deploy_env/<project_key>/<env>/<role>/password}}`；真实密码由 agent 经 ov_privacy 解析后经 `POST /api/secrets/inject`（本地+token+白名单鉴权）注入看板进程内存，不落盘。
-- 看板默认显示 ****，点「显示」经 `POST /api/account/reveal` 取明文；未注入返回 `need_reload`。
-- bug 复现需要地址/账号/密码时第一步必查面板：`query_env.py <project> <env>` 或看板 `/api/state` 取 frontend_url/backend_gateway/login_user 等，禁猜地址/账号/密码。
+## Query And Passwords
+- Query entry: load skill("deploy-env"), set $env:PYTHONIOENCODING='utf-8', then run `C:\Program Files\Python310\python.exe D:\repository\skills\deploy-env\query_env.py <project> <env>`; exact project+env lookup returns one row as UTF-8 JSON (port/frontend_url/backend_gateway/login_user/secret_ref/secret_ref_path/password_resolved/password); not found returns error with exit code 1.
+- resolve_password() resolves only the privacy path deploy_env/<project>/<env>/password from secret_ref; when login_user is empty, password_resolved=false and password=null, with no fake password.
+- Passwords are never stored in the DB: secret_ref holds only placeholders, {{ov_privacy:deploy_env/<project>/<env>/password}} for one env or {{ov_privacy:deploy_env/<project_key>/<env>/<role>/password}} for multiple roles; the agent resolves the real password via ov_privacy then injects it via POST /api/secrets/inject (local+token+whitelist auth) into dashboard process memory, never on disk.
+- The dashboard shows **** by default; clicking "show" fetches plaintext via POST /api/account/reveal; without injection it returns need_reload.
+- For bug reproduction needing address/account/password, first check the panel via query_env.py <project> <env> or dashboard /api/state for frontend_url/backend_gateway/login_user etc.; guessing is forbidden.
 
 <!-- MEMORY_FIELDS
 {
   "category": "部署组件",
   "name": "deploy_env",
-  "source_extraction_id": "9cacf4720f0f45f1a41d17e3e0e86fd7",
-  "version": 2,
-  "memory_type": "entities"
-}
--->
-
-<!-- MEMORY_FIELDS
-{
-  "category": "部署组件",
-  "name": "deploy_env",
-  "source_extraction_id": "9cacf4720f0f45f1a41d17e3e0e86fd7",
-  "version": 2,
+  "source_extraction_id": "821afeda77254d378faba317c9c428e8",
+  "version": 3,
   "memory_type": "entities"
 }
 -->

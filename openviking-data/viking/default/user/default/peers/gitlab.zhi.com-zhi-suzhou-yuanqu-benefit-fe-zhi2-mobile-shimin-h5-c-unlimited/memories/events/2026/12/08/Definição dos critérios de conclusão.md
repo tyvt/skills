@@ -1,4 +1,4 @@
-# Summary
+# Definição dos critérios de conclusão（记录）
 Em 2026-12-08, o chain `zt1497预算决算深链` ficou com conclusão condicionada a clique em anúncio de orçamento/balanço final, seleção de solicitação, navegação para a aba correspondente, interface de leitura ativa, compilação aprovada e confirmação do usuário antes de commit, push e atualização do ZenTao.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...24 |

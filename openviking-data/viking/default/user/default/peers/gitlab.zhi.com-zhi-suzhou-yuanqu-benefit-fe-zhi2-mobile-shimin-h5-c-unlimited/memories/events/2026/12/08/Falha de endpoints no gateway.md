@@ -1,4 +1,4 @@
-# Summary
+# Falha de endpoints no gateway（记录）
 Em 2026-12-08, a captura HAR no gateway 8201 registrou 404 em vários endpoints de manutenção e em /api/v2.0/autonomy/publicity/owner/listProjectApply?projectId=156, enquanto as chamadas diretas às portas 9606 e 9605 funcionavam.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: There's a built-in network recorder. Let me start HAR capture, reload the page (to capture initial API calls), and inspect the requests.

@@ -1,4 +1,4 @@
-# Summary
+# Timeout na consulta de decisões（记录）
 Em 2026-12-09, a chamada `listDecisionView` com o token `682a876a` pelo gateway não retornou em 20s (HTTP=000, EXIT=28); a raiz do gateway respondeu 200 em 6ms, mas o backend remoto `172.10.6.1:8080` e o serviço local 9606 também expiraram, e os logs locais mostraram `RedisCommandTimeoutException` e falha de reconexão a `redis:6379` após a remoção das alterações Redis.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: curl 'http://unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com/api/v2.0/autonomy/AppDecision/listDecisionView' \

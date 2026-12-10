@@ -1,4 +1,4 @@
-# Summary
+# Diagnóstico de dependência cruzada do property（记录）
 Em 2026-12-08, foi diagnosticado que, na ramificação develop/v2.6.2-yuanqu-wg, o zhi2-property introduz zhi2-autonomy-api, formando uma cadeia que faz o -am incluir property; a falha por falta de be.core foi considerada preexistente e sem relação com as alterações.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]

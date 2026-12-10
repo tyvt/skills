@@ -1,4 +1,4 @@
-# Summary
+# Conflito na sincronização yuanqu（记录）
 Em 2026-12-09, a verificação mostrou que commits remotos em develop/v2.6.2-yuanqu-wg tocavam os mesmos arquivos dos WIP: MiniAppController.java em zhi2-maintenance e RemotePropertyContractService.java, RemotePropertyContractFallbackFactory.java e MsgController.java em zhi2-property; um rebase ou stash+pull simples não era seguro.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: Output huge and truncated. Let me do a precise conflict check: does the remote diff touch any of the exact WIP files? Use pathspec intersection.

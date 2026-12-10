@@ -1,4 +1,4 @@
-# Summary
+# Adição do campo applicantType（记录）
 Em 2026-12-09, os arquivos LeaseContractSaveDto.java, LeaseContractVerificationDto.java e LeaseContractVo.java foram atualizados com o campo applicantType (1=locador, 2=locatário) para a Story1546; constatou-se que não era necessário alterar o XML do mapper porque o CRUD da tabela principal usa mapeamento automático do MyBatis-Plus.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 实体用 `@Schema` 注解、DDL 已加列、mapper XML 无主表显式列清单（仅两个自定义 update，CRUD 走 MyBatis-Plus 自动映射）——因此 B3d 的"mapper 列映射"无需改 XML，只需给 3 个 DTO/VO 加同名字段。并行落地。

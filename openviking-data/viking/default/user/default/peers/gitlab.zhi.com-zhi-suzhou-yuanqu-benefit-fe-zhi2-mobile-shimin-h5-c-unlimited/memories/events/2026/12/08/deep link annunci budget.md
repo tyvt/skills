@@ -1,4 +1,4 @@
-# Summary
+# deep link annunci budget（记录）
 Durante la sessione del 2026-12-08, il piano per 禅道1497 riportava che il push backend degli annunci di budget/consuntivo non scriveva msgUrl, quindi il C端 apriva solo il dettaglio annuncio generico; secondo 99676 occorreva cercare le domande selezionabili in base al progetto associato all'utente corrente, mostrare un popup se multiple e portare alla tab budget/consuntivo corrispondente; per il G端 il msgType=1 non richiedeva modifiche.
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: ...context follows.]

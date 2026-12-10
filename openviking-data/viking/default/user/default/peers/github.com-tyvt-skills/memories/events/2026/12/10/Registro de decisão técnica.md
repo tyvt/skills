@@ -1,4 +1,4 @@
-# Summary
+# Registro de decisão técnica（记录）
 Em 2026-12-10, a decisão de usar shell=false na chamada spawnSync em scripts/pm.mjs (commit 4af9b6c46246da4cc64d2b0e04489c69dfa15210 do repositório 苏住房G) foi validada e gravada como suzhufang-spawn-sync-shell-false em viking://user/default/memories/entities/decisions/, com WRITE_EXIT=0.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: ...fix(pm): 修复生成图标 sprite 时路径空格问题

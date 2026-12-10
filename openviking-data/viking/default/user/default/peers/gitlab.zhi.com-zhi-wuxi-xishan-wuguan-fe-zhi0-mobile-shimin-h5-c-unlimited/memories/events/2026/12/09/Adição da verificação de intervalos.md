@@ -1,4 +1,4 @@
-# Summary
+# Adição da verificação de intervalos（记录）
 Em 2026-12-09, foi adicionado o método privado selfDecisionRangeIds(Long decisionId) a APPDecisionServiceImpl.java para obter, via SecurityUtils.getCtUserLoginInfo() e decisionPlayerService.listByIdNumberAndDecisionId, os decisionRangeId do usuário autenticado; ausência de login, documento em branco, resultado vazio ou exceção retorna lista vazia. O comentário registrou que t_decision_player.id_number e getIdNumber() são texto claro e que DecisionPlayerMapper.xml:67 usa IDCARD18TO15(upper(id_number)).
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: ...} else {

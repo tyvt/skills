@@ -1,4 +1,4 @@
-# Summary
+# Confirmação da reversão（记录）
 O usuário confirmou a reversão para a417922, manteve zhi2-autonomy no commit 38d71a9b e decidiu não tratar o pom.xml naquele momento, após ser informado de que a417922 ainda usa zhi2-be-parent:2.5-SNAPSHOT e não corrigiria o problema original Non-resolvable parent POM, além de descartar atualizações trazidas por 092601d e pela obtenção de alterações.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhishu-estate-manage]**: 冲突是正在进行的 merge（`MERGE_HEAD=167f31be`），14 个子模块 gitlink 全部 UU；`pom.xml` 的 guava 改动是本地未提交内容，不能丢。我先查清回退点 a417922 的父模块坐标，验证这条路径能否解决原始 POM 问题。

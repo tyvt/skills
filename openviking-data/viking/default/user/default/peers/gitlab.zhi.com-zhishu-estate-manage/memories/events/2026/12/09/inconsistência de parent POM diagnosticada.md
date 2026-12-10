@@ -1,4 +1,4 @@
-# Summary
+# 结论：这是一条**假绿**流水线 —— 状态 success，但 Maven 构建实际失败
 Em 2026-12-09, diagnosticou-se que a raiz `pom.xml` era `com.zhishu:zhi2-be-parent:2.5-SNAPSHOT` enquanto 13 submódulos declaravam `com.zhishu:common-parent:2.6.1-SNAPSHOT`, causando `Non-resolvable parent POM` porque o artifact esperado não estava no POM raiz nem no Nexus.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhishu-estate-manage]**: ...java"}]

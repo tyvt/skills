@@ -1,4 +1,4 @@
-# Summary
+# Bloqueo de DDL por política de seguridad（记录）
 El 2026-12-09, el intento de ejecutar el DDL para añadir la columna (VARCHAR(128), nullable, alineado con campos similares y porque el lado administrativo no envía el campo) fue rechazado por dbx_execute_query con SQL_BLOCKED: la configuración de DBX MCP deshabilita el SQL de alto riesgo (DDL). Con el coste agotado (157k > 150k), el asistente indicó que no podía continuar probando y debía empaquetar el estado para la transferencia hop36.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: 用户已授权补列。执行达梦库 DDL（列类型对齐同类字段 `VARCHAR(128)`，可空，因管理端不传该字段）。

@@ -10,14 +10,15 @@
 - For real source evidence, exclude memory archives and dump mirrors such as `skills/memory-migration-archive/` and `openviking-data/`; they are circular self-references and cannot count as code evidence.
 - When a same-name-file sampling cap (such as only the first 8 same-name files per memory) causes a MISS, do not accept the verdict directly; traverse all real project source, extract all core symbols once with a unified regex, and recheck the MISS.
 - Treat memory-cited paths as project-relative, not `D:/repository`-relative; resolve cited file basenames to actual repository paths before using MISS results as evidence.
+- No console Windows com codificação GBK, imprimir ou registrar caminhos chineses gera `UnicodeEncodeError: 'gbk' codec can't encode character`; configure E/S UTF-8 ou escape a saída para não abortar a varredura.
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "audit_repo_mapping",
-  "source_extraction_id": "6962b44d24214e05b43aeb216d6e697c",
+  "source_extraction_id": "64f7f32e1151485c9407dec9a587b49c",
   "peer_id": "github.com-tyvt-skills",
-  "version": 13,
+  "version": 14,
   "memory_type": "preferences"
 }
 -->

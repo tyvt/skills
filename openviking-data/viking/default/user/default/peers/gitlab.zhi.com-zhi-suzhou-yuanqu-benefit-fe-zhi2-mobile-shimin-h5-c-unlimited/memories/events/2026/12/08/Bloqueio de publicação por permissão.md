@@ -1,4 +1,4 @@
-# Summary
+# Bloqueio de publicação por permissão（记录）
 Em 2026-12-08, ao enviar um aviso de manutenção de fundos (东湖大郡花园一期维修资金预算公示, sourceId 64162, msgUrl /pages_sinking_fund/apply-list?projectId=64162&stage=Y) com publishState=1 usando o token C-end (userId=157), o endpoint add retornou HTTP 400 com code 403 «没有发布权限，请联系管理员授权»; trata-se de uma verificação de permissão de publicação na camada de serviço baseada no papel do usuário logado, não de @RequiresPermissions, e removeu-se publishState sem resolver (continuou 403). O SysMsgController (common-framework-server, com.zhishu.system.msg.controller) define as permissões system:msg:list/export/add/edit/remove/query/submit/approval e as entradas de leitura sem permissão pageNoPermissions e getByMsgIdNoPermissions, mas nenhuma entrada de escrita sem permissão. O gateway expõe apenas /v2.0/system/msg/* do SysMsgController, não o Feign /api/msg/*, então /api/v2.0/system/api/msg/addFinishedMsg, /api/v2.0/api/msg/addFinishedMsg, /api/v2.0/system/msg/finished e /api/v2.0/system/msg/addFinishedMsgNoPermissions retornaram 404. Conclusão: é necessário um token admin G-end com permissão system:msg:add; o próximo passo foi usar o painel de deploy para obter endereço e conta do ambiente dev G-end e fazer login, uma vez que decodificar a mensagem de erro falhou (gbk/gb18030).
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
@@ -50,10 +50,14 @@ D:\repository\estate-manage\common-framework\common-framework-server\src\main\ja
 
 再试：网关把 `/api/v2.0/system/msg/page` 映射到 system 服务的 `/v2.0/system/msg/page`（SysMsgController）。Feign `/api/msg/addFinishedMsg` 在 SysMsgApiImpl（另一 controller，`@RequestMapping("/api/msg")`）。试网关路径 `/api/v2.0/system/api/msg/addFinishedMsg` 或 `/api/v2.0/api/msg/addFinishedMsg`。
 **user [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom="D:\\repository\\园区V2H5"; cwdSource="workingDirectory"]
-/api/v2.0/system/api/msg/addFinishedMsg          HTTP 404 {"timestamp":"2026-12-08T15:10:08.000+08:00","status":404,"error":"Not Found","path":"/v2.0/system/api/msg/add
-/api/v2.0/api/msg/addFinishedMsg                 HTTP 404 {"code":404,"msg":"404 NOT_FOUND"}
-/api/v2.0/system/msg/finished                    HTTP 404 {"timestamp":"2026-12-08T15:10:12.326+08:00","status":404,"error":"Not Found","path":"/v2.0/system/msg/finishe
-/api/v2.0/system/msg/addFinishedMsgNoPermissions HTTP 404 {"timestamp":"2026-12-08T15:10:14.475+08:00","status":404,"error":"Not Found","path":"/v2.0/system/msg/addFini
+/api/v2.0/system/api/msg/addFinishedMsg          HTTP 404
+ {"timestamp":"2026-12-08T15:10:08.000+08:00","status":404,"error":"Not Found","path":"/v2.0/system/api/msg/add
+/api/v2.0/api/msg/addFinishedMsg                 HTTP 404
+ {"code":404,"msg":"404 NOT_FOUND"}
+/api/v2.0/system/msg/finished                    HTTP 404
+ {"timestamp":"2026-12-08T15:10:12.326+08:00","status":404,"error":"Not Found","path":"/v2.0/system/msg/finishe
+/api/v2.0/system/msg/addFinishedMsgNoPermissions HTTP 404
+ {"timestamp":"2026-12-08T15:10:14.475+08:00","status":404,"error":"Not Found","path":"/v2.0/system/msg/addFini
 
 [exit code: 0]
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-benefit-fe-zhi2-mobile-shimin-h5-c-unlimited]**: 网关只暴露 SysMsgController 的 `/v2.0/system/msg/*`，不暴露 Feign `/api/msg/*`。所以推公告必须走 SysMsgController.add → publish，但需要 G 端发布权限。

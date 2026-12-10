@@ -1,11 +1,12 @@
-# Summary
-On 2026-12-10, the peer reported that a post-batch scan found `REAL_MD=14889`, `CANDIDATES=471` (`title=423`, `body=99`), `errors=27`, `SIDECARS=6061`, `SIDECAR_FOREIGN=13`, and `CAND_DIST={'memories': 105, 'peers': 366}`.
+# 摘要
+于 2026-12-10, the peer reported that a post-batch scan found `REAL_MD=14889`, `CANDIDATES=471` (`title=423`, `body=99`), `errors=27`, `SIDECARS=6061`, `SIDECAR_FOREIGN=13`, and `CAND_DIST={'memories': 105, 'peers': 366}`.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=github.com-tyvt-skills]**: REAL_MD=14889 CANDIDATES=471 title=423 body=99 errors=27
 SIDECARS=6061 SIDECAR_FOREIGN=13
 CAND_DIST={"memories": 105, "peers": 366}
 DONE
-    ('viking://user/default/peers/github.com-tyvt-skills/memories/entities/p', '# Entities Overview **Category:** programs  - [extract_decis')...
+    ('viking://user/default/peers/github.com-tyvt-skills/memories/entities/p', '# 实体概览 **类别：** programs  - [extract_decis')...
+
 
 <!-- MEMORY_FIELDS
 {

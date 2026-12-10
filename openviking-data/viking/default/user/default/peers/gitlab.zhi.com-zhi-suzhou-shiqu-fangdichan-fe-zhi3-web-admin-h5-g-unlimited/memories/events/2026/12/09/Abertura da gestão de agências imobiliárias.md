@@ -1,4 +1,4 @@
-# Summary
+# Abertura da gestão de agências imobiliárias（记录）
 Em 2026-12-09, o assistente abriu `经纪机构管理` no painel para continuar a verificação da página de alterações associada ao bug.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi3-web-admin-h5-g-unlimited]**: ...- link "经纪机构管理" [ref=e32]

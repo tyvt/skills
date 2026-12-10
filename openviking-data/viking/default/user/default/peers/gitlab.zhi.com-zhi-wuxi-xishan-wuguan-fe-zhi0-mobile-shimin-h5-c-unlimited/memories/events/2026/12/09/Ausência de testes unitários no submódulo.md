@@ -1,4 +1,4 @@
-# Summary
+# Ausência de testes unitários no submódulo（记录）
 Em 2026-12-09, uma varredura no submódulo zhi2-autonomy-server encontrou matchedTotal=0 para testes e o assistente concluiu que não havia classe de teste unitário pronta no submódulo.
 # 2026-12-09 (Wednesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: [cwd: resolvedFrom=D:\repository\无锡锡山业主决策H5; cwdSource=workingDirectory.]

@@ -1,4 +1,4 @@
-# Summary
+# Decisão de preencher lacunas antes de finalizar（记录）
 Em 2026-12-08, o usuário decidiu primeiro preencher as lacunas potenciais identificadas e só depois finalizar o trabalho no dev-v2. A principal lacuna: o aviso de fundos de manutenção (维修资金公示) recebe do backend o msgUrl `/pages_sinking_fund/detail`, mas o dev-v2 não tem essa página nem a registrou no pages.json, podendo causar tela branca ao clicar. A decisão veio após o assistente confirmar que o dev-v2 já implementou a cadeia central (1497 links), que a suposição do documento de handover de que o dev-v2 precisaria ser implementado do zero estava errada, e que o endpoint backend getByMsgId existe em ownerCandidateApply. O workspace estava no dev-v2 (a50d085, limpo), com duas alterações do dev-v0 guardadas em stash@{0}.
 # 2026-12-08 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-yuanqu-homeland-fe-zhi2-mobile-shimin-h5-zhishu-c-unlimited]**: 核查完成，得到一个与交接文档假设冲突的决定性事实，按文档第 22 行「与用户核对是否只需切换/合入」的指示，必须先与你确认方向，不能盲目实施（文档明令禁止重复开发）。

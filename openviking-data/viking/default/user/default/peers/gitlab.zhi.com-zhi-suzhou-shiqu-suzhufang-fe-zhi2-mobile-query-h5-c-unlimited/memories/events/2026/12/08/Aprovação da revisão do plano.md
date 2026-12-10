@@ -1,4 +1,4 @@
-# Summary
+# 计划审核结果：✅ PASS（审核通过）
 Em 2026-12-08, a revisão v2 do plano `苏住房防汛C端/12e23d3c3417.md` (approved_sha256 `5c79c97f764613f3221fcebbf415d9a6ca087aab81def45b473505328e5d6616`, approved_version 2) foi aprovada com 80/100 e 0 itens P0. Restaram P1 (unitário marcado como e2e/unitário e ramos de attachUrl vazio/undefined sem unit obrigatório; ordem original 404 no gateway de teste, podendo não provar a correção 0/6) e P2 (redação inconsistente sobre não sobrescrever `values`).
 # 2026-12-08 (Tuesday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: {"plan_key":"苏住房防汛C端/12e23d3c3417.md","approved_sha256":"5c79c97f764613f3221fcebbf415d9a6ca087aab81def45b473505328e5d6616","approved_version":2,"verdict":"pass"}

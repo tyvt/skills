@@ -1,4 +1,4 @@
-# Summary
+# Adição da coluna APPLICANT_TYPE（记录）
 Em 2026-12-10, a coluna APPLICANT_TYPE VARCHAR(128) NULL foi adicionada à tabela T_LEASE_CONTRACT do esquema ZHISHU_PRESALE por JDBC com driver Dameng e JDK 21; a checagem retornou ALTER_EXECUTED e VERIFY_OK type=VARCHAR len=128 nullable=Y, e a coluna não deve ser adicionada novamente.
 # 2026-12-10 (Thursday) ChatLog:
 **user [peer=gitlab.zhi.com-zhi-v3-szfc-mgmt-be]**: ...残余＝跑通 3.1–3.11 实测 + 提交 + 回写。

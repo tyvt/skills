@@ -1,4 +1,4 @@
-# Summary
+# Rótulos antigos no eixo do gráfico（记录）
 Em 2026-12-07, o assistente clicou na aba 图表趋势 e o eixo x ainda mostrava 2026-07, 2026-08, 2026-09, 2026-10, 2026-11 e 2026-12; o eixo y mostrava 0, 2 e 3, e as séries usavam azul, verde e laranja.
 # 2026-12-07 (Monday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Both tabs are `uni-text.tab`. Let me click "图表走势" and inspect the chart axes.

@@ -1,4 +1,4 @@
-# Summary
+# Atualização ff-only dos submódulos（记录）
 Em 2026-12-09, o zhi2-autonomy foi mudado de develop/v2.6.2-huishan para develop/v2.6.2 (38d71a9b); um pull ff-only atualizou 12 submódulos, enquanto zhi2-maintenance e zhi2-property foram ignorados por alterações locais, preservando o WIP.
 # 2026-12-09 (Wednesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-wuxi-xishan-wuguan-fe-zhi0-mobile-shimin-h5-c-unlimited]**: 父仓 ahead=2/behind=0（本地 gitlink 提交未推，无远端更新可拉）；autonomy 的 `develop/v2.6.2` 本地与 origin 完全一致，当前在 huishan 且干净。切换安全。现在执行切换 + 全量 ff-only 拉取（脏模块用 --ff-only，冲突即跳过、自动保护 WIP）。

@@ -1,4 +1,4 @@
-# Summary
+# 验证码接口 Host 头修复
 2026-11-24 苏住房G 的 `/api/v2.0/code` 在 8165/8167 返回 500，定位为生成的 conf 使用 `proxy_set_header Host $host` 传 localhost，导致测试网关按 Host 路由失败（响应头 `x-proxy-url` 的 host 为空）；改为按项目网关域名设置 Host 后，两端口验证码接口均返回 200 JSON。
 # 2026-11-24 (Tuesday) ChatLog:
 **assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 决定性证据：`x-proxy-url: http:///v2.0/code` —— proxy_pass 的网关变量为空！这是 **`苏住房G.conf`（旧 legacy 文件）** 里的配置，用的是变量（如 `$gateway` 未定义），不是新生成的。而且 access.log 显示 **8120 端口** `/api/v2.0/code` 返回 200——别的环境（园区公共收益）代理是好的。

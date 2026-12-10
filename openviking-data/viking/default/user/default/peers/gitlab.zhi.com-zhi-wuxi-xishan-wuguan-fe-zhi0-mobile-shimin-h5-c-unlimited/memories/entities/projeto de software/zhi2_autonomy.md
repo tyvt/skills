@@ -1,4 +1,4 @@
-# zhi2_autonomy
+# zhi2 autonomy（实体记录）
 Backend Java do módulo de autonomia imobiliária que consulta decisões, participantes e respostas de votação.
 
 ## Estrutura
