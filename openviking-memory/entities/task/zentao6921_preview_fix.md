@@ -1,4 +1,4 @@
-# 禅道 6921 Progress-Image Preview Fix
+# 记录 禅道 6921 Progress-Image Preview Fix
 
 ---
 audit_status: valid

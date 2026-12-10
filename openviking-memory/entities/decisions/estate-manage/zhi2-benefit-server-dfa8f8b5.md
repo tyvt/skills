@@ -1,4 +1,4 @@
-# Merge branch 'fix/fix-company' into 'develop/v2.5.1'（记录）
+# 记录 Merge branch 'fix/fix-company' into 'develop/v2.5.1'（记录）
 
 ---
 decision_id: estate-manage/zhi2-benefit-server-dfa8f8b5

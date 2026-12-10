@@ -1,4 +1,4 @@
-# Flood Check Image Mobile Display Fix（记录）
+# 记录 Flood Check Image Mobile Display Fix（记录）
 
 ---
 audit_status: valid

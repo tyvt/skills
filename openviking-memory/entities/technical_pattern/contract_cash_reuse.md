@@ -1,4 +1,4 @@
-# Contract 2016 component judges pre-sale by /cash and reuses shared component（记录）
+# 记录 Contract 2016 component judges pre-sale by /cash and reuses shared component（记录）
 
 ---
 audit_status: valid

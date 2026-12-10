@@ -1,3 +1,8 @@
+
+# zhi2-mobile-shimin_相关记录
+
+技术记忆（zhi2-mobile-shimin_相关记录）。
+
 # Registros relacionados de zhi2-mobile-shimin
 Este índice guarda ponteiros para padrões técnicos e incidentes citados em zhi2-mobile-shimin.
 

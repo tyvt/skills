@@ -1,4 +1,4 @@
-# 禅道 Bug 6964: blank signatures in rectification task PDF
+# 记录 禅道 Bug 6964: blank signatures in rectification task PDF
 
 ---
 audit_status: valid

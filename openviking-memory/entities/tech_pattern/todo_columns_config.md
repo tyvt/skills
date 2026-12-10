@@ -1,4 +1,4 @@
-# Todo Table Columns Config（记录）
+# 记录 Todo Table Columns Config（记录）
 
 ---
 audit_status: valid

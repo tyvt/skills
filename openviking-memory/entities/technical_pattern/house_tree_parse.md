@@ -1,4 +1,4 @@
-# House Select Dialog tree param missing and list parse heuristic bug（记录）
+# 记录 House Select Dialog tree param missing and list parse heuristic bug（记录）
 
 ---
 audit_status: valid

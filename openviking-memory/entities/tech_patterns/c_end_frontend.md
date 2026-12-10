@@ -1,4 +1,5 @@
-# C-End Frontend Build Pitfalls（记录）
+# 摘要
+# C-End Frontend Build Pitfalls
 Verified uni-app, design-file, and modal-scroll rules for story1546 C-end leasing front-end development.
 
 ## Uni-App Build
@@ -13,6 +14,10 @@ Verified uni-app, design-file, and modal-scroll rules for story1546 C-end leasin
 ## Modal Scroll Rule
 - For H5 uni-app modals, blocking background scrolling requires both `@touchmove.stop.prevent` and `@wheel.stop.prevent`; touchmove alone fails with desktop wheel/trackpad scrolling.
 - On 2026-12-10, with a modal open, wheel scrolling moved background scrollY from 100 to 353.
+
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

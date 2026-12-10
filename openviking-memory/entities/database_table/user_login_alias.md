@@ -1,4 +1,5 @@
-# T SYS USER LOGIN ALIAS（实体记录）
+# 摘要
+# T_SYS_USER_LOGIN_ALIAS
 `T_SYS_USER_LOGIN_ALIAS` is the COMMON_FRAMEWORK login alias table with nine columns.
 
 ## BIGINT Columns
@@ -10,6 +11,9 @@
 
 ## Time Columns
 - `CREATE_TIME` is TIMESTAMP.
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

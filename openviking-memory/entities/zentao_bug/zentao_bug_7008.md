@@ -1,4 +1,4 @@
-# 禅道 Bug 7008
+# 记录 禅道 Bug 7008
 
 ---
 audit_status: valid

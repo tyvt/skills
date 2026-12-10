@@ -1,4 +1,5 @@
-# Refund Interest Dialog Refactor（记录）
+# 摘要
+# Refund Interest Dialog Refactor
 The refund interest dialog was refactored so calculation and confirmation are separate steps and the result table shows multi-column information.
 
 ## Interaction Flow
@@ -18,25 +19,8 @@ The refund interest dialog was refactored so calculation and confirmation are se
 - Bug 7300 investigation on 2026-12-07 found the dialog wrapper could collapse to width 0 when `fit-content` was set, making the 900×341 content invisible; `zs-dialog.vue` handling of `fit-content`/`zsSize` from commit `089b59e61` was suspected.
 
 
-<!-- MEMORY_FIELDS
-{
-  "category": "技术模式",
-  "name": "refund_interest_dialog",
-  "source_extraction_id": "bb6d834bfb5a4ce98ea25992a85c3c5a",
-  "version": 2,
-  "memory_type": "entities"
-}
--->
 
-<!-- MEMORY_FIELDS
-{
-  "category": "技术模式",
-  "name": "refund_interest_dialog",
-  "source_extraction_id": "bb6d834bfb5a4ce98ea25992a85c3c5a",
-  "version": 2,
-  "memory_type": "entities"
-}
--->
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

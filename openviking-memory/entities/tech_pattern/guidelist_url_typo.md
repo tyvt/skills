@@ -1,4 +1,4 @@
-# guideList URL Typo and Missing ID Check（记录）
+# 记录 guideList URL Typo and Missing ID Check（记录）
 
 ---
 audit_status: valid

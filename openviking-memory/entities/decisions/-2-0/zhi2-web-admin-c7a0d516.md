@@ -1,4 +1,4 @@
-# fix(build): use memory-based heap sizing instead of CI low-memory cap（记录）
+# 记录 fix(build): use memory-based heap sizing instead of CI low-memory cap（记录）
 
 ---
 decision_id: -2-0/zhi2-web-admin-c7a0d516

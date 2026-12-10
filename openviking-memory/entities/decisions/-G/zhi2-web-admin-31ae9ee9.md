@@ -1,4 +1,4 @@
-# Update VoteQrcodeDialog to change app name text and remove unused appName computed property（记录）
+# 记录 Update VoteQrcodeDialog to change app name text and remove unused appName computed property（记录）
 
 ---
 decision_id: -G/zhi2-web-admin-31ae9ee9

@@ -1,5 +1,8 @@
-- 本地开发时用 localhost 代理到 dev 目标地址。
-- 在 dev 环境 Nacos 网关注册后端服务，实现针对 dev 后端的纯本地联调。
+（技术记忆摘要。）
+
+- Uses localhost as a proxy to the dev target address for local development.
+- Registers backend services with the dev environment Nacos gateway, enabling pure local joint debugging against the dev backend.
+
 
 <!-- MEMORY_FIELDS
 {

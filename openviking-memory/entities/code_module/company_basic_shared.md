@@ -1,4 +1,5 @@
-# companyBasicInfoShared（实体记录）
+# 摘要
+# companyBasicInfoShared
 companyBasicInfoShared.js is a shared Vue form helper module in zhi2-web-admin for company record basic information.
 
 ## Form Normalization
@@ -13,6 +14,10 @@ companyBasicInfoShared.js is a shared Vue form helper module in zhi2-web-admin f
 - createCompanyBasicFormDefaults returns fields including companyRecordId, companyId, companyName, uniformSocialCreditCode, companyAlias, provinceCityArea, administrativeArea, registeredAddress, companyType, registeredAssets, foundingDate, legalPersonName, legalPersonIdType, legalPersonIdNumber, legalPersonPhone, officePhone, industryAssociation, brandId, brandName, businessTermStart, businessTermEnd, registeredRecordDept, businessScope, businessScenario, businessAddress, allowOpeningBusinessFlag, contactName, contactPhone, adminName, adminPhone, adminIdType, adminIdNumber, email, fax, businessLat, businessLng, approveState, organType, and bizState.
 - In those defaults, businessScenario is a comma-separated multi-select dictionary field for company_business_scenario, and allowOpeningBusinessFlag represents whether lease opening is allowed as 0 for no and 1 for yes.
 - In those defaults, adminType is '0' and isChanging is false.
+
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

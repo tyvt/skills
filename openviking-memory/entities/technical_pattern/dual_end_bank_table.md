@@ -1,4 +1,4 @@
-# Dual-End Bank Table Empty State（记录）
+# 记录 Dual-End Bank Table Empty State（记录）
 
 ---
 audit_status: valid

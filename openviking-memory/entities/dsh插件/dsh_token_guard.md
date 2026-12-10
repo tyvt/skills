@@ -1,4 +1,4 @@
-# dsh-token-guard（实体记录）
+# 记录 dsh-token-guard（实体记录）
 
 ---
 audit_status: valid
@@ -35,6 +35,16 @@ DSH local plugin that enforces token-cost guardrails and hard-truncates oversize
 - Local commit d23f1191 bundles the 2026-11-12 uncommitted pwsh read trimming (188 lines), 3 cordis.patch.yml config lines and the 2026-11-13 provide fix (4 files, +338/−55); push did not complete (GitHub unreachable).
 - Needs a DSH Web restart/plugin reload; afterwards the log should no longer show `1 entry did not activate: token-guard`.
 - Its provide fix is cited on 2026-11-16 as the precedent for the cost-meter inject fix.
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH插件",
+  "name": "dsh_token_guard",
+  "source_extraction_id": "99c80217e9b04daa9be298ae8ceac4bb",
+  "version": 4,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

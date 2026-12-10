@@ -1,4 +1,4 @@
-# zhi2-web-admin submodule reference inconsistency merge conflict（记录）
+# 记录 zhi2-web-admin submodule reference inconsistency merge conflict（记录）
 
 ---
 audit_status: valid

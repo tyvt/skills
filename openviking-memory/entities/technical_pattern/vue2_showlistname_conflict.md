@@ -1,4 +1,4 @@
-# Vue2 Mixin showListName Conflict（记录）
+# 记录 Vue2 Mixin showListName Conflict（记录）
 
 ---
 audit_status: valid

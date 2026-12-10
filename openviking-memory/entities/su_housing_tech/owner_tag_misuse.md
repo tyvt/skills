@@ -1,4 +1,4 @@
-# Contact owner area UI broken due to avatar tag misuse（记录）
+# 记录 Contact owner area UI broken due to avatar tag misuse（记录）
 
 ---
 audit_status: valid

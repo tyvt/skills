@@ -1,4 +1,4 @@
-# Switching account leaves parentDeptId causing wrong dept filter（记录）
+# 记录 Switching account leaves parentDeptId causing wrong dept filter（记录）
 
 ---
 audit_status: valid

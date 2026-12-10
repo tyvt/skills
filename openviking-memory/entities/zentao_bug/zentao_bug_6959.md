@@ -1,4 +1,4 @@
-# 禅道 Bug 6959
+# 记录 禅道 Bug 6959
 
 ---
 audit_status: valid

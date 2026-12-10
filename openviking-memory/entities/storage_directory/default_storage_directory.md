@@ -1,4 +1,5 @@
-# Default Storage Directory（记录）
+# 摘要
+# Default Storage Directory
 The [default storage directory](viking://user/default) is a user-centered storage area for persistent context, configuration, and agent-support material.
 
 ## Structure
@@ -21,6 +22,9 @@ The [default storage directory](viking://user/default) is a user-centered storag
 ## Resource Note Details
 - The [story1546 handoff hop6 note](viking://user/default/resources/story1546-handoff-hop6-note.md) is informational rather than operational and has no headings, sections, subsections, procedures, definitions, explanations, functions, parameters, return values, or key concepts.
 - It does not resemble a tutorial, reference, guide, or API documentation; its audience, prerequisite knowledge, and use case are not apparent, and useful search terms for [resources](viking://user/default/resources) are draft, note, and only.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

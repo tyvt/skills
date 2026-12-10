@@ -1,4 +1,4 @@
-# Branch Detail Save Button Gating（记录）
+# 记录 Branch Detail Save Button Gating（记录）
 
 ---
 audit_status: valid

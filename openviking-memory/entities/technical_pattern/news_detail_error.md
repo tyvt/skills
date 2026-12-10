@@ -1,4 +1,4 @@
-# news detail migrated to subpackage but homepage jumps old path（记录）
+# 记录 news detail migrated to subpackage but homepage jumps old path（记录）
 
 ---
 audit_status: valid

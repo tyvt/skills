@@ -1,4 +1,7 @@
 # Implantação Wuxi Xishan Benefit (estate-manage)（记录）
+
+
+# Implantação Wuxi Xishan Benefit (estate-manage)
 Backend estate-manage da plataforma de gestão imobiliária de benefícios de Wuxi Xishan, com o serviço local zhi2-autonomy.
 
 ## Identidade
@@ -18,6 +21,7 @@ Backend estate-manage da plataforma de gestão imobiliária de benefícios de Wu
 - O gateway remoto encaminha `/api/v2.0/*` para `172.10.6.1:8080` (header `x-proxy-url`), não para o 9606 local.
 - Sem token retorna `令牌不能为空`; token falso retorna 500.
 - A validação ocorre em `SecurityUtils.getLoginInfo()` (SecurityUtils.java:68), com login injetado por `HeaderInterceptor.java:34`.
+
 
 <!-- MEMORY_FIELDS
 {

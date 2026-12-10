@@ -1,4 +1,4 @@
-# Price filing detail pages all reuse DetailTemplate（记录）
+# 记录 Price filing detail pages all reuse DetailTemplate（记录）
 
 ---
 audit_status: valid

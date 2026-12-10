@@ -1,4 +1,7 @@
 # estate-manage POM parent（记录）
+
+
+# estate-manage POM parent
 O repositório Maven estate-manage teve em 2026-12-09 um build falsamente verde causado por pais de POM incompatíveis e por um script de CI que escondeu a falha.
 
 ## Diagnóstico do build
@@ -14,7 +17,7 @@ O repositório Maven estate-manage teve em 2026-12-09 um build falsamente verde 
 - Não havia diretório ou entrada `.gitmodules` para `parent`, nenhum POM declarava `artifactId=common-parent`, e o histórico da raiz nunca teve `common-parent`.
 
 ## Histórico e direção
-- O commit `6b54e17` (liqiang, 2026-06-09 14:41:47+0800, `feat:所有子模块切到feature/feat-327`) mudou o artifactId raiz de `zhi2-backend` para `zhi2-be-parent`, mantendo `2.5-SNAPSHOT`.
+- O 提交 `6b54e17` (liqiang, 2026-06-09 14:41:47+0800, `feat:所有子模块切到feature/feat-327`) mudou o artifactId raiz de `zhi2-backend` para `zhi2-be-parent`, mantendo `2.5-SNAPSHOT`.
 - O histórico também mostrou `13e09fe` e `a27c4a9` removendo módulos, `ef88818` removendo `service-expand`, `3c7af82` removendo `data-property`, e `06a6e81`/`5583267` atualizando o projeto principal.
 - Em 2026-12-09, o usuário escolheu corrigir a inconsistência do parent dos POMs e confirmou que submódulos e módulo pai estavam em `develop/v2.6.2`.
 
@@ -26,6 +29,7 @@ O repositório Maven estate-manage teve em 2026-12-09 um build falsamente verde 
 - Em 2026-12-09, após o rollback de `092601d` para `a417922` em `develop/v2.6.2`, os POMs dos submódulos voltaram a declarar parent `com.zhishu:zhi2-be-parent:2.5-SNAPSHOT` (contagem: 0 com `common-parent`, 10 com `zhi2-be-parent`), eliminando a causa raiz do build falsamente verde; o assistente corrigiu sua afirmação anterior de que o problema persistia.
 - `zhi2-autonomy/pom.xml` usa `relativePath=../zhi2-be-parent/pom.xml` (sem esse diretório localmente), mas as coordenadas coincidem com o POM raiz e o Maven resolve via reactor/Nexus; os demais submódulos usam `relativePath=../pom.xml`.
 - A conclusão foi por checagem estática de coordenadas; nenhuma compilação foi executada na sessão.
+
 
 <!-- MEMORY_FIELDS
 {

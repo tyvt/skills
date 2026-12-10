@@ -1,4 +1,4 @@
-# WXSS local background image causes render-layer error（记录）
+# 记录 WXSS local background image causes render-layer error（记录）
 
 ---
 audit_status: valid

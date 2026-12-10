@@ -1,4 +1,4 @@
-# cost-meter（实体记录）
+# 记录 cost-meter（实体记录）
 
 ---
 audit_status: valid
@@ -20,6 +20,16 @@ DSH 本地插件，按步控制推理与输出 token 预算，越界时告警或
 ## 关系
 - 由 github.com-tyvt-skills 维护；与 agent-guard 同为 ~/.dsh 零依赖本地插件（符号链接 dsh-cost-meter）
 - 上线阈值与 selftest 状态记录在 dsh 实体卡的提交与审计部分
+
+<!-- MEMORY_FIELDS
+{
+  "category": "DSH插件",
+  "name": "cost_meter",
+  "source_extraction_id": "fa049ff27bf94cea909ff331a50cdbbf",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

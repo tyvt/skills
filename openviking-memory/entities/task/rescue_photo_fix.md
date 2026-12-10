@@ -1,4 +1,4 @@
-# Rescue Work Order Photo Count Fix (Bug 7334)（记录）
+# 记录 Rescue Work Order Photo Count Fix (Bug 7334)（记录）
 
 ---
 audit_status: valid

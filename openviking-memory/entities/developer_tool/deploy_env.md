@@ -1,5 +1,8 @@
 # deploy-env（实体记录）
-A deployment query and login skill that switches API targets by access port so one `dist` needs no code changes or nginx restart.
+
+
+# deploy-env
+A 部署 query and login skill that switches API targets by access port so one `dist` needs no code changes or nginx restart.
 
 ## Data Model
 - `registry.sqlite` `projects` table stores `key/display_name/aliases/status` as the single source of project identity, using `display_name` for clean dashboard labels.
@@ -21,6 +24,7 @@ A deployment query and login skill that switches API targets by access port so o
 - `query_env.py <project> <env>` reads only the registry and returns UTF-8 JSON with port, frontend_url, backend_gateway, login_user, secret_ref, secret_ref_path, password_resolved, and password; the documented command sets `PYTHONIOENCODING='utf-8'` and runs `C:\Program Files\Python310\python.exe` with `D:\repository\skills\deploy-env\query_env.py <project> <env>`.
 - If no row matches, `query_env.py` returns `{"error": ...}` and exits with code 1; unresolved passwords return `password_resolved=false` and `password=[REDACTED]`.
 - For bug reproduction needing addresses, accounts, or passwords, the first step is to query the panel with `query_env.py <project> <env>` or `/api/state`.
+
 
 <!-- MEMORY_FIELDS
 {

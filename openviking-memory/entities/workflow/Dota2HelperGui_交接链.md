@@ -1,4 +1,5 @@
-# Dota2HelperGui handoff chain（记录）
+# 摘要
+# Dota2HelperGui handoff chain
 chain_id=Dota2HelperGui converted Dota2 Turbo Helper TTS to fully offline Piper; handoff documents are under D:/plan/dota2-helper/, use the nine-section P0 handoff, and stop at section 4 step boundaries.
 
 ## Rules
@@ -20,15 +21,8 @@ chain_id=Dota2HelperGui converted Dota2 Turbo Helper TTS to fully offline Piper;
 - h4 and h5 each judged termination from section 9; after h5, h6 restarted for a new task; h6 achieved chain_id=Dota2HelperGui hop6 and scheduled no further hop.
 
 
-<!-- MEMORY_FIELDS
-{
-  "category": "workflow",
-  "name": "dota2helpergui_chain",
-  "source_extraction_id": "090a030af38b41b9a3e4c255533578d4",
-  "version": 8,
-  "memory_type": "entities"
-}
--->
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

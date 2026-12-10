@@ -1,4 +1,4 @@
-# SzForm Empty Validation Caused No Frontend Location（记录）
+# 记录 SzForm Empty Validation Caused No Frontend Location（记录）
 
 ---
 audit_status: valid

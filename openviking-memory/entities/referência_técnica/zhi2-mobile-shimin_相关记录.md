@@ -1,4 +1,5 @@
-# Registros relacionados de zhi2-mobile-shimin（记录）
+# 摘要
+# Registros relacionados de zhi2-mobile-shimin
 Este índice guarda ponteiros para padrões técnicos e incidentes citados em zhi2-mobile-shimin.
 
 ## Padrões técnicos
@@ -9,6 +10,9 @@ Este índice guarda ponteiros para padrões técnicos e incidentes citados em zh
 ## Incidentes
 - ZenTao 7172, foto duplicada em reparo em 2026-12-02, foi rastreado na entidade de padrão de marca d'água e em eventos relacionados.
 - ZenTao 7174, upload de reparo com imagens/caminhos de banco quebrados, foi rastreado em `bug7174_repair_upload`; a regressão de reconhecimento facial no formulário de assinatura em 2026-12-03 foi rastreada em `signing_face_recognition`.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

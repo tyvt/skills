@@ -1,4 +1,4 @@
-# Fund Allotment No-Contract Frontend（记录）
+# 记录 Fund Allotment No-Contract Frontend（记录）
 
 ---
 audit_status: valid

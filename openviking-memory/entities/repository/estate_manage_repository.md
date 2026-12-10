@@ -1,4 +1,5 @@
-# Estate Manage Repository（记录）
+# 摘要
+# Estate Manage Repository
 A software repository the user develops and debugs, located at D:\repository\estate-manage.
 
 ## Location
@@ -12,6 +13,9 @@ A software repository the user develops and debugs, located at D:\repository\est
 ## Dev Gateway
 - The frontend dev API gateway domain is `unlimited.c.h5.shimin.mobile.v0.wuguan.xishan.wuxi.dev.zhi.com`.
 - Nginx forwards `/api/v2.0/`, `/zhi2/`, `/zhi2-dev/`, and `/zhi2-test/` paths to that gateway domain.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

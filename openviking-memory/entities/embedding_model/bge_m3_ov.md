@@ -1,4 +1,5 @@
-# bge-m3-ov（实体记录）
+# 摘要
+# bge-m3-ov
 Derived Ollama embedding model used by OpenViking for Chinese semantic vectors.
 
 ## Identity
@@ -13,6 +14,10 @@ Derived Ollama embedding model used by OpenViking for Chinese semantic vectors.
 ## Troubleshooting
 - num_batch 1024 was chosen to avoid the default batch 2048 limit that caused "Server disconnected".
 - On 2026-12-10, embedding crashes were still reported even though this model and OpenViking max_concurrent=2 were in use.
+
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,5 @@
-# C-End Work Boundaries And Execution Gates（记录）
+# 摘要
+# C-End Work Boundaries And Execution Gates
 Verified constraints for story1546 C-end leasing work boundaries, file editing, orchestration, and rejected changes.
 
 ## Work Boundaries
@@ -12,6 +13,10 @@ Verified constraints for story1546 C-end leasing work boundaries, file editing, 
 - `op:"full"` runs generate_command, security_guard, and _run_pwsh and returns exit/stdout/stderr; `op:"tool"` only performs text processing and does not execute pwsh.
 - Structured execution requires an absolute workdir, safe program/args, and authorization for shell metacharacters; otherwise it returns INVALID_EXECUTION.
 - On 2026-12-10, `D:/repository/dsh/scripts/task-watchdog.ps1` was not recognized as a cmdlet, script file, or executable, so watchdog fallback may be unavailable at that path.
+
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

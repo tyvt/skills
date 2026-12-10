@@ -1,3 +1,10 @@
+# inicialização local sem alterações redis（记录）
+
+
+# inicialização local sem alterações redis
+
+技术记忆（inicialização local sem alterações redis）。
+
 - Prefere iniciar o serviço local sem modificar nada relacionado ao Redis.
 
 <!-- MEMORY_FIELDS

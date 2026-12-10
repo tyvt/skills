@@ -1,4 +1,4 @@
-# refactor(RangeHouseDialog): update buildingIds handling for improved data structure（记录）
+# 记录 refactor(RangeHouseDialog): update buildingIds handling for improved data structure（记录）
 
 ---
 decision_id: -G/zhi1-web-admin-68202d4b

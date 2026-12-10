@@ -1,4 +1,4 @@
-# Home Menu Trial Alignment（记录）
+# 记录 Home Menu Trial Alignment（记录）
 
 ---
 audit_status: valid

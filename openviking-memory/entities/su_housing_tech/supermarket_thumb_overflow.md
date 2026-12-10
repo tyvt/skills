@@ -1,4 +1,4 @@
-# Property supermarket thumbnail missing overflow causes watermark overflow（记录）
+# 记录 Property supermarket thumbnail missing overflow causes watermark overflow（记录）
 
 ---
 audit_status: valid

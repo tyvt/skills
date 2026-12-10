@@ -1,4 +1,4 @@
-# Mini-program parent scoped style cannot constrain child component（记录）
+# 记录 Mini-program parent scoped style cannot constrain child component（记录）
 
 ---
 audit_status: valid

@@ -1,4 +1,4 @@
-# Refactor assetLeaseApply component to replace permissions with businessName for permission checks（记录）
+# zhi2-web-admin-e6f4eed5（实体记录）
 
 ---
 decision_id: -/zhi2-web-admin-e6f4eed5
@@ -8,12 +8,18 @@ created: 2026-06-30
 dedup_key: d4f0ea0237addb81
 ---
 
+
+# zhi2-web-admin-e6f4eed5
+
+技术记忆（zhi2-web-admin-e6f4eed5）。
+
 # Refactor assetLeaseApply component to replace permissions with businessName for permission checks
 
 
 
 - Removed the permissions property from the component's props.
 - Updated permission checks in the add and remove button attributes to use businessName instead of permissions.
+
 
 <!-- MEMORY_FIELDS
 {

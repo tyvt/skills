@@ -1,4 +1,5 @@
-# tyvt_skills 2026-11-14 Work Record（记录）
+# 摘要
+# tyvt_skills 2026-11-14 Work Record
 The tyvt_skills repository had a fix implementation and tool simplification event on 2026-11-14.
 
 ## Audit Metadata
@@ -18,6 +19,9 @@ The tyvt_skills repository had a fix implementation and tool simplification even
 ## Tool Simplification
 - The 2026-11-14 tool simplification batch 2 draft was `.plan/p1a-batch2-session-workflow-20261114.md`, covering `session_query` and workflow.
 - At that time, the draft was awaiting the user's decision.
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

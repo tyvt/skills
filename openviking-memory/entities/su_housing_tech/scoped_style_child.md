@@ -1,4 +1,4 @@
-# Scoped style cannot constrain child component（记录）
+# 记录 Scoped style cannot constrain child component（记录）
 
 ---
 audit_status: valid

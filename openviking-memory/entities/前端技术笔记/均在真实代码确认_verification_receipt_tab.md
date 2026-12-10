@@ -1,4 +1,4 @@
-# 验证ReceiptDetailTable
+# 记录 验证ReceiptDetailTable
 
 ---
 audit_status: valid
@@ -12,6 +12,16 @@ verdict_note: VerificationReceiptDetailTable(38)、pubReceiptVerificationDetail(
 - 列表请求在调用 /benefit/pubReceiptVerificationDetail/page 时展开 ...this.queryParams。
 ## 修复
 - 在 queryParams 中添加 receiptVerifyFilter:1，使页面请求自动携带该筛选条件。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "vue_component",
+  "name": "verification_receipt_table",
+  "source_extraction_id": "e0181ed368f74bb2ace2c92ca2241393",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

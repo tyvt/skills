@@ -1,4 +1,4 @@
-# Refactor building detail forms to replace project selection with land plot selection（记录）
+# 记录 Refactor building detail forms to replace project selection with land plot selection（记录）
 
 ---
 decision_id: -/zhi2-web-admin-7326d980

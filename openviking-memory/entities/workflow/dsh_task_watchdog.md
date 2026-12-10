@@ -1,4 +1,5 @@
-# DSH 任务 Watchdog
+# 摘要
+# DSH Task Watchdog
 Helper script for running long DSH harness commands such as builds, full test suites, bulk queries, and long orchestrations without silently blocking the controller.
 
 ## Usage
@@ -11,6 +12,9 @@ Helper script for running long DSH harness commands such as builds, full test su
 
 ## Practice
 - On 2026-12-10, the lease-contract H5 build was launched through this watchdog in the background with the state directory placed under `$env:TEMP` to keep build artifacts out of the project tree.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

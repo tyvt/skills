@@ -1,4 +1,5 @@
-# AppropriateTable（实体记录）
+# 摘要
+# AppropriateTable
 AppropriateTable is a zhi2-web-admin table component used by plan and plan-change detail pages for IDs and delete endpoints.
 
 ## Purpose
@@ -11,6 +12,9 @@ AppropriateTable is a zhi2-web-admin table component used by plan and plan-chang
 - planChange uses `/prefund/changedetail/delete` instead of the hardcoded `/prefund/planDetail/delete`.
 - The configured endpoint avoids wrong-endpoint soft deletion of a colliding row.
 - Empty ID arrays and falsy single IDs cause an early return.
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

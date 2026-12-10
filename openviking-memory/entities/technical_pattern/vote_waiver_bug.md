@@ -1,4 +1,4 @@
-# vote.js misreads waiver location causing empty abstention param（记录）
+# 记录 vote.js misreads waiver location causing empty abstention param（记录）
 
 ---
 audit_status: valid

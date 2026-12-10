@@ -1,4 +1,4 @@
-# VisitLogServiceImpl
+# VisitLogServiceImpl（实体记录）
 
 Implementação das estatísticas de visitas no backend 苏住房 (service-expand), com inserção síncrona na tabela principal e Redis apenas para contagem PV/UV.
 

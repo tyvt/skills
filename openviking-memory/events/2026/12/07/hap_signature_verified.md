@@ -1,3 +1,4 @@
+# 摘要
 # Summary
 On 2026-12-07, the signed HAP passed signature verification with SHA-256 digest and SHA384withECDSA; the release certificate is valid from 2026-12-07 11:28:32 to 2029-12-07 11:28:32 under the Huawei CBG Developer Relations CA G2 chain.
 # 2026-12-07 (Monday) ChatLog:
@@ -37,6 +38,9 @@ Error Message: Param {outProfile} is required, but can not be found
 12-07 11:59:27.800  INFO - verify-app success
 
 [exit code: 0]
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

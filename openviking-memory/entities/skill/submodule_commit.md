@@ -1,4 +1,4 @@
-# submodule-commit（实体记录）
+# 记录 submodule-commit（实体记录）
 
 ---
 audit_status: valid

@@ -1,4 +1,4 @@
-# Vite config and CSS nesting build warnings（记录）
+# 记录 Vite config and CSS nesting build warnings（记录）
 
 ---
 audit_status: valid

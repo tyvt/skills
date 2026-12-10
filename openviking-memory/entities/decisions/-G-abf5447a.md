@@ -1,4 +1,4 @@
-# Merge branch 'task-12623' into 'release/v1.4.5'（记录）
+# 记录 Merge branch 'task-12623' into 'release/v1.4.5'（记录）
 
 ---
 decision_id: -G-abf5447a

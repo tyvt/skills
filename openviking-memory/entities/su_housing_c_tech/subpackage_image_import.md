@@ -1,4 +1,4 @@
-# Subpackage Image Relative Path Mis-resolved to Main Package（记录）
+# 记录 Subpackage Image Relative Path Mis-resolved to Main Package（记录）
 
 ---
 audit_status: valid

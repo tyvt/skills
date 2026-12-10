@@ -1,4 +1,4 @@
-# Table Column Link 失败 Due to Refactor
+# 记录 Table Column Link 失败 Due to Refactor
 
 ---
 audit_status: valid

@@ -1,4 +1,5 @@
-# szfc-mgmt（实体记录）
+# 摘要
+# szfc-mgmt
 A multi-module Maven project owned under the `com.zhishu` group ID.
 
 ## Structure
@@ -12,6 +13,9 @@ A multi-module Maven project owned under the `com.zhishu` group ID.
 - Maven package plugins include resources 3.3.1, compiler 3.11.0, surefire 3.1.2, jar 2.4, and spring-boot 3.2.4.
 - Tests are skipped in the package build, and `zhi3-presale` has no test sources to compile.
 - `zhi3-presale` is repackaged as a Spring Boot jar with nested dependencies in `BOOT-INF/` and the original artifact renamed to `.jar.original`.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

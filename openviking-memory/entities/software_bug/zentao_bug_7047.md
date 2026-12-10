@@ -1,4 +1,7 @@
-# 禅道 Bug 7047
+# ZenTao Bug 7047（记录）
+
+
+# ZenTao Bug 7047
 ZenTao bug 7047 is a frontend defect in the homeowner account-opening details page where the Add Account Detail dialog has data but pagination is not visible.
 
 ## Description
@@ -19,8 +22,9 @@ ZenTao bug 7047 is a frontend defect in the homeowner account-opening details pa
 ## Pending Work
 - Find a record with houses or correct checkbox selection so `getTable` returns multiple rows.
 - Measure the clipping point, complete the four-part plan, and obtain human confirmation before implementation.
-- Pass the frontend verification gate with screenshots, self-check, presentation, embedded evidence, and user confirmation.
-- After verification, submit and push, write back to ZenTao as resolved/fixed with screenshots, clear process artifacts, and close the browser session.
+- Pass the frontend 验证 gate with screenshots, self-check, presentation, embedded evidence, and user confirmation.
+- After 验证, submit and push, write back to ZenTao as resolved/fixed with screenshots, clear process artifacts, and close the browser session.
+
 
 <!-- MEMORY_FIELDS
 {

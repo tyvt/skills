@@ -1,4 +1,4 @@
-# uni --outDir only valid for build（记录）
+# 记录 uni --outDir only valid for build（记录）
 
 ---
 audit_status: valid

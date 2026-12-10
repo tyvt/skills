@@ -1,4 +1,5 @@
-# Huishan Property Management V1 Frontend（记录）
+# 摘要
+# Huishan Property Management V1 Frontend
 The Wuxi Huishan property management admin H5 frontend is served locally through nginx and contains owner-decision voting routes.
 
 ## Identity
@@ -12,6 +13,9 @@ The Wuxi Huishan property management admin H5 frontend is served locally through
 - Login used an admin account plus a graphic arithmetic captcha; a 2026-11-24 example was `8-5=?`, answer 3.
 - Login backend routes are `/prod-api/code` for base64 image captcha and `/prod-api/auth/login`; AES uses default configuration.
 - The deployment panel initially had no Huishan Property Management V1 entry, but HTTP login succeeded during task 3127 verification and the token was injected into the agent-browser session.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,7 @@
 # vite-build.mjs（实体记录）
+
+
+# vite-build.mjs
 vite-build.mjs is the custom Vite build script used by zhi2-web-admin.
 
 ## Build Command
@@ -6,7 +9,8 @@ vite-build.mjs is the custom Vite build script used by zhi2-web-admin.
 - The Vite config applies the build plugin, sets `outDir: rootDir + "/dist"` and `emptyOutDir: true`, uses esbuild minification when enabled, and records build-time/platform build info.
 
 ## Output Checks
-- On 2026-12-10 at 13:58:29, a real compile for the `门户` workspace wrote fresh `dist/index.html` and `dist/assets/` in `D:/repository/门户/dist`, with `version.json` at 13:58:12; an initial check found no submodule `dist/`, and exit=0 was confirmed.
+- 于 2026-12-10 at 13:58:29, a real compile for the `门户` workspace wrote fresh `dist/index.html` and `dist/assets/` in `D:/repository/门户/dist`, with `version.json` at 13:58:12; an initial check found no submodule `dist/`, and exit=0 was confirmed.
+
 
 <!-- MEMORY_FIELDS
 {

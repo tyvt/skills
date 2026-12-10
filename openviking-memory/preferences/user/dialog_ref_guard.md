@@ -1,4 +1,8 @@
+# 摘要
 - Dialog onClose should guard this.$refs['form'].resetFields() with a ref-existence check, or skip reset when dialogFormMode === 'view', because view mode renders DetailTemplate without a ref='form' zs-form so this.$refs.form is undefined.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

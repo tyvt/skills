@@ -1,4 +1,5 @@
-# Yuanqu G-Side 网关
+# 摘要
+# Yuanqu G-Side Gateway
 The Yuanqu benefit G-side development gateway is used for G-side API access.
 
 ## Access
@@ -10,6 +11,9 @@ The Yuanqu benefit G-side development gateway is used for G-side API access.
 - `/api/v2.0/system/auth/login` returned HTTP 401 "token cannot be empty".
 - `/api/v2.0/system/login` returned HTTP 401 "token cannot be empty".
 - `/api/v2.0/login` and `/api/login` returned HTTP 404.
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

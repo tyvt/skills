@@ -1,4 +1,5 @@
-# rerank memories.py（实体记录）
+# 摘要
+# rerank_memories.py
 A memory-pipeline script at `D:\repository\skills\scripts\memory-pipeline\rerank_memories.py` for consumer-layer reranking of OpenViking memory search results.
 
 ## Purpose
@@ -15,6 +16,9 @@ A memory-pipeline script at `D:\repository\skills\scripts\memory-pipeline\rerank
 ## Relations
 - Part of the skills memory-pipeline scripts.
 - Operates on OpenViking v0.5.5 memory stores.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

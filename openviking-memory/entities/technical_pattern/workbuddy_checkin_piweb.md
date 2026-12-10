@@ -1,4 +1,4 @@
-# WorkBuddy scheduled checkin migrated to pi-web via wbipc（记录）
+# 记录 WorkBuddy scheduled checkin migrated to pi-web via wbipc（记录）
 
 ---
 audit_status: valid

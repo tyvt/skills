@@ -1,4 +1,4 @@
-# Branch Status Dict Mismatch（记录）
+# 记录 Branch Status Dict Mismatch（记录）
 
 ---
 audit_status: valid

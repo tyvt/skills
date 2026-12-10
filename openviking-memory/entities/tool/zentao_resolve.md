@@ -1,4 +1,5 @@
-# zentao-resolve.mjs（实体记录）
+# 摘要
+# zentao-resolve.mjs
 The zentao-resolve.mjs script writes ZenTao bug resolutions through database gateway sequences.
 
 ## Command Use
@@ -18,6 +19,9 @@ The zentao-resolve.mjs script writes ZenTao bug resolutions through database gat
 ## Evidence Sequence
 - Show evidence to the user, obtain confirmation, upload and write back to storage, then clean local artifacts; `ERR` must stop the workflow and never be silently skipped.
 - zentao-resolve.mjs supports only `zt_bug` / `objectType='bug'` and cannot write back tasks.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

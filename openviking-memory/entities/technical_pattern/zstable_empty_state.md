@@ -1,4 +1,4 @@
-# zsTable Empty State Uses Element Default（记录）
+# 记录 zsTable Empty State Uses Element Default（记录）
 
 ---
 audit_status: valid

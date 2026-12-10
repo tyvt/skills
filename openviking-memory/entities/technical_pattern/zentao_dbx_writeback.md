@@ -1,4 +1,7 @@
-# 禅道 DBX Writeback
+# Zentao DBX Writeback（记录）
+
+
+# Zentao DBX Writeback
 Zentao DBX writeback uses direct SQL with zt_action when the HTTP API is blocked or manual edits are needed.
 
 ## Access And Paths
@@ -17,6 +20,7 @@ Zentao DBX writeback uses direct SQL with zt_action when the HTTP API is blocked
 
 ## Batch IDs
 - Before preallocating batch task IDs, run `SELECT MAX(id) FROM zt_task`; the 2026-11-25 baseline was 2805 and IDs 2806-2901 were preallocated; rerun the generator on mismatch.
+
 
 <!-- MEMORY_FIELDS
 {

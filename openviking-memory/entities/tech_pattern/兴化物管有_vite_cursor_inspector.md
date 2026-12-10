@@ -1,4 +1,4 @@
-# Vite Cursor Vue Inspector（记录）
+# 记录 Vite Cursor Vue Inspector（记录）
 
 ---
 audit_status: valid
@@ -17,6 +17,16 @@ verdict_note: 兴化物管 package.json 有 vite-plugin-vue-inspector，vite.con
 - 验证：提取自 source=cursor session=201b4044-01f8-481f-b99a-865806fff350
 - 文件：zhi1-web-admin/vite.config.js, zhi1-web-admin/package.json
 - 项目：兴化物管 zhi1-web-admin；代码基线：无
+
+<!-- MEMORY_FIELDS
+{
+  "category": "tech_pattern",
+  "name": "vite_cursor_inspector",
+  "source_extraction_id": "2df6cf0a466f49eb8a7ddc9e7c5b735d",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

@@ -1,4 +1,4 @@
-# zs-dialog scroll mode causes content clipping on specific branch（记录）
+# 记录 zs-dialog scroll mode causes content clipping on specific branch（记录）
 
 ---
 audit_status: valid

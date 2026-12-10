@@ -1,4 +1,4 @@
-# Receipt Button Outside Disabled Form（记录）
+# 记录 Receipt Button Outside Disabled Form（记录）
 
 ---
 audit_status: valid

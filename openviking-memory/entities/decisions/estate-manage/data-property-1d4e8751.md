@@ -1,4 +1,4 @@
-# Merge branch 'feature/feat-35603' into 'develop/v2.6.1'（记录）
+# 记录 Merge branch 'feature/feat-35603' into 'develop/v2.6.1'（记录）
 
 ---
 decision_id: estate-manage/data-property-1d4e8751

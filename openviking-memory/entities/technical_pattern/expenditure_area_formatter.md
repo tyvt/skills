@@ -1,4 +1,4 @@
-# Expenditure Contract Dialog Area Columns Lack Dictionary Formatter（记录）
+# 记录 Expenditure Contract Dialog Area Columns Lack Dictionary Formatter（记录）
 
 ---
 audit_status: valid

@@ -1,4 +1,4 @@
-# Singleton config page no id skips mixin request（记录）
+# 记录 Singleton config page no id skips mixin request（记录）
 
 ---
 audit_status: valid

@@ -1,4 +1,5 @@
-# C-End Backend And 数据库 Pitfalls
+# 摘要
+# C-End Backend And Database Pitfalls
 Verified backend compilation and database-query constraints for story1546 C-end leasing work.
 
 ## Backend Build
@@ -8,6 +9,10 @@ Verified backend compilation and database-query constraints for story1546 C-end 
 ## Database Checks
 - In Dameng DBX, `USER_COL_COMMENTS` has no `DATA_TYPE` column; use `USER_TAB_COLUMNS` for column queries.
 - DBX queries must include `connection_name`; Dameng column checks should use `ALL_TAB_COLUMNS`, and the `COMMENTS` column does not exist.
+
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

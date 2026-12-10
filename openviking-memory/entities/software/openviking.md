@@ -1,4 +1,5 @@
-# OpenViking（实体记录）
+# 摘要
+# OpenViking
 Local memory and knowledge service whose embedding path uses an Ollama model through LiteLLM.
 
 ## Runtime
@@ -15,6 +16,10 @@ Local memory and knowledge service whose embedding path uses an Ollama model thr
 ## Current Issue
 - On 2026-12-10, the user reported repeated crashes during embedding while CPU and memory appeared low.
 - The earlier concurrency mitigation max_concurrent=2 was already applied, and no final fix was confirmed in the recorded facts.
+
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

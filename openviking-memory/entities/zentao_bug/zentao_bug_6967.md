@@ -1,4 +1,4 @@
-# 禅道 Bug 6967
+# 记录 禅道 Bug 6967
 
 ---
 audit_status: valid

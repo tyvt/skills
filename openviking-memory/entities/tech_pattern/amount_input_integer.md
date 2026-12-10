@@ -1,4 +1,4 @@
-# Amount Input Integer Constraint（记录）
+# 记录 Amount Input Integer Constraint（记录）
 
 ---
 audit_status: valid

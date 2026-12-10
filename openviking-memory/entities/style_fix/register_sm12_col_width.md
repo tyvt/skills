@@ -1,4 +1,4 @@
-# Register sm-12 Column Width（记录）
+# 记录 Register sm-12 Column Width（记录）
 
 ---
 audit_status: valid

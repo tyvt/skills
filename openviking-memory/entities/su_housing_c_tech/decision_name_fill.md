@@ -1,4 +1,4 @@
-# Decision Option Records Lack Player Name Needs Detail API（记录）
+# 记录 Decision Option Records Lack Player Name Needs Detail API（记录）
 
 ---
 audit_status: valid

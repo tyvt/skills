@@ -1,4 +1,4 @@
-# 禅道 HTTP Resolution
+# 记录 禅道 HTTP Resolution
 
 ---
 audit_status: valid

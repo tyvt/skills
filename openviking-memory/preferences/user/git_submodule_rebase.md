@@ -1,4 +1,8 @@
+# 摘要
 - For git branches with many submodule pointer commits, such as `suzhou-shiqu-suzhufang-main-v2.1-mp` where 64 of 109 commits touch pointers, never run `git rebase`; keep the current clean state or use `git merge` instead.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

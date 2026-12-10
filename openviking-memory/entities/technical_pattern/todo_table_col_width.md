@@ -1,4 +1,4 @@
-# Subject column width unset triggers content-based measurement（记录）
+# 记录 Subject column width unset triggers content-based measurement（记录）
 
 ---
 audit_status: valid

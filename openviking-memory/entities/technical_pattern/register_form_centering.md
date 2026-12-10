@@ -1,4 +1,4 @@
-# Registration Page Narrow Form and Button Bar Must Center（记录）
+# 记录 Registration Page Narrow Form and Button Bar Must Center（记录）
 
 ---
 audit_status: valid

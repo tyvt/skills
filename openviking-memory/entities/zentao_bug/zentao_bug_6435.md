@@ -1,4 +1,4 @@
-# 禅道 Bug 6435
+# 记录 禅道 Bug 6435
 
 ---
 audit_status: valid

@@ -1,4 +1,4 @@
-# zs-operate-column Disabled Still Triggers Delete（记录）
+# 记录 zs-operate-column Disabled Still Triggers Delete（记录）
 
 ---
 audit_status: valid

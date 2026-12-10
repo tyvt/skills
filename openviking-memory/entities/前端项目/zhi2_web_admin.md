@@ -1,4 +1,4 @@
-# zhi2-web-admin（实体记录）
+# 记录 zhi2-web-admin（实体记录）
 
 ---
 audit_status: valid
@@ -22,6 +22,16 @@ verdict_note: 核验通过：产品2.0/zhi2-web-admin 存在，src/views/dataPro
 
 ## 项目归属
 - 所属项目代号：产品2.0
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端项目",
+  "name": "zhi2_web_admin",
+  "source_extraction_id": "219797852bbf4ca9af49c0cfb7160242",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

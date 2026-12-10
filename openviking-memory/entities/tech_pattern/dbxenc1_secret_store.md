@@ -1,4 +1,4 @@
-# DBX local secret store (dbxenc1)（记录）
+# 记录 DBX local secret store (dbxenc1)（记录）
 
 ---
 audit_status: valid

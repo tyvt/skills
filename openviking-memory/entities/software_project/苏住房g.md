@@ -1,4 +1,4 @@
-# Suzhou Housing G-end（记录）
+# 记录 Suzhou Housing G-end（记录）
 
 
 # Suzhou Housing G-end
@@ -49,6 +49,16 @@ The project is the Suzhou Housing G-end management H5 front end built around the
 }
 -->
 
+
+<!-- MEMORY_FIELDS
+{
+  "category": "software_project",
+  "name": "苏住房G",
+  "source_extraction_id": "188ebb4c8c2d4a09aac084bf12693b2e",
+  "version": 5,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

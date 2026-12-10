@@ -1,4 +1,5 @@
-# Uni-app Flex Button Width（记录）
+# 摘要
+# Uni-app Flex Button Width
 In uni-app H5, default `uni-button` auto margins shrink buttons inside a flex-column container instead of stretching them to full width.
 
 ## Symptom and Evidence
@@ -8,6 +9,9 @@ In uni-app H5, default `uni-button` auto margins shrink buttons inside a flex-co
 
 ## Fix
 - Adding `width:100%` (Tailwind `w-full`) to the card buttons makes them 366px with zero margins, matching the banner and the bottom button.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

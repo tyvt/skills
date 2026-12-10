@@ -1,4 +1,4 @@
-# cost-meter（实体记录）
+# 记录 cost-meter（实体记录）
 
 ---
 audit_status: valid
@@ -21,6 +21,16 @@ cost-meter 是 skills 仓库中的逐步用量与成本计量、熔断提醒技�
 - 来源：2026-11-10 bug6369 复盘；2026-11-10 工单 B（看门狗增强）
 - 随提交 86279dd0、d747b47c 合入 skills 仓库 main（仅提交未推送）
 - 遗留：selftest 夹具仍缺失未重跑；插件改动需重启 Web 后新会话生效（截至 2026-11-10）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "agent工具",
+  "name": "cost_meter",
+  "source_extraction_id": "05a10352d56d4bffae9e7b14f7dcfb13",
+  "version": 2,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

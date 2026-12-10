@@ -1,4 +1,4 @@
-# Announcement Read API（记录）
+# 记录 Announcement Read API（记录）
 
 ---
 audit_status: valid

@@ -1,4 +1,5 @@
-# Deploy Env Query（记录）
+# 摘要
+# Deploy Env Query
 Operational facts for the deploy-env skill's query_env.py in this environment.
 
 ## Query Usage
@@ -8,6 +9,9 @@ Operational facts for the deploy-env skill's query_env.py in this environment.
 ## Environment
 - The OPS shell is Bash, so PowerShell syntax such as `$env:` and `&` cannot be used; call Python directly.
 - For bug reproduction, addresses and accounts must be queried from the deployment panel first, never guessed.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

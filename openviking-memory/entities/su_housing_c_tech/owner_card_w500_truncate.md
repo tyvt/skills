@@ -1,4 +1,4 @@
-# Owner card w-500 truncates and background occludes text（记录）
+# 记录 Owner card w-500 truncates and background occludes text（记录）
 
 ---
 audit_status: valid

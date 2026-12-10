@@ -1,4 +1,4 @@
-# Edit Form Label Right Align（记录）
+# 记录 Edit Form Label Right Align（记录）
 
 ---
 audit_status: valid

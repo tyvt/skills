@@ -1,4 +1,5 @@
-# 禅道 任务 Writeback
+# 摘要
+# Zentao Task Writeback
 Zentao task writeback requires direct transaction SQL or a dedicated script because zentao-resolve.mjs only supports bugs.
 
 ## Required Updates
@@ -11,6 +12,9 @@ Zentao task writeback requires direct transaction SQL or a dedicated script beca
 ## Actions And Verification
 - Use `zt_action` objectType `task` actions `finished`, `recordworkhour`, and `assigned`.
 - SELECT-verify `status/consumed/left/assignedTo` before commit.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

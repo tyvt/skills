@@ -1,4 +1,4 @@
-# VoteRangeDialog nextStep Skips Form Validation（记录）
+# 记录 VoteRangeDialog nextStep Skips Form Validation（记录）
 
 ---
 audit_status: valid

@@ -1,5 +1,8 @@
-- 要求回测与实时决策 HTML 面板的展示标准与生产闸门及加仓逻辑严格对齐，最好由同一配置/数据源生成，避免展示过时导致验证失真。
-- 只读取 HTML 结果；即使生产逻辑正确，只要面板展示有误，就认为测试白费。
+（技术记忆摘要。）
+
+- Requires backtest and live-decision HTML panels to align their displayed criteria strictly with production gates and add-position logic, preferably generated from the same config/data source to avoid stale display distorting validation.
+- Only reads HTML results; considers testing wasted if the panel displays incorrectly, even when production logic is correct.
+
 
 <!-- MEMORY_FIELDS
 {

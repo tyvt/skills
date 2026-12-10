@@ -1,4 +1,4 @@
-# FaceStep White Screen from Empty Array Truthiness（记录）
+# 记录 FaceStep White Screen from Empty Array Truthiness（记录）
 
 ---
 audit_status: valid

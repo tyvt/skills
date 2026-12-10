@@ -1,4 +1,4 @@
-# zs-input-number（实体记录）
+# 记录 zs-input-number（实体记录）
 
 ---
 audit_status: valid
@@ -13,6 +13,16 @@ verdict_note: zs-input-number组件、zs-search-form、element-ui.scss在苏州V
 ## 实现
 - zs-input-number.vue 底层仍封装 el-input-number。
 - 同步 element-ui.scss 和 zs-search-form.vue 中的样式变更。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "vue_component",
+  "name": "zs_input_number",
+  "source_extraction_id": "e0181ed368f74bb2ace2c92ca2241393",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

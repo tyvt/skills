@@ -1,4 +1,4 @@
-# ListMixins Phone Query Pattern（记录）
+# 记录 ListMixins Phone Query Pattern（记录）
 
 ---
 audit_status: valid

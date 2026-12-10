@@ -1,4 +1,4 @@
-# ZS Table Column Width Pattern（记录）
+# 记录 ZS Table Column Width Pattern（记录）
 
 ---
 audit_status: valid

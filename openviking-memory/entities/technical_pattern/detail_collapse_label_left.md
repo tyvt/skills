@@ -1,4 +1,4 @@
-# Collapse Label-Left Bottom Spacing Reset（记录）
+# 记录 Collapse Label-Left Bottom Spacing Reset（记录）
 
 ---
 audit_status: valid

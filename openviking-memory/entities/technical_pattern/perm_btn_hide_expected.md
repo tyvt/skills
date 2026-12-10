@@ -1,4 +1,4 @@
-# Permission-Based Button Hiding Is Expected（记录）
+# 记录 Permission-Based Button Hiding Is Expected（记录）
 
 ---
 audit_status: valid

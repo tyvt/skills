@@ -1,4 +1,4 @@
-# 禅道 Bug 6911: rectification task PDF signature images
+# 记录 禅道 Bug 6911: rectification task PDF signature images
 
 ---
 audit_status: valid

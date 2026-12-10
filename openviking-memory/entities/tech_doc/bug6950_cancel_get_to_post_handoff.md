@@ -1,4 +1,4 @@
-# HANDOFF-CHAIN-bug6950-cancel-get-to-post-hop1（实体记录）
+# 记录 HANDOFF-CHAIN-bug6950-cancel-get-to-post-hop1（实体记录）
 
 ---
 audit_status: valid

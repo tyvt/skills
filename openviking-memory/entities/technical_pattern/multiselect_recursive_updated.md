@@ -1,4 +1,4 @@
-# MultiSelect recursive update via resetInputHeight in updated()（记录）
+# 记录 MultiSelect recursive update via resetInputHeight in updated()（记录）
 
 ---
 audit_status: valid

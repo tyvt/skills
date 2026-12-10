@@ -1,4 +1,4 @@
-# Refactor owner committee worker detail and index views to use account type instead of business type（记录）
+# 记录 Refactor owner committee worker detail and index views to use account type instead of business type（记录）
 
 ---
 decision_id: -/zhi2-web-admin-f9684ad3

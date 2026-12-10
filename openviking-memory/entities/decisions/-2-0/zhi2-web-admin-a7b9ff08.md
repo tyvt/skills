@@ -1,4 +1,4 @@
-# 文档：refactor: update table column properties to use 'function' i
+# 记录 文档：refactor: update table column properties to use 'function' i
 
 ---
 decision_id: -2-0/zhi2-web-admin-a7b9ff08

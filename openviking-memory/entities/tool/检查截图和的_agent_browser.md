@@ -1,4 +1,5 @@
-# Agent 浏览器
+# 摘要
+# Agent Browser
 Agent Browser is a browser automation CLI used in this workspace for H5 E2E checks, screenshots, network mocking, local UI validation, login, navigation, snapshots, and artifact validation.
 
 ## Sessions And Diagnostics
@@ -29,15 +30,8 @@ Agent Browser is a browser automation CLI used in this workspace for H5 E2E chec
 - Waits time out after 25 seconds by default; `--timeout` or `AGENT_BROWSER_DEFAULT_TIMEOUT` changes the default, and the `network` MCP tool profile covers network routes, request inspection, HAR, headers, credentials, and offline.
 
 
-<!-- MEMORY_FIELDS
-{
-  "category": "tool",
-  "name": "agent_browser",
-  "source_extraction_id": "61a47ba07888422db221139b4155cf56",
-  "version": 2,
-  "memory_type": "entities"
-}
--->
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

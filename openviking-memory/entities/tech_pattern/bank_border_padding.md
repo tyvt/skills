@@ -1,4 +1,4 @@
-# Bank List Fixed Column Border and Padding（记录）
+# 记录 Bank List Fixed Column Border and Padding（记录）
 
 ---
 audit_status: valid

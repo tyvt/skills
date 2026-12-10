@@ -1,4 +1,5 @@
-# Ollama（实体记录）
+# 摘要
+# Ollama
 Local model-serving software that runs LLM and embedding models, including models used by OpenViking.
 
 ## Current State
@@ -15,6 +16,10 @@ Local model-serving software that runs LLM and embedding models, including model
 - On 2026-12-10, the user reported that OpenViking embedding often crashed and suspected the Ollama vector model.
 - The user felt model CPU and memory usage was not high and asked whether performance could be improved.
 - OpenViking max_concurrent=2 was already active on 2026-12-10, so the earlier concurrency mitigation was not new.
+
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

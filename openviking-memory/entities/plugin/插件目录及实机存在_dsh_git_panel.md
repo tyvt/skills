@@ -1,4 +1,4 @@
-# 文档：@xbzbing/dsh-git-panel
+# 记录 文档：@xbzbing/dsh-git-panel
 
 ---
 audit_status: valid
@@ -21,6 +21,16 @@ verdict_note: 插件目录 C-\Users\Administrator\.dsh\profiles\web\node_modules
 ## 关系
 - 由导入 locale 子路径的 DSH 宿主插件 metadata loader 使用
 - 属于用户 deepseek-harness-default-workspace 的 web profile 环境的一部分
+
+<!-- MEMORY_FIELDS
+{
+  "category": "plugin",
+  "name": "dsh_git_panel",
+  "source_extraction_id": "7670a2c7a66142e191d3b0e7ad226ab9",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

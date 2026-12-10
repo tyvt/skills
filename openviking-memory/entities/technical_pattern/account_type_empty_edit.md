@@ -1,4 +1,4 @@
-# Account Type Empty Edit Enable（记录）
+# 记录 Account Type Empty Edit Enable（记录）
 
 ---
 audit_status: valid

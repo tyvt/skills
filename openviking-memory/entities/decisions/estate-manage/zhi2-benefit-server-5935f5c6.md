@@ -1,4 +1,4 @@
-# Merge branch 'feature/feat-33662-removeCheck' into 'suzhou-kunshan-benefit-dev-2.0.3'（记录）
+# 记录 Merge branch 'feature/feat-33662-removeCheck' into 'suzhou-kunshan-benefit-dev-2.0.3'（记录）
 
 ---
 decision_id: estate-manage/zhi2-benefit-server-5935f5c6

@@ -10,6 +10,19 @@ Cartão técnico com restrições reutilizáveis do frontend `D:\repository\园�
 - Não refazer análise de interfaces backend ②③, verificação de campos de `SysMsgVo`, nem leitura integral do ZenTao 106206; essas evidências estão no hop7.
 - Documentos de handoff: `D:/plan/家园区一网通办/HANDOFF-CHAIN-zt1497公示推送实施-hop8-20261208-0912.md` e `session-zt1497-hop9-planB-20261208-1045.md`.
 
+
+
+
+<!-- MEMORY_FIELDS
+{
+  "category": "padrão técnico",
+  "name": "zt1497_build_notes",
+  "source_extraction_id": "eda5fd6812734ec5a5fa9cfc8e74be9f",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
+
 <!-- MEMORY_FIELDS
 {
   "category": "padrão técnico",

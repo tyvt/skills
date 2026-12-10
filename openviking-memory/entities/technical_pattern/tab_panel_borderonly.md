@@ -1,4 +1,4 @@
-# Tab Embedded Panel Must Use borderOnly to Avoid Title Duplication（记录）
+# 记录 Tab Embedded Panel Must Use borderOnly to Avoid Title Duplication（记录）
 
 ---
 audit_status: valid

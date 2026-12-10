@@ -1,4 +1,5 @@
-# OpenViking Python SDK（记录）
+# 摘要
+# OpenViking Python SDK
 The OpenViking Python SDK client is installed locally and provides batch file operations used for memory auditing.
 
 ## Installation and Version
@@ -13,6 +14,9 @@ The OpenViking Python SDK client is installed locally and provides batch file op
 
 ## Environment Notes
 - Running Python from the cache directory printed memory-plugin background logs on every start (`generated_at=...`, `BATCHES_WRITTEN=1`) and pulled in shadow modules that broke `inspect`; moving the script to the system temp directory avoided the pollution.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

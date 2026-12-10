@@ -1,4 +1,4 @@
-# ImgCode display:contents divider fix（记录）
+# 记录 ImgCode display:contents divider fix（记录）
 
 ---
 audit_status: valid

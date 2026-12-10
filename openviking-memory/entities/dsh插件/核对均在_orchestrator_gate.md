@@ -1,4 +1,5 @@
-# orchestrator-gate（实体记录）
+# 摘要
+# orchestrator-gate
 DSH Web gateway plugin intercepts tool calls before execution and forces heavy work to orchestrator; source is at D:\repository\skills\dsh\orchestrator-gate.
 
 ## Rules And Config
@@ -27,15 +28,8 @@ DSH Web gateway plugin intercepts tool calls before execution and forces heavy w
 - Early commit: dsh/orchestrator-gate/ contained five files in commit 9acaf317, not pushed; audit status was valid on 2026-11-29T10:11:30+08:00 after confirming ctx.tools.guard, blockRootGrep, inject=["tools"], and selftest.mjs.
 
 
-<!-- MEMORY_FIELDS
-{
-  "category": "DSH插件",
-  "name": "orchestrator_gate",
-  "source_extraction_id": "7aa52e073fbd4aa68ed58d66be018390",
-  "version": 10,
-  "memory_type": "entities"
-}
--->
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

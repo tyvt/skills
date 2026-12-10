@@ -1,4 +1,4 @@
-# swiperComponent.vue constant unmounted error（记录）
+# 记录 swiperComponent.vue constant unmounted error（记录）
 
 ---
 audit_status: valid

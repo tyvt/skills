@@ -1,4 +1,4 @@
-# 禅道 Bug 6563
+# 记录 禅道 Bug 6563
 
 ---
 audit_status: valid

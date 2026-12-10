@@ -1,4 +1,4 @@
-# OpenViking Memory Server（记录）
+# 记录 OpenViking Memory Server（记录）
 
 ---
 audit_status: valid

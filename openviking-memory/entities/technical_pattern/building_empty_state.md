@@ -1,4 +1,4 @@
-# Building Empty State Plain Text（记录）
+# 记录 Building Empty State Plain Text（记录）
 
 ---
 audit_status: valid

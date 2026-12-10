@@ -1,10 +1,13 @@
 # Bug7043 Heatmap Clip Chain（记录）
-Handoff chain for chain_id=bug7043-heatmap-clip, created to finish Suzhou housing flood-screen heatmap clipping for Zentao bug7043 and terminated on 2026-11-27 after all seven hop14 todos were cleared.
+
+
+# Bug7043 Heatmap Clip Chain
+交接 chain for chain_id=bug7043-heatmap-clip, created to finish Suzhou housing flood-screen heatmap clipping for Zentao bug7043 and terminated on 2026-11-27 after all seven hop14 todos were cleared.
 
 ## Status and Rules
 - Audit: status valid, last checked 2026-11-28T23:22:53+08:00; Su Zhu Fang G `HeatMapPanel.vue` hit `applyDistrictClip`, consistent with the heatmap clipping fix.
 - Goal: clip the heatmap to the selected district boundary while preserving the whole-city outline; real-machine screenshot confirmation authorized commit/push and Zentao resolved/fixed writeback under the confirmation-means-submit rule.
-- Handoff documents used 9 sections and numbered todo clearing; termination depended on empty todos, not hop count, no hop was final, and hop14 correctly scheduled no next hop.
+- 交接 documents used 9 sections and numbered todo clearing; termination depended on empty todos, not hop count, no hop was final, and hop14 correctly scheduled no next hop.
 - The document specified maxHops=10 while session rules had no maximum; the chain followed document priority for continuity but stopped only when todos were empty.
 - Forbidden repeats were login, ECharts positioning, convertToPixel evidence, DBX bug query, initial plan review, and hop6-hop12 diagnosis; MSYS bash did not apply TZ (displayed 04:16 was UTC), so Shanghai time was converted explicitly.
 
@@ -12,7 +15,7 @@ Handoff chain for chain_id=bug7043-heatmap-clip, created to finish Suzhou housin
 - `areaOptions[0]` was the whole-district sentinel (`value=''`, `code=320508`); street items used 9-digit `value/code`; the whole-city fallback had `code=''`.
 - hop6 verified districts shape, `index.vue` value/code semantics, `applyDistrictClip` timing with async `areaOptions`/`districts`, and scope shape.
 - The original gap was at `HeatMapPanel.vue:269-277`, where `raw=''` prevented clipPath generation; hop6 normalized raw/9-digit codes, cleared clipping for no district match, and added `watch.districts` at `:99-108`.
-- hop6 changed `applyDistrictClip` at `HeatMapPanel.vue:269-289` without changing polygon path generation; verification passed single-file eslint, screen eslint, and `npm test` (buildTime 13:22:58, gitHash `3e7e33963`).
+- hop6 changed `applyDistrictClip` at `HeatMapPanel.vue:269-289` without changing polygon path generation; 验证 passed single-file eslint, screen eslint, and `npm test` (buildTime 13:22:58, gitHash `3e7e33963`).
 - Changes were in main checkout `develop/v2.6.2-suzhufang` and a screen-motion worktree; only `HeatMapPanel.vue` and `docs/flood/common-errors.md` were ours, while `ScreenHeader.vue`, `particles.js`, and `_review.json` were not included.
 
 ## Early Timeline
@@ -28,6 +31,7 @@ Handoff chain for chain_id=bug7043-heatmap-clip, created to finish Suzhou housin
 - hop9 doc `D:/plan/苏住房G/HANDOFF-CHAIN-bug7043-heatmap-clip-hop9-20261127-1337.md` scheduled hop10 at 13:38:20; hop10 confirmed the approved plan, baseline build 11:58 exit 0, added sx/sy conversion at `HeatMapPanel.vue:303-317`, passed eslint, wrote `HANDOFF-CHAIN-bug7043-heatmap-clip-hop10-20261127-1340.md`, and scheduled hop11 at 13:40:39 (`schedule-1562ac10…`).
 - hop11 was rejected with wrong submodule `16c89c9ce`/parent `1bc6f80c`, wrong screenshot fileID `24784`, and dist 13:47:57/`16c89c9ce`; hop13 (called hop12 by the reminder but hop13 by document priority) identified sx/sy, wrote `HANDOFF-CHAIN-bug7043-heatmap-clip-hop13-20261127-1416.md`, and scheduled hop14 at 14:21:47 (`schedule-5544f792…`, `session-47d24179…`).
 - hop14 passed baseline job `bash-9498645142fd412a` (exit 0, 50s), rebuilt via `bash-b2f36894621b4224` (exit 0, buildTime 14:24:48, dist newer than source 14:24:15), verified with session `bug7043-fix3-e91695ee90b8` and screenshot `C:/Users/Administrator/AppData/Local/Temp/zentao-7043/flood-gusu-mapzoom-20261127-142704.png` (five format checks), then completed commit/push, Zentao correction, cleanup, and chain termination; cost triggers were hop7 154k, hop8 153k, hop9 160k, hop10 151k, hop13 1.02M.
+
 
 <!-- MEMORY_FIELDS
 {

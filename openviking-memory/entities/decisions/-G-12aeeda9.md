@@ -1,4 +1,4 @@
-# Merge branch 'task-14787' into 'release/v1.11.0'（记录）
+# 记录 Merge branch 'task-14787' into 'release/v1.11.0'（记录）
 
 ---
 decision_id: -G-12aeeda9

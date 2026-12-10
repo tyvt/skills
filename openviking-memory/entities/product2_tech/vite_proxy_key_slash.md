@@ -1,4 +1,4 @@
-# Vite proxy key missing leading slash causes proxy failure（记录）
+# 记录 Vite proxy key missing leading slash causes proxy failure（记录）
 
 ---
 audit_status: valid

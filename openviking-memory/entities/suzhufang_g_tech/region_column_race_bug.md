@@ -1,4 +1,4 @@
-# Vue component reuse and async race cause column display chaos（记录）
+# 记录 Vue component reuse and async race cause column display chaos（记录）
 
 ---
 audit_status: valid

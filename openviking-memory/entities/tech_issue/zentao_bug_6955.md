@@ -1,4 +1,4 @@
-# 禅道 Bug 6955 Home Data Not Displaying
+# 记录 禅道 Bug 6955 Home Data Not Displaying
 
 ---
 audit_status: valid

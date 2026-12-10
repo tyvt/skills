@@ -1,4 +1,4 @@
-# Navbar.vue（实体记录）
+# 记录 Navbar.vue（实体记录）
 
 ---
 audit_status: valid
@@ -12,6 +12,16 @@ verdict_note: 实机核对：引用文件 2/2 在 D-/repository 命中，关键�
 ## 约定
 - 布局壳（layout/Navbar 等）禁止留任何面向 .el-dialog 这类公共标签的 :deep 定位/尺寸覆盖；为特定弹窗定制位置必须加专用 class。
 - 排查「弹窗位置不对」时先 grep 布局壳组件里的 `:deep(.el-dialog)` 残留，而非改弹窗本身。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端组件",
+  "name": "Navbar.vue",
+  "source_extraction_id": "bac00bb0f43c43b58b0b15478530d125",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

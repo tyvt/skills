@@ -1,4 +1,5 @@
-# agent-browser（实体记录）
+# 摘要
+# agent-browser
 agent-browser is a command-line browser automation tool that drives Chrome over CDP.
 
 ## Usage
@@ -18,6 +19,9 @@ agent-browser is a command-line browser automation tool that drives Chrome over 
 - With `--cdp`, `--auto-connect`, or policy-gated `tab_new`/`tab_close`, a wedged tab is left alone; close it or switch tabs manually.
 - `Target closed: CDP session ... detached` means the tab closed while a command ran, for example after `window.close()`; run `agent-browser tab`, switch to a remaining tab, and snapshot.
 - For black WebGPU screenshots, relaunch with `--webgpu`, wait for the first rendered frame, then capture.
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

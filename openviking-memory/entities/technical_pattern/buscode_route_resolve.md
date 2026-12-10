@@ -1,4 +1,4 @@
-# Enterprise Detail Page Hardcoded busCode Caused Change Exception（记录）
+# 记录 Enterprise Detail Page Hardcoded busCode Caused Change Exception（记录）
 
 ---
 audit_status: valid

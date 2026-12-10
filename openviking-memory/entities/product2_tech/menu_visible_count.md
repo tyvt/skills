@@ -1,4 +1,4 @@
-# Visible menu count must use .top-nav actual width excluding left padding（记录）
+# 记录 Visible menu count must use .top-nav actual width excluding left padding（记录）
 
 ---
 audit_status: valid

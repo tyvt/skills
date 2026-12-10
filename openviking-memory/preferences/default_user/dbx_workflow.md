@@ -1,12 +1,15 @@
-- 仅在查询或回写工作时阅读 DBX 参考材料，不要与主 skill 入口一起读。
-- 按现象、真实数据、代码的顺序排查根因。
-- 当字段名、枚举或响应结构不确定时，先核对表结构并查看一行样本，再读业务代码。
-- 同一连接与对象的相关查询合并为一条多语句 dbx_execute_query。
-- 对长文本，先取 LENGTH，计算分段数，并在一条 SQL 语句中取回全部片段；若仍被截断，改用 git log。
-- 对子任务或空描述，查询父任务与 zt_storyspec.spec。
-- 修改 bug 前先读 zt_action 评论；较晚的 commented 条目可能覆盖 steps，评论中的接口路径、入参和字段名必须逐字复制。
-- 跨项目复用时用 git log --grep=<keyword> 搜索。
-- 被禁止的 DBX 方式最多重试一次，然后改用其他 SQL 或工具。
+（技术记忆摘要。）
+
+- Read DBX reference material only for query or writeback work, not together with the main skill entry.
+- Investigate root causes in this order: symptom, real data, then code.
+- When field names, enums, or response structures are uncertain, verify the table structure and inspect a sample row before reading business code.
+- Merge related queries for the same connection and object into one multi-statement `dbx_execute_query`.
+- For long text, get `LENGTH`, compute the segment count, and retrieve all segments in one SQL statement; if it is still truncated, switch to `git log`.
+- For child tasks or empty descriptions, query the parent task and `zt_storyspec.spec`.
+- Read `zt_action` comments before editing a bug; later `commented` entries can override `steps`, and endpoint paths, inputs, and field names in comments must be copied verbatim.
+- For cross-project reuse, search with `git log --grep=<keyword>`.
+- Retry a prohibited DBX approach at most once; then switch SQL or tool.
+
 
 <!-- MEMORY_FIELDS
 {

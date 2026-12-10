@@ -1,4 +1,4 @@
-# Building number display prioritizes buildingNo with buildingCode fallback（记录）
+# 记录 Building number display prioritizes buildingNo with buildingCode fallback（记录）
 
 ---
 audit_status: valid

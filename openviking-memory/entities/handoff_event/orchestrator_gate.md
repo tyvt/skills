@@ -1,4 +1,4 @@
-# orchestrator gate
+# orchestrator gate（记录）
 The 2026-12-09 orchestrator-gate behavior is a handoff validation pitfall.
 
 ## Requirement
@@ -9,7 +9,6 @@ The 2026-12-09 orchestrator-gate behavior is a handoff validation pitfall.
 ## Response
 - List the todos, then retry the write or edit.
 - No build is needed.
-
 
 <!-- MEMORY_FIELDS
 {

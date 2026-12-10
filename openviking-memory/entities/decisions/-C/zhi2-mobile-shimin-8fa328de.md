@@ -1,4 +1,4 @@
-# feat: add QR code scanning functionality and update header actions（记录）
+# 记录 feat: add QR code scanning functionality and update header actions（记录）
 
 ---
 decision_id: -C/zhi2-mobile-shimin-8fa328de

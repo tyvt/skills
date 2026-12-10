@@ -1,4 +1,4 @@
-# Refactor Hamburger component to use an image instead of SVG icon（记录）
+# 记录 Refactor Hamburger component to use an image instead of SVG icon（记录）
 
 ---
 decision_id: -2-0/zhi2-web-admin-9ee6d337

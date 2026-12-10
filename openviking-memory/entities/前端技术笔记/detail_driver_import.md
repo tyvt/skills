@@ -1,4 +1,4 @@
-# Detail Driver Import（记录）
+# 记录 Detail Driver Import（记录）
 
 ---
 audit_status: valid
@@ -19,6 +19,16 @@ verdict_note: 太仓G maintainDecision/detail.vue 中 mfcontractguardDriver、fu
 - 验证证据：src=太仓G/009.md
 - 涉及文件：zhi1-web-admin/src/views/estate/maintainDecision/detail.vue、directives/formatter/money.js、ownerDecision/detail.vue、components/AmountInput/index.vue、fundUsageKs/driver.js
 - 所属项目：太仓G；来源会话：8f9057d0-7dbf-4966-9b52-d5d8411e8e4b；代码基线：none
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端技术笔记",
+  "name": "detail_driver_import",
+  "source_extraction_id": "753a048e5c3947b4b939168968e98562",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

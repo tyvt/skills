@@ -1,4 +1,5 @@
-# Wuxi Xishan V2 zhi2-web-admin（记录）
+# 摘要
+# Wuxi Xishan V2 zhi2-web-admin
 Wuxi Xishan V2 zhi2-web-admin is a real-estate management submodule used to fix frontend/backend defects and write results to ZenTao.
 
 ## Build and Toolchain
@@ -27,15 +28,8 @@ Wuxi Xishan V2 zhi2-web-admin is a real-estate management submodule used to fix 
 - curl gateway resolved to `192.168.1.80/.30`, different from the local machine, but the local direct call reproduced the empty result; making `decisionRangeIds` non-empty requires changing the ID-number matching logic in self-check, which touches security hardening from the previous chain and needs user confirmation; ZenTao 7192 about building-number fuzz search in vote details is recorded in `zentao_bug_7192`, and ZenTao 7194 about double-encrypted ID numbers is recorded in `zentao_bug_7194`.
 
 
-<!-- MEMORY_FIELDS
-{
-  "category": "project",
-  "name": "wuxi_xishan_v2",
-  "source_extraction_id": "3c816f58d79646ceb6a11c41e0550a4c",
-  "version": 8,
-  "memory_type": "entities"
-}
--->
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

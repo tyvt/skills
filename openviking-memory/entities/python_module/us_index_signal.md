@@ -1,4 +1,5 @@
-# us index signal.py（实体记录）
+# 摘要
+# us_index_signal.py
 The `us_index_signal.py` module is the fund repository signal module that renders US index DCA buy-amount fields during signal evaluation.
 
 ## Context
@@ -9,6 +10,9 @@ The `us_index_signal.py` module is the fund repository signal module that render
 - At line 143, it builds `buy_line` with the literal template `??ǰ??Ͷ?????????? {amount:.0f} ?Ԫ`.
 - At lines 169-171, it assigns `amount` to `signal_eval["buy_amount"]`, `signal_eval["buy_amount_base"]`, and `signal_eval["buy_amount_effective"]`.
 - At line 172, it builds `signal_eval["buy_amount_line"]` with the literal template `??????: **{amount:.0f} ?Ԫ**`.
+
+
+（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {

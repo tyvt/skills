@@ -1,4 +1,5 @@
-# yangyan（实体记录）
+# 摘要
+# yangyan
 A colleague on the Suzhufang project who creates ZenTao tasks and receives them back after completion.
 
 ## Role
@@ -7,6 +8,9 @@ A colleague on the Suzhufang project who creates ZenTao tasks and receives them 
 
 ## Relations
 - Works with tiany, who completes tasks and returns them to yangyan for confirmation.
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

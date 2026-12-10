@@ -1,4 +1,7 @@
 # Huishan Phase II G zhi2-web-admin（记录）
+
+
+# Huishan Phase II G zhi2-web-admin
 Wuxi Huishan Phase 2G (Product 2.0) is a property-service platform admin frontend; defects are tracked and written back in Zentao.
 
 ## Repository
@@ -11,9 +14,10 @@ Wuxi Huishan Phase 2G (Product 2.0) is a property-service platform admin fronten
 - Fund allot list path was `/benefit/pubAllotNotice`, detail path was `/{id}?formMode=view`; direct detail entry was bounced to `#/index`; dev `getRouters` returned 500, so dist static routes were used; dev had state=0008/9999 revocable documents such as `2077233286180032514`; the list API needed a token and the dev-slot account worked.
 
 ## Work Items
-- After defect fixes, write back to Zentao; handled items include bug 6939 (hide the "Approval" button in the parking toolbar), task 2768 (maintenance vote URL), and bug 6972 (required bank-branch validation, fixed/verified/committed on 2026-11-25).
+- After defect fixes, write back to Zentao; handled items include bug 6939 (hide the "Approval" button in the parking toolbar), task 2768 (maintenance vote URL), and bug 6972 (required bank-branch validation, fixed/verified/提交ted on 2026-11-25).
 - Detailed work for bug 6950 is in entity `bug_6950_cancel_request_method`; bug 6677 is in `bug_6677_position`; task 2908 is in `zentao_2908_account_unfreeze`.
 - Zentao task 3229 (list-field custom display) is detailed in entity `task_3229`; its implementation and writeback context were split out on 2026-12-09, and build/push completion was recorded as separate events.
+
 
 <!-- MEMORY_FIELDS
 {

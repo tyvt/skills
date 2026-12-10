@@ -1,4 +1,4 @@
-# fix(MaintainResultDialog): ensure percentage calculations handle zero values correctly（记录）
+# 记录 fix(MaintainResultDialog): ensure percentage calculations handle zero values correctly（记录）
 
 ---
 decision_id: -G/zhi1-web-admin-78197e27

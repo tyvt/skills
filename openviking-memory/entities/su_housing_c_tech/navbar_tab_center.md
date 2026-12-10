@@ -1,4 +1,4 @@
-# Nav-Bar Slot Tab-Line Left Align Causing Tab Not Centered（记录）
+# 记录 Nav-Bar Slot Tab-Line Left Align Causing Tab Not Centered（记录）
 
 ---
 audit_status: valid

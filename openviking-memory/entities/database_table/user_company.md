@@ -1,4 +1,5 @@
-# T SYS USER COMPANY（实体记录）
+# 摘要
+# T_SYS_USER_COMPANY
 `T_SYS_USER_COMPANY` is the COMMON_FRAMEWORK user-company association table with ten columns.
 
 ## BIGINT Columns
@@ -10,6 +11,9 @@
 
 ## Time Columns
 - `LAST_ENTER_TIME` is TIMESTAMP.
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

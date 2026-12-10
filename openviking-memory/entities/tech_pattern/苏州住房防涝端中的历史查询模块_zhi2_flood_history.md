@@ -1,4 +1,4 @@
-# zhi2-flood-history（实体记录）
+# 记录 zhi2-flood-history（实体记录）
 
 ---
 audit_status: valid
@@ -21,6 +21,16 @@ verdict_note: flood.ts 含 inspectionRowToRecord/fetchHistoryRemote/countHistory
 
 ## 测试
 - remote-mode 测试通过 mock `request` 锁定 `bizState`→`status` 映射以及列表/详情筛选分离逻辑
+
+<!-- MEMORY_FIELDS
+{
+  "category": "tech_pattern",
+  "name": "zhi2_flood_history",
+  "source_extraction_id": "27e5be11847d4ae6a086674ed801460c",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

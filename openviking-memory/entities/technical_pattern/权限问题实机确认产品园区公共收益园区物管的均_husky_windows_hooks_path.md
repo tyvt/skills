@@ -1,4 +1,4 @@
-# husky windows hooks path（实体记录）
+# 记录 husky windows hooks path（实体记录）
 
 ---
 audit_status: valid
@@ -24,6 +24,16 @@ verdict_note: Windows husky shim 权限问题：实机确认 产品2.0/园区公
 ## 证据
 - 于 2026-11-27 在 zhi2-web-admin 的 `develop/v2.6.2-portal` 上、执行 `portal-banner-align` 期间观察到；覆盖之后，submodule 和 parent 的提交与推送均成功落地。
 - submodule 的提交先使用了 `--no-verify`，然后在 `prepare-commit-msg` 失败后使用了 hooksPath 覆盖；push 也使用了 hooksPath 覆盖。
+
+<!-- MEMORY_FIELDS
+{
+  "category": "technical_pattern",
+  "name": "husky_windows_hooks_path",
+  "source_extraction_id": "40dea65c38824568897df0ae2fd40fc5",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

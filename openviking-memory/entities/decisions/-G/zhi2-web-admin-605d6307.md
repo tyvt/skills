@@ -1,4 +1,4 @@
-# refactor(propertyManager): standardize labels for property service personnel（记录）
+# 记录 refactor(propertyManager): standardize labels for property service personnel（记录）
 
 ---
 decision_id: -G/zhi2-web-admin-605d6307

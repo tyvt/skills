@@ -1,4 +1,4 @@
-# Paste Image Auto-upload Pattern（记录）
+# 记录 Paste Image Auto-upload Pattern（记录）
 
 ---
 audit_status: valid

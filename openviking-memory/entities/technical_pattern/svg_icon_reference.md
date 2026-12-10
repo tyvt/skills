@@ -1,4 +1,4 @@
-# SVG Icon Direct 参考
+# 记录 SVG Icon Direct 参考
 
 ---
 audit_status: valid

@@ -1,4 +1,4 @@
-# Refactor routing and enhance component interactions for building management（记录）
+# 记录 Refactor routing and enhance component interactions for building management（记录）
 
 ---
 decision_id: -/zhi2-web-admin-8e971613

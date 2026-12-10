@@ -1,4 +1,4 @@
-# Whitelist $get sends GET causing 405 on POST interface（记录）
+# 记录 Whitelist $get sends GET causing 405 on POST interface（记录）
 
 ---
 audit_status: valid

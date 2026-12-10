@@ -1,5 +1,4 @@
-# Merge branch 'fix/fix-sync1812' into 'develop/v2.5.1'（记录）
-
+# 摘要
 ---
 decision_id: estate-manage-v3-731c7be2-bug_fix
 source_repo: estate-manage-v3
@@ -16,6 +15,10 @@ memory_type: bug_fix
 sync
 
 See merge request zhishu/estate-manage!187
+
+
+
+（正文技术细节保留英文。）
 
 <!-- MEMORY_FIELDS
 {

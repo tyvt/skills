@@ -1,4 +1,4 @@
-# PresaleProgressDialog.vue（实体记录）
+# 记录 PresaleProgressDialog.vue（实体记录）
 
 ---
 audit_status: valid
@@ -20,6 +20,16 @@ verdict_note: 苏州市房地产监测V3 中 PresaleProgressDialog.vue 命中 sn
 ## 关联
 - 所属项目：苏州市房地产监测V3（szfc-v3）
 - 相关Bug：禅道6297（2026-11-06修复）
+
+<!-- MEMORY_FIELDS
+{
+  "category": "前端组件",
+  "name": "presale_progress_dialog",
+  "source_extraction_id": "8ded1a65a371411082bf410429dac993",
+  "version": 1,
+  "memory_type": "entities"
+}
+-->
 
 <!-- MEMORY_FIELDS
 {

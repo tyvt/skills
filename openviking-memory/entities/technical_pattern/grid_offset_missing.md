@@ -1,4 +1,4 @@
-# Grid Offset Missing Causes Column Misalignment（记录）
+# 记录 Grid Offset Missing Causes Column Misalignment（记录）
 
 ---
 audit_status: valid
