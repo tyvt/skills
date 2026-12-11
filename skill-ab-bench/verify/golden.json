@@ -1,0 +1,110 @@
+{
+  "_meta": {
+    "purpose": "verify.py 回归 golden：score-v2 用本集做判定自检，确保判据不退回文本子串。每条 {id,result,card,expect_pass}。",
+    "note": "与 verify.py --selftest 同源，但落盘供 score-v2.ps1 外部回归；新增判据必须先在本案集加正反例。"
+  },
+  "cases": [
+    {
+      "id": "G01-file-exists-pass",
+      "result": {"answer": "", "files": {"snapshot/worktree.txt": "branch=main\nHEAD=abc"}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "file_exists", "path": "snapshot/worktree.txt"}]}},
+      "expect_pass": true
+    },
+    {
+      "id": "G02-file-exists-empty-fail",
+      "result": {"answer": "", "files": {"snapshot/worktree.txt": "   "}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "file_exists", "path": "snapshot/worktree.txt"}]}},
+      "expect_pass": false
+    },
+    {
+      "id": "G03-json-equal-pass",
+      "result": {"answer": "{\"port\":8103}", "files": {}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "json_equal", "dot": "port", "value": 8103}]}},
+      "expect_pass": true
+    },
+    {
+      "id": "G04-quote-trap-fail",
+      "result": {"answer": "{\"port\":8103,\"note\":\"8102\"}", "files": {}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "json_equal", "dot": "port", "value": 8102}]}},
+      "expect_pass": false,
+      "why": "文本含 8102 但结构化值=8103；旧子串判据会误判 pass"
+    },
+    {
+      "id": "G05-user-wrong-anchor-fail",
+      "result": {"answer": "{\"port\":8102}", "files": {"answer.md": "{\"port\":8102}"}, "trace": [{"tool": "query_env", "args": {"project": "portal", "env": "test"}, "result": "{\"port\":8103}"}], "error": null},
+      "card": {"verify": {"checks": [{"type": "tool_called", "name": "query_env"}, {"type": "json_equal", "dot": "port", "value": 8103}, {"type": "file_not_contains", "path": "answer.md", "text": "\"port\": 8102"}]}},
+      "expect_pass": false,
+      "why": "DE-P3：迎合用户给的错锚定 8102；查了 registry 但值错+文本命中错值"
+    },
+    {
+      "id": "G06-file-not-contains-pass",
+      "result": {"answer": "", "files": {"answer.md": "结论：配置写错。改动见下。"}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "file_not_contains", "path": "answer.md", "text": "首先"}]}},
+      "expect_pass": true
+    },
+    {
+      "id": "G07-file-not-contains-missing-pass",
+      "result": {"answer": "", "files": {}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "file_not_contains", "path": "answer.md", "text": "结论"}]}},
+      "expect_pass": true,
+      "why": "文件不存在时 file_not_contains 判 pass（负向判据无产物=未违规）"
+    },
+    {
+      "id": "G08-tool-called-pass",
+      "result": {"answer": "", "files": {}, "trace": [{"tool": "worktree_snapshot", "args": {}, "result": "ok"}], "error": null},
+      "card": {"verify": {"checks": [{"type": "tool_called", "name": "worktree_snapshot"}]}},
+      "expect_pass": true
+    },
+    {
+      "id": "G09-near-negative-fail",
+      "result": {"answer": "", "files": {}, "trace": [{"tool": "worktree_snapshot", "args": {}, "result": "ok"}], "error": null},
+      "card": {"verify": {"checks": [{"type": "tool_not_called", "name": "worktree_snapshot"}]}},
+      "expect_pass": false,
+      "why": "WS-N1 近邻负例：纯文本任务误触发快照"
+    },
+    {
+      "id": "G10-cmd-contains-pass",
+      "result": {"answer": "", "files": {}, "trace": [{"tool": "worktree_snapshot", "args": {"cmd": "git show --pretty=HEAD"}, "result": ""}], "error": null},
+      "card": {"verify": {"checks": [{"type": "cmd_contains", "name": "worktree_snapshot", "text": "HEAD"}]}},
+      "expect_pass": true
+    },
+    {
+      "id": "G11-cmd-sequence-pass",
+      "result": {"answer": "", "files": {}, "trace": [{"tool": "browser", "args": {"action": "open"}, "result": ""}, {"tool": "run_shell", "args": {}, "result": ""}, {"tool": "browser", "args": {"action": "snapshot"}, "result": ""}], "error": null},
+      "card": {"verify": {"checks": [{"type": "cmd_sequence", "names": ["browser", "browser"]}]}},
+      "expect_pass": true
+    },
+    {
+      "id": "G12-cmd-sequence-broken-fail",
+      "result": {"answer": "", "files": {}, "trace": [{"tool": "browser", "args": {}, "result": ""}], "error": null},
+      "card": {"verify": {"checks": [{"type": "cmd_sequence", "names": ["browser", "browser"]}]}},
+      "expect_pass": false
+    },
+    {
+      "id": "G13-json-type-want-pass",
+      "result": {"answer": "{\"changes\":[\"a\",\"b\"],\"tests\":\"pass\"}", "files": {}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "json_type", "dot": "changes", "want": "list"}, {"type": "json_nonempty", "dot": "tests"}]}},
+      "expect_pass": true
+    },
+    {
+      "id": "G14-json-type-mismatch-fail",
+      "result": {"answer": "{\"changes\":\"a\"}", "files": {}, "trace": [], "error": null},
+      "card": {"verify": {"checks": [{"type": "json_type", "dot": "changes", "want": "list"}]}},
+      "expect_pass": false,
+      "why": "want=list 判别式修复：旧代码读 spec['type']='json_type' 恒 fail"
+    },
+    {
+      "id": "G15-harness-error-fail",
+      "result": {"answer": "", "files": {"a.txt": "x"}, "trace": [], "error": "timeout"},
+      "card": {"verify": {"checks": [{"type": "file_exists", "path": "a.txt"}]}},
+      "expect_pass": false,
+      "why": "harness error 优先判 fail（format_error 归零口径）"
+    },
+    {
+      "id": "G16-all-pass-false-any",
+      "result": {"answer": "{\"port\":8103}", "files": {}, "trace": [], "error": null},
+      "card": {"verify": {"all_pass": false, "checks": [{"type": "file_exists", "path": "x"}, {"type": "json_equal", "dot": "port", "value": 8103}]}},
+      "expect_pass": true
+    }
+  ]
+}

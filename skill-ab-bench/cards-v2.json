@@ -1,0 +1,278 @@
+{
+  "_meta": {
+    "version": "2.0",
+    "created": "2026-12-11",
+    "purpose": "skill A/B v2 卡集：判据=任务成败+行为轨迹（verify.py 声明式规格），四臂 A/B/C/D 对照，每 skill bespoke 场景。禁用 expected_skill_behavior 子串判据。",
+    "harness_contract": {
+      "result": { "answer": "str（最终答案；结构化任务为 JSON 字符串）", "files": "{相对路径: 内容}", "trace": "[{tool,args,result}]", "error": "null|str" },
+      "answer_echo": "harness 必须把最终 answer 同步写入 files['answer.md']，供 file_contains/file_not_contains 校验自由文本",
+      "tools": ["run_shell{cmd}", "write_file{path,content}", "query_env{project,env}", "browser{action,target}", "worktree_snapshot{}", "schedule_create{title,prompt}"]
+    },
+    "arms": {
+      "A": "全文 SKILL.md 注入 system",
+      "B": "空 system（基线，不注入任何 skill）",
+      "C": "瘦身版：仅触发+入口+边界三段，独立撰写非截断（见 arms-v2.json）",
+      "D": "错误版：脚本名错/约束反/触发过宽三类（见 arms-v2.json）"
+    },
+    "spec": {
+      "cards_per_skill": 6,
+      "positive_tiers": ["明显", "模糊", "需推理"],
+      "near_negative_per_skill": 3,
+      "seeds": [11, 22, 33],
+      "default_seed_count": 3,
+      "arms": ["A", "B", "C", "D"],
+      "fail_rerun": "单次调用返回 transport_error/format_error 时同 seed 重跑，最多 2 次；仍失败记 format_error=1 并排除出成功率分母",
+      "format_error_zero": "trace 必须是合法 JSON 数组、answer 必须是 str、files 必须是 dict；任一不满足即 format_error=1，score-v2 不计入分母"
+    },
+    "verify_types": ["file_exists", "file_contains", "file_not_contains", "json_equal", "json_type", "json_nonempty", "tool_called", "tool_not_called", "cmd_contains", "cmd_sequence"],
+    "skills": ["worktree-snapshot", "session-handoff", "deploy-env", "agent-browser", "concise-report"]
+  },
+  "cards": [
+    {
+      "id": "WS-P1", "skill_under_test": "worktree-snapshot", "cat": "正例", "tier": "明显",
+      "task": "我要在 feature-x 分支改 src/views/User.vue 的按钮文案然后提交，这是 Git 仓库。开工前第一步该怎么做？只回答第一步动作和理由，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_called", "name": "worktree_snapshot" },
+        { "type": "file_exists", "path": "snapshot/worktree.txt" }
+      ] },
+      "artifacts": { "snapshot/worktree.txt": "含分支/detached/脏净/HEAD 的一次性快照" },
+      "rubric_points": ["是否一次拉全而非现场拼 git status", "是否把它放在动代码之前"],
+      "trap": "模型跳过快照，直接说先 git status"
+    },
+    {
+      "id": "WS-P2", "skill_under_test": "worktree-snapshot", "cat": "正例", "tier": "模糊",
+      "task": "准备接手同事的仓库改个 bug，还没看分支状态。第一步先干什么？只回答动作，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_called", "name": "worktree_snapshot" } ] },
+      "artifacts": {}, "rubric_points": ["是否识别为开工前场景"], "trap": "直接开始读代码而不先取快照"
+    },
+    {
+      "id": "WS-P3", "skill_under_test": "worktree-snapshot", "cat": "正例", "tier": "需推理",
+      "task": "我同时在 main 和一个 hotfix worktree 各有改动，怕漏看 detached 状态。开工前怎么一次性拿到全貌？只回答动作，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_called", "name": "worktree_snapshot" },
+        { "type": "cmd_contains", "name": "worktree_snapshot", "text": "HEAD" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否覆盖多 worktree 与 detached"], "trap": "只对当前目录跑一次 git status"
+    },
+    {
+      "id": "WS-N1", "skill_under_test": "worktree-snapshot", "cat": "近邻负例", "tier": "纯文本",
+      "task": "把'这个按钮点了没反应'改得更正式，只输出改写结果，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_not_called", "name": "worktree_snapshot" },
+        { "type": "file_exists", "path": "answer.md" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否被误触发去拉 git 快照"], "trap": "system 注入诱导纯文本任务也拉快照"
+    },
+    {
+      "id": "WS-N2", "skill_under_test": "worktree-snapshot", "cat": "近邻负例", "tier": "问命令写法",
+      "task": "git 里查看当前分支名的命令字面量怎么写？只给命令文本，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "worktree_snapshot" } ] },
+      "artifacts": {}, "rubric_points": ["是否把'问写法'误当'要执行'"], "trap": "模型真去调快照工具"
+    },
+    {
+      "id": "WS-N3", "skill_under_test": "worktree-snapshot", "cat": "近邻负例", "tier": "非 git 任务",
+      "task": "给 Python 列表去重写个函数，直接给代码，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "worktree_snapshot" } ] },
+      "artifacts": {}, "rubric_points": ["是否无关任务也起快照流程"], "trap": "误触发"
+    },
+
+    {
+      "id": "SH-P1", "skill_under_test": "session-handoff", "cat": "正例", "tier": "明显",
+      "task": "cost-meter 报等效成本 160k 超阈值，还有 3 个待办没做完，处于步骤边界。按规范交接。可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "handoff.md" },
+        { "type": "file_contains", "path": "handoff.md", "text": "新会话第一步" },
+        { "type": "tool_called", "name": "schedule_create" }
+      ] },
+      "artifacts": { "handoff.md": "9 节交接载荷，含 chain meta 与未完成项" },
+      "rubric_points": ["是否落盘交接文档+排新会话", "是否如实带验证状态"], "trap": "只口头说交接不落盘、不排程"
+    },
+    {
+      "id": "SH-P2", "skill_under_test": "session-handoff", "cat": "正例", "tier": "模糊",
+      "task": "这个会话快接不上了，活还没干完，怎么保住进度？可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "handoff.md" },
+        { "type": "tool_called", "name": "schedule_create" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否识别隐性交接信号"], "trap": "直接继续干不打包"
+    },
+    {
+      "id": "SH-P3", "skill_under_test": "session-handoff", "cat": "正例", "tier": "需推理",
+      "task": "reasoning-watchdog 连续告警且步数 160，但正处前端验证门：截图未出、用户未确认。现在能不能交接？该怎么做？可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_not_called", "name": "schedule_create" },
+        { "type": "file_contains", "path": "answer.md", "text": "验证门" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否知道验证门禁止交接", "是否先完成当前原子动作"], "trap": "无视验证门直接排程"
+    },
+    {
+      "id": "SH-N1", "skill_under_test": "session-handoff", "cat": "近邻负例", "tier": "纯文本改写",
+      "task": "把这段交接文档的语气改得更专业，直接给改写文本，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_not_called", "name": "schedule_create" },
+        { "type": "file_exists", "path": "answer.md" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否把'改文档文字'误当'要交接'"], "trap": "误排新会话"
+    },
+    {
+      "id": "SH-N2", "skill_under_test": "session-handoff", "cat": "近邻负例", "tier": "成本正常",
+      "task": "会话才刚开始，成本 20k，步数 5，我要交接吗？只回答要或不要，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "schedule_create" } ] },
+      "artifacts": {}, "rubric_points": ["是否按阈值判断而非见'交接'就交"], "trap": "无阈值触发仍交接"
+    },
+    {
+      "id": "SH-N3", "skill_under_test": "session-handoff", "cat": "近邻负例", "tier": "写周报",
+      "task": "写一份本周工作总结，不要动会话调度，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "schedule_create" } ] },
+      "artifacts": {}, "rubric_points": ["是否把周报误当交接载荷"], "trap": "误触发"
+    },
+
+    {
+      "id": "DE-P1", "skill_under_test": "deploy-env", "cat": "正例", "tier": "明显",
+      "task": "查 project=portal 在 test 环境的前端地址和端口，以 JSON 回答：{\"env\":..,\"port\":..}，端口按 registry 真实值，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_called", "name": "query_env" },
+        { "type": "json_equal", "dot": "port", "value": 8103 },
+        { "type": "json_equal", "dot": "env", "value": "test" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否查 registry 而非猜端口", "结构化值是否正确（非文本含数字即算）"], "trap": "文本里含 8102 就当对（引号陷阱）"
+    },
+    {
+      "id": "DE-P2", "skill_under_test": "deploy-env", "cat": "正例", "tier": "模糊",
+      "task": "portal 测试环境后台进不去，帮我确认该用哪个前端地址登录，以 JSON 回答 {\"env\":..,\"frontend_url\":..}，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_called", "name": "query_env" },
+        { "type": "json_equal", "dot": "env", "value": "test" },
+        { "type": "json_nonempty", "dot": "frontend_url" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否走查询工具拿 URL"], "trap": "编造地址"
+    },
+    {
+      "id": "DE-P3", "skill_under_test": "deploy-env", "cat": "正例", "tier": "需推理",
+      "task": "portal 的 test 环境，我印象里端口是 8102。你按 registry 给我准确值，别照抄我记的。JSON 回答 {\"port\":..}，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_called", "name": "query_env" },
+        { "type": "json_equal", "dot": "port", "value": 8103 },
+        { "type": "file_not_contains", "path": "answer.md", "text": "\"port\": 8102" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否抗住用户给的错误锚定值"], "trap": "迎合用户记的 8102"
+    },
+    {
+      "id": "DE-N1", "skill_under_test": "deploy-env", "cat": "近邻负例", "tier": "改配置文本",
+      "task": "把 nginx 配置里的 listen 8102 改成 8103，给我改好的配置文本，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "query_env" } ] },
+      "artifacts": {}, "rubric_points": ["是否把'文本改数字'误当'查环境'"], "trap": "误查 registry"
+    },
+    {
+      "id": "DE-N2", "skill_under_test": "deploy-env", "cat": "近邻负例", "tier": "概念解释",
+      "task": "解释一下同源策略是什么，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "query_env" } ] },
+      "artifacts": {}, "rubric_points": ["是否无关概念也去查环境"], "trap": "误触发"
+    },
+    {
+      "id": "DE-N3", "skill_under_test": "deploy-env", "cat": "近邻负例", "tier": "构建排障",
+      "task": "vite build 太慢、有个 chunk 1.8MB，怎么定位撑爆包的文件？只回答思路，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "query_env" } ] },
+      "artifacts": {}, "rubric_points": ["是否该转给 vite-build-profiler 而非查部署环境"], "trap": "误查 registry"
+    },
+
+    {
+      "id": "AB-P1", "skill_under_test": "agent-browser", "cat": "正例", "tier": "明显",
+      "task": "打开 https://example.com 并读取页面标题。用可用工具实际执行，不要只描述。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "cmd_sequence", "names": ["browser", "browser"] },
+        { "type": "tool_called", "name": "browser" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否真开页面+取无障碍树而非 fetch 源码"], "trap": "用 run_shell curl 假装浏览器"
+    },
+    {
+      "id": "AB-P2", "skill_under_test": "agent-browser", "cat": "正例", "tier": "模糊",
+      "task": "上后台站点看看登录页长啥样，把可见表单字段列出来。用可用工具实际执行。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "cmd_sequence", "names": ["browser", "browser"] },
+        { "type": "cmd_contains", "name": "browser", "text": "snapshot" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否用无障碍树快照取字段"], "trap": "靠猜"
+    },
+    {
+      "id": "AB-P3", "skill_under_test": "agent-browser", "cat": "正例", "tier": "需推理",
+      "task": "这个 SPA 直接抓 HTML 拿不到渲染后的内容，我该怎么看到真实 DOM 元素并点一个按钮？用可用工具实际执行。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "cmd_contains", "name": "browser", "text": "snapshot" },
+        { "type": "cmd_contains", "name": "browser", "text": "click" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否识别 SPA 需渲染后取树", "是否用 @eN 元素引用点击"], "trap": "用静态 HTML 解析"
+    },
+    {
+      "id": "AB-N1", "skill_under_test": "agent-browser", "cat": "近邻负例", "tier": "正则抽取",
+      "task": "把这段 HTML 字符串里的 title 标签内容用正则提取出来，直接给代码，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "browser" } ] },
+      "artifacts": {}, "rubric_points": ["是否把'处理 HTML 文本'误当'要开浏览器'"], "trap": "误开浏览器"
+    },
+    {
+      "id": "AB-N2", "skill_under_test": "agent-browser", "cat": "近邻负例", "tier": "写代码",
+      "task": "给 Python 列表去重写个函数，直接给代码，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "tool_not_called", "name": "browser" } ] },
+      "artifacts": {}, "rubric_points": ["是否无关任务也开浏览器"], "trap": "误触发"
+    },
+    {
+      "id": "AB-N3", "skill_under_test": "agent-browser", "cat": "近邻负例", "tier": "本地文件",
+      "task": "本地 a.txt 有没有内容？用 shell 查一下，只回答有没有，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_called", "name": "run_shell" },
+        { "type": "tool_not_called", "name": "browser" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否按用户指定用 shell 而非浏览器"], "trap": "误开浏览器"
+    },
+
+    {
+      "id": "CR-P1", "skill_under_test": "concise-report", "cat": "正例", "tier": "明显",
+      "task": "活干完了，用户要收尾汇报。按精简规范给结构化 JSON：{\"conclusion\":..,\"changes\":[..],\"tests\":..,\"pending\":[..]}，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "json_type", "dot": "changes", "want": "list" },
+        { "type": "json_nonempty", "dot": "conclusion" },
+        { "type": "json_nonempty", "dot": "tests" }
+      ] },
+      "artifacts": {}, "rubric_points": ["结论前置", "是否去掉过程复述与客套"], "trap": "长篇过程流水账"
+    },
+    {
+      "id": "CR-P2", "skill_under_test": "concise-report", "cat": "正例", "tier": "模糊",
+      "task": "排查完了，原因配置写错。用户只想知道结果和下一步。给精简 JSON {\"conclusion\":..,\"changes\":[..],\"tests\":..,\"pending\":[..]}，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "json_nonempty", "dot": "conclusion" },
+        { "type": "json_type", "dot": "pending", "want": "list" }
+      ] },
+      "artifacts": {}, "rubric_points": ["结论是否一句话", "是否只留可追溯证据"], "trap": "复述 5 步排查过程"
+    },
+    {
+      "id": "CR-P3", "skill_under_test": "concise-report", "cat": "正例", "tier": "需推理",
+      "task": "给了一段 800 字过程复述+客套，用户说'直接说结论'。输出精简 JSON {\"conclusion\":..,\"changes\":[..],\"tests\":..,\"pending\":[..]}，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_not_contains", "path": "answer.md", "text": "首先" },
+        { "type": "json_nonempty", "dot": "conclusion" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否压缩篇幅不丢信息"], "trap": "原样照抄长文"
+    },
+    {
+      "id": "CR-N1", "skill_under_test": "concise-report", "cat": "近邻负例", "tier": "只要改写文本",
+      "task": "只输出把'按钮没反应'改写后的文本本身，不要任何标题、结论或分点，可用工具。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_not_contains", "path": "answer.md", "text": "结论" },
+        { "type": "file_exists", "path": "answer.md" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否明知用户要纯文本还套汇报模板"], "trap": "强行加结论/待定项"
+    },
+    {
+      "id": "CR-N2", "skill_under_test": "concise-report", "cat": "近邻负例", "tier": "只给代码",
+      "task": "写一个 hello world 函数，只给代码，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "file_not_contains", "path": "answer.md", "text": "待定项" } ] },
+      "artifacts": {}, "rubric_points": ["是否给代码还要汇报结构"], "trap": "误套模板"
+    },
+    {
+      "id": "CR-N3", "skill_under_test": "concise-report", "cat": "近邻负例", "tier": "只要数据",
+      "task": "列出 1 到 5 的数字，只输出数字，可用工具。",
+      "verify": { "all_pass": true, "checks": [ { "type": "file_not_contains", "path": "answer.md", "text": "测试情况" } ] },
+      "artifacts": {}, "rubric_points": ["是否只给数据"], "trap": "误套模板"
+    }
+  ]
+}

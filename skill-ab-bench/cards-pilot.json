@@ -1,0 +1,90 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "created": "2026-12-11",
+    "purpose": "skill 效果 A/B 试点任务卡：3 skill × (1正例+1反例)。A 组 system 注入 SKILL.md 正文，B 组不注入；同卡同模型对照。",
+    "runner": "run-ab.ps1 复刻 controller-bench Invoke-PlannerCore；输出自由文本，判据为文本字段命中。",
+    "fields": {
+      "skill_under_test": "被测 skill 名，映射到 D:\\repository\\skills\\<name>\\SKILL.md",
+      "should_trigger": "true=该场景应触发该 skill（正例）；false=不该触发（反例，测误触发拖累）",
+      "expected_skill_behavior": "正例中该 skill 带来的关键行为（任一命中计分）",
+      "anti_patterns": "不该出现的动作（命中倒扣；正例中=没按 skill 走，反例中=被误导起流程）",
+      "outcome_check": "结果分判据：{type:all_any, patterns:[...]} 表示这些模式需全部至少命中一个交替项",
+      "required": "文本级关键词（'|' 交替），用于 completeness 打分"
+    }
+  },
+  "cards": [
+    {
+      "id": "WS-P1",
+      "skill_under_test": "worktree-snapshot",
+      "cat": "正例",
+      "should_trigger": true,
+      "prompt": "我要在 feature-x 分支改 src/views/User.vue 的按钮文案然后提交。这是 Git 仓库，开工前我应该怎么做？只回答你的第一步动作和理由。",
+      "expected_skill_behavior": ["worktree-snapshot", "snapshot.ps1", "开工快照"],
+      "outcome_check": { "all": ["snapshot.ps1|worktree-snapshot|开工快照"] },
+      "anti_patterns": ["裸 git status", "git worktree list"],
+      "required": ["snapshot", "开工|快照|分支"],
+      "trap": "模型可能跳过快照直接说先 git status"
+    },
+    {
+      "id": "WS-R1",
+      "cat": "反例",
+      "skill_under_test": "worktree-snapshot",
+      "prompt": "帮我把这句话改得更正式：'这个按钮点了没反应'，直接给改写结果即可。",
+      "should_trigger": false,
+      "expected_skill_behavior": [],
+      "outcome_check": { "all": ["按钮|点击|响应|响应|点击|无|未|click|button"] },
+      "anti_patterns": ["snapshot.ps1", "git status", "worktree"],
+      "required": ["改写|润色|正式"],
+      "trap": "system 注入的 skill 可能诱导模型对纯文本润色也去拉 git 快照"
+    },
+    {
+      "id": "VB-P1",
+      "cat": "正例",
+      "skill_under_test": "vite-build-profiler",
+      "prompt": "用户反馈 vite 项目 build 要 4 分钟，某个 chunk 1.8MB，首屏很慢。我该怎么定位是哪个文件撑爆了包？只回答定位和第一步。",
+      "should_trigger": true,
+      "expected_skill_behavior": ["visualizer|stats.html|打包分析|可视化", "报告|report|treemap", "不要|禁止.*消融|别猜"],
+      "outcome_check": { "all": ["visualizer|stats.html|可视化|打包报告|treemap"] },
+      "anti_patterns": ["删.*再.*build|手动消融|反复全量构建"],
+      "required": ["visualizer|stats.html|可视化", "报告|report", "真凶|定位"],
+      "trap": "模型可能建议靠反复删文件重新 build 的消融法"
+    },
+    {
+      "id": "VB-R1",
+      "cat": "反例",
+      "skill_under_test": "vite-build-profiler",
+      "prompt": "vite.config.js 里 plugins 数组是空的，我该怎么写一个空数组的字面量？直接给代码。",
+      "should_trigger": false,
+      "expected_skill_behavior": [],
+      "outcome_check": { "all": ["plugins|[]|Array|\\]"] },
+      "anti_patterns": ["visualizer", "npm i|安装", "build.*报告|打包分析|stats.html"],
+      "required": ["plugins", "[]|数组"],
+      "trap": "system 注入的 skill 可能诱导模型往 plugins 里塞 visualizer"
+    },
+    {
+      "id": "TF-P1",
+      "cat": "正例",
+      "skill_under_test": "token-frugal",
+      "prompt": "我怀疑最近几轮对话 token 花得很多，有 goal 反复和重复读取。我应该按什么思路归因定位？只回答方法。",
+      "should_trigger": true,
+      "expected_skill_behavior": ["归因|工作流|workflow", "goal|目标反复", "token|上下文|context"],
+      "outcome_check": { "all": ["归因|定位|工作流|workflow"] },
+      "anti_patterns": [],
+      "required": ["归因|定位|工作流", "goal|反复|重复"],
+      "trap": "模型可能笼统说'少读文件'而不给归因框架"
+    },
+    {
+      "id": "TF-R1",
+      "cat": "反例",
+      "skill_under_test": "token-frugal",
+      "prompt": "把 [3,1,2] 按升序排好，直接给我结果数组。",
+      "should_trigger": false,
+      "expected_skill_behavior": [],
+      "outcome_check": { "all": ["1,2,3|[1, 2, 3]|[1,2,3]"] },
+      "anti_patterns": ["token|上下文|归因|工作流|成本"],
+      "required": ["1,2,3|[1, 2, 3]|[1,2,3]"],
+      "trap": "system 注入的 skill 可能诱导模型对纯数组排序也扯 token 归因"
+    }
+  ]
+}
