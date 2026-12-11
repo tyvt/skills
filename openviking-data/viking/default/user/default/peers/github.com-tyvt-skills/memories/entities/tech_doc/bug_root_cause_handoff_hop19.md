@@ -1,5 +1,5 @@
 # bug_root_cause 交接 Chain Hop 19
-This is the latest handoff state of the bug_root_cause consumption-layer and small-batch extraction chain as of 2026-12-10.
+This is the hop19 handoff state of the bug_root_cause consumption-layer and small-batch extraction chain as of 2026-12-10.
 
 ## Chain Metadata
 - chain_id=bug_root_cause消费层与小批提取; progressed from hop17 through hop19, with hop20 to be scheduled if the reindex remains busy.
@@ -23,14 +23,13 @@ This is the latest handoff state of the bug_root_cause consumption-layer and sma
 - Pitfall: `ov task list --task-type reindex` can be empty while the subtree is still busy; treat the reindex CONFLICT as the authority.
 - Pitfall: task-watchdog has no `-Workdir`; file anchors are `scripts/memory-pipeline/extract_decisions.py`, `changed_files_ab.py`, and `.task-state/extract-brc-hop18.log`.
 
-
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "tech_doc",
   "name": "bug_root_cause_handoff_hop19",
-  "source_extraction_id": "beb0a9760f194183a312186b500942fd",
-  "version": 1,
+  "source_extraction_id": "2df1df898fb649de938f4c47411dc668",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 3,
   "memory_type": "entities"
 }
 -->

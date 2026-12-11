@@ -1,34 +1,40 @@
-# Story1546 Lease H5 Environment（记录）
-Local integration environment and verification record for the story1546 lease H5 project, separate from the general Sufang V3 integration environment.
+# Story1546 租赁 H5 项目
+Story1546 租赁 H5 项目的仓库、后端联调入口与关联记录，独立于通用的苏服办 V3 联调环境。
 
-## Repository And Runtime
-- Frontend repository is `D:/repository/苏州市区租赁一件事H5`; package name is `suzhou-lease-one-thing-h5`, version `1.0.0`, private, described as "苏州市区租赁一件事 C端 H5 (Story1546 苏服办个人住房租赁备案)".
-- Scripts are `dev:h5` = `uni -p h5`, `build:h5` = `uni build -p h5`, and `build` = `uni build -p h5`; engines require Node `>=22.12.0`.
-- `src/api/request.js` reads `VITE_BASE_API`; on 2026-12-09 `.env` was created and a background `build:h5` was started to embed the API base.
-- Observed dependencies include `@dcloudio/uni-app`, `@dcloudio/uni-components`, and `@dcloudio/uni-h5` at `3.0.0-5030920261208002`, `@dcloudio/uni-ui` `1.5.12`, `pinia` `2.0.36`, and `vue` `3.4.21`.
-- Dev dependencies include `@dcloudio/vite-plugin-uni` `3.0.0-5030920261208001`, `@dcloudio/uni-cli-shared` and `@dcloudio/uni-stacktracey` `3.0.0-5030920261208002`, `@dcloudio/types` `3.4.31`, `sass` `1.109.0`, and `vite` `5.2.8`; `@dcloudio/uni-push` is overridden to `3.0.0-5030920261208001`.
+## 仓库与运行
+- 前端仓库 `D:/repository/苏州市区租赁一件事H5`，包名 `suzhou-lease-one-thing-h5`，版本 `1.0.0`，private，描述为“苏州市区租赁一件事 C端 H5 (Story1546 苏服办个人住房租赁备案)”。
+- 脚本：`dev:h5`=`uni -p h5`、`build:h5`=`uni build -p h5`、`build`=`uni build -p h5`；engines 要求 Node `>=22.12.0`。
+- 2026-12-09 创建 `.env` 并后台启动 `build:h5` 以嵌入 API 基址。
 
-## Bootstrap And UI Verification
-- `vite.config.js` registers `@dcloudio/vite-plugin-uni` through `plugins: [uni()]`; `src/main.js` creates a Vue SSR app, installs Pinia, and returns it.
-- `src/App.vue` logs "苏州市区租赁一件事 H5 启动" on launch and uses a transparent `.app-root` slot so each page controls its own `max-w-[390px] mx-auto` layout and background.
-- On 2026-12-09, UI verification used `http://127.0.0.1:8202/?cb=1653#/pages/leaseContract/index` with an agent-browser viewport of 390x844; without `VITE_BASE_API` injection, the homepage showed a request-failure toast.
-- Visible Vue literals plus the request-failure toast were judged a data-binding gap rather than a layout defect; the login/405 route conclusion was not recorded at the time, and story1546 independent screenshots were generated later that day.
+## 后端联调
+- 后端 C 端代码位置、接口设计文档、接口行为与 service 层结构详见 `story1546_backend_cend`。
 
-## Related Work
-- Scroll-lock details are stored in `scroll_lock_fix`; placeholder-visibility work in `placeholder_css_task`; commit/workspace cleanup in `build_commit_state`.
-- Page behavior is stored in `lease_contract_index` and `add_person_info`; global visual tokens in `lease_design_tokens` and UI copy in `lease_ui_content`; workflow gates in `change_plan_gate`.
-- Tailwind/PostCSS setup and Material Icons replacement are stored in `tailwind_setup`.
+## 关联记录
+- 滚动锁定见 `scroll_lock_fix`，占位符可见性见 `placeholder_css_task`，提交/工作区清理见 `build_commit_state`。
+- 页面行为见 `lease_contract_index` 与 `add_person_info`；全局视觉令牌见 `lease_design_tokens`，UI 文案见 `lease_ui_content`；工作流守卫见 `change_plan_gate`。
+- Tailwind/PostCSS 配置与 Material Icons 替换见 `tailwind_setup`。
+- C端页面真实接口对接任务（取消 Mock、对接 /leaseContract/c）见 `cend页面真实接口对接任务`。
+- 承租人保存对象字段见 `lessee_save_dto`。
+- 我的备案列表字段核查见 `我的备案列表字段核查`。
+- C 端产权核验表单字段映射与申请身份字段不一致问题见 `lease_contract_mapping`。
+- C端办理进度与共有人保存对象见 `租赁合同C端后端DTO`。
+- 延续登记保存对象见 `延续登记保存对象`。
+- stepLeaser 租赁信息保存与回填改造（2026-12-11）见 `stepLeaser_save_backfill`。
+- stepTenantry 当事人区静态稿改动态渲染（2026-12-11）见 `stepTenantry_parties_dynamic`。
+- stepAnnex 附件提交对接排查（2026-12-11）见 `stepAnnex_submit_integration`。
+- C端真实接口对接首跳验收（2026-12-11，chain_id=cend-real-api-all-pages）见 `cend真实接口对接首跳验收`。
+- C端上传链路查证（2026-12-11，承 cend-real-api-all-pages 链）见 `cend上传链路查证`。
 
 <!-- MEMORY_FIELDS
 {
   "category": "租赁H5环境",
   "name": "story1546_lease_h5",
-  "source_extraction_id": "6aac1e20576a46b08c955bada4434e6d",
+  "source_extraction_id": "4dfdb5c072a54f5882a5d0731b5f940c",
   "source_extraction_ids": [
     "c7a702b5fadd4ae2a1e68b36f63588da",
     "fe24d887fe5342169556eb7cb71eb47a"
   ],
-  "version": 5,
+  "version": 25,
   "memory_type": "entities"
 }
 -->

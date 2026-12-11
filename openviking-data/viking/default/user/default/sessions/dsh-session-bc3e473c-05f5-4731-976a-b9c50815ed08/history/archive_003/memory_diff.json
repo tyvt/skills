@@ -1,0 +1,48 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-bc3e473c-05f5-4731-976a-b9c50815ed08/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T04:57:05.757045+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/队列与锁文件清理恢复.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 按历史 SOP 执行 OpenViking 队列恢复：先停服，期间因 queue.db 被其他进程占用导致 ReadAllBytes 失败，随后清理队列与 .ovlock 并重启验收。用户创建脚本 D:\\repository\\skills\\scripts\\memory-pipeline\\ov_recover_bugfix_queue.py 执行恢复，结果为 ovlock_removed=1、queue_rows_touched=0，健康检查返回 status=ok、healthy=true、version=0.5.5、auth_mode=dev。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 采用历史 SOP：停服 → 清理队列与 `.ovlock` → 重启 → 验收 find。\n**user [peer=github.com-tyvt-skills]**: magic:\ntable queue_metadata\n  cols ['queue_name', 'created_at', 'last_updated']\ntable queue_messages\n  cols ['id', 'queue_name', 'message_id', 'data', 'timestamp', 'status', 'processing_started_at', 'created_at']\ntable sqlite_sequence\n  cols ['name', 'seq']\n[stderr]\nMethodInvocationException: Exception calling \"ReadAllBytes\" with \"1\" argument(s): \"The process cannot access the file 'C:\\Users\\Administrator\\.openviking\\data\\_system\\queue\\queue.db' because it is being used by another process.\"\n**user [peer=github.com-tyvt-skills]**: <path>C:\\Users\\Administrator\\.openviking\\ovcli.settings.conf</path>\n<type>file</type>\n<content>\n1: {\n2:   \"language\": \"en\"\n3: }\n\n(End of file - total 3 lines)\n</content>\n**assistant [peer=github.com-tyvt-skills]**: 停服后清理 `queue_messages` 与 `.ovlock`，再重启并验收。\n**user [peer=github.com-tyvt-skills]**: <path>D:\\repository\\skills\\scripts\\memory-pipeline\\ov_recover_bugfix_queue.py</path>\n<type>file</type>\n<content>\nCreated file\n</content>\n**user [peer=github.com-tyvt-skills]**: 200\novlock_removed=1\nqueue_rows_touched=0\n{\"status\":\"ok\",\"healthy\":true,\"version\":\"0.5.5\",\"auth_mode\":\"dev\"}..."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/僵尸任务批量取消.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 用户创建脚本 D:\\repository\\skills\\scripts\\memory-pipeline\\ov_cancel_tasks_disk.py，先把任务目录备份到 C:\\Users\\Administrator\\.openviking\\data\\viking\\default\\_system\\tasks\\default.bak-before-restart-20261211-114724，再定位到正确存储位置 tasks\\default（而非备份目录），将 5 个僵尸任务标记取消：admin_reindex 任务 3f67ce4a 以及 content_write 任务 90779ff3、921d84ec、692097e4、afe5e354，patched=5 且健康检查 ok。复核显示任务 692097e4 与 3f67ce4a 的 status 和 stage 均为 cancelled，error 记为\"手动清理僵尸 2026-12-11\"。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 正在将任务 JSON 标记为已取消（正确存储位置已找到）。\n**user [peer=github.com-tyvt-skills]**: <path>D:\\repository\\skills\\scripts\\memory-pipeline\\ov_cancel_tasks_disk.py</path>\n<type>file</type>\n<content>\nCreated file\n</content>\n**user [peer=github.com-tyvt-skills]**: backup C:\\Users\\Administrator\\.openviking\\data\\viking\\default\\_system\\tasks\\default.bak-before-restart-20261211-114724\ncancelled 3f67ce4a-f8eb-4cc1-be8f-37bace6e2719.json admin_reindex viking://user/default/memories/entities/bug_fix/estate-manage\ncancelled 90779ff3-bfdf-4704-a2fb-cc7d27bb5423.json content_write viking://user/default/memories/entities/bug_fix/estate-manage/common-utils-770ad\ncancelled 921d84ec-e6f2-46f0-9dda-c4a7d80cd4d4.json content_write viking://user/default/memories/entities/bug_fix/estate-manage/common-utils-16cb7\ncancelled 692097e4-6723-4288-84cd-816eae5dab39.json content_write viking://user/default/memories/entities/bug_fix/estate-manage/common-utils-048de\ncancelled afe5e354-e74d-4807-b9eb-360a7e8444f6.json content_write viking://user/default/memories/entities/bug_fix/estate-manage/common-utils-3f09a\npatched=5\nhealth ok\n**user [peer=github.com-tyvt-skills]**: task_id             692097e4-6723-4288-84cd-816eae5dab39\ntask_type           content_write\nstatus              cancelled\ncreated_at          1796958562.6103098\nupdated_at          1796960847.810609\nprocessing_seconds  null\nresource_id         viking://user/default/memories/entities/bug_fix/estate-manage/common-utils-048defb2-bug_fix.md\nmeta                {\"mode\":\"replace\"}\nstage               cancelled\nresult              null\nerror               手动清理僵尸 2026-12-11\ncreated_at_iso      2026-12-11T03:09:22.610310+00:00\nupdated_at_iso      2026-12-11T03:47:27.810609+00:00\n\ntask_id             3f67ce4a-f8eb-4cc1-be8f-37bace6e2719\ntask_type           admin_reindex\nstatus              cancelled\ncreated_at          1796958709.3507297\nupdated_at          1796960847.8096094\nprocessing_seconds  null\nresource_id         viking://user/default/memories/entities/bug_fix/estate-manage\nmeta                {}\nstage               cancelled\nresult              null\nerror               手动清理僵尸 2026-12-11\ncreated_at_iso      2026-12-11T03:11:49.350729+00:00\nupdated_at_iso      2026-12-11T03:47:27.809609+00:00\n\npool 3 hit False\npool44060 3 hit False"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/僵尸任务恢复流程.md",
+                "memory_type": "entities",
+                "after": "# OpenViking 僵尸任务恢复流程\n用于恢复 OpenViking 队列卡死、残留锁文件与僵尸任务的运维流程，包含历史 SOP 与两个可复用脚本。\n\n## 标准流程\n- 历史 SOP：停服 → 清理队列与 `.ovlock` → 重启 → 验收 find。\n- 恢复脚本 `ov_recover_bugfix_queue.py` 位于 `D:\\repository\\skills\\scripts\\memory-pipeline\\`，停服后清理 queue_messages 与 `.ovlock` 再重启验收。\n\n## 僵尸任务取消\n- 取消脚本 `ov_cancel_tasks_disk.py` 位于 `D:\\repository\\skills\\scripts\\memory-pipeline\\`，把任务 JSON 的 status 与 stage 改为 cancelled，error 写为「手动清理僵尸 YYYY-MM-DD」。\n- 任务 JSON 的正确存储位置是 `C:\\Users\\Administrator\\.openviking\\data\\viking\\default\\_system\\tasks\\default`，备份目录 `default.bak-*` 下的副本不生效。\n- 取消前先备份任务目录，取消后核对任务状态并做健康检查。\n\n## 已知坑点\n- queue.db 被其他进程占用时 ReadAllBytes 失败，必须先停服再清理。\n- 通过 PowerShell 调用脚本若使用输入重定向会报「Input redirection is not supported」并退出。\n- 排查时 `dbx` 工具不可用，需在脚本里用 sqlite3 直接查库。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/组件记录/lease_home_list_render.md",
+                "memory_type": "entities",
+                "after": "# 备案首页列表渲染\n记录苏州市区租赁一件事H5 备案首页列表不显示、z-paging 依赖打包与单屏布局修复。\n\n## 问题与排查\n- 2026-12-11，租赁备案首页列表不显示但接口正常返回数据；排查认为 dist 未打包 z-paging、页面只剩空壳标签，easycom 未生效。\n- pages.json 通过 easycom.custom 将 ^z-paging$ 映射到 z-paging/components/z-paging/z-paging.vue。\n- 2026-12-11 再次读取 package.json，确认依赖包含 z-paging ^2.8.8。\n- 处理方向：在 src/pages/leaseContract/index.vue 显式导入 z-paging 组件替代 easycom，先跑 build 基线再重建验证。\n\n## 布局修复\n- z-paging 默认 fixed:true 全屏固定会使列表在独立滚动容器滚动、遮挡导航栏并使筛选栏 sticky 吸顶失效。\n- 修复为设 :fixed=\"false\"、页面 flex 纵向布局加 height:100vh、列表区 flex:1; min-height:0 仅在剩余空间滚动，参考 stockHouse/index.vue。\n- 2026-12-11，用户反馈备案首页超出一屏、希望限制在单屏内（见「备案首页超出屏幕反馈」事件）。\n- 当前 src/pages/leaseContract/index.vue 根容器为 lease-home h-screen max-w-[390px] mx-auto flex flex-col overflow-hidden（CSS height:100vh; overflow:hidden）。\n- 顶部横幅、统计卡和「我的备案申请」标题为 shrink-0；列表区 lease-home__list flex-1 min-h-0 内嵌 z-paging（:fixed=false、:use-page-scroll=false、height=100%、default-page-size=10）；底部「发起备案申请」按钮为 shrink-0。\n\n## 组件导入\n- 同日该文件已显式 import ZPaging from 'z-paging/components/z-paging/z-paging.vue'。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术记录/lease_h5_real_api.md",
+                "memory_type": "entities",
+                "after": "# 租赁 H5 真实接口\n记录苏州市区租赁一件事H5 备案首页接口数据渲染、真实接口调用与 Mock 排查结果。\n\n## 接口渲染\n- 2026-12-11，src/pages/leaseContract/index.vue 已显式 import { mine } from '../../api/leaseContract'。\n- 列表由 fetchMineList({pageNo,pageSize}) 调 mine() 更新 dataList/counts，并由 z-paging :fetch 驱动。\n- 模板改为 v-for=\"item in dataList\" 渲染备案卡片，使用 item.houseAddress、applicantLabel(item.applicantType)、formatApplyMeta(item)，不再是写死静态卡片。\n\n## 用户要求与计划\n- 2026-12-11，用户要求首页改为对接接口数据渲染；助手计划先查 z-paging 依赖与后端分页，再实现接口绑定和列表区内滚动（见「备案首页接口数据渲染改造」事件）。\n\n## Mock 排查\n- 2026-12-11，用户要求取消 Mock 状态、所有页面对接真实接口。\n- 对 src 全量检索 mock/MOCK/useMock/VITE_*MOCK/假数据 得到 0 命中。\n- src/api/request.js 经 VITE_BASE_API 调用 uni.request。\n- src/api/leaseContract.js 各接口均走 /leaseContract/c 真实路径且前端不传 userId。\n- 项目无独立 Mock 层需要移除。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/bug_fix/common_utils_bug44060.md",
+                "memory_type": "entities",
+                "after": "# common-utils bug 44060 修复合并\nestate-manage/common-utils 仓库的 bug 44060 修复分支于 2026-05-08 合并到 develop/v2.6.1。\n\n## 提交信息\n- 提交 SHA：048defb25a8a404c6b979b40a2cffbd7b7c237c2\n- 决策 ID：estate-manage/common-utils-048defb2-bug_fix\n- 去重键：bug_fix:aa26fd60b39798eb\n- 创建日期：2026-05-08\n\n## 关联与来源\n- 禅道问题 44060：http://zentao.zhi.com/bug-view-44060.html\n- 合并请求：zhishu/basic-module/common-utils!5\n- 源分支 fix/bug44060 合并到目标分支 develop/v2.6.1\n- 源仓库：estate-manage/common-utils"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 6,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

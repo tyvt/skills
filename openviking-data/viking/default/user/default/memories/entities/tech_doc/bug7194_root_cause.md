@@ -22,15 +22,14 @@
 
 ## 修复方向状态
 - 2026-12-03 计划审核 PASS(88/100，0 P0，P1/P2 边界测试与 Maven 命令建议在实施中吸收)，但用户指出"直接加幂等只是兜底治标"，因补加密不写回库、脏数据是入库带入，决定改为先排查写入侧根因，计划暂不实施、`approved_sha256` 不回填。
-- 排查已完成，代码未改动，结论为需写入侧对症修复并配合运维数据修复；用户本轮最后被问是否把排查结论整理成文档给运维，尚未回复。
-
+- 结论为需写入侧对症修复并配合运维数据修复；用户本轮最后被问是否把排查结论整理成文档给运维，尚未回复。
 
 <!-- MEMORY_FIELDS
 {
   "category": "tech_doc",
   "name": "bug7194_root_cause",
-  "source_extraction_id": "92c9cf7be37643cfbb5bae386a0aae22",
-  "version": 1,
+  "source_extraction_id": "3d8c746bc0074ac88a5063b3c0736d99",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

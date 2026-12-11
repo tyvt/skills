@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-62b3a96e-8552-4a79-a4af-f1b0524aab8e/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T14:24:52.643983+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop129.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop129 交接\n这是 github.com-tyvt-skills 的 bug_root_cause 消费层与小批提取链路在 hop128 接续、队列仍忙、未 extract、写 hop129 交接并排 hop130 的记录。\n\n## 接续与队列\n- chain_id=bug_root_cause消费层与小批提取；hop128 接续 hop127，读交接并回报 §2 原始目标与 §4 未完成；不设 maxHops。\n- 本会话 `ov status`（2026-12-10 约 22:22 CST，Connected/Healthy）：Pending=8166、In progress=17、Errors=0；VLM auto/hy4flash-free、Embedding bge-m3-ov。\n- `ov observer queue`：Embedding 15/2、Semantic 0/3、AddResource 0/2、Reindex 0/1、ContentWrite 8151/8、SessionCommit 0/1（requeued 7349）、Semantic-Nodes 2420/8、TOTAL 8166/17。\n- hop128 交接：Pending=8175（hop127 8183→8175）；ContentWrite pending=8154/in_progress=8；Reindex in_progress=1；MCP glob bug_root_cause=23（≥20 已达成）。\n- Reindex in_progress=1 且 ContentWrite pending≈8151，队列仍忙，未达 extract 门槛；未重试 ov reindex / extract_decisions.py。\n\n## 决策与排程\n- 队列 busy，本跳不执行 extract/reindex/changed_files_ab；完成判定不变：7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）。\n- 加载 session-handoff 技能写 hop129 交接稿；orchestrator-gate 要求先 todo_write 出计划再落盘。\n- 已排 hop130：schedule-869b4a59-9f50-4a96-b236-45acd65cac05，DTSTART=20261210T222218（TZID=Asia/Shanghai），target new_once，cwd D:\\repository\\skills。\n\n## 环境与构建\n- 构建基线尝试失败：D:\\repository\\skills 根下 package.json not found；子目录有 dsh/agent-guard、dsh/cost-meter、dsh/mcp-gateway、dsh/orchestrator、dsh/orchestrator-gate 的 package.json。\n- agent-guard glob 拒绝指向受保护容器 D:\\repository\\skills 本身；需改填具体子目录与扩展名，未定目录先 mcp__openviking__search 定位。\n- 验证状态：written=0（本跳）；glob=23（≥20）；improved 未测；reindex 未新启；build 未执行（无生产代码改动，仅 plan 交接文档）。\n\n## 约束、锚点与下一步\n- 先 observer/ov status/ov task list 再 extract；entities bug_root_cause 用 MCP glob/read，勿 shell 直读 viking URI；勿重跑 141 全量或 405 retrofit。\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241、:356-360`、`scripts/memory-pipeline/changed_files_ab.py`；工作区 `D:\\repository\\skills`；交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop129-20261210-2222.md`。\n- 新会话第一步：读交接回报 §2/§4；队列空闲（Reindex in_progress=0、ContentWrite 可写）才 extract --wait --limit 7 --cat bug_root_cause → 子树 reindex → changed_files_ab；仍 busy 继续写下一跳。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/technical_doc/brc_handoff_hop129.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop129 Handoff\nThis is the github.com-tyvt-skills hop129 handoff document for the bug_root_cause consumer-layer and small-batch extraction chain, recording the queue gate, glob validation, build gate, and continuation to hop130 on 2026-12-10.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=129; hop=130 is the next hop.\n- Handoff file: `D:/plan/skills/HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop129-20261210-2222.md`.\n- Completion criterion: written>=7, glob>=20, and changed_files_ab improved>0.\n- hop130 was scheduled as target=new_once around 2026-12-10 22:22:18 local time with a schedule id starting `schedule-869b4a59`; the next hop reads the hop129 handoff file.\n\n## Queue And Validation\n- At 2026-12-10 22:22 local time, Reindex in_progress=1 and ContentWrite pending=8151, so the queue was judged busy and extract/reindex were not run.\n- glob returned 23 nodes, satisfying glob>=20; written=0.\n- Build gate: no production code in `D:/repository/skills` was changed; only the hop129 handoff file was written.\n- The repository root had no `package.json`, so `npm run build` was not executed.\n\n## Next Steps And Constraints\n- While the queue is busy, wait for Reindex in_progress=0 and ContentWrite to be writable, then run `extract_decisions.py --wait --limit 7 --cat bug_root_cause`."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

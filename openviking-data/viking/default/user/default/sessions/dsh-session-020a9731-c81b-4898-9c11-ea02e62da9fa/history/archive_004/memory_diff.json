@@ -1,0 +1,45 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-020a9731-c81b-4898-9c11-ea02e62da9fa/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T04:55:17.138896+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/project/monthly_report_feature.md",
+                "memory_type": "entities",
+                "after": "# zhi2-web-admin 月报信息功能\n苏住房G zhi2-web-admin 的物业管理信息月报表功能，包含树形表格、导入、暂存和导出。\n\n## 代码位置\n- 工具函数 `src/utils/monthlyReport.js`：树形表格与校验工具，含 HIERARCHY_DEPTH=3、STAT_HIERARCHY_FIRST_COL_WIDTH=280，以及 isLeafNode、collectLeafPaths、initLeafValueMap、applyImportValues 等函数。\n- 月报页面 `src/views/publicQuery/monthlyReport/`：detail.vue、index.vue、components/ReportImportDialog.vue、components/ReportItemsTable.vue。\n- 相关模块：`src/views/publicQuery/monthlyReportStat/` 与 `src/views/publicQuery/monthlyReportTemplate/`。\n\n## 功能与权限\n- 导入分「导入本月」和「导入全部」，导入全部受权限点 `property:monthlyReport:importall` 控制。\n- 导出受权限点 `property:monthlyReport:export` 控制，任意单据状态可用。\n- 暂存用于待提交的编辑态，保存时不校验必填完整性。\n- 表格列含工作内容、本月新增、历史累计、备注、填写说明；本月/历史列按 monthEditable/historyEditable 控制可编辑。\n\n## 关键改动\n- bug#5334 改动 B：`/detail` 返回的试算基值 `historyBaseValue`（上月已存累计）仅用于本地即时试算，不参与保存。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/monthly_report_tabs.md",
+                "memory_type": "entities",
+                "after": "# 月报统计多标签页可输入标记映射（苏住房G）\n苏住房G 月报统计在 bug#5494 隐藏「本年新增」后只保留 monthValue/historyValue 两列，并通过 STAT_VALUE_TO_EDITABLE 映射取当前列的可输入标记。\n\n## 映射与取值实现\n- `monthlyReport.js` 定义 `STAT_VALUE_TO_EDITABLE = { monthValue: 'monthEditable', historyValue: 'historyEditable' }`，注释标明 bug#5494「本年新增」已隐藏、不再有 yearValue。\n- `buildStatTableRows(items, valueKey = 'monthValue')` 按 `valueKey` 取列：`editableKey = STAT_VALUE_TO_EDITABLE[valueKey] || 'monthEditable'`，局部 `extractValue` 以 `obj ? obj[valueKey] ?? null : null` 解包 `regionValues` 与 `total`。\n- 返回行用 `monthEditable` 字段承载「当前 tab 对应列」的可输入标记（`toBool(leaf[editableKey], true)`），供单元格渲染与列宽计算复用。\n- `validateLeafValues` 用 fieldConfig 校验 `monthValue`（本月数据/monthEditable/monthRequired）与 `historyValue`（历史累计/historyEditable/historyRequired）；`remark` 超过 1000 字符报错。\n- `formatStatMonthCell(value, monthEditable)` 在值为空且 `monthEditable === false` 时返回 `/`。\n\n## 关联文件与用法\n- `zhi2-web-admin/src/utils/monthlyReport.js`：`validateLeafValues`、`formatStatCell`、`formatStatMonthCell`、`STAT_VALUE_TO_EDITABLE`、`buildStatTableRows`、`resolveFillInstruction`、`formatItemNameWithUnit`、`buildHierarchyCells`。\n- `src/pages/monthly-report/form.vue`：校验处判断 `leaf.monthEditable !== false && leaf.monthRequired !== false` 及 `leaf.historyEditable !== false && leaf.historyRequired !== false`；渲染处用 `v-if=\"g.leaf.monthEditable !== false\"` 与 `v-if=\"g.leaf.historyEditable !== false\"` 控制字段显示。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/11/月报详情取值格式化修复.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 苏住房防汛C端实施 bug7531 月报详情取值格式化修复：计划 session-bug7531-monthly-report-detail-values.md 审核 PASS（64/100，0 个 P0），用户确认实施后更新了 monthlyReport.ts、detail.vue、stats.vue 三个文件，并在 detail.vue 与 stats.vue 复用统一的 formatReportCellValue 格式化函数。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: {\"plan_key\":\"苏住房防汛C端/session-bug7531-monthly-report-detail-values.md\",\"approved_sha256\":\"c6746711cb419cb9252fb984e5d9d7b17dc32c9fe863a3c9a11bf2fc1f312da1\",\"approved_version\":1,\"verdict\":\"pass\"}\n## 计划审核结果：✅ PASS（审核通过）\n- 评分：64/100\n- 审核模型：cursor/grok-4.7@256k\n\n- P0 阻断项：0 个\n\n### 问题（issues）\n1. [P1] formatReportCellValue未定义null、空串、0、非数字的返回值，空值应显示/的边界未写清，实施易与需求不一致。\n2. [P1] 验证仅agent-browser看张家港12月详情，缺纯逻辑unit，也未覆盖stats.vue与空单元格展示，属覆盖遗漏。\n3. [P1] detail.vue只写leaf only与sub标题，未说明非叶子行解绑后的标题和取值来源，绑定步骤不完整。\n\n### 修改建议（suggestions）\n1. 写明空值输出/、0与合法数字原样，并为formatReportCellValue补unit。\n2. 验证覆盖详情与统计的e2e，并对空单元格补ui_screenshot。\n3. 列出三个目标文件路径，detail.vue与stats.vue复用同一格式化函数。\n\n> 审核通过：人工确认后设置 status: approved / human_confirmed: true，并绑定本响应的 approved_sha256 与 approved_version。\n\n[Tokens] Prompt: 1957, Completion: 3248\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Error: {\"code\":\"INVALID_EXECUTION\",\"reason\":\"结构化执行需要绝对workdir、安全program/args；shell元字符须走已有授权流程\",\"recommendation\":{\"tool\":\"orchestrate\",\"arguments\":{\"op\":\"full\",\"request\":\"审查并授权所需命令\"}}}\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: {\"answers\":[{\"id\":\"implement\",\"selected\":[\"确认实施（推荐）\"]}]}\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\plan\\苏住房防汛C端\\session-bug7531-monthly-report-detail-values.md has been updated successfully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\repository\\苏住房防汛C端\\src\\utils\\monthlyReport.ts has been updated successfully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: Error: [edit-preflight:BLOCKED] old_string 不在 D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\detail.vue 的盘上真实内容中——该次 edit 必然触发 FS_EDIT_NOT_FOUND。先 grep -n \"<关键片段>\" D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\detail.vue 取行号，再 read offset/limit 局部读真实内容，用真实文本作 old_string（脱敏行须取盘上真值，勿按掩码猜）\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\detail.vue has been updated successfully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\detail.vue has been updated successfully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\detail.vue has been updated successfully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\detail.vue has been updated successfully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\stats.vue has been updated successfully.\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: The file D:\\repository\\苏住房防汛C端\\src\\pages\\monthly-report\\stats.vue has been updated successfully."
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/events/2026/12/11/月报详情标题行取值显示问题.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，用户反馈苏住房防汛C端物业管理信息月报表 12 月（行政区域所属张家港）打开详情后，部分二级标题的本月新增和历史累计值均未显示；需求是显示这些值，历史累计无值时用“/”表示。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited]**: | seg | txt |\n|---|---|\n| 1 | <p>[步骤]</p><p></p><p><span>住房服务-物业管理信息月报表-物业管理信息月报-12月，行政区域所属，张家港，打开详情，二级标题有的本月新增和历史累计值均没有显示。..."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited/memories/entities/project/suzhufang_h5.md",
+                "memory_type": "entities",
+                "before": "# 苏住房防汛C端移动查询H5\n苏住房防汛C端移动查询 H5 前端项目，使用 Git 在 dev 分支上开发、同步与推送。\n\n## 仓库与分支\n- 开发分支为 dev，远端 dev 持续有他人提交（2026-11-15 远端比本地多 1 个提交），提交前需先同步再推送。\n- 仓库含子模块，提交推送前需核对仓库与子模块状态。\n\n## 关键文件\n- home/index.vue：首页文件，2026-11-15 同步远端时与远端更新发生冲突，需手动合并并同时保留远端新内容与骨架屏改动。\n- .env.test：本地测试环境配置文件，不应包含在提交中。\n- 动态页面骨架屏改造相关文件为本轮改动范围，提交时只暂存这些明确文件，其余工作区改动保持隔离。\n\n## 进展\n- 2026-11-15 用户要求提交并推送骨架屏改造相关代码；同步过程因未暂存改动被拒后改用明确文件清单暂存，冲突仅出现在 home/index.vue。",
+                "after": "# 苏住房防汛C端移动查询H5\n苏住房防汛C端移动查询 H5 前端项目，使用 Git 在 dev 分支上开发、同步与推送。\n\n## 仓库与分支\n- 开发分支为 dev，远端 dev 持续有他人提交（2026-11-15 远端比本地多 1 个提交），提交前需先同步再推送。\n- 仓库含子模块，提交推送前需核对仓库与子模块状态。\n\n## 关键文件\n- home/index.vue：首页文件，2026-11-15 同步远端时与远端更新发生冲突，需手动合并并同时保留远端新内容与骨架屏改动。\n- .env.test：本地测试环境配置文件，不应包含在提交中。\n- 动态页面骨架屏改造相关文件为本轮改动范围，提交时只暂存这些明确文件，其余工作区改动保持隔离。\n\n## 进展\n- 2026-11-15 用户要求提交并推送骨架屏改造相关代码；同步过程因未暂存改动被拒后改用明确文件清单暂存，冲突仅出现在 home/index.vue。\n\n## 月报模块取值约定\n- `src/utils/monthlyReport.ts` 的 `formatReportCellValue` 统一格式化月报单元格：null、空串、非数字等空值显示“/”，0 与合法数字原样显示。\n- `src/pages/monthly-report/detail.vue` 与 `src/pages/monthly-report/stats.vue` 复用同一格式化函数；叶子行取值用 `formatReportCellValue(值, editable)`。\n- 月报详情表格（工作内容/本月新增/历史累计）：分组行仅显示名称，分组下标题行显示名称并在两列显示“/”，叶子行显示名称加本月新增、历史累计的格式化值。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

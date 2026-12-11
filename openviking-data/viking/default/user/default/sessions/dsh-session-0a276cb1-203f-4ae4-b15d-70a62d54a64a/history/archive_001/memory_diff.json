@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-0a276cb1-203f-4ae4-b15d-70a62d54a64a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T14:48:05.881954+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop146.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop146 交接\n这是 github.com-tyvt-skills 在 2026-12-10 的 bug_root_cause 消费层与小批提取链路第 146 跳交接；队列仍忙导致未执行 extract。\n\n## 交接元信息\n- chain_id=bug_root_cause消费层与小批提取；hop=146；不设 maxHops。\n- 接续时最新落盘交接为 hop144，hop145 文件尚未落盘，故直接执行 hop146。\n- 目标文件：`D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop146-20261210-2245.md`。\n- 完成判定：7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）；原始目标为 20–30 条小批。\n\n## 队列与 glob 证据\n- `ov status`（2026-12-10）：Status=Connected(Healthy)、Pending=8057、In progress=16、Errors=0；Server=http://127.0.0.1:1933。\n- `ov observer queue`：Embedding pending=18/in_progress=2/processed=4666；Semantic 0/3；AddResource 0/2；Reindex 0/1。\n- ContentWrite pending=8039/in_progress=8/processed=1364/total=9411；Semantic-Nodes pending=2379/in_progress=8/processed=721/total=3108。\n- SessionCommit 0/0/processed=7490/requeued=7349；TOTAL pending=8057/in_progress=16/processed=13520/requeued=7349/total=21593。\n- MCP glob `viking://user/default/memories/entities/bug_root_cause/` = 23 个节点（含 .md 与目录条目），与 hop143/144 持平，满足 glob≥20。\n\n## 执行结果与约束\n- 因 Reindex in_progress=1、ContentWrite pending≈8039，判定队列仍忙，未执行 extract/reindex/changed_files_ab。\n- written=0（本链累计仍未达 7）；improved 未测；build 未执行（本跳仅观测+交接，无仓库代码改动）。\n- 先回报 hop144 的 §2+§4，再观测队列与 glob，然后撰写 hop146 交接；仍 busy 则按 session-handoff skill 排下一跳（DTSTART ≤30 秒）。\n- 约束：viking:// 用 MCP glob/read 勿当本地路径；勿重跑 141 全量或 405 retrofit；探索先派 dsh-explore 只读子代理（P0-2）。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/orchestrator_gate_rule.md",
+                "memory_type": "entities",
+                "before": "# 先出计划再落盘规则\n这是 github.com-tyvt-skills 工作流中由 orchestrator-gate 强制执行、编码或样式改动落盘前必须先用 todo_write 列出计划的规则。\n\n## 触发条件\n- 编码/样式改动必须先出计划，再落盘；否则 orchestrator-gate 拦截 write 操作。\n- 全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划。\n- hop42、hop83 与 hop115 的交接文档写入均因未先列计划被 orchestrator-gate 拦截，补列 todo_write 计划后成功继续。\n- 2026-12-10 的 hop135 会话中，hop134 交接文档写入同样因未先列计划被拒绝。\n\n## 操作要求\n- 先调用 todo_write 列出本轮要改的文件/步骤，多步改动标 in_progress/pending。\n- 列计划后重试本次编辑即可通过。",
+                "after": "# 先出计划再落盘规则\n这是 github.com-tyvt-skills 工作流中由 orchestrator-gate 强制执行、编码或样式改动落盘前必须先用 todo_write 列出计划的规则。\n\n## 触发条件\n- 编码/样式改动必须先出计划，再落盘；否则 orchestrator-gate 拦截 write 操作。\n- 全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划。\n- hop42、hop83 与 hop115 的交接文档写入均因未先列计划被 orchestrator-gate 拦截，补列 todo_write 计划后成功继续。\n- 2026-12-10 的 hop135 会话中，hop134 交接文档写入同样因未先列计划被拒绝。\n- 2026-12-10 的 hop146 会话中，bug_root_cause消费层与小批提取交接文档写入同样因未先列计划被 orchestrator-gate 拦截。\n\n## 操作要求\n- 先调用 todo_write 列出本轮要改的文件/步骤，多步改动标 in_progress/pending。\n- 列计划后重试本次编辑即可通过。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

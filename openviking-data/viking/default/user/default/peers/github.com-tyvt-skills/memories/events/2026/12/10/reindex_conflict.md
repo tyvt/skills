@@ -1,28 +1,22 @@
 # 摘要
-# Summary
-On 2026-12-10, an `ov reindex viking://user/default/memories/entities/bug_root_cause/ --mode semantic_and_vectors --wait false` attempt returned CONFLICT because that URI already had a reindex in progress.
+于 2026-12-10, an `ov reindex viking://user/default/memories/entities/bug_root_cause` attempt returned CONFLICT because that URI already had a reindex in progress, with error code CONFLICT and message `URI viking://user/default/memories/entities/bug_root_cause already has a reindex in progress`.
 # 2026-12-10 (Thursday) ChatLog:
-**user [peer=github.com-tyvt-skills]**: started background job pwsh-a0a453b0155c4381
-**user [peer=github.com-tyvt-skills]**: ov reindex viking://user/default/memories/entities/bug_root_cause/ --mode semantic_and_vectors --wait false
+**user [peer=github.com-tyvt-skills]**: ...md
+  viking://user/default/memories/entities/bug_root_cause/-2-0/zhi2-web-admin-666278cd-bug_root_cause.md
+  viking://user/default/memories/entities/bug_root_cause/-G/zhi1-web-admin-0ae4ef90-bug_root_cause.md
+  viking://user/default/memories/entities/bug_root_cause/-G/zhi2-web-admin-2022a85b-bug_root_cause.md
+  viking://user/default/memories/entities/bug_root_cause/-G/zhi2-web-admin-57a2b5e9-bug_root_cause.md
+  viking://user/default/memories/entities/bug_root_cause/-G/zhi2-web-admin-a64d58b6-bug_root_cause....
 
-╭─ OpenViking API Error ───────────────────────────────────────────────╮
-│ [CONFLICT] URI                                                       │
-│ viking://user/default/memories/entities/bug_root_cause already has a │
-│ reindex in progress                                                  │
-╰──────────────────────────────────────────────────────────────────────╯
-[exit code: 1]
-
-
-（保留英文技术项。）
 
 <!-- MEMORY_FIELDS
 {
   "event_name": "reindex_conflict",
   "goal": "Record reindex conflict",
-  "summary": "On 2026-12-10, an `ov reindex viking://user/default/memories/entities/bug_root_cause/ --mode semantic_and_vectors --wait false` attempt returned CONFLICT because that URI already had a reindex in progress.",
+  "summary": "On 2026-12-10, an `ov reindex viking://user/default/memories/entities/bug_root_cause` attempt returned CONFLICT because that URI already had a reindex in progress, with error code CONFLICT and message `URI viking://user/default/memories/entities/bug_root_cause already has a reindex in progress`.",
   "ranges": "98-102",
-  "source_extraction_id": "0ca3b7d830ca469e8720e51bf5b85c13",
-  "version": 1,
+  "source_extraction_id": "b2526a71580b4bed850525de8b7a94ff",
+  "version": 2,
   "memory_type": "events"
 }
 -->

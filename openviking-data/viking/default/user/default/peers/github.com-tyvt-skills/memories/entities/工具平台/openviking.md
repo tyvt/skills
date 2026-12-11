@@ -8,25 +8,19 @@
 ## 资源导入
 - `add_resource` 支持 Git 仓库导入并遵循 `.gitignore`；`to` 精确 URI 为覆盖式同步，`watch_interval` 建议 ≥1440min。来源：火山引擎 `上传代码仓库` 文档、docs.openviking.ai `06-extraction`。
 
+## 检索与一致性
+- OpenViking 保存三类长期上下文：memories（事实、偏好、决策）、resources（导入文档、站点、仓库）和 skills；会话开始时通常已注入 `<openviking-context>` 块，若已回答问题则无需检索，结束时插件自动提交并在后台抽取长期记忆。
+- 检索时优先用 `search` 的 `mode="context"` 获取带 URI 的压缩摘要；`find` 用于原始排序结果，`search` 默认列表模式用于 `find` 结果太薄或偏题，`grep`/`glob` 用于精确文本或文件名，`read`/`list` 用 URI 展开。
+- 写入与检索之间可能存在 gap；不要假设写入成功就能检索到，写入前应审慎避免噪声，扩量写入后需用消费层工具验证召回。
+- 截至 2026-12-11，`ov_find_cli` 已切到 `-o json`，但当时尚未在新提炼记忆上验证 JSON find 召回。
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "工具平台",
   "name": "openviking",
-  "source_extraction_id": "c1aa77ec8fa34027a472374ba7104a86",
-  "version": 1,
-  "memory_type": "entities"
-}
--->
-
-<!-- MEMORY_FIELDS
-{
+  "source_extraction_id": "e6270a059f424e079497ec362ed58053",
   "peer_id": "github.com-tyvt-skills",
-  "category": "工具平台",
-  "name": "openviking",
-  "source_extraction_id": "c1aa77ec8fa34027a472374ba7104a86",
-  "version": 1,
+  "version": 2,
   "memory_type": "entities"
 }
 -->

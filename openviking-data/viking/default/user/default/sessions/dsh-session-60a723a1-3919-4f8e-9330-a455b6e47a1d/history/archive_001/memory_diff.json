@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-60a723a1-3919-4f8e-9330-a455b6e47a1d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T16:05:36.689342+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop193.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop193 交接\ngithub.com-tyvt-skills 接续 hop192 交接链后队列仍忙、glob 为 18，未运行 extract，写入 hop193 交接并排定下一跳。\n\n## 接续与目标\n- chain_id=bug_root_cause消费层与小批提取；读 hop192 交接并回报 §2/§4。\n- §2 目标：7 条 bug_root_cause 写入 + glob≥20 + changed_files_ab improved>0。\n- §4 未完成：Reindex in_progress=0 后跑 extract_decisions.py --wait --limit 7 --cat bug_root_cause；ov reindex 实体子树 semantic_and_vectors；changed_files_ab.py 且 glob≥20。\n- §9 新会话第一步：读本文；ov observer queue；忙则 hop193+schedule≤30 秒。\n\n## 队列与 glob\n- `ov observer queue`（2026-12-10，healthy）：Embedding 19/2、Semantic 0/3、AddResource 0/2、Reindex 0/1、ContentWrite 7700/8（processed 1703,total 9411）、SessionCommit 0/1（requeued 7349）、Semantic-Nodes 2225/8（processed 875,total 3108）、TOTAL 7719/17，errors 0。\n- MCP glob bug_root_cause → Found 18 file(s)（-/-2-0/-G/-V3/estate-manage 子树），低于 glob≥20。\n- Reindex in_progress=1 且 ContentWrite pending 7700，队列忙，本会话未跑 extract/reindex/changed_files_ab。\n\n## 交接落盘与排程\n- 写 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop193-20261211-0003.md` 首次被 orchestrator-gate 拦，要求先 todo_write；补 todo（1 pending/1 in progress/1 completed）后继续。\n- 下一跳 schedule-c309d5e7-52a1-4ade-a4dc-b0f796229ceb，title=接续 bug_root_cause消费层与小批提取 hop193，DTSTART=20261211T000318（TZID=Asia/Shanghai），RRULE:FREQ=DAILY;COUNT=1，target=new_once，cwd `D:\\repository\\skills`，prompt 标注 hop=193。\n- build-gate 处理：仓库无生产代码改动（仅交接文档 write 被拦）；读 `D:\\repository\\skills\\package.json` 报 not found，未跑构建基线。\n\n## 约束与下一步\n- 首次探索先派 dsh-explore 只读子代理（P0-2/未知根/跨模块/批量≥3）；grep 需收窄 path、include 仅单 glob，无目标目录先用 mcp__openviking__search 定位，别全仓 grep。\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py`（建议 _write_with_retry CONFLICT/busy defer）、`scripts/memory-pipeline/changed_files_ab.py`；工作区 `D:\\repository\\skills`。\n- 验证状态：written=0；glob=18；improved 未测；extract 未跑（Reindex 仍 in_progress）；无生产代码改动。\n- 新会话第一步：回报 §2/§4；队列空闲（Reindex in_progress=0、ContentWrite 可写）再 extract --wait --limit 7 --cat bug_root_cause → reindex → changed_files_ab；仍 busy 写下一跳并排程≤30 秒。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-fd4b8802-6d9d-488b-8af9-9cd88e53eb66/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T01:54:20.038631+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/工具与技能/deploy_env_skill.md",
+                "memory_type": "entities",
+                "after": "# deploy-env 部署环境查询与登录技能\n位于 `D:\\repository\\skills\\deploy-env\\SKILL.md`，按 project+env 从注册表查端口、前端 URL、后端网关、账号并解析密码后用 agent-browser 登录目标环境的多环境部署技能。\n\n## 机制与端口\n- 一份 dist 按访问端口切接口目标（同源、前端零环境感知）；切环境＝换端口，零代码改动、零 nginx 重启。\n- `port = port_base + env_index`，local=0/dev=1/test=2/uat=3/prod=4；portal base=8090→8090/8091/8092/8093/8094，fdc-v3 base=8100→8100/8101/8102/8103/8104。\n- 注册表 `registry.sqlite` 含 projects / env_registry / env_accounts 表，UNIQUE(project_key,env) 加端口唯一索引；显示名从 projects 读取。\n\n## 查询与登录\n- `query_env.py <project> <env>` 或看板 `/api/state` 取 frontend_url/backend_gateway/login_user/secret_ref；禁止猜端口、网关、密码，查不到才问用户并用 agent-browser 实机验证。\n- 密码绝不入库，`secret_ref` 存 ov_privacy 占位符，真实值经 `POST /api/secrets/inject` 注入看板内存不落盘；未补录则停止，禁止占位符试登。\n- 登录用 agent-browser 按 `login_selector` 填 login_user 与解析密码提交并核验跳转；切环境换端口重开浏览器。\n\n## 看板与治理\n- 看板开机自启（计划任务 deploy-env-dashboard），手动 `python dashboard/api.py` 绑 127.0.0.1:18098/占用退 18099，页面 `http://127.0.0.1:18098/`。\n- 多环境 conf 在 `D:\\nginx\\conf\\env-sites\\{项目显示名}-{env}.conf`，由 gen_nginx_sites.ps1 生成；缺 conf 先查磁盘再跑 selftest_dashboard.py，禁手改 sites-enabled。\n- 非本地网关以 local（含 local-*）的 backend_gateway 为准；清理 prune_mismatched_gw_envs.py 先 dry-run 再 --apply。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/code_module/vite_config_proxy.md",
+                "memory_type": "entities",
+                "after": "# vite.config.js 代理配置（门户/zhi2-web-admin）\n\n门户/zhi2-web-admin 的 vite.config.js 中 createProxyConfig 函数按目标地址决定 /api 前缀剥离策略。\n\n## 剥离策略\n- 直连本机/局域网后端或本地网关：只剥掉 /api 段，保留 /v2.0、/v3.0 版本前缀。\n- 走环境网关域名：保留 /api/v3.0/...，不剥掉 /api。\n- shouldStripApiPrefix 要求 proxyContext 以 /api 开头。\n- isLocalTarget 用正则判定本地目标：localhost、127.0.0.1、[::1]、192.168. 网段。\n\n## 设计原因\n- 网关 RoutingFunction 与 Nacos 路由都按版本路径挂载（如 /v2.0/secret/key），连版本一起剥掉会 404。\n- 网关入口必须带 /api，剥掉会落到静态站并对 POST 返回 405。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited/memories/preferences/gitlab.zhi.com-zhi-suzhou-shiqu-fangdichan-fe-zhi2-web-admin-h5-g-unlimited/取证与工具使用习惯.md",
+                "memory_type": "preferences",
+                "before": "- orchestrate {op:full} 两跳均返回「编排失败」时勿重试。\n- grep/glob 的 path 未指定或指向仓库根会被 agent-guard 拒绝，需指定具体子目录；grep 的 path 用 `src/views/<模块>` 这类窄路径、pattern 用关键词、include 只写一个 glob（如 `*.{ts,vue}`）；目录未知时先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件，不要全仓 grep；pwsh 直读已知文件/单命令取证可用（精确 read 豁免）。\n- 超大 HTML（约 1.49MB、行超长）禁整读，用 pwsh IndexOf/Substring 精确抽取。\n- magpie-vision.analyze_image 前链连续 2 次超时，改用 read_image。\n- 交接排程下一跳须 30 秒内启动（DTSTART 为当前 +10~20 秒，Get-Date 现算现用），target=new_once，新会话须显示在列表最顶部。\n- orchestrate 真正执行须用 op:full（generate_command→security_guard→_run_pwsh 回传 exit/stdout/stderr），op:tool 仅文本加工不执行 pwsh；宿主直跑全局禁止，窄命令直跑须先缩到单文件/单模块。\n- agent-browser 经 tool=<名字>+arguments=<参数对象> 调用，省略 tool 列全部工具；agent_browser_click 用 selector（@ref）不接 ref 参数，旧 ref 会失效需重新 snapshot。\n- 前端验证证据截全页（screenshot --full）；须确认落在目标页面/标签（如先切「趋势大屏」），错页截图会被指出重做。",
+                "after": "- orchestrate {op:full} 两跳均返回「编排失败」时勿重试。\n- grep/glob 的 path 未指定或指向仓库根会被 agent-guard 拒绝，需指定具体子目录；grep 的 path 用 `src/views/<模块>` 这类窄路径、pattern 用关键词、include 只写一个 glob（如 `*.{ts,vue}`）；目录未知时先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件，不要全仓 grep；pwsh 直读已知文件/单命令取证可用（精确 read 豁免）。\n- 超大 HTML（约 1.49MB、行超长）禁整读，用 pwsh IndexOf/Substring 精确抽取。\n- magpie-vision.analyze_image 前链连续 2 次超时，改用 read_image。\n- 交接排程下一跳须 30 秒内启动（DTSTART 为当前 +10~20 秒，Get-Date 现算现用），target=new_once，新会话须显示在列表最顶部。\n- orchestrate 真正执行须用 op:full（generate_command→security_guard→_run_pwsh 回传 exit/stdout/stderr），op:tool 仅文本加工不执行 pwsh；宿主直跑全局禁止，窄命令直跑须先缩到单文件/单模块。\n- 结构化执行须提供绝对 workdir 与安全 program/args，含 shell 元字符走已有授权流程（orchestrate op:full 审查授权），否则报 INVALID_EXECUTION。\n- agent-browser 经 tool=<名字>+arguments=<参数对象> 调用，省略 tool 列全部工具；agent_browser_click 用 selector（@ref）不接 ref 参数，旧 ref 会失效需重新 snapshot。\n- 前端验证证据截全页（screenshot --full）；须确认落在目标页面/标签（如先切「趋势大屏」），错页截图会被指出重做。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

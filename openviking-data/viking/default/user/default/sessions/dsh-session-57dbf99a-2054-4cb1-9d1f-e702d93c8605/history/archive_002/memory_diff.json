@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-57dbf99a-2054-4cb1-9d1f-e702d93c8605/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T06:35:14.360756+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/dsh-mnemon 接入 OpenViking 配置实施.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，用户在查阅 dsh-mnemon 的 OpenViking Provider 文档并听取结合方案后，要求把该配置落地：dsh-mnemon 的 Memory Spaces 通过 dsh-mnemon-provider-openviking 接入 OpenViking 的 viking://user/default/memories，与 @openviking/dsh-memory-plugin 分工协同。用户随即更新待办列表为 4 项待办、1 项进行中，表明实施已启动、尚未完成。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 把这套配置落地\n...\n**user [peer=github.com-tyvt-skills]**: Updated todo list: 4 pending, 1 in progress, 0 completed."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/dsh插件/dsh-mnemon.md",
+                "memory_type": "entities",
+                "after": "# dsh-mnemon\nDSH 的分层上下文插件，包含 Runtime 热记忆、Documents、Memory Spaces 与 Skills；本会话中确认其 Memory Spaces 可接入 OpenViking。\n\n## 描述\n- 通过 `dsh-mnemon-provider-openviking` 将“记忆空间”后端接到 OpenViking 的 `viking://user/default/memories`\n- 会话中出现 `mnemon_*` 工具即表示 dsh-mnemon 已加载\n- Starter 随附九个 provider 包，外部服务仍需显式配置后启用；不捆绑外部后端服务或 CLI\n\n## 与 OpenViking 协同\n- @openviking/dsh-memory-plugin 负责会话镜像、自动 commit、profile 注入与语义召回；已在 cordis.patch.yml 启用 endpoint `http://127.0.0.1:1933`、toolSurface \"off\"\n- dsh-mnemon 的 Runtime/Documents 仍在本地热层，只有 Memory Spaces 走 OpenViking\n- 建议避免两边都自动写同一类长期记忆：让 Mnemon 只承接明确要沉淀的 insight/decision/preference\n\n## 配置要点\n- WebUI 路径：插件 → DSH Mnemon → 记忆空间 → 记忆 Provider；OpenViking 服务字段 `endpoint`、`apiKey`、`account`、可选 `discoveryUser`\n- 保存后“重新发现”挂载 `viking://user/default/memories` 并激活；实例字段 `targetUri`/`user`/`actorPeerId`\n- Secret 保存在 `<storageRoot>/state/memory-providers.json`，权限 0600，WebUI 只显示掩码\n\n## OpenViking 适配器限制\n- 只写文本 Markdown（`.md`），不上传图片/附件，不发送 `content_base64`\n- `keyword` 检索走 `POST /api/v1/search/grep`，字面匹配；写入为 create + wait + readback 校验"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/software_system/和位于位于_openviking.md",
+                "memory_type": "entities",
+                "before": "# OpenViking（实体记录）\nOpenViking 是该 peer 使用的记忆系统，包含 plugin 和 scheduled audit task。\n\n## 插件与启动\n- dsh-memory-plugin 提供 profile-inject injection 和 proactive retrieval。\n- Startup script 和 watchdog 位于 C:\\Users\\Administrator\\.openviking\\（git repo 位于 master，未配置 remote，因此无法 push；修改前先备份到 .bak）。\n- 从 2026-11-25 起，两个 LLM entries 切换为 hy4flash-free primary，并使用 hy4flash points fallback。\n\n## 记忆存储\n- 记忆库约有 6585 条 entries，纯 Markdown，没有 frontmatter。\n- URI 遵循 viking://user/default/memories/{entities,preferences,_archive}/...\n- ov CLI v0.5.5 支持 ls -r、read、write、set-tags、glob 和 --output json。\n- Python SDK 没有 top-level exports，因此 scripts 只能使用 CLI。\n\n## 定时审计\n- 每日 08:30 的 memory audit task schedule-e31f1263-6af2-4270-9031-b04f4a795ce9 处于 active 状态，target=new；下次运行时间是 2026-11-26 08:30。",
+                "after": "# OpenViking（实体记录）\nOpenViking 是该 peer 使用的记忆系统，包含 plugin 和 scheduled audit task。\n\n## 插件与启动\n- dsh-memory-plugin 提供 profile-inject injection 和 proactive retrieval。\n- Startup script 和 watchdog 位于 C:\\Users\\Administrator\\.openviking\\（git repo 位于 master，未配置 remote，因此无法 push；修改前先备份到 .bak）。\n- 从 2026-11-25 起，两个 LLM entries 切换为 hy4flash-free primary，并使用 hy4flash points fallback。\n\n## 记忆存储\n- 记忆库约有 6585 条 entries，纯 Markdown，没有 frontmatter。\n- URI 遵循 viking://user/default/memories/{entities,preferences,_archive}/...\n- ov CLI v0.5.5 支持 ls -r、read、write、set-tags、glob 和 --output json。\n- Python SDK 没有 top-level exports，因此 scripts 只能使用 CLI。\n\n## 运行时与召回配置（cordis.patch.yml）\n- `openviking-memory-runtime`（`@openviking/dsh-memory-plugin`）：endpoint `http://127.0.0.1:1933`，commitTokenThreshold 8000，captureToolResults true，skipSubagentSessions true，mcpToolCallTimeoutMs 90000。\n- 召回参数：recallLimit 3，recallMaxTokens 700（recallLimit<6 时插件仍按类别各保 1 条，真正截断靠 recallMaxTokens），scoreThreshold 0.40，recallDedupTurns 8，recallPeerScope actor，profileTokenBudget 800；配置注释日期 2026-11-05。\n- `toolSurface: \"off\"`：关闭常驻 MCP 工具面（原 mcp-dbx 25 工具、mcp-context-mode 11 工具），改由本机 `dsh-mcp-gateway` 提供单一入口 `mcp_gateway` 按需拉起子进程；capture/recall/commit/skills 不受影响。\n\n## 定时审计\n- 每日 08:30 的 memory audit task schedule-e31f1263-6af2-4270-9031-b04f4a795ce9 处于 active 状态，target=new；下次运行时间是 2026-11-26 08:30。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,31 +1,29 @@
-# session handoff（记录）
-DSH P0 workflow: when cost is nearly exhausted or the user requests handoff, record unfinished state in a local document and schedule a new session; handoff only, without doing the new session's work.
+# session handoff（技能）
+DSH 的 session-handoff 技能把未完成状态落成本地九节交接文档，在成本将耗尽或用户要求交接时排定新会话接续；只传状态，不替新会话干活。触发、载荷与排程细则见同身份偏好记忆「交接触发与禁止状态」「交接载荷与排程」。
 
-## Triggers And Boundaries
-- Use handoff-policy.mjs shouldHandoff() for exact determination; triggers include cost-meter equivalent cost over threshold, single-step uncachedInputTokens>10k as "very high", reasoning-watchdog continuous pure reasoning, steps>=150 or uncachedInputTokens/steps>10k, and explicit requests to handoff, change sessions, report cost exceeded, or start a new session.
-- Context pressure is not a trigger: 1301 sessions with pressure >60% triggered 0 times and the maximum was 51%.
-- Handoff only at step boundaries; do not hand off during commit, build, tests, an open frontend validation gate with screenshot/user confirmation pending, an ask wait, or before a tool return; finish the atomic action first.
-- The frontend gate applies only to UI/page/interaction work in a verifiable state; pure analysis or planning with no artifact can hand off if section 7 records validation status and failure reason, and unverified status does not block handoff.
-- One session hands off once; do not create a duplicate schedule; if section 4 is nonempty and the task is unfinished, continue the chain even after plan approval or committed implementation. Default maxHops=10 comes from cost-meter maxHandoffHops; when P0/AGENTS.md says no maxHops and forbids final-hop markers, termination depends only on section 4 being empty or section 9 being achieved. Resource root is C:/Users/Administrator/.dsh/skills/session-handoff, resolve relative paths there and load on demand; token-guard keeps only the first 2500 characters, so follow the supplied steps instead of rereading the whole skill; read .md with a text reader; read_image supports only PNG/JPEG/WebP/GIF.
+## 资源与产物
+- 资源根目录 `C:/Users/Administrator/.dsh/skills/session-handoff`，相对路径按此解析并按需加载；token-guard 只保留前 2500 字时按给定步骤执行，不整篇重读。
+- `.md` 用文本读取，`read_image` 仅支持 PNG/JPEG/WebP/GIF。
+- 下一跳计划门之前设置 frontmatter `approved_sha256`、`status:approved`、`human_confirmed:true`；交接文档写入 `D:/plan/<workspace>/HANDOFF-CHAIN-<chain_id>-hop<N>-<yyyyMMdd-HHmm>.md`，不覆盖同名文件、目录不存在先建。
 
-## Payload And Scheduling
-- Load the skill first; before the next-hop plan gate fill frontmatter approved_sha256, status:approved, and human_confirmed:true; write D:/plan/<workspace>/HANDOFF-CHAIN-<chain_id>-hop<N>-<yyyyMMdd-HHmm>.md without overwriting, creating directories if missing.
-- chain_id is a stable no-space string preserving Chinese and alphanumerics, shared across hops; first hop=1 and each new session adds 1.
-- Payload has nine fixed sections detailed below; record only facts and evidence (paths, line numbers, commands), not reasoning.
-- Section 1 records trigger type and original threshold text; section 2 records the user's verbatim goal and acceptance criteria; section 3 records completed work with file:line or command evidence; section 4 lists unfinished work by priority; section 5 first line carries chain metadata plus confirmed options, P0 hard gates, and inviolable premises.
-- Section 6 records changed or pending files:line, plan path, and approved_sha256; section 7 records build/test/artifact evidence paths, reasons for non-execution, validation status (passed/failed/unverified/not executed), and failure reasons; the gate controls only commit/writeback; section 8 records failure paths and no repeated broad search or full read; section 9 reports goal and todos, at most three executable commands, and first action to read section 5 chain metadata. If section 4 is empty or hop>=maxHops, report link termination and do not schedule; otherwise call schedule_create for hop+1 with document path, report goal and todos, do not redo completed work, document conflict prevails with explanation, chain/current hop/max, and continue or terminate conditions; title is "接续 <任务名>（成本交接·hop<N>/<M>）", DTSTART uses Get-Date local now plus 10-20 seconds in Asia/Shanghai and <=30 seconds, RRULE is FREQ=DAILY;COUNT=1, and target is new_once.
+## 续接判定
+- 2026-12-11 确认：第 9 节「新会话第一步」只是下一跳起始建议；若这些项刚完成、成本约 200k 远低于 1.00M 且用户明确「确认接续」，不应提前交接，应继续当前会话剩余 P0 项。
+- 每次会话只交接一次，不重复排程；第 4 节为空或 hop≥maxHops 时终止不排程（2026-12-11 交接文档按此执行）。
+- 另有记录称 P0/AGENTS.md 规定无 maxHops、禁止末跳标记，终止仅取决于第 4 节为空或第 9 节达成。
 
-## Validation And Pitfalls
-- Known pitfalls: git-ab.mjs --fetch fails without network, so omit --fetch for local ahead/behind checks; never use git add -A; ALL_DATA is not a window global; agent-browser select @e3 is invalid for 930955, so use the full label.
-- schedule_create rejects DTSTART that is not strictly in the future with `not_future` ("rrule must contain an occurrence strictly in the future"); compute DTSTART fresh with Get-Date immediately before the call with enough buffer (observed 2026-12-10: DTSTART 174428 failed, then retried with 174527).
-
+## 已知坑
+- `git-ab.mjs --fetch` 无网络会失败，本地 ahead/behind 检查省略 `--fetch`。
+- 绝不用 `git add -A`。
+- `ALL_DATA` 不是 window 全局。
+- `agent-browser select @e3` 对 930955 无效，使用完整标签。
+- `schedule_create` 拒绝非严格未来的 `DTSTART`（not_future）；调用前用 `Get-Date` 现算并留足缓冲（2026-12-10 观察到 174428 失败、174527 成功）。
 
 <!-- MEMORY_FIELDS
 {
   "category": "skill",
   "name": "session_handoff",
-  "source_extraction_id": "a70b95943c2d4361b16858375e2b2764",
-  "version": 25,
+  "source_extraction_id": "5046360d0bf74e72945f71014d66b08b",
+  "version": 29,
   "memory_type": "entities"
 }
 -->

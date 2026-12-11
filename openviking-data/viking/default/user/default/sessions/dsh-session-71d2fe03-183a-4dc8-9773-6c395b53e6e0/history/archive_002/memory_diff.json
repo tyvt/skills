@@ -1,0 +1,40 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-71d2fe03-183a-4dc8-9773-6c395b53e6e0/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T03:51:24.269689+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/业务模块/pub_stop_agreement.md",
+                "memory_type": "entities",
+                "after": "# pubRegulatoryStopAgreement（公共监管协议终止模块）\nzhi2-web-admin 中位于 `src/views/benefit/pubRegulatoryStopAgreement/` 的业务模块，处理 PubRegulatoryAgreementEnd 类型协议的列表与详情页面。\n## 标识与文件\n- 列表页 `index.vue` 的组件 name 为 `PubRegulatoryAgreementEnd`（第 7 行）。\n- `businessName: 'PubRegulatoryAgreementEnd'` 同时出现在 `index.vue` 第 14 行与 `detail.vue` 第 156 行。\n- 模块目录包含 `index.vue` 与 `detail.vue` 两个 Vue 文件。\n## 详情表单\n- `detail.vue` 表单含「基本信息」「管理银行」「共管单位」等区块，字段包括 projectName、manOrgType、manCompanyName、manCompanyCreditCode、manCompanyContactName、manCompanyContactPhone、workBankName、bankBranchManageName、regOrgType、regCompanyName、regCompanyContactName、regCompanyContactPhone、remark。\n- 必填规则覆盖物业管理区域（projectName）、管理主体类型、单位名称、监管银行（workBankName）、开户网点（bankBranchManageName）、共管单位（regOrgType）等字段。\n- `detail.vue` 的 operation-btn-group 以 `@save=\"submitForm\"` 绑定保存，并设置 `:showEdit=\"false\"`、`:cancelApproval=\"true\"`、`:cancelSubmit=\"true\"`。\n## 提交逻辑\n- `detail.vue` 自定义 `submitForm`（约第 742 行，debounce 500ms）：表单校验通过后按 `currentRoute` 设置 `agreementCategory`（PubRegulatoryStopAgreement 时为 `'0'`，否则 `'1'`）。\n- formMode 为 `edit` 时调用 `updateXy`，否则调用 `addXy`；响应 code 200 时提示「修改成功」或「新增成功」，重置 `originForm` 并切到 view 模式。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/前端机制/form_mixins.md",
+                "memory_type": "entities",
+                "after": "# 表单 mixins（form.js 与 detailMixins.js）\nzhi2-web-admin 中 `src/mixins/form.js` 与 `src/mixins/detailMixins.js` 提供的通用表单与详情逻辑。\n## form.js 提交与防重\n- `submitLocked` 标记用于防重复提交（按钮连点不会重复建单）：`submitForm`（debounce 包装）开始时置 true、结束置 false，期间重复调用直接 return。\n- 代码注释提示：若外层 Promise 永久 pending，`submitForm` 既不提交也不提示，加锁后会把保存按钮永久锁死。\n- 接口路径 `addApiFull`/`editApiFull`/`detailApiFull` 由 `moduleName` + `businessName` + 后缀拼成，各后缀默认为空、页面可重写；`apiMethod` 默认 `get`。\n## form.js 详情请求\n- `getDetailRequiredParams` 返回 moduleName、businessName、id；`validateDetailRequiredParams` 检查缺失参数，缺参则跳过请求并 `console.warn`。\n- `getDetail` 校验不通过则直接 return；请求头带 `'Desensitize-Flag': this.desensitizeFlag`，结束后置 `loading = false`。\n## detailMixins.js 表单与缓存\n- mixins 为 `[form, area]`，组件含 Headline、HeadTitle、zsTableColumn、DetailTemplate；`desensitizeFlag` 默认 `'0'`。\n- 计算属性 `isCache` 恒为 true，`colXl` 在 add 模式为 8 否则 16，`colMd` 在 add 模式为 8 否则 24。\n- `formMode` watcher 处理 add/view/edit：add/edit 时按 `$route.path` 从 sessionStorage 恢复表单，view 时调用 `init`；`form` watcher 在表单变化时把新值写入 sessionStorage，view 模式移除缓存，`created` 时保存 `originForm`。"
+            },
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/events/2026/12/11/协议终止权限字符统一小写决策.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，用户决定将 zhi2-web-admin 协议终止模块（pubRegulatoryStopAgreement）的按钮权限字符统一为小写（pubRegulatoryAgreementEnd），与菜单库标准及同模块其它页面保持一致，接口路径 /benefit/PubRegulatoryAgreementEnd/* 保持不变先不改。此前该模块提交与保存报 403 无权限，原因是前端 businessName 配置为大写 PubRegulatoryAgreementEnd，拼出的权限字 benefit:PubRegulatoryAgreementEnd:submit/edit 与菜单库标准的 benefit:pubRegulatoryAgreementEnd:* 不一致。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 统一把权限字符都改成小写吧，接口先不改\n**assistant [peer=gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited]**: 保留接口路径 `PubRegulatoryAgreementEnd`，仅将按钮权限统一为小写。正在确认列表/详情里权限与 API 的拼接方式。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/software_project/suzhou_lease_h5.md",
+                "memory_type": "entities",
+                "before": "# 苏州租赁 H5 项目记录\n苏州市区租赁一件事H5 是用于苏州租赁合同备案与产权核验开发的 uni-app H5 项目，本地通过 nginx 8202 和 hash 路由访问；详细部署记录保存在 deploy_env 环境卡，路由与界面变更保存在租赁H5界面卡，项目环境记录在 story1546 环境卡；全局工具与工作流守卫规则见 dev_tool_guardrails 卡。\n\n## 验证入口\n- 曾在 `http://127.0.0.1:8202/#/pages/leaseContract/propertyVerify` 用 390px agent-browser 验证。\n\n## 组件与构建\n- 2026-12-11，租赁备案首页列表不显示但接口正常返回数据；排查认为 dist 未打包 z-paging、页面只剩空壳标签，easycom 未生效。\n- `pages.json` 通过 `easycom.custom` 将 `^z-paging$` 映射到 `z-paging/components/z-paging/z-paging.vue`；此前记录 `package.json` 依赖 `z-paging ^2.8.8`，但 2026-12-11 读到的 `package.json` 依赖列表未包含 z-paging，需再确认。\n- 处理方向：在 `src/pages/leaseContract/index.vue` 显式导入 z-paging 组件替代 easycom，先跑 build 基线再重建验证。\n\n## 列表滚动与接口渲染\n- z-paging 默认 `fixed:true` 全屏固定铺开会使列表在独立滚动容器滚动、遮挡导航栏并导致筛选栏 sticky 吸顶失效；修复方式：设 `:fixed=\"false\"`，页面用 flex 纵向布局加 `height:100vh`，列表区 `flex:1; min-height:0` 仅在剩余空间滚动（参考 stockHouse/index.vue）。\n- 2026-12-11，用户反馈备案首页超出一屏、希望限制在单屏内（见「备案首页超出屏幕反馈」事件）；当前 `src/pages/leaseContract/index.vue` 根容器为 `lease-home h-screen max-w-[390px] mx-auto flex flex-col overflow-hidden`（CSS `height:100vh; overflow:hidden`），顶部横幅/统计卡/「我的备案申请」标题为 `shrink-0`，列表区 `lease-home__list flex-1 min-h-0` 内嵌 z-paging（`:fixed=false`、`:use-page-scroll=false`、`height=100%`、`default-page-size=10`），底部「发起备案申请」按钮 `shrink-0`。\n- 同日该文件已显式 `import ZPaging from 'z-paging/components/z-paging/z-paging.vue'` 与 `import { mine } from '../../api/leaseContract'`；列表由 `fetchMineList({pageNo,pageSize})` 调 `mine()` 更新 `dataList`/`counts`（由 z-paging `:fetch` 驱动），模板已改为 `v-for=\"item in dataList\"` 渲染备案卡片（`item.houseAddress`、`applicantLabel(item.applicantType)`、`formatApplyMeta(item)`），不再是写死静态卡片。\n- 2026-12-11，用户要求把首页改为对接接口数据渲染，assistant 计划先查 z-paging 依赖与后端分页再实现接口绑定和列表区内滚动（见「备案首页接口数据渲染改造」事件）。",
+                "after": "# 苏州租赁 H5 项目记录\n苏州市区租赁一件事H5 是用于苏州租赁合同备案与产权核验开发的 uni-app H5 项目，本地通过 nginx 8202 和 hash 路由访问；部署记录见 deploy_env 环境卡，路由与界面变更见租赁H5界面卡，项目环境见 story1546 环境卡，全局工具与工作流守卫规则见 dev_tool_guardrails 卡。\n\n## 验证入口\n- 曾在 `http://127.0.0.1:8202/#/pages/leaseContract/propertyVerify` 用 390px agent-browser 验证。\n\n## 组件与构建\n- 2026-12-11，租赁备案首页列表不显示但接口正常返回数据；排查认为 dist 未打包 z-paging、页面只剩空壳标签，easycom 未生效。\n- `pages.json` 通过 `easycom.custom` 将 `^z-paging$` 映射到 `z-paging/components/z-paging/z-paging.vue`；此前记录 `package.json` 依赖 `z-paging ^2.8.8`，但 2026-12-11 读到的依赖列表未包含 z-paging，需再确认。\n- 处理方向：在 `src/pages/leaseContract/index.vue` 显式导入 z-paging 组件替代 easycom，先跑 build 基线再重建验证。\n\n## 列表滚动与接口渲染\n- z-paging 默认 `fixed:true` 全屏固定会使列表在独立滚动容器滚动、遮挡导航栏并使筛选栏 sticky 吸顶失效；修复为设 `:fixed=\"false\"`、页面 flex 纵向布局加 `height:100vh`、列表区 `flex:1; min-height:0` 仅在剩余空间滚动（参考 stockHouse/index.vue）。\n- 2026-12-11，用户反馈备案首页超出一屏、希望限制在单屏内（见「备案首页超出屏幕反馈」事件）；当前 `src/pages/leaseContract/index.vue` 根容器 `lease-home h-screen max-w-[390px] mx-auto flex flex-col overflow-hidden`（CSS `height:100vh; overflow:hidden`），顶部横幅/统计卡/「我的备案申请」标题为 `shrink-0`，列表区 `lease-home__list flex-1 min-h-0` 内嵌 z-paging（`:fixed=false`、`:use-page-scroll=false`、`height=100%`、`default-page-size=10`），底部「发起备案申请」按钮 `shrink-0`。\n- 同日该文件已显式 `import ZPaging from 'z-paging/components/z-paging/z-paging.vue'` 与 `import { mine } from '../../api/leaseContract'`；列表由 `fetchMineList({pageNo,pageSize})` 调 `mine()` 更新 `dataList`/`counts`（z-paging `:fetch` 驱动），模板改为 `v-for=\"item in dataList\"` 渲染备案卡片（`item.houseAddress`、`applicantLabel(item.applicantType)`、`formatApplyMeta(item)`），不再是写死静态卡片。\n- 2026-12-11，用户要求首页改为对接接口数据渲染，assistant 计划先查 z-paging 依赖与后端分页再实现接口绑定和列表区内滚动（见「备案首页接口数据渲染改造」事件）。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

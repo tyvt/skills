@@ -1,17 +1,19 @@
+（技术记忆摘要。）
 
-- 重试失败的批量记忆写回前，先确认脚本是幂等的（重读、哈希比对、frontmatter 合并），并检查审计日志中是否有部分进度，而不是假定整次运行都失败了。
-- 当批量负载下 embedding 重建断开，但服务健康检查与直接 embedding 测试都通过时，把这些失败视为瞬时负载问题，并通过 frontmatter 回读确认持久化。
-- OpenViking 在写入时会把含空格的 URI 规范化为下划线，生成一份单独的重复文件，而不是更新原文件；要回读两种 URI 形式以检测重复。
-- 只有当原始被审计的 URI 上出现预期 frontmatter 时，才视作审计裁定已落地；带 frontmatter 的下划线重复文件并不会更新源记忆，在禁止删除/禁止改正文的约束下，应让源保持未标记，留待后续脚本修复。
+- Before retrying failed bulk memory write-back, first confirm the script is idempotent (reread, hash comparison, frontmatter merge) and check the audit log for partial progress instead of assuming the whole run failed.
+- When embedding rebuild fails under bulk load but service health checks and direct embedding tests pass, treat the failures as transient load issues and confirm persistence through frontmatter readback.
+- When OpenViking normalizes a URI containing spaces into underscores during write, it creates a separate duplicate file instead of updating the original; check both URI forms to detect duplicates.
+- Treat an audit verdict as landed only when the expected frontmatter appears on the original audited URI; a frontmatter-bearing underscore duplicate does not update the source memory, so under no-delete/no-body-change constraints leave the source unmarked for later script repair.
+- Treat a generic `OpenViking API Error` from `ov write --from-file` during `extract_decisions.py` writes as an API-level failure distinct from deferrable CONFLICT states; the built-in retry wrapper (3 attempts with 2s delay) may not recover and the run can exit code 1 with `written=0 skipped=0`, so diagnose the API error and verify persistence by readback rather than waiting for a queue to clear.
 
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "openviking_write_persistence",
-  "source_extraction_id": "e38c08b00c954cba9b5b8476b4c96643",
+  "source_extraction_id": "993ee2ddfd484df6a1c03f3502bc5eab",
   "peer_id": "github.com-tyvt-skills",
-  "version": 2,
+  "version": 4,
   "memory_type": "preferences"
 }
 -->

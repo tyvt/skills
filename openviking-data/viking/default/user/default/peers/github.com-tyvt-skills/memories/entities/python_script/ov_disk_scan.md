@@ -18,14 +18,18 @@ A local Python script for scanning OpenViking Markdown files and preparing candi
 - Appends sidecar records containing `uri`, `rel_path`, `content`, and `is_sidecar`.
 - Appends non-sidecar records containing `uri`, `rel_path`, `content`, `title`, `flags`, `candidate`, `error`, `backup`, and `is_sidecar`.
 
+## Output Files And Diagnostics
+- Defines a non-sidecar item's `candidate` as `any(flags.values()) or bool(err)`, collects flagged items into `cands`, and identifies sidecar candidates as abstracts whose frontmatter-stripped prose contains no CJK characters.
+- Writes four JSON files to OUT: `inventory.json` (all items), `candidates.json` (candidates), `abstracts.json` (sidecar abstracts), and `sidecar_candidates.json` (no-CJK sidecar candidates).
+- Prints summary counts for REAL_MD, CANDIDATES, title flags, body flags, errors, SIDECARS, and SIDECAR_FOREIGN, plus a top-level candidate distribution as `CAND_DIST` JSON, then prints `DONE`.
 
 <!-- MEMORY_FIELDS
 {
   "category": "python_script",
   "name": "ov_disk_scan",
-  "source_extraction_id": "e4853649b62247e8b98aca48b098a3c6",
+  "source_extraction_id": "c3df46e99cea468c958b9d050cbbf340",
   "peer_id": "github.com-tyvt-skills",
-  "version": 3,
+  "version": 4,
   "memory_type": "entities"
 }
 -->

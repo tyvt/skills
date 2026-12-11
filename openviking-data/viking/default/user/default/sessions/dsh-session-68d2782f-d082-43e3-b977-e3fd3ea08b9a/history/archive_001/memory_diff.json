@@ -1,0 +1,36 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-68d2782f-d082-43e3-b977-e3fd3ea08b9a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T13:18:44.784164+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop86.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause Consumption and Small-Batch Extraction hop86 Handoff\nThis is a record of github.com-tyvt-skills's bug_root_cause consumption and small-batch extraction chain at hop86, where the queue stayed busy so only a handoff was written and the next hop was scheduled.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=86; this hop remained a queue gate; no maxHops set.\n- The queue stayed busy, so this session wrote the hop86 handoff and scheduled the next hop without continuing extract/reindex/changed_files_ab.\n\n## Queue and Scheduling\n- hop86 (2026-12-10 21:15 CST) queue still busy: ContentWrite pending≈8472, Reindex in_progress=1.\n- Next hop scheduled with DTSTART=20261210T211534 (Asia/Shanghai); the user provided TS=20261210-2115 and timestamp 20261210T211525.\n\n## Next Steps\n- The new session first reads the hop86 handoff; if the queue is free, run extract→reindex→changed_files_ab; if still busy, write the next handoff and schedule the following hop with DTSTART ≤30 seconds."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/explore_outsource_rule.md",
+                "memory_type": "entities",
+                "before": "# Explore-outsource 规则\n这是 github.com-tyvt-skills 在需要发现信息时、主控探索前必须先派只读 dsh-explore 子代理的规则。\n\n## 适用范围\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理。\n- 未知根目录、跨模块搜索、批量至少 3 项一律先派子代理。\n- 已派只读子代理时忽略该门控错误。\n\n## 主控限制\n- 主控只收不超过 30 行结论，并用 offset/limit 做局部读取。\n- 精确 read 或 PowerShell 探测在路径或命令明确时豁免。\n- `grep` 必须指定具体 path，不能使用工作区根；include 只写一个 glob。\n- `glob` 不得指向受保护容器本身或其上层；改填具体子目录和扩展名，未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。",
+                "after": "# Explore-outsource 规则\n这是 github.com-tyvt-skills 在需要发现信息时、主控探索前必须先派只读 dsh-explore 子代理的规则。\n\n## 何时使用\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；已派子代理时忽略该门控错误。\n- 未知根目录、跨模块搜索、同类批量至少 3 项一律先派子代理。\n- 预估要连续试错至少 2 次的查找也先派子代理；agent-guard·exploration 会拦主会话第 3 次同 pattern。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 要求只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录，产出不超过 30 行的命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到就写未命中与已排除关键词，不要盲搜。\n- 多对象并行时用 workflow 或多个 teammate 同时派发，主控不串行；收到结论后再回主会话做局部 read（带 offset/limit）。\n- 无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位并返回文件:行号与摘要、不修改文件。\n\n## 主控限制\n- 主控只收不超过 30 行结论，并用 offset/limit 做局部读取；子代理产出超过 30 行本身就是新一轮上下文污染。\n- 主会话拿到行号后做局部读，不要再整读；agent-guard·exploration 规则1 会拦 >300 行整读。\n- 精确 read 或 PowerShell 探测在路径或命令明确时豁免。\n- `grep` 必须指定具体 path，不能使用工作区根；include 只写一个 glob。\n- `glob` 不得指向受保护容器本身或其上层；改填具体子目录和扩展名，未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。\n- agent-guard 的 exploration 规则对子代理会话（header.parentSession 存在）整体豁免，代理内可放开试错。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/next_hop_scheduled.md",
+                "memory_type": "events",
+                "before": "# 摘要\n于 2026-12-10, schedule-e5744339-5302-4786-811a-de27760103a6 was set for 2026-12-10 18:59:07 Asia/Shanghai (2026-12-10T10:59:07Z) with FREQ=DAILY;COUNT=1 to read the hop23 handoff, first report the goal and section 4 todos, and continue the bug_root_cause chain at hop24 by running extract --wait for 7 writes and changed_files_ab after reindex finishes; target=new, cwd D:\\repository\\skills, agentPreset standard, status active.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...exe。\n\n## 文件锚点\n\nscripts/memory-pipeline/extract_decisions.py、changed_files_ab.py、write_memory.py。\n\n## 验证状态\n\nextract/changed_files_ab 未执行（reindex busy）；验收未达成。\n\n## 已知坑与禁止重做\n\nbusy 时禁止 extract 实写与 MCP 逐条 write。\n\n## 新会话第一步\n\n1. 读本文件 §2/§4；hop=23。\n2. ov reindex 无 CONFLICT → extract --wait + changed_files_ab。\n3. 仍 busy → ≤30s 排 hop24。\n**assistant [peer=github.com-tyvt-skills]**: 汇报目标与 §4 待办，并检查 reindex 状态以推进 extract。\n**user [peer=github.com-tyvt-skills]**: OpenViking v0.5.5 · ov reindex\nReindex semantic/vector artifacts for a URI.\n\nUsage:\n  ov reindex [OPTIONS] <uri>\n\nExamples\n  ov reindex viking://projects/acme --mode vectors_only --wait true\n      Rebuild vector artifacts and wait.\n  ov reindex viking://projects/acme --mode semantic_and_vectors --wait true\n      Regenerate semantic artifacts, then vectors....",
+                "after": "# Summary\nOn 2026-12-10 at 21:15 CST, during hop86 of the bug_root_cause consumption and small-batch extraction chain, the queue stayed busy (ContentWrite pending≈8472, Reindex in_progress=1), so the assistant wrote a hop86 handoff and scheduled the next hop with DTSTART=2026-12-10T21:15:34 Asia/Shanghai, as confirmed by the user-provided timestamp TS=20261210-2115.\n# None ChatLog:\nOn 2026-12-10 at 21:15 CST, during hop86 of the bug_root_cause consumption and small-batch extraction chain, the queue stayed busy (ContentWrite pending≈8472, Reindex in_progress=1), so the assistant wrote a hop86 handoff and scheduled the next hop with DTSTART=2026-12-10T21:15:34 Asia/Shanghai, as confirmed by the user-provided timestamp TS=20261210-2115."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

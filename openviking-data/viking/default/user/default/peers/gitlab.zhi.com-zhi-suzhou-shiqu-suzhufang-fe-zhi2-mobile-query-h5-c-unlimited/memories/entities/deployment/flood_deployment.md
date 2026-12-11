@@ -14,6 +14,7 @@ This card records worktrees, local sites, deployment keys, commands, and verific
 ## Deploy Panel
 - Earlier deploy-panel records listed dev=8161 and test=8162.
 - On 2026-12-10, `苏住房` and `suzhufang` were not found; `防汛C端` was the correct key, with local `http://localhost:8150/` without login and test `http://localhost:8152/`.
+- 2026-12-11 部署看板 `防汛C端` local 条目：env=local，port=port_base=8150，dist_root `D:/repository/苏住房防汛C端/dist`，frontend_url `http://localhost:8150/`，backend_gateway `http://unlimited.c.h5-zhishu.shimin.mobile.v2.suzhufang.shiqu.suzhou.dev.zhi.com`；status=enabled，login_user 为空，password_resolved=false，resolve_note「secret_ref 格式非法，未解析」。
 
 ## Commands and Verification Helpers
 - Recorded commands were `bun run build`, `npm run build:h5`, and E2E `npm run test:e2e:shuzhi`.
@@ -23,11 +24,11 @@ This card records worktrees, local sites, deployment keys, commands, and verific
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited",
   "category": "deployment",
   "name": "flood_deployment",
-  "source_extraction_id": "0986387b88864528bc28e564b91679e1",
-  "version": 1,
+  "source_extraction_id": "c2e4a898f22349d9adfd3ac21bcbbd45",
+  "peer_id": "gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-mobile-query-h5-c-unlimited",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

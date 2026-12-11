@@ -1,24 +1,19 @@
-# translation workflow（实体记录）
+（技术记忆摘要。）
 
-
-# translation_workflow
-
-技术记忆（translation_workflow）。
-
-- Set `PYTHONIOENCODING=utf-8` and confirm JSON bytes are true Chinese when a GBK console makes Chinese output look like mojibake; verify actual content before trusting translated text.
+- For pilot translation batches, preserve the original frontmatter and `MEMORY_FIELDS` blocks, including mojibake bytes, and replace only the natural-language body text.
+- Translate all English prose, the Chinese label `摘要`, and ChatLog label text into Chinese while preserving verbatim: backtick tokens, file paths, URIs, `peer=` identifiers, log lines (`[INFO]`, `===`, `[status:`), timestamps, ANSI escapes, version numbers, commit hashes, commands, branch names, package names, markdown markers, and other English technical items.
+- Replacement translation changes only natural language outside tokens; backtick tokens, paths, log lines, ANSI sequences, versions, hashes, commands, branch names, package names, and markdown markers are preserved verbatim with `rep()` assertions guarding fragment mismatch.
 - For bulk memory-document translation, export only natural-language bodies and strip frontmatter and `MEMORY_FIELDS` so those parts stay byte-identical, including any mojibake.
-- Use the orchestrator code_editor with `op:"tool"` for pure-text translation, returning idx-to-translation JSON; keep short natural-language batches at 20 or fewer and avoid code-intensive bodies or disputed mojibake-frontmatter items.
 - Keep code identifiers, product names, paths, and dates verbatim and translate only natural language; preserve English technical items.
-- Verify writebacks through both API-based reads and direct disk reads; treat the mechanism as end-to-end working only when both land Chinese content.
-- When a handoff document conflicts with actual disk evidence, follow the actual evidence; preserving frontmatter verbatim keeps both cases safe.
+
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "translation_workflow",
-  "source_extraction_id": "931bb30c7e9f44fb9dfa565c80ed8b81",
+  "source_extraction_id": "b081d105c8944eedbee6da616652b789",
   "peer_id": "github.com-tyvt-skills",
-  "version": 2,
+  "version": 3,
   "memory_type": "preferences"
 }
 -->

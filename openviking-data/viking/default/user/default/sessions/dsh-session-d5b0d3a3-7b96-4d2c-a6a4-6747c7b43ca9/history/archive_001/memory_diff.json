@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d5b0d3a3-7b96-4d2c-a6a4-6747c7b43ca9/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T03:54:20.901734+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/工具系统/deploy_env.md",
+                "memory_type": "entities",
+                "after": "# deploy-env（多环境部署查询与登录）\ndeploy-env 通过一份 dist 按访问端口切换接口目标，实现前端零环境感知；切换环境即换端口，零代码改动、零 nginx 重启。\n\n## 注册表与端口\n- `registry.sqlite` 的 `projects` 表（`key/display_name/aliases/status`）是项目身份唯一来源，`display_name` 为治理后的干净显示名（看板分组/标题只读它）。\n- `env_registry` 表含 `project_key/display_name/project/env/port/port_base/dist_root/backend_gateway/frontend_url/login_user/login_selector/secret_ref/status/updated_at`，`UNIQUE(project_key,env)` 且 port 唯一索引，`project_key→projects.key`。\n- `env_accounts` 表含 `project_key/env/role/role_label/username/secret_ref/login_selector/sort_order`，`UNIQUE(project_key,env,role)`，一环境多角色。\n- 去重归并：`fdc-v3`（display=苏州市房地产监测V3）含 6 env，8098 原 `苏州市房地产监测V3/local` 改挂 `fdc-v3/local-8098` 保留站点；`榆林G bug6220` 改挂 `榆林G`（key=`yulin-g`）。\n- `port = port_base + env_index`，local=0/dev=1/test=2/uat=3/prod=4；portal base=8090→8090/8091/8092/8093/8094，fdc-v3 base=8100→8100/8101/8102/8103/8104。\n\n## 配置与密码\n- `D:\\nginx\\conf\\env-sites\\*.conf` 由 `gen_nginx_sites.ps1` 从注册表生成，每 project×env 一个 `server{}`，顶层 include 进 `D:\\nginx\\conf\\nginx.conf`（不放项目目录内），归档在 `D:\\nginx\\conf\\sites-archive\\`。\n- 密码绝不入库：`secret_ref` 只存占位符，单环境 `{{ov_privacy:deploy_env/<project>/<env>/password}}`，多角色 `{{ov_privacy:deploy_env/<project_key>/<env>/<role>/password}}`；真实密码经 ov_privacy 解析后 `POST /api/secrets/inject` 注入看板内存不落盘，默认 `****`，点显示经 `POST /api/account/reveal` 取明文，未注入返回 `need_reload`。\n- 迁移脚本 `migrate_projects.py`（幂等+备份+审计）。\n\n## 查询与复现\n- 查询返回 UTF-8 JSON（port/frontend_url/backend_gateway/login_user/secret_ref/secret_ref_path/password_resolved/password）：设 `PYTHONIOENCODING='utf-8'` 后用 `C:\\Program Files\\Python310\\python.exe` 执行 `D:\\repository\\skills\\deploy-env\\query_env.py <project> <env>`。\n- `query_env.py` 只读注册表按 project+env 精确取一行，查不到返回 `{\"error\":...}` 且退出码 1；`resolve_password()` 仅从 secret_ref 解析隐私路径 `deploy_env/<project>/<env>/password`，`login_user` 空则 `password_resolved=false`、`password=null`，不返回假密码。\n- bug 复现需地址/账号/密码时第一步必查面板：`query_env.py <project> <env>` 或看板 `/api/state`，取 frontend_url/backend_gateway/登录信息，禁猜。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/zentao_bug/zentao_bug_7529.md",
+                "memory_type": "entities",
+                "after": "# 禅道 Bug 7529\n【苏住房】管理端APP 物业管理信息月报详情状态不正确，2026-12-11 开启后仍在分析处理中。\n\n## 基本信息\n- 标题「【苏住房】管理端APP：物业管理信息月报详情中已备案的状态不正确」；status=active，severity=4，type=codeerror。\n- openedBy=lichandan，assignedTo=tiany，product=50，project=141，execution=142，openedBuild=7，resolution 与 resolvedBuild 为空。\n- 附件为 4 张 image.png 截图（如 202612/11112147098474d5.png）。\n\n## 复现步骤\n- 住房服务-物业管理信息月报表-物业管理信息月报-11月，行政区域所属张家港，详情显示「已提交」且有编辑入口，应为「已备案」、不可编辑。\n- 同一月报另一处显示「已提交」且有编辑入口，应为「审核中」、不可编辑。\n\n## 处理动态\n- 2026-12-11 11:24:55 lichandan opened 并 assigned，11:25:03 再次 assigned，11:30:39 edited。\n- 正在下载禅道截图、查部署环境，并在代码库定位「物业管理信息月报」相关模块。\n- 处理中注意到工作区疑似防汛 C 端，与工单的管理端 APP 不符，需先确认仓库归属。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -13,14 +13,15 @@ DSH 使用的 OpenViking 记忆库与 dsh-memory-plugin 插件。
 ## 命令行
 - ov CLI v0.5.5：ls -r/read/write/set-tags/glob、--output json。
 - Python SDK 顶层无导出，脚本只能走 CLI。
+- 2026-12-11 读取 ~/.openviking/ovcli.conf：url=http://127.0.0.1:1933；plugin.dsh 配置为 recallQueryExpansion=off、timeoutMs=15000、peerSource=[{git_remote},{git_root},{cwd}]。
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "知识库",
   "name": "OpenViking 记忆系统",
-  "source_extraction_id": "39f47e941bc2409e8b998b592259bf89",
-  "version": 1,
+  "source_extraction_id": "f45e22853eca47dab03769d254ecb85c",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

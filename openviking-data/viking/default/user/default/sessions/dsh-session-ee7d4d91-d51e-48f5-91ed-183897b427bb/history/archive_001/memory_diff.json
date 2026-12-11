@@ -1,0 +1,36 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-ee7d4d91-d51e-48f5-91ed-183897b427bb/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T14:57:15.583384+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop152.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause consumer-layer small-batch extraction hop152 handoff\nThis is the github.com-tyvt-skills handoff record for the hop152 queue gate, glob count, reindex conflict, and continuation state of the bug_root_cause consumer-layer and small-batch extraction chain.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=152; no maxHops; the next session continues from hop152.\n- The planned hop151 file `D:/plan/skills/HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop151-20261210-2253.md` did not exist, so the session read hop150 `D:/plan/skills/HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop150-20261210-2251.md` and continued from it.\n- Completion criterion remained: 7 writes, glob>=20, find improvement (verify_failed=0, changed_files_ab improved>0).\n\n## Queue And Validation\n- `ov status` on 2026-12-10: Pending=8014, In progress=16, Errors=0; queue/vikingdb/models/lock/retrieval/filesystem healthy; retrieval had 811 queries and 5.7% zero-result rate; filesystem had 3 mounts and 14.0M ops.\n- `ov observer queue`: ContentWrite pending=7993/in_progress=8 (processed=1410, total=9411); Reindex pending=0/in_progress=1; Semantic-Nodes pending=2363/in_progress=8 (processed=737, total=3108); Embedding pending=21/in_progress=2; Semantic 0/3; AddResource 0/2; SessionCommit 0/0 (processed=7492, requeued=7349); TOTAL pending=8014/in_progress=16 (processed=13681, requeued=7349, total=21711); errors=0.\n- MCP glob `**/*.md` under `entities/bug_root_cause` returned 18 files across `-/`, `-2-0/`, `-G/`, `-V3/`, and `estate-manage/` subtrees plus `删除_ID_不匹配.md`.\n- `ov reindex viking://user/default/memories/entities/bug_root_cause/` returned `[CONFLICT] already has a reindex in progress` (exit code 1).\n\n## Work State And Next Steps\n- The queue remained busy (Reindex in_progress=1, ContentWrite≈7993), so extract, reindex, and changed_files_ab were not run and no bug_root_cause files were written; written stayed at 0.\n- Next: after queue relief (Reindex in_progress=0 and ContentWrite pending clearly lower), run `extract_decisions.py --wait --limit 7 --cat bug_root_cause` with written>=7 and verify_failed=0, then subtree reindex and `changed_files_ab.py` with improved>0.\n- Constraints: observe the queue before extract; do not assume extract success while busy; do not rerun the 141-repo full extraction or 405-decision retrofit; use MCP glob/read for viking:// URIs rather than local ov glob.\n- File anchors: `scripts/memory-pipeline/extract_decisions.py`, `scripts/memory-pipeline/changed_files_ab.py`; `ov.exe=C:\\Program Files\\Python310\\Scripts\\ov.exe`."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/交接触发与禁止状态.md",
+                "memory_type": "preferences",
+                "before": "- 在成本阈值或 P0 交接阈值触发时，在当前任务的步骤边界停止并交接；交接只传递状态，不替新会话干活。\n- 交接触发条件包括成本预警、单步未命中超过 10k 的极高提示、连续纯推理告警、步数达到 150、每步未命中超过 10k，以及用户明示交接、换会话、成本超了或接不上就开新的。\n- 上下文压力不再作为交接触发条件；1301 个历史会话中压力超过 60% 触发 0 次，最高 51%，属死阈值。\n- 精确判定使用 `handoff-policy.mjs` 的 `shouldHandoff()`，不凭感觉。\n- commit、build、测试进行中、前端验证门、ask 等待中或工具调用返回前禁止交接；前端验证门仅适用于已进入可验证态的阶段。\n- 尚未进入可验证态时仍可交接，但必须记录验证状态和失败原因。\n- P0 硬交接期间，不修改记忆文本、不删除记忆、不 commit git、不询问用户；只报告当前状态并把剩余工作交给下一跳。\n- 命中触发但处于禁止交接状态时，先完成当前原子动作，再在下一个步骤边界启动交接。",
+                "after": "- 在成本阈值或 P0 交接阈值触发时，在当前任务的步骤边界停止并交接；交接只传递状态，不替新会话干活。\n- 交接触发条件包括成本预警、单步未命中超过 10k 的极高提示、连续纯推理告警、步数达到 150、每步未命中超过 10k，以及用户明示交接、换会话、成本超了或接不上就开新的。\n- 上下文压力不再作为交接触发条件；1301 个历史会话中压力超过 60% 触发 0 次，最高 51%，属死阈值。\n- 精确判定使用 `handoff-policy.mjs` 的 `shouldHandoff()`，不凭感觉。\n- commit、build、测试进行中、前端验证门、ask 等待中或工具调用返回前禁止交接；前端验证门仅适用于已进入可验证态的阶段。\n- 尚未进入可验证态时仍可交接，但必须记录验证状态和失败原因。\n- P0 硬交接期间，不修改记忆文本、不删除记忆、不 commit git、不询问用户；只报告当前状态并把剩余工作交给下一跳。\n- 命中触发但处于禁止交接状态时，先完成当前原子动作，再在下一个步骤边界启动交接。\n- maxHops 默认取 cost-meter 的 maxHandoffHops 值 10，hop≥maxHops 时终止链路、不再排程。"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/handoff_triggers.md",
+                "memory_type": "preferences",
+                "deleted_content": "- Triggers for session-handoff: cost-meter equivalent cost over threshold or a single step with uncachedInputTokens >10k and the extremely high prompt; reasoning-watchdog alerts for consecutive pure reasoning steps; step count >=150; per-step miss (uncachedInputTokens/steps)>10k; explicit user phrases such as handoff, switch session, cost exceeded, or start a new session if it cannot continue.\n- Use handoff-policy.mjs should交接() for precise determination; do not rely on intuition.\n- Context pressure is no longer a trigger: in 1301 historical sessions, pressure >60% triggered 0 handoffs and the maximum was 51%, so that threshold is dead.\n- maxHops defaults to 10 from cost-meter max交接Hops; hop>=maxHops terminates the chain."
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

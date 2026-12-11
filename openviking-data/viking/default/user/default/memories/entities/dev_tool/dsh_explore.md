@@ -1,34 +1,34 @@
 # dsh-explore（实体记录）
-dsh-explore is a read-only code exploration skill that delegates unknown-root and batch lookups to subagents, returns file:line hits, and does not modify files.
+dsh-explore 是只读代码探索技能，把未知根和批量检索外包给子代理，返回文件:行号命中且不修改文件。
 
-## Description
-- Added on 2026-11-13 in 提交 5ff47355, located in the skills repository at dsh-explore/, and used to outsource host exploration steps to read-only subagents with conclusions of at most 30 lines.
-- Works with agent-guard exploration drift interception (M1) and the AGENTS.md exploration discipline update to form the exploration guidance system; unknown-root handling starts by listing directories with pwsh before glob.
+## 描述
+- 于 2026-11-13 在提交 5ff47355 中加入，位于技能仓库 dsh-explore/，用于把主控探索步骤外包给只读子代理，结论不超过 30 行。
+- 与 agent-guard exploration drift 拦截（M1）和 AGENTS.md 探索纪律更新共同组成探索规范；未知根处理先用 pwsh 列目录，再用 glob。
 
-## When to Use
-- Use for unknown roots or unknown directory depth; AGENTS.md P0-2 says list directories first, then glob.
-- Use for batch retrieval of three or more similar objects, which requires fan-out.
-- Use when a search is expected to need at least two trial attempts; agent-guard exploration blocks the main session's third same-pattern attempt.
-- Prefer parallel workflows or multiple teammates over serial main-session handling when dispatching several objects.
+## 使用场景
+- 用于未知根或未知目录层级；AGENTS.md P0-2 要求先列目录再 glob。
+- 用于三个或更多同类对象的批量检索，必须扇出。
+- 用于预计至少两次试错才能找到目标的检索；agent-guard exploration 会拦截主会话第三次同 pattern 尝试。
+- 派发多个对象时优先使用并行 workflow 或多个 teammate，而不是主控串行处理。
 
-## Usage
-- Base directory is C:\Users\Administrator\; resolve relative paths against it, for example dsh\skills\dsh-explore, and load referenced resources only as needed.
-- In Team Lead scenarios, use spawn_teammate(context: fresh) with a read-only agent using read/grep/glob/pwsh read-only and no write or command-execution tools.
-- The subagent prompt must state the goal, an absolute root that is not the whole repository, and a maximum of 30 output lines.
-- Request output with file:line matches, one-line explanations, recommended next narrow commands, and, when nothing is found, "not found with excluded keywords" followed by stopping blind search.
-- In orchestrator scenarios without a Team, use orchestrate {op: full} to locate and return only file:line matches and a summary without file modifications.
+## 使用方式
+- 基准目录是 C:\Users\Administrator\；相对路径需先解析，例如 dsh\skills\dsh-explore，并按需加载引用资源。
+- Team Lead 场景使用 spawn_teammate(context: fresh) 派只读代理，只允许 read/grep/glob/pwsh 只读，不得写文件或执行命令类工具。
+- 子代理 prompt 必须写明业务目标、非整仓的绝对根目录和最多 30 行输出。
+- 要求输出文件:行号命中、每条一句话说明、推荐的下一步窄命令；未命中则写“未命中+已排除的关键词”并停止盲搜。
+- 无 Team 的编排器场景使用 orchestrate {op: "full"} 定位，只返回文件:行号和摘要，不修改文件。
 
-## Constraints
-- Subagent conclusions are limited to 30 lines because longer results become a new round of context pollution.
-- After receiving line numbers, the main session uses offset/limit local reads rather than full reads; agent-guard exploration blocks full reads over 300 lines.
-- agent-guard exploration rules are fully exempt inside subagent sessions that have header.parentSession, so subagents may trial and error freely.
+## 约束
+- 子代理结论限制为 30 行，因为更长结果会成为新一轮上下文污染。
+- 收到行号后主控使用 offset/limit 局部读取；agent-guard exploration 会拦截超过 300 行的整读。
+- 带 header.parentSession 的子代理会话整体豁免 agent-guard exploration 规则，可在代理内自由试错。
 
 <!-- MEMORY_FIELDS
 {
   "category": "dev_tool",
   "name": "dsh_explore",
-  "source_extraction_id": "aefe91f12cd54674b79c76a1da943211",
-  "version": 2,
+  "source_extraction_id": "e2967f39cb7946e98cb6e6d7c03f41db",
+  "version": 3,
   "source_extraction_ids": [
     "39ba59233ebd4327ab9d0b4f3e677380",
     "42e1814582e74a54ae10bac5d841d934"

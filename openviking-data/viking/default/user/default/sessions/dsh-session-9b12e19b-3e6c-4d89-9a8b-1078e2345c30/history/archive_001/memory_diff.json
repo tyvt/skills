@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-9b12e19b-3e6c-4d89-9a8b-1078e2345c30/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T13:33:47.100980+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop100.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop100 交接\n这是 github.com-tyvt-skills 的 bug_root_cause 消费层与小批提取链路在 hop99→hop100 续接时队列仍忙、只交接未执行 extract/reindex/changed_files_ab 的记录。\n\n## 交接元信息\n- chain_id=bug_root_cause消费层与小批提取；hop=100 接续 hop99；排定 hop101；不设 maxHops。\n- 完成判定不变：7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）。\n- hop99 交接：queue gate 仍阻塞 extract/reindex；ov observer queue（2026-12-10 21:29 CST）ContentWrite pending=8400/in_progress=8、Reindex in_progress=1、Semantic-Nodes pending=2510/in_progress=8；ov status Pending=8416/in_progress=16；glob=17。\n\n## 队列与判定\n- 本会话 `ov observer queue` (healthy)：ContentWrite pending=8394/in_progress=8（processed 1009,total 9411）、Reindex 0/1、Semantic-Nodes pending=2509/in_progress=8、Embedding 16/2、TOTAL pending=8410/in_progress=16；errors 0。\n- MCP glob `**/*bug_root_cause*.md` under entities=17（仍<20）；未达 ContentWrite 显著下降且 Reindex in_progress=0 的门槛，未运行 extract、reindex 或 changed_files_ab。\n\n## 交接与排程\n- 写 hop100 交接文档先被 orchestrator-gate 拦截（须先 todo_write 列计划），列计划后于 2026-12-10 创建 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop100-20261210-2132.md`。\n- 排定 hop101：DTSTART;TZID=Asia/Shanghai:20261210T213137，RRULE:FREQ=DAILY;COUNT=1，target=new_once。\n- 新会话第一步：读本文件并回报 §2/§4；队列空闲才 extract→reindex→changed_files_ab，仍 busy 继续写下一跳交接（DTSTART ≤30s）。\n\n## 验证状态与约束\n- 验证状态：written=0（本会话未 extract）；glob=17、improved 未测（仍 busy）；reindex 未新启；build 未执行（无源码改动，仅 D:\\plan 交接文档）。\n- 约束：队列忙勿反复 write 同 URI；entities 下 bug_root_cause 用 MCP glob/search/read，勿 shell cat viking URI；勿重跑 141 全量或 405 retrofit。\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241、:356-360`、`scripts/memory-pipeline/changed_files_ab.py`；ov.exe=C:\\Program Files\\Python310\\Scripts\\ov.exe；工作区 D:\\repository\\skills。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop101.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop101 Handoff\nThis is the github.com-tyvt-skills hop101 session for the bug_root_cause consumer-layer and small-batch extraction chain, continuing from the hop100 handoff on 2026-12-10.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; this session is hop=101, continuing from hop100.\n- Handoff file read: `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop100-20261210-2132.md`.\n- The session first step was to report goals and §4.\n\n## Goals\n- After queue relief, run extract to write 7 entries.\n- Run reindex and confirm changed_files_ab improved>0.\n\n## Scheduling\n- Schedule id=schedule-776d8c3e-b5cc-476c-bf19-ca3a2bb1ae90, kind=rrule, status=active.\n- DTSTART;TZID=Asia/Shanghai:20261210T213137; RRULE:FREQ=DAILY;COUNT=1; scheduledAt=2026-12-10T13:31:37.000Z.\n- target=new_once with sessionId=session-f235a395-0984-4f40-bf04-7cb9c36c32fb, cwd=D:\\repository\\skills, agentPreset=standard.\n\n## Status\n- Todo list ended with 0 pending, 0 in progress, 1 completed."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

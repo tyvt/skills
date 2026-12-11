@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-32801c70-c77a-465b-a1a5-d17b5fab218b/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T15:53:57.070936+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop186.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop186 交接\n这是 github.com-tyvt-skills 在 2026-12-10 接续 hop185 交接文档的会话；因 OpenViking 队列仍忙，未执行 extract，准备写 hop186 交接并排下一跳。\n\n## 交接元信息\n- chain_id=bug_root_cause消费层与小批提取；本会话读取 hop185 交接，队列仍忙则写 hop186 并排程；不设 maxHops。\n- 读取文档：`D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop185-20261210-2350.md`（LastWriteTime 2026/12/10 23:50:35）；前一跳 hop184 为 20261210-2349。\n- 原始目标：20–30 条 bug_root_cause 小批；完成判定=7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）。\n- 会话首步已回报 §2 原始目标与 §4 未完成项。\n\n## 队列与 glob 证据\n- `ov status`（约 2026-12-10 23:50 CST）：OpenViking Connected (Healthy)，Pending=7772、In progress=18、Errors=0；ov.exe=`C:\\Program Files\\Python310\\Scripts\\ov.exe`。\n- `ov observer queue`：Embedding 34/2（processed=5462、total=5498）；Semantic 0/3；AddResource 0/2；Reindex 0/1；ContentWrite 7738/8（processed=1665、total=9411）；SessionCommit 0/2（processed=7503、requeued=7349、total=7505）；Semantic-Nodes 2250/8（processed=850、total=3108）；TOTAL 7772/18（processed=14630、requeued=7349、total=22420）。\n- MCP glob `viking://user/default/memories/entities/` `**/*bug_root_cause*` → 18 个路径（低于 ≥20 阈值），位于 `entities/bug_root_cause/` 下 zhi2-web-admin、zhi1-web-admin、estate-manage/data-property 等节点。\n- 因 Reindex in_progress=1、ContentWrite pending≈7738，判定队列 busy；written=0，未执行 extract/reindex/changed_files_ab。\n\n## 未完成与约束\n- 待办：Reindex in_progress=0 后 `extract_decisions.py --wait --limit 7 --cat bug_root_cause`（cwd=`D:\\repository\\skills`；written≥7、verify_failed=0）；再 reindex + `changed_files_ab.py` 使 improved>0；glob≥20。\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241`、`:356-360`；`scripts/memory-pipeline/changed_files_ab.py`。\n- 约束：探索先派 dsh-explore 只读子代理（未知根/跨模块/批量≥3 一律先派，主控只收 ≤30 行结论）；viking URI 用 MCP glob/search/read，勿 shell `ov glob` 当本地路径；grep/glob 必须指定具体子目录 path；队列忙勿重复写同一 URI。\n- 下一步：仍 busy 则写 hop186 交接并排程 ≤30s；队列空闲则 extract→reindex→changed_files_ab。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/writeback_progress_monitoring.md",
+                "memory_type": "preferences",
+                "before": "- 当 apply 写回因为每一项都执行 `--wait` 写入和回读、且输出只在最后打印而变得静默时，应检查进程状态和状态文件，并使用审计日志跟踪进度，而不是假定任务卡死。\n- 在后台运行长校验脚本和 apply 写回以避免超时；约 45 项时预计约 135 次 ov CLI 调用，单次调用超时接近 120 秒，可通过 grep `audit_status` 条目、批次 URI 的 frontmatter 时间戳、ov 服务健康和进程状态来定位进度。\n- 若写入成功但报告 `post_persist_embedding_err`，在验证和简报中说明 frontmatter 未受影响，且不要重写记忆正文。",
+                "after": "- 当 apply 写回因为每一项都执行 `--wait` 写入和回读、且输出只在最后打印而变得静默时，应检查进程状态和状态文件，并使用审计日志跟踪进度，而不是假定任务卡死。\n- 在后台运行长校验脚本和 apply 写回以避免超时；约 45 项时预计约 135 次 ov CLI 调用，单次调用超时接近 120 秒，可通过 grep `audit_status` 条目、批次 URI 的 frontmatter 时间戳、ov 服务健康和进程状态来定位进度。\n- 若写入成功但报告 `post_persist_embedding_err`，在验证和简报中说明 frontmatter 未受影响，且不要重写记忆正文。\n- During long writeback or reindex tasks, monitor queue health from the queue status table (Reindex, ContentWrite, TOTAL; columns Pending, In Progress, Processed, Requeued, Errors, Total) and summarize it as \"queue healthy <pending> pending, <running> running, <errors> errors\"; zero errors with active pending or running work indicates a healthy queue."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

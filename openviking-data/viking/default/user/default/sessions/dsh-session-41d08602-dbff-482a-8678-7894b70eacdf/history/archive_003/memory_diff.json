@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-41d08602-dbff-482a-8678-7894b70eacdf/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T06:15:41.270148+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/批量任务编排与拦截改道.md",
+                "memory_type": "preferences",
+                "after": "- 同类对象的批量任务不要连续单发 grep；累计达到 5 次会触发 orchestrator-gate 拦截。\n- 被拦后改道并行/编排方式：多对象首选 spawn_teammate 扇出并行，大规模扇出用 workflow 编排，完整编排用 orchestrate {op:\"full\"}；本次计数会重置，但继续单发会再次累计被拦。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/代码模块/openviking清理回收代码点.md",
+                "memory_type": "entities",
+                "after": "# OpenViking清理回收代码点\nOpenViking 源码中负责墓碑回收、取消挂起工作与过期清理的存储层方法位置，来自本地 site-packages 下的 Python 文件。\n\n## Watch 墓碑回收\n- `openviking/resource/watch_store_mysql.py`：第 673 行注释 \"Tombstone a Watch; a row still occupied by a run is purged when it settles.\"；`_purge(session, task_ids)` 定义在第 732 行，第 700、960 行各有 `await self._purge(session, [task_id])`。\n- `openviking/resource/watch_store.py`：第 144 行有相同墓碑注释 \"Tombstone a Watch; a row still occupied by a run is purged when it settles.\"。\n- `openviking/resource/watch_store_file.py`：第 301 行注释 \"The row to keep after a change; an idle tombstone is purged.\"。\n\n## 任务挂起工作取消\n- `openviking/service/task_store.py`：`_cancel_pending_and_inline_work(work_set: _WorkSet)` 定义在第 649 行，第 603、642 行调用。\n- `openviking/service/task_store_mysql.py`：异步版 `_cancel_pending_and_inline_work(session, task_id, account_id, user_id)` 定义在第 1548 行，第 1236、1343 行以 await 方式调用。\n\n## 过期与待定清理\n- `openviking/server/upload_token_store.py`：`_purge_expired(self)` 定义在第 201 行，第 133 行有 `self._purge_expired()` 调用。\n- `openviking/ingest/cursor_store.py`：`clear_pending(self, harness, native_session_id)` 定义在第 231 行。\n- `openviking/ingest/replay.py`：第 145 行调用 `self.store.clear_pending(harness, ref.native_session_id)`。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/审计搜索工具与编码错误处理.md",
+                "memory_type": "preferences",
+                "before": "- 定向搜索可用 `ripgrep`，它比慢速全仓扫描更快。\n- 大仓 grep/glob 触发文件数限制或精确正则扫描过慢时，停止慢任务，改为扫描业务仓一次建立文件名索引，再用精确文件名快速核验。\n- 摘要脚本遇到 GBK stdout 编码问题时，改为写入 UTF-8 文件后读取该文件。\n- 运行批量核验脚本前先修正空仓库映射，否则会退化为全盘扫描。\n- grep 结果被 dist/ 构建产物污染时，限定到 src/ 目录并用 content 模式，按项目批量取命中行，避免构建产物干扰判定。\n- 脚本因 subprocess 默认以 GBK 解码 rg 输出而崩溃时，改为 UTF-8 容错解码后重跑。\n- 全仓递归 `**` glob 扫进 node_modules 会严重拖慢甚至卡住；发现后中止、不原样重试，改为排除 node_modules/dist 的窄检索或单次 os.walk + 目录剪枝建索引后再过滤取证。",
+                "after": "- 定向搜索可用 `ripgrep`，它比慢速全仓扫描更快。\n- 大仓 grep/glob 触发文件数限制或精确正则扫描过慢时，停止慢任务，改为扫描业务仓一次建立文件名索引，再用精确文件名快速核验。\n- 摘要脚本遇到 GBK stdout 编码问题时，改为写入 UTF-8 文件后读取该文件。\n- 运行批量核验脚本前先修正空仓库映射，否则会退化为全盘扫描。\n- grep 结果被 dist/ 构建产物污染时，限定到 src/ 目录并用 content 模式，按项目批量取命中行，避免构建产物干扰判定。\n- 脚本因 subprocess 默认以 GBK 解码 rg 输出而崩溃时，改为 UTF-8 容错解码后重跑。\n- 全仓递归 `**` glob 扫进 node_modules 会严重拖慢甚至卡住；发现后中止、不原样重试，改为排除 node_modules/dist 的窄检索或单次 os.walk + 目录剪枝建索引后再过滤取证。\n- 在 PowerShell 中构造 X-OpenViking-Account / X-OpenViking-User 等请求头时，把 `@{...}` 用单引号包成字符串会导致 ParserError（Unexpected token）；应使用未加外层引号的 Hashtable 字面量。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

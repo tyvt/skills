@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-109ce5f7-df10-4a7a-9eac-1f542ad058da/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T16:51:26.640176+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/narrow_file_search.md",
+                "memory_type": "preferences",
+                "after": "- The agent-guard rejects broad recursive scans such as bare `Get-ChildItem -Recurse`, `-r`, or `/s` over `~/.openviking`; use a single-level `Get-ChildItem -Path ... -Filter *.<ext>`, or add `-Recurse -Filter *.<ext>` with a specific extension.\n- The agent-guard rejects `glob` at a git repository root such as `C:\\Users\\Administrator\\.openviking`; set the `glob` path to a concrete subdirectory and the pattern to `**/*.<ext>` (for example `**/*.vue`), or use `mcp__openviking__search` to locate files first.\n- When a tool returns an `[agent-guard]` rejection, copy the guard's suggested narrowed command literally instead of retrying the broad form."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/entity_write_failure.md",
+                "memory_type": "events",
+                "after": "# Summary\nAt 2026-12-11 00:49:50, an extract_decisions.py memory-pipeline run failed while writing the bug_root_cause entity memory file; ov write to viking://user/default/memories/entities/bug_root_cause/-H5-c27be0a2-bug_root_cause.md raised an OpenViking API Error and the process exited with code 1.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 516, in main\n    w, s = process_repo(name, path, a.dry_run, a.limit, state,\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 356, in process_repo\n    _write_commit(content, uri)\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 275, in _write_commit\n    return _write_with_retry(uri, tmp)\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 228, in _write_with_retry\n    ov([\"write\", uri, \"--from-file\", tmp])   # ȥ --wait���ύ�����أ������ verify_written У��\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\write_memory.py\", line 33, in ov\n    raise RuntimeError(f\"ov ʧ��: {' '.join(args[:3])} :: {p.stderr[:200]}\")\nRuntimeError: ov ʧ��: write viking://user/default/memories/entities/bug_root_cause/-H5-c27be0a2-bug_root_cause.md --from-file :: ov write viking://user/default/memories/entities/bug_root_cause/-H5-c27be0a2-bug_root_cause.md --from-file C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpjd1yhu5k.md\n\n�q�� OpenViking API Error ��������������������������������\n[exit code: 1]\n**user [peer=github.com-tyvt-skills]**: 20261211T004950"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/记忆写入与索引流程.md",
+                "memory_type": "preferences",
+                "before": "- To write memory content, use the local OpenViking API `POST http://127.0.0.1:1933/api/v1/content/write` with JSON fields `uri`, `content`, `mode: \"replace\"`, and `wait: false`.\n- For URIs containing `/sessions/` or non-ASCII characters, bypass the API and write content directly to `~/.openviking/data/viking/default/user/default/<relative path>` on disk.\n- In the `bug_root_cause` small-batch extraction chain, do not run extract writes or per-item MCP writes while reindex is busy or returns `CONFLICT`; the ContentWrite queue can remain backed up even after reindex finishes.\n- After the reindex lock clears, run `python extract_decisions.py --cat bug_root_cause --limit 7 --wait` from `scripts/memory-pipeline`, then reindex the subtree and run `python changed_files_ab.py`; acceptance is at least 20 glob results, `verify_written=0`, and improved find.\n- Treat `[CONFLICT] resource is busy` from `ov write` and `[CONFLICT] ... already has a reindex in progress` from `ov reindex` as deferrable resource-busy states; wait for the lock to clear, then verify persistence by readback.",
+                "after": "- To write memory content, use the local OpenViking API `POST http://127.0.0.1:1933/api/v1/content/write` with JSON fields `uri`, `content`, `mode: \"replace\"`, and `wait: false`.\n- For URIs containing `/sessions/` or non-ASCII characters, bypass the API and write content directly to `~/.openviking/data/viking/default/user/default/<relative path>` on disk.\n- In the `bug_root_cause` small-batch extraction chain, do not run extract writes or per-item MCP writes while reindex is busy or returns `CONFLICT`; the ContentWrite queue can remain backed up even after reindex finishes.\n- After the reindex lock clears, run `python extract_decisions.py --cat bug_root_cause --limit 7 --wait` from `scripts/memory-pipeline`, then reindex the subtree and run `python changed_files_ab.py`; acceptance is at least 20 glob results, `verify_written=0`, and improved find.\n- Treat `[CONFLICT] resource is busy` from `ov write` and `[CONFLICT] ... already has a reindex in progress` from `ov reindex` as deferrable resource-busy states; wait for the lock to clear, then verify persistence by readback.\n- Reindex and resource-busy locks can persist across a service restart, so do not assume a restart clears them; keep polling and defer non-dry-run extract writes until the lock is actually gone.\n- `ov task list --sudo` fails without `root_api_key` in `~/.openviking/ovcli.conf`, so sudo task inspection or cancellation is unavailable under the dev auth mode."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

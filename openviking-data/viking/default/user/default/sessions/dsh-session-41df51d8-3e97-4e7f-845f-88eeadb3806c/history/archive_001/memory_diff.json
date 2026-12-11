@@ -1,0 +1,63 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-41df51d8-3e97-4e7f-845f-88eeadb3806c/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T15:52:34.090303+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop184.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop184 交接\n这是 github.com-tyvt-skills 在 hop184 接续时队列仍忙、未执行 extract、读取提取/写入脚本并准备写下一跳交接的记录。\n\n## 接续与队列\n- chain_id=bug_root_cause消费层与小批提取；hop184 定时接续读 hop183 交接（标题“交接 hop183”），回报 §2/§4；队列忙禁止 extract。\n- 完成判定：7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）。\n- `ov status`（约 23:47 CST，Server http://127.0.0.1:1933，Connected/Healthy）：先 Pending=7773/In progress=17/Errors=0，后 Pending=7770/In progress=18/Errors=0；VLM auto/hy4flash-free、Embedding bge-m3-ov；retrieval 839 queries/5.5% zero-result，filesystem 3 mounts/14.6M ops。\n- `ov observer queue`：Reindex pending=0/in_progress=1；ContentWrite pending=7746/in_progress=8（processed 1657,total 9411）；Embedding 24/2；Semantic 0/3；AddResource 0/2；SessionCommit 0/2（requeued 7349）；Semantic-Nodes pending=2256/in_progress=8（processed 844,total 3108）；TOTAL pending=7770/in_progress=18。交接文档初值 ContentWrite 7754/8、Semantic-Nodes 2262/8、TOTAL 7773/17。\n- Reindex in_progress=1 且 ContentWrite pending≈7746，队列仍忙未达门槛，本会话未跑 extract_decisions.py。\n\n## glob、探索与交接\n- MCP glob `viking://user/default/memories/entities/` `**/*bug_root_cause*` → 18 个路径（与 hop182 一致），覆盖 bug_root_cause 根及 -/-2-0/-G/-V3/estate-manage 子树；首次 shell glob 报 No matches found。\n- agent-guard 拒绝 grep `D:\\repository\\skills`（受保护容器本身或其上层），要求改窄具体 path、include 只写一个 glob；改后 grep 命中 32 matches（write_memory.py/import_repos.py/extract_decisions.py 的 --wait/ov write 行）。\n- 读取 `scripts/memory-pipeline/extract_decisions.py` 与 `scripts/memory-pipeline/write_memory.py` 各前 80 行；write_memory.py 写入层含 frontmatter 必需字段 decision_id/source_repo/commit_sha/created 与 SENSITIVE 脱敏规则，URI_PREFIX=viking://user/default/memories/entities/decisions/。\n- 加载 session-handoff 技能，assistant 报告正在更新 glob 计数并撰写 hop184 交接（会话在此截断，未见交接落盘与排程证据）。\n\n## 约束、锚点与下一步\n- 首次探索先派 dsh-explore 只读子代理（P0-2/未知根/跨模块/批量≥3）；先 observer/`ov status` 再 extract；entities bug_root_cause 用 MCP glob/read，勿 shell `ov glob` 误当本地路径；勿重跑 141 全量或 405 retrofit；队列忙禁止 extract。\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241、:356-360`（建议 _write_with_retry CONFLICT/busy defer）、`scripts/memory-pipeline/changed_files_ab.py`；工作区 `D:\\repository\\skills`。\n- 验证状态：written=0；glob=18；improved 未测；extract 未跑（队列忙）；build 未执行（无生产代码改动）。\n- 新会话第一步：读交接回报 §2/§4；队列空闲（Reindex in_progress=0、ContentWrite 可写）才 extract --wait --limit 7 --cat bug_root_cause → reindex → changed_files_ab；仍 busy 写 hop185 交接 + schedule ≤30s。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/计划门拒绝写入交接文档.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10 23:49（Asia/Shanghai），github.com-tyvt-skills 尝试写入 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop184-20261210-2349.md` 时被 orchestrator-gate 拒绝，原因是本会话尚未用 `todo_write` 列出计划；提示先列出本轮文件与步骤并标记 in_progress/pending，再重试编辑。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: Error: [orchestrator-gate] 编码/样式改动必须先出计划，再落盘。\n操作：write D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop184-20261210-2349.md\n本会话尚未用 todo_write 列出计划。请先调用：\n  todo_write { todos: [ {content:\"…\", status:\"in_progress\"}, … ] }\n列出本轮要改的文件/步骤（多步改动应标 in_progress/pending），然后重试本次编辑。\n（全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划。）"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/接续小批提取任务排程.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-10 23:49:40（Asia/Shanghai），github.com-tyvt-skills 的会话中排定了一条状态为 active 的 new_once 一次性会话排程，目标会话为 `session-79b6eca4-df30-4a50-ac5f-bd55f1ecc68e`，工作目录 `D:\\repository\\skills`，agentPreset 为 `standard`；排程要求读取 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop184-20261210-2349.md` 并按「新会话第一步」接续，先回报目标与 §4，chain_id 为 `bug_root_cause消费层与小批提取`、hop 为 185，目标是队列空闲后 extract 写 7 条、reindex 与 `changed_files_ab` improved>0。\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: {\"id\":\"schedule-bd97c082-01e9-4d32-8b95-3d9b0c0214f1\",\"kind\":\"rrule\",\"title\":\"接续 bug_root_cause 小批提取\",\"prompt\":\"读取 D:\\\\plan\\\\skills\\\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop184-20261210-2349.md 并按「新会话第一步」接续。先回报目标与 §4。chain_id=bug_root_cause消费层与小批提取 hop=185。目标：队列空闲后 extract 写 7 条、reindex 与 changed_files_ab improved>0。..."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术文档/change_plan_gate.md",
+                "memory_type": "entities",
+                "before": "# change plan gate（实体记录）\n全局编排规则：编码或样式改动在落盘前必须先制定计划并通过 `todo_write` 列出待办，否则会被编排门禁拒绝。\n\n## 规则\n- 编码或样式改动必须先出计划，再落盘。\n- 首次改动前必须调用 `todo_write` 列出本轮任务，多步改动标记为 `in_progress` 或 `pending`，随后重试编辑。\n- 规则为全项目覆盖：适用于任何项目和任何工作目录，不限于 estate-manage 仓库。\n\n## 应用记录\n- 2026-12-09，门禁阻止写入 `D:\\plan\\estate-manage\\self-decision-range-compat-20261209.md`，直到提供计划和 `todo_write`。\n- 对于 estate-manage 等 Java 项目，编译基线为 Maven（`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`），而非 npm。",
+                "after": "# 改动计划门（实体记录）\n全局编排规则：编码或样式改动在落盘前必须先制定计划并通过 `todo_write` 列出待办，否则会被编排门禁拒绝。\n\n## 规则\n- 编码或样式改动必须先出计划，再落盘。\n- 首次改动前必须调用 `todo_write` 列出本轮任务，多步改动标记为 `in_progress` 或 `pending`，随后重试编辑。\n- 规则为全项目覆盖：适用于任何项目和任何工作目录，不限于 estate-manage 仓库。\n\n## 应用记录\n- 2026-12-09，门禁阻止写入 `D:\\plan\\estate-manage\\self-decision-range-compat-20261209.md`，直到提供计划和 `todo_write`。\n- 对于 estate-manage 等 Java 项目，编译基线为 Maven（`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`），而非 npm。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/改动前计划要求.md",
+                "memory_type": "preferences",
+                "before": "- 编码或样式改动在落盘前必须先出计划，列出待改文件与步骤；首次落地改动前需用 `todo_write` 建立待办清单。\n- 该要求全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划，覆盖所有项目仓库，不限于 skills 仓库白名单。\n- 多步骤变更要把各步骤标为 in_progress 或 pending，并在待办项中包含 content 和 status。\n- 计划需通过 orchestrator-gate 用 `todo_write` 生成；无计划的直接改动会因软编排约束被拒绝。\n- 若 orchestrator-gate 报「编码/样式改动必须先出计划，再落盘」并拒绝 write，先调用 `todo_write` 补列计划，再重试本次编辑即可通过，不要放弃落盘。",
+                "after": "- 编码、样式或其他文件系统改动（如写文件）在落盘前必须先出计划，列出待改文件与步骤；首次落地改动前需用 `todo_write` 建立待办清单。\n- 该要求全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划，覆盖所有项目仓库，不限于 skills 仓库白名单。\n- 多步骤变更要把各步骤标为 in_progress 或 pending，并在待办项中包含 content 和 status。\n- 计划需通过 orchestrator-gate 用 `todo_write` 生成；无计划的直接改动会因软编排约束被拒绝。\n- 若 orchestrator-gate 报「编码/样式改动必须先出计划，再落盘」并拒绝 write，先调用 `todo_write` 补列计划，再重试本次编辑即可通过，不要放弃落盘。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/配置变更分批与审阅流程.md",
+                "memory_type": "preferences",
+                "before": "- 工具/配置裁剪采用小步分批推进：先把上一批的断言验证补齐并确认无异常，再产出下一批草案，不提前开新批 (as of 2026-11-14)\n- 每批改动前先要草案过目拍板，不直接实施；草案需列出目标、落点与收益及待其决定的取舍项 (as of 2026-11-14)",
+                "after": "- 工具/配置裁剪采用小步分批推进：先把上一批的断言验证补齐并确认无异常，再产出下一批草案，不提前开新批\n- 每批改动前先要草案过目拍板，不直接实施；草案需列出目标、落点与收益及待其决定的取舍项"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/memories/entities/tech_doc/change_plan_gate.md",
+                "memory_type": "entities",
+                "deleted_content": "# change plan gate（实体记录）\n全局编排规则：编码或样式改动在落盘前必须先制定计划并通过 `todo_write` 列出待办，否则会被编排门禁拒绝。\n\n## 规则\n- 编码或样式改动必须先出计划，再落盘。\n- 首次改动前必须调用 `todo_write` 列出本轮任务，多步改动标记为 `in_progress` 或 `pending`，随后重试编辑。\n- 规则为全项目覆盖：适用于任何项目和任何工作目录，不限于 estate-manage 仓库。\n\n## 应用记录\n- 2026-12-09，门禁阻止写入 `D:\\plan\\estate-manage\\self-decision-range-compat-20261209.md`，直到提供计划和 `todo_write`。\n- 对于 estate-manage 等 Java 项目，编译基线为 Maven（`mvn.cmd -pl zhi2-autonomy/zhi2-autonomy-server -am install -DskipTests`），而非 npm。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/change_planning.md",
+                "memory_type": "preferences",
+                "deleted_content": "- Before any coding, style, or other filesystem change in any project or cwd, list a `todo_write` plan first and mark multi-step steps in_progress or pending; the 编排器 gate enforces this project-wide and rejects the first file change until the plan exists.\n- When a write or edit is blocked by that gate, create the todo list, mark the steps in_progress or pending, and retry the same edit."
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 3,
+        "total_deletes": 2,
+        "total_skipped": 0
+    }
+}

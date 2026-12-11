@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-bada1de2-fc3a-4fb7-bfec-358232b37f95/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T14:12:02.525753+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop119.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop119 交接\n这是 github.com-tyvt-skills 的 bug_root_cause 消费层与小批提取链路在 hop119 接续、队列仍忙、未执行 extract、并准备写 hop120 的交接记录。\n\n## 接续与队列证据\n- chain_id=bug_root_cause消费层与小批提取；hop=119 接续（读 hop118）；不设 maxHops。\n- hop118 交接（约 2026-12-10 22:08 CST）：Pending=8234（由 hop118 的 8241 降至 8234）、ContentWrite pending=8211/in_progress=8、Reindex in_progress=1、Semantic-Nodes pending=2458/in_progress=8。\n- 本会话 `ov status`（约 2026-12-10 22:08 CST，Connected/Healthy）：Pending=8229、In progress=17、Errors=0；VLM auto/hy4flash-free、Embedding bge-m3-ov。\n- `ov observer queue`：Embedding 22/2（processed 4190）、Semantic 0/3、AddResource 0/2、Reindex 0/1、ContentWrite 8207/8（processed 1196）、SessionCommit 0/1（processed 7481,requeued 7349）、Semantic-Nodes 2455/8（processed 645）、TOTAL 8229/17（processed 12867,requeued 7349）。\n- MCP glob bug_root_cause=23 节点（glob≥20 已达成）；Reindex in_progress=1 且 ContentWrite pending≈8207，队列仍忙，未 extract/reindex/changed_files_ab，也未重试 ov reindex / extract_decisions.py（与 hop118 同因）。\n\n## 目标、完成判定与未完成\n- 原始目标：20–30 条 bug_root_cause 小批；完成判定：7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）；glob≥20 已达成但收尾仍以 written≥7 与 changed_files_ab 为准。\n- 已完成：读 hop118 并回报 §2/§4；ov status 与 observer queue；MCP glob=23；判定队列忙故未 extract；写 hop119 并排 hop120。\n- 未完成①：队列空闲（ContentWrite pending 显著下降且 Reindex in_progress=0）后执行 `python scripts/memory-pipeline/extract_decisions.py --wait --limit 7 --cat bug_root_cause`（written≥7，verify_failed=0）。\n- 未完成②：reindex 空闲后对 `viking://user/default/memories/entities/bug_root_cause/` 子树 reindex（`--mode semantic_and_vectors --wait false`）并跑 changed_files_ab.py（improved>0）；建议 `_write_with_retry` 对 CONFLICT/busy 做 defer。\n\n## 约束、锚点与验证\n- 约束：先 observer/ov status/ov task list 再 extract；entities bug_root_cause 用 MCP glob/read，勿 shell 直读 viking URI；勿重跑 141 全量或 405 retrofit。\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241、:356-360`、`scripts/memory-pipeline/changed_files_ab.py`；工作区 `D:\\repository\\skills`。\n- 验证状态：written=0；glob=23（≥20）；improved 未测；reindex 未新启；build 未执行（无生产代码改动）。\n- 新会话第一步：读交接回报 §2/§4；队列空闲才 extract → reindex → changed_files_ab；仍 busy 则写 hop120 并排下一跳（DTSTART ≤30s）。\n- 本会话尝试写 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop120-20261210-2209.md` 被 orchestrator-gate 拦截，要求先用 todo_write 出计划；已取时间戳 20261210T220924。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/编辑前先出计划.md",
+                "memory_type": "preferences",
+                "after": "- 任何项目、任何 cwd 下，本会话首次落地改动前必须先用 `todo_write` 列出本轮要改的文件/步骤计划；多步改动应标 in_progress/pending。\n- 若 orchestrator-gate 报「编码/样式改动必须先出计划，再落盘」并拒绝 write，先调用 todo_write 再重试本次编辑，不要放弃落盘。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop121.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop121 Handoff\nThis is the github.com-tyvt-skills hop121 session for the bug_root_cause consumer-layer and small-batch extraction chain, continuing from the hop120 handoff on 2026-12-10.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=121; this session continues from hop120.\n- Handoff file to read: `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop120-20261210-2209.md`.\n- The new-session first step was to report goals and §4.\n\n## Goals\n- After the queue becomes idle, run extract to write 7 entries.\n- Run reindex and confirm changed_files_ab improved>0.\n\n## Scheduling\n- Schedule id=schedule-2ec45dab-ad0c-4848-91b6-d6e64a6e330a, kind=rrule, status=active.\n- DTSTART;TZID=Asia/Shanghai:20261210T220935; RRULE:FREQ=DAILY;COUNT=1; scheduledAt=2026-12-10T14:09:35.000Z; scheduledAtLocal=2026-12-10T22:09:35+08:00.\n- updatedAt=2026-12-10T14:09:25.451Z.\n- target=new_once with sessionId=session-63a87992-a6a5-45f3-a103-cf62f78fd0dc, cwd=D:\\repository\\skills, agentPreset=standard."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

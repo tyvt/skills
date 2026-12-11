@@ -1,0 +1,41 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-68e038bf-0046-4a08-8a22-a5cc550a8b03/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T14:04:50.117157+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop115.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop115 交接\n这是 github.com-tyvt-skills 的 bug_root_cause 消费层与小批提取链路在 hop115 接续时队列仍忙、只交接未执行 extract/reindex/changed_files_ab 的记录。\n\n## 交接元信息\n- chain_id=bug_root_cause消费层与小批提取；hop=115 接续 hop114；不设 maxHops；写 hop115 交接并排下一跳。\n- 完成判定不变：7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）。\n- 首次探索前未派只读子代理被 P0-2 拦截；hop113 交接文件读取报 not found，改读 hop114。\n\n## 队列与判定\n- hop114（约 2026-12-10 21:59 CST）：Pending=8269（hop113 8293→8282→8269 缓降）、ContentWrite pending≈8253/in_progress=8、Reindex in_progress=1、Semantic-Nodes pending=2472/in_progress=8。\n- 本会话 `ov status`（Server http://127.0.0.1:1933，Connected/Healthy）：Pending=8259、In progress=17、Errors=0；VLM auto/hy4flash-free、Embedding bge-m3-ov。\n- `ov observer queue`：Embedding 17/2、Reindex 0/1、ContentWrite 8242/8（processed 1161,total 9411）、SessionCommit 0/1（processed 7478,requeued 7349）、Semantic-Nodes 2469/8（processed 631,total 3108）、TOTAL 8259/17（processed 12730,requeued 7349,total 21006）。\n- MCP glob bug_root_cause=23 文件（glob≥20 已达成）；Reindex in_progress=1 且 ContentWrite pending 高，队列仍忙，未达 extract 门槛。\n\n## Reindex 探针与交接\n- `ov reindex viking://user/default/memories/entities/bug_root_cause/ --mode semantic_and_vectors --wait false` → [CONFLICT] already has a reindex in progress（exit code 1）。\n- 判定队列仍忙，未 extract/reindex/changed_files_ab；加载 session-handoff 技能撰写 hop115 交接（DTSTART ≤30s 排下一跳）。\n- 新会话第一步：读交接文件并回报 §2/§4；队列空闲（Reindex in_progress=0、ContentWrite 可写）才 extract --wait --limit 7 --cat bug_root_cause → 子树 reindex → changed_files_ab；仍 busy 继续写下一跳。\n\n## 约束与锚点\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241、:356-360`、`scripts/memory-pipeline/changed_files_ab.py`；工作区 `D:\\repository\\skills`。\n- 约束：先 observer/`ov status`/`ov task list` 再 extract；entities bug_root_cause 用 MCP glob/read，勿 shell 直读 viking URI；勿重跑 141 全量或 405 retrofit。\n- 验证状态：written=0；glob=23（≥20）；improved 未测；reindex 未新启；build 未执行（无生产代码改动）。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/校验规则/rrule_future_occurrence.md",
+                "memory_type": "entities",
+                "after": "# rrule 未来 occurrence 校验\n这是 github.com-tyvt-skills 会话中出现的一条 rrule 校验约束。\n\n## 约束\n- rrule 必须包含严格位于未来的 occurrence，否则校验失败。\n- 失败时返回错误码 not_future，消息为 \"rrule must contain an occurrence strictly in the future.\"\n\n## 记录\n- 2026-12-10 会话中观察到该 not_future 校验错误。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/orchestrator_gate_rule.md",
+                "memory_type": "entities",
+                "before": "# 先出计划再落盘规则\n这是 github.com-tyvt-skills 工作流中由 orchestrator-gate 强制执行、编码或样式改动落盘前必须先用 todo_write 列出计划的规则。\n\n## 触发条件\n- 编码/样式改动必须先出计划，再落盘；否则 orchestrator-gate 拦截 write 操作。\n- 全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划。\n- hop42 与 hop83 的交接文档写入均先被拦截，列 todo_write 计划后成功继续。\n\n## 操作要求\n- 先调用 todo_write 列出本轮要改的文件/步骤，多步改动标 in_progress/pending。\n- 列计划后重试本次编辑即可通过。",
+                "after": "# 先出计划再落盘规则\n这是 github.com-tyvt-skills 工作流中由 orchestrator-gate 强制执行、编码或样式改动落盘前必须先用 todo_write 列出计划的规则。\n\n## 触发条件\n- 编码/样式改动必须先出计划，再落盘；否则 orchestrator-gate 拦截 write 操作。\n- 全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划。\n- hop42 与 hop83 的交接文档写入均先被拦截，列 todo_write 计划后成功继续。\n- 2026-12-10 的 hop115 交接文档写入同样因未先列计划被 orchestrator-gate 拒绝。\n\n## 操作要求\n- 先调用 todo_write 列出本轮要改的文件/步骤，多步改动标 in_progress/pending。\n- 列计划后重试本次编辑即可通过。"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/change_plan_gate.md",
+                "memory_type": "preferences",
+                "deleted_content": "- Before any coding or style change, list a plan with `todo_write` using explicit `in_progress` and `pending` steps.\n- The orchestrator gate applies project-wide: any project or working directory requires a plan before the first landed edit.\n- If no plan exists in the session, edit attempts are rejected and the edit should not be retried until the plan has been recorded."
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

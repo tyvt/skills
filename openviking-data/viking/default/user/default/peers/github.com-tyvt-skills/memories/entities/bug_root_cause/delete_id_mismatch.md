@@ -1,11 +1,4 @@
-# delete id mismatch（实体记录）
-
-
-# delete_id_mismatch
-
-技术记忆（delete_id_mismatch）。
-
-# Delete ID Mismatch
+# Delete ID Mismatch（记录）
 In planChange, deletion sends `[null]` because the selected row ID field does not match the backend field, so the row remains.
 
 ## Root Cause
@@ -19,11 +12,11 @@ In planChange, deletion sends `[null]` because the selected row ID field does no
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "bug_root_cause",
   "name": "delete_id_mismatch",
-  "source_extraction_id": "dcb8fa0b6b8042968028f6322cb50683",
-  "version": 1,
+  "source_extraction_id": "3278ed5e7ced499980e0c7bf55374399",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

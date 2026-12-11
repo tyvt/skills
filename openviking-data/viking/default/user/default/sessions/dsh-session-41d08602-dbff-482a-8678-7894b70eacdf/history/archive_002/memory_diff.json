@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-41d08602-dbff-482a-8678-7894b70eacdf/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T06:10:16.286749+00:00",
+    "operations": {
+        "adds": [],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/writeback_progress_monitoring.md",
+                "memory_type": "preferences",
+                "before": "- 当 apply 写回因为每一项都执行 `--wait` 写入和回读、且输出只在最后打印而变得静默时，应检查进程状态和状态文件，并使用审计日志跟踪进度，而不是假定任务卡死。\n- 在后台运行长校验脚本和 apply 写回以避免超时；约 45 项时预计约 135 次 ov CLI 调用，单次调用超时接近 120 秒，可通过 grep `audit_status` 条目、批次 URI 的 frontmatter 时间戳、ov 服务健康和进程状态来定位进度。\n- 若写入成功但报告 `post_persist_embedding_err`，在验证和简报中说明 frontmatter 未受影响，且不要重写记忆正文。\n- During long writeback or reindex tasks, monitor queue health from the queue status table (Reindex, ContentWrite, TOTAL; columns Pending, In Progress, Processed, Requeued, Errors, Total) and summarize it as \"queue healthy <pending> pending, <running> running, <errors> errors\"; zero errors with active pending or running work indicates a healthy queue.\n- 判断健康需结合时间维度：若 content_write 长时间 pending 无推进、admin_reindex 处于 queued 超过 30 分钟且 find 池命中不增长，应判定为队列卡住（即使 errors 为 0）；此时继续 --wait 批量写入只会堆积更多 pending，应先解阻塞。",
+                "after": "- 当 apply 写回因为每一项都执行 `--wait` 写入和回读、且输出只在最后打印而变得静默时，应检查进程状态和状态文件，并使用审计日志跟踪进度，而不是假定任务卡死。\n- 在后台运行长校验脚本和 apply 写回以避免超时；约 45 项时预计约 135 次 ov CLI 调用，单次调用超时接近 120 秒，可通过 grep `audit_status` 条目、批次 URI 的 frontmatter 时间戳、ov 服务健康和进程状态来定位进度。\n- 若写入成功但报告 `post_persist_embedding_err`，在验证和简报中说明 frontmatter 未受影响，且不要重写记忆正文。\n- During long writeback or reindex tasks, monitor queue health from the queue status table (Reindex, ContentWrite, TOTAL; columns Pending, In Progress, Processed, Requeued, Errors, Total) and summarize it as \"queue healthy <pending> pending, <running> running, <errors> errors\"; zero errors with active pending or running work indicates a healthy queue.\n- 判断健康需结合时间维度：若 content_write 长时间 pending 无推进、admin_reindex 处于 queued 超过 30 分钟且 find 池命中不增长，应判定为队列卡住（即使 errors 为 0）；此时继续 --wait 批量写入只会堆积更多 pending，应先解阻塞。\n- 查询任务队列可用 `tasks?status=running`、`tasks?limit=50`、`tasks?state=running`（返回任务数组）；`embedding/tasks`、`vector/tasks`、`queue`、`admin/tasks` 均返回 404，实际 API 路由为 `/api/v1/tasks`（见 server/auth/plugins/api_key.py）。\n- REST 取消接口不可用：对 `tasks/<id>/cancel`、`tasks/cancel`、`admin/tasks/cancel`、`queue/clear` 发 POST/DELETE/PATCH 均返回 403/405/404；队列卡住时不要依赖 REST 取消来解阻塞。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/文件读取与大输出处理.md",
+                "memory_type": "preferences",
+                "before": "- OpenViking read 只接受 `viking://` URI；对本地缓存文件（如 `select.json`）改用本地文件查看器。\n- 当验证脚本因输出缓冲且仓库树被遍历两次而卡住时，改写脚本以刷新输出并进行定向扫描，避免全树遍历。\n- 当本地读取器或终端截断长索引时，用 Python 提取紧凑的 uri/sha/title 索引，把完整 URI 列表写入临时缓存文件，并按窄索引范围分页读取正文。\n- 文件已完整读过之后避免重读；用 grep 定位所需具体行。\n- OpenViking read rejects whole-file reads above the byte threshold with READ_RANGE_REQUIRED; use offset/limit segmented reads instead (e.g., offset=1, limit=40, budgetChars=3200).\n- When tool output is truncated by the token guard with a logRef, use p0_log_read narrow reads (2000 chars / 40 lines) to fetch the missing segments before judging the result.",
+                "after": "- OpenViking read 只接受 `viking://` URI；对本地缓存文件（如 `select.json`）改用本地文件查看器。\n- 当验证脚本因输出缓冲且仓库树被遍历两次而卡住时，改写脚本以刷新输出并进行定向扫描，避免全树遍历。\n- 当本地读取器或终端截断长索引时，用 Python 提取紧凑的 uri/sha/title 索引，把完整 URI 列表写入临时缓存文件，并按窄索引范围分页读取正文。\n- 文件已完整读过之后避免重读；用 grep 定位所需具体行，且 grep 必须带 path（无 path 的全仓/容器级搜索会被 cost-meter 拦截）；被拦后下一步只允许带 offset/limit 的窄读、带 path 的 grep 或一次小幅取数（SQL/接口）。\n- OpenViking read rejects whole-file reads above the byte threshold with READ_RANGE_REQUIRED; use offset/limit segmented reads instead (e.g., offset=1, limit=40, budgetChars=3200).\n- When tool output is truncated by the token guard with a logRef, use p0_log_read narrow reads (2000 chars / 40 lines) to fetch the missing segments before judging the result."
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 0,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

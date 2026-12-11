@@ -1,0 +1,33 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-020a9731-c81b-4898-9c11-ea02e62da9fa/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T04:00:32.821721+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/程序/monthly_report_module.md",
+                "memory_type": "entities",
+                "after": "# 物业管理信息月报模块\n苏住房防汛 C 端（zhi2-mobile-query-h5-c）中承载物业管理信息月报填报、列表、详情与统计的前端页面模块，位于 src/pages/monthly-report/。\n\n## 页面文件\n- src/pages/monthly-report/index.vue：月报列表页，标题「物业管理信息月报」，按月展示记录，无数据时显示「暂无月报数据」。\n- src/pages/monthly-report/form.vue：月报填报页，标题「物业管理信息月报填报」，必填「本月新增」与「历史累计」。\n- src/pages/monthly-report/detail.vue：月报详情页，标题「物业管理信息月报详情」，通过 id 调 getMonthlyReportDetail 加载。\n- src/pages/monthly-report/stats.vue：月报统计详情页，标题「物业管理信息月报统计详情」，支持「本月新增/历史累计」切换。\n\n## 数据与接口\n- 接口来自 @/api/monthlyReport：getMonthlyReportDetail、pageMonthlyReportStat、getMonthlyReportStatDetail；格式化工具在 @/utils/monthlyReport（formatItemNameWithUnit）。\n- 核心数值字段：monthValue（本月新增）、historyValue（历史累计）；统计页还有 total、columns、regionValues。\n- form.vue 暂存后从详情回填以拿到后端重算的历史累计，历史累计值缺省时校验提示缺少该项。\n- detail.vue 按 depth 展开 items 树：depth≤1 为 group、叶子为 leaf、其余为 sub；stats.vue 只保留一级可折叠，二级始终展开。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/程序/zentao_file.md",
+                "memory_type": "entities",
+                "after": "# 禅道附件下载脚本 zentao_file.py\n位于 D:\\repository\\skills\\zentao-analyzer\\zentao_file.py，通过禅道 REST v1 下载附件/截图并带本地对象目录缓存，可绕开 Web 强制改密。\n\n## 用法\n- 缓存模式（推荐）：python zentao_file.py --object-type bug --object-id 6576 <fileID> [<fileID2> ...] [--fast]，也可用 --sync-object 22802,22805。\n- 兼容旧模式（不推荐）：python zentao_file.py <fileID> [output_path]。\n- fileID 先用 DBX 查（脚本不直连 DB）：SELECT id,title,pathname,size FROM zt_file WHERE objectType='bug' AND objectID=<bugID> ORDER BY id。\n\n## 缓存与输出\n- 缓存目录默认为 D:\\禅道附件\\<类型>\\<id>\\（Windows）或 ~/禅道附件/（其它平台），可用环境变量 ZENTAO_ATTACH_ROOT 覆盖。\n- 每对象目录有 _index.json 记录 sha1/size/title；重复下载时 size+sha1 命中则复用本地文件，不发 HTTP。\n- 类型映射：bug→bug、task→task、story→story、requirement→story，其余归入 _other/<type>。\n- stdout 契约（绝对路径单行）：OK <abs_path> 表示下载成功、CACHE_HIT <abs_path> 表示本地命中、ERR <reason> 表示失败且退出码非 0。\n- 独立运行时默认账号 tiany，base 为 http://zentao-biz.zhi.com。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/suzhufang_c_end_monthly_unit.md",
+                "memory_type": "entities",
+                "after": "# 苏住房防汛C端月报标题单位拼接\n苏住房防汛C端在 `src/utils/monthlyReport.ts` 提供 `formatItemNameWithUnit`，用于物业管理信息月报检查项标题拼接单位。\n\n## 实现约定\n- 文件路径 `D:\\repository\\苏住房防汛C端\\src\\utils\\monthlyReport.ts`，函数签名 `formatItemNameWithUnit(itemName: any, unitName: any): string`。\n- 后端 detail 接口把名称与单位拆成 `itemName` / `unitName` 两个字段。\n- 单位非空时返回 `${name}(${unit})`，否则只返回名称；入参为 null 时按空字符串处理，`unitName` 会 trim。\n\n## 展示口径与来源\n- G 端按 `${name}(${unit})` 展示，移动端（防汛C端）沿用同一口径。\n- 关联禅道 7435。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

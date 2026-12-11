@@ -1,4 +1,4 @@
-# dsh-memory-plugin（实体记录）
+# dsh-memory-plugin
 OpenViking 的 DSH 记忆插件，负责记忆注入（profile-inject）与召回（recall-core）。
 
 ## 架构
@@ -14,24 +14,18 @@ OpenViking 的 DSH 记忆插件，负责记忆注入（profile-inject）与召�
 - 2026-11-14 L1：profile-inject.mjs 的 render() 末尾追加 `<openviking-hint>` 固定提示行，要求排障/查历史/设计前先 mcp_gateway(server=openviking, tool=search, mode=context, detail=abstract) 再动手；计入 token 预算，块被裁空时一并丢弃
 - 插件 ESM 静态 import 无 hot-reload/watch，profile-inject 改动需重启 DSH Web 进程才加载进内存（AGENTS.md 规则下个会话即生效）
 
-<!-- MEMORY_FIELDS
-{
-  "category": "OpenViking系统",
-  "name": "dsh_memory_plugin",
-  "source_extraction_id": "afe69c83d80340cfa6bcbfe11d6701cb",
-  "peer_id": "github.com-tyvt-skills",
-  "version": 2,
-  "memory_type": "entities"
-}
--->
+## 配置
+- 2026-12-11 dump 显示该插件在 cordis.patch.yml 中 id 为 openviking-memory-runtime，name 为 '@openviking/dsh-memory-plugin'，补丁路径 C:\Users\Administrator\.dsh\profiles\web\cordis.patch.yml。
+- 2026-12-11 配置为 endpoint http://127.0.0.1:1933、commitTokenThreshold 8000、captureToolResults true、skipSubagentSessions true、recallLimit 3、recallMaxTokens 700、scoreThreshold 0.4、recallDedupTurns 8、recallPeerScope actor、profileTokenBudget 800、mcpToolCallTimeoutMs 90000、toolSurface 'off'。
+
 
 <!-- MEMORY_FIELDS
 {
   "category": "OpenViking系统",
   "name": "dsh_memory_plugin",
-  "source_extraction_id": "afe69c83d80340cfa6bcbfe11d6701cb",
+  "source_extraction_id": "e179fda3b8994ea59e7fd3b6f0d8c621",
   "peer_id": "github.com-tyvt-skills",
-  "version": 2,
+  "version": 3,
   "memory_type": "entities"
 }
 -->

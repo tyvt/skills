@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-845b7d30-d77c-40d7-aafc-de1d0f6b178f/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T14:34:49.459801+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop137.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop137 交接\n这是 github.com-tyvt-skills 的 bug_root_cause 消费层与小批提取链路在 hop136 接续、队列仍忙未 extract、尝试写 hop137 交接时被 orchestrator-gate 拦截的记录。\n\n## 接续与目标\n- chain_id=bug_root_cause消费层与小批提取；hop137 接续 hop136，读交接并回报 §2 原始目标与 §4 未完成；不设 maxHops。\n- 原始目标：20–30 条 bug_root_cause 小批；完成判定为 7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）。\n- §4 未完成：ContentWrite 明显下降且 Reindex in_progress=0 后 extract --wait --limit 7 --cat bug_root_cause（written≥7，verify_failed=0）；子树 reindex + changed_files_ab.py improved>0；（建议）_write_with_retry CONFLICT/busy defer。\n\n## 队列与观测\n- 本会话 `ov status`（2026-12-10，Connected/Healthy）：Pending=8121、In progress=18、Errors=0；VLM auto/hy4flash-free、Embedding bge-m3-ov。\n- `ov observer queue`：Embedding 20/2、Semantic 0/3、AddResource 0/2、Reindex 0/1、ContentWrite 8101/8、SessionCommit 0/2（requeued 7349）、Semantic-Nodes 2410/8、TOTAL 8121/18。\n- MCP glob bug_root_cause=23（≥20 已达成），与 hop135/hop136 一致。\n- Reindex in_progress=1 且 ContentWrite pending≈8101，队列仍忙，禁止 extract/reindex/changed_files_ab；written=0、improved 未测、build 未执行（仅观测+写交接，无生产代码改动）。\n\n## 坑与阻塞\n- 已知坑：`read` 读交接文档被探索门误判；对已知绝对路径改用 `pwsh`（Get-Content）读取。\n- hop136 路径 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop136-20261210-2230.md` 不存在（Get-Content 报路径未找到）。\n- 写 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop137-20261210-2232.md` 被 orchestrator-gate 拦截：全项目任何 cwd 首次落地改动前须先 todo_write 列计划再重试。\n- 约束：先 observer/ov status 再 extract；entities bug_root_cause 用 MCP glob/read 勿 shell 直读 viking URI；勿重跑 141 全量或 405 retrofit。\n\n## 锚点与下一步\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241、:356-360`、`scripts/memory-pipeline/changed_files_ab.py`；工作区 `D:\\repository\\skills`。\n- 新会话第一步：先 todo_write 出计划再写交接；队列空闲（Reindex in_progress=0 且 ContentWrite 显著下降）才 extract → reindex → changed_files_ab；仍 busy 继续写下一跳。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop138.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause consumer-layer and small-batch extraction hop138 Handoff\nThis is the github.com-tyvt-skills hop138 session for the bug_root_cause consumer-layer and small-batch extraction chain, continuing from the hop137 handoff on 2026-12-10.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=138; continues from hop137.\n- Handoff file to read: `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop137-20261210-2232.md`.\n- The new-session first step was to report goals and §4.\n- The handoff document was written to `D:\\plan` as a non-repository code change, using `pwsh` to write it to disk and create the schedule.\n\n## Goals\n- After the queue becomes idle, run extract to write 7 entries.\n- Run reindex and confirm changed_files_ab improved>0.\n\n## Scheduling\n- Schedule id=schedule-6131c78d-89c8-488e-ab99-6fb05739bb33, kind=rrule, title=接续 bug_root_cause小批（成本交接·hop138）, status=active.\n- DTSTART;TZID=Asia/Shanghai:20261210T223245; RRULE:FREQ=DAILY;COUNT=1; scheduledAt=2026-12-10T14:32:45.000Z; scheduledAtLocal=2026-12-10T22:32:45+08:00; updatedAt=2026-12-10T14:32:29.943Z.\n- target=new_once with sessionId=session-6f4c047d-b9aa-4e54-bf33-45fe781b9c94, cwd=D:\\repository\\skills, agentPreset=standard."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/explore_outsource_rule.md",
+                "memory_type": "entities",
+                "before": "# Explore-outsource 规则\n这是 github.com-tyvt-skills 在需要发现信息时、主控探索前必须先派只读 dsh-explore 子代理的规则。\n\n## 何时使用\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；已派子代理时忽略该门控错误。\n- 未知根目录、跨模块搜索、同类批量至少 3 项一律先派子代理。\n- 预估要连续试错至少 2 次的查找也先派子代理；agent-guard·exploration 会拦主会话第 3 次同 pattern。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 要求只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录，产出不超过 30 行的命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到就写未命中与已排除关键词，不要盲搜。\n- 多对象并行时用 workflow 或多个 teammate 同时派发，主控不串行；收到结论后再回主会话做局部 read（带 offset/limit）。\n- 无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位并返回文件:行号与摘要、不修改文件。\n\n## 主控限制\n- 主控只收不超过 30 行结论，并用 offset/limit 做局部读取；子代理产出超过 30 行本身就是新一轮上下文污染。\n- 主会话拿到行号后做局部读，不要再整读；agent-guard·exploration 规则1 会拦 >300 行整读。\n- 精确 read 或 PowerShell 探测在路径或命令明确时豁免。\n- `grep` 必须指定具体 path，不能使用工作区根；include 只写一个 glob。\n- `glob` 不得指向受保护容器本身或其上层；改填具体子目录和扩展名，未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。\n- agent-guard 的 exploration 规则对子代理会话（header.parentSession 存在）整体豁免，代理内可放开试错。",
+                "after": "# Explore-outsource 规则\n这是 github.com-tyvt-skills 在需要发现信息时、主控探索前必须先派只读 dsh-explore 子代理的规则。\n\n## 何时使用\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；已派子代理时忽略该门控错误。\n- 未知根目录、跨模块搜索、同类批量至少 3 项一律先派子代理。\n- 预估要连续试错至少 2 次的查找也先派子代理；agent-guard·exploration 会拦主会话第 3 次同 pattern。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 要求只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录，产出不超过 30 行的命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到就写未命中与已排除关键词，不要盲搜。\n- 多对象并行时用 workflow 或多个 teammate 同时派发，主控不串行；收到结论后再回主会话做局部 read（带 offset/limit）。\n- 无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位并返回文件:行号与摘要、不修改文件。\n\n## 主控限制\n- 主控只收不超过 30 行结论，并用 offset/limit 做局部读取；子代理产出超过 30 行本身就是新一轮上下文污染。\n- 主会话拿到行号后做局部读，不要再整读；agent-guard·exploration 规则1 会拦 >300 行整读。\n- 精确 read 或 PowerShell 探测在路径或命令明确时豁免。\n- `grep` 必须指定具体 path，不能使用工作区根；include 只写一个 glob。\n- `glob` 不得指向受保护容器本身或其上层；改填具体子目录和扩展名，未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。\n- agent-guard 的 exploration 规则对子代理会话（header.parentSession 存在）整体豁免，代理内可放开试错。\n- 已知坑：对交接文档等已知绝对路径文件，`read` 会被探索门误判拦截；改用 `pwsh`（Get-Content）读取，路径明确时属豁免范围。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d7f6c0b7-5805-47da-ae51-4b00fd44b9da/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T17:47:24.137046+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop201.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause Consumption and Small-Batch Extraction hop201 Handoff\ngithub.com-tyvt-skills continued from the hop200 cost handoff; the directory-level admin_reindex was still queued and changed_files_ab was unchanged, so no new writes occurred.\n\n## Inherited Goal and Completion Criteria\n- chain_id=bug_root_cause消费层与小批提取 (bug_root_cause consumption layer and small-batch extraction); hop=200 handoff read at hop201.\n- §2 original goal: 7 bug_root_cause writes + glob≥20 + changed_files_ab improved>0.\n- §1 reason: chained schedule hop200; directory-level admin_reindex repeatedly stuck at stage=queued (lock handoff: token_unavailable / path_busy).\n- §5 completion: glob≥20 and improved>0.\n\n## Completed at hop200\n- MCP glob `**/*bug_root_cause*.md` @ entities reached 24 files; extract at hop199 had written=7.\n- Queue cleanup: stopped service, cancelled zombie tasks 7fef9c2f / 17979f98 / 04aebe5f via task JSON, batch-cancelled pending content_write, and deleted bug_root_cause ovlock in both data roots (D:\\repository\\skills\\openviking-data and %USERPROFILE%\\.openviking\\data).\n\n## Constraints and Next Steps\n- Get admin_reindex to completed (bug_root_cause directory or single-file vectors_only), then rerun scripts/memory-pipeline/changed_files_ab.py for improved>0.\n- If queued recurs, check server.log for \"[Reindex] Failed to release cancelled lock handoff\"; do not push more pending content_write.\n- §8: no naked `ov task cancel` (ROOT permission denied); edit _system/tasks/default/<id>.json only after stopping service; clearing only openviking-data ovlock is insufficient, clear ~/.openviking/data too.\n- §9 first step: read the handoff, run ov task list, then changed_files_ab.py once reindex completes.\n\n## hop201 Execution State\n- OpenViking healthy; admin_reindex task 25cf1ec0 for viking://user/default/memories/entities/bug_root_cause stayed running/queued (about 384s); several single-file reindex tasks failed with \"Failed to enqueue reindex processing\".\n- changed_files_ab: improved=0, worse=0, same=1, anchor_not_in_pool=3; delete-id base#1/rerank#1; data-property, zs-table, decision-range absent from pool=12.\n- ov reindex supports --mode vectors_only|semantic_and_vectors, --wait, --force, --sudo; server.log lookup returned no log.\n- Anchors: scripts/memory-pipeline/changed_files_ab.py (sort_key=baseline_rank-4*path_bonus; ov find lacks frontmatter filtering) and dual data-root _system/tasks/default/ JSON."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop198.md",
+                "memory_type": "entities",
+                "after": "# Registro de continuação da cadeia bug_root_cause (hop198)\nEste é o registro da sessão do github.com-tyvt-skills na cadeia de extração em pequenos lotes da camada de consumo bug_root_cause, documentando o histórico de operações e a varredura de arquivos em 2026-12-10.\n\n## Histórico de Operações\n- `count 50` (2026-12-10 17:44): session_commit 28 concluídos, 1 em execução e 1 falhou; content_write 9 cancelados.\n- admin_reindex: 4 cancelados, 3 falharam e 1 concluído; as falhas atingiram `bug_root_cause/-G/zh`, `bug_root_cause/-2-0/` e `bug_root_cause/estat`.\n- fs_rm: 2 concluídos e 1 falhou; falha em `bug_root_cause/hop19` e sucesso em `bug_fix/test-hop198-`.\n- session_commit concluídos apareceram para dsh-session-0a35fea6, dsh-session-1587896e, dsh-session-27b2c6b2 e dsh-session-109ce5f7; um permaneceu em execução em dsh-session-27b2c6b2.\n\n## Varredura de Arquivos\n- Varredura MCP em `viking://user/default/memories/entities/bug_root_cause` encontrou 24 arquivos `.md`, acima dos 23 registrados no hop197.\n- Subárvores presentes: `-/`, `-2-0/`, `-C/`, `-G/`, `-H5/`, `-V3/` e `estate-manage/`.\n- Arquivos notáveis incluem `-H5-c27be0a2`, `-H5-ca03a468`, `-C--3dee5abd`, `-V3--c57b437e`, `-V3-87b10c4e` e `estate-manage/data-property-2aea534b`.\n\n## Cancelamentos e Bloqueio\n- content_write foi cancelado em `bug_root_cause/-V3-8`, `-V3--`, `-C--3`, `-C/zh`, `-H5/z` e `-H5-c`.\n- admin_reindex foi cancelado no prefixo `viking://user/default/memories/entities/bug_root_cause`, confirmando o bloqueio persistente de reindex.\n- A saída de operações foi truncada com logRef=33f3de515ac64dc8bb295441e6d0abcd, exigindo leitura estreita posterior."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

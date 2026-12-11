@@ -16,12 +16,17 @@
 - 该部署与用户给出的 `unlimited.b.h5.admin.mobile.v2...dev.zhishusz.com` 不是同一个部署；2026-12-03 确认此次在门户H5修复，旧提交暂不动。
 - 真正跳转起点后确认在 `D:/repository/门户H5`，另记为门户H5实体。
 
+## 图标与样式生成脚本
+- `zhi2-web-admin/scripts/gen-mm-icons.mjs:12` 的 `LUCIDE_DIR` 指向 `C:/Users/Administrator/Downloads/苏州市房地产市场数据分析平台/node_modules/lucide-react/dist/esm/icons`。
+- `zhi2-web-admin/scripts/gen-mm-css.mjs:8` 的用法为 `node scripts/gen-mm-css.mjs [react-dist/assets 目录]`。
+- `zhi2-web-admin/scripts/gen-mm-css.mjs:18` 的 `ASSETS` 默认值为 `C:/Users/Administrator/Downloads/苏州市房地产市场数据分析平台/dist/assets`。
+
 <!-- MEMORY_FIELDS
 {
   "category": "项目",
   "name": "zhi2_web_admin",
-  "source_extraction_id": "47dc0407e5434d61a85b7340d2da520a",
-  "version": 2,
+  "source_extraction_id": "b454ff581b6940e7af3e1eb4140b6491",
+  "version": 3,
   "memory_type": "entities"
 }
 -->

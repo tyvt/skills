@@ -1,13 +1,14 @@
 # deepseek-harness-default-workspace（实体记录）
-- 当前职业定位为前端研发 leader (as of 2026-11-25)
-- 当前已开始做 Java 后端，处于向全栈发展的阶段 (as of 2026-11-25)
-- 当前拥有 8 年工作经验 (as of 2026-11-27)
+- Current professional positioning is frontend R&D leader (as of 2026-11-25)
+- Currently doing Java backend work and moving toward full-stack development (as of 2026-11-25)
+- Has 8 years of work experience (as of 2026-11-27)
+
 
 <!-- MEMORY_FIELDS
 {
-  "source_extraction_id": "4d65b8c6850e41a6951bfdd8a55c5f52",
+  "source_extraction_id": "5b770279babb48a7a728f421a7640c96",
   "peer_id": "deepseek-harness-default-workspace",
-  "version": 2,
+  "version": 3,
   "memory_type": "profile"
 }
 -->

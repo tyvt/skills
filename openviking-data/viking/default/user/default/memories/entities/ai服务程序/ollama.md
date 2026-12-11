@@ -20,6 +20,7 @@ verdict_note: 本机实机核对：ollama 0.40.16在跑(记忆记11-02装的0.40
 ## 相关关系
 - 为 OpenViking 提供 bge-m3 与派生模型 bge-m3-ov（num_batch=1024、num_ctx=8192，解决默认 batch 2048 超限导致 Server disconnected）嵌入模型服务
 - 通过 litellm 桥接被 OpenViking 的嵌入器调用
+- 2026-12-11 起部署新派生模型 bge-m3-q8（Q8_0 量化、独立模型），计划改 ov.conf 指向它；ov.conf 已备份为 ov.conf.bak-20261211-q8
 
 ## 模型参数
 - 派生模型 bge-m3-ov 的 Modelfile：FROM bge-m3、PARAMETER num_ctx 8192、PARAMETER num_batch 1024
@@ -27,8 +28,9 @@ verdict_note: 本机实机核对：ollama 0.40.16在跑(记忆记11-02装的0.40
 - 环境变量 OLLAMA_KEEP_ALIVE=-1，bge-m3-ov 常驻约 645 MB（size_vram 645136383），闲置不被卸载
 - 2026-11-14 确认本机无独显（仅 Intel UHD 770 核显 + 基础 Radeon R5 430），嵌入实际为 CPU/共享内存推理
 - temperature、top_p、num_predict 对嵌入无作用，不要加入 Modelfile
-- 仅当提交队列明显积压时可设 OLLAMA_NUM_PARALLEL=2 与 OLLAMA_FLASH_ATTENTION=1（并行度按上下文倍数占显存，2 为 8192 上下文上限，勿设 4）；本机无 nvidia-smi 看不清剩余显存，暂不建议改
-- 2026-11-14 仍未调整 NUM_PARALLEL 与 FLASH_ATTENTION
+- 并行度按上下文倍数占显存，8192 上下文下上限为 2，勿设 4；2026-12-11 已将用户级环境变量 OLLAMA_NUM_PARALLEL=2 设好（重启 Ollama 后生效），与 OpenViking 的 embedding.max_concurrent=2 对齐
+- 2026-12-11 实测运行时：F16 权重 + `-np 1`（单槽），`--flash-attn auto`、`-c 8192`、`-b/-ub 1024`、`--keep 4`；18 线程、AboveNormal 优先级、affinity 全开，6 物理核/12 逻辑核
+- 2026-12-11 实测 CPU 仅 0.41 核、内存 236MB，资源几乎闲置但延迟高：OpenViking 并发 2 与 Ollama 单槽错配，请求在 Ollama 排队
 
 ## 性能与容量（2026-11-14）
 - 单条嵌入（200–3000 字）约 6.7–16.5s，1500 字静息约 5.7s，维度 1024
@@ -40,38 +42,8 @@ verdict_note: 本机实机核对：ollama 0.40.16在跑(记忆记11-02装的0.40
 {
   "category": "AI服务程序",
   "name": "ollama",
-  "source_extraction_id": "6918e6043fcc4daa9872921ea3761dca",
-  "version": 4,
-  "memory_type": "entities"
-}
--->
-
-<!-- MEMORY_FIELDS
-{
-  "category": "AI服务程序",
-  "name": "ollama",
-  "source_extraction_id": "6918e6043fcc4daa9872921ea3761dca",
-  "version": 4,
-  "memory_type": "entities"
-}
--->
-
-<!-- MEMORY_FIELDS
-{
-  "category": "AI服务程序",
-  "name": "ollama",
-  "source_extraction_id": "6918e6043fcc4daa9872921ea3761dca",
-  "version": 4,
-  "memory_type": "entities"
-}
--->
-
-<!-- MEMORY_FIELDS
-{
-  "category": "AI服务程序",
-  "name": "ollama",
-  "source_extraction_id": "6918e6043fcc4daa9872921ea3761dca",
-  "version": 4,
+  "source_extraction_id": "ce8eea326edf4cb3a79c8a1b5a8b85b1",
+  "version": 5,
   "memory_type": "entities"
 }
 -->

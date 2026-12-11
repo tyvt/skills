@@ -1,0 +1,41 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1009db93-fbb4-46a2-9092-5684f1951328/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T07:18:41.904072+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/项目/苏州市区租赁一件事h5.md",
+                "memory_type": "entities",
+                "after": "# 苏州市区租赁一件事H5\n前端 H5 项目，接续链 cend-real-api-all-pages 推进取消 Mock、全页对接真实接口的目标。\n\n## 目标与验收\n- 用户目标：取消 Mock 状态、所有页面对接真实接口；对照 Story1546 后端接口定义补齐各页面真实数据对接方案。\n- 验收条件：build:h5 通过、agent-browser 证据、无硬编码 demo 文案、用户确认后才提交推送。\n- 交接链 chain_id=cend-real-api-all-pages，hop=4→5；未完成项非空不得停、链路不设终止跳数。\n\n## 接口与网关事实\n- 后端网关端口 9213（非 8080，8080 为 stale 值勿探测配置）。\n- token header 为 `Authorization: Bearer {token}`；前端 `src/api/request.js` 当前只发 Content-Type、未挂 token。\n- 上传返回字段是 `appendixId`（非 id）；`src/stores/attachment.js` 的 `toIds()` 取 `f.id||f.uuid`。\n- 配置查询 `listByBusCode` 入参为裸 JSON 字符串如 `\"zlhtba\"`，返回含 `appendixConfigId`；busCode=`zlhtba`。\n- 上传入参 `busId`/`appendixConfigId`/`busCode` 三个 @NotBlank；`/upload` 需登录，`/uploadAnonymous` 免登录需网关白名单。\n\n## 请求体约定\n- detail/verificationInfo/certificate 用 `{ id }`（真实 id）；submit 用 `{id,busCode?,path?,submitTittle?}`；list/CRUD 用 `leaseContractId`；buildLeaseSavePayload 用 `applicantType`。\n\n## 约束、决策与坑\n- 增量计划先行（dsh-plan-gate 硬门）：改动超出 step5 时先出增量 md 计划→plan_review→ask_user_question→回填 approved_sha256 再改码。\n- 编排器 `op:full` 已连续 3 次编排失败、`dsh-explore` 不可用，列入本链黑名单勿重复派；探索用主会话窄 read/pwsh 精确路径。\n- nginx conf 头标 AUTO-GENERATED，手改会被重生成覆盖，须同步改注册表 backend_gateway 8080→9213，且缺 `/file/` location。\n- hop3 文档第 3 节含真实 id/端点探测事实，必读。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/lease_contract_mapping.md",
+                "memory_type": "entities",
+                "after": "# 租赁合同表单字段映射\nsrc/utils/leaseContractForm.js 负责租赁合同备案产权核验表单、保存入参与草稿辅助函数，字段映射按 Story1546 约定执行。\n\n## 函数与字段\n- 提供 buildVerificationPayload、normalizeApplicantType、buildApplicantTypePatch、buildPropertyDraftSavePayload、resolveLeaseContractId、hasMinVerificationInput 等；合同编号转换风险详见 `contract_id_precision`。\n- buildVerificationPayload 将 form.region 通过 REGION_LABEL_TO_DICT 转为 administrativeArea，将 form.certType 通过 CERT_TYPE_TO_OBLIGEE 转为 obligeeCardType，缺省为 '0'。\n- 核验入参包含 trim 后的 obligeeCardNo、propertyOwner、idNumber，以及 idType=DEFAULT_ID_TYPE；申请身份有效时附加 applicantType。\n- normalizeApplicantType 仅接受字符串 '1' 或 '2'，其他值返回空字符串。\n- buildApplicantTypePatch 返回 leaseContractId、currentStep='property'、applicantType 和 bizState='0'。\n- buildPropertyDraftSavePayload 返回 currentStep='property' 的产权暂存入参，并携带 administrativeArea 与 applicantType。\n- buildLeaseSavePayload（src/utils/leaseContractForm.js:132）映射字段：leaseContractId、applicantType、signDate、leaseStartDate、leaseEndDate、leaseMouths、monthlyRent、paymentMethodPay、paymentMethodLock、leaseType、rentalArea、remark。\n\n## 字典值\n- administrativeArea：姑苏区=8、工业园区与苏州工业园区=9、高新区与苏州高新区=10、吴中区=6、相城区=7、吴江区=5、张家港市=1、常熟市=2、太仓市=3、昆山市=4。\n- obligeeCardType：不动产权证=0、房产证=1；默认证件类型 DEFAULT_ID_TYPE=1。\n- 暂存时 currentStep='property'、bizState='0'。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/工作流与执行环境/agent_execution_guards.md",
+                "memory_type": "entities",
+                "before": "# 代理执行与检索环境守卫\nDSH 代理在仓库检索、读取、编辑时的 orchestrator/agent-guard 规则与执行异常，便于选择正确执行方式。\n\n## 探索与目录守卫\n- 2026-12-10 连续 5 次 grep、2026-12-11 连续 5 次 read（阈值 5）后被 orchestrator gate 拦截，要求 spawn_teammate 扇出、workflow 或 `orchestrate {op:\"full\"}`。\n- 2026-12-11 explore-drift:BLOCKED：同一 pattern 连续 3 次无进展即拦截，需换关键词/include 或先 pwsh Get-ChildItem 列目录再缩范围。\n- 2026-12-11 git 根（`D:/repository/苏州市区租赁一件事H5`、`D:/repository/苏州市房地产检测V3后端仓库` 及 `zhi3-presale`）grep 被拒，全仓/大目录检索必须 `orchestrate {op:\"full\"}`；path 缩到子目录/已知 controller-service、include 单 glob，目录未定先用 `mcp__openviking__search(mode=context, detail=abstract)`。\n- 2026-12-11 `D:/repository/苏州市区租赁一件事H5/doc` 不存在、glob `D:/repository` 被保护容器根拒；`D:/plan/.../HANDOFF-CHAIN-...md` grep 触发 ORCHESTRATION_REQUIRED；后端 path 指到 `src\\main\\java` 仍触发 gate，宜用已知 controller/service read 或 pwsh 窄查。\n- 2026-12-11 `orchestrate {op:\"full\"}` 定位交接文档第 9 节返回\"编排失败\"，后按用户指定精确路径豁免窄读。\n\n## 外包探索与读取守卫\n- 2026-12-11 `[explore-outsource]`：首次探索先派 `dsh-explore` 只读子代理，未知根/跨模块/批量≥3 先派；主控收 ≤30 行结论 + offset/limit 局部读，精确 read/pwsh 豁免，已派则忽略。\n- 2026-12-11 agent-guard 阻止重复整读交接文档，勿整页读 483 行 Vue，需 grep 行号+offset read；多次被拦后改 pwsh 精确读取单文件。\n- 2026-12-11 `[token-guard]` 提示结果截断，需 `p0_log_read` 按 2000 字符/40 行窄读。\n\n## 编辑与检索异常\n- 2026-12-11 edit-preflight:BLOCKED：old_string 须取盘上真实内容；token 赋值行被脱敏为 `[REDACTED]`，勿据脱敏视图猜 old_string，用变量传递避免回显；先 grep -n 再 read offset/limit；例 repeatRecord.vue 第 3 行为 `import { ref as __ref } from 'vue'`、第 5 行无 `import { reactive }`。\n- 2026-12-11 OpenViking MCP request failed：查 URL http://127.0.0.1:1933/mcp 及 openviking-server 可达性。\n- 2026-12-11 LeaseContractCendController.java grep 返回 ORCHESTRATION_REQUIRED，建议 op:full；读取前 40 行成功。\n- 2026-12-11 pwsh 中反斜杠引号非转义符（用反引号），构造 JSON body 用单引号字符串拼接如 '{\"id\":\"'+$id+'\"}'；构造 JS 避免按双引号习惯转义。",
+                "after": "# 代理执行与检索环境守卫\nDSH 代理在仓库检索、读取、编辑时的 orchestrator/agent-guard 规则与执行异常，便于选择正确执行方式。\n\n## 探索与目录守卫\n- 2026-12-10 连续 5 次 grep、2026-12-11 连续 5 次 read（阈值 5）后被 orchestrator gate 拦截，要求 spawn_teammate 扇出、workflow 或 `orchestrate {op:\"full\"}`。\n- 2026-12-11 explore-drift:BLOCKED：同一 pattern 连续 3 次无进展即拦截，需换关键词/include 或先 pwsh Get-ChildItem 列目录再缩范围。\n- 2026-12-11 git 根（`D:/repository/苏州市区租赁一件事H5`、`D:/repository/苏州市房地产检测V3后端仓库` 及 `zhi3-presale`）grep 被拒，全仓/大目录检索必须 `orchestrate {op:\"full\"}`；path 缩到子目录/已知 controller-service、include 单 glob，目录未定先用 `mcp__openviking__search(mode=context, detail=abstract)`。\n- 2026-12-11 `D:/repository/苏州市区租赁一件事H5/doc` 不存在、glob `D:/repository` 被保护容器根拒；`D:/plan/.../HANDOFF-CHAIN-...md` grep 触发 ORCHESTRATION_REQUIRED；后端 path 指到 `src\\main\\java` 仍触发 gate，宜用已知 controller/service read 或 pwsh 窄查。\n- 2026-12-11 `orchestrate {op:\"full\"}` 定位交接文档第 9 节返回\"编排失败\"，后按用户指定精确路径豁免窄读。\n- 2026-12-11 `orchestrate {op:\"full\"}` 的 summarize 摘要环节丢失原始输出（行数/行号内容不完整），需改用 pwsh 精确读取文件正文。\n\n## 外包探索与读取守卫\n- 2026-12-11 `[explore-outsource]`：首次探索先派 `dsh-explore` 只读子代理，未知根/跨模块/批量≥3 先派；主控收 ≤30 行结论 + offset/limit 局部读，精确 read/pwsh 豁免，已派则忽略。\n- 2026-12-11 agent-guard 阻止重复整读交接文档，勿整页读 483 行 Vue，需 grep 行号+offset read；多次被拦后改 pwsh 精确读取单文件。\n- 2026-12-11 `[token-guard]` 提示结果截断，需 `p0_log_read` 按 2000 字符/40 行窄读。\n\n## 编辑与检索异常\n- 2026-12-11 edit-preflight:BLOCKED：old_string 须取盘上真实内容；token 赋值行被脱敏为 `[REDACTED]`，勿据脱敏视图猜 old_string，用变量传递避免回显；先 grep -n 再 read offset/limit；例 repeatRecord.vue 第 3 行为 `import { ref as __ref } from 'vue'`、第 5 行无 `import { reactive }`。\n- 2026-12-11 OpenViking MCP request failed：查 URL http://127.0.0.1:1933/mcp 及 openviking-server 可达性。\n- 2026-12-11 LeaseContractCendController.java grep 返回 ORCHESTRATION_REQUIRED，建议 op:full；读取前 40 行成功。\n- 2026-12-11 pwsh 中反斜杠引号非转义符（用反引号），构造 JSON body 用单引号字符串拼接如 '{\"id\":\"'+$id+'\"}'；构造 JS 避免按双引号习惯转义。"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/memories/preferences/default user/exploration_workflow.md",
+                "memory_type": "preferences",
+                "deleted_content": "（技术记忆摘要。）\n\n- Before searching for files, dispatch a dsh-explore read-only subagent under P0-2; unknown root directories, cross-module searches, and batches of three or more items must be dispatched first.\n- After dispatching the subagent, the main controller receives conclusions of at most 30 lines and uses offset/limit local reads as needed; exact read or pwsh direct probes specified by the user are exempt.\n- If a subagent has already been dispatched, ignore the P0-2 reminder."
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

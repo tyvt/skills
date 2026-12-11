@@ -6,14 +6,15 @@
 - 回写前检查目标 URI 是否含空格或特殊字符：CLI write 会把 URI 中的空格规范化为下划线并生成下划线副本，原 URI 回读校验失败而跳过（本轮 31 条因此 skipped）；MCP read/edit 同样规范化到下划线对象，无法原地更新带空格的记忆。遇到此类记忆须改用服务端能原地更新的写入方式，或先 forget 已生成的下划线副本再回写，不要重复同形态的失败调用。
 - Before a large writeback audit apply, run a dry-run first to see item counts (TODO, APPLY, DONE, FREE_DEFER), then do a 2-item pilot write with read-back verification before applying the full batch.
 - Antes de aplicar reparos em memórias, realize um teste de recuperação: reescreva o conteúdo original exato via `/api/v1/content/write` com `mode=replace` e confirme `roundtrip_exact` e que o resumo (abstract) permanece inalterado.
+- 对 `memories/entities/bug_root_cause/` 下 ASCII URI 的记忆正文执行 API `post` 回写会返回 HTTP 409 并中断批量（`ov_hop34_round2.py` 即因此中断）；此类需改用磁盘直写或先做冲突消解，`ov_hop34_cand_apply.py` 的 `write_one` 只对 `/sessions/` 或非 ASCII URI 走磁盘写，ASCII 的 bug_root_cause 仍会走 API 失败。
 
 <!-- MEMORY_FIELDS
 {
   "user": "github.com-tyvt-skills",
   "topic": "writeback_prechecks_reporting",
-  "source_extraction_id": "64f7f32e1151485c9407dec9a587b49c",
+  "source_extraction_id": "defc1554d32d4d529a4abd105c99fc03",
   "peer_id": "github.com-tyvt-skills",
-  "version": 29,
+  "version": 30,
   "memory_type": "preferences"
 }
 -->

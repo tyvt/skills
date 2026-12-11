@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-4777b730-edb0-472e-815a-b495afa99ae7/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T03:39:51.467352+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/备案首页超出屏幕反馈.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，用户反馈租赁备案首页内容超出一屏，希望页面限制在单屏内不出现纵向溢出；assistant 定位到 src/pages/leaseContract/index.vue，检查其 h-screen/flex/overflow-hidden 根布局、z-paging 的 :fixed=false 与 height=100% 配置以排查超出原因。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: 页面会超出一屏，我希望不要这个"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/software_project/suzhou_lease_h5.md",
+                "memory_type": "entities",
+                "before": "# 苏州租赁 H5 项目记录\n苏州市区租赁一件事H5 是用于苏州租赁合同备案与产权核验开发的 uni-app H5 项目，本地通过 nginx 8202 和 hash 路由访问；详细部署记录保存在 deploy_env 环境卡，路由与界面变更保存在租赁H5界面卡，项目环境记录在 story1546 环境卡；全局工具与工作流守卫规则见 dev_tool_guardrails 卡。\n\n## 验证入口\n- 曾在 `http://127.0.0.1:8202/#/pages/leaseContract/propertyVerify` 用 390px agent-browser 验证。\n\n## 组件与构建\n- 2026-12-11，租赁备案首页列表不显示但接口正常返回数据；排查认为 dist 未打包 z-paging、页面只剩空壳标签，easycom 未生效。\n- `pages.json` 通过 `easycom.custom` 将 `^z-paging$` 映射到 `z-paging/components/z-paging/z-paging.vue`；此前记录 `package.json` 依赖 `z-paging ^2.8.8`，但 2026-12-11 读到的 `package.json` 依赖列表未包含 z-paging，需再确认。\n- 处理方向：在 `src/pages/leaseContract/index.vue` 显式导入 z-paging 组件替代 easycom，先跑 build 基线再重建验证。\n\n## 列表滚动与接口渲染\n- z-paging 默认 `fixed:true` 全屏固定铺开会使列表在独立滚动容器滚动、遮挡导航栏并导致筛选栏 sticky 吸顶失效；修复方式：设 `:fixed=\"false\"`，页面用 flex 纵向布局加 `height:100vh`，列表区 `flex:1; min-height:0` 仅在剩余空间滚动（参考 stockHouse/index.vue）。\n- 2026-12-11，`src/pages/leaseContract/index.vue` 脚本已 `import { mine } from '../../api/leaseContract'`，`onMounted` 调用 `mine()` 填充 `list`，并含 `__routes` 路由映射、`confirmRole()` 调用 `setApplicantType(pick.value)` 后跳转 propertyVerify；但模板仍是写死静态卡片（竹辉新村 6幢203室、干将雅苑 3幢502室，统计 1/1/2/1），尚未改为 v-for 渲染。\n- 2026-12-11，用户要求把首页改为对接接口数据渲染，assistant 计划先查 z-paging 依赖与后端分页再实现接口绑定和列表区内滚动（见「备案首页接口数据渲染改造」事件）。",
+                "after": "# 苏州租赁 H5 项目记录\n苏州市区租赁一件事H5 是用于苏州租赁合同备案与产权核验开发的 uni-app H5 项目，本地通过 nginx 8202 和 hash 路由访问；详细部署记录保存在 deploy_env 环境卡，路由与界面变更保存在租赁H5界面卡，项目环境记录在 story1546 环境卡；全局工具与工作流守卫规则见 dev_tool_guardrails 卡。\n\n## 验证入口\n- 曾在 `http://127.0.0.1:8202/#/pages/leaseContract/propertyVerify` 用 390px agent-browser 验证。\n\n## 组件与构建\n- 2026-12-11，租赁备案首页列表不显示但接口正常返回数据；排查认为 dist 未打包 z-paging、页面只剩空壳标签，easycom 未生效。\n- `pages.json` 通过 `easycom.custom` 将 `^z-paging$` 映射到 `z-paging/components/z-paging/z-paging.vue`；此前记录 `package.json` 依赖 `z-paging ^2.8.8`，但 2026-12-11 读到的 `package.json` 依赖列表未包含 z-paging，需再确认。\n- 处理方向：在 `src/pages/leaseContract/index.vue` 显式导入 z-paging 组件替代 easycom，先跑 build 基线再重建验证。\n\n## 列表滚动与接口渲染\n- z-paging 默认 `fixed:true` 全屏固定铺开会使列表在独立滚动容器滚动、遮挡导航栏并导致筛选栏 sticky 吸顶失效；修复方式：设 `:fixed=\"false\"`，页面用 flex 纵向布局加 `height:100vh`，列表区 `flex:1; min-height:0` 仅在剩余空间滚动（参考 stockHouse/index.vue）。\n- 2026-12-11，用户反馈备案首页超出一屏、希望限制在单屏内（见「备案首页超出屏幕反馈」事件）；当前 `src/pages/leaseContract/index.vue` 根容器为 `lease-home h-screen max-w-[390px] mx-auto flex flex-col overflow-hidden`（CSS `height:100vh; overflow:hidden`），顶部横幅/统计卡/「我的备案申请」标题为 `shrink-0`，列表区 `lease-home__list flex-1 min-h-0` 内嵌 z-paging（`:fixed=false`、`:use-page-scroll=false`、`height=100%`、`default-page-size=10`），底部「发起备案申请」按钮 `shrink-0`。\n- 同日该文件已显式 `import ZPaging from 'z-paging/components/z-paging/z-paging.vue'` 与 `import { mine } from '../../api/leaseContract'`；列表由 `fetchMineList({pageNo,pageSize})` 调 `mine()` 更新 `dataList`/`counts`（由 z-paging `:fetch` 驱动），模板已改为 `v-for=\"item in dataList\"` 渲染备案卡片（`item.houseAddress`、`applicantLabel(item.applicantType)`、`formatApplyMeta(item)`），不再是写死静态卡片。\n- 2026-12-11，用户要求把首页改为对接接口数据渲染，assistant 计划先查 z-paging 依赖与后端分页再实现接口绑定和列表区内滚动（见「备案首页接口数据渲染改造」事件）。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

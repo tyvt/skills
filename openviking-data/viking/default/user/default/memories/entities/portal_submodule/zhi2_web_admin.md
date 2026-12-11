@@ -36,12 +36,16 @@ Vue 2.7 admin frontend submodule under the 门户 (Portal) repo implementing Suz
 - 仓库规则禁止本地启动 dev server，须用本地 nginx（D:/nginx + nginx-ui 管理）部署 dist；task1497 新建 portal-task1497.conf 监听 8093，将 /api/v2.0|v3.0/* 去 /api 前缀反代本地网关 8080；该站点已于 2026-11-04 停用，配置移回 sites-available 保留备查，可按 E2E-EXTERNALINFO.md 重启
 - 门户登录走 POST /v3.0/portal/login/login（userName/password，无验证码），与旧版后台 captcha 登录不同；超管 admin(userId=1) 直接拥有全部菜单
 
+## 市场监控大屏（禅道3239）
+- src/views/property/marketMonitor 含「数据大屏」「趋势大屏」切换（禅道3239），MarketHeader.vue 中 tab value 为 'data'/'trend'，KPI 行共用。
+- TrendBoard.vue 为禅道3239 趋势大屏，迁移参考 market-monitor v2.html 的 qc9 组件（1:1 还原），含批准销售、商品房销售、存量房销售等区块。
+
 <!-- MEMORY_FIELDS
 {
   "category": "portal_submodule",
   "name": "zhi2_web_admin",
-  "source_extraction_id": "8595218b1fe14e71800efda5ddaff666",
-  "version": 5,
+  "source_extraction_id": "35389bc8226d46b6942503afadda921c",
+  "version": 6,
   "memory_type": "entities"
 }
 -->

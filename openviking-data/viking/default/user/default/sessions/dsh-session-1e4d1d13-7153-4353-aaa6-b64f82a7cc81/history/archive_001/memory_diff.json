@@ -1,0 +1,74 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-1e4d1d13-7153-4353-aaa6-b64f82a7cc81/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T13:14:34.065400+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop83.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop83 交接\n这是 github.com-tyvt-skills 的 bug_root_cause 消费层与小批提取链路在 hop82→hop83 续接时的队列、glob、reindex 状态与 hop84 排程记录。\n\n## 交接元信息\n- chain_id=bug_root_cause消费层与小批提取；hop=83 接续；下一跳 hop=84；不设 maxHops。\n- 完成判定不变：7 条写入 + glob≥20 + find 改善（verify_failed=0；changed_files_ab improved>0）。\n- hop82 交接：队列仍为 queue gate；ContentWrite pending 8503/in_progress 8、Reindex in_progress 1、Semantic-Nodes pending 2539/in_progress 8、TOTAL pending 8519。\n\n## 队列与状态\n- hop83 `ov observer queue` (healthy) 仍忙：Embedding 17/2、Semantic 0/3、AddResource 0/2、Reindex 0/1、ContentWrite 8495/8（processed 908,total 9411）、SessionCommit 0/1（processed 7468,requeued 7349）、Semantic-Nodes 2538/8；TOTAL pending 8512/in progress 17；errors 0。\n- MCP glob `**/*bug_root_cause*.md` under entities=17（仍<20）；未跑 extract/changed_files_ab。\n- `ov reindex viking://user/default/memories/entities/` → [CONFLICT] lock acquire timed out after 41ms。\n\n## 交接与排程\n- 首次写 hop83 文档被 orchestrator-gate 拦截（须先 todo_write 列计划），列计划后成功继续。\n- 排定 hop84（schedule-e24929fe-7dc1-4a7a-bd91-d9ba800d574d）：DTSTART;TZID=Asia/Shanghai:20261210T211125，RRULE:FREQ=DAILY;COUNT=1，target=new_once。\n- 新会话第一步：读 hop83 文档、回报 §2+§4；队列空闲才 extract→reindex→changed_files_ab，仍 busy 继续写下一跳交接（DTSTART ≤30s）。\n- 文件锚点：`scripts/memory-pipeline/extract_decisions.py:223-241、:356-360`、`changed_files_ab.py`；ov.exe=C:\\Program Files\\Python310\\Scripts\\ov.exe；工作区 D:\\repository\\skills。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/orchestrator_gate_rule.md",
+                "memory_type": "entities",
+                "after": "# 先出计划再落盘规则\n这是 github.com-tyvt-skills 工作流中由 orchestrator-gate 强制执行、编码或样式改动落盘前必须先用 todo_write 列出计划的规则。\n\n## 触发条件\n- 编码/样式改动必须先出计划，再落盘；否则 orchestrator-gate 拦截 write 操作。\n- 全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划。\n- hop42 与 hop83 的交接文档写入均先被拦截，列 todo_write 计划后成功继续。\n\n## 操作要求\n- 先调用 todo_write 列出本轮要改的文件/步骤，多步改动标 in_progress/pending。\n- 列计划后重试本次编辑即可通过。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/10/todo_list_completed.md",
+                "memory_type": "events",
+                "after": "# Summary\nOn 2026-12-10, the github.com-tyvt-skills todo list was updated to 0 pending, 0 in progress, and 2 completed.\n# 2026-12-10 (Thursday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: Updated todo list: 0 pending, 0 in progress, 2 completed."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop83.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop83 Handoff\nThis is the github.com-tyvt-skills hop83 handoff document for the bug_root_cause consumer-layer and small-batch extraction chain, created on 2026-12-10.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=83; filename timestamp=20261210-2111.\n- File: `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop83-20261210-2111.md`.\n\n## Creation Record\n- The file was created during the github.com-tyvt-skills session on 2026-12-10.\n- The recorded file content was only \"Created file\".\n- No queue, glob, extract, or changed_files_ab status values were provided in the conversation."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop53.md",
+                "memory_type": "entities",
+                "before": "# bug_root_cause消费层与小批提取 hop53 Handoff\nThis is the github.com-tyvt-skills hop53 handoff document for the bug_root_cause consumer-layer and small-batch extraction chain, recording unfinished §4 items and queue/glob/extract status.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=53; next session continues at hop=54 with queue→extract.\n- New session first step: read the hop52 handoff and this file, then report goals and §4.\n\n## Unfinished §4 Items\n- After the queue has no CONFLICT, run `extract --limit 7 --wait`.\n- Reindex subtree + glob>=20 + changed_files_ab.\n\n## hop53 Status\n- ContentWrite 8754; reindex CONFLICT; glob=18; changed_files_ab improved=0; extract not executed.",
+                "after": "# bug_root_cause消费层与小批提取 hop53 Handoff\nThis is the github.com-tyvt-skills hop53 handoff document for the bug_root_cause consumer-layer and small-batch extraction chain, recording unfinished §4 items and queue/glob/extract status.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=53; next session continues at hop=54 with queue→extract.\n- New session first step: read the hop52 handoff and this file, then report goals and §4.\n\n## Unfinished §4 Items\n- After the queue has no CONFLICT, run `extract --limit 7 --wait`.\n- Reindex subtree + glob>=20 + changed_files_ab.\n\n## hop53 Status\n- ContentWrite 8754; reindex CONFLICT; glob=18; changed_files_ab improved=0; extract not executed."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop78.md",
+                "memory_type": "entities",
+                "before": "# bug_root_cause消费层与小批提取 hop78 Handoff\nThis is the github.com-tyvt-skills hop78 handoff document for the bug_root_cause consumer-layer and small-batch extraction chain, created on 2026-12-10.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=78; filename timestamp=20261210-2103.\n- File: `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop78-20261210-2103.md`.\n\n## Creation Record\n- The file was created during the github.com-tyvt-skills session on 2026-12-10.\n- The recorded file content was only \"Created file\"; no queue, glob, extract, or changed_files_ab status values were provided in the conversation.",
+                "after": "# bug_root_cause消费层与小批提取 hop78 Handoff\nThis is the github.com-tyvt-skills hop78 handoff document for the bug_root_cause consumer-layer and small-batch extraction chain, covering queue evidence, scheduling, and gate status on 2026-12-10.\n\n## Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=78; filename timestamp=20261210-2103.\n- File: `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop78-20261210-2103.md`.\n- The file was created during the github.com-tyvt-skills session on 2026-12-10; the recorded file content was only \"Created file\".\n- Queue and task status evidence was recorded in the conversation rather than in the created file content.\n\n## Continuation\n- The session continued from hop77: it first reported goals and pending items, then checked OpenViking queue status.\n- Pending items were extract after queue relief, reindex, and changed_files_ab.\n- Queue results came from `ov observer queue` using OpenViking v0.5.5, with JSON ok=true, is_healthy=true, and has_errors=false.\n- The assistant judged the queue still busy, wrote the hop78 handoff, and scheduled hop79; no workspace source files changed and build was not executed.\n\n## Queue Evidence\n- At 2026-12-10 21:03: Embedding pending=15, in_progress=2, processed=3361; Semantic pending=0, in_progress=3; AddResource pending=0, in_progress=2.\n- Reindex pending=0, in_progress=1; ContentWrite pending=8528, in_progress=8, processed=875, total=9411; Semantic-Nodes pending=2545, in_progress=8, processed=555, total=3108.\n- SessionCommit pending=0, in_progress=0, processed=7466, requeued=7349; TOTAL pending=8543, in_progress=16, processed=11702, requeued=7349, total=20261; errors=0.\n- The \"ContentWrite pending significantly down and Reindex in_progress=0\" condition was not met, so extract/reindex/changed_files_ab were not entered.\n\n## Gates and Plans\n- Completion criteria remained: 7 writes, glob>=20, find improvement, verify_failed=0, and changed_files_ab improved>0.\n- User schedule values were NOW=20261210-2103 and DTSTART=20261210T210336 for hop79 scheduling within 30 seconds.\n- A direct write to `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop78-20261210-2103.md` was rejected by orchestrator-gate because todo_write had not listed a plan.\n- The follow-up was to list a todo to pass plan-gate, write the hop78 handoff, and schedule hop79; no source changes and no build.\n- While the queue is busy, avoid repeatedly writing the same URI and use observer confirmation of queue relief before extract/reindex."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# github.com-tyvt-skills\n- 身份为 github.com-tyvt-skills (as of 2026-11-25)",
+                "after": "# github.com-tyvt-skills\n- Peer identity is github.com-tyvt-skills (as of 2026-11-25)"
+            },
+            {
+                "uri": "viking://user/default/memories/profile.md",
+                "memory_type": "profile",
+                "before": "# 当前用户\n- 使用默认 DSH Web 身份 `deepseek-harness-default-workspace` (as of 2026-11-11)\n- 是程序员 (as of 2026-11-25)\n- 生日是 3 月 15 日 (as of 2026-11-02)",
+                "after": "# Current user\n- Uses the default DSH Web identity `deepseek-harness-default-workspace` (as of 2026-11-11)\n- Is a programmer (as of 2026-11-25)\n- Birthday is March 15 (as of 2026-11-02)"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop78.md",
+                "memory_type": "entities",
+                "deleted_content": "# bug_root_cause消费层与小批提取 hop78 交接\n这是 github.com-tyvt-skills 的 bug_root_cause 消费层与小批提取链路在 hop78 复核队列仍忙、准备写交接并排 hop79 的记录。\n\n## 接续状态\n- 本会话接续 hop77：先回报目标与待办，并检查 OpenViking 队列状态；待办仍是队列缓解后 extract、reindex 与 changed_files_ab。\n- 队列结果来自 `ov observer queue`（OpenViking v0.5.5，JSON 返回 ok=true、is_healthy=true、has_errors=false）。\n- 助手判定队列仍忙，正在写入 hop78 交接并排定 hop79；本跳不改工作区源码，构建基线记为未执行。\n\n## 队列证据\n- 2026-12-10 21:03 队列表：Embedding pending=15、in_progress=2、processed=3361；Semantic pending=0、in_progress=3；AddResource pending=0、in_progress=2。\n- Reindex pending=0、in_progress=1；ContentWrite pending=8528、in_progress=8、processed=875、total=9411；Semantic-Nodes pending=2545、in_progress=8、processed=555、total=3108。\n- SessionCommit pending=0、in_progress=0、processed=7466、requeued=7349；TOTAL pending=8543、in_progress=16、processed=11702、requeued=7349、total=20261；errors=0。\n- 仍未达「ContentWrite pending 显著下降且 Reindex in_progress=0」，因此未进入 extract/reindex/changed_files_ab。\n\n## 排程与计划门\n- 用户给出的排程时刻为 NOW=20261210-2103、DTSTART=20261210T210336，用于 hop79 的 ≤30 秒排程。\n- 直接写 `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop78-20261210-2103.md` 被 orchestrator-gate 拒绝，原因是本会话尚未用 `todo_write` 列计划。\n- 后续动作是先列 todo 以通过 plan-gate，再写 hop78 交接并排 hop79；本跳无源码改动，build 未执行。\n\n## 约束\n- 完成判定不变：7 条写入 + glob≥20 + find 改善，verify_failed=0 且 changed_files_ab improved>0。\n- 队列忙时勿反复 write 同一 URI；先 observer 确认队列缓解再 extract/reindex。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/brc_handoff_hop53.md",
+                "memory_type": "entities",
+                "deleted_content": "# bug_root_cause消费层与小批提取 hop53 Handoff\nThis is the github.com-tyvt-skills hop53 handoff document for the bug_root_cause consumer-layer and small-batch extraction chain, recording unfinished §4 items and queue/glob/extract status.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; hop=53; next session continues at hop=54 with queue→extract.\n- New session first step: read the hop52 handoff and this file, then report goals and §4.\n\n## Unfinished §4 Items\n- After the queue has no CONFLICT, run `extract --limit 7 --wait`.\n- Reindex subtree + glob>=20 + changed_files_ab.\n\n## hop53 Status\n- ContentWrite 8754; reindex CONFLICT; glob=18; changed_files_ab improved=0; extract not executed."
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 4,
+        "total_deletes": 2,
+        "total_skipped": 0
+    }
+}

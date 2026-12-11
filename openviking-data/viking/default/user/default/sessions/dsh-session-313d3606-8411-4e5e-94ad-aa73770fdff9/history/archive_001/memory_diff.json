@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-313d3606-8411-4e5e-94ad-aa73770fdff9/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-10T15:00:10.322261+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/orchestrator_gate_planning.md",
+                "memory_type": "entities",
+                "after": "# orchestrator-gate 落盘前计划规则\ngithub.com-tyvt-skills 的 orchestrator-gate 要求任何编码或样式改动落盘前先用 todo_write 列出计划，否则 write/edit 会被拦截。\n\n## 触发条件\n- 编码/样式改动必须先出计划再落盘；首次落地改动时会触发 `orchestrator-gate` 错误。\n- 全项目覆盖：任何项目、任何 cwd 下首次落地改动前都要求先出计划，不因项目或目录不同而豁免。\n- 触发时错误会提示先调用 `todo_write {todos:[...]}`，列出本轮要改的文件与步骤。\n\n## 修正方式\n- 先用 todo_write 列出本轮要改的文件与步骤，多步改动分别标记 in_progress/pending。\n- 列好计划后重试原来的 write/edit 操作即可通过门控。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/tech_doc/brc_handoff_hop155.md",
+                "memory_type": "entities",
+                "after": "# bug_root_cause消费层与小批提取 hop155 Handoff\nThis is the github.com-tyvt-skills hop155 session for the bug_root_cause consumer-layer and small-batch extraction chain, continuing from the hop154 handoff on 2026-12-10.\n\n## Handoff Metadata\n- chain_id=bug_root_cause消费层与小批提取; this session is hop=155, continuing from hop154.\n- Handoff file to read: `D:\\plan\\skills\\HANDOFF-CHAIN-bug_root_cause消费层与小批提取-hop154-20261210-2257.md`.\n- The new-session first step was to report goals and §4.\n- Schedule title was 接续 bug_root_cause小批提取（成本交接·hop155）, indicating a cost handoff.\n\n## Goals\n- After the queue becomes idle, run extract to write 7 entries.\n- Run reindex and confirm changed_files_ab improved>0.\n\n## Scheduling\n- Schedule id=schedule-887205ac-4384-422a-9a93-81cb78e9e4c6, kind=rrule, title=接续 bug_root_cause小批提取（成本交接·hop155）, status=active.\n- DTSTART;TZID=Asia/Shanghai:20261210T225804; RRULE:FREQ=DAILY;COUNT=1; scheduledAt=2026-12-10T14:58:04.000Z; scheduledAtLocal=2026-12-10T22:58:04+08:00; updatedAt=2026-12-10T14:57:56.498Z.\n- target=new_once with sessionId=session-94f4ff70-bad5-4515-be56-ae9ec87104a8, cwd=D:\\repository\\skills, agentPreset=standard."
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/session_handoff_skill.md",
+                "memory_type": "entities",
+                "before": "# session-handoff 技能\ngithub.com-tyvt-skills 的成本超预算自动交接技能，把状态落成本地九节文档并排定新会话接续。\n\n## 触发条件\n- 命中任一即触发：cost-meter 等效成本预警、单步未命中超 10k 标极高、reasoning-watchdog 连续纯推理、步数 >=150、平均每步未命中 tokens >10k，或用户明示交接/换会话/成本超了/接不上就开新的。\n- 用 `handoff-policy.mjs` 的 `shouldHandoff()` 精确判定，不凭感觉。\n- 上下文压力不是触发条件：1301 个历史会话中压力 >60% 触发 0 次，最高 51%。\n\n## 护栏\n- 只在步骤边界交接；commit、build、测试、前端验证截图或用户确认未完、ask 等待中、工具调用返回前禁止交接。\n- 前端验证门只适用于已进入可验证态；尚未进入可验证态可交接，但第 7 节须带验证状态与失败原因。\n- 一会话只交接待办一次；排程已建则不重复建。\n- token-guard 截断正文到前 2500 字时按已给步骤执行，不整篇重读。\n\n## 载荷\n- 相对路径按 `C:/Users/Administrator/.dsh/skills/session-handoff` 解析，按需加载引用资源。\n- 落盘到 `D:/plan/<workspace>/HANDOFF-CHAIN-<chain_id>-hop<N>-<yyyyMMdd-HHmm>.md`，用 write 新建，不覆盖同名文件，目录不存在先建。\n- chain_id 为稳定任务串；首次 hop=1，后续会话读取并 +1；maxHops 默认 10，hop>=maxHops 终止链路。\n- 九节固定标题按顺序为交接原因与阈值证据、原始目标、已完成、未完成、关键决策与约束、文件锚点、验证状态、已知坑与禁止重做、新会话第一步。\n- 第 5 节首行写 chain_id、hop、maxHops、逐字原始目标、完成判定；第 9 节先读第 5 节，未完成为空或 hop>=maxHops 则终止且不排下一跳。\n\n## 排程\n- 写完载荷后调用 `schedule_create`：提示读取绝对路径、先回报目标与待办、不重跑已完成项、冲突以文档为准；按完成条件续接 hop+1 或终止。\n- 标题用 `接续 <任务名>（成本交接·hop<N>/<M>）`；rrule 用 `DTSTART;TZID=Asia/Shanghai:` 加 `Get-Date` 现算当前本地时刻后 10–20 秒且总计 ≤30 秒，再接 `RRULE:FREQ=DAILY;COUNT=1`，target 为 `new_once`。",
+                "after": "# session-handoff 技能\ngithub.com-tyvt-skills 的成本超预算自动交接技能，把状态落成本地九节文档并排定新会话接续。\n\n## 触发条件\n- 命中任一即触发：cost-meter 等效成本预警、单步未命中超 10k 标极高、reasoning-watchdog 连续纯推理、步数 >=150、平均每步未命中 tokens >10k，或用户明示交接/换会话/成本超了/接不上就开新的。\n- 用 `handoff-policy.mjs` 的 `shouldHandoff()` 精确判定，不凭感觉。\n- 上下文压力不是触发条件：1301 个历史会话中压力 >60% 触发 0 次，最高 51%。\n\n## 护栏\n- 只在步骤边界交接；commit、build、测试、前端验证截图或用户确认未完、ask 等待中、工具调用返回前禁止交接。\n- 前端验证门只适用于已进入可验证态；尚未进入可验证态可交接，但第 7 节须带验证状态与失败原因。\n- 一会话只交接待办一次；排程已建则不重复建。\n- token-guard 截断正文到前 2500 字时按已给步骤执行，不整篇重读。\n\n## 载荷\n- 相对路径按 `C:/Users/Administrator/.dsh/skills/session-handoff` 解析，按需加载引用资源。\n- 落盘到 `D:/plan/<workspace>/HANDOFF-CHAIN-<chain_id>-hop<N>-<yyyyMMdd-HHmm>.md`，用 write 新建，不覆盖同名文件，目录不存在先建。\n- chain_id 为稳定任务串；首次 hop=1，后续会话读取并 +1；maxHops 默认 10，hop>=maxHops 终止链路。\n- 九节固定标题按顺序为交接原因与阈值证据、原始目标、已完成、未完成、关键决策与约束、文件锚点、验证状态、已知坑与禁止重做、新会话第一步。\n- 第 5 节首行写 chain_id、hop、maxHops、逐字原始目标、完成判定；第 9 节先读第 5 节，未完成为空或 hop>=maxHops 则终止且不排下一跳。\n\n## 排程\n- 写完载荷后调用 `schedule_create`：提示读取绝对路径、先回报目标与待办、不重跑已完成项、冲突以文档为准；按完成条件续接 hop+1 或终止。\n- 标题用 `接续 <任务名>（成本交接·hop<N>/<M>）`；rrule 用 `DTSTART;TZID=Asia/Shanghai:` 加 `Get-Date` 现算当前本地时刻后 10–20 秒且总计 ≤30 秒，再接 `RRULE:FREQ=DAILY;COUNT=1`，target 为 `new_once`。\n- 若 `schedule_create` 报 `not_future`（rrule must contain an occurrence strictly in the future），表示算出的 DTSTART 未严格晚于当前时刻；用 `Get-Date` 现算并确认晚于现在后再排程。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}
