@@ -11,12 +11,17 @@
 - 必须以只读方式检查，使用 `git -C <repo> show origin/<branch>:<path>` 或 `git grep`。
 - 不要 checkout 或切换分支。
 
+## 产权核验锚点
+- `http://spf.szfcweb.com/fymfb/fyhy_1.ashx` 见 `SQBDC_ServiceImpl.java:51`（`QSHY_URL`），另有 GET 方法 `shiqu_qshy()` 走此地址。
+- `http://221.224.132.158:8763/data-open-platform/serviceInterface/remoteData` 见 `SQBDC_ServiceImpl.java:53`（`shiqu.qlrUrl`）。
+- 鉴权参数为 `resourceId/username/propertyCertificate/searchType=cqzh/region/idCard` + `generateKey(MD5(...))`。
+
 <!-- MEMORY_FIELDS
 {
   "category": "软件仓库",
   "name": "rental_v0_repo",
-  "source_extraction_id": "92757e003fea4508bc501d2c21f4631e",
-  "version": 1,
+  "source_extraction_id": "d6c97dffe27b4f6aae10578b3a376882",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

@@ -17,6 +17,7 @@ verdict_note: 太仓G/zhi1-web-admin 目录存在；验证码默认隐藏为已�
 - 2026-11-15 dev 环境接口返回 `captchaOnOff=true`，说明后端已明确开启验证码；页面已能取到图形验证码图片与 UUID。
 - 后续需在后端明确开启时回归验证码显示与校验链路；验证码识别按验证码技能用临时数据处理，不把验证码写入文件或录屏。
 - 2026-11-15 dev 真实注册接口返回成功后，同一账号登录返回 `code=500`，验证码显示与校验链路仍未完成回归验证。
+- 2026-12-11 本地页面验证码图片显示为损坏占位图且无可读字符；会话中读取 `/code` 返回的 JSON 图片结果，并查看 `captcha-recognizer` 登录脚本以走 HTTP 登录。
 
 ## 归属
 - 所属项目：太仓物管前端 zhi1-web-admin（禅道任务 2334 企业注册流程原型还原范围）。
@@ -26,8 +27,8 @@ verdict_note: 太仓G/zhi1-web-admin 目录存在；验证码默认隐藏为已�
 {
   "category": "技术模式",
   "name": "zhi1_captcha_hidden",
-  "source_extraction_id": "feee893cefce4d2dba0d702846a9f0d7",
-  "version": 3,
+  "source_extraction_id": "8b6e010b742341afbd2e7e365864bfc7",
+  "version": 4,
   "memory_type": "entities"
 }
 -->

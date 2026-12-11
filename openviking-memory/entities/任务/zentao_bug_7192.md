@@ -1,5 +1,5 @@
 # 禅道缺陷 7192 表决详情楼幢号模糊搜索
-锡山物管业主自治模块后端 zhi2-autonomy（父仓 estate-manage）的表决详情页「决策范围」楼幢号不支持模糊搜索；2026-12-03 已修复并推送子模块与父仓，实机验证与禅道回写未做。
+锡山物管业主自治模块后端 zhi2-autonomy（父仓 estate-manage）的表决详情页「决策范围」楼幢号不支持模糊搜索；2026-12-03 已修复并推送子模块与父仓。
 
 ## 缺陷与验收
 - 禅道 bug 7192：《【锡山物管】业委会选举表决详情，楼幢号不能模糊搜索》。
@@ -22,8 +22,8 @@
 {
   "category": "任务",
   "name": "zentao_bug_7192",
-  "source_extraction_id": "27fb48cd511c4483b09744e9132ca043",
-  "version": 2,
+  "source_extraction_id": "3d8c746bc0074ac88a5063b3c0736d99",
+  "version": 3,
   "memory_type": "entities"
 }
 -->
