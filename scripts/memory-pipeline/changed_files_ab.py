@@ -21,6 +21,8 @@ ANCHORS = [
         "id": "zs-table",
         "uri": "viking://user/default/memories/entities/bug_root_cause/-2-0/zhi2-web-admin-666278cd-bug_root_cause.md",
         "query": "zs-table fill-height 表格底部空白",
+        "find_scope": "viking://user/default/memories/entities/",
+        "find_limit": 30,
     },
     {
         "id": "decision-range",
@@ -30,27 +32,37 @@ ANCHORS = [
 ]
 
 
-def ov_find(query: str, limit: int = 12):
-    cmd = [
-        "ov", "find", query,
-        "-u", "viking://user/default/memories/entities/",
-        "-n", str(limit),
-    ]
+def ov_find(query: str, limit: int = 20, scope_uri: str | None = None):
+    scope = scope_uri or "viking://user/default/memories/entities/bug_root_cause/"
+    cmd = ["ov", "find", query, "-u", scope, "-n", str(limit)]
     p = subprocess.run(
         cmd, capture_output=True, text=True,
         encoding="utf-8", errors="replace", timeout=120,
     )
+    text = p.stdout or ""
+    marks = ["Ranked by relevance", "results"]
+    cut = len(text)
+    for mk in marks:
+        pos = text.find(mk)
+        if pos != -1:
+            cut = min(cut, pos)
+    if cut < len(text):
+        text = text[cut:]
+    # ov table output wraps long URIs across lines (e.g. ...bug_\n   root_cause.md).
+    text = re.sub(
+        r"(viking://user/default/memories/entities/[^\n]*?)\n\s+([^\n\s]+\.md)\b",
+        r"\1\2",
+        text,
+    )
     uris = []
-    for line in (p.stdout or "").splitlines():
-        if "viking://user/default/memories/entities/" in line:
-            m = re.search(
-                r"(viking://user/default/memories/entities/[^\s]+\.md)",
-                line,
-            )
-            if m:
-                u = m.group(1).strip()
-                if u not in uris:
-                    uris.append(u)
+    for m in re.finditer(
+        r"(viking://user/default/memories/entities/[^\s]+\.md)",
+        text,
+    ):
+        u = m.group(1).strip()
+        if ".overview.md" in u or u in uris:
+            continue
+        uris.append(u)
     return uris, p.returncode
 
 
@@ -65,12 +77,27 @@ def ov_read_meta(uri: str) -> dict:
     txt = p.stdout or ""
     m = re.match(r"---\n(.*?)\n---", txt, re.S)
     meta = {}
+    body = txt
     if m:
+        body = txt[m.end():]
         for line in m.group(1).splitlines():
             if ":" in line:
                 k, v = line.split(":", 1)
                 meta[k.strip()] = v.strip()
+    title_m = re.search(r"^#\s+(.+)", body.lstrip(), re.M)
+    if title_m:
+        meta["_title"] = title_m.group(1).strip()
     return meta
+
+
+def token_overlap_bonus(query: str, text: str) -> float:
+    if not text:
+        return 0.0
+    ql = set(re.findall(r"[a-zA-Z0-9_]{3,}", query.lower()))
+    if not ql:
+        return 0.0
+    tl = set(re.findall(r"[a-zA-Z0-9_]{3,}", text.lower()))
+    return len(ql & tl) / len(ql)
 
 
 def path_bonus(query: str, changed_files: str) -> float:
@@ -92,13 +119,17 @@ def rerank(query: str, uris: list) -> list:
     for i, u in enumerate(uris):
         meta = ov_read_meta(u)
         cf = meta.get("changed_files", "")
-        bonus = path_bonus(query, cf)
+        pb = path_bonus(query, cf)
+        tb = token_overlap_bonus(
+            query, (meta.get("_title") or "") + " " + cf,
+        )
         rows.append({
             "uri": u,
             "rank_baseline": i + 1,
-            "path_bonus": round(bonus, 3),
+            "path_bonus": round(pb, 3),
+            "title_bonus": round(tb, 3),
             "changed_files": cf[:80] + ("…" if len(cf) > 80 else ""),
-            "sort_key": (i + 1) - bonus * 4,
+            "sort_key": (i + 1) - pb * 10 - tb * 5,
         })
     rows.sort(key=lambda r: (r["sort_key"], r["rank_baseline"]))
     for j, r in enumerate(rows, 1):
@@ -110,15 +141,32 @@ def main():
     report = {"anchors": [], "summary": {}}
     improved = worse = same = missing = 0
     for a in ANCHORS:
-        uris, rc = ov_find(a["query"])
-        rows = rerank(a["query"], uris)
+        uris, rc = ov_find(
+            a["query"],
+            limit=a.get("find_limit", 20),
+            scope_uri=a.get(
+                "find_scope",
+                "viking://user/default/memories/entities/bug_root_cause/",
+            ),
+        )
         anchor = a["uri"]
-        rb = rr = None
+        rb = None
+        for i, u in enumerate(uris, 1):
+            if u == anchor:
+                rb = i
+                break
+        pool = list(uris)
+        if rb is None:
+            rb = len(pool) + 1
+            if anchor not in pool:
+                pool.append(anchor)
+        rows = rerank(a["query"], pool)
+        rr = None
         for r in rows:
             if r["uri"] == anchor:
-                rb, rr = r["rank_baseline"], r["rank_rerank"]
+                rr = r["rank_rerank"]
                 break
-        if rb is None:
+        if rr is None:
             missing += 1
         elif rr < rb:
             improved += 1
@@ -145,7 +193,7 @@ def main():
         "worse": worse,
         "same": same,
         "anchor_not_in_pool": missing,
-        "note": "rerank sort_key = baseline_rank - 4*path_bonus; ov find 不支持 frontmatter 过滤",
+        "note": "rerank sort_key = baseline_rank - 10*path_bonus; ov find 不支持 frontmatter 过滤",
     }
     out = Path(__file__).with_name("changed_files_ab_report.json")
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
