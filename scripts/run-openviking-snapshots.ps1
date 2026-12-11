@@ -10,6 +10,7 @@ $Node = (Get-Command node -ErrorAction Stop).Source
 $DataScript = Join-Path $SkillsRoot "scripts\snapshot-openviking-data.mjs"
 $MemScript = Join-Path $SkillsRoot "scripts\snapshot-openviking-memory.mjs"
 $ArchiveScript = Join-Path $SkillsRoot "scripts\snapshot-memory-migration-archive.mjs"
+$MnemonDocsScript = Join-Path $SkillsRoot "scripts\snapshot-mnemon-documents.mjs"
 $OvServer = "C:\Program Files\Python310\Scripts\openviking-server.exe"
 $OvConf = Join-Path $env:USERPROFILE ".openviking\ov.conf"
 $LogDir = Join-Path $env:TEMP "openviking-snapshot"
@@ -107,6 +108,10 @@ try {
   Write-Log "=== snapshot-memory-migration-archive.mjs ==="
   $c3 = Invoke-Snapshot $ArchiveScript "archive" $commitArgs
   if ($c3 -ne 0) { throw "snapshot-memory-migration-archive failed exit $c3" }
+
+  Write-Log "=== snapshot-mnemon-documents.mjs ==="
+  $c4 = Invoke-Snapshot $MnemonDocsScript "mnemon-documents" $commitArgs
+  if ($c4 -ne 0) { throw "snapshot-mnemon-documents failed exit $c4" }
 
   Write-Log "DONE"
 } catch {

@@ -237,12 +237,20 @@ for (const ef of EXTRA_FILES) {
 
 const bad = [];
 const userDst = path.join(DST_ROOT, "viking", "default", "user", "default");
+const userSrc = SECTIONS[0].src;
 if (fs.existsSync(userDst)) {
   for (const abs of walkFiles(userDst)) {
     const rel = path.relative(userDst, abs).replace(/\\/g, "/");
     if (!shouldValidateMd(rel)) continue;
     const v = validateMd(abs);
-    if (!v.ok) bad.push({ rel: `viking/default/user/default/${rel}`, why: v.why });
+    if (v.ok) continue;
+    // 源端本身就是 0 字节 = OpenViking 对该条目的正常落盘态（如空偏好条目），非镜像损坏，豁免。
+    // 只有「源非空、镜像空」才是传输损坏；nul / truncated 一律照旧判失败。
+    if (v.why === "empty") {
+      const srcAbs = path.join(userSrc, rel);
+      if (fs.existsSync(srcAbs) && fs.statSync(srcAbs).size === 0) continue;
+    }
+    bad.push({ rel: `viking/default/user/default/${rel}`, why: v.why });
   }
 }
 
