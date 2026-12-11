@@ -23,6 +23,15 @@ SENSITIVE = [
     ("aws_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("bearer_token", re.compile(r"(?i)bearer\s+[A-Za-z0-9._-]{20,}")),
     ("password_assign", re.compile(r"(?i)\b(pass(word)?|passwd|secret)\s*[:=]\s*['\"][^'\"]{6,}['\"]")),
+    ("cn_password", re.compile(r"(?:默认(?:值|密码)|口令|密码)\s*(?:为|是|设置为|等于)\s*[:：]?\s*['\"]?[A-Za-z0-9][A-Za-z0-9!@#$%^&*._-]{5,}['\"]?")),
+    # 裸混合口令：连续串同时含大小写+数字+符号(!@#$%^&*)，长度>=8；
+    # 前后排除 Base64/JWT/路径字符(+/=.-_/)，避免误伤 commit sha / AKIA / {{ov_privacy:}} 引用。
+    ("bare_mixed_secret", re.compile(
+        r"(?<![A-Za-z0-9+/=_.\-])"
+        r"(?=[A-Za-z0-9!@#$%^&*]{8,}(?![A-Za-z0-9+/=_.\-]))"
+        r"(?=[A-Za-z0-9!@#$%^&*]*[a-z])(?=[A-Za-z0-9!@#$%^&*]*[A-Z])"
+        r"(?=[A-Za-z0-9!@#$%^&*]*[0-9])(?=[A-Za-z0-9!@#$%^&*]*[!@#$%^&*])"
+        r"[A-Za-z0-9!@#$%^&*]{8,}(?![A-Za-z0-9+/=_.\-])")),
     ("internal_ip", re.compile(r"\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b192\.168\.\d{1,3}\.\d{1,3}\b")),
 ]
 

@@ -221,24 +221,29 @@ def _ov_search_dup(ck):
 
 
 def _write_with_retry(uri, tmp, retries=3, delay=2):
-    """写入记忆（不带 --wait，规避服务端语义处理假超时）；返回是否提交成功。
-    真实参数/权限错误仍重试有限次后抛出；超时错误交回读判定，不在此阻塞。"""
+    """写入记忆（不带 --wait，规避服务端语义处理假超时）。
+    三态返回："ok"=提交成功；"pending"=超时交回读判定；"failed"=硬失败/重试耗尽。
+    硬失败不抛异常、交调用方跳过且不记 done，避免中断整批与静默误标。"""
     for attempt in range(1, retries + 1):
         try:
             ov(["write", uri, "--from-file", tmp])   # 去 --wait：提交即返回，落库由 verify_written 校验
-            return True
+            return "ok"
         except subprocess.TimeoutExpired:
             # 提交可能已到达服务端；不视为成功也不中断，交回读判定。
             print(f"[pending] uri={uri} write timeout -> defer to readback", file=sys.stderr)
-            return False
+            return "pending"
         except RuntimeError as e:
             msg = str(e)
             transient = "OpenViking API Error" in msg or "timeout" in msg.lower()
-            if not transient or attempt == retries:
-                raise
-            print(f"[retry] uri={uri} attempt={attempt}/{retries} delay={delay}s err={msg[-160:]}",
+            if transient and attempt < retries:
+                print(f"[retry] uri={uri} attempt={attempt}/{retries} delay={delay}s err={msg[-160:]}",
+                      file=sys.stderr)
+                time.sleep(delay)
+                continue
+            # 非 transient 或重试耗尽：告警并交调用方跳过；打印 uri 便于二次补跑定位。
+            print(f"[hard-fail] uri={uri} attempt={attempt}/{retries} err={msg[-160:]} -> skip (not marked done)",
                   file=sys.stderr)
-            time.sleep(delay)
+            return "failed"
 
 
 def verify_written(uris, retries=3, delay=2):
@@ -313,7 +318,10 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
                 written += 1
                 continue
             uri = f"{URI_PREFIX}{did}.md"
-            _write_commit(content, uri)
+            wr = _write_commit(content, uri)
+            if wr == "failed":                # 硬失败：跳过且不标 done，下一轮可重试
+                skipped += 1
+                continue
             pending_uris.append(uri)          # 提交即返回，URI 交回读统一校验
             state["done_sha"].append(sha)
             state["decisions"][ck] = did
@@ -353,7 +361,10 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
                 print(f"[dry-run] ov write {uri}  (repo={name} sha={sha[:8]} cat={cat} key={cck} issue={src_issue or '-'})")
                 written += 1
                 continue
-            _write_commit(content, uri)
+            wr = _write_commit(content, uri)
+            if wr == "failed":                # 硬失败：跳过且不标 done，下一轮可重试
+                skipped += 1
+                continue
             pending_uris.append(uri)          # 提交即返回，URI 交回读统一校验
             state["category_done"].append(marker)
             state["category_keys"][cck] = did
@@ -442,7 +453,7 @@ def selftest():
         globals()["_ov_search_dup"] = lambda ck: False
         globals()["check"] = lambda content: ({}, [])
         captured = []
-        globals()["_write_commit"] = lambda content, uri: captured.append(uri) or True
+        globals()["_write_commit"] = lambda content, uri: captured.append(uri) or "ok"
         def fresh():
             return {"done_sha": [], "decisions": {}, "category_done": [], "category_keys": {}}
         captured.clear(); p = []
@@ -460,9 +471,19 @@ def selftest():
         snap = buf.getvalue()
         assert URI_PREFIX in snap and "changed_files" not in snap, f"decision dry-run 快照变化: {snap}"
 
-        # 4) TimeoutExpired 交回读：返回 False 不抛
+        # 4) 三态返回：TimeoutExpired->pending、硬失败->failed、正常->ok，均不抛
         globals()["ov"] = lambda args: (_ for _ in ()).throw(subprocess.TimeoutExpired(args, 1))
-        assert _write_with_retry("u", "/tmp/x") is False, "TimeoutExpired 应返回 False 交回读"
+        assert _write_with_retry("u", "/tmp/x") == "pending", "TimeoutExpired 应返回 pending 交回读"
+        def hard_fail(args):
+            raise RuntimeError("ov 失败: write :: [INVALID_ARGUMENT] Content contains a Privacy value")
+        globals()["ov"] = hard_fail
+        assert _write_with_retry("u", "/tmp/x") == "failed", "硬失败应返回 failed 不抛"
+        globals()["ov"] = lambda args: "ok"
+        assert _write_with_retry("u", "/tmp/x") == "ok", "正常提交应返回 ok"
+        # _write_commit 透传三态（用真实函数，绕过本段 lambda mock）
+        globals()["ov"] = hard_fail
+        real_commit = _saved["_write_commit"]
+        assert real_commit("---\nx: 1\n---\nbody", "u") == "failed", "_write_commit 应透传 failed"
 
         # 5) verify_written 失败注入与 verify_failed
         cnt = {"n": 0}
