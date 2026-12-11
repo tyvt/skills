@@ -36,6 +36,33 @@ def parse_uris_from_find_text(text: str) -> List[str]:
     return uris
 
 
+def parse_uris_from_find_json(stdout: str) -> List[str]:
+    """ov find -o json → result.memories[].uri（与 CLI 文本表格解耦）。"""
+    raw = stdout or ""
+    i = raw.find("{")
+    if i < 0:
+        return []
+    try:
+        import json
+
+        data = json.loads(raw[i:])
+    except json.JSONDecodeError:
+        return []
+    if not data.get("ok", True) and data.get("error"):
+        return []
+    result = data.get("result") or {}
+    memories = result.get("memories") or []
+    uris: List[str] = []
+    for m in memories:
+        if not isinstance(m, dict):
+            continue
+        u = (m.get("uri") or "").strip()
+        if not u or ".overview.md" in u or u in uris:
+            continue
+        uris.append(u)
+    return uris
+
+
 def ov_find_cli(
     query: str,
     scope_uri: str = NARROW_SCOPE,
@@ -43,7 +70,7 @@ def ov_find_cli(
     timeout: int = 120,
 ) -> Tuple[List[str], int, str]:
     """返回 (uris, returncode, stderr_tail)。ov 非零时不抛错，由调用方决定是否 ABSENT。"""
-    cmd = ["ov", "find", query, "-u", scope_uri, "-n", str(limit)]
+    cmd = ["ov", "find", query, "-u", scope_uri, "-n", str(limit), "-o", "json"]
     try:
         p = subprocess.run(
             cmd,
@@ -55,8 +82,11 @@ def ov_find_cli(
         )
     except subprocess.TimeoutExpired:
         return [], -1, "timeout"
-    text = normalize_find_stdout(p.stdout or "")
-    return parse_uris_from_find_text(text), p.returncode, (p.stderr or "")[-300:]
+    uris = parse_uris_from_find_json(p.stdout or "")
+    if not uris and p.returncode == 0:
+        text = normalize_find_stdout(p.stdout or "")
+        uris = parse_uris_from_find_text(text)
+    return uris, p.returncode, (p.stderr or "")[-300:]
 
 
 def parse_memory_frontmatter(text: str) -> Tuple[dict, str]:
