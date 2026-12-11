@@ -21,5 +21,22 @@ python recall_diagnose.py --json
 | `ABSENT` | 三路皆无 → **先** `ov read` URI：**读得到**则再全库 `ov grep` 独特词；grep 有、find 无 = **`INDEX_GAP`**（见 `decision-range` 锚点） |
 | `CLI_ERROR` | find 超时或子进程失败，**不等于** ABSENT |
 
-## 二期
-在 `@openviking/dsh-memory-plugin` 的 `recall-core.mjs` 对 find 结果做同类后处理（本仓当前仅 patch 审计字段）。
+## 二期门控（连续 3 天稳定再下沉插件）
+
+真人「top3 被接受、未人工 grep 兜底」暂无埋点 → **日检代理**：`recall_consumer_monitor.py`
+
+| 严格 pass（单锚点） | `uris_top` 非空 + 期望 URI 在 rerank **top3** + `grep_expand_count==0` |
+| 日通过 | 全部锚点严格 pass |
+| `plugin_gate_ready` | 连续 **3 个自然日** 均有日检且均通过 |
+
+```powershell
+cd D:\repository\skills\scripts\memory-pipeline
+python recall_consumer_monitor.py --json
+```
+
+缓存：`%USERPROFILE%\.dsh\cache\recall-consumer-monitor\daily-YYYY-MM-DD.json`
+
+DSH 定时任务「记忆消费层日检」每日 09:00（`target=new_once`）自动跑上式并回报摘要。
+
+## 二期实现
+在 `@openviking/dsh-memory-plugin` 的 `recall-core.mjs` 对 find 结果做同类后处理（本仓当前仅 patch 审计字段）；**仅当 `plugin_gate_ready=true` 再启动下沉**。
