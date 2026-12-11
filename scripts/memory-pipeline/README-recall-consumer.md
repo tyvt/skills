@@ -16,7 +16,8 @@ python recall_diagnose.py --json
 |------|------|
 | `OK_NARROW` | 窄域 `bug_root_cause/` find 已召回 |
 | `SCOPE_GAP` | 仅宽域 `entities/` 能召回 |
-| `FIND_GAP` | find 未召回但 `ov grep` 命中 |
+| `FIND_GAP` | 模式 grep 命中 URI，但未满足 read+token 双证 |
+| `INDEX_GAP` | **read OK + 全库 grep token OK + 窄/宽 find 均无** → 语义索引弱，可试 reindex 或 grep 扩池 |
 | `ABSENT` | 三路皆无 → **先** `ov read` URI：**读得到**则再全库 `ov grep` 独特词；grep 有、find 无 = **`INDEX_GAP`**（见 `decision-range` 锚点） |
 | `CLI_ERROR` | find 超时或子进程失败，**不等于** ABSENT |
 
