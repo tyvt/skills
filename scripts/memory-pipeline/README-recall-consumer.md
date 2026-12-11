@@ -1,0 +1,24 @@
+# 消费层检索（Agent）
+
+## 何时用
+- 查询像根因/组件名/`bug_root_cause` 时，**在** `mcp__openviking__search` **之外**跑本目录 CLI，用 `changed_files` 重排后再 `mcp read`。
+- 离线 A/B 已结束；不要继续拧系数。
+
+## 命令
+```powershell
+cd D:\repository\skills\scripts\memory-pipeline
+python agent_recall_rerank.py "zs-table fill-height" --json
+python recall_diagnose.py --json
+```
+
+## 诊断标签
+| 标签 | 含义 |
+|------|------|
+| `OK_NARROW` | 窄域 `bug_root_cause/` find 已召回 |
+| `SCOPE_GAP` | 仅宽域 `entities/` 能召回 |
+| `FIND_GAP` | find 未召回但 `ov grep` 命中 |
+| `ABSENT` | 三路皆无 → 查索引/正文/ reindex |
+| `CLI_ERROR` | find 超时或子进程失败，**不等于** ABSENT |
+
+## 二期
+在 `@openviking/dsh-memory-plugin` 的 `recall-core.mjs` 对 find 结果做同类后处理（本仓当前仅 patch 审计字段）。

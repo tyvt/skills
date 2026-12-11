@@ -85,12 +85,12 @@ def extract_uris_from_find_output(stdout: str) -> List[str]:
 
 
 def ov_find(query: str, scope_uri: str, limit: int) -> List[str]:
-    rc, out, err = _run(
-        ["ov", "find", query, "-u", scope_uri, "-n", str(limit)]
-    )
-    if rc != 0:
-        print(f"[warn] ov find rc={rc}: {err[-300:]}", file=sys.stderr)
-    return extract_uris_from_find_output(out)
+    from memory_rerank_lib import ov_find_cli
+
+    uris, rc, err = ov_find_cli(query, scope_uri, limit)
+    if rc != 0 and rc != -1:
+        print(f"[warn] ov find rc={rc}: {err}", file=sys.stderr)
+    return uris
 
 
 def ov_grep_expand(scope_uri: str, patterns: List[str], node_limit: int = 20) -> List[str]:

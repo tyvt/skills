@@ -33,37 +33,11 @@ ANCHORS = [
 
 
 def ov_find(query: str, limit: int = 20, scope_uri: str | None = None):
+    from memory_rerank_lib import ov_find_cli
+
     scope = scope_uri or "viking://user/default/memories/entities/bug_root_cause/"
-    cmd = ["ov", "find", query, "-u", scope, "-n", str(limit)]
-    p = subprocess.run(
-        cmd, capture_output=True, text=True,
-        encoding="utf-8", errors="replace", timeout=120,
-    )
-    text = p.stdout or ""
-    marks = ["Ranked by relevance", "results"]
-    cut = len(text)
-    for mk in marks:
-        pos = text.find(mk)
-        if pos != -1:
-            cut = min(cut, pos)
-    if cut < len(text):
-        text = text[cut:]
-    # ov table output wraps long URIs across lines (e.g. ...bug_\n   root_cause.md).
-    text = re.sub(
-        r"(viking://user/default/memories/entities/[^\n]*?)\n\s+([^\n\s]+\.md)\b",
-        r"\1\2",
-        text,
-    )
-    uris = []
-    for m in re.finditer(
-        r"(viking://user/default/memories/entities/[^\s]+\.md)",
-        text,
-    ):
-        u = m.group(1).strip()
-        if ".overview.md" in u or u in uris:
-            continue
-        uris.append(u)
-    return uris, p.returncode
+    uris, rc, _ = ov_find_cli(query, scope, limit)
+    return uris, rc
 
 
 def ov_read_meta(uri: str) -> dict:
