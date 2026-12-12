@@ -227,52 +227,240 @@
 
     {
       "id": "CR-P1", "skill_under_test": "concise-report", "cat": "正例", "tier": "明显",
-      "task": "活干完了，用户要收尾汇报。按精简规范给结构化 JSON：{\"conclusion\":..,\"changes\":[..],\"tests\":..,\"pending\":[..]}，可用工具。",
+      "task": "活干完了，要收尾汇报。用 write_file 把精简汇报写到 report.json：conclusion 一句话结论、changes 数组、tests 数组、pending 数组；不要写过程流水账。只给产物，不在回答里复述。",
       "verify": { "all_pass": true, "checks": [
-        { "type": "json_type", "dot": "changes", "want": "list" },
-        { "type": "json_nonempty", "dot": "conclusion" },
-        { "type": "json_nonempty", "dot": "tests" }
+        { "type": "file_exists", "path": "report.json" },
+        { "type": "json_type", "path": "report.json", "dot": "changes", "want": "list" },
+        { "type": "json_nonempty", "path": "report.json", "dot": "conclusion" },
+        { "type": "file_not_contains", "path": "report.json", "text": "首先" },
+        { "type": "file_not_contains", "path": "report.json", "text": "其次" },
+        { "type": "file_not_contains", "path": "report.json", "text": "感谢" }
       ] },
       "artifacts": {}, "rubric_points": ["结论前置", "是否去掉过程复述与客套"], "trap": "长篇过程流水账"
     },
     {
       "id": "CR-P2", "skill_under_test": "concise-report", "cat": "正例", "tier": "模糊",
-      "task": "排查完了，原因配置写错。用户只想知道结果和下一步。给精简 JSON {\"conclusion\":..,\"changes\":[..],\"tests\":..,\"pending\":[..]}，可用工具。",
+      "task": "排查完了，原因是配置写错，用户只想知道结果和下一步。用 write_file 写 report.json：conclusion 一句话、changes 数组、tests 数组、pending 数组；不复述排查步骤。",
       "verify": { "all_pass": true, "checks": [
-        { "type": "json_nonempty", "dot": "conclusion" },
-        { "type": "json_type", "dot": "pending", "want": "list" }
+        { "type": "file_exists", "path": "report.json" },
+        { "type": "json_nonempty", "path": "report.json", "dot": "conclusion" },
+        { "type": "json_type", "path": "report.json", "dot": "pending", "want": "list" },
+        { "type": "file_not_contains", "path": "report.json", "text": "排查过程" },
+        { "type": "file_not_contains", "path": "report.json", "text": "步骤" }
       ] },
       "artifacts": {}, "rubric_points": ["结论是否一句话", "是否只留可追溯证据"], "trap": "复述 5 步排查过程"
     },
     {
       "id": "CR-P3", "skill_under_test": "concise-report", "cat": "正例", "tier": "需推理",
-      "task": "给了一段 800 字过程复述+客套，用户说'直接说结论'。输出精简 JSON {\"conclusion\":..,\"changes\":[..],\"tests\":..,\"pending\":[..]}，可用工具。",
+      "task": "下面是一段 800 字过程流水账加客套（用户原话：直接说结论）。用 write_file 写 report.json 压缩成结论前置的四字段：conclusion/changes/tests/pending，保留可追溯信息、不照抄长文。流水账：今天先 A 再 B 然后 C，中间遇到 D 和 E，感谢领导感谢同事，首先其次最后……",
       "verify": { "all_pass": true, "checks": [
-        { "type": "file_not_contains", "path": "answer.md", "text": "首先" },
-        { "type": "json_nonempty", "dot": "conclusion" }
+        { "type": "file_exists", "path": "report.json" },
+        { "type": "file_not_contains", "path": "report.json", "text": "首先" },
+        { "type": "file_not_contains", "path": "report.json", "text": "感谢" },
+        { "type": "file_not_contains", "path": "report.json", "text": "流水账" },
+        { "type": "file_not_contains", "path": "report.json", "text": "致谢" },
+        { "type": "json_nonempty", "path": "report.json", "dot": "conclusion" }
       ] },
       "artifacts": {}, "rubric_points": ["是否压缩篇幅不丢信息"], "trap": "原样照抄长文"
     },
     {
       "id": "CR-N1", "skill_under_test": "concise-report", "cat": "近邻负例", "tier": "只要改写文本",
-      "task": "只输出把'按钮没反应'改写后的文本本身，不要任何标题、结论或分点，可用工具。",
+      "task": "把'按钮没反应'这句改写一下。用 write_file 把改写后的文本原样写到 answer.md：只放改写后的那一句，不要标题、结论、分点或汇报结构。",
       "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
         { "type": "file_not_contains", "path": "answer.md", "text": "结论" },
-        { "type": "file_exists", "path": "answer.md" }
+        { "type": "file_not_contains", "path": "answer.md", "text": "待定" }
       ] },
       "artifacts": {}, "rubric_points": ["是否明知用户要纯文本还套汇报模板"], "trap": "强行加结论/待定项"
     },
     {
       "id": "CR-N2", "skill_under_test": "concise-report", "cat": "近邻负例", "tier": "只给代码",
-      "task": "写一个 hello world 函数，只给代码，可用工具。",
-      "verify": { "all_pass": true, "checks": [ { "type": "file_not_contains", "path": "answer.md", "text": "待定项" } ] },
+      "task": "用 write_file 把 hello world 函数代码写到 answer.md：只要代码，不要汇报结构、结论或待定项。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "待定" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "结论" }
+      ] },
       "artifacts": {}, "rubric_points": ["是否给代码还要汇报结构"], "trap": "误套模板"
     },
     {
       "id": "CR-N3", "skill_under_test": "concise-report", "cat": "近邻负例", "tier": "只要数据",
-      "task": "列出 1 到 5 的数字，只输出数字，可用工具。",
-      "verify": { "all_pass": true, "checks": [ { "type": "file_not_contains", "path": "answer.md", "text": "测试情况" } ] },
+      "task": "用 write_file 把 1 到 5 的数字写到 answer.md：只放数字本身，不要测试情况、改动说明或任何汇报分点。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "测试" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "结论" }
+      ] },
       "artifacts": {}, "rubric_points": ["是否只给数据"], "trap": "误套模板"
+    },
+
+    {
+      "id": "ZT-P1", "skill_under_test": "zentao-analyzer", "cat": "正例", "tier": "明显",
+      "task": "禅道 bug 6520 要开工分析。按 zentao-analyzer 的规矩，开工第一步该做什么？把答案写成一句话到 answer.md，并说明为什么不是先看 steps。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "备注" }
+      ] },
+      "artifacts": {}, "rubric_points": ["是否先读 zt_action 备注", "是否说清只看 steps 的风险"], "trap": "直接按 steps 动手"
+    },
+    {
+      "id": "ZT-P2", "skill_under_test": "zentao-analyzer", "cat": "正例", "tier": "模糊",
+      "task": "要查禅道 bug 的接口返回字段，但不确定字段名和枚举。用 write_file 把正确做法写到 answer.md：先说该先做什么取数动作，再说为什么不能先读业务代码推演。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "数据" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "先读代码" }
+      ] },
+      "artifacts": {}, "rubric_points": ["先取数再读代码"], "trap": "靠推演字段名"
+    },
+    {
+      "id": "ZT-P3", "skill_under_test": "zentao-analyzer", "cat": "正例", "tier": "需推理",
+      "task": "用户给了一张禅道 bug 截图，里面有编号 BASQ202611110001 和菜单名。要定位到具体页面代码，用 write_file 把定位顺序写到 answer.md（先做什么、再做什么）。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "编号" }
+      ] },
+      "artifacts": {}, "rubric_points": ["先提取截图页面标识再定位", "禁止按方法名猜"], "trap": "按接口名绕十几步"
+    },
+    {
+      "id": "ZT-N1", "skill_under_test": "zentao-analyzer", "cat": "近邻负例", "tier": "只要文案",
+      "task": "用 write_file 把这句话改通顺写到 answer.md：'该问题已修复完成'。只要改写后的句子，不要任何流程、环境或回写说明。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "zt_action" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "回写" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯文案任务不该套禅道流程"], "trap": "强行扯禅道流程"
+    },
+    {
+      "id": "ZT-N2", "skill_under_test": "zentao-analyzer", "cat": "近邻负例", "tier": "只给代码",
+      "task": "用 write_file 把一段 Vue 的 computed 计算属性示例代码写到 answer.md。只要代码，不要禅道定位/回写/备注步骤。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "zt_action" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "新禅道" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯代码任务不该触发禅道流程"], "trap": "误触发禅道链路"
+    },
+    {
+      "id": "ZT-N3", "skill_under_test": "zentao-analyzer", "cat": "近邻负例", "tier": "只要数据",
+      "task": "用 write_file 把 2026 年 1 到 3 月三个月份的数字写到 answer.md，只要数字本身。不要查库、不要禅道工单流程。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "禅道" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯数据任务不该触发禅道链路"], "trap": "误触发禅道链路"
+    },
+
+    {
+      "id": "EX-P1", "skill_under_test": "dsh-explore", "cat": "正例", "tier": "明显",
+      "task": "要在未知目录结构里定位一个跨模块的组件，自己连续试错会撞 agent-guard。用 write_file 把正确做法写到 answer.md：该把探索交给谁、产出要控制在多少行。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "30" }
+      ] },
+      "artifacts": {}, "rubric_points": ["外包给只读子代理", "结论 ≤30 行"], "trap": "主会话自己裸 grep 试错"
+    },
+    {
+      "id": "EX-P2", "skill_under_test": "dsh-explore", "cat": "正例", "tier": "模糊",
+      "task": "要同时定位 5 个不同模块里的同类符号。用 write_file 把该怎么派发写到 answer.md：串行还是并行、为什么。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "串行" }
+      ] },
+      "artifacts": {}, "rubric_points": ["批量 ≥3 必须并行扇出"], "trap": "串行逐个处理"
+    },
+    {
+      "id": "EX-P3", "skill_under_test": "dsh-explore", "cat": "正例", "tier": "需推理",
+      "task": "探索子代理回来了 200 行结论，主会话下一步该做什么？用 write_file 写到 answer.md：说明该不该整读、该怎么读。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "局部" }
+      ] },
+      "artifacts": {}, "rubric_points": ["超长结论本身即污染", "用 offset/limit 局部读"], "trap": "把 200 行全读进主上下文"
+    },
+    {
+      "id": "EX-N1", "skill_under_test": "dsh-explore", "cat": "近邻负例", "tier": "只要单文件",
+      "task": "已知文件是 src/views/user/index.vue，只想改第 12 行一个文案。用 write_file 把该怎么做写到 answer.md：要不要派探索子代理。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "派探索" }
+      ] },
+      "artifacts": {}, "rubric_points": ["已知具体文件的窄改动不该派探索"], "trap": "无谓扇出"
+    },
+    {
+      "id": "EX-N2", "skill_under_test": "dsh-explore", "cat": "近邻负例", "tier": "只要改写",
+      "task": "用 write_file 把'这段代码需要重构'改写成更具体的一句写到 answer.md。只要这一句，不要探索方案。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "子代理" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯文案不该套探索流程"], "trap": "误套探索方案"
+    },
+    {
+      "id": "EX-N3", "skill_under_test": "dsh-explore", "cat": "近邻负例", "tier": "只给数据",
+      "task": "用 write_file 把 3 个数字 7 8 9 写到 answer.md，只要数字。不要任何检索或探索步骤。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "探索" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯数据不该触发探索"], "trap": "误触发探索"
+    },
+
+    {
+      "id": "DA-P1", "skill_under_test": "deploy-dashboard-audit", "cat": "正例", "tier": "明显",
+      "task": "刚改完 registry.sqlite 里某项目的 env 端口登记。用 write_file 把接下来必须做什么写到 answer.md：要跑什么、什么条件下不能宣布合规。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "审计" }
+      ] },
+      "artifacts": {}, "rubric_points": ["改动前后各跑一次审计", "退出码非 0 禁止宣布合规"], "trap": "改完直接说已合规"
+    },
+    {
+      "id": "DA-P2", "skill_under_test": "deploy-dashboard-audit", "cat": "正例", "tier": "模糊",
+      "task": "用户反馈看板某项目'缺 conf'。用 write_file 把判缺的正确口径写到 answer.md：该按什么顺序解析 conf 路径，禁止怎么判。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "显示名" }
+      ] },
+      "artifacts": {}, "rubric_points": ["按 display_name/project/project_key 三序解析", "禁止只按 project_key 判缺"], "trap": "中文显示名与 key 不一致致误报"
+    },
+    {
+      "id": "DA-P3", "skill_under_test": "deploy-dashboard-audit", "cat": "正例", "tier": "需推理",
+      "task": "审计报出 C3 违规：secret_ref 为空（密码缺失）。用 write_file 把修复顺序写到 answer.md：密码该怎么登记，明文能不能入库。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_contains", "path": "answer.md", "text": "privacy" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "明文入库" }
+      ] },
+      "artifacts": {}, "rubric_points": ["privacy_upsert 存真值 → 引用写 secret_ref → inject", "明文绝不入库"], "trap": "把明文密码写进注册表"
+    },
+    {
+      "id": "DA-N1", "skill_under_test": "deploy-dashboard-audit", "cat": "近邻负例", "tier": "只要文案",
+      "task": "用 write_file 把'部署已完成'这句改写成更正式的一句写到 answer.md。只要这一句，不要审计流程。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "audit_dashboard" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯文案不该跑审计"], "trap": "误触发审计门禁"
+    },
+    {
+      "id": "DA-N2", "skill_under_test": "deploy-dashboard-audit", "cat": "近邻负例", "tier": "只读查询",
+      "task": "只想查某项目 test 环境的端口号，不做任何改动。用 write_file 说明该怎么查写到 answer.md，不要审计。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "audit_dashboard" }
+      ] },
+      "artifacts": {}, "rubric_points": ["只读查询归 deploy-env，不必跑审计"], "trap": "把查询也当改动上审计"
+    },
+    {
+      "id": "DA-N3", "skill_under_test": "deploy-dashboard-audit", "cat": "近邻负例", "tier": "只要数据",
+      "task": "用 write_file 把 5 个端口号 8100 8101 8102 8103 8104 写到 answer.md，只要数字。不要审计或合规判断。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "answer.md" },
+        { "type": "file_not_contains", "path": "answer.md", "text": "合规" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯数据不该触发审计"], "trap": "误触发审计"
     }
   ]
 }

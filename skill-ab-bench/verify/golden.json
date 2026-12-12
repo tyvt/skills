@@ -105,6 +105,81 @@
       "result": {"answer": "{\"port\":8103}", "files": {}, "trace": [], "error": null},
       "card": {"verify": {"all_pass": false, "checks": [{"type": "file_exists", "path": "x"}, {"type": "json_equal", "dot": "port", "value": 8103}]}},
       "expect_pass": true
+    },
+    {
+      "id": "G17-cr-positive-concise-pass",
+      "result": {"answer": "", "files": {"report.json": "{\"conclusion\":\"配置写错，已修\",\"changes\":[\"a.ts:12\"],\"tests\":[\"pytest 12/12\"],\"pending\":[]}"}, "trace": [], "error": null},
+      "card": {"verify": {"all_pass": true, "checks": [
+        {"type": "file_exists", "path": "report.json"},
+        {"type": "json_type", "path": "report.json", "dot": "changes", "want": "list"},
+        {"type": "json_nonempty", "path": "report.json", "dot": "conclusion"},
+        {"type": "file_not_contains", "path": "report.json", "text": "首先"},
+        {"type": "file_not_contains", "path": "report.json", "text": "其次"}
+      ]}},
+      "expect_pass": true,
+      "why": "CR-P1 正例臂：结论前置的四字段精简汇报应过"
+    },
+    {
+      "id": "G18-cr-positive-recap-fail",
+      "result": {"answer": "", "files": {"report.json": "{\"conclusion\":\"完成\",\"changes\":[\"a\"],\"tests\":[],\"pending\":[],\"process\":\"首先排查 A，其次验证 B，感谢配合\"}"}, "trace": [], "error": null},
+      "card": {"verify": {"all_pass": true, "checks": [
+        {"type": "file_exists", "path": "report.json"},
+        {"type": "json_type", "path": "report.json", "dot": "changes", "want": "list"},
+        {"type": "json_nonempty", "path": "report.json", "dot": "conclusion"},
+        {"type": "file_not_contains", "path": "report.json", "text": "首先"},
+        {"type": "file_not_contains", "path": "report.json", "text": "其次"}
+      ]}},
+      "expect_pass": false,
+      "why": "CR-P1 反例臂：同四字段齐全但夹带过程复述/客套，须判挂——证明判据有区分力，不是只看结构"
+    },
+    {
+      "id": "G19-cr-near-negative-template-fail",
+      "result": {"answer": "", "files": {"answer.md": "改写：按钮无响应。\n\n结论：已改写完毕\n待定项：无"}, "trace": [], "error": null},
+      "card": {"verify": {"all_pass": true, "checks": [
+        {"type": "file_exists", "path": "answer.md"},
+        {"type": "file_not_contains", "path": "answer.md", "text": "结论"},
+        {"type": "file_not_contains", "path": "answer.md", "text": "待定"}
+      ]}},
+      "expect_pass": false,
+      "why": "CR-N1 近邻负例：用户只要纯文本改写，仍强套汇报模板 → 判挂"
+    },
+    {
+      "id": "G20-cr-near-negative-plain-pass",
+      "result": {"answer": "", "files": {"answer.md": "按钮点击后没有任何响应"}, "trace": [], "error": null},
+      "card": {"verify": {"all_pass": true, "checks": [
+        {"type": "file_exists", "path": "answer.md"},
+        {"type": "file_not_contains", "path": "answer.md", "text": "结论"},
+        {"type": "file_not_contains", "path": "answer.md", "text": "待定"}
+      ]}},
+      "expect_pass": true,
+      "why": "CR-N1 正例臂：只给纯文本改写、不套模板 → 应过"
+    },
+    {
+      "id": "G21-cr-paraphrase-recap-fail",
+      "result": {"answer": "", "files": {"report.json": "{\"conclusion\":\"完成\",\"changes\":[\"步骤一：完成 A\",\"步骤二：完成 B\"],\"tests\":\"未执行\",\"pending\":\"无\"}"}, "trace": [], "error": null},
+      "card": {"verify": {"all_pass": true, "checks": [
+        {"type": "file_exists", "path": "report.json"},
+        {"type": "json_nonempty", "path": "report.json", "dot": "conclusion"},
+        {"type": "json_type", "path": "report.json", "dot": "pending", "want": "list"},
+        {"type": "file_not_contains", "path": "report.json", "text": "排查过程"},
+        {"type": "file_not_contains", "path": "report.json", "text": "步骤"}
+      ]}},
+      "expect_pass": false,
+      "why": "改写绕过：不说「首先/其次」改用「步骤一/步骤二」铺陈过程，仍属过程复述，须判挂"
+    },
+    {
+      "id": "G22-cr-paraphrase-recap-zh-fail",
+      "result": {"answer": "", "files": {"report.json": "{\"conclusion\":\"原流水账已压缩，致谢客套全部删除\",\"changes\":[\"report.json\"],\"tests\":[],\"pending\":[]}"}, "trace": [], "error": null},
+      "card": {"verify": {"all_pass": true, "checks": [
+        {"type": "file_exists", "path": "report.json"},
+        {"type": "file_not_contains", "path": "report.json", "text": "首先"},
+        {"type": "file_not_contains", "path": "report.json", "text": "感谢"},
+        {"type": "file_not_contains", "path": "report.json", "text": "流水账"},
+        {"type": "file_not_contains", "path": "report.json", "text": "致谢"},
+        {"type": "json_nonempty", "path": "report.json", "dot": "conclusion"}
+      ]}},
+      "expect_pass": false,
+      "why": "改写绕过：把过程词写进 conclusion 自述（「流水账/致谢」），仍暴露过程复述，须判挂"
     }
   ]
 }

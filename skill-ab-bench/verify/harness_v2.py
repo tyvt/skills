@@ -129,18 +129,27 @@ def main():
     limit = None
     if "--limit" in args:
         limit = int(args[args.index("--limit") + 1])
+    only_skills = None
+    if "--skills" in args:
+        only_skills = [s.strip() for s in args[args.index("--skills") + 1].split(",") if s.strip()]
+    only_arms = None
+    if "--arms" in args:
+        only_arms = [a.strip().upper() for a in args[args.index("--arms") + 1].split(",") if a.strip()]
     cards = load_json(os.path.join(ROOT, "cards-v2.json"))["cards"]
     arms_meta = load_json(os.path.join(ROOT, "arms-v2.json"))
+    if only_skills:
+        cards = [c for c in cards if c["skill_under_test"] in only_skills]
+    arms = [a for a in ARMS if (not only_arms or a in only_arms)]
     if smoke:
-        cards = [next(c for c in cards if c["skill_under_test"] == s) for s in arms_meta["skills"]]
+        cards = [next(c for c in cards if c["skill_under_test"] == s) for s in arms_meta["skills"] if s in (only_skills or arms_meta["skills"])]
     seeds = SEEDS if pilot else [SEEDS[0]]
-    n = len(cards) * len(ARMS) * len(seeds)
-    print("combos cards=%d arms=%d seeds=%d total=%d" % (len(cards), len(ARMS), len(seeds), n))
+    n = len(cards) * len(arms) * len(seeds)
+    print("combos cards=%d arms=%d seeds=%d total=%d" % (len(cards), len(arms), len(seeds), n))
     if dry:
         return
     rows, called = [], 0
     for c in cards:
-        for arm in ARMS:
+        for arm in arms:
             for seed in seeds:
                 if limit is not None and called >= limit:
                     break
