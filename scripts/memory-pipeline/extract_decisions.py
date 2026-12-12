@@ -282,8 +282,13 @@ def _write_commit(content, uri):
         Path(tmp).unlink(missing_ok=True)
 
 
+SKIP_REASONS = {"dup": 0, "check_fail": 0, "write_failed": 0, "no_signal": 0}
+
+
 def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=None):
     written = skipped = 0
+    for _k in SKIP_REASONS:
+        SKIP_REASONS[_k] = 0
     if pending_uris is None:
         pending_uris = []
     want_decision = cats_filter is None or "decision" in cats_filter
@@ -294,8 +299,11 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
         if not rec:
             continue
         parts = rec.split("\x1f", 3)
-        if len(parts) < 4:
+        if len(parts) < 3:
             continue
+        if len(parts) == 3:
+            parts.append("")
+        parts[3] = parts[3].rstrip("\x1f")
         sha, date, subject, body = parts[0], parts[1], parts[2], parts[3]
         msg = subject + " " + body
         if sha in state["done_sha"]:
@@ -307,11 +315,13 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
             if ck in state["decisions"] or _ov_search_dup(ck):
                 state["done_sha"].append(sha)
                 skipped += 1
+                SKIP_REASONS["dup"] += 1
                 continue
             did, content = make_memory(name, sha, subject, body, date, ck)
             _, errs = check(content)
             if errs:
                 skipped += 1
+                SKIP_REASONS["check_fail"] += 1
                 continue
             if dry:
                 print(f"[dry-run] ov write {URI_PREFIX}{did}.md  (repo={name} sha={sha[:8]} key={ck})")
@@ -321,6 +331,7 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
             wr = _write_commit(content, uri)
             if wr == "failed":                # 硬失败：跳过且不标 done，下一轮可重试
                 skipped += 1
+                SKIP_REASONS["write_failed"] += 1
                 continue
             pending_uris.append(uri)          # 提交即返回，URI 交回读统一校验
             state["done_sha"].append(sha)
@@ -335,6 +346,8 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
         if cats_filter is not None:           # --cat 仅列分类时，未选中的类不写
             cats = [c for c in cats if c in cats_filter]
         if not cats:
+            skipped += 1
+            SKIP_REASONS["no_signal"] += 1
             continue
         issues = extract_issue_ids(msg)
         src_issue = ",".join(issues) if issues else None
@@ -347,6 +360,7 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
             if cck in state["category_keys"] or _ov_search_dup(cck):
                 state["category_done"].append(marker)
                 skipped += 1
+                SKIP_REASONS["dup"] += 1
                 continue
             cf = _changed_files(path, sha) if cat == "bug_root_cause" else None
             did, content = make_memory(name, sha, subject, body, date, cck,
@@ -355,6 +369,7 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
             _, errs = check(content)
             if errs:
                 skipped += 1
+                SKIP_REASONS["check_fail"] += 1
                 continue
             uri = f"{rule['uri']}{did}.md"
             if dry:
@@ -364,13 +379,16 @@ def process_repo(name, path, dry, limit, state, cats_filter=None, pending_uris=N
             wr = _write_commit(content, uri)
             if wr == "failed":                # 硬失败：跳过且不标 done，下一轮可重试
                 skipped += 1
+                SKIP_REASONS["write_failed"] += 1
                 continue
             pending_uris.append(uri)          # 提交即返回，URI 交回读统一校验
             state["category_done"].append(marker)
             state["category_keys"][cck] = did
             written += 1
             if written >= limit:
+                assert skipped == sum(SKIP_REASONS.values()), "skipped 与 SKIP_REASONS 不一致"
                 return written, skipped
+    assert skipped == sum(SKIP_REASONS.values()), "skipped 与 SKIP_REASONS 不一致"
     return written, skipped
 
 
@@ -471,6 +489,34 @@ def selftest():
         snap = buf.getvalue()
         assert URI_PREFIX in snap and "changed_files" not in snap, f"decision dry-run 快照变化: {snap}"
 
+        # 3b) 无正文两形态：带尾部 \x1f 与 len==3 残片。独立用例避免扰动 3) 的过滤计数断言
+        C, D, E = "c" * 40, "d" * 40, "e" * 40
+        log_nb = (f"{C}\x1f2026-12-10\x1fCAT no body Charlie\x1f\x1e"
+                  f"{D}\x1f2026-12-10\x1fCAT no body Delta\x1e")
+        globals()["_git"] = lambda cwd, *args: log_nb
+        globals()["is_decision"] = lambda m: False
+        globals()["classify_categories"] = lambda s, b: ["bug_fix"] if "CAT" in s else []
+        globals()["_ov_search_dup"] = lambda ck: False
+        globals()["check"] = lambda content: ({}, [])
+        bodies, captured_nb, p_nb = [], [], []
+        _real_make_memory = globals()["make_memory"]
+        def spy_make(repo, sha, subject, body, date, ck, **kw):
+            bodies.append(body)
+            return _real_make_memory(repo, sha, subject, body, date, ck, **kw)
+        globals()["make_memory"] = spy_make
+        globals()["_write_commit"] = lambda content, uri: (captured_nb.append(uri) or "ok")
+        w_nb, s_nb = process_repo("r", Path("r"), False, 20, fresh(), cats_filter=None, pending_uris=p_nb)
+        assert w_nb == 2 and len(captured_nb) == 2 and len(p_nb) == 2, f"无正文两条应各写一条: w={w_nb} cap={len(captured_nb)} p={len(p_nb)}"
+        assert bodies == ["", ""], f"无正文 body 应为空: {bodies!r}"
+        assert all("\x1f" not in b for b in bodies), f"body 不应含 \\x1f: {bodies!r}"
+        assert any(f"-{C[:8]}-bug_fix.md" in u for u in captured_nb) and any(f"-{D[:8]}-bug_fix.md" in u for u in captured_nb), f"URI 未对应 C/D sha: {captured_nb}"
+        assert len(set(captured_nb)) == 2, "C/D URI 不应重复"
+        assert s_nb == sum(SKIP_REASONS.values()), "无正文用例 skipped/reasons 不一致"
+        globals()["_git"] = lambda cwd, *args: f"{E}\x1f2026-12-10\x1fchore nothing\x1f\x1e"
+        w_ns, s_ns = process_repo("r", Path("r"), False, 20, fresh(), cats_filter=None, pending_uris=[])
+        assert SKIP_REASONS["no_signal"] > 0 and s_ns == sum(SKIP_REASONS.values()), f"no_signal 未触达/不一致: {SKIP_REASONS} s={s_ns}"
+        globals()["make_memory"] = _real_make_memory
+
         # 4) 三态返回：TimeoutExpired->pending、硬失败->failed、正常->ok，均不抛
         globals()["ov"] = lambda args: (_ for _ in ()).throw(subprocess.TimeoutExpired(args, 1))
         assert _write_with_retry("u", "/tmp/x") == "pending", "TimeoutExpired 应返回 pending 交回读"
@@ -538,7 +584,8 @@ def main():
                             cats_filter=cats_filter, pending_uris=pending_uris)
         tw += w
         ts += s
-        print(f"[{name}] written={w} skipped={s}")
+        print(f"[{name}] written={w} skipped={s} reasons=" +
+              "/".join(f"{k}={v}" for k, v in SKIP_REASONS.items()))
         if not a.dry_run:
             _state_save(state)
     print(f"[summary] repos={len(repos)} written={tw} skipped={ts}")
