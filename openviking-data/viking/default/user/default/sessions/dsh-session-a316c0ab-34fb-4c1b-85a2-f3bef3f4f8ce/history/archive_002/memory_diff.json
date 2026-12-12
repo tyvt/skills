@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a316c0ab-34fb-4c1b-85a2-f3bef3f4f8ce/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T03:01:39.610579+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/代码架构/c端token认证链.md",
+                "memory_type": "entities",
+                "after": "# C端Token认证链\n苏州市房地产检测V3后端仓库（worktree story1546-cend）中把请求头解析为登录信息并写入 SecurityContextHolder 的拦截器与工具链，2026-12-12 定位。\n\n## 拦截器与注册\n- `common-utils/.../security/interceptor/HeaderInterceptor.java` 的 `preHandle` 从 header 读 `token`/`user_id`/`user_name`，经 `AuthUtil.getLoginInfo()` 解析；非空则验过期后 `SecurityContextHolder.set(LOGIN_INFO, loginInfo)`，`afterCompletion` 调 `remove()`。\n- `common-utils/.../security/config/WebMvcConfig.java` 注册 `HeaderInterceptor`：`addPathPatterns(\"/**\")`、`excludeUrls` 为空、order(-10)，全局生效。\n- `common-framework` 的 `report/filter/ReportFilter.java`、`report/config/JimWebMvcConfigurer.java` 也实现/注册 `HandlerInterceptor`（JimuReport 相关）；排查中 `common-framework` 未发现 C 端 token 写入点。\n\n## 常量与工具\n- `SecurityConstants`：`AUTHORIZATION_HEADER=\"authorization\"`、`TOKEN_KEY=\"token\"`、`USER_ID_KEY=\"user_id\"`、`USER_NAME_KEY=\"user_name\"`、`LOGIN_INFO=\"login_info\"`。\n- `AuthUtil.getLoginInfo()` 委托 `authLogic.getLoginInfo()`；`getCtUserLoginInfo`/`convert2Ct` 把 `UserLoginInfo` 转为 `CtUserLoginInfo` 并填充 realName/phone/idType/idNumber 等扩展字段。\n- `SecurityUtils` 经 `SecurityContextHolder` 读取 `userId`/`userName`/`userToken`/`LOGIN_INFO`。\n\n## C端登录入口与待查\n- `zhi3-presale/.../leaseContract/contract/controller/LeaseContractCendController.java` 的 `login`（含 `cendLoginService.isSsoMode()` 分支）与 `loginByTicket` 走 `CendLoginService`；`currentUserId()` 注入申请用户ID作 C 端我的租赁隔离键，前端无需传。\n- 待确认：HeaderInterceptor 读 `token` 头，而 `JimuReportTokenService`、`AppendixConfigController` 等使用 `Authorization` 头；C 端实际发送的头是否与 AuthLogic 解析链一致、C 端 token 是否由 AuthLogic 签发/解析仍未核实。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/后端认证模块/auth_logic.md",
+                "memory_type": "entities",
+                "after": "# AuthLogic 登录态认证链\n`common-utils/src/main/java/com/zhishu/common/security/auth/AuthLogic.java`（2026-12-12 查证）通过静态 `TokenService` 代理登录态读写，配合 `AuthUtil`、`HeaderInterceptor`、`SecurityUtils` 构成 common-utils 登录态认证链。\n\n## AuthLogic 方法\n- 静态字段 `private static TokenService tokenService`，由 `setRedisService(TokenService service)` 注入；`SecurityConfig` 启动时以 `args -> AuthLogic.setRedisService(tokenService)` 装配。\n- `logout()` 取 accessToken，非空则调用 `logoutByAccessToken(accessToken)`；后者委托 `tokenService.logoutByAccessToken(accessToken)`。\n- `getLoginInfo()` 委托无参 `tokenService.getLoginInfo()`；`getLoginInfo(String accessToken)` 委托 `tokenService.getLoginInfo(accessToken)`。\n- `verifyLoginInfoExpire(LoginInfo loginInfo)` 校验有效期，相差不足 360 分钟时自动刷新缓存。\n\n## SecurityContextHolder 登录态\n- `HeaderInterceptor`（L33-34）先 `AuthUtil.verifyLoginInfoExpire(loginInfo)`，再 `SecurityContextHolder.set(SecurityConstants.LOGIN_INFO, loginInfo)`。\n- `AuthUtil.verifyLoginInfoExpire(loginInfo)`（L87-88）委托 `authLogic.verifyLoginInfoExpire(loginInfo)`。\n- `SecurityUtils`（L66、L104、L116）以 `SecurityContextHolder.get(SecurityConstants.LOGIN_INFO, LoginInfo.class)` 读取登录态。\n- `SecurityConstants.LOGIN_INFO = \"login_info\"`，common-utils 与 common-gateway 中均有定义。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/后端认证模块/cend_login_service.md",
+                "memory_type": "entities",
+                "before": "# C端登录服务\npresale 的 `CendLoginService` 在 C 端登录时先本地校验密码，再通过 Feign 调 common-framework 获取 token。\n\n## 登录流程\n- presale 的 CendLoginService 登录方法第 94 行（2026-12-11 base64 解码确认；此前记录为第 86 行，行号随源码编辑位移）为 `String token = remoteAuthService.getTokenByUsername(account, SecurityConstants.INNER).getCheckedData()`。\n- 第 89 行先以 `SecurityUtils.matchesPassword(password.toLowerCase(), user.getPassword())` 本地比对密码，不符则第 90 行抛 `CendLoginException(\"账号或密码错误\")`。\n- token 签发依赖 Feign；旧记录称 zhi3-presale 编译期不可见 common-framework 的 TokenService/CtAuthService/CtUserService，当时据此判断无法在 presale 本地生成 token。\n\n## 依赖与可见性\n- 2026-12-11 用户查证 `TokenService` 源码位于 `D:\\repository\\苏州市房地产检测V3后端仓库-wt-story1546-cend\\common-utils\\src\\main\\java\\com\\zhishu\\common\\security\\service\\TokenService.java`，不是此前所说的 common-framework 源码路径。\n- presale 直接依赖列表含 `szfc-mgmt`、`zhi3-presale`、spring-cloud、seata、dynamic-datasource、mysql-connector-java、`DmJdbcDriver18`、`common-api`、portal-integration starter、lombok、commons-net、jsch 及构建插件，未见 common-utils；能否本地引用 `TokenService` 仍需按实际构建依赖确认。",
+                "after": "# C端登录服务\npresale 的 `CendLoginService` 在 C 端登录时先本地校验密码，再通过 Feign 调 common-framework 获取 token。\n\n## 登录流程\n- presale 的 CendLoginService 登录方法第 94 行（2026-12-11 base64 解码确认；此前记录为第 86 行，行号随源码编辑位移）为 `String token = remoteAuthService.getTokenByUsername(account, SecurityConstants.INNER).getCheckedData()`。\n- 第 89 行先以 `SecurityUtils.matchesPassword(password.toLowerCase(), user.getPassword())` 本地比对密码，不符则第 90 行抛 `CendLoginException(\"账号或密码错误\")`。\n- token 签发依赖 Feign；旧记录称 zhi3-presale 编译期不可见 common-framework 的 TokenService/CtAuthService/CtUserService，当时据此判断无法在 presale 本地生成 token。\n- 2026-12-12 补充：presale 复用服务端 createToken 签发本地访问令牌，服务端只校验账号状态，密码已在 presale 本地校验通过；票据真实验签需等 SSO 凭据到位后按配置接入，当前用别名映射保证接口可用。\n\n## 依赖与可见性\n- 2026-12-11 用户查证 `TokenService` 源码位于 `D:\\repository\\苏州市房地产检测V3后端仓库-wt-story1546-cend\\common-utils\\src\\main\\java\\com\\zhishu\\common\\security\\service\\TokenService.java`，不是此前所说的 common-framework 源码路径。\n- presale 直接依赖列表含 `szfc-mgmt`、`zhi3-presale`、spring-cloud、seata、dynamic-datasource、mysql-connector-java、`DmJdbcDriver18`、`common-api`、portal-integration starter、lombok、commons-net、jsch 及构建插件，未见 common-utils；能否本地引用 `TokenService` 仍需按实际构建依赖确认。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

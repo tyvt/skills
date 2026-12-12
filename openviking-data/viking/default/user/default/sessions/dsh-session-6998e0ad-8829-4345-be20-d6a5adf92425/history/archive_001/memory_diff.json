@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-6998e0ad-8829-4345-be20-d6a5adf92425/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T06:59:09.132674+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop28交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道扩仓 hop28 交接\ngithub.com-tyvt-skills 于 2026-12-12 接续 hop28：只读复核存活 runner、复用只读 watchdog 监听一段并交接 hop29，未重跑也未另起写进程。\n\n## 链路与判定\n- chain_id=多仓库记忆提取管道扩仓，hop=28、下一跳 hop29；按 AGENTS.md P0 不设 maxHops（skill 模板 maxHops=10 不适用），终止只看第 4 节清空。\n- 原始目标（2026-12-12 09:47 用户原话＋「按你的建议做吧」）：盘点仓库批量抽取已完成与可做项，采纳 P0 对零覆盖仓扩仓补提，先做门户/苏住房/园区/太仓系，复用现成命令、单写进程、每批抽查；验收＝零覆盖仓在 OV 产出记忆文件且抽查召回可用。\n- 完成判定＝第 4 节全清空；第 6 节清单实为 55 仓（文案常写「54」，以逐字清单为准），batch2 已结案勿重跑；hop1–27 继承勿重做。\n- runner 根目录 D:\\repository\\skills、脚本 $env:TEMP\\mempipe-expand-batch3.ps1（L43-44 600s 兜底）；关联计划 approved_sha256=520f0bd0…c40a3eb5a v24 已过 gate 勿重送审。\n\n## hop28 监控与状态\n- 开局 job_list 无后台 job（hop27 watchdog pwsh-f98acb80672744c0 已随会话消失）；查 state=status:running/phase:dry/idx:31/repo:昆山市民/hb:14:43:15/writtenTotal:0、done-dry=31/done-run=1，父 pwsh PID 10472、子 python PID 4924（--only 昆山市民 --dry-run）。\n- 按「存活则禁止另起并行写进程」未重跑、未另起写进程；复用只读探针 $env:TEMP\\mempipe-hop27-probe.ps1，后台 job pwsh-edce574b851f46f0（8 tick×30s）。\n- TICK 1–8（14:49:13→14:52:44）全程 parentAlive/childAlive；TICK 4（14:50:43）跨仓推进：昆山市民 dry 完成、idx→32 榆林G、hb→14:50:18、done-dry 31→32、子 python 切 PID 31024（--only 榆林G --dry-run）。\n- job 正常 WATCH_DONE exit=0；本跳末父 10472 存活、state=idx:32 榆林G/hb:14:50:18/writtenTotal:0，done-dry.txt 32 行、done-run.txt 1 行；全程单写进程、无重跑。\n- 已通过 hop3–28 全流程（存活复核＋只读 watchdog 有界监听＋跨仓推进取证）；构建/测试未执行，原因本会话不改动项目代码、build-gate 对本链误报（非前端）。\n\n## 第 4 节待办与交接\n- [P1] 续跑 batch3（55 候选仓）：先查 state + 存活 python；存活→只挂 watchdog＋半分钟 job_output 监听（先 job_list 核实停旧再起新），父 pwsh PID 10472 不在才 `pwsh -File $env:TEMP\\mempipe-expand-batch3.ps1` 幂等续跑；Phase A dry 约 1–2.5 分/仓（昆山市民约 7min），Phase B 对 keep 仓 --wait 落库；每跳监听一段即交接。\n- [P3] 收尾前清 $env:TEMP\\mempipe-expand-batch1.*、batch2.*、batch3.*、mempipe-b[23]-*.out/.err、mempipe-hop*.log/.ps1/.out/.err、mempipe-hop6-probe.*、dsh-spill-* 并停所有 watchdog job；mempipe-hop27-probe.ps1（硬编码 parentPid=10472）只读可复用，收尾再清。\n- 坑：read 首次探索被拦（加 offset/limit 分页或 pwsh 直读，orchestrate op:full 报「编排失败」即改 pwsh 直读）；orchestrate 需绝对 workdir，pwsh 中文 UTF8 输出乱码需按 GBK/Default 读；write 首落地须先 todo_write；job_output 同参重复等待需换 timeout（35→65→20→40→70s）。\n- 坑续：pwsh 内 \"$i: ...\" 需写 \"{0}: {1}\" -f $i,...；03:00 起 python 27560（ov-server）与 java 属其它会话勿杀；push 首次 schannel 失败用 `git -c http.version=HTTP/1.1 push origin main`、提交须限定单文件。\n- §9：第一动作读第 5 节 chain 元信息，从第 4 节第 1 项起，不重做第 3 节；清空则回报完成，否则按 session-handoff 交接 hop29→30（chain_id 不变、不写 maxHops），DTSTART 用 Get-Date 现算 +10~20 秒、target=new。交接文档 D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道扩仓-hop28-20261212-1452.md（40 行）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

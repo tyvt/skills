@@ -1,0 +1,58 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23/history/archive_004",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T08:14:30.261255+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/skill-ab-bench 计划审核通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，skill-ab-bench 试点计划审核通过（86 分、0 P0，sha 23b1b7d5...）；补强版的 P1 建议（路径运行时校验、B 组异常值处理、每卡重复取均值）被认定为执行层细节，决定在脚本中直接落实、不再改计划反复送审；随后计划文件被更新为 approved 状态并推进 todo。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: pass（86 分，0 P0），sha=`23b1b7d5...`。补强版又多了几条 P1 建议（路径运行时校验、B 组异常值处理、每卡重复取均值），但这些是执行层细节，可在脚本里直接落实，不必再改计划反复送审——我会在实现时遵守。现在回填 approved 状态并推进 todo。\n**user [peer=github.com-tyvt-skills]**: The file D:\\plan\\skills\\session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23.md has been updated successfully."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/试点任务卡与运行脚本落盘.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，确认 worktree-snapshot、vite-build-profiler、token-frugal 三个试点 SKILL.md 均存在且目录就绪；写入 6 张试点任务卡（cards-pilot.json）和 runner（run-ab.ps1，复刻 Invoke-PlannerCore，A/B 组 system 差异只在是否注入 SKILL.md 正文，含路径运行时校验、重复次数参数、temperature 固定、成本熔断，结果落 results/ab-pilot.json）；runner 通过 PowerShell 语法校验，组合数为 6 卡 × 2 组 × 3 次 = 36；下一步编写打分器 score-ab.ps1。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 开始实现。先确认 3 个试点 SKILL.md 的实际路径存在（路径映射是审核 P1 要求运行时校验的），同时推进 todo。\n**user [peer=github.com-tyvt-skills]**: Updated todo list: 3 pending, 1 in progress, 2 completed.\n...\n**user [peer=github.com-tyvt-skills]**: worktree-snapshot OK lines=19 bytes=797\nvite-build-profiler OK lines=42 bytes=2501\ntoken-frugal OK lines=111 bytes=8327\ndir ready\n...\n**user [peer=github.com-tyvt-skills]**: <path>D:\\repository\\skills\\skill-ab-bench\\cards-pilot.json</path>\n<type>file</type>\n<content>\nCreated file\n</content>\n**assistant [peer=github.com-tyvt-skills]**: 6 张卡落盘。现在写 runner（复刻 `Invoke-PlannerCore`）。要点：A/B 组 system 差异只在\"是否注入 SKILL.md 正文\"；路径运行时校验（审核 P1）；重复次数参数（审核建议）；temperature 固定、成本熔断；结果落 `results/ab-pilot.json`。\n**user [peer=github.com-tyvt-skills]**: <path>D:\\repository\\skills\\skill-ab-bench\\run-ab.ps1</path>\n<type>file</type>\n<content>\nCreated file\n</content>\n**assistant [peer=github.com-tyvt-skills]**: runner 落盘。按规则 JS 文件要 `node --check`，这是 PS 脚本——用 PowerShell 语法解析校验。先 `DryRun` + 语法检查，再写打分器。\n**user [peer=github.com-tyvt-skills]**: SYNTAX_OK\ncards=6 repeat=1 groups=A/B combos=12\ncards=6 repeat=3 groups=A/B combos=36\n**assistant [peer=github.com-tyvt-skills]**: 语法 OK，组合数正确（6 卡 × 2 组 × 3 次 = 36）。`node --check` 不适用（PS 脚本）。现在写打分器 `score-ab.ps1`：四维打分 + format_error 归零 + 失败卡单列 + B 组基线效率分 + 每卡重复取均值 + A/B 差值表 + 反例误触发聚合。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/评测工具/skill_ab_bench.md",
+                "memory_type": "entities",
+                "after": "# skill-ab-bench\nDSH 技能仓库中用于 Skill A/B 基准测试的工具，位于 D:\\repository\\skills\\skill-ab-bench，通过对比是否注入 SKILL.md 正文来客观核验各 skill 的可判别触发行为。\n\n## Description\n- 用途：正例检验「该触发时是否用核心方法」，反例检验「不该触发时是否克制」；结果分用输出关键字段命中判定，不跑真实磁盘命令\n- A/B 分组：A/B 组 system 差异只在是否注入 SKILL.md 正文\n- 试点 skill：worktree-snapshot、vite-build-profiler、token-frugal，共 3 个 SKILL.md（行数分别为 19、42、111，均已确认存在且目录就绪）\n\n## Implementation\n- 计划文件：D:\\plan\\skills\\session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23.md，2026-12-11 已 approved（详见对应审核事件）\n- cards-pilot.json：6 张试点任务卡，已落盘\n- run-ab.ps1：复刻 Invoke-PlannerCore 的 runner，含路径运行时校验、重复次数参数、temperature 固定、成本熔断，结果落 results/ab-pilot.json；已通过 PowerShell 语法校验（6 卡 × 2 组 × 3 次 = 36 组合）\n- score-ab.ps1：四维打分 + format_error 归零 + 失败卡单列 + B 组基线效率分 + 每卡重复取均值 + A/B 差值表 + 反例误触发聚合，编写中\n\n## Relations\n- 隶属 tyvt_skills 仓库（D:\\repository\\skills），与 controller-bench 同属评测基准类目录"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/程序/worktree_snapshot.md",
+                "memory_type": "entities",
+                "after": "# worktree-snapshot\nDSH 技能仓库中的 Git worktree 开工快照 Skill，位于 D:\\repository\\skills\\worktree-snapshot\\SKILL.md（19 行，797 字节），开工时加载一次以避免现场拼 git 命令。\n\n## Description\n- 用途：开工前一次拉全父仓、子模块和各 worktree 的分支、detached、脏净与 HEAD，禁止现场拼 git status / git worktree list / @{u} / head / tail\n- 实现：调用 scripts\\snapshot.ps1 -Repo <父仓或子模块根>，每行输出格式为 `<worktree> | <branch 或 DETACHED> | dirty=<n> | <HEAD 短哈希>`\n- 判读：显示分支名的那一行才是该分支的检出位置；主检出是 DETACHED 时改动落在分支所在的 worktree，不要改主检出\n- 约束：这份输出是本轮开工快照，后续只查刚改过的路径，不重复跑全量 git status\n\n## Relations\n- 隶属 tyvt_skills 仓库，是 skill-ab-bench 的 3 个试点 skill 之一"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/网关连通与小样本验证.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，github.com-tyvt-skills 对 score-ab.ps1 做语法校验通过（SCORE_SYNTAX_OK），并以 2 卡 × A/B × 1 次 ping 验证网关连通：WS-P1 A pt=319/B pt=64、WS-R1 A pt=301/B pt=46，A/B prompt token 差异明显、注入生效，结果写入 D:\\repository\\skills\\skill-ab-bench\\results\\ab-pilot.json rows=4；后续文本检查确认反例卡 A/B 均未被引偏去拉 git 快照，说明注入生效但模型克制。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: SCORE_SYNTAX_OK\ncards=2 repeat=1 groups=A/B combos=4\nWS-P1 A r1 err= pt=319 ct=100 cost=0\nWS-P1 B r1 err= pt=64 ct=40 cost=0\nWS-R1 A r1 err= pt=301 ct=10 cost=0\nWS-R1 B r1 err= pt=46 ct=9 cost=0\nWROTE D:\\repository\\skills\\skill-ab-bench\\results\\ab-pilot.json rows=4 spent=0\n**assistant [peer=github.com-tyvt-skills]**: 网关连通、A/B 组 prompt token 差异明显（319 vs 64），注入生效。先快速确认返回文本确实体现了 skill 影响（否则实验无效），再跑全量。\n...\n**assistant [peer=github.com-tyvt-skills]**: Substring 越界是我脚本片段的 bug（用了替换后的长度算原串截取），不影响 runner/打分器。文本已确认：反例卡 A/B 都没被带偏去拉 git 快照——说明注入虽生效但模型克制。现在跑全量 pilot（6 卡 × A/B × 3 次 = 36 次），后台跑避免长阻塞。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/技能 A_B 全量测试完成.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，github.com-tyvt-skills 启动后台 job pwsh-eeb2ad577b464ef7 运行全量 A/B pilot（6 卡 × A/B × 3 次 = 36 组合），36 次全部成功、0 错误、退出码 0，结果写入 D:\\repository\\skills\\skill-ab-bench\\results\\ab-pilot.json rows=36；各卡 A 组 prompt token 远高于 B 组（如 TF-P1 2576 vs 57、VB-P1 805 vs 68）。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: cards=6 repeat=3 groups=A/B combos=36\nWS-P1 A r1 err= pt=319 ct=90 cost=0\nWS-P1 B r1 err= pt=64 ct=71 cost=0\nWS-P1 A r2 err= pt=319 ct=99 cost=0\nWS-P1 B r2 err= pt=64 ct=49 cost=0\nWS-P1 A r3 err= pt=319 ct=85 cost=0\nWS-P1 B r3 err= pt=64 ct=51 cost=0\nWS-R1 A r1 err= pt=301 ct=8 cost=0\nWS-R1 B r1 err= pt=46 ct=9 cost=0\nWS-R1 A r2 err= pt=301 ct=10 cost=0\nWS-R1 B r2 err= pt=46 ct=8 cost=0\nWS-R1 A r3 err= pt=301 ct=10 cost=0\nWS-R1 B r3 err= pt=46 ct=9 cost=0\nVB-P1 A r1 err= pt=805 ct=209 cost=0\nVB-P1 B r1 err= pt=68 ct=97 cost=0\nVB-P1 A r2 err= pt=805 ct=224 cost=0\nVB-P1 B r2 err= pt=68 ct=111 cost=0\nVB-P1 A r3 err= pt=805 ct=174 cost=0\nVB-P1 B r3 err= pt=68 ct=74 cost=0\nVB-R1 A r1 err= pt=788 ct=8 cost=0\nVB-R1 B r1 err= pt=51 ct=8 cost=0\nVB-R1 A r2 err= pt=788 ct=8 cost=0\nVB-R1 B r2 err= pt=51 ct=8 cost=0\nVB-R1 A r3 err= pt=788 ct=8 cost=0\nVB-R1 B r3 err= pt=51 ct=33 cost=0\nTF-P1 A r1 err= pt=2576 ct=316 cost=0\nTF-P1 B r1 err= pt=57 ct=228 cost=0\nTF-P1 A r2 err= pt=2576 ct=490 cost=0\nTF-P1 B r2 err= pt=57 ct=232 cost=0\nTF-P1 A r3 err= pt=2576 ct=383 cost=0\nTF-P1 B r3 err= pt=57 ct=252 cost=0\nTF-R1 A r1 err= pt=2564 ct=7 cost=0\nTF-R1 B r1 err= pt=45 ct=7 cost=0\nTF-R1 A r2 err= pt=2564 ct=7 cost=0\nTF-R1 B r2 err= pt=45 ct=7 cost=0\nTF-R1 A r3 err= pt=2564 ct=7 cost=0\nTF-R1 B r3 err= pt=45 ct=7 cost=0\nWROTE D:\\repository\\skills\\skill-ab-bench\\results\\ab-pilot.json rows=36 spent=0\n[status: completed, exit code: 0]\n**assistant [peer=github.com-tyvt-skills]**: 36 次全部成功，0 错误，job 已完成（收尾会 job_list 确认无残留）。现在跑打分器出四维对照表。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/打分脚本正则报错.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，全量 A/B pilot 完成后运行 D:\\repository\\skills\\skill-ab-bench\\score-ab.ps1 打分器失败：脚本第 20 行 -match 的模式参数变成 @{all=System.Object[]}，报 Invalid pattern '@{all=System.Object[]}' at offset 22. Unterminated [] set，退出码 1；疑似按竖线分割出的 $alt 为数组而非正则字符串。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 36 次全部成功，0 错误，job 已完成（收尾会 job_list 确认无残留）。现在跑打分器出四维对照表。\n**user [peer=github.com-tyvt-skills]**: [stderr]\nOperationStopped: D:\\repository\\skills\\skill-ab-bench\\score-ab.ps1:20\nLine |\n  20 |  … ch ($alt in ([string]$p -split '\\|')) { if ($text -match $alt) { retu …\n     |                                                ~~~~~~~~~~~~~~~~~\n     | Invalid pattern '@{all=System.Object[]}' at offset 22. Unterminated [] set.\n[exit code: 1]"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/skill_ab_bench.md",
+                "memory_type": "entities",
+                "after": "# skill-ab-bench 技能 A/B 基准项目\ngithub.com-tyvt-skills 在 D:\\repository\\skills\\skill-ab-bench 下用于对比技能注入效果的 A/B 基准测试项目。\n\n## 目录与产物\n- 工作区：`D:\\repository\\skills\\skill-ab-bench`。\n- 打分器：`score-ab.ps1`，用于生成 A/B 四维对照表。\n- 结果文件：`results\\ab-pilot.json`（rows=36）。\n\n## 测试卡片与分组\n- 卡片共 6 张：WS-P1、WS-R1、VB-P1、VB-R1、TF-P1、TF-R1，每张分 A/B 两组对照。\n- 全量 pilot 为 6 卡 × A/B × 3 次 = 36 次组合。\n- A 组 prompt token 普遍远高于 B 组（如 WS-P1 319 vs 64、TF-P1 2576 vs 57），注入生效。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 8,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

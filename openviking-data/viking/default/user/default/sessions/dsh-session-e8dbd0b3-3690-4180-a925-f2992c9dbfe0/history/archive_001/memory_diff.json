@@ -1,0 +1,64 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-e8dbd0b3-3690-4180-a925-f2992c9dbfe0/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T07:42:06.004962+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/tech_doc/cend_real_api.md",
+                "memory_type": "entities",
+                "after": "# cend-real-api-all-pages 交接链\n苏州市区租赁一件事H5 取消 Mock、全页对接 Story1546 真实接口的成本交接任务链，2026-12-11 进行到 hop6。\n\n## 目标与判定\n- 原始目标逐字：「取消Mock状态，所有页面都对接真实接口」「对照 Story1546 后端接口定义，补齐各页面真实数据对接方案」\n- 验收＝build:h5 通过 + agent-browser 证据 + 无硬编码 demo 文案 + 用户确认后才提交推送\n- chain_id=cend-real-api-all-pages，hop=6，maxHops=10；第4节未完成非空且 hop<10 则继续，hop≥10 或第4节空才终止\n- AGENTS.md 称无 maxHops，本次按「文档与上下文冲突以文档为准」遵循交接文档的 maxHops=10\n\n## 关键技术事实\n- 网关 9213（非 8080）；注册表真实 key=suzhou-lease-h5（中文名是 alias）；gen_nginx_sites.ps1 须用 pwsh 7 跑，PS5.1 中文乱码崩语法\n- 后端字段 config 用 appendixConfigCode/appendixConfigId；busCode=zlhtba；必传 config code=zlhtba_djbasqs\n- token header=Authorization: [REDACTED] identity store，勿再 clarify-first\n- detail/verificationInfo/certificate body 用 {id}；submit 用 {id,busCode?,path?,submitTittle?}；list/CRUD 用 leaseContractId；buildLeaseSavePayload 用 applicantType\n\n## 当前阻断与待办\n- P0 阻断：stepAnnex.vue 模板 7 个文件项硬编码静态 DOM（159/179/199/223/233/255/265 行），choose()/removeFile() 无 @click 绑定，点击\"继续上传\"无 toast\n- 改模板须先补增量计划→plan_review（orchestrate op=plan_review）→用户确认→回填 approved_sha256（dsh-plan-gate 硬门）\n- hop5 已完成勿重跑：request.js 加 authHeader/uploadFile、新建 appendix.js、stepAnnex.vue:25-66 的 choose 逻辑、nginx/注册表 9213、build 通过、同源代理 400 来自 Spring\n- 待办：端到端联调（真实 id 2109628820558536706）、agent-browser 实机上传验证 + 截图 + 用户确认 → 提交推送；本链非禅道单无回写\n- hop5 截图 leaseh5-annex-upload-20261211-153702.png 自检有效但显示硬编码假文件，不能作通过证据\n\n## 已知坑\n- 勿整页读 483 行 Vue（stepAnnex.vue 实为 280 行），grep 行号 + offset 局部读；静态文案复查 pattern 曾漏检 .jpg/.pdf 文件名\n- nginx conf 标 AUTO-GENERATED 手改会被覆盖，须同步改 gen 脚本模板+注册表；注册表 upsert 须带全字段否则 NOT NULL 报错\n- 编排器 op:full 列入黑名单（hop4 起连续失败）；点击上传无 toast 根因＝模板无 @click，勿重复改 script"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/代码文件/step_annex_vue.md",
+                "memory_type": "entities",
+                "after": "# 附件页 stepAnnex.vue\n2026-12-11 的检索在 src/pages/leaseContract/stepAnnex.vue 发现 24 处匹配，展示了附件分类、删除函数和上传条目文案。\n\n## 代码结构\n- 第 19 行有 `{ key: '房产证', list: [] }`，第 25 行定义 `async function choose(e)`。\n- 第 99-100 行定义 `removeFile(e)`：先取 `e&&e.currentTarget`，再用 `closest('[class*=file], [class*=file-item], li')` 查找文件容器；当 `box&&box.parentNode` 时执行 `box.parentNode.removeChild(box)`。\n\n## 附件条目\n- 展示的文件名包括 房产证.jpg、身份证正面.jpg、身份证反面.jpg、合同第1页.jpg、合同第2页.jpg、补充协议.pdf、物业交割单.jpg。\n- 第 151 行房产证字段前有必填星号标记 `<span class=\"text-light-error\">*</span>`。\n- 多个附件行通过 `removeFile($event)` 删除按钮触发删除，aria-label 包括“删除 房产证.jpg”“删除 身份证正面.jpg”“删除 身份证反面.jpg”“删除 合同第1页.jpg”“删除 合同第2页.jpg”“删除 补充协议.pdf”“删除 物业交割单.jpg”。\n\n## 上传与样式\n- 第 215、247 行出现“继续上传”文案。\n- 文件名 span 使用 class `font-body text-body-md text-light-on-surface truncate`；删除按钮 class 包含 `w-7 h-7 rounded-sm text-light-outline hover:text-light-error hover:bg-light-error-container/50 flex items-center justify-center shrink-0 transition-colors duration-state-change`。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/租赁合同页面/lease_ui_copy_status.md",
+                "memory_type": "entities",
+                "after": "# 租赁合同 H5 文案与状态（记录）\nstory1546 租赁合同 H5 合同页面出现以下通用文案、状态和示例申请标题。\n\n## 页面标题\n- 页面标题包括 个人信息、办理进度、申请信息、我的备案申请、审核驳回、个人住房租赁合同备案。\n\n## 状态与卡片\n- 一条状态行是“当前节点：区县审核”。\n- 数字卡片示例为警告色 1、成功色 2、错误色 1。\n\n## 申请标题\n- 示例申请标题包括 竹辉新村 6幢203室、干将雅苑 3幢502室、星湖名邸 12幢901室。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/租赁合同页面/lease_filing_records.md",
+                "memory_type": "entities",
+                "after": "# 备案首页申请记录（记录）\nstory1546 租赁合同 H5 的备案首页包含四条示例申请记录。\n\n## 待提交与审核中\n- 竹辉新村 6幢203室：待提交，我是出租方，姑苏区 竹辉路 168 号，2026-11-18 保存，租期 2026.12.01-2027.11.30。\n- 干将雅苑 3幢502室：审核中，我是出租方，姑苏区 干将东路 128 号，2026-11-16 提交，租期 2026.12.01-2027.11.30。\n\n## 已驳回与已备案\n- 星湖名邸 12幢901室：已驳回，我是承租方，工业园区 星湖街 218 号，2026-11-10 提交，租期 2026.11.15-2027.11.14。\n- 狮山御庭 5幢1203室：已备案，我是出租方，高新区 狮山路 88 号，2026-10-02 提交，租期 2026.10.10-2027.10.09。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/租赁合同页面/detail_tenantry_content.md",
+                "memory_type": "entities",
+                "after": "# 承租方详情页内容（记录）\nstory1546 租赁合同 H5 的 detailTenantry.vue 展示审核驳回卡和申请信息。\n\n## 审核驳回卡\n- 2026-11-12 10:05 · 工业园区住建；驳回原因“上传的租赁合同缺少承租方签字页，请补签后重新上传完整合同照片（含第 1 页至签字盖章页）”。\n\n## 申请信息\n- 房屋坐落 工业园区星湖街218号12幢901，行政区划 工业园区，出租方 王*华，承租方 陈*涛，合同签订日期 2026-11-10，租期 2026-11-15 至 2027-11-14。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/租赁合同页面/detail_leaser_content.md",
+                "memory_type": "entities",
+                "after": "# 出租方详情页内容（记录）\nstory1546 租赁合同 H5 的 detailLeaser.vue 展示办理进度和申请信息。\n\n## 办理进度\n- 当前第 3 步（共 4 步），姑苏区住建工作人员正在核验合同信息与上传材料；提交申请（2026-11-16 14:32 信息录入完成并提交）与系统受理（2026-11-16 14:35 已推送至姑苏区住建）均已完成。\n\n## 申请信息\n- 房屋坐落 姑苏区干将东路128号3幢502室，行政区划 姑苏区，出租方 张*明，承租方 李晓雨，合同签订日期 2026-11-01，租期 2026-12-01 至 2027-11-30。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/租赁合同页面/certificate_content.md",
+                "memory_type": "entities",
+                "after": "# 电子证明页内容（记录）\nstory1546 租赁合同 H5 的 certificate.vue 展示证明示例并提供电子证明下载行为。\n\n## 示例信息\n- 示例 applyNo 为 BA202611160042，地址为 姑苏区干将东路128号3幢502室，出租方为 张*明，承租方为 李晓雨，日期为 2026-11-16。\n\n## 下载行为\n- “下载电子证明”按钮调用 certificate 接口取 certificateUrl 后用 uni.downloadFile 与 uni.openDocument 打开，无 URL 时提示“证明生成中，请稍后”。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/租赁合同页面/step_tenantry_content.md",
+                "memory_type": "entities",
+                "after": "# 承租方步骤页内容（记录）\nstory1546 租赁合同 H5 的 stepTenantry.vue 展示默认 tab、跳转和当事人示例。\n\n## 页面行为\n- stepTenantry.vue 默认 tab 为「承租方」，next() 跳转 /pages/leaseContract/stepAnnex。\n\n## 当事人示例\n- 示例出租方 张*明：居民身份证，证件号 6527***********0416，手机 138****5678。\n- 示例承租方 李晓雨：居民身份证，证件号 320***********5678，手机 139****2233。"
+            }
+        ],
+        "updates": [],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/lease_h5/lease_ui_content.md",
+                "memory_type": "entities",
+                "deleted_content": "# Lease Ui Content（记录）\nUI copy and sample content observed in the story1546 lease H5 contract pages.\n\n## Copy And Status\n- Page headings include 个人信息, 办理进度, 申请信息, 我的备案申请, 审核驳回, and 个人住房租赁合同备案.\n- One status line reads 当前节点：区县审核.\n- Numeric card examples include 1 in warning color, 2 in success color, and 1 in error color.\n- Sample application titles include 竹辉新村 6幢203室, 干将雅苑 3幢502室, and 星湖名邸 12幢901室.\n\n## Filing Homepage Records\n- 竹辉新村 6幢203室: 待提交, 我是出租方, 姑苏区 竹辉路 168 号, 2026-11-18 保存, 租期 2026.12.01-2027.11.30.\n- 干将雅苑 3幢502室: 审核中, 我是出租方, 姑苏区 干将东路 128 号, 2026-11-16 提交, 租期 2026.12.01-2027.11.30.\n- 星湖名邸 12幢901室: 已驳回, 我是承租方, 工业园区 星湖街 218 号, 2026-11-10 提交, 租期 2026.11.15-2027.11.14.\n- 狮山御庭 5幢1203室: 已备案, 我是出租方, 高新区 狮山路 88 号, 2026-10-02 提交, 租期 2026.10.10-2027.10.09.\n\n## 详情页与证明页内容\n- detailTenantry.vue 审核驳回卡：2026-11-12 10:05 · 工业园区住建；驳回原因“上传的租赁合同缺少承租方签字页，请补签后重新上传完整合同照片（含第 1 页至签字盖章页）”。\n- detailTenantry.vue 申请信息：房屋坐落 工业园区星湖街218号12幢901，行政区划 工业园区，出租方 王*华，承租方 陈*涛，合同签订日期 2026-11-10，租期 2026-11-15 至 2027-11-14。\n- detailLeaser.vue 进度：当前第 3 步（共 4 步），姑苏区住建工作人员正在核验合同信息与上传材料；提交申请（2026-11-16 14:32 信息录入完成并提交）与系统受理（2026-11-16 14:35 已推送至姑苏区住建）均已完成。\n- detailLeaser.vue 申请信息：房屋坐落 姑苏区干将东路128号3幢502室，行政区划 姑苏区，出租方 张*明，承租方 李晓雨，合同签订日期 2026-11-01，租期 2026-12-01 至 2027-11-30。\n- certificate.vue 示例 applyNo BA202611160042，地址 姑苏区干将东路128号3幢502室，出租方 张*明，承租方 李晓雨，日期 2026-11-16；“下载电子证明”按钮调用 certificate 接口取 certificateUrl 后用 uni.downloadFile 与 uni.openDocument 打开，无 URL 时提示“证明生成中，请稍后”。\n\n## 步骤页当事人示例\n- stepTenantry.vue 默认 tab 为「承租方」，next() 跳转 /pages/leaseContract/stepAnnex。\n- stepTenantry.vue 示例出租方 张*明：居民身份证，证件号 6527***********0416，手机 138****5678；示例承租方 李晓雨：居民身份证，证件号 320***********5678，手机 139****2233。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 8,
+        "total_updates": 0,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-021a987c-c37b-4365-bef6-9f5ede9b7bef/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T08:54:45.770219+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/技术方案/c端登录验证码障碍与方案.md",
+                "memory_type": "entities",
+                "after": "# C端登录验证码模块障碍与自建方案\nStory1546 C端登录验证码端点无法引用 hop8 落在 common-framework 的验证码服务层，hop12 起改在 zhi3-presale 自建轻量验证码。\n\n## 结构障碍\n- hop8 将 `CtAuthPictureCodeServiceImpl`（`generateCaptchaForClient`/`verifyCaptchaForClient`）落在 `common-framework` 模块。\n- C端 controller 在 `zhi3-presale`，其 pom 依赖链仅 `szfc-mgmt / common-api / common-utils`（hop10 编译日志四模块无 common-framework），编译期找不到 `com.zhishu.security.ctAuth.service` 包。\n- hop11 直接注入该 service 编译失败（`MVN_EXIT=1`），已回退。\n\n## 方案决定\n- hop12 采用方案①：在 `zhi3-presale` 自建轻量验证码（Hutool/Java 原生 `BufferedImage` + `RedisService`），不复用 hop8 的 common-framework 实现。\n- hop8 的 common-framework 实现保留不动（勿删勿回退），仅 C端另起一套。\n- 未采用方案②（C端走 security 独立服务接口）与方案③（给 zhi3-presale 加 common-framework 依赖，须先确认无循环依赖）。\n\n## 依赖与约束\n- `RedisService` 在 `common-utils/src/main/java/com/zhishu/common/redis/service/RedisService.java`（common-utils 在 zhi3-presale 依赖链内可用）；`common-api/.../core/utils/RedisUtil.java`、`RedisConstants.java` 亦可见。\n- 编译命令固定为 JDK21 `mvn -pl zhi3-presale -am -DskipTests package`（不 clean，clean 会因 target jar 被占用失败）；JDK8 勿用。\n- 登录前无 userId，验证码键须用一次性 clientId/uuid 并在校验后失效；错误统一返回 401 不暴露用户存在；生产 sso 登录接口用 404/403 防绕过，验签密钥走配置项不硬编码。\n\n## 前端接入点\n- 前端仓库 `D:/repository/苏州市区租赁一件事H5`：登录页与 login 路由、启动页待加于 `src/pages.json`，鉴权跳转待加于 `src/App.vue:4-6`。\n- `src/api/request.js:11-18` 已具备 authHeader；`src/api/leaseContract.js:9` 的 `loginByTicket` 为空壳；`src/stores/identity.js:4-18` 管理身份；最终改动后须重跑 `npm run build:h5`，基线 build 已通过勿重跑。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

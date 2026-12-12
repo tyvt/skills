@@ -1,0 +1,40 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b5601a8d-7337-4b51-90c0-745fc14331d3/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T10:02:51.043504+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository-----/memories/events/2026/12/11/交易阈值与持仓方案确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 用户确认实施量化交易阈值方案：面板增加建议买入价/初始止损/技术止损/最大手数决策列与持仓状态区，并用本地日K回测 2019-2024 收益与胜率；四项选择为确认实施、回测采用严格口径、加仓条件取创近20日新高、持仓状态用手写录入加 localStorage。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository-----]**: ...| '用户要求把纯趋势选股工作台的人工买卖纪律落地为量化阈值：面板增加建议买入价/初始止损/技术止损/最大手数决策列与持仓状态区，并用本地日K回测2019-2024收益与胜率。改动' in expression or\n     | statement.\n[exit code: 1]\n...\n**user [peer=D--repository-----]**: {\"answers\":[{\"id\":\"confirm\",\"selected\":[\"确认实施（推荐）\"]},{\"id\":\"backtest_assumption\",\"selected\":[\"严格口径\"]},{\"id\":\"add_position\",\"selected\":[\"创近20日新高（推荐）\"]},{\"id\":\"holding_status\",\"selected\":[\"手工录入+localStorage（推荐）\"]}]}\n**assistant [peer=D--repository-----]**: Confirmed. Locking the plan with the reviewer's sha256 and your four choices, then implementing."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/项目约定/股票看板量化选股策略.md",
+                "memory_type": "entities",
+                "after": "# 股票看板量化选股工作台\n股票看板是 Python 脚本 + 静态 HTML 的量化选股工作台，目标是从「输入条件」输出股票池，采用沪深主板纯趋势漏斗筛选。\n\n## 策略口径\n- 只做趋势跟踪、不找反转：砍掉回踩买点与超跌反弹两类左侧逻辑，只保留右侧趋势突破。\n- 先做 MVP 跑通漏斗；数据源 akshare 拉沪深主板（60/00 前缀，总市值 100-500 亿），保留 circ_mv 供看板展示。\n- 选股口径：均线多头且向上、突破 120 日新高、放量、阳线实体、不追高。\n- 交易执行 SOP（仓位/止损/止盈）属人工纪律，不落入选股代码。\n\n## 七层漏斗与产物\n- ①基础池(60/00 非 ST，总市值 100-500 亿) ②均线多头(MA5>MA10>MA20>MA60) ③向上倾斜(当日 MA20>昨 MA20 且 MA60>昨 MA60)。\n- ④突破新高(close>HHV120 前值，不含当日防未来函数) ⑤放量(volume>1.5*VOL_MA20) ⑥阳线实体(close>open 且 (close-open)/open>3%) ⑦不追高(BIAS20<20%)。\n- 逐层过滤并记每层剩余数，输出 data/screen/pool.json 与 pool.js(window.POOL_DATA=)，含每层剩余数与最终池明细，供静态页 file:// 直读规避 CORS。\n\n## 技术基线\n- 项目在 D:/repository/股票看板，Python + 静态 HTML，无 package.json、无构建链，构建基线记为「未执行（无 npm build）」，非 git 仓库。\n- 原 fetch.py 依赖 akshare，STOCKS 硬编码仅 600900/003816（长江电力/中国广核）；kline 历史 1991→2026，可做回测。\n- screen.py:177-187 的 survivors 缺 MA10/MA20 字段；screener.html:66-69 表格有 10 列。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/方案评审调用方式.md",
+                "memory_type": "entities",
+                "after": "# 方案评审（plan_review）调用方式\n在 DSH 工作流中提交方案评审时，直接运行脚本或用 PowerShell hashtable 传参会报错，需改用模块方式调用并用 here-string 构造 JSON。\n\n## 报错与规避\n- 用 PowerShell hashtable 传 `op = 'plan_review'` 触发 ParserError「Unexpected token 'plan_review'」：改为直接构造 JSON 字符串（here-string）。\n- 直接运行 jsonbridge.py 触发 `ImportError: attempted relative import with no known parent package`（src/jsonbridge.py:15 `from . import api`）：改用模块方式 `python -m src.jsonbridge`。\n- 2026-12-11 股票看板会话按上述方式重试后 plan_review 正常返回评审结果（pass，78/100，无 P0）。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/D--repository-----/memories/entities/股票选股项目/股票看板.md",
+                "memory_type": "entities",
+                "before": "# 股票看板\nD:\\repository\\股票看板 是本地股票选股与看板项目，包含“纯趋势选股工作台”和 screen 数据产物；计划目录为 D:\\plan\\股票看板，非 git 仓库（无 .git），不能在该路径提交或推送。\n\n## 策略与筛选\n- 纯趋势右侧策略：均线多头向上 + 突破120日新高 + 放量 + 阳线 + 不追高；不含回踩/超跌等反转逻辑。\n- 基础池：代码60/00沪深主板、非ST/*ST/退市、总市值100-500亿、前复权日K；均线多头为 MA5>MA10>MA20>MA60，向上倾斜为当日 MA20>昨 MA20 且 MA60>昨 MA60。\n- 突破为收盘>HHV120前值；放量为成交量>1.5×前20日均量（VOL_MA20 不含当日、等于不算）；阳线实体>3%；不追高为 BIAS20<20%。\n- screen.py 用纯函数实现七层漏斗；run_funnel 已重写为单次遍历计数，替换原双层循环与脆弱索引。\n- test_screen.py 用合成数据覆盖全七层与P1边界（含空池、空K线、历史不足、放量等于/略低/高于三档），验证口径改逐层非递增；2026-12-11 运行32项全通过。\n\n## 数据与产物\n- 股票池写入 data/screen/universe.json；选股结果写入 data/screen/pool.json 与 pool.js。pool.js 以 window.POOL_DATA 暴露 generated_at/strategy/funnel/count/stocks，规避 file:// fetch JSON 的 CORS。\n- 缓存回退写 trade_date 与 stale 标记，前端展示数据新鲜度，结果表标注或过滤过期K线。\n- fetch.py 按代码输出：先读旧 {code}.json 作基线，单项失败或为空保留旧值；payload 含 kline、kline_raw（不复权）、kline_hfq（后复权）、dividend、finance、quarters、reports、valuation、roe。\n- kline_raw/kline_hfq 为空时先回退旧 kline 再回退 qfq 基线；kline 为空则跳过写入以保留旧文件；同时写 {code}.json 与 {code}.js（后者 window.STOCK_DATA）。\n- 本地K线数据：147只股票，000002.json 有8487根K线，1991-01-29 至 2026-12-11，字段 date/open/close/high/low/volume/amount/turnover；数据深度足以做2019-2024回测。\n\n## 前端页面\n- screener.html（2026-12-11 创建于项目根）可 file:// 打开，标题“纯趋势选股工作台”，标签“只做右侧·不找反转”，展示七层漏斗与结果表（代码/名称/现价/总市值/流通/突破幅度/量比/实体%/BIAS20/数据日期）。\n- 漏斗进度条宽度限制在16–40%，避免基础池100%宽把条件文字挤成竖排。\n- 未找到 pool.js 时提示“请先运行 python screen_fetch.py 与 python screen.py”；实机验证过真实空池态和注入演示数据态，验证后已恢复真实 pool.js（count 0）。\n- data/china.js 实为中国地图 GeoJSON（DataV areas_v3 100000_full，window.CHINA_GEO），不是含市值的全A快照。\n\n## 环境与工具\n- Python 3.10.0（C:\\Program Files\\Python310\\python.exe）、pandas 2.3.3、akshare 1.18.74、pytest 8.4.2；无 npm 构建系统、无构建链。\n- 数据源探测（2026-12-11）：东财 *_em/*_hist 全部 RemoteDisconnected（外网正常、百度200）；新浪 stock_zh_a_spot 5582只无市值、stock_zh_a_daily 前复权日K正常需sh/sz前缀与英文列到2026-12-11；腾讯 stock_zh_a_spot_tx 5583只带sh/sz前缀含zsz/ltsz/hsl/zxj。\n- 结论：改用腾讯 stock_zh_a_spot_tx（市值单位亿）+ 新浪 stock_zh_a_daily（qfq）重写 screen_fetch.py（2026-12-11 创建）的 fetch_universe/fetch_kline；百度估值 stock_zh_valuation_baidu 为366行历史序列。\n- 代码改动任务需先写计划并经审核；审核桥接位于 D:\\repository\\skills\\dsh\\langgraph-orchestrator\\src\\jsonbridge.py。",
+                "after": "# 股票看板\nD:\\repository\\股票看板 是本地股票选股与看板项目，包含“纯趋势选股工作台”和 screen 数据产物；计划目录为 D:\\plan\\股票看板，非 git 仓库（无 .git），不能在该路径提交或推送。\n\n## 策略与筛选\n- 纯趋势右侧策略：均线多头向上 + 突破120日新高 + 放量 + 阳线 + 不追高；不含回踩/超跌等反转逻辑。\n- 基础池：代码60/00沪深主板、非ST/*ST/退市、总市值100-500亿、前复权日K；均线多头为 MA5>MA10>MA20>MA60，向上倾斜为当日 MA20>昨 MA20 且 MA60>昨 MA60。\n- 突破为收盘>HHV120前值；放量为成交量>1.5×前20日均量（VOL_MA20 不含当日、等于不算）；阳线实体>3%；不追高为 BIAS20<20%。\n- screen.py 用纯函数实现七层漏斗；run_funnel 已重写为单次遍历计数，替换原双层循环与脆弱索引。\n- test_screen.py 用合成数据覆盖全七层与P1边界（含空池、空K线、历史不足、放量等于/略低/高于三档），验证口径改逐层非递增；2026-12-11 运行32项全通过。\n- 2026-12-11 screen.py 更新成功；同日新建 trade_rules.py，写入用户确认的交易阈值：严格口径、创20日新高加仓。\n\n## 数据与产物\n- 股票池写入 data/screen/universe.json；选股结果写入 data/screen/pool.json 与 pool.js。pool.js 以 window.POOL_DATA 暴露 generated_at/strategy/funnel/count/stocks，规避 file:// fetch JSON 的 CORS。\n- 缓存回退写 trade_date 与 stale 标记，前端展示数据新鲜度，结果表标注或过滤过期K线。\n- fetch.py 按代码输出：先读旧 {code}.json 作基线，单项失败或为空保留旧值；payload 含 kline、kline_raw（不复权）、kline_hfq（后复权）、dividend、finance、quarters、reports、valuation、roe。\n- kline_raw/kline_hfq 为空时先回退旧 kline 再回退 qfq 基线；kline 为空则跳过写入以保留旧文件；同时写 {code}.json 与 {code}.js（后者 window.STOCK_DATA）。\n- 本地K线数据：147只股票，000002.json 有8487根K线，1991-01-29 至 2026-12-11，字段 date/open/close/high/low/volume/amount/turnover；数据深度足以做2019-2024回测。\n\n## 前端页面\n- screener.html（2026-12-11 创建于项目根）可 file:// 打开，标题“纯趋势选股工作台”，标签“只做右侧·不找反转”，展示七层漏斗与结果表（代码/名称/现价/总市值/流通/突破幅度/量比/实体%/BIAS20/数据日期）。\n- 漏斗进度条宽度限制在16–40%，避免基础池100%宽把条件文字挤成竖排。\n- 未找到 pool.js 时提示“请先运行 python screen_fetch.py 与 python screen.py”；实机验证过真实空池态和注入演示数据态，验证后已恢复真实 pool.js（count 0）。\n- data/china.js 实为中国地图 GeoJSON（DataV areas_v3 100000_full，window.CHINA_GEO），不是含市值的全A快照。\n\n## 环境与工具\n- Python 3.10.0（C:\\Program Files\\Python310\\python.exe）、pandas 2.3.3、akshare 1.18.74、pytest 8.4.2；无 npm 构建系统、无构建链。\n- 数据源探测（2026-12-11）：东财 *_em/*_hist 全部 RemoteDisconnected（外网正常、百度200）；新浪 stock_zh_a_spot 5582只无市值、stock_zh_a_daily 前复权日K正常需sh/sz前缀与英文列到2026-12-11；腾讯 stock_zh_a_spot_tx 5583只带sh/sz前缀含zsz/ltsz/hsl/zxj。\n- 结论：改用腾讯 stock_zh_a_spot_tx（市值单位亿）+ 新浪 stock_zh_a_daily（qfq）重写 screen_fetch.py（2026-12-11 创建）的 fetch_universe/fetch_kline；百度估值 stock_zh_valuation_baidu 为366行历史序列。\n- 代码改动任务需先写计划并经审核；审核桥接位于 D:\\repository\\skills\\dsh\\langgraph-orchestrator\\src\\jsonbridge.py。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

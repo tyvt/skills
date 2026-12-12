@@ -1,0 +1,45 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T08:05:26.127609+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/技能效果评测方案确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，github.com-tyvt-skills 确认技能效果评测采用基于 controller-bench 的受控 A/B 对照框架（同任务开/关 skill 各跑并多次取均值），范围为所有在册 30 个 skill 全量，任务卡由助手设计。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 明白了。你要的是**受控效果实验**，不是日志统计——\"这个 skill 到底改变了什么结果\"必须有可复现的数据支撑，并且连\"有用的\"也要找出它不够好的地方。我把它设计成一套基于你现有 `controller-bench`（`D:\\repository\\skills\\controller-bench`，已有 `tasks-master.json` + `run-bench.ps1`）的 A/B 框架。\n\n## 核心思路：同一任务卡，开/关 skill 各跑一遍\n\n单看\"调用过的会话\"永远是幸存者偏差——被 skill 帮到的和没帮到的混在一起，分不出因果。只有**控制变量 + 对照**才能证明作用：\n\n- **A 组（对照）**：同一模型、同一任务卡，但提示里**屏蔽**目标 skill\n- **B 组（实验）**：正常加载该 skill\n- **控制变量**：同一模型、同一批任务卡、相同初始状态、随机交错运行顺序（避免先后偏差）\n- **重复 N 次**（建议 ≥3）：模型输出有随机性，单次结果不算数，取均值 + 看波动\n\n## 指标体系：作用优先，成本只是约束项\n\n你特别强调不能只看 token，所以把指标分三层，**先判作用，再看代价**：\n\n| 层级 | 指标 | 数据来源 | 回答什么 |\n|---|---|---|---|\n| **① 效果/质量（首要）** | 任务成功率、一次过率、返工率、目标达成度、边界/硬约束遵守 | 任务卡的客观判据打分 | 它到底有没有让结果更好 |\n| **② 过程/效率** | 步数、首次命中率、探索往返次数、同形态重试 | 会话日志 | 它是否减少了瞎摸索 |\n| **③ 成本（约束）** | 等效 token、耗时、缓存命中 | token-optimizer 归因 | 这个作用是便宜拿到的还是烧出来的 |\n\n**\"实际发挥的作用\"= ①层差值**。B 组成功率显著高于 A 组 → 真有用；两组持平但 B 组 ②③ 更差 → 纯拖累。\n\n## \"提升空间\"怎么挖出来（关键）\n\n对**即使判为有用**的 skill，把 B 组里这三类样本单独拎出来分析：\n\n1. **B 组仍失败的任务** → skill 没覆盖到的场景，是指令缺口\n2. **B 组成功但发生返工/反复的任务** → skill 指令不够明确，导致走弯路才达标\n3. **B 组步数/token 明显离群的样本** → skill 触发了过度流程（如该跳过的硬门没跳过）\n\n每一条都要落到 skill 文案的具体段落，给出\"改哪句、为什么\"——这就是\"有用但还能提升\"的数据化结论。\n\n## 判定规则（预先定死，避免事后找理由）\n\n- **有效**：B 组成功率提升 ≥ 阈值（如 +10%）且 ③ 成本增幅可接受\n- **拖累**：成功率无提升或下降，且成本/步数上升\n- **有提升空间**：成功率提升但存在上述三类样本 → 保留 + 出优化清单\n- **无效/噪音**：多次重复后组间差异在波动范围内 → 判定为无证据支持\n\n---\n\n这套框架能直接复用 `controller-bench` 的题库和运行器做底座。落地前有两个只有你能定的关键点：\n**user [peer=github.com-tyvt-skills]**: {\"answers\":[{\"id\":\"target\",\"selected\":[\"所有在册 30 个全量\"]},{\"id\":\"judge\",\"selected\":[\"你帮我设计任务卡\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/技能效果评测方法.md",
+                "memory_type": "preferences",
+                "after": "- 评测 skill 不能只看 token/成本是否节省，也要看实际发挥的作用。\n- 要求有用没用都要严格测试出来，用数据支撑结论。\n- 即使判定为有用的 skill，也要找出提升空间并给出优化方向。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/技能测试方案决策.md",
+                "memory_type": "events",
+                "after": "# Summary\n在技能评测方案讨论中，用户选择以独立测试用例方式运行，要求不影响正在使用的功能，并决定先试点 3 个技能。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: {\"answers\":[{\"id\":\"path\",\"selected\":[],\"custom\":\"最好使用测试用例的方式去跑，不要影响正在使用的功能\"},{\"id\":\"pilot\",\"selected\":[\"先试点 3 个（推荐）\"]}]}\n**assistant [peer=github.com-tyvt-skills]**: 成本已高，立刻收窄。用户\"测试用例方式、不影响正在用的功能\"这一条直接否定了 P2（摘挂 Junction 会影响全局）。符合约束的只剩一条路：**复刻 controller-bench 的独立 runner 模式，自己构造系统提示（含/不含目标 skill 描述）直连网关跑任务卡**——纯测试用例，不碰 `~/.dsh/skills`、不碰 preset。\n\n先确认 runner 是怎么把文本注入请求、调网关的，拿这一条事实再定稿。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/技能评测方式.md",
+                "memory_type": "preferences",
+                "after": "- 测试/评测技能时偏好用独立测试用例（test case）方式运行，而不是改动在用的功能或全局配置。\n- 明确要求测试活动不影响正在使用的功能；倾向先小范围试点再扩大。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/脚本工具/controller_bench_runner.md",
+                "memory_type": "entities",
+                "before": "# controller-bench 评测运行器\ncontroller-bench 评测套件的运行脚本 run-bench.ps1，位于 D:\\repository\\skills\\controller-bench\\，由 github.com/tyvt-skills 维护，用于多模型编排全量评测。\n\n## 功能\n- 按 model+task 组合跑全量评测，结果写入 results/bench-full.json\n- 断点续跑：每行跑完即落盘，按 model+task 幂等跳过已完成项\n- 支持 -Suite 参数指定套件（如 full）、-Gw 参数指定网关地址\n\n## 设计要点\n- runner 按断点设计，重启后可续跑\n- 网关端口（重启前为 3425）可能随 DSH Web 重启变化，需 -Gw 传入新端口\n- 续跑前需先停止后台 job，避免重启时被硬杀留下半写文件\n\n## 关系\n- 属于 D:\\repository\\skills 技能仓库的 controller-bench 子目录",
+                "after": "# controller-bench 评测运行器\ncontroller-bench 评测套件的运行脚本 run-bench.ps1，位于 D:\\repository\\skills\\controller-bench\\，由 github.com/tyvt-skills 维护，用于多模型编排全量评测。\n\n## 功能\n- 按 model+task 组合跑全量评测，结果写入 results/bench-full.json\n- 断点续跑：每行跑完即落盘，按 model+task 幂等跳过已完成项\n- 支持 -Suite 参数指定套件（如 full）、-Gw 参数指定网关地址\n\n## 设计要点\n- runner 按断点设计，重启后可续跑\n- 网关端口（重启前为 3425）可能随 DSH Web 重启变化，需 -Gw 传入新端口\n- 续跑前需先停止后台 job，避免重启时被硬杀留下半写文件\n\n## 架构与局限\n- 直连 magpie 网关（POST $gw/chat/completions，默认 http://127.0.0.1:3425/v1），不进入 DSH 会话。\n- Invoke-PlannerCore 把系统提示组装为工具清单 TOOLS_TEXT + JSON schema SCHEMA_TEXT，temperature=0.2、max_tokens=1500；请求体需无 BOM 写入，否则网关报 400 expected a JSON object。\n- 只让模型输出 route（execute_tools/direct_answer/refuse）+ steps，不注入 skill，因此 runner/score 不能直接测 skill；测 skill 需真实 DSH 会话开/关对照，或独立复刻 runner 自造含/不含 skill 描述的系统提示。\n- 工具清单含 file_reader、code_editor、code_edit_with_signal、planner、image_analyst、security_guard、summarizer、git（只读 status --short / diff --stat，禁 pull/rebase/push/log）、pwsh（读写盘/跑构建）；读盘只能用 pwsh。\n- 参数：Suite=ping/screen/full、DryRun、TimeoutSec=180、CapUSD=10（成本硬上限，超限即停并落盘）、Gw。\n- ping 为 18 候选各 ping 1 次；screen 为 18×6 题；full 为快筛通过者×25 题；结果写入 results 目录下的 bench-<suite>.json。\n\n## 关系\n- 属于 D:\\repository\\skills 技能仓库的 controller-bench 子目录"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

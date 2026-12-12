@@ -1,0 +1,22 @@
+---
+decision_id: -/data-property-9158d3d9-bug_fix
+source_repo: 苏住房后端/data-property
+commit_sha: 9158d3d9f6c89b870d16cd34643bf33fde376aa4
+created: 2025-12-11
+dedup_key: bug_fix:6e1b0ffb0731d899
+memory_type: bug_fix
+---
+
+# Merge branch 'fix/fix-company' into 'develop/v2.5.2'
+
+
+
+41078 【三合一纯净版】测试环境-物业管理-物业合同，当操作物业合同变更后，原物业公司的企业授权下的授权小区没有删除
+
+See merge request zhi/v2/be/zhi2-company!68
+
+<!-- MEMORY_FIELDS
+{
+  "version": 1
+}
+-->

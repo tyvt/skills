@@ -1,0 +1,45 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-779a9a46-d098-4d83-89d7-3fb680bcee4f/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T07:22:54.060933+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/技术缺陷/租赁合同id精度问题.md",
+                "memory_type": "entities",
+                "after": "# 租赁合同ID精度丢失问题\n苏州市区租赁一件事 H5 中 leaseContractId 经 Number() 转换造成长整数 ID 精度丢失的缺陷定位与 ID 流排查。\n\n## 缺陷根因\n- 路由参数中的 leaseContractId 是字符串长整数，经 `contractIdPayload` 的 `Number(id)` 转换后被 JS 精度破坏，示例结果 `{id: 2130823810067054600}`。\n- 精度丢失来源为 `src/utils/leaseContractForm.js` 中 `contractIdPayload`（约第 31-36 行）及第 106 行的两处显式 `Number()` ID 转换。\n- 修复方向：leaseContractId 全程按字符串透传，不做 Number 转换。\n\n## 受影响 ID 流\n- 通过路由参数传 ID 的位置：`composables/useLeaseContractDetail.js`（options?.id）、`pages/leaseContract/certificate.vue`（contractIdPayload(options?.id)）、`index.vue`、`repeatRecord.vue`（sourceId 存 options.id）。\n- 使用 draft.leaseContractId 的位置：`stepHouseInfo.vue`（contractIdPayload(draft.leaseContractId)）、`stepAnnex.vue`（submit({ id: draft.leaseContractId })）、`addPersonInfo.vue`（mapPersonalPartyAddPayload(draft.leaseContractId, ...)）。\n- `stores/attachment.js` 的 `toIds()` 取 `f.id || f.uuid`，附件 ID 同样需按字符串处理。\n\n## 关联记录\n- 请求封装见 `租赁合同请求封装`，项目与环境背景见 `story1546_lease_h5`。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/租赁合同ID修复计划评审通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，苏州市区租赁一件事H5的ID精度丢失修复计划通过plan review，verdict=pass、评分82分、p0_count=0，但标记3项P1灰区：上游若已用JSON.parse把Long转成Number则String()只能固化已丢精度、无法恢复真实ID；计划断言后端Jackson可接收字符串Long但无配置依据或实测证据；去掉Number.isFinite后NaN/Infinity/非法字符串可能被当有效ID且验证未含unit。评审返回的plan_sha256为173baf7848f531a202345ef21e37699d5157852f690c4bd21e61578b6451c572。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: {\"mode\": \"plan_review\", \"plan_sha256\": \"173baf7848f531a202345ef21e37699d5157852f690c4bd21e61578b6451c572\", \"version\": 1, \"plan_key\": \"苏州市区租赁一件事H5/dsh-session-779a9a46-d098-4d83-89d7-3fb680bcee4f.md\", \"ok\": true, \"verdict\": \"pass\", \"score\": 82, \"issues\": [{\"level\": \"P1\", \"text\": \"上游精度风险未确认：若列表或接口响应已将 Long 经 JSON.parse 变为 Number，String() 只会固化已丢精度，无法恢复真实 ID。（灰区，待人确认）\"}, {\"level\": \"P1\", \"text\": \"计划断言后端 Jackson 可接收字符串 Long，但未给配置依据或实测证据；若关闭标量 coercion，改后 detail 请求会失败。（灰区，待人确认）\"}, {\"level\": \"P1\", \"text\": \"去掉 Number.isFinite 后，NaN/Infinity/非法字符串可能被当有效 ID；验证也未含 unit，仅覆盖构建和手工 Network。\"}], \"p0_count\": 0, \"reused\": false, \"suggestions\": [\"补充 unit：覆盖19位字符串、空值、对象两种字段、NaN/Infinity、非法字符串。\", \"用真实 detail 请求验证后端接受字符串 Long，并记录响应字段正常回填。\", \"核对列表接口响应中的 leaseContractId 是否为字符串，grep 限定 ID 字段。\"], \"model_used\": \"workbuddy/hy4flash-free\", \"usage\": {\"prompt_tokens\": 1631, \"completion_tokens\": 4010, \"total_tokens\": 5641}, \"clipped\": false, \"session_id\": \"dsh-session-779a9a46-d098-4d83-89d7-3fb680bcee4f\"}..."
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/租赁合同ID修复计划确认实施.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，用户在plan_confirm中选择\"确认实施（推荐）\"，确认执行苏州市区租赁一件事H5的ID精度丢失修复计划。该问题源于leaseContractForm.js两个ID规范化函数对字符串ID调用Number()，导致19位Long雪花ID被破坏（截图显示id: 2130823810067054600）。实施前须将评审的plan_sha256原值写回为approved_sha256、status设为approved、human_confirmed设为true。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=D--repository----------H5]**: I have complete scope now. The precision loss is isolated to two ID-normalizing functions in `leaseContractForm.js` that call `Number()` on string IDs — exactly matching the screenshot's corrupted `id: 2130823810067054600`. Since this is a code edit, I must follow the mandatory plan → review → human-confirm gate. Let me write the plan.\n...\n**user [peer=D--repository----------H5]**: {\"answers\":[{\"id\":\"plan_confirm\",\"selected\":[\"确认实施（推荐）\"]}]}\n**assistant [peer=D--repository----------H5]**: User confirmed. Per the rules, I must write back `approved_sha256` (the reviewer's `plan_sha256` original value), set `status: approved`, `human_confirmed: true` before editing code."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/工作流与执行环境/代码改动计划评审流程.md",
+                "memory_type": "entities",
+                "after": "# 代码改动计划评审流程\nDSH 中编码/样式类改动的强制计划、评审与人工确认流程，以及直连桥评审方式。\n\n## 强制计划与落盘守卫\n- 2026-12-11 `[orchestrator-gate]`：编码/样式改动必须先出计划再落盘，write 前若未用 todo_write 列计划会被拒。\n- 2026-12-11 全项目覆盖：任何项目、任何 cwd 下首次落地改动前都须先用 todo_write 列出本轮要改的文件/步骤（多步改动标 in_progress/pending），再重试编辑。\n- 计划按 `D:\\plan\\TEMPLATE.md` 六节结构：前因后果、已核验事实（每条须「文件:行」证据）、实施方案（步骤/落点/改动/验证）、风险与回滚、验证计划、范围。\n- 前端任务（UI/页面/样式/交互）验证计划必填 agent-browser 实机验证 + 录屏/截图证据，用户确认通过后才提交推送（git 仓）/回写禅道；提交类提问不得在计划确认轮弹出。\n\n## 评审执行方式\n- 2026-12-11 plan review 可走直连桥 `D:\\repository\\skills\\dsh\\langgraph-orchestrator\\src\\jsonbridge.py`，规避 orchestrator `op:plan_review` 超时。\n- 2026-12-11 PowerShell 用 hashtable 传 `op = 'plan_review'` 字符串值会触发 ParserError（Unexpected token 'plan_review'），须改用 here-string 方式。\n\n## 评审后确认与写回\n- 2026-12-11 评审通过（verdict pass、无 P0）后仍须人工确认，用户在 plan_confirm 选择\"确认实施\"方可继续。\n- 实施前须将评审返回的 plan_sha256 原值写回为 approved_sha256、status 设 approved、human_confirmed 设 true，然后才能改代码。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/租赁h5环境/story1546_lease_h5.md",
+                "memory_type": "entities",
+                "before": "# Story1546 租赁 H5 项目\nStory1546 租赁 H5 项目的仓库、后端联调入口与关联记录，独立于通用的苏服办 V3 联调环境。\n\n## 仓库与运行\n- 前端仓库 `D:/repository/苏州市区租赁一件事H5`，包名 `suzhou-lease-one-thing-h5`，版本 `1.0.0`，private，描述为“苏州市区租赁一件事 C端 H5 (Story1546 苏服办个人住房租赁备案)”。\n- 脚本：`dev:h5`=`uni -p h5`、`build:h5`=`uni build -p h5`、`build`=`uni build -p h5`；engines 要求 Node `>=22.12.0`。\n- 2026-12-09 创建 `.env` 并后台启动 `build:h5` 以嵌入 API 基址。\n\n## 后端联调\n- 后端 C 端代码位置、接口设计文档、接口行为与 service 层结构详见 `story1546_backend_cend`。\n\n## 关联记录\n- 滚动锁定见 `scroll_lock_fix`，占位符可见性见 `placeholder_css_task`，提交/工作区清理见 `build_commit_state`。\n- 页面行为见 `lease_contract_index` 与 `add_person_info`；全局视觉令牌见 `lease_design_tokens`，UI 文案见 `lease_ui_content`；工作流守卫见 `change_plan_gate`。\n- Tailwind/PostCSS 配置与 Material Icons 替换见 `tailwind_setup`。\n- C端页面真实接口对接任务（取消 Mock、对接 /leaseContract/c）见 `cend页面真实接口对接任务`。\n- 承租人保存对象字段见 `lessee_save_dto`。\n- 我的备案列表字段核查见 `我的备案列表字段核查`。\n- C 端产权核验表单字段映射与申请身份字段不一致问题见 `lease_contract_mapping`。\n- C端办理进度与共有人保存对象见 `租赁合同C端后端DTO`。\n- 延续登记保存对象见 `延续登记保存对象`。\n- stepLeaser 租赁信息保存与回填改造（2026-12-11）见 `stepLeaser_save_backfill`。\n- stepTenantry 当事人区静态稿改动态渲染（2026-12-11）见 `stepTenantry_parties_dynamic`。\n- stepAnnex 附件提交对接排查（2026-12-11）见 `stepAnnex_submit_integration`。\n- C端真实接口对接首跳验收（2026-12-11，chain_id=cend-real-api-all-pages）见 `cend真实接口对接首跳验收`。\n- C端上传链路查证（2026-12-11，承 cend-real-api-all-pages 链）见 `cend上传链路查证`。",
+                "after": "# Story1546 租赁 H5 项目\nStory1546 租赁 H5 项目的仓库、后端联调入口与关联记录，独立于通用的苏服办 V3 联调环境。\n\n## 仓库与运行\n- 前端仓库 `D:/repository/苏州市区租赁一件事H5`，包名 `suzhou-lease-one-thing-h5`，版本 `1.0.0`，private，描述为“苏州市区租赁一件事 C端 H5 (Story1546 苏服办个人住房租赁备案)”。\n- 脚本：`dev:h5`=`uni -p h5`、`build:h5`=`uni build -p h5`、`build`=`uni build -p h5`；engines 要求 Node `>=22.12.0`。\n- 2026-12-09 创建 `.env` 并后台启动 `build:h5` 以嵌入 API 基址。\n\n## 后端联调\n- 后端 C 端代码位置、接口设计文档、接口行为与 service 层结构详见 `story1546_backend_cend`。\n\n## 关联记录\n- 滚动锁定见 `scroll_lock_fix`，占位符可见性见 `placeholder_css_task`，提交/工作区清理见 `build_commit_state`。\n- 页面行为见 `lease_contract_index` 与 `add_person_info`；全局视觉令牌见 `lease_design_tokens`，UI 文案见 `lease_ui_content`；工作流守卫见 `change_plan_gate`。\n- Tailwind/PostCSS 配置与 Material Icons 替换见 `tailwind_setup`。\n- C端页面真实接口对接任务（取消 Mock、对接 /leaseContract/c）见 `cend页面真实接口对接任务`。\n- 承租人保存对象字段见 `lessee_save_dto`。\n- 我的备案列表字段核查见 `我的备案列表字段核查`。\n- C 端产权核验表单字段映射与申请身份字段不一致问题见 `lease_contract_mapping`。\n- C端办理进度与共有人保存对象见 `租赁合同C端后端DTO`。\n- 延续登记保存对象见 `延续登记保存对象`。\n- stepLeaser 租赁信息保存与回填改造（2026-12-11）见 `stepLeaser_save_backfill`。\n- stepTenantry 当事人区静态稿改动态渲染（2026-12-11）见 `stepTenantry_parties_dynamic`。\n- stepAnnex 附件提交对接排查（2026-12-11）见 `stepAnnex_submit_integration`。\n- C端真实接口对接首跳验收（2026-12-11，chain_id=cend-real-api-all-pages）见 `cend真实接口对接首跳验收`。\n- C端上传链路查证（2026-12-11，承 cend-real-api-all-pages 链）见 `cend上传链路查证`。\n- 租赁合同ID精度丢失根因与 ID 流排查（2026-12-11）见 `租赁合同ID精度问题`。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,40 +1,41 @@
-# Stock Dashboard Report Fold 交接
-This handoff chain records the 2026-11-30 fold-table data merge and the later 2026 quarterly-report fix on the stock dashboard.
+# 股票看板财报折叠合并交接
+本交接链记录 2026-11-30 股票看板财报折叠数据合并及后续 2026 季报修复。
 
-## Requirements And Data
-- `chain_id=股票看板财报折叠合并` had hop=1 and maxHops=10, but section 4 had 7 unfinished items; the earlier "completed" note referred only to the chart/localization chain.
-- The user required summary and original data merged, annual and quarterly reports foldable, quarterly sums equal to annual reports, clickable PDF links, two-page real-device verification, embedded screenshots, user confirmation, and artifact cleanup.
-- Confirmed design choices were single-quarter values, year-based folding with an original-text column, and authorization to re-fetch data.
-- `fetch.py:89-90` originally discarded all non-12-31 periods; the THS source contained all quarters, and 2023 single-quarter values 182.89+209.87+205.66+227.07=825.49 hundred million equaled the annual value.
-- A layout-only first pass used horizontal Y-axis titles (`nameLocation='end'`, `nameRotate=0`), grid gaps 4-6% to 6-7% (~55px), height 780→920px, merged report card title "📄 财报（摘要 + 原文）", and an independent dividend table; screenshots `stock-layout-003816-20261130-172556.png` and `stock-layout-600900-20261130-172557.png` passed checks but the user overturned it for deeper data needs.
+## 需求与数据
+- chain_id=股票看板财报折叠合并 为 hop=1、maxHops=10；此前“完成”说明只指图表/本地化链，财报折叠链并未完成。
+- 用户要求摘要与原文合并、年报/季报可折叠、单季合计等于年报、PDF 链接可点、两页实机验证、截图入会话、用户确认与清理产物。
+- 已确认设计：使用单季值、按年份折叠并保留原文列、授权重新抓数。
+- fetch.py:89-90 原仅保留 12-31；THS 源含全部季度；2023 单季 182.89+209.87+205.66+227.07=825.49 亿等于年报。
+- 首轮仅布局：Y 轴标题横向（nameLocation='end'、nameRotate=0），grid 间距 4-6%→6-7%（约 55px），高度 780→920px，卡片标题“📄 财报（摘要 + 原文）”，分红表独立；截图 stock-layout-003816-20261130-172556.png 与 stock-layout-600900-20261130-172557.png 通过检查，但用户因更深数据需求推翻该版。
 
-## Rework And Files
-- Plan v2 was approved; `fetch_finance` was changed to return a dict with `finance` and `quarters`, `fetch_reports` added `fy`/`q` fields, and compile/dry-run passed.
-- Re-fetch produced 600900 (26 years, 93 quarters, 0 total anomalies) and 003816 (13 years, 53 quarters, 0 total anomalies), excluding one known 404; `003816.html` fold rendering was rewritten.
-- Handoff document `D:/plan/股票看板/HANDOFF-CHAIN-股票看板财报折叠合并-hop1-20261130-1727.md` had 9 sections, chain meta in section 5, 7 unfinished items in section 4, and next hop `schedule-3ca08789-60e7-471d-8691-829cb638c170` at `2026-11-30T17:35:55+08:00`.
-- No package.json existed; the static HTML/Python project had no npm build, so baseline checks used `node --check` plus `fetch.py` compile.
-- Token mapping was symmetric with 4 occurrences each; `003816.html` was LF-only and `600900.html` CRLF, and a normalized diff confirmed only intended v2 changes before regenerating `600900.html` with 258 CRLF, 0 bare LF, and no old 003816/中国广核 tokens.
+## 重构与文件
+- 计划 v2 通过；fetch_finance 改为返回 finance/quarters 字典，fetch_reports 增加 fy/q 字段，compile/dry-run 通过。
+- 重抓结果：600900 为 26 年、93 季、0 总计异常；003816 为 13 年、53 季、0 总计异常，另排除一个已知 404；重写 003816.html 折叠渲染。
+- 交接文档 D:/plan/股票看板/HANDOFF-CHAIN-股票看板财报折叠合并-hop1-20261130-1727.md 共 9 节，链元信息在第 5 节，第 4 节有 7 个未完成项，下一跳 schedule-3ca08789-60e7-471d-8691-829cb638c170 时间 2026-11-30T17:35:55+08:00。
+- 无 package.json；静态 HTML/Python 项目无 npm build，基线检查用 node --check 加 fetch.py compile。
+- token 映射对称且各 4 次；003816.html 为纯 LF、600900.html 为 CRLF；规范化 diff 确认仅 v2 变更后重生成 600900.html 为 258 CRLF、0 裸 LF，且无旧 003816/中国广核 token。
 
-## Browser Verification And 2026 Fix
-- Initial browser checks showed 003816 had 13 year rows, 13 fold bodies, 62 quarter rows, 33 PDF links, and 12 passing four-quarter checks; 600900 had 26 year rows, 26 fold bodies, 112 quarter rows, 111 links, and 0 failed checks.
-- The browser auto-wrapped the header in tbody as expected, and toggle worked despite `sameParent:false` because `box.querySelector` still found the target, so no flat-row rewrite was needed.
-- Screenshots `stock-verify-003816-20261130-173821.png` and `stock-verify-600900-20261130-173821.png` were valid, non-empty, correctly titled, embedded with ▸ year rows, and initially user-confirmed.
-- The user then reported that 2026 reports had nowhere to appear; the root cause was that `renderReports` built year rows only from `stockData.finance`, while 2026 had Q1/Q2/Q3 and reports but no annual finance row.
-- The fix made year rows use the union of finance, quarters, and reports, guarded the four-quarter check when no annual row exists, preserved the "(年报未披露)" suffix in the toggle label, and applied to both pages with clean `node --check` results.
+## 浏览器验证与 2026 修复
+- 初查：003816 有 13 年行、13 折叠体、62 季行、33 个 PDF 链接、12 项四季校验通过；600900 有 26 年行、26 折叠体、112 季行、111 链接、0 失败。
+- 浏览器按预期把表头自动包进 tbody；即使 sameParent:false，box.querySelector 仍找到目标，切换可用，无需平铺行重写。
+- 截图 stock-verify-003816-20261130-173821.png 和 stock-verify-600900-20261130-173821.png 有效、非空、标题正确，嵌入含 ▸ 年行，初获用户确认。
+- 用户随后反馈 2026 季报无处显示；根因是 renderReports 仅从 stockData.finance 构建年行，而 2026 有 Q1/Q2/Q3 与报告、无年度 finance 行。
+- 修复使年行取 finance、quarters、reports 并集，无年报行时跳过四季校验，保留切换标签“(年报未披露)”后缀，并应用到两页，node --check 干净。
 
-## Final Verification And Closeout
-- After the fix, 003816 showed 14 year rows and 600900 showed 27 year rows; both had 0 four-quarter-sum mismatches, working toggles, and a 2026 row expanding to Q1/Q2/Q3 with dated PDF links.
-- Screenshots `stock-verify-003816-2026fix-20261130-174149.png` and `stock-verify-600900-2026fix-20261130-174149.png` passed self-checks, used forward slashes, angle brackets, .png, timestamps, and Temp paths, were embedded in the conversation, and the user confirmed verification.
-- No annual row means no total row for 2026, which was expected; `has2026=False` in static grep was a false negative because 2026 is generated at runtime by JS.
-- The stale browser-open job was killed, 13 TEMP artifacts with the `stock-` prefix were deleted after a TEMP scan and direct glob check, and final checks confirmed the fix logic in both files.
-- The chain terminated with section 4 cleared and no next hop.
+## 终验与收尾
+- 修复后 003816 为 14 年行、600900 为 27 年行；两者四季合计错位为 0、切换可用，2026 行可展开 Q1/Q2/Q3 且附日期 PDF 链接。
+- 截图 stock-verify-003816-2026fix-20261130-174149.png 和 stock-verify-600900-2026fix-20261130-174149.png 自检通过，使用正斜杠、尖括号、.png、时间戳与 Temp 路径，嵌入会话后用户确认。
+- 无年报行即无 2026 合计行属预期；静态 grep 的 has2026=False 是假阴性，因为 2026 由 JS 运行时生成。
+- 终止残留浏览器 job，TEMP 扫描与直接 glob 检查后删除 13 个 stock- 前缀 TEMP 产物，最终检查确认两文件修复逻辑。
+- 链路终止：第 4 节清空且无下一跳。
+
 
 <!-- MEMORY_FIELDS
 {
   "category": "tech_doc",
   "name": "stock_report_fold_handoff",
-  "source_extraction_id": "505c490d8a00483f895d12c824e69d08",
-  "version": 3,
+  "source_extraction_id": "a1835e1567454dd081f01cdc7891a8b4",
+  "version": 4,
   "memory_type": "entities"
 }
 -->

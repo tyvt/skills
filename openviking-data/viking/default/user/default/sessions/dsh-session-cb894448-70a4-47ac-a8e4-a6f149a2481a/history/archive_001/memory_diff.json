@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-cb894448-70a4-47ac-a8e4-a6f149a2481a/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T08:03:44.206061+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/苏找房G端干跑完成并推进至通州V0.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12 扩仓补提批量三干跑监听中，此前心跳冻结在 15:48:50 的 idx49 苏找房G端于 15:58:59 完成（已确认 dedup 链活跃、非假死，未重跑）；done-dry 由 49 推进到 51，流水线进入 idx51 通州V0，heartbeatAt 刷新为 2026-12-12T15:58:59+08:00，writtenTotal=0、done-run=1，父 pwsh PID 10472 与单写进程持续存活。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: ...15:59:00 TICK 3/8 parentAlive=True childAlive=True done-dry=51 done-run=1\n    state={\"phase\":\"dry\",\"status\":\"running\",\"repo\":\"通州V0\",\"idx\":51,\"total\":55,\"heartbeatAt\":\"2026-12-12T15:58:59.5968943+08:00\",\"writtenTotal\":0}\n\n    childCmd=\"C:\\Program Files\\Python310\\python.exe\" scripts\\memory-pipeline\\extract_decisions.py --only 通州V0 --dry-run\n[status: running]\n**assistant [peer=github.com-tyvt-skills]**: **idx49 advanced** — at TICK 3 (15:59:00) state moved from idx49 苏找房G端 → idx51 通州V0, done-dry 49→51, heartbeat refreshed to 15:58:59. The slow repo completed and the runner is progressing. Continuing to monitor the segment."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/通州仓库决策提取试运行进度.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12 15:58:59，github.com-tyvt-skills 运行 extract_decisions.py --only 通州V0 --dry-run；STATE_NOW 显示 phase=dry、status=running、repo=通州V0、idx=51/total=55、writtenTotal=0，即试运行进行到第 51/55 个决策且尚未写入。进程链显示 extract_decisions.py 派生 ov.exe 查重子进程（CPU_s=1、threads=3），处于 dedup 查重阶段。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: child pid=23080 ppid=10472\n  cmd=\"C:\\Program Files\\Python310\\python.exe\" scripts\\memory-pipeline\\extract_decisions.py --only 通州V0 --dry-run\n  CPU_s=1 threads=3 start=12/12/2026 15:58:59\n---DEDUP_CHAIN---\npid=36516 ppid=11904 name=node.exe\npid=18716 ppid=36516 name=pwsh.exe\npid=21388 ppid=23080 name=ov.exe\npid=5872 ppid=21388 name=python.exe\npid=17284 ppid=5872 name=ov.exe\n---STATE_NOW---\n{\"phase\":\"dry\",\"status\":\"running\",\"repo\":\"通州V0\",\"idx\":51,\"total\":55,\"heartbeatAt\":\"2026-12-12T15:58:59.5968943+08:00\",\"writtenTotal\":0}"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/扩仓补提流水线交接与监听.md",
+                "memory_type": "preferences",
+                "before": "- 定时提醒触发新一跳时，第一动作先回报目标与交接文档第 4 节待办，再读第 5 节 chain 元信息；第 4 节清空才终止，不设 maxHops。\n- 链路 chain_id=多仓库记忆提取管道扩仓，hop 逐跳递增（本段为 hop29→hop30）；交接用 Get-Date 现算 DTSTART 加 10~20 秒、target=new。\n- 不重做已完成项：batch2 已结案、dry-run 取证、可续跑 runner 构建、hop17–29 存活确认与监听段。\n- 监听前先 job_list 核实并停旧 watchdog 再起新；旧 watchdog 随会话消失则无需停。\n- runner 存活（父 pwsh 与子 python 心跳新鲜）时不重跑、不另起写进程，只挂 watchdog 加约半分钟 job_output 监听。\n- job_output 连续同参 wait 会提示重复，改用不同 timeout（35s→65s→20s→40s→70s）。\n- 可复用只读探针 $env:TEMP\\mempipe-hop27-probe.ps1（硬编码 parentPid=10472，8 tick×30s），端到端完成前保留勿清理。\n- 控成本：每跳只监听一段即交接，不追求单跳跑完；[cost-meter] 超阈值即按 session-handoff 交接。",
+                "after": "- 定时提醒触发新一跳时，第一动作先回报目标与交接文档第 4 节待办，再读第 5 节 chain 元信息；第 4 节清空才终止，不设 maxHops。\n- 链路 chain_id=多仓库记忆提取管道扩仓，hop 逐跳递增（本段为 hop38→hop39）；交接用 Get-Date 现算 DTSTART 加 10~20 秒、target=new。\n- 不重做已完成项：batch2 已结案、dry-run 取证、可续跑 runner 构建、hop17–38 存活确认与监听段。\n- 监听前先 job_list 核实并停旧 watchdog 再起新；旧 watchdog 随会话消失则无需停。\n- runner 存活（看父 pwsh 进程仍在、子 python 命令行含 --only <repo> --dry-run；子 python 按仓 respawn、PID 会变，勿以旧 PID 消失误判 runner 死）时不重跑、不另起写进程，只挂 watchdog 加约半分钟 job_output 监听。\n- 慢仓假死判别：state heartbeatAt 冻结 + done 不增不一定是假死；看子 python CPU 是否增长、是否有活跃 ov search dedup_key:* 子进程；冻结但 dedup 活跃≠假死，勿因冻结就重跑。\n- job_output 连续同参 wait 会提示重复，改用不同 timeout（35s→65s→20s→40s→70s）。\n- 可复用只读探针 $env:TEMP\\mempipe-hop27-probe.ps1（硬编码 parentPid=10472，8 tick×30s），端到端完成前保留勿清理。\n- 控成本：每跳只监听一段即交接，不追求单跳跑完；[cost-meter] 超阈值即按 session-handoff 交接。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

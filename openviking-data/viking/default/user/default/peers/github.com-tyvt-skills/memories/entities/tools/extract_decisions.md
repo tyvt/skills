@@ -16,14 +16,19 @@ Phase2 decision-memory extraction script that uses git log keyword recall, struc
 - `classify_categories` lets one commit match multiple categories while decision is handled separately.
 - Repeated handoff notes recommend `_write_with_retry` CONFLICT/busy defer and not bumping state on commit failure (extract_decisions.py:223-241, :356-360).
 
+## 状态语义与收敛判定（2026-12-11）
+- 2026-12-11 读 `extract_decisions.py:296-360` 后确认：`done_sha`/`category_done` 只在成功写入或 dedup 跳过时增长，check 失败与 failed 均不记 done，故 Counts 停滞即代表真实 written=0，可作为批量写入收敛判定。
+- 决策路径：`:301` 查 done_sha 跳过、`:307` 查 decisions/`_ov_search_dup` 去重、`:312-315` check 失败 skipped、`:325` `pending_uris.append(uri)`（提交即返回、URI 交回读统一校验）、`:326-328` 记 done 与 written+1。
+- 分类路径：`:344` 查 `category_done`（`marker=f"{sha}:{cat}"`）、`:347` 查 `category_keys`（`cck=f"{cat}:{dedup_key(subject,body)}"`）、`:351` 仅 bug_root_cause 调 `_changed_files`、`:355-358` check 失败 skipped。
+- hop16 据此在 `$env:TEMP` 创建 `mempipe-hop16-loop.ps1` 循环护栏脚本，按 Counts 停滞判定 written=0 后结束循环。
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "tools",
   "name": "extract_decisions",
-  "source_extraction_id": "077cec6cf89048e19ef0e3670f63e4a1",
-  "version": 1,
+  "source_extraction_id": "7e4d8e6b9d0940b483aaccd14ce83e22",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

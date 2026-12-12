@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c50ac98f-f716-4fbc-888e-b8d8a826d437/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T15:07:47.079428+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/守候续批完成核查.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 23:05 核查确认守候续批已完成：PID 4328 退出后守候脚本自动启动的下一批 PID 25360 已跑完、job exit 0，GUARD_STATE status=batch-done、lastHeartbeat=23:05:08；category_done 由 1092 增至 2549、done_sha 仍为 466、STATE mtime=2026-12-11 23:03:45，batch.out/err 尾部为空（stdout 缓冲坑）；PY_WRITERS=NONE 表明当前无写进程，mempipe-hop15-batch.out 有 5975 字节，仍需窄读 [summary]/[verify] 行确认 written=0 是否收敛。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 后台守候 job 已完成（exit 0），说明它等到 PID 4328 退出、起了下一批、且该批已跑完。现在距交接已 3.5 小时，需核实收敛状态。一次性窄读守候状态、批次输出、pipeline state。\n**user [peer=github.com-tyvt-skills]**: GUARD_STATE: {\"lastHeartbeat\":\"2026-12-11 23:05:08\",\"status\":\"batch-done\",\"nextPid\":25360}\n\nGUARD_LOG_TAIL:\n[23:03:08] next batch running pid=25360\n[23:03:38] next batch running pid=25360\n[23:04:08] next batch running pid=25360\n[23:04:38] next batch running pid=25360\n[23:05:08] next batch running pid=25360\n[23:05:08] next batch done pid=25360\nBATCH_OUT_TAIL:\nBATCH_ERR_TAIL:\nSTATE mtime=2026-12-11 23:03:45\ndone_sha=466 category_done=2549 category_keys=1\n**assistant [peer=github.com-tyvt-skills]**: 守候批已完成：`category_done` 从 1092 → **2549**（本批大量写入），`done_sha` 仍 466。batch.out/err 为空（stdout 缓冲坑）。需判断：是否收敛（written=0）、是否有其他写进程在跑（避免并发）、hop16 会话是否已接手。并行核实。\n**user [peer=github.com-tyvt-skills]**: PY_WRITERS:\nNONE\nmempipe-hop15-batch.out size=5975 mtime=23:04:40\nmempipe-hop15-batch.err size=0 mtime=21:10:36\n**assistant [peer=github.com-tyvt-skills]**: 当前无写进程在跑。batch.out 有 5975 字节输出，需读关键的 `[summary]`/`[verify]` 行来判断是否收敛。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop15交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop15 交接\ngithub.com-tyvt-skills 的逐仓决策记忆全量补提链于 2026-12-11 推进至 hop15：落盘后台守候脚本以在写进程退出后自动续批，因成本触顶交接并排程 hop16。\n\n## 链路规则与判活\n- chain_id=多仓库记忆提取管道，目标为逐仓决策记忆全量补提至 written=0 收敛；终止条件是 status=converged 加抽查通过，与跳数无关、不设 maxHops。\n- 单批逻辑：`--limit` 是每仓上限、`--wait` 才是写入开关；按待办 1 不能并发第二个写进程，需把“等当前批结束→自动续下一批”外包给后台守候脚本。\n- hop15 当前写进程 PID 4328（cpu=3.828125）、state 19:23:38 新鲜、category_done 1046→1092，判为健康推进非卡死；红线为严禁并发第二个写进程。\n\n## 守候脚本与后台启动\n- 启动事实：TEMP=C:\\Users\\ADMINI~1\\AppData\\Local\\Temp；python=C:\\Program Files\\Python310\\python.exe；watchdog_exists=True；pipeline_dir_exists=True。\n- 按文档第 8 节坑位用 `write` 落独立脚本 `$env:TEMP\\mempipe-hop15-guard.ps1`（避开 `-Command` 内联 here-string 的 ParserError），实现等 4328 退出→自动续下一批→带心跳日志，脚本与产物全落 `$env:TEMP`。\n- 首次 write 被 orchestrator-gate 拦下（编码/样式改动必须先出计划）；补用 todo_write 列计划（3 pending、1 in progress、1 completed）后重试成功落盘。\n- `pwsh -File` 后台启动 job `pwsh-a04990cd3644479c`；心跳确认 lastHeartbeat=2026-12-11 19:26:03、status=waiting-4328、nextPid=null。\n\n## 交接与 hop16 排程\n- 成本触顶（151k）、未完成项非空，按链路契约交接 hop16；抽查召回（待办 3/4）如实移交，未伪造通过。\n- 交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop16-20261211-1926.md`，9 节齐全（第 5 节 chain 元信息、第 9 节第一步完整）。\n- hop16 首次排程 DTSTART=20261211T192629 已过期，报 not_future；改 20261211T192647 重排成功：schedule-f5ee50ae-0e91-4baa-ab10-7d3704b3f110、RRULE:FREQ=DAILY;COUNT=1、target=new、cwd=D:\\repository\\skills、agentPreset=standard。\n- 守候 job 保留并随会话结束自然失效，不主动 kill；会话列表是否置顶新会话需用户在 DSH Web 侧确认；续批命令为 `--cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25`。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

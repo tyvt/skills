@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-464881f5-6564-4657-aff6-78be2fbaec27/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T08:45:23.504412+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop46交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道扩仓 hop46 交接\ngithub.com-tyvt-skills 的扩仓补提链于 2026-12-12 08:36（UTC，本地16:36）接续 hop46：batch3 Phase B 落库进行中，判活确认单写进程存活、园区物管2.0 落库 20 条，准备交接 hop47。\n\n## 链元信息与目标\n- chain_id=多仓库记忆提取管道扩仓；hop=46；不设 maxHops（AGENTS.md P0：链路无硬跳数上限、禁标最后一跳）。\n- 原始目标（用户 2026-12-12 09:47）「我目前的仓库批量抽取完成了哪些，还有哪些可做，总结一下」→「按你的建议做吧」采纳 P0：零覆盖仓扩仓补提，先门户/苏住房/园区/太仓系、复用现成命令、单写进程、每批抽查。\n- 验收＝零覆盖仓在 OV 产出记忆文件、抽查召回可用；完成判定＝第4节清空（Phase B 55 仓全部落库＋OV 召回抽查通过）。\n- 触发：定时接续读 hop45 第9节；开局 cost-meter「上一步未命中31k tokens极高」、段末「等效成本171k(>150k)」；开局无后台 job。\n\n## 判活与落库进展\n- 开局 state=phase:run/园区物管2.0/idx8/hb16:34:51/writtenTotal110、done-dry=56/done-run=8；父 pwsh PID 10472 存活、子 python 22432 `--only 园区物管2.0 --wait` → 判存活，未重跑未另起写进程。\n- 挂只读 watchdog job pwsh-5b877564755e4a18，复用 $env:TEMP\\mempipe-hop27-probe.ps1（parentPid=10472，8 tick×30s），半分钟交替 timeout 监听 TICK 1–8（16:37:57→16:41:27）。\n- TICK 1–3 园区物管2.0 `--wait` 冻结约 4.5min（done-run=8/writtenTotal=110 不变）；TICK4（16:39:27）done-run 8→9、writtenTotal 110→130、hb 刷新 16:39:16、repo→城建馆G端/idx9，园区物管2.0 落库 20 条成功。\n- TICK 5–8 城建馆G端 `--wait` 冻结约 2min（未达 15min 假死阈值）；WATCH_DONE exit 0，段末 job_list 该 job completed。\n- 本跳末 state=phase:run/城建馆G端/idx9/hb16:39:16/writtenTotal130、done-dry=56/done-run=9；子 python `--only 城建馆G端 --wait`（PID 30236，子按仓 respawn 会变）。\n\n## 待办与约束\n- [P1] 续跑 batch3 Phase B 落库（55 候选仓）：Phase A dry 全部完成（done-dry=56/56），Phase B 进行中（done-run=9/writtenTotal=130；estate-manage/产品2.0/保障房G/兴化物管/园区公共收益/园区物管2.0 已落库，当前城建馆G端）。\n- [P1] Phase B 全部 55 仓完成后做 OV 召回抽查验收（ov search 召回可用，链终止判定）。\n- runner 存活期间禁止重跑/另起写进程，仅挂只读 watchdog＋半分钟 job_output 交替 timeout 监听；前端验证门不适用（无 UI）。\n- 关联计划 approved_sha256=520f0bd0…c40a3eb5a v24 已过 gate，勿重送审；本跳未改仓库代码、未提交、未执行构建。\n\n## 已知坑与接续\n- 探索门禁：read 整读被 explore-outsource 拦（改带 offset/limit 局部读）；orchestrate op:full 报「编排失败」改用 pwsh 直读勿重试；首次 write 被 orchestrator-gate 拦（先 todo_write 再重试）。\n- job_output 连续同参 wait 提示重复，改用不同 timeout 交替；`Get-Date -AddSeconds`/`(Get-Date).Format(...)` 非法，须用 `(Get-Date).AddSeconds(15).ToString('yyyyMMddTHHmmss')`；pwsh 嵌套花括号计算属性易 ParserError。\n- 子 python 按仓 respawn PID 会变（22432→30236），判存活看父 pwsh PID 10472＋子命令行 `--only <repo> --wait`；done 行数用 `@(Get-Content ...).Count` 不过滤空行（56/9）。\n- 慢仓冻结非假死：看子 python respawn/CPU/ov dedup_key 轮转/dedup key 刷新；园区物管2.0 冻结 4.5min 后 TICK4 增长，勿因冻结重跑；接近/超 15min 且 dedup 停摆才警惕。\n- 新会话第一步：回报目标与第4节待办、不重做已完成项；先读第5节 chain 元信息（第4节非空→继续）；查 state＋存活 python，先 job_list 停旧 watchdog 再起新；触顶或跑完一段按 session-handoff 交接 hop47（chain_id 不变、不写 maxHops、DTSTART 用 (Get-Date).AddSeconds(15)、target=new）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

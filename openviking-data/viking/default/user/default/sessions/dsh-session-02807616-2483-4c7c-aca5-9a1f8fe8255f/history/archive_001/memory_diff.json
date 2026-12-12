@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-02807616-2483-4c7c-aca5-9a1f8fe8255f/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T10:46:36.337293+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/记忆管道/多仓库记忆提取管道.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道\n这是 github.com-tyvt-skills 用于逐仓批量提取决策记忆并写入 OpenViking 的持续链式任务。\n\n## 任务配置\n- chain_id 为 `多仓库记忆提取管道`，链式续接不设 maxHops，终止只以未完成项清空为准。\n- 工作目录 `D:\\repository\\skills\\scripts\\memory-pipeline`；成功写入走 ov CLI（timeout=120）。\n- 命令 `python extract_decisions.py --cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25`，其中 `--wait` 是实际执行写入开关（非 ov 选项）。\n- 状态文件 `extract_state.json` 中 done_sha/category_done 为 list，category_keys/decisions 为 dict。\n\n## 验收与召回\n- 完成判定：各仓 written=0 收敛，每批抽查召回通过且 recall_diagnose 确认消费层不退化。\n- 每批用 `agent_recall_rerank.py` 抽查 1-2 条 `find -o json` 召回；`recall_diagnose` 每 3-5 批一次；召不回先查 write 路径再查 scope，不先怀疑索引。\n- 脚本输出 `[summary] repos=N written=N skipped=N` 和 `[verify] pending_uris=N verify_failed=N`。\n\n## 续接与约束\n- 新会话先读 chain 元信息与未完成项并回报目标待办，不重跑已完成项；先判活写入进程，在跑则等待结束、切勿并发第二个写进程。\n- stdout 被 Python 缓冲导致 STALL 时按 state mtime、进程和 ov 子进程判活，视为假阳性。\n- 失败 sha `3f7afb4afcee2f4ca2c6a2a60a75feb2eb1b3c0e` 由 check() 的 cn_password 规则拦为 skipped，除非显式要求才脱敏入库。\n- 仅续跑数据写入、不改代码时无需提交；代码改动则 commit（不 push）。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/过程产物管理.md",
+                "memory_type": "preferences",
+                "after": "- 不要在工作区残留过程产物。\n- watchdog 日志与 state 文件落在 `$env:TEMP`，而非工作区。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/scripts/agent_recall_rerank.md",
+                "memory_type": "entities",
+                "after": "# agent_recall_rerank.py\nscripts/memory-pipeline/agent_recall_rerank.py 是 memory-pipeline 中用于 OpenViking find 结果召回重排并输出诊断信息的工具脚本。\n\n## 用途\n- 基于 query 与 scope 构建候选池（find + 可选 grep 扩展），合并基线顺序后重排，取 top 结果。\n- --wide 使用 WIDE_SCOPE（entities 作用域），否则使用 args.scope；wide 时候选上限取 max(limit, 20)。\n- 通过 rerank_pool(query, pool) 重排，top 为 ranked 的前 limit 项。\n\n## 参数\n- --grep-expand 开启 grep 扩展；--no-fallback-grep 关闭回退 grep（以 not 取反传入 build_pool）。\n- --json（dest=as_json）输出 JSON，否则打印文本 `scope=... find=... grep+=...` 及 `#{rank_rerank} path={path_score} {uri}`。\n\n## 输出\n- JSON payload 含 query、scope_uri、find_count、grep_expand_count、uris_top、reranked（每项 uri、rank_baseline、rank_rerank、path_score、title_score）。\n- agent_hint 提示在依赖语义搜索前先对 uris_top 调用 mcp__openviking__read。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/scripts/recall_diagnose.md",
+                "memory_type": "entities",
+                "after": "# recall_diagnose.py\nscripts/memory-pipeline/recall_diagnose.py 是 memory-pipeline 中用于诊断召回锚点在 narrow 与 wide 作用域下排名与可读性的工具脚本。\n\n## 用途\n- 从 --anchors 指定的 JSON 读取锚点，对每个锚点调用 diagnose_one 得到 narrow/wide 排名与原因。\n- payload 含 anchors 行与 scopes（narrow=NARROW_SCOPE、wide=WIDE_SCOPE）。\n\n## 参数\n- --anchors 默认 str(Path(__file__).with_name(\"recall_anchors.json\"))。\n- --narrow-n 默认 20、--wide-n 默认 30；--json（dest=as_json）控制 JSON 输出。\n\n## 默认 grep 模式与输出\n- _default_grep_patterns 用正则 `[a-zA-Z0-9_\\u4e00-\\u9fff]{3,}` 提取，大小写不敏感去重，最多返回 3 个。\n- 诊断结果含 read_ok、text_grep_ok；文本输出形如 `[{id}] {label} narrow#{rank_narrow} wide#{rank_wide} — {reason}`。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

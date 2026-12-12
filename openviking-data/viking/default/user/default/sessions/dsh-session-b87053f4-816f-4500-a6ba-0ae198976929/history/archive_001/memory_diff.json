@@ -1,0 +1,36 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-b87053f4-816f-4500-a6ba-0ae198976929/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T09:18:35.965245+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/skill_ab_redesign_hop6.md",
+                "memory_type": "entities",
+                "after": "# skill A/B 评测重构 hop6 接续\n这是 github.com-tyvt-skills 在 skill-ab-redesign 链接收 hop5 交接、开始 hop6 只读核查 pilot 进程与结果文件的记录。\n\n## 接续状态\n- chain_id=skill-ab-redesign，本跳为 hop6（交接文档自述 hop5，以 reminder 的 hop6 为准；再交接写 hop6 时间戳文档）。\n- 已完整读取 hop5 交接文档（54 行，第 9 节＝新会话第一步），回报目标与五项待办，确认三项选择不推翻。\n- 会话开始 P0-2 explore-outsource 门控再次触发；精确绝对路径已知，改用 pwsh（Get-Content）读取交接文档属豁免。\n- 待办顺序：确认/收敛 pilot → score 聚合（ab-v2-score.json）→ rubric（rubric-v2.json）→ edit 定稿 REPORT-v2 第五节 → 清产物+仅本地 commit。\n\n## pilot 核查\n- 2026-12-11 会话复核：OS 进程 PID 17052 仍存活，命令行 python ...verify\\harness_v2.py --pilot。\n- ab-v2.json mtime 仍为 2026-12-11 17:01:04、未落盘全量；文件为 pretty-print 格式，共 48 行。\n- 关键细节：JSON 文件行数（48）不等于结果行数（ROWS），须解析 JSON 数组取实际 ROWS；解析完成前不能判定是否达到 360。\n- harness 跑完才一次性 dump，中途文件不更新，勿重启 pilot；判活用 Win32_Process 不用 job_list（跨会话进程不可见）。\n\n## 约束与完成判定\n- 工作目录 D:\\repository\\skills\\skill-ab-bench\\。\n- 完成判定：REPORT-v2 四臂成功率+CI+每 skill 四选一结论挂数据 + 仅本地提交；未完成项清空才回报链路终止、不排程。\n- 不重跑 30 卡/verify.py/golden 16/harness/rubric/scorer；三项确认（agentic harness/5 skill pilot/仅提交不推送）不推翻。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/项目/skill_ab_bench.md",
+                "memory_type": "entities",
+                "before": "# skill A/B 评测重构项目\ngithub.com-tyvt-skills 在 DSH 工作区的 skill A/B 评测重构任务；交接链 chain_id=skill-ab-redesign、maxHops=10。\n\n## 目标与判据\n- 原始目标：把 A/B 判据从「文本命中」改为「任务成败(可 verify)+行为轨迹」，禁用 expected_skill_behavior 子串正则与 outcome_check 单通用词。\n- 四臂对照：A全文/B空/C瘦身/D错误版（每 skill 一类：脚本名错/约束反/触发过宽）；判据对象=产物/结构化值/轨迹，统一委托 verify.py。\n- 每 skill 用 bespoke 差异化场景、多种子 seed=[11,22,33]、报 Wilson 95% CI；每 skill 给四选一结论挂数据（保留全文/瘦身为 C/需修描述指出句/建议删除），报告须诚实标注环境局限。\n\n## 已确认决策与硬约束\n- 三项确认（不得推翻）：env=搭最小 agentic harness（真连网关）、scope=先跑 5 skill pilot、commit=仅本地提交不推送。\n- 硬约束：不改在用 23 个 SKILL.md/junction/preset；「需修描述」要改 SKILL.md 须单独确认；不重启 DSH。\n- 完成判定：5 skill pilot 的 REPORT-v2 产出（四臂成功率+CI+结论挂数据）+ 仅提交完成，或用户明示叫停。\n\n## 产物与技术事实\n- 代码位于 `D:/repository/skills/skill-ab-bench/`：cards-v2.json（5 skill×6 卡=30 卡，正例三档+3 近邻负例）、arms-v2.json（四臂）、verify/ 下 verify.py、golden.json、score_v2.py、harness_v2.py、rubric_score.py。\n- verify.py 已修 json_type bug：期望类型键用 `want`（`type` 被判别式占用），selftest 14/14、golden 16/16 通过；harness/rubric/scorer dryrun 与 smoke 跑通聚合。\n- harness 用确定性 mock 工具，报告须标注「任务产物可验证性受控对照」，不冒充真实环境成功率；网关 spent=0 按 token 计费、无金额熔断。\n\n## 已知坑与禁止重做\n- 不要重跑旧 276 全量 / 旧 `cards-pilot.json` / `cards-full.json`（判据失真）；不要退回文本子串判据。\n- 全量 360 调用勿前台静默直跑：后台 + watchdog 半分钟读状态，网关限流用 `-Pilot -Limit N` 分批。\n- PowerShell 复合 `@{...}` 管道给 ConvertTo-Json 易报错，复杂请求体写临时 .ps1（harness 已改 Python 规避）。\n- 探索先派只读子代理；文件集中在 skill-ab-bench 单目录用窄 pwsh/glob，主会话裸 grep/glob 工作区根会被 agent-guard 拦。",
+                "after": "# skill A/B 评测重构项目\ngithub.com-tyvt-skills 在 DSH 工作区的 skill A/B 评测重构任务；交接链 chain_id=skill-ab-redesign；链路不设最大跳数（AGENTS.md P0 已否决旧 maxHops=10 说法，只看未完成项是否清空与目标是否达成）。\n\n## 目标与判据\n- 原始目标：把 A/B 判据从「文本命中」改为「任务成败(可 verify)+行为轨迹」，禁用 expected_skill_behavior 子串正则与 outcome_check 单通用词。\n- 四臂对照：A全文/B空/C瘦身/D错误版（每 skill 一类：脚本名错/约束反/触发过宽）；判据对象=产物/结构化值/轨迹，统一委托 verify.py。\n- 每 skill 用 bespoke 差异化场景、多种子 seed=[11,22,33]、报 Wilson 95% CI；每 skill 给四选一结论挂数据（保留全文/瘦身为 C/需修描述指出句/建议删除），报告须诚实标注环境局限。\n\n## 已确认决策与硬约束\n- 三项确认（不得推翻）：env=搭最小 agentic harness（真连网关）、scope=先跑 5 skill pilot、commit=仅本地提交不推送。\n- 硬约束：不改在用 23 个 SKILL.md/junction/preset；「需修描述」要改 SKILL.md 须单独确认；不重启 DSH。\n- 完成判定：5 skill pilot 的 REPORT-v2 产出（四臂成功率+CI+结论挂数据）+ 仅提交完成，或用户明示叫停。\n\n## 产物与技术事实\n- 代码位于 `D:/repository/skills/skill-ab-bench/`：cards-v2.json（5 skill×6 卡=30 卡，正例三档+3 近邻负例）、arms-v2.json（四臂）、verify/ 下 verify.py、golden.json、score_v2.py、harness_v2.py、rubric_score.py。\n- verify.py 已修 json_type bug：期望类型键用 `want`（`type` 被判别式占用），selftest 14/14、golden 16/16 通过；harness/rubric/scorer dryrun 与 smoke 跑通聚合。\n- harness 用确定性 mock 工具，报告须标注「任务产物可验证性受控对照」，不冒充真实环境成功率；网关 spent=0 按 token 计费、无金额熔断。\n\n## 已知坑与禁止重做\n- 不要重跑旧 276 全量 / 旧 `cards-pilot.json` / `cards-full.json`（判据失真）；不要退回文本子串判据。\n- 全量 360 调用勿前台静默直跑：后台 + watchdog 半分钟读状态，网关限流用 `-Pilot -Limit N` 分批。\n- PowerShell 复合 `@{...}` 管道给 ConvertTo-Json 易报错，复杂请求体写临时 .ps1（harness 已改 Python 规避）。\n- 探索先派只读子代理；文件集中在 skill-ab-bench 单目录用窄 pwsh/glob，主会话裸 grep/glob 工作区根会被 agent-guard 拦。"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/skill/worktree_snapshot.md",
+                "memory_type": "entities",
+                "deleted_content": "# worktree-snapshot（实体记录）\n\n\n# worktree-snapshot\nworktree-snapshot skill 一次性捕获仓库的 worktree 状态，避免手动重建 git status。\n\n## 命令\n- 运行 `pwsh -File D:\\repository\\skills\\worktree-snapshot\\scripts\\snapshot.ps1 -Repo <parent repo or submodule root>`。\n- 每行输出为 `<worktree> | <branch or DETACHED> | dirty=<n> | <HEAD short hash>`。\n- 显示分支名的那一行就是该分支的检出位置。\n\n## 解读\n- 如果主检出为 `DETACHED`，改动应放在分支 worktree 中，而不是主检出。\n- 把输出当作当前会话的开始快照。\n- 后续检查只针对改动的路径，不要重跑完整的 `git status`。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-2e6d1b16-40bd-4c46-bee1-269b8a1710a4/history/archive_005",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T01:49:36.634218+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/审核状态文件损坏修复.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12，plan_review 报 `invalid review state`。排查发现全局审核状态文件 `D:/plan/skills/_review.json` 仍是旧 schema（verified/session_id/run_ts/paths/content_sha/reason/gaps），而 langgraph-orchestrator 的 `src/plan_versions.py:load_state` 期望 `{'entries': [...]}` 且 entries 必须是列表，属历史遗留损坏而非竞态。备份该文件后重置为 `{'entries': []}`，完成改形态修复。\n# 2026-12-12 (Saturday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 审核报 `invalid review state` 的根因是全局 `D:/plan/skills/_review.json` 结构损坏。先查该文件事实（只读），判断能否安全修复。\n**user [peer=github.com-tyvt-skills]**: <path>D:\\plan\\skills\\_review.json</path>\n<type>file</type>\n<content>\n1: {\"verified\": false, \"session_id\": \"session-e223fe51-d1e3-4428-ba48-74c23c2d77a0\", \"run_ts\": 1796994863.6345203, \"paths\": [], \"content_sha\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"reason\": \"无验证证据，fail-closed\", \"gaps\": [\"无验证证据\"]}\n\n(End of file - total 1 lines)\n</content>\n**assistant [peer=github.com-tyvt-skills]**: 根因明确：`_review.json` 是旧 schema（`verified/session_id/...`），而 `plan_versions.py` 期望 `{\"entries\":[...]}`，导致 `load_state` 抛 `invalid review state`。这是历史遗留损坏，非本次竞态。备份后重置为新 schema 再送审（改形态，非原样重试）。\n**user [peer=github.com-tyvt-skills]**: backed up\nreset content: {\"entries\": []}\nbackup exists: True"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/技能评测重构审核通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12，skill A/B 评测重构计划通过 plan_review，verdict=pass、score=82、p0_count=0，使用模型 workbuddy/hy4flash-free（prompt 1502、completion 2955、total 4457 tokens）。审核给出 3 条 P1 收紧建议：为 concise-report 增加 golden 对照验证判据以区分精简与复述、不新增 check 类型以免破坏既有不变量、提交核对去掉裸 `.` 只保留 skill-ab-bench 与 worktree-snapshot/SKILL.md；助手表示实施时遵守这些收紧项。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: {\"mode\": \"plan_review\", \"plan_sha256\": \"7a04913a7264457ae6d20face6de9c0dd698bcc7c02ad960a8259e149564379e\", \"version\": 1, \"plan_key\": \"skills/session-2e6d1b16-40bd-4c46-bee1-269b8a1710a4.md\", \"ok\": true, \"verdict\": \"pass\", \"score\": 82, \"issues\": [{\"level\": \"P1\", \"text\": \"concise-report ���о�δ���� 18/18 ͬ�ְ����Ļع���ԣ��� verify ��֤���ıۿɷ֡��������ȣ��������ʹ�������δ���ǡ�\"}, {\"level\": \"P1\", \"text\": \"����2д����Ҫʱ�� verify.py check ���Ͳ��� selftest 14+/golden 16/16������֤��ȴ�̶� 14/14������ check δ������Ե��⸲�ǡ�\"}, {\"level\": \"P1\", \"text\": \"�ύǰ��� `git status --porcelain -- . skill-ab-bench ...`��`.` ��չ��ȫ�֣�����ʵ�����Ƶ�խ��Χ�˶ԣ��׻����޹ظĶ���\"}], \"p0_count\": 0, \"reused\": false, \"suggestions\": [\"Ϊ concise-report ���Ӿ�ͬ�ֿ��� golden�������ı۲���ͬ���Ҿ����ʤ����\", \"������ check ���ͣ�����Ӧ unit/selftest ��������ͬ����������������\", \"�ύ�˶�ȥ�� `.`��ֻ�� `skill-ab-bench` �� `worktree-snapshot/SKILL.md`��\"], \"model_used\": \"workbuddy/hy4flash-free\", \"usage\": {\"prompt_tokens\": 1502, \"completion_tokens\": 2955, \"total_tokens\": 4457}, \"clipped\": false, \"session_id\": \"session-2e6d1b16-40bd-4c46-bee1-269b8a1710a4\"}\n[stderr]\nC:\\Program Files\\Python310\\lib\\site-packages\\langgraph\\checkpoint\\base\\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.\n  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer\n[usage] model=workbuddy/hy4flash-free prompt=1502 completion=2955 total=4457\n**assistant [peer=github.com-tyvt-skills]**: 审核通过（verdict=pass, score=82, p0_count=0），3 条 P1 均为收紧建议（concise-report 需 golden 对照验证判据区分力、不新增 check 类型以免破坏不变量、提交核对去掉裸 `.`）。这些我在实施时遵守。\n\n先确认 approved 计划的 frontmatter 格式，再提交人工确认。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/重构实施与提交方式确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12，用户确认按含 P1 收紧项的方案实施 skill A/B 评测重构，并把提交方式改为「提交并推送」，覆盖此前「仅本地」的确认。助手据此先回填 approved frontmatter（沿用审核返回的 approved_sha256 原值），确认批准态元数据含 status: approved、human_confirmed: true、approved_sha256、risk、review_override、session、title，然后开始实施。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: <path>D:\\plan\\skills\\session-5b962bbf-be0c-42f2-a4cf-3d5a9314ef43.md</path>\n<type>file</type>\n<content>\n1: ---\n2: status: approved\n3: human_confirmed: true\n4: approved_sha256: 6f6d9c3603cf6bddde85a0af3619d33561a5169ebe92a5872823bccdae91dd70\n5: risk: low\n6: review_override: false\n7: session: session-5b962bbf-be0c-42f2-a4cf-3d5a9314ef43\n8: title: skill A/B 评测重构——任务成败判据 + 四臂 + 每 skill 差异化场景\n9: ---\n10:\n11: # skill A/B 评测重构\n12:\n\n(Showing lines 1-12 of 48. Use offset=13 to continue.)\n</content>\n**assistant [peer=github.com-tyvt-skills]**: 审核通过。现在提交人工确认（plan 确认轮一次问清：是否按 P1 收紧项实施 + 提交方式）。\n**user [peer=github.com-tyvt-skills]**: {\"answers\":[{\"id\":\"confirm_plan\",\"selected\":[\"确认实施（含 P1 收紧项）（推荐）\"]},{\"id\":\"commit_mode\",\"selected\":[\"提交并推送\"]}]}\n**assistant [peer=github.com-tyvt-skills]**: 确认实施（含 P1 收紧项），提交方式更新为**提交并推送**（用户本轮改写，覆盖旧\"仅本地\"确认）。先回填 approved frontmatter（审核返回的 sha 原值），再动手。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/评测卡集与技能文档改动.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12，在 skill A/B 评测重构实施中：更新最后一条 todo 的提交方式为「提交并推送」；对 worktree-snapshot/SKILL.md 做局部编辑，补充显式指出句并保留既有约束；重做 concise-report 卡集，按审核 P1 意见让 task 不再泄露完整 JSON 模板，改用「产物文件 + 结构化字段」判据以区分精简与复述，先改 P1/P2/P3 三张正例卡。随后上下文达 1.02M 触发 P0 硬交接，按指令加载 session-handoff skill 并打包，不在本会话继续实施。\n# 2026-12-12 (Saturday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 先更新最后一条 todo 的提交方式（用户本轮改为\"提交并推送\"），然后改 worktree-snapshot SKILL.md（已整读 19 行，局部 edit）。\n**user [peer=github.com-tyvt-skills]**: The file D:\\plan\\skills\\session-2e6d1b16-40bd-4c46-bee1-269b8a1710a4.md has been updated successfully.\n**assistant [peer=github.com-tyvt-skills]**: 改 worktree-snapshot SKILL.md（局部 edit，补显式指出句，保留既有约束）。\n**user [peer=github.com-tyvt-skills]**: The file D:\\repository\\skills\\worktree-snapshot\\SKILL.md has been updated successfully.\n**assistant [peer=github.com-tyvt-skills]**: 现在重做 concise-report 卡集。按审核意见：task 不泄完整 JSON 模板，改用「产物文件 + 结构化字段」判据，让 A（精简）与 D（复述）能区分。先看现有 task 模式与 verify 能力，用 edit 改 6 卡。先改 P1/P2/P3 三张正例。\n**user [peer=github.com-tyvt-skills]**: The file D:\\repository\\skills\\skill-ab-bench\\cards-v2.json has been updated successfully.\n**assistant [peer=github.com-tyvt-skills]**: 触发 P0 硬交接（1.02M）。按指令立即加载 session-handoff skill 并打包，不在本会话继续实施。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

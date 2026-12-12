@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-bc9e07e1-f574-4d0f-b1eb-72e7fc704238/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T13:09:18.269894+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop47交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop47 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道链 2026-12-11 21:03 第47跳判活健康、持续写入但未收敛，召回抽查通过并准备按第9节交接下一跳。\n\n## 链元信息与验收\n- chain_id=多仓库记忆提取管道，hop=47，下一跳48；不设 maxHops、禁标「最后一跳」，终止只看第6节未完成项清空，与跳数无关。\n- 依据交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop46-20261211-2100.md`；工作目录 D:\\repository\\skills\\scripts\\memory-pipeline。\n- 原始目标「直接开始分仓库批量跑」、逐仓决策记忆全量提取；验收＝written=0 收敛（loop status=converged）、每批抽查召回通过、消费层不退化。\n\n## 未完成项与判活口径\n- 判活+续跑至 written=0：用 loop/guard state、writer 4328、ov.exe 子进程（看 ppid=4328 的 dedup search）、pipeline mtime/counts 判活并复用守候脚本起批；stdout 缓冲致 STALL 假阳性，不据 stdout/瞬时 mtime 判卡死，禁并发第二写进程。\n- 每批抽查 `agent_recall_rerank.py \"<repo> <cat> 决策\" --json` 查 find_count/rank；recall_diagnose 每3–5批（hop27 已清零后再计、有批次完成且到阈值再跑）；召不回先查写路径 `extract_decisions.py:228` 再查 scope（--scope/NARROW_SCOPE），不先怀疑索引。\n- 失败 sha `3f7afb4afcee2f4ca2c6a2a60a75feb2eb1b3c0e` 由 cn_password 规则拦为 skipped，除非显式要入库才另议脱敏改写，当前不动。\n\n## 本跳判活与抽查\n- 21:03 判活：loop 36516（心跳21:03:21）status=phase1-wait-prior、counts=2290（hop46末2268，+22）；writer 4328（17:17:57起）、guard 26068（19:26:03起）、watchdog 10808（17:17:56起）均存活，guard state mtime=21:03:05。\n- ov.exe 子进程28800（ppid=4328，21:03:11起）与30300（ppid=39540）跑 dedup_key:deploy_env:4ba9903b7b6950fa（hop46 为 config:37833ede21dc2248），说明 writer 在推进不同类别 dedup 检查、非挂起。\n- pipeline state mtime=21:02:48、bytes=259479（hop46 为 257238）；counts 与 state 均前进，未收敛。\n- 召回抽查通过：zhi2-web-admin bug_fix 决策 find_count=12、grep_expand=8、rerank rank_baseline 14→rank_rerank 1，与 hop16起基线一致，消费层未退化。\n- recall_diagnose 本跳跳过：仍 phase1 等待期、无新 phase2 批次完成，未到每3–5批阈值。\n\n## 续接与限制\n- 第3节已完成项禁止重跑：hop18 `--limit 25` 每仓上限语义与失败 sha 定论、hop19–45 判活口径与抽查方法，只做增量判活与抽查。\n- 交接下一跳：target=new、无 maxHops、30秒内启动；schedule_create 用 DTSTART 当前本地时刻+约15秒（Asia/Shanghai，Get-Date 现算现用）、RRULE:FREQ=DAILY;COUNT=1、一次性投递；prompt 仅四项——交接文档路径、读第9节、chain 元信息（禁带 maxHops）和一句目标。\n- 本跳未改仓库代码、未起新写进程、未提交；过程产物落 `$env:TEMP`。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,8 +1,3 @@
----
-audit_status: valid
-last_checked: 2026-11-26T23:42:41+08:00
-verdict_note: A-16-Byte-String/A-16-Byte-keyVal 在产品2.0 passwordEncrypt.js 命中。
----
 # 苏住房后端
 苏住房（苏州住房）物业系统多模块 Maven Spring Cloud 后端项目，位于 D:\repository\苏住房后端。
 
@@ -17,6 +12,7 @@ verdict_note: A-16-Byte-String/A-16-Byte-keyVal 在产品2.0 passwordEncrypt.js 
 - 密码须AES/CBC/PKCS5Padding加密 KEY=`A-16-Byte-keyVal` IV=`A-16-Byte-String` Base64；明文致NPE
 - 服务间Feign须带zhi-project-id头，缺失报MissingRequestHeaderException致"获取用户失败"
 - 2026-11-03联调login 9211用{{ov_privacy:ambiguous}}报NPE因common-framework处test profile连test DB无账号
+- 审计备注：A-16-Byte-String/A-16-Byte-keyVal 在产品2.0 passwordEncrypt.js 命中。
 
 ## 数据库与运行
 - 达梦测试库「苏住房测试」dameng.v2.suzhufang.shiqu.suzhou.test.zhi.com:5236；SYS_USER含{{ov_privacy:ambiguous}}(USER_ID=1)密码BCrypt空
@@ -27,12 +23,13 @@ verdict_note: A-16-Byte-String/A-16-Byte-keyVal 在产品2.0 passwordEncrypt.js 
 - 须-Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8防Nacos UTF-8中文GBK解析失败
 - 中文路径jar需用workdir相对路径 -jar zhi2-property-server.jar
 
+
 <!-- MEMORY_FIELDS
 {
   "category": "项目",
   "name": "su_housing_backend",
-  "source_extraction_id": "2fb6b09cc6b04eb5bada4090400fbd04",
-  "version": 8,
+  "source_extraction_id": "0c43f93be41441d4b7ac991adb2cd802",
+  "version": 9,
   "memory_type": "entities"
 }
 -->

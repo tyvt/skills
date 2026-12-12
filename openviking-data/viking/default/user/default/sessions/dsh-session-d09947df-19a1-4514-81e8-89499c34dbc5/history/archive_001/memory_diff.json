@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d09947df-19a1-4514-81e8-89499c34dbc5/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T14:57:27.835552+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop88交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop88 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道链于 2026-12-11 22:49–22:52（管线本地）接续 hop87 第9节执行 hop88 判活与召回抽查，仍处 phase1 守候未收敛，未起第二写进程。\n\n## 承接与目标\n- 由 hop87 交接第9节定时接续触发；hop87 未完成项非空（phase1-wait-prior、writer 25360 存活、counts=2909 未收敛）转 hop88；不设 maxHops。\n- hop87 交接已落盘并排程 hop88：schedule-eefe375d-58ce-44bb-a9c2-e441a1c926d8 @2026-12-11 22:49:56 Shanghai target=new。\n- 原始目标：逐仓决策记忆全量补提至 written=0 收敛；每批 agent_recall_rerank 抽查；recall_diagnose 每3–5批。\n- 本跳纯判活+抽查：未改仓库代码、未起第二写进程、未提交、构建未执行；禁重跑 hop18–86 判活与守候契约、hop67 recall_diagnose（hop87 未达增量门槛不重跑）。\n\n## 判活状态\n- 约22:49–22:52：PID 26068/36516/25360 存活，单一写进程 25360（`extract_decisions.py --cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25`）。\n- loop=phase1-wait-prior、counts=2909、hb=2026-12-11 22:49:55、nextPid=null；guard=next-running、nextPid=25360、hb=22:50:08。\n- extract_state：done_sha=466、category_done=2443、counts=2909、mtime=2026-12-11 22:48:47；顶层键 done_sha/decisions/category_done/category_keys，pending 三项均 None。\n- 收敛判据 counts=len(done_sha)+len(category_done)；phase1 在 prior guard(26068) 或 writer 存活时属正常守候，不以 counts 单字段判卡死。\n\n## 抽查与写入\n- 召回抽查 query `common-utils bug_root_cause`（scope=entities/bug_root_cause/）→ find_count=11、grep_expand_count=13、uris_top=12；首条 rerank rank_baseline1→rank_rerank1、path_score=0.6667、title_score=0.0。\n- 误用 `--query` 参数报 unrecognized arguments；正确用法为位置参数 query；token-guard 截断结果需 p0_log_read 窄读；agent-guard 拒绝未指定/工作区根 grep。\n- 两次 `ov write .../common-utils-048defb2-bug_fix.md --wait` 报 OpenViking Request Timeout；随后健康检查显示 OpenViking healthy（storage: VikingFS）；writer 25360 自 2026-12-11 21:10:36 存活、CPU=4.3。\n\n## 契约与接续\n- 守候 `$env:TEMP\\mempipe-hop15-guard.ps1`、`$env:TEMP\\mempipe-hop16-loop.ps1`；pipeline `D:\\repository\\skills\\scripts\\memory-pipeline`；priorGuard=26068。\n- loop 脚本：guard/writer 存活时 phase1 每30s 守候，清空后 phase2 启动 extract_decisions.py（--wait --limit 25），after<=before 即 converged。\n- 未完成：续跑至 converged（禁第二写进程）；每批抽查召回；converged+抽查通过→终止不排程；较 hop67 满3–5批再 recall_diagnose。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop87交接.md",
+                "memory_type": "entities",
+                "before": "# 多仓库记忆提取管道 hop87 交接\ngithub.com-tyvt-skills 于 2026-12-11 22:49 准备沿用既有模板写出多仓库记忆提取管道 hop87 交接文档，写入被 orchestrator-gate 拦截，待补写。\n\n## 交接安排\n- 计划沿用同一 hop 交接模板新建 hop87 交接文档，目标路径为 D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop87-20261211-2249.md。\n\n## 写入阻塞\n- 首次 write 被 orchestrator-gate 拦下：编码/样式改动必须先出计划再落盘。\n- 本会话尚未用 todo_write 列出计划，需先用 todo_write 列出本轮要改的文件与步骤（多步标 in_progress/pending）再重试编辑；全项目任何 cwd 首次落地改动前均要求先出计划；截至会话结束交接文档尚未落盘。",
+                "after": "# 多仓库记忆提取管道 hop87 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道 hop87 交接文档于 2026-12-11 22:49 首次写入被 orchestrator-gate 拦截，随后落盘并在 hop88 接续时被读取，hop88 已排程。\n\n## 交接安排\n- 沿用同一 hop 交接模板新建 hop87 交接文档，目标路径 D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop87-20261211-2249.md。\n- 交接正文要点：hop87 定时接续读 hop86 第9节；未完成项非空（phase1-wait-prior、写进程 25360 存活、extract_state counts=2909 未收敛）转 hop88；不设 maxHops。\n- 本跳纯判活+抽查，未改仓库代码、未起第二写进程、未提交、构建未执行。\n- hop87 抽查 `common-framework bug_root_cause` → find_count=11、grep_expand_count=7、uris_top=12；hop86 抽查 estate-manage bug_root_cause → find_count=12、uris_top=12。\n\n## 写入阻塞与排程\n- 首次 write 被 orchestrator-gate 拦下：编码/样式改动必须先出计划再落盘；需先用 todo_write 列出本轮要改的文件与步骤（多步标 in_progress/pending）再重试编辑。\n- hop87 交接已落盘并排程 hop88：schedule-eefe375d-58ce-44bb-a9c2-e441a1c926d8 @2026-12-11 22:49:56 Shanghai target=new；第9节接续指令为读第6节、不重跑第3节。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

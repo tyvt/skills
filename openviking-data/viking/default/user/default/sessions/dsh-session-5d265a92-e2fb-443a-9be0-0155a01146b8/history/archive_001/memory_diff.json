@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-5d265a92-e2fb-443a-9be0-0155a01146b8/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T10:01:58.577085+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/苏州房地产检测v3后端仓库运行段判活取证.md",
+                "memory_type": "entities",
+                "after": "# 苏州房地产检测V3后端仓库运行段判活取证\n这是 github.com-tyvt-skills 于 2026-12-12 17:58（Asia/Shanghai）在多仓库记忆提取管道 run 阶段对仓库 苏州市房地产检测V3后端仓库 执行的 watchdog 监听段判活，TICK3–4 冻结在 idx41 但父子进程均存活。\n\n## 监听段与状态\n- watchdog 监听段 TICK 3/8–4/8（17:58:20、17:58:50）parentAlive=True、childAlive=True。\n- done-dry=56、done-run=41；state 为 phase=run、status=running、repo=苏州市房地产检测V3后端仓库、idx=41/total=55、heartbeatAt=2026-12-12T17:57:31.1242992+08:00、writtenTotal=643。\n- 两段 TICK 的 state 完全一致，未出现推进。\n- 子进程命令为 `C:\\Program Files\\Python310\\python.exe scripts\\memory-pipeline\\extract_decisions.py --only 苏州市房地产检测V3后端仓库 --wait`，状态 running。\n\n## 判活判断\n- 本段处于 run（实际写）阶段，writtenTotal=643 表明写入已发生。\n- 助手判断：TICK3–4 冻结在 idx41 与之前「苏州市区苏服办」模式一致，单仓 `--wait` 会停留约 2–3 分钟；父/子均存活属正常轮转。\n- 助手建议继续监听剩余 4 tick。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop36接续.md",
+                "memory_type": "entities",
+                "before": "# 多仓库记忆提取管道扩仓 hop36 接续\ngithub.com-tyvt-skills 的扩仓链于 2026-12-12 承接 hop35 交接，只读复核 runner 存活并挂 watchdog 监听；runner 持续停在 苏州市房地产监测 慢仓、计数未推进，§4 未清空需后续跳接续。\n\n## 链与继承\n- chain_id=多仓库记忆提取管道扩仓，hop=35→36（本跳＝hop36）；不设 maxHops，终止只看第 4 节待办清空。\n- 交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道扩仓-hop35-20261212-1536.md`（43 行）：hop35 经 watchdog TICK 1–8（15:33:02→15:36:33）把 runner 从 idx45 推进到 idx47、done-dry 45→47；hop36 从 §4 第 1 项续跑 batch3 起。\n- 首次探索触发 explore-outsource guard（P0-2 先派只读子代理）；orchestrator op:full 报「编排失败」，改用带 offset/limit 窄读分页读完全文，勿重试 orchestrator。\n\n## 判活状态\n- job_list 无后台 job（hop35 watchdog pwsh-cb68fce4b9b54dda 已 WATCH_DONE 随会话消失，无需停旧）。\n- state=phase:dry/status:running/repo:苏州市房地产监测/idx:47/total:55/hb:2026-12-12T15:34:24.3722694+08:00/writtenTotal:0；done-dry=47/done-run=1。\n- 父 pwsh PID 10472 存活（启动 13:38:29）；子 python PID 25584（PPID=10472，`--only 苏州市房地产监测 --dry-run`）存活；PID 26008 `ov.exe search dedup_key:bug_fix:acf38c040d7fcea1 --limit 3` 去重活动；PID 27560 ov-server（PPID 37432）属其它会话勿杀。\n- 按 §4.1 存活则禁另起并行写进程，未重跑、未另起写进程、未改代码、未提交。\n\n## 监听结果\n- 新起只读 watchdog job pwsh-f12a71ef18bc406b，复用 `$env:TEMP\\mempipe-hop27-probe.ps1`（parentPid=10472，8 tick×30s），按 ~30s 分段 job_output 交替 timeout 监听避免重复告警。\n- TICK 1–6（15:39:44→15:42:14）parentAlive/childAlive=True、单写进程、命令行恒为 `--only 苏州市房地产监测 --dry-run`；done-dry=47/done-run=1、state 与 heartbeat 15:34:24 全程未变，仍停在 苏州市房地产监测；约 8 分钟略超常规慢仓（§8 约 6–7min），但 dedup 活跃属处理中非假死，未干预。\n\n## 下一步与约束\n- §4 未清空（Phase A dry 47/55、Phase B 1），存活 runner 仅挂 watchdog + 半分钟 job_output 监听，先 job_list 核实停旧再起新；已死才幂等重跑 `$env:TEMP\\mempipe-expand-batch3.ps1`。\n- 后续跳 chain_id 不变、不写 maxHops、DTSTART 用 Get-Date 现算 +10~20 秒、target=new；第 4 节清空才回报完成。\n- build/test 未执行（非前端、无项目代码改动，build-gate 误报注明「未执行+原因」）；P3 过程产物清理待端到端完成后收尾。",
+                "after": "# 多仓库记忆提取管道扩仓 hop36 接续\ngithub.com-tyvt-skills 于 2026-12-12 承接 hop35 交接执行扩仓链 hop36，只读复核 runner 存活并挂 watchdog，runner 停在 苏州市房地产监测 慢仓未推进。\n\n## 链与继承\n- chain_id=多仓库记忆提取管道扩仓，hop=35→36（本跳＝hop36）；不设 maxHops，终止只看第 4 节待办清空。\n- 交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道扩仓-hop35-20261212-1536.md`（43 行）：hop35 经 watchdog TICK 1–8（15:33:02→15:36:33）把 runner 从 idx45 推进到 idx47、done-dry 45→47；hop36 从 §4 第 1 项续跑 batch3 起。\n- 首次探索触发 explore-outsource guard（P0-2 先派只读子代理）；orchestrator op:full 报「编排失败」，改用带 offset/limit 窄读分页读完全文，勿重试 orchestrator。\n\n## 判活状态\n- job_list 无后台 job（hop35 watchdog pwsh-cb68fce4b9b54dda 已 WATCH_DONE 随会话消失，无需停旧）。\n- state=phase:dry/status:running/repo:苏州市房地产监测/idx:47/total:55/hb:2026-12-12T15:34:24.3722694+08:00/writtenTotal:0；done-dry=47/done-run=1。\n- 父 pwsh PID 10472 存活（启动 13:38:29）；子 python PID 25584（PPID=10472，`--only 苏州市房地产监测 --dry-run`）存活；PID 26008 `ov.exe search dedup_key:bug_fix:acf38c040d7fcea1 --limit 3` 去重活动；PID 27560 ov-server（PPID 37432）属其它会话勿杀。\n- 按 §4.1 存活则禁另起并行写进程，未重跑、未另起写进程、未改代码、未提交。\n\n## 监听结果\n- 新起只读 watchdog job pwsh-f12a71ef18bc406b，复用 `$env:TEMP\\mempipe-hop27-probe.ps1`（parentPid=10472，8 tick×30s），按 ~30s 分段 job_output 交替 timeout 监听避免重复告警。\n- TICK 1–6（15:39:44→15:42:14）parentAlive/childAlive=True、单写进程、命令行恒为 `--only 苏州市房地产监测 --dry-run`；done-dry=47/done-run=1、state 与 heartbeat 15:34:24 全程未变，仍停在 苏州市房地产监测；约 8 分钟略超常规慢仓（§8 约 6–7min），但 dedup 活跃属处理中非假死，未干预。\n\n## 下一步与约束\n- §4 未清空（Phase A dry 47/55、Phase B 1），存活 runner 仅挂 watchdog + 半分钟 job_output 监听，先 job_list 核实停旧再起新；已死才幂等重跑 `$env:TEMP\\mempipe-expand-batch3.ps1`。\n- 后续跳 chain_id 不变、不写 maxHops、DTSTART 用 Get-Date 现算 +10~20 秒、target=new；第 4 节清空才回报完成。\n- build/test 未执行（非前端、无项目代码改动，build-gate 误报注明「未执行+原因」）；P3 过程产物清理待端到端完成后收尾。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

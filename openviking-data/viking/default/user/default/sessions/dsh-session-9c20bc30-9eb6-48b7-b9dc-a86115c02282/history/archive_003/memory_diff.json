@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-9c20bc30-9eb6-48b7-b9dc-a86115c02282/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T08:06:21.277200+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-huaian-all-cunliangfang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/project/淮安存量房zhi2-web-admin.md",
+                "memory_type": "entities",
+                "after": "# 淮安存量房 zhi2-web-admin\n淮安存量房业务的前端后台项目，用于预售资金监管等业务的缺陷修复与调试。\n\n## 项目信息\n- 本地代码路径为 `D:\\repository\\淮安存量房\\zhi2-web-admin`；预售协议调试文件为 `src/views/v1/presale/stock/agreement/detail.vue`\n- GitLab 项目标识为 `gitlab.zhi.com-zhi-huaian-all-cunliangfang-fe-zhi2-web-admin-h5-g-unlimited`\n- `.env` 中 `VITE_APP_PROXY_ADDRESS` 为 `http://unlimited.g.h5.admin.web.v2.cunliangfang.all.huaian.dev.zhi.com`\n\n## 部署环境\n- 部署面板（registry）没有“淮安存量房”条目，查询 project='cunliangfang' env='uat' 返回“未找到环境记录”\n- 2026-12-11 尝试用 agent-browser 访问该 dev 地址复现，被 net::ERR_BLOCKED_BY_CLIENT 阻止\n- 业务库中查询 SYS_DICT_DATA 字典表失败（无效的表或视图名）\n\n## 监管类型计算现状\n- 2026-12-11 代码分析：detail.vue 用 `@change=\"setregulatory\"` 处理监管类型下拉，@input/@blur 调 moneyCalculation，但没有对 form.regulatoryType 的 watch\n- 监管金额输入 disabled 条件为 `!form.contractAmount || String(form.regulatoryType) !== '1'`\n- 兄弟项目 bankConfirm/detail.vue 也用到 setregulatory 和 moneyCalculation\n- 2026-12-11 会话开始时已有修复提交 `d76894666`"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/regulatory_amount_calc.md",
+                "memory_type": "entities",
+                "before": "---\r\naudit_status: valid\r\nlast_checked: 2026-11-28T15:16:32+08:00\r\nverdict_note: 淮安存量房 agreement/detail.vue 源码命中 moneyCalculation/regulatoryAmount/transferAmount，金额计算修复属实\r\n---\r\n# 监管划转金额计算修复\r\n淮安存量房 zhi2-web-admin 中协议详情页监管划转金额计算的已知缺陷与修复约定。\r\n\r\n## 问题背景\r\n- 全额监管切部分监管时 regulatoryAmount 未清空，且 watch 浅监听未触发重算，导致 transferAmount 错误。\r\n- 主要问题文件为 zhi2-web-admin/src/views/v1/presale/stock/agreement/detail.vue。\r\n\r\n## 修复方案\r\n- setregulatory 增加部分监管分支：从全额监管切换到部分监管时，若 regulatoryAmount === contractAmount，清空监管金额，避免自行划转金额仍为 0。\r\n- watch 改为字段级监听：监听 form.contractAmount 与 form.regulatoryAmount，金额变化时自动重算。\r\n- moneyCalculation 按监管类型计算：部分监管（\"1\"）时 transferAmount = contractAmount - regulatoryAmount；全额监管（\"2\"）时 transferAmount = 0。\r\n- 触发时机补充：getDetail() 加载数据后调用 moneyCalculation()；监管金额输入框增加 @input 实时计算；禁用条件改为 String（原文截断）。\r\n\r\n## 涉及文件\r\n- zhi2-web-admin/src/views/v1/presale/stock/agreement/detail.vue\r\n- zhi2-web-admin/src/views/v1/presale/stock/bankConfirm/detail.vue\r\n- zhi2-web-admin/src/views/v1/presale/stock/comprehensiveQuery/detail.vue\r\n- zhi2-web-admin/src/views/v1/presale/stock/agreement/index.vue\r\n\r\n## 验证与归属\r\n- 所属项目：淮安存量房\r\n- 验证证据：extracted source=cursor project=淮安存量房\r\n- 验证证据：src=淮安存量房/002.md；提取来源=cursor，项目=淮安存量房\r\n- 来源会话：c0853ff6-9071-4f61-b126-927718e7cf7e；代码基线：none",
+                "after": "---\r\naudit_status: valid\r\nlast_checked: 2026-12-11T08:02:00+08:00\r\nverdict_note: 2026-12-11 复核确认 agreement/detail.vue 联动已生效，bankConfirm/detail.vue 与 comprehensiveQuery/detail.vue 仍缺联动；Bug 4928 已于 2026-09-29 由 d76894666 修复并 closed\r\n---\r\n# 监管划转金额计算修复\r\n淮安存量房 zhi2-web-admin 中协议详情页监管划转金额计算的已知缺陷与修复约定。\r\n\r\n## 问题背景\r\n- 全额监管切部分监管时 regulatoryAmount 未清空，且 watch 浅监听未触发重算，导致 transferAmount 错误。\r\n- 主要问题文件为 zhi2-web-admin/src/views/v1/presale/stock/agreement/detail.vue。\r\n\r\n## 修复方案\r\n- setregulatory 增加部分监管分支：从全额监管切换到部分监管时，若 regulatoryAmount === contractAmount，清空监管金额，避免自行划转金额仍为 0。\r\n- watch 改为字段级监听：监听 form.contractAmount 与 form.regulatoryAmount，金额变化时自动重算。\r\n- moneyCalculation 按监管类型计算：部分监管（\"1\"）时 transferAmount = contractAmount - regulatoryAmount；全额监管（\"2\"）时 transferAmount = 0。\r\n- 触发时机补充：getDetail() 加载数据后调用 moneyCalculation()；监管金额输入框增加 @input 实时计算；禁用条件改为 String（原文截断）。\r\n\r\n## 涉及文件\r\n- zhi2-web-admin/src/views/v1/presale/stock/agreement/detail.vue\r\n- zhi2-web-admin/src/views/v1/presale/stock/bankConfirm/detail.vue\r\n- zhi2-web-admin/src/views/v1/presale/stock/comprehensiveQuery/detail.vue\r\n- zhi2-web-admin/src/views/v1/presale/stock/agreement/index.vue\r\n\r\n## Bug 与当前状态（2026-12-11 复核）\r\n- Bug 4928 = 资金监管协议详情页「部分监管时自行划转金额应为合同金额−监管金额」；2026-09-29 已由提交 d76894666 修复，状态 closed。\r\n- 当前分支 huaian-all-cunliangfang-dev-v2.2 工作区干净，该修复已在 HEAD 中。\r\n- 2026-12-11 复核：agreement/detail.vue 已具备完整联动（@change=\"setregulatory\" → moneyCalculation()、按 regulatoryType 分支计算、watch form.contractAmount/form.regulatoryAmount、监管金额 @input/@blur），代码层面已生效。\r\n- 真正缺口：bankConfirm/detail.vue:437/467 与 comprehensiveQuery/detail.vue:616/649 的 setregulatory 只处理 val==\"2\" 且不调用 moneyCalculation()，moneyCalculation 也不区分监管类型（恒为 contractAmount−regulatoryAmount），切换监管类型时不重算。\r\n- 字典值 \"1\"/\"2\" 与「部分/全额」对应关系未能核实：查询达梦 Dameng_w6zs 库 keyword=dict 无匹配，扫描 19 张表未见字典表。\r\n- 验证阻塞：站点 unlimited.g.h5.admin.web.v2.cunliangfang.all.huaian.dev.zhi.com 浏览器返回 ERR_BLOCKED_BY_CLIENT，无法实机复现；按规则前端验证须有实机截图证据才能提交或回写禅道。\r\n\r\n## 验证与归属\r\n- 所属项目：淮安存量房\r\n- 验证证据：extracted source=cursor project=淮安存量房\r\n- 验证证据：src=淮安存量房/002.md；提取来源=cursor，项目=淮安存量房\r\n- 来源会话：c0853ff6-9071-4f61-b126-927718e7cf7e；代码基线：none"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

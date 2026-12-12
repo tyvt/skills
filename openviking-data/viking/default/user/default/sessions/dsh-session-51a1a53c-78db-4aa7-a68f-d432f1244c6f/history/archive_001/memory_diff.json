@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-51a1a53c-78db-4aa7-a68f-d432f1244c6f/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T13:07:00.411980+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/pipeline_handoff_hop46.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop46 交接\n这是 github.com-tyvt-skills 于 2026-12-11 对多仓库记忆提取管道进行 hop46 召回抽查、确认链路健康但未收敛并需交接 hop47 的记录。\n\n## 召回抽查\n- 抽查对象是 zhi2-web-admin bug_fix，检索范围为 viking://user/default/memories/entities/bug_root_cause/。\n- find_count=12、grep_expand_count=8、rerank rank 由 14 升至 1，与 hop16–45 基线完全一致。\n- 结论是消费层未退化、链路健康且持续推进。\n\n## 链路状态\n- counts 从 2243 增至 2268（+25），status 仍为 phase1-wait-prior。\n- ov dedup key 由 deploy_env 变为 config。\n- 未完成项非空，链路未收敛。\n\n## 交接与阻塞\n- 按 doc §9 须交接 hop46→hop47，计划写入 D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop46-20261211-2100.md。\n- 写入被 orchestrator-gate 拦截：编码或样式改动必须先出计划再落盘；本会话尚未用 todo_write 列出计划，全项目任何 cwd 首次落地改动前均要求先出计划。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/explore_outsource_rule.md",
+                "memory_type": "entities",
+                "before": "# Explore-outsource 规则\ngithub.com-tyvt-skills 找信息时须先派只读 dsh-explore 子代理的探索外包规则。\n\n## 触发与豁免\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；未知根目录、跨模块、同类批量至少 3 项一律先派，预估连续试错至少 2 次也要先派（agent-guard·exploration 会拦主会话第 3 次同 pattern）；已派子代理则忽略门控错误。\n- 精确 read 或 PowerShell 探测在路径/命令明确时豁免；子代理会话（header.parentSession 存在）整体豁免 agent-guard·exploration，代理内可放开试错。\n- 已知坑：交接文档等已知绝对路径文件，会话内首次 `read` 会被 explore-outsource 门拦截；先派只读子代理满足门禁，再 `read offset/limit` 分段读即可拿到正文（2026-12-11 验证）。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档，正文可能乱码且只显示开头，子代理拒绝逐字转述；不要依赖该输出取原文。\n- 已知坑：2026-12-11 orchestrator 可能直接报“编排失败”；失败后若目标文件是已知绝对路径，可由主控改用精确 read/pwsh 局部读取。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录。\n- 多对象并行用 workflow 或多个 teammate 同时派发，主控不串行；无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位、返回文件:行号与摘要、不修改文件。\n- 触发 `ORCHESTRATION_REQUIRED` 时宿主不得直跑；`op:\"full\"` 会 generate_command→security_guard→_run_pwsh，真实执行并回传 exit/stdout/stderr，`op:\"tool\"` 只做纯文本加工。\n\n## 主控限制\n- 子代理产出与主收均不超过 30 行（超过即新一轮上下文污染）：输出命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到写未命中与已排除关键词，不盲搜。拿到行号后用 offset/limit 局部读、不整读（>300 行会被 agent-guard·exploration 规则1 拦截）。\n- `grep` 必须指定具体 path、不能用工作区根，include 只写一个 glob；`glob` 不得指向受保护容器本身或其上层，改填具体子目录和扩展名；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。",
+                "after": "# Explore-outsource 规则\ngithub.com-tyvt-skills 找信息时须先派只读 dsh-explore 子代理的探索外包规则（P0-2）。\n\n## 触发与豁免\n- 本会话首次探索、未知根目录、跨模块、同类批量≥3、预估连续试错≥2 一律先派只读子代理；已派则忽略门控。agent-guard·exploration 会拦主会话第 3 次同 pattern。\n- 精确路径的 read/PowerShell 探测豁免；子代理会话（header.parentSession 存在）整体豁免 agent-guard·exploration，代理内可放开试错。\n- 已知坑：已知绝对路径文件在会话内首次 `read` 会被 explore-outsource 门拦截，须先派只读子代理再用 `read offset/limit` 分段读才拿到正文（2026-12-11 验证）。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档会乱码且只显开头、拒绝逐字转述，勿依赖其输出；2026-12-11 orchestrator 也可能直接报“编排失败”，此时已知绝对路径可改由主控精确 read/pwsh 局部读取。\n\n## 派发方式\n- Team Lead 用 `spawn_teammate`（context: fresh）派只读代理，prompt 只用 read/grep/glob/pwsh，写明业务目标与具体绝对根目录。多对象并行用 workflow 或多个 teammate，主控不串行。\n- 编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位、返回文件:行号与摘要、不修改文件。\n- 触发 `ORCHESTRATION_REQUIRED` 时宿主不得直跑；`op:\"full\"` 走 generate_command→security_guard→_run_pwsh 真实执行并回传 exit/stdout/stderr，`op:\"tool\"` 只做纯文本加工。\n\n## 主控限制\n- 产出 ≤30 行（超长即新污染）：命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到写“未命中+已排除关键词”，不盲搜。拿到行号后 offset/limit 局部读、不整读（>300 行被 agent-guard·exploration 规则1 拦）。\n- `grep` 指定具体 path、不用工作区根、include 只一个 glob；`glob` 填具体子目录和扩展名、不指向受保护容器或其上层；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

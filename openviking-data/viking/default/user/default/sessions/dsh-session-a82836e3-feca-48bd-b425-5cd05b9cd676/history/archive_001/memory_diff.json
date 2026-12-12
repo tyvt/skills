@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-a82836e3-feca-48bd-b425-5cd05b9cd676/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T09:08:50.817786+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/项目/skill_ab_bench.md",
+                "memory_type": "entities",
+                "after": "# skill A/B 评测重构项目\ngithub.com-tyvt-skills 在 DSH 工作区进行的 skill A/B 评测重构任务，把判据从文本命中改为任务成败+行为轨迹并做四臂对照；交接链 chain_id=skill-ab-redesign、maxHops=10。\n\n## 目标与判据\n- 原始目标：把 A/B 判据从「文本命中」改为「任务成败(可 verify)+行为轨迹」，禁用 expected_skill_behavior 子串正则与 outcome_check 单通用词。\n- 四臂对照：A全文/B空/C瘦身/D错误版（每 skill 一类：脚本名错/约束反/触发过宽）；判据对象=产物/结构化值/轨迹，统一委托 verify.py。\n- 每 skill 用 bespoke 差异化场景、多种子 seed=[11,22,33]、报 Wilson 95% CI；每 skill 给四选一结论挂数据（保留全文/瘦身为 C/需修描述指出句/建议删除），报告须诚实标注环境局限。\n\n## 已确认决策与硬约束\n- 三项确认（不得推翻）：env=搭最小 agentic harness（真连网关）、scope=先跑 5 skill pilot、commit=仅本地提交不推送。\n- 硬约束：不改在用 23 个 SKILL.md/junction/preset；「需修描述」要改 SKILL.md 须单独确认；不重启 DSH。\n- 完成判定：5 skill pilot 的 REPORT-v2 产出（四臂成功率+CI+每 skill 四选一结论挂数据）+ 仅提交完成，或用户明示叫停。\n\n## 产物与技术事实\n- 代码位于 `D:/repository/skills/skill-ab-bench/`：cards-v2.json（5 skill×6 卡=30 卡，正例三档+3 近邻负例）、arms-v2.json（四臂）、verify/ 下 verify.py、golden.json、score_v2.py、harness_v2.py、rubric_score.py。\n- verify.py 已修 json_type bug：期望类型键用 `want`（`type` 被判别式占用），selftest 14/14、golden 16/16 通过；harness/rubric/scorer dryrun 与 smoke 跑通聚合。\n- harness 用确定性 mock 工具，报告须标注「任务产物可验证性受控对照」，不冒充真实环境成功率；网关 spent=0 按 token 计费、无金额熔断。\n\n## 已知坑与禁止重做\n- 不要重跑旧 276 全量 / 旧 `cards-pilot.json` / `cards-full.json`（判据失真）；不要退回文本子串判据。\n- 全量 360 调用勿前台静默直跑：后台 + watchdog 半分钟读状态，网关限流用 `-Pilot -Limit N` 分批。\n- PowerShell 复合 `@{...}` 管道给 ConvertTo-Json 易报错，复杂请求体写临时 .ps1（harness 已改 Python 规避）。\n- 探索先派只读子代理；文件集中在 skill-ab-bench 单目录用窄 pwsh/glob，主会话裸 grep/glob 工作区根会被 agent-guard 拦。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/评测基准/skill_ab_bench.md",
+                "memory_type": "entities",
+                "after": "# skill-ab-bench\n位于 D:\\repository\\skills\\skill-ab-bench 的 skill A/B 评测基准目录（非 skill），包含 cards-full.json、运行/打分脚本和 verify/harness_v2.py。\n\n## 基准数据\n- 已有 cards-full.json；原 A/B 全量实验为 46 张卡、repeat=3、组合 276（A=注入 skill，B=不注入），全量结果写入 results/ab-full.json。\n- harness_v2.py 输出 results/ab-v2.json，rows 字段为 card、skill、cat、arm、seed、answer、files、trace、error、pt、ms。\n\n## harness 设计\n- verify/harness_v2.py 是最小 agentic harness：function-calling 循环 + 四臂 + 多 seed，真连 http://127.0.0.1:3425/v1 网关做 tool_calls。\n- 模型为 workbuddy/deepseek-v4.1-flash；SEEDS=[11,22,33]，ARMS=[\"A\",\"B\",\"C\",\"D\"]。\n- 工具是确定性 mock，产物/轨迹可 verify；报告须诚实标注这是“任务产物可验证性受控对照”，非真实环境成功率。\n- BASE 要求：工具可实际执行；任务产物用工具落盘；最终结构化答案用 JSON；其余直接给结论；不输出思考过程。\n\n## 运行方式\n- --dryrun 只打印臂×卡×seed 组合数。\n- --smoke 每 skill 取 1 卡 × 4 臂 × 1 seed（20 调用）。\n- --pilot 跑全 5 skill × 6 卡 × 4 臂 × 3 seed；--pilot --limit 2 截断调用数。\n\n## 工具与 mock\n- 工具：run_shell(cmd)、write_file(path,content)、query_env(project,env)、browser(action,target；open/snapshot/click)、worktree_snapshot()、schedule_create(title,prompt)。\n- query_env 返回 project/env，env=test 时 port=8103、frontend_url=http://127.0.0.1:8103，否则 port=8102。\n- run_shell 返回 `cmd executed: <cmd>`；write_file 写入 files[path] 并返回 `written: <path>`。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技能仓库/tyvt_skills.md",
+                "memory_type": "entities",
+                "before": "# tyvt_skills 仓库\n位于 D:\\repository\\skills 的 DSH 技能仓库，README 按用途分组收录多个 skill 及其它目录。\n\n## Token 与成本治理\n- dsh-token-policy：DSH 会话 token 与编排器路由阈值细则。\n- agent-cost-hygiene：会话 token/成本卫生（读文件、反空转、构建止损）。\n- token-frugal：会话 token 用量审计（按未命中/工作流根因）。\n- token-optimizer：token/成本降本清单。\n- vite-build-profiler：打包慢/包大时先出可视化报告定位真凶。\n\n## 前端交付与工具\n- web-deploy：前端本地交付，禁 dev server，构建后用 nginx UI 部署。\n- deploy-env：多环境本地端口/网关代理查询，命令 `query_env.py <project> <env>`，端口=port_base+env_index。\n- deploy-dashboard-audit：部署看板强制合规审计（缺 conf／网关槽位错配／凭据缺失／网关不通；退出码即门禁）。\n- captcha-recognizer：图片验证码 OCR（算术/文本型），用于自动化登录。\n- tool-call-hygiene：工具调用失败自愈手册 + 失败率审计。\n\n## 协作与记忆\n- zentao-analyzer：禅道 Bug/任务分析与回写、批量查询、周报。\n- openviking-autostart：OpenViking 服务不可用时检测并拉起本机服务。\n\n## 其它目录\n- dsh/：DSH harness 的 cordis 插件集合（agent-guard、cost-meter、mcp-gateway、orchestrator、orchestrator-gate、plan-gate、token-guard、token-models 等），详见各插件 README.md / DESIGN.md。\n- controller-bench/：controller 评测基准（非 skill，含运行/打分脚本）；cursor-model-routing/：Cursor 模型分流测试集与实测矩阵。\n- skill-ab-bench/：skill A/B 评测基准（非 skill，含 cards-full.json 与运行/打分脚本），卡片 46 张、repeat=3、组合 276（A=注入 skill、B=不注入），全量结果写入 results/ab-full.json。\n- 插件型 skill（无本地 SKILL.md，不纳入本地 skill 范围）：diagnose-windows-sandbox-acl、openviking-memory、openviking-rule-search、openviking-skills、ov-experience-memory、ov-memory-doctor。\n- scripts/：OpenViking 记忆快照同步等仓库级脚本。\n- openviking-memory/：OpenViking 记忆库文件级快照备份（git 内，随 git 同步，换机拉取即可用/恢复）；openviking-data/：OpenViking data 全量异地备份（含 memories/peers/sessions/skills/resources + vectordb），scripts/snapshot-openviking-data.mjs 每日同步 `--commit --push`，恢复时复制回 `~/.openviking/data/` 并重启服务。\n- memory-migration-archive/：历史迁移归档；data/：本地数据。",
+                "after": "# tyvt_skills 仓库\n位于 D:\\repository\\skills 的 DSH 技能仓库，README 按用途分组收录多个 skill 及其它目录。\n\n## Token 与成本治理\n- dsh-token-policy：DSH 会话 token 与编排器路由阈值细则。\n- agent-cost-hygiene：会话 token/成本卫生（读文件、反空转、构建止损）。\n- token-frugal：会话 token 用量审计（按未命中/工作流根因）。\n- token-optimizer：token/成本降本清单。\n- vite-build-profiler：打包慢/包大时先出可视化报告定位真凶。\n\n## 前端交付与工具\n- web-deploy：前端本地交付，禁 dev server，构建后用 nginx UI 部署。\n- deploy-env：多环境本地端口/网关代理查询，命令 `query_env.py <project> <env>`，端口=port_base+env_index。\n- deploy-dashboard-audit：部署看板强制合规审计（缺 conf／网关槽位错配／凭据缺失／网关不通；退出码即门禁）。\n- captcha-recognizer：图片验证码 OCR（算术/文本型），用于自动化登录。\n- tool-call-hygiene：工具调用失败自愈手册 + 失败率审计。\n\n## 协作与记忆\n- zentao-analyzer：禅道 Bug/任务分析与回写、批量查询、周报。\n- openviking-autostart：OpenViking 服务不可用时检测并拉起本机服务。\n\n## 其它目录\n- dsh/：DSH harness 的 cordis 插件集合（agent-guard、cost-meter、mcp-gateway、orchestrator、orchestrator-gate、plan-gate、token-guard、token-models 等），详见各插件 README.md / DESIGN.md。\n- controller-bench/：controller 评测基准（非 skill，含运行/打分脚本）；cursor-model-routing/：Cursor 模型分流测试集与实测矩阵。\n- skill-ab-bench/：skill A/B 评测基准目录（非 skill），详见 skill-ab-bench 实体。\n- 插件型 skill（无本地 SKILL.md，不纳入本地 skill 范围）：diagnose-windows-sandbox-acl、openviking-memory、openviking-rule-search、openviking-skills、ov-experience-memory、ov-memory-doctor。\n- scripts/：OpenViking 记忆快照同步等仓库级脚本。\n- openviking-memory/：OpenViking 记忆库文件级快照备份（git 内，随 git 同步，换机拉取即可用/恢复）；openviking-data/：OpenViking data 全量异地备份（含 memories/peers/sessions/skills/resources + vectordb），scripts/snapshot-openviking-data.mjs 每日同步 `--commit --push`，恢复时复制回 `~/.openviking/data/` 并重启服务。\n- memory-migration-archive/：历史迁移归档；data/：本地数据。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

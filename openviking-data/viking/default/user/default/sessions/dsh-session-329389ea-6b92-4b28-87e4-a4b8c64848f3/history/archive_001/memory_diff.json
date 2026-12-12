@@ -1,0 +1,28 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-329389ea-6b92-4b28-87e4-a4b8c64848f3/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T08:12:47.806863+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop41接续.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道扩仓 hop41 接续\ngithub.com-tyvt-skills 的扩仓链于 2026-12-12 承接 hop40 交接文档开始 hop41，开局无后台 job，准备判活续跑 batch3。\n\n## 链与继承\n- chain_id=多仓库记忆提取管道扩仓，hop=40→41；不设 maxHops，终止只看第 4 节未完成项清空。\n- 原始目标：对零覆盖仓扩仓补提，先做门户/苏住房/园区/太仓系，复用现成命令、单写进程、每批抽查；验收＝零覆盖仓 OV 产出记忆＋抽查召回可用。\n- 不重做第 3 节已完成项（batch2 结案、dry-run 取证、runner 构建、hop17–40 存活与监听取证、idx51→54 推进取证）。\n\n## 开局状态与待办\n- 开局 job_list 无后台 job（hop40 watchdog pwsh-abc436e3ff19420f 已 WATCH_DONE 随会话消失）。\n- hop40 末 state=running/phase=dry/idx=54/repo=靖江商品房V0/hb=16:06:17/done-dry=54/done-run=1/writtenTotal=0。\n- 第 4 节待办：续跑 batch3（55 候选仓）；Phase A dry 已到最后一仓 idx54/55，即将转 Phase B 对 keep 仓 --wait 落库，落库后需 OV 召回抽查验收。\n\n## 判活与接续\n- 判存活看父 pwsh PID 10472 加子进程命令行 `--only <repo> --dry-run`（子按仓 respawn、PID 会变，hop40 末子 python 34076）；存活则先停旧再挂 watchdog + 半分钟 job_output 监听，不重跑、不另起写进程。\n- 若父 PID 10472 不在则幂等续跑 `pwsh -File $env:TEMP\\mempipe-expand-batch3.ps1`。\n- 再次触顶或跑完一段按 session-handoff 交接 hop41→42（chain_id 不变、不写 maxHops、DTSTART 用 (Get-Date).AddSeconds(15) 现算、target=new）。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/靖江商品房判活取证.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12 16:06–16:09，多仓库记忆提取管道扩仓链 batch3 到最后一仓 idx=54/55（靖江商品房V0），phase=dry、status=running、heartbeatAt=2026-12-12T16:06:17+08:00、done-dry=54、done-run=1、writtenTotal=0。父 pwsh PID 10472（StartTime 2026-12-12 13:38:29、CPU 4.5）存活；按 'mempipe-expand-batch3' 过滤 python 无结果，因子进程命令行用 `--only <repo> --dry-run`，遂改查 10472 子进程与全部 python：子 python PID 34076（PPID 10472）运行 `extract_decisions.py --only 靖江商品房V0 --dry-run`；dedup ov.exe PID 16548（PPID 24520）执行 `search dedup_key:bug_fix:a9077ccf85a27915 --limit 3`，关联 OV 进程 24520（PPID 34076）、36396（PPID 16548）；openviking-server PID 27560（PPID 37432）属其它会话未处理。判定单写进程存活、dedup 活跃（子进程按仓 respawn、PID 会变），非假死；Phase A dry 停在末仓、Phase B 未开始，链路继续至 hop41。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === STATE ===\n{\"phase\":\"dry\",\"status\":\"running\",\"repo\":\"靖江商品房V0\",\"idx\":54,\"total\":55,\"heartbeatAt\":\"2026-12-12T16:06:17.5474115+08:00\",\"writtenTotal\":0}\n\n=== DONE COUNTS ===\ndone-dry=54\ndone-run=1\n=== PARENT 10472 ===\n\nId          : 10472\nProcessName : pwsh\nStartTime   : 2026/12/12 13:38:29\nCPU         : 4.5\n\n=== PYTHON PROCS (mempipe) ===\n=== NOW ===\n2026-12-12 16:09:04\n**assistant [peer=github.com-tyvt-skills]**: Parent pwsh 10472 alive, but my python filter (matching 'mempipe-expand-batch3') found nothing — the child command line uses `--only <repo> --dry-run`, so let me check children of 10472 and all python procs directly.\n**user [peer=github.com-tyvt-skills]**: === CHILDREN OF 10472 ===\n\nProcessId       : 34076\nParentProcessId : 10472\nName            : python.exe\nCommandLine     : \"C:\\Program Files\\Python310\\python.exe\" scripts\\memory-pipeline\\extract_decisions.py --only 靖江商品\n                  房V0 --dry-run\n\n=== ALL PYTHON PROCS ===\n\nProcessId       : 27560\nParentProcessId : 37432\nCommandLine     : \"C:\\Program Files\\Python310\\python.exe\"  \"C:\\Program Files\\Python310\\Scripts\\openviking-server.exe\" -\n                  -config \"C:\\Users\\Administrator\\.openviking\\ov.conf\"\n\nProcessId       : 34076\nParentProcessId : 10472\nCommandLine     : \"C:\\Program Files\\Python310\\python.exe\" scripts\\memory-pipeline\\extract_decisions.py --only 靖江商品\n                  房V0 --dry-run\n\nProcessId       : 16548\nParentProcessId : 24520\nCommandLine     : \"C:\\Program Files\\Python310\\python.exe\"  \"C:\\Program Files\\Python310\\Scripts\\ov.exe\" search dedup_key\n                  :bug_fix:a9077ccf85a27915 --limit 3\n\n=== OV PROCS ===\n\nProcessId       : 24520\nParentProcessId : 34076\nCommandLine     :\n\nProcessId       : 36396\nParentProcessId : 16548\nCommandLine     :"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

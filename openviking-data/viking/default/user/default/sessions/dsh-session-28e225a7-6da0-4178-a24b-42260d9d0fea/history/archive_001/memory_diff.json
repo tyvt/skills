@@ -1,0 +1,36 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-28e225a7-6da0-4178-a24b-42260d9d0fea/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T14:21:49.002531+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop73交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop73 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道链在 2026-12-11 22:17 进行第73跳判活与交接：链路健康、持续等待写入未收敛，召回抽查通过，目标仍是逐仓决策记忆全量补提至 written=0。\n\n## 链元信息与目标\n- chain_id=多仓库记忆提取管道、hop=73（承接 hop72 交接文档第9节），无 maxHops、禁标最后一跳。\n- 用户原话「直接开始分仓库批量跑」：每批20–30条走正常 write、不加 ov wait=true；每批后 agent_recall_rerank.py 抽查1–2条；召不回先查 write 路径再查 scope；recall_diagnose 每3–5批一次（4锚点 OK_NARROW 口径）。\n- 完成判定=status=converged（after<=before、written=0）且抽查通过，与跳数无关；未收敛触顶则交接 hop73（target=new、≤30s 启动）。\n\n## 本跳判活与抽查\n- 22:17：loop lastHeartbeat=22:17:23、status=phase1-wait-prior、counts=2712（较 hop71 的2706 +6，与 hop72 持平）；guard lastHeartbeat=22:17:37、status=next-running、nextPid=25360。\n- 进程存活：guard 26068（mempipe-hop15-guard.ps1）、loop 36516（mempipe-hop16-loop.ps1）、writer 25360（python `extract_decisions.py --cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25`）。\n- extract_state.json mtime≈22:15:35、bytes=312791（较 hop71 的312008增长）；未起第二写进程、未改仓库代码、未提交。\n- 召回通过：`agent_recall_rerank.py \"zhi2-web-admin bug_fix 决策\" --json` → find_count=12、grep_expand=8、rerank rank_baseline14→rank_rerank1，与 hop16–72 基线一致、消费层未退化。\n\n## 接续清单与已知坑\n- 续跑至 written=0：以 `$env:TEMP\\mempipe-hop16-loop.state.json` 的 status/lastHeartbeat/counts + writer（25360或继任）+ ov dedup 子进程为据；每批抽查；converged+抽查通过即终止不排程。\n- 不重跑已完成项：hop18 `--limit 25` 语义、hop19–72 判活/抽查方法；失败 sha `3f7afb4a…` 由 cn_password 拦 skipped 当前不动；已补跑 recall_diagnose 于 hop60/62/65/67。\n- 首条 PowerShell 判活命令报 ParserError（Unexpected token '}'），改用窄读取到状态；勿据 counts 单字段持平判卡死，严禁并发起第二写进程。\n- agent-guard 拒绝 glob 扫 `D:\\repository\\skills` 受保护根，须改具体子目录 path + 扩展名 pattern；未知根/跨模块探索先派 dsh-explore 只读子代理（P0-2）。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop16循环守候脚本.md",
+                "memory_type": "entities",
+                "before": "# 多仓库记忆提取管道hop16循环守候脚本\ngithub.com-tyvt-skills 于 2026-12-11 落盘并以 pwsh -NoProfile -File 后台启动 $env:TEMP 下的 mempipe-hop16-loop.ps1，用于自动多轮续跑 extract_decisions.py 至 written=0 收敛，闭合 hop17 单批接力断链。\n\n## 部署与配置\n- priorGuard=26068（hop15 守候 PID）；$ErrorActionPreference='SilentlyContinue'。\n- 脚本/日志/state/批次输出均落在 $env:TEMP：mempipe-hop16-loop.ps1、mempipe-hop16-loop.log、mempipe-hop16-loop.state.json、mempipe-hop16-loop-batch.out 与 mempipe-hop16-loop-batch.err。\n- 管道目录 D:\\repository\\skills\\scripts\\memory-pipeline，stateFile=extract_state.json，解释器 C:\\Program Files\\Python310\\python.exe。\n- HB() 写 lastHeartbeat/status/nextPid/counts；L() 写 HH:mm:ss 时间戳日志。\n\n## 循环逻辑\n- Counts()=done_sha.Count+category_done.Count 读 extract_state.json，缺文件或异常返回 -1。\n- WriterAlive() 查 Win32_Process 中 CommandLine 含 extract_decisions.py 的 python.exe。\n- 阶段1：当 PID 26068 存活或 WriterAlive 时每30s记「phase1 wait 30s, prior guard or writer alive」并 HB 'phase1-wait-prior'，清空后 HB 'phase1-clear'。\n- 阶段2：每轮 Start-Process python（--cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25，cwd=scripts\\memory-pipeline）后每30s HB 'batch-running'；after<=before 判 written=0 → HB 'converged' 并 exit 0，否则 HB 'batch-done' 后 sleep 5。\n\n## 运行日志与诊断\n- 2026-12-11 19:45:49–19:49:19 每30s日志均为「phase1 wait 30s, prior guard or writer alive」，阶段1 仍在等 PID 26068 与 writer 退出。\n- 日志被 token-guard 截断：logRef=e34a8f14cd0e4b92a888e13050c7e8fc，需 p0_log_read 窄读（2000字符/40行）。\n- 阶段1 设计意图：先确认旧写进程退出，严禁并发第二个写进程覆盖 extract_state.json。",
+                "after": "# 多仓库记忆提取管道hop16循环守候脚本\ngithub.com-tyvt-skills 于 2026-12-11 落盘并以 pwsh -NoProfile -File 后台启动 $env:TEMP 下的 mempipe-hop16-loop.ps1，用于自动多轮续跑 extract_decisions.py 至 written=0 收敛，闭合 hop17 单批接力断链。\n\n## 部署与配置\n- priorGuard=26068（hop15 守候 PID）；$ErrorActionPreference='SilentlyContinue'。\n- 脚本/日志/state/批次输出均落在 $env:TEMP：mempipe-hop16-loop.ps1、mempipe-hop16-loop.log、mempipe-hop16-loop.state.json、mempipe-hop16-loop-batch.out 与 mempipe-hop16-loop-batch.err。\n- 管道目录 D:\\repository\\skills\\scripts\\memory-pipeline，stateFile=extract_state.json，解释器 C:\\Program Files\\Python310\\python.exe。\n- HB() 写 lastHeartbeat/status/nextPid/counts；L() 写 HH:mm:ss 时间戳日志。\n\n## 循环逻辑\n- Counts()=done_sha.Count+category_done.Count 读 extract_state.json，缺文件或异常返回 -1。\n- WriterAlive() 查 Win32_Process 中 CommandLine 含 extract_decisions.py 的 python.exe。\n- 阶段1：当 PID 26068 存活或 WriterAlive 时每30s记「phase1 wait 30s, prior guard or writer alive」并 HB 'phase1-wait-prior'，清空后 HB 'phase1-clear'。\n- 阶段2：每轮 Start-Process python（--cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25，cwd=scripts\\memory-pipeline）后每30s HB 'batch-running'；after<=before 判 written=0 → HB 'converged' 并 exit 0，否则 HB 'batch-done' 后 sleep 5。\n\n## 运行日志与诊断\n- 2026-12-11 19:45:49–19:49:19 每30s日志均为「phase1 wait 30s, prior guard or writer alive」，阶段1 仍在等 PID 26068 与 writer 退出。\n- 2026-12-11 22:18:23 心跳 status=phase1-wait-prior、nextPid=null、counts=2712；与19:45日志相同，阶段1等待旧写进程/writer退出仍未结束。\n- 日志被 token-guard 截断：logRef=e34a8f14cd0e4b92a888e13050c7e8fc，需 p0_log_read 窄读（2000字符/40行）。\n- 阶段1 设计意图：先确认旧写进程退出，严禁并发第二个写进程覆盖 extract_state.json。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/技能a_b工作区探索约束.md",
+                "memory_type": "preferences",
+                "before": "- 新会话先读第 5 节 chain meta 与第 4 节未完成项，回报目标与待办；续建不重跑 verify.py。\n- 探索先派只读子代理；主会话裸 grep/glob 工作区根会被 agent-guard 拦。\n- pwsh 裸 Get-ChildItem -Recurse 全树扫会被拦，使用窄 pwsh/pattern、单层 -Filter 或 glob 到具体子目录。\n- 复合 PowerShell 内联 @{}... 管道给 ConvertTo-Json 易解析报错；复杂请求体写成临时 .ps1 再执行。",
+                "after": "- 新会话先读第 5 节 chain meta 与第 4 节未完成项，回报目标与待办；续建不重跑 verify.py。\n- 探索先派只读子代理；主会话裸 grep/glob 工作区根会被 agent-guard 拦。\n- pwsh 裸 Get-ChildItem -Recurse 全树扫会被拦，使用窄 pwsh/pattern、单层 -Filter 或 glob 到具体子目录。\n- 复合 PowerShell 内联 @{}... 管道给 ConvertTo-Json 易解析报错；复杂请求体写成临时 .ps1 再执行。\n- 查进程 CommandLine 时勿用 $pid 作循环变量名：PowerShell 中 $PID 是只读内置变量，赋值会报 WriteError: Cannot overwrite variable PID because it is read-only or constant；改用 $procId 等别名。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

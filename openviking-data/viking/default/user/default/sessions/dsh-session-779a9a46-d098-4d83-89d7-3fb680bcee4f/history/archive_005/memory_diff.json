@@ -1,0 +1,40 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-779a9a46-d098-4d83-89d7-3fb680bcee4f/history/archive_005",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T07:40:23.648472+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/ID精度修复验证通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 经 HAR 实测验证租赁合同 detail 请求 payload 从 Number 类型 `{id:2130823810067054600}` 变为字符串 `{\"id\":\"2130823810067054600\"}`，精度丢失修复生效，用户确认验证通过；build:h5 构建退出码 0；后端返回 400 因使用截图中已舍入的测试 ID、非真实记录，不影响 payload 类型修复结论。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: ...Its exact text is:\n\n```text\n[ID精度修复验证] detail 请求 payload (HAR 实测)：\nPOST /leaseContract/c/detail\nBEFORE: { id:2130823810067054600} <Number, 精度丢失>\nAFTER : {id: 0823810067054600} <String, 无精度丢失>\n```\n\nBelow the banner is a centered web/mobile-style page on a light gray background, in Chinese. A blue header reads \"办理进度以系统审核为准\". Under it are two white rounded cards:\n\n1. **办理进度** — contains the text \"共 4 步\".\n2. **申请信息** — a form list with labels on the left and a dash (—) on the right (empty/null values): **房屋坐落**, **行政区划**, **出租方**, **承租方**, **合同签订日期**, **租期**.\n**assistant [peer=D--repository----------H5]**: Screenshot verified valid (green banner + detail page). Here is the real-device verification evidence, followed by the confirmation gate.\n\n**验证结论**：改动后 `detail` 请求 payload 从 `{id:2130823810067054600}`（数值，截图原始 bug）变为 `{\"id\":\"2130823810067054600\"}`（**带引号字符串**），HAR 实测确认。静态构建 `build:h5` 退出码 0。后端返回 400 是因为我用的是截图里那个已被舍入的测试 ID，非真实记录——但 payload 类型修复已被实证。\n\n![验证证据](<C:/Users/Administrator/AppData/Local/Temp/id-precision-fix-verify-20261211-152400.png>)\n...\n**user [peer=D--repository----------H5]**: {\"answers\":[{\"id\":\"verify_confirm\",\"selected\":[\"验证通过，提交改动\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/暂不提交改动决定.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 提交前发现 leaseContractForm.js 含 179 行在途 applicantType 改动、`contractIdPayload` 与 `normalizeApplicantType` 不在 HEAD，且仓库无 origin remote 无法推送、只能本地提交；用户选择暂不提交，将改动留在工作区。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=D--repository----------H5]**: Critical finding before committing: `leaseContractForm.js` contains **179 lines of pre-existing in-flight applicantType changes** beyond my 2 ID-fix edits, and `contractIdPayload` (the main culprit) doesn't exist in HEAD at all. So committing the whole file sweeps in unrelated work whose callers remain uncommitted. Let me check ahead/behind, then decide.\n**user [peer=D--repository----------H5]**: git-ab: git fetch origin master 失败：fatal: 'origin' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.\n\n[exit code: 1]\n**assistant [peer=D--repository----------H5]**: No `origin` remote — push is impossible. Combined with the entanglement (179 lines of pre-existing in-flight changes in the same file, and `contractIdPayload` doesn't even exist in HEAD), I need to verify the remote state before asking the user how to proceed.\n**user [peer=D--repository----------H5]**: --- remotes ---\n--- branch ---\nmaster\n--- last commit ---\n117b843 fix(lease): 备案首页高度扣除导航栏避免整页滚动\n**assistant [peer=D--repository----------H5]**: Before committing, I found a material constraint that changes the scope. Let me verify the exact HEAD vs working-tree state of the two functions to present accurate options.\n**user [peer=D--repository----------H5]**: HEAD contractIdPayload hits: 0\nHEAD applicantType hits: 0\n**assistant [peer=D--repository----------H5]**: I've hit a genuine scope conflict that I can't resolve from the code alone, and committing is semi-permanent. Key facts:\n\n- **No git remote** is configured (`git remote -v` empty) → push is impossible; this can only be a local commit.\n- **`leaseContractForm.js` is heavily entangled**: it already carried 179 lines of pre-existing in-flight applicantType changes before my edits. `contractIdPayload` (the main culprit in the screenshot) and `normalizeApplicantType` **don't exist in HEAD at all** — they're part of the in-flight work. So my two ID fixes cannot be isolated into a clean standalone commit; committing this file sweeps in that unrelated work, which contradicts your \"只提交本次改动、不含其他在途\" instruction.\n\nLet me ask how you'd like to handle it.\n**user [peer=D--repository----------H5]**: {\"answers\":[{\"id\":\"commit_scope\",\"selected\":[\"暂不提交，留在工作区（推荐）\"]}]}"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/entities/handoff_event/rental_h5_handoff.md",
+                "memory_type": "entities",
+                "after": "# 租赁H5 ID字符串精度修复交接\n2026-12-11 苏州市区租赁一件事H5 的 ID 字符串精度修复在 hop1 触发 P0 成本交接文档与排程。\n\n## 触发与文档\n- 等价成本达到 1.10M 时注入 P0 交接指令。\n- hop1 交接文档为 `D:/plan/苏州市区租赁一件事H5/HANDOFF-CHAIN-租赁H5-ID字符串精度修复-hop1-20261211-1537.md`，按 session-handoff 技能要求写成 9 节。\n- 会话时间为 2026-12-11 15:37，下一跳 NEXT 为 20261211T153722。\n\n## 状态与待办\n- 核心修复已完成并验证。\n- 过程产物清理仍待完成。\n- 计划排程并开启 hop2。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技术缺陷/租赁合同id精度问题.md",
+                "memory_type": "entities",
+                "before": "# 租赁合同ID精度丢失问题\n苏州市区租赁一件事 H5 中 leaseContractId 经 Number() 转换造成长整数 ID 精度丢失的缺陷定位与 ID 流排查。\n\n## 缺陷根因\n- 路由参数中的 leaseContractId 是字符串长整数，经 `contractIdPayload` 的 `Number(id)` 转换后被 JS 精度破坏，示例结果 `{id: 2130823810067054600}`。\n- 精度丢失来源为 `src/utils/leaseContractForm.js` 中 `contractIdPayload`（约第 31-36 行）及第 106 行的两处显式 `Number()` ID 转换。\n- 修复方向：leaseContractId 全程按字符串透传，不做 Number 转换。\n\n## 受影响 ID 流\n- 通过路由参数传 ID 的位置：`composables/useLeaseContractDetail.js`（options?.id）、`pages/leaseContract/certificate.vue`（contractIdPayload(options?.id)）、`index.vue`、`repeatRecord.vue`（sourceId 存 options.id）。\n- 使用 draft.leaseContractId 的位置：`stepHouseInfo.vue`（contractIdPayload(draft.leaseContractId)）、`stepAnnex.vue`（submit({ id: draft.leaseContractId })）、`addPersonInfo.vue`（mapPersonalPartyAddPayload(draft.leaseContractId, ...)）。\n- `stores/attachment.js` 的 `toIds()` 取 `f.id || f.uuid`，附件 ID 同样需按字符串处理。\n\n## 关联记录\n- 请求封装见 `租赁合同请求封装`，项目与环境背景见 `story1546_lease_h5`。",
+                "after": "# 租赁合同ID精度丢失问题\n苏州市区租赁一件事 H5 中 leaseContractId 经 Number() 转换造成长整数 ID 精度丢失的缺陷定位与 ID 流排查。\n\n## 缺陷根因\n- 路由参数中的 leaseContractId 是字符串长整数，经 `contractIdPayload` 的 `Number(id)` 转换后被 JS 精度破坏，示例结果 `{id: 2130823810067054600}`。\n- 精度丢失来源为 `src/utils/leaseContractForm.js` 中 `contractIdPayload`（约第 31-36 行）及第 106 行的两处显式 `Number()` ID 转换。\n- 修复方向：leaseContractId 全程按字符串透传，不做 Number 转换。\n\n## 受影响 ID 流\n- 通过路由参数传 ID 的位置：`composables/useLeaseContractDetail.js`（options?.id）、`pages/leaseContract/certificate.vue`（contractIdPayload(options?.id)）、`index.vue`、`repeatRecord.vue`（sourceId 存 options.id）。\n- 使用 draft.leaseContractId 的位置：`stepHouseInfo.vue`（contractIdPayload(draft.leaseContractId)）、`stepAnnex.vue`（submit({ id: draft.leaseContractId })）、`addPersonInfo.vue`（mapPersonalPartyAddPayload(draft.leaseContractId, ...)）。\n- `stores/attachment.js` 的 `toIds()` 取 `f.id || f.uuid`，附件 ID 同样需按字符串处理。\n\n## 修复与验证\n- 2026-12-11 经 HAR 实测验证通过：detail 请求 payload 从 `{id:2130823810067054600}`（Number，精度丢失）变为 `{\"id\":\"2130823810067054600\"}`（字符串，无精度丢失）。\n- 修复实现：`src/utils/leaseContractForm.js` 新增 `normalizeIdString` 统一按字符串承载 ID，`resolveLeaseContractId` 改用它，禁止 Number() 转换。\n- 静态构建 `build:h5` 退出码 0；后端返回 400 因使用截图中已舍入的测试 ID、非真实记录，不影响 payload 类型修复结论。\n\n## 关联记录\n- 请求封装见 `租赁合同请求封装`，项目与环境背景见 `story1546_lease_h5`。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -3,9 +3,11 @@
 
 ## 接口
 - src/api/leaseContract.js：路径前缀 `/leaseContract/c`，数据按登录态隔离、前端不传 userId。
-- 通用接口：loginByTicket、propertyRightVerification、verificationInfo、save、detail、mine、submit、certificate、extensionSave。
+- src/api/dict.js（2026-12-12 新增）：字典查询封装，供 leaseContractForm.js 与 propertyVerify.vue 优先取字典值并回退常量。
+- 通用接口：captcha（/user/captcha）、login（/user/login）、propertyRightVerification、verificationInfo、save、detail、mine、submit、certificate、extensionSave。
 - 分组接口：lessee/lessor 各有 list、add、update、delete；coOwner 有 save、list。
 - save（src/api/leaseContract.js:12）为 request({ url: ${P}/save, data })，applicantType（useIdentityStore，1 出租人 / 2 承租人）作为保存入参。
+- src/utils/leaseContractForm.js：buildPropertyDraftSavePayload(leaseContractId, applicantType, form) 在 :79（产权验证步草稿保存），buildLeaseSavePayload(leaseContractId, applicantType, leaseForm) 在 :158（租赁信息步保存，signDate 在 :163）。
 - src/composables/useLeaseContractDetail.js：详情页用 detail 加载，isRejected 对应「已驳回」、isApproved 对应「已备案」，goCertificate 跳 `/pages/leaseContract/certificate?id=...`。
 
 ## 列表展示
@@ -19,8 +21,8 @@
 {
   "category": "技术模式",
   "name": "租赁合同C端接口映射",
-  "source_extraction_id": "8c1095ce0d6c4db88e9a235e11e3273c",
-  "version": 8,
+  "source_extraction_id": "b3c9421dfa0b4c0b95566722747979f1",
+  "version": 11,
   "memory_type": "entities"
 }
 -->

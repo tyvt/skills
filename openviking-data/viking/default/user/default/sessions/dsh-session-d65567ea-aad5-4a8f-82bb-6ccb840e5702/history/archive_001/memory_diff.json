@@ -1,0 +1,41 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d65567ea-aad5-4a8f-82bb-6ccb840e5702/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T08:58:10.497819+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop49接续.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道扩仓 hop49 接续\ngithub.com-tyvt-skills 于 2026-12-12 16:54–16:55（本地）接续 hop48：复核 Phase B runner 存活、挂只读 watchdog 监听宿迁存量房，链路未收敛。\n\n## 链与判定\n- chain_id=多仓库记忆提取管道扩仓；hop=49（接续 hop48）；不设 maxHops、不标终跳；第4节待办未清空→继续。\n- 完成判定：Phase B 55 仓全部落库 + OV 召回抽查通过；Phase A dry 已 56/56 完成。\n- 开局 cost-meter 预警、job_list 无后台 job；首次整读 handoff 被 explore-outsource 拦，改 pwsh 分段直读（已知坑）。\n\n## 状态与进展\n- 开局 state=phase:run/repo:宿迁存量房/idx:17/total:55/hb:2026-12-12T16:54:05.3274048+08:00/writtenTotal:229；done-dry=56/done-run=17。\n- 较 hop48 末（宿迁交易平台G/idx15/writtenTotal208/done-run15）推进 2 仓：done-run 15→17、writtenTotal 208→229。\n- 父 pwsh PID 10472、子 python PID 15656 `--only 宿迁存量房 --wait`、活跃 ov search dedup_key:bug_fix:1ba69b31585af41d（PID 22068）均存活；未重跑未另起写进程。\n\n## watchdog 与监听\n- hop48 的 watchdog pwsh-0ca75848f13d41b4 已 completed；本跳新起 pwsh-1360c6d66bc8415b，复用 `$env:TEMP\\mempipe-hop27-probe.ps1`（parentPid=10472，8 tick×30s）。\n- TICK1–2（16:54:48、16:55:18）parentAlive/childAlive=True、done-dry=56/done-run=17、state 未变，宿迁存量房 `--wait` 冻结约 1min（§8 慢仓特征，勿因冻结重跑）。\n- 本会话止于 TICK2、链路未收敛，需后续跳继续监听并完成 OV 召回验收。\n\n## 约束与锚点\n- runner 存活期间禁止重跑/另起写进程，只挂 watchdog + 半分钟 job_output 交替 timeout；先 job_list 停旧再起新。\n- 锚点 `$env:TEMP\\mempipe-expand-batch3.state.json`/`done-dry.txt`/`done-run.txt`/`mempipe-hop27-probe.ps1`；计划 approved_sha256=520f0bd0…c40a3eb5a v24 已过 gate 勿重送审。\n- build/test 未执行（非前端、无代码改动）；交接 hop49→50 不写 maxHops、DTSTART 现算 +10~20 秒、target=new。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/宿迁存量房写入进度更新.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12 16:55:48，github.com-tyvt-skills 报告 watchdog 的 TICK 3/8：parentAlive=True、childAlive=True、done-dry=56、done-run=17；state 显示 phase=run、status=running、repo=宿迁存量房、idx=17、total=55、heartbeatAt=2026-12-12T16:54:05.3274048+08:00、writtenTotal=229。子进程命令为 `C:\\Program Files\\Python310\\python.exe` scripts\\memory-pipeline\\extract_decisions.py --only 宿迁存量房 --wait，状态为 running。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: 16:55:48 TICK 3/8 parentAlive=True childAlive=True done-dry=56 done-run=17\n    state={\"phase\":\"run\",\"status\":\"running\",\"repo\":\"宿迁存量房\",\"idx\":17,\"total\":55,\"heartbeatAt\":\"2026-12-12T16:54:05.3274048+08:00\",\"writtenTotal\":229}\n\n    childCmd=\"C:\\Program Files\\Python310\\python.exe\" scripts\\memory-pipeline\\extract_decisions.py --only 宿迁存量房 --wait\n[status: running]"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/脚本/extract_decisions_py.md",
+                "memory_type": "entities",
+                "before": "# extract_decisions.py\nextract_decisions.py 是多仓库记忆提取管道中负责从仓库提交抽取决策与分类记忆的脚本。\n\n## 位置与状态\n- 路径为 `scripts/memory-pipeline/extract_decisions.py`。\n- 2026-12-12 已提交 commit 446f0c6eb，提交信息为“fix(memory-pipeline): 清洗无正文 commit 的 parts[3] 并补全 skipped 归因(SKIP_REASONS)”。\n- 修复共 +49/-2 行，并已推送到 main。\n\n## 关键行为\n- 2026-12-12 新增模块级 SKIP_REASONS={dup,check_fail,write_failed,no_signal}，process_repo 入口按仓清零。\n- 解析改为 len(parts)<3 才丢弃、len==3 补空 body、parts[3].rstrip(\"\\x1f\")。\n- 各跳过点补 SKIP_REASONS 记账，并在两个 return 前断言 skipped 等于各原因合计。\n- main() 每仓打印 reasons=dup/check_fail/write_failed/no_signal。\n\n## 已知注意点\n- 实测为四段输入中空正文 parts[3] 经 strip 后为空，len==3 才是真实分支，不用“3 段 split 缺陷”说法。\n- rec.strip() 会剥掉尾部 \"\\x1f\"，因为 \"\\x1f\".isspace() 为真。\n- dedup_key 过滤单字符词，selftest 区分 subject 必须用多字符 Charlie/Delta。\n- 同一时刻不得启动第二个该脚本。",
+                "after": "# extract_decisions.py\nextract_decisions.py 是多仓库记忆提取管道中负责从仓库提交抽取决策、分类记忆并写入记忆的脚本。\n\n## 位置与状态\n- 路径为 `scripts/memory-pipeline/extract_decisions.py`。\n- 2026-12-12 已提交 commit 446f0c6eb，提交信息为“fix(memory-pipeline): 清洗无正文 commit 的 parts[3] 并补全 skipped 归因(SKIP_REASONS)”。\n- 修复共 +49/-2 行，并已推送到 main。\n\n## 关键行为\n- 2026-12-12 新增模块级 SKIP_REASONS={dup,check_fail,write_failed,no_signal}，process_repo 入口按仓清零。\n- 解析改为 len(parts)<3 才丢弃、len==3 补空 body、parts[3].rstrip(\"\\x1f\")。\n- 各跳过点补 SKIP_REASONS 记账，并在两个 return 前断言 skipped 等于各原因合计。\n- main() 每仓打印 reasons=dup/check_fail/write_failed/no_signal。\n\n## 参数行为\n- `--limit` 参数默认值为 20；真实写入时每个仓库上限为 20 条。\n- dry-run 会绕过 limit 限制，候选数可达 583。\n\n## 已知注意点\n- 实测为四段输入中空正文 parts[3] 经 strip 后为空，len==3 才是真实分支，不用“3 段 split 缺陷”说法。\n- rec.strip() 会剥掉尾部 \"\\x1f\"，因为 \"\\x1f\".isspace() 为真。\n- dedup_key 过滤单字符词，selftest 区分 subject 必须用多字符 Charlie/Delta。\n- 同一时刻不得启动第二个该脚本。"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工具脚本/extract_decisions.md",
+                "memory_type": "entities",
+                "deleted_content": "# extract_decisions.py\nmemory-pipeline 中用于提取决策并写入的记忆流水线脚本。\n\n## 基本信息\n- 路径为 scripts/memory-pipeline/extract_decisions.py\n- 属于 memory-pipeline 决策提取流程\n\n## 参数行为\n- `--limit` 参数默认值为 20\n- dry-run 会绕过 limit 限制（候选数可达 583）\n- 真实写入时每个仓库上限为 20 条"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

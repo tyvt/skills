@@ -1,0 +1,39 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-ff491101-db39-4e93-9997-5ecc92565ab1/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T09:48:39.809406+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/preferences/default user/探索与检索工作流.md",
+                "memory_type": "preferences",
+                "after": "- 未知根、跨模块或批量 3 个以上相似对象的探索，应先派 `dsh-explore` 只读子代理；主控只接收不超过 30 行结论，并用 offset/limit 局部读取；单文件或单模块精确 read/pwsh 可豁免。\n- 若本会话首次探索前尚未派只读子代理，应补派；若已派则忽略该提醒。\n- 已知目录内使用带 path 的窄 grep/glob；主会话禁止裸 grep 探索；面向仓库根的 `glob/grep` 会被 agent-guard 拒绝，应指向具体子目录；受保护容器包括 `D:\\repository` 与 `~/Documents/deepseek-harness`，其自身或上层（如 `C:\\Users\\Administrator`）作为 path 会被拒。"
+            },
+            {
+                "uri": "viking://user/default/memories/preferences/default user/命令执行与编排.md",
+                "memory_type": "preferences",
+                "after": "- 需要真实执行命令、构建或本地检索时，使用 `orchestrate {op:\"full\"}`，因为它会生成命令、通过 security_guard、运行 pwsh 并返回 exit/stdout/stderr；`op:\"tool\"` 只做文本加工，不得用于运行命令、构建或读盘。\n- 一次 `orchestrate {op:\"full\"}` 探索曾返回 \"orchestration failed\"，不要原样重试同一形式。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/技术模式/captcha_recognizer_skill.md",
+                "memory_type": "entities",
+                "after": "# captcha-recognizer 验证码识别技能\ncaptcha-recognizer 是用本地 magpie 视觉网关识别图片验证码（算术型或字母数字文本型）的 DSH 技能，供 Playwright/E2E 与脚本自动登录使用。\n\n## 核心脚本与网关\n- 技能目录 `C:\\Users\\Administrator\\.dsh\\skills\\captcha-recognizer`，核心脚本 `scripts/solve-captcha.mjs` 调 magpie 视觉网关 `http://127.0.0.1:3425/v1/chat/completions`，默认模型 `auto/deepseek-v4.1-flash`（勿用不支持识图的 `auto/hy3`），算术题自动算结果。\n- 环境变量：`CAPTCHA_VISION_MODEL` 默认 `auto/deepseek-v4.1-flash`，`CAPTCHA_GATEWAY_URL` 默认上述地址，`MAGPIE_GATEWAY_KEY` 默认 `magpie`；需 Node ≥ 18（内置 fetch）。\n- 用法：`node scripts/solve-captcha.mjs <图片路径或-> [--vote=K] [--upscale=N] [--model=NAME] [--json]`；支持文件或 stdin base64（可带 data: 前缀），退出码 0 成功、1 失败。\n- 抗噪参数默认已开启：`--vote=K` 默认 3（K>1 时 temperature=0.3，平票按 confidence 优先），`--upscale=N` 默认 2 并与 vote 合并（vote=max(vote,N)）且提示放大细节。\n- `--json` 输出 `answer`（答案）、`raw`（模型原始回显）、`confidence`（high=算式自算 / medium=纯结果或文本 / low=离谱值，answer 可能为空）。\n\n## 登录闭环与目标站点\n- `scripts/captcha-login.mjs` 把取码→识别→登录→判 token→退出封成一条命令：uuid 与图片同源（一次 /code 响应同时给 uuid+base64）、走 stdin base64 不落盘、空答案直接换图不吞 stderr、字段自动探测 data/img/image、默认 --vote=3 --upscale=2。\n- 能用 HTTP 级登录就不用 agent-browser 表单；uni-app 页面若必须填验证码框，用 `type` 键入、不能用 `fill`（v-model 不响应）。\n- 已知目标：苏州市房地产综合服务平台（商品房）`/api/v3.0/code` 返回 `{ code, data: base64图片, captchaOnOff:true, uuid }`，验证码为算术图 `a+b=?`，需填运算结果 + `uuid`。"
+            }
+        ],
+        "updates": [],
+        "deletes": [
+            {
+                "uri": "viking://user/default/memories/preferences/default user/探索工作流.md",
+                "memory_type": "preferences",
+                "deleted_content": "- 未知根、跨模块或批量 3 个以上相似对象的探索，应先派 `dsh-explore` 只读子代理；主控只接收不超过 30 行结论，并用 offset/limit 局部读取；单文件或单模块精确 read/pwsh 可豁免。\n- 若本会话首次探索前尚未派只读子代理，应补派；若已派则忽略该提醒。\n- 已知目录内使用带 path 的窄 grep/glob；主会话禁止裸 grep 探索；面向仓库根的 `glob/grep` 会被 agent-guard 拒绝，应指向具体子目录；受保护容器包括 `D:\\repository` 与 `~/Documents/deepseek-harness`，其自身或上层（如 `C:\\Users\\Administrator`）作为 path 会被拒。\n- 需要真实执行命令、构建或本地检索时，使用 `orchestrate {op:\"full\"}`，因为它会生成命令、通过 security_guard、运行 pwsh 并返回 exit/stdout/stderr；`op:\"tool\"` 只做文本加工，不得用于运行命令、构建或读盘。\n- 一次 `orchestrate {op:\"full\"}` 探索曾返回 “orchestration failed”；不要原样重试同一形式。\n- 不要整读 1.49MB 级超长 HTML 文件；用 pwsh `IndexOf/Substring` 精确提取。\n- 精确 `read offset/limit` 与 `pwsh Get-Content -LiteralPath ... | Select -Skip/-First` 可用于局部读取；首次精确 read 可能被 explore-outsource 门禁拦一次，先派只读子代理满足门禁后再用 `read offset/limit`；经子代理 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档可能乱码并被截断、子代理拒绝逐字转述，不要依赖该输出取原文（2026-12-11）。\n- `[token-guard]` 会把过长 skill 正文截断到约 2500 字并提示按已给出的步骤执行，不要为补全文再整篇重读；`p0_log_read` 结果按 2000 字符/40 行窄读。\n- `p0_log_read` 单会话仅 3 次配额，超限改 `read offset/limit` 分段读取。\n- 单文件 grep 可能被 orchestrator-gate 拦截并要求走 `orchestrate op:full`。\n- `[agent-guard]` 对已整读过的文件会提示\"已整读过...不要重复整读\"，应改用 grep 定位关键行后再分段局部读。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 0,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

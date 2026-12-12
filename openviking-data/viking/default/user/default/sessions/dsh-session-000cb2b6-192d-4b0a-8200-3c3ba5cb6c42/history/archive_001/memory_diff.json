@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-000cb2b6-192d-4b0a-8200-3c3ba5cb6c42/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T09:03:12.739719+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/自建验证码实现完成.md",
+                "memory_type": "events",
+                "after": "# Summary\ncend-login-realuser 任务链 hop13 完成 item1 自建验证码：新增 CendCaptchaVo.java（clientId+imgBase64）、CendCaptchaService.java（AWT 图形验证码、Redis 键 cend:login:captcha:<clientId>、一次性校验）及 LeaseContractCendController.java 的 /user/captcha 端点；2026-12-11 用 JDK21 执行 mvn -pl zhi3-presale -am -DskipTests package（不 clean）BUILD SUCCESS（4 模块全 SUCCESS、24.7s）。hop14 继续推进 /user/login 等未完成项。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: ...勿重做任一项。\n- 【hop13 本次新增·item1 自建验证码，已落地+编译通过】\n  - 新建 `CendCaptchaVo.java`（cend.domain）：字段 `clientId`+`imgBase64`，@Data+@ApiModelProperty+Serializable，照 CendLoginVo 风格。\n  - 新建 `CendCaptchaService.java`（`contract/service/impl/`）：@Service，注入 `RedisService`（zhi3-presale 可见，已证）。`generate()` 原生 awt（WIDTH200/HEIGHT80/CODE_LENGTH4/Font Arial Bold40/6 干扰线）出 base64，键 `cend:login:captcha:<clientId>`（UUID 去横线），`redisService.setCacheObject(key,text)`；`verify(clientId,code)` 取后**立即 deleteObject（一次性无论对错）**，`code.equalsIgnoreCase(cached.toString())`。**零 common-framework 依赖、零新增 pom 依赖**。含内部静态类 `CaptchaPair(clientId,imgBase64)`。\n  - 改 `LeaseContractCendController.java`：+import CendCaptchaService、+import java.io.IOException、+@Autowired cendCaptchaService、在 loginByTicket 前新增 `@PostMapping(\"/user/captcha\")` `captcha()` throws IOException → `JsonResult.success(CendCaptchaVo)`。\n  - **JDK21 编译验证通过**：`JAVA_HOME=D:\\sdk\\apps\\temurin21-jdk\\current`，`mvn -pl zhi3-presale -am -DskipTests package`（不 clean）→ BUILD SUCCESS，exit0，4 模块全 SUCCESS，用时 24.7s，日志 `$env:TEMP\\cend-hop13-build.log`。\n  - git status（后端 worktree）：M LeaseContractCendController.java、?? CendCaptchaVo.java、?? CendCaptchaService.java（均预期内，未提交）。\n\n## 未完成（按优先级，仍非空 → 继续）\n1. [P0] `/user/login`（账号密码+图形验证码）：新建登录 DTO（account/password/clientId/captcha）；..."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

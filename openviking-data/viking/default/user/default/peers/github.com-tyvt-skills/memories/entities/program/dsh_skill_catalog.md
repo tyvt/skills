@@ -12,17 +12,18 @@ DSH skills 仓库当前链接 16 个 skill，dsh 目录下另有 9 个插件，�
 - long-term-memory、szfc-page-guard、frontend-page-guide 有历史使用记录，但不在当前 16 个已链接 skill 中。
 
 ## 数据口径限制
-- 数据源为 C:\Users\Administrator\.dsh\storages\session_projcache\sessions 下的 3063 个会话投影 JSON。
+- 数据源为 C:\Users\Administrator\.dsh\storages\session_projcache\sessions 下的会话投影 JSON；2026-11-04 分析时为 3063 个，2026-12-11 复查增至 3189 个。
 - 投影文件 mtime 集中在近期，ALL/30 天/7 天三档数值几乎一致，无法切出「最近 N 天」趋势，只能反映整体分布。
 - 本次为只读分析，未改动任何文件，临时脚本已清理。
+- 2026-12-11 复查 `session_projcache` 样本 session JSON 时，`sessionStats.val` 中未见 `skills` 字段，原先基于该布尔标记统计技能加载会话数的口径当前不可直接复用，需另找技能使用记录位置。
 
 <!-- MEMORY_FIELDS
 {
-  "peer_id": "github.com-tyvt-skills",
   "category": "program",
   "name": "dsh_skill_catalog",
-  "source_extraction_id": "4ddeb1b085934b51bff5365817431cec",
-  "version": 1,
+  "source_extraction_id": "e96fbace964249dd83a810aa439eb61b",
+  "peer_id": "github.com-tyvt-skills",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

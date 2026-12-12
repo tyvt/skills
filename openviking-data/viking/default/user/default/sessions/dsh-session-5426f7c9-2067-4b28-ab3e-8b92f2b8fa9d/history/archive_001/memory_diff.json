@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-5426f7c9-2067-4b28-ab3e-8b92f2b8fa9d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T06:23:05.487760+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop22交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道扩仓 hop22 交接\ngithub.com-tyvt-skills 于 2026-12-12 14:14–14:20 对扩仓 batch3 runner 完成有界监听段：确认存活、跨仓推进至 idx24、慢 dedup 判非挂死，准备交接 hop23。\n\n## 链元信息与待办\n- chain_id=多仓库记忆提取管道扩仓，hop=22（承接 hop21 交接文档第9节），下一跳 hop23；不设 maxHops，终止只看第4节清空。\n- 原始目标：零覆盖仓扩仓补提（门户/苏住房/园区/太仓系），复用现成命令、单写进程、每批抽查；验收=零覆盖仓在 OV 产出记忆文件、抽查召回可用。\n- 第4节待办：[P1] 续跑 batch3（55 候选仓）；[P2] 分类扩面、bug_root_cause 结构损坏修复；[P3] state 提交决策、过程产物清理；batch2 已 BATCH_DONE（writtenTotal=222）勿重跑。\n- 完成判定=第4节全部清空；控成本每跳监听一段即交接，不设最后一跳。\n\n## 判活与有界监听\n- 14:14:33 state：phase=dry、status=running、idx=20/55、repo=惠山二期G、heartbeatAt=14:12:41、writtenTotal=0。\n- 父 pwsh PID 10472（13:38:29 起）存活跑 mempipe-expand-batch3.ps1；子 python 17020（14:12:41 起）跑 --only 惠山二期G --dry-run；python 27560 属其它会话 ov-server 勿杀。\n- 存活故未重跑、未另起写进程；仅起 watchdog job pwsh-07832255cb014844（计划 14 Ticks×30s≈7 分钟），11 Ticks 后请求取消。\n- 11 Ticks（14:14:43→14:19:43）：idx 20→21（惠山二期H5）→22（惠山小程序）→24（惠山物管V1后端），writtenTotal 恒 0（Phase A dry 如预期）。\n\n## 慢 dedup 判健康与已知坑\n- idx24 自 14:16:05 同一子进程约 2.7 分钟；14:18:49 查 python 15288 CPU=1.06（低），ov.exe 30020 于 14:18:49 新起跑 dedup_key:bug_fix:09cef03f67acfe17 --limit 3，属慢 dedup churn 非挂死，由 600s taskkill 兜底。\n- 禁止裸跑单仓 --only <repo> --dry-run --wait（无 600s taskkill 兜底）；必须走 batch runner；存活时勿并发第二写进程。\n- 会话末正加载 handoff skill 准备写 hop22 交接文档并排程 hop23（target=new、chain_id 不变、不写 maxHops）。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/workflow/explore_orchestrate_guards.md",
+                "memory_type": "entities",
+                "after": "# 探索与命令编排门禁\ngithub.com-tyvt-skills 会话中探索文件与执行本地命令有多条门禁：首次探索先派只读子代理、禁止重复整读、grep 与命令须走 orchestrate op:full。\n\n## 探索门禁\n- explore-outsource（P0-2）：本会话首次探索前须先派 dsh-explore 只读子代理；未知根/跨模块/批量≥3 一律先派，主控只收 ≤30 行结论并带 offset/limit 局部读；确需主控直探的精确 read/pwsh 可豁免；已派子代理则忽略。\n- agent-guard：文件已被整读过则不要重复整读，改用 grep 定位关键行。\n- 违反时以 Error 消息反馈并给出推荐做法。\n\n## 命令编排门禁\n- orchestrator-gate：grep 等检索/命令操作必须走 orchestrate 编排器，禁止宿主直跑，否则报 ORCHESTRATION_REQUIRED。\n- 本地真正执行命令/构建/检索须用 orchestrate {op:\"full\", request:...}（真实跑 pwsh Select-String/rg 并回传 exit/stdout/stderr）；op:\"tool\" 只做纯文本加工、不执行 pwsh。\n- 多仓库记忆提取链中 orchestrate op:full 若报「编排失败」则改 pwsh 直读（Get-Content -LiteralPath -Encoding UTF8）且不重复尝试。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技能规则/session_handoff.md",
+                "memory_type": "entities",
+                "before": "# session-handoff 成本超预算自动交接\ngithub.com-tyvt-skills 的 DSH session-handoff 技能：成本或步数触顶前把状态落成本地九节交接文档并排定新会话接续，只交接状态、不替新会话干活。\n\n## 触发与护栏\n- 触发（用 handoff-policy.mjs 的 shouldHandoff() 精确判定）：cost-meter 等效成本超阈值或单步未命中>10k「极高」、reasoning-watchdog 连续纯推理、步数≥150、uncachedInputTokens/steps>10k、用户明示交接/换会话/成本超了/接不上就开新的；上下文压力属死阈值不作触发（1301 个历史会话压力>60%触发0次，最高51%）。\n- 仅在步骤边界交接；commit/build/测试、前端验证门（截图未出/用户未确认，仅适用于可验证态 UI/页面/交互改动）、ask 等待、工具返回前禁止；纯分析/规划/无生产产物阶段可交接但第7节须写验证状态与失败原因；命中触发处于禁止状态时先完成当前原子动作。\n- 一会话只交接待办一次，排程已建不重复建。\n\n## 载荷与链式元信息\n- 落盘 `D:\\plan\\<工作区目录名>\\HANDOFF-CHAIN-<chain_id>-hop<N>-<yyyyMMdd-HHmm>.md`：write 新建不覆盖、目录不存在先建；chain_id 为任务名稳定串（去空格、保留中文与字母数字）同链共用、首次 hop=1、新会话读取后+1；maxHops 默认10（cost-meter maxHandoffHops）、hop≥maxHops 终止不排程。\n- 九节逐字固定：交接原因与阈值证据、原始目标、已完成、未完成、关键决策与约束、文件锚点、验证状态、已知坑与禁止重做、新会话第一步；只写事实/证据、每条带路径/行号/命令；第5节首行必填 `chain_id=<稳定串>`、`hop=<N>`、`maxHops=<M>`、`原始目标=<第2节逐字>`、`完成判定=<可客观核验的收尾条件>`。\n- 第4节未完成为空或 hop≥maxHops 则回报链路终止（任务完成/达跳数上限）且不排下一跳，否则排 hop+1；验证门只管提交/回写、不阻止如实交接，不得因未验证通过拒绝交接，由新会话续接。\n\n## 排程与异常\n- schedule_create 参数不得缺省：prompt 含交接文档绝对路径、按第9节接续、先回报目标与待办、不重跑已完成、冲突以文档为准并说明、chain 元信息；未完成非空且再次触顶则 hop+1，未完成为空或 hop≥上限则终止；title 为「接续 <任务名>（成本交接·hop<N>/<M>）」；target=new_once；DTSTART 用 Get-Date -Format 'yyyyMMddTHHmmss' 现算当前+10~20秒（Asia/Shanghai、≤30秒且严格晚于现在）、RRULE:FREQ=DAILY;COUNT=1。\n- 实操偏好覆盖技能默认值：链式续接禁设 maxHops、禁标「最后一跳」，终止只看未完成项清空。\n- schedule_create 报 not_future（rrule must contain an occurrence strictly in the future）即 DTSTART 未严格晚于当前，用 Get-Date 现算确认后再排程。\n\n## 资源与加载\n- 资源基目录 `C:\\Users\\Administrator\\.`；相对路径 `dsh\\skills\\session-handoff` 解析为 `C:\\Users\\Administrator\\.dsh\\skills\\session-handoff`，按需加载引用资源。\n- token-guard 截断正文到前2500字时按已给步骤执行、不整篇重读。",
+                "after": "# session-handoff 成本超预算自动交接\ngithub.com-tyvt-skills 的 DSH 技能：成本或步数触顶前落盘九节交接文档并排定新会话接续，只交接状态、不替新会话干活。\n\n## 触发与护栏\n- 触发（handoff-policy.mjs 的 shouldHandoff() 精确判定）：cost-meter 等效成本超阈值或单步未命中>10k「极高」、reasoning-watchdog 连续纯推理、步数≥150、uncachedInputTokens/steps>10k、用户明示交接/换会话/成本超了/接不上就开新的；上下文压力属死阈值不触发（1301 会话压力>60%触发0次，最高51%）。\n- 仅步骤边界交接；commit/build/测试、前端验证门（截图未出/用户未确认，限可验证态 UI/页面/交互）、ask 等待、工具返回前禁止；纯分析/规划/无生产产物可交接但第7节写验证状态与失败原因；命中禁止态先完成当前原子动作。\n- 一会话只交接一次，排程已建不重复建。\n\n## 载荷与链式元信息\n- 落盘 `D:\\plan\\<工作区目录名>\\HANDOFF-CHAIN-<chain_id>-hop<N>-<yyyyMMdd-HHmm>.md`：write 新建不覆盖、目录不存在先建；chain_id 为任务名稳定串（去空格、保留中文与字母数字）同链共用、首次 hop=1、新会话读后+1；maxHops 默认10（cost-meter maxHandoffHops）、hop≥maxHops 终止不排程。\n- 九节逐字固定：交接原因与阈值证据、原始目标、已完成、未完成、关键决策与约束、文件锚点、验证状态、已知坑与禁止重做、新会话第一步；只写事实/证据、每条带路径/行号/命令；第5节首行必填 `chain_id=<稳定串>`、`hop=<N>`、`maxHops=<M>`、`原始目标=<第2节逐字>`、`完成判定=<可客观核验的收尾条件>`。\n- 新会话先读第5节：第4节未完成为空或 hop≥maxHops 则回报链路终止（任务完成/达跳数上限）不排下一跳，否则排 hop+1；验证门只管提交/回写、不阻止如实交接，不得因未验证通过拒绝交接。\n\n## 排程与异常\n- schedule_create 参数不得缺省：prompt 含交接文档绝对路径、按第9节接续、先回报目标与待办、不重跑已完成、冲突以文档为准并说明、chain 元信息；未完成非空再触顶则 hop+1，否则终止；title 「接续 <任务名>（成本交接·hop<N>/<M>）」；target=new_once；DTSTART 用 Get-Date -Format 'yyyyMMddTHHmmss' 现算当前+10~20秒（Asia/Shanghai、≤30秒且严格晚于现在）、RRULE:FREQ=DAILY;COUNT=1。\n- 实操偏好覆盖技能默认值：链式续接禁设 maxHops、禁标「最后一跳」，终止只看未完成项清空。\n- schedule_create 报 not_future（rrule must contain an occurrence strictly in the future）即 DTSTART 未严格晚于当前，用 Get-Date 现算确认后再排程。\n\n## 资源与加载\n- 基目录 `C:\\Users\\Administrator\\.`；`dsh\\skills\\session-handoff` 解析为 `C:\\Users\\Administrator\\.dsh\\skills\\session-handoff`，按需加载引用资源。\n- token-guard 截断正文到前2500字时按已给步骤执行、不整篇重读。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

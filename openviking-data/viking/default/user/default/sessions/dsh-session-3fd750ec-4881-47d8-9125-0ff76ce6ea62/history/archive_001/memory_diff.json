@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-3fd750ec-4881-47d8-9125-0ff76ce6ea62/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T10:37:18.437410+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop7交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop7 交接\n这是 github.com-tyvt-skills 的多仓库记忆提取管道链在 2026-12-11 因 hop6 成本触顶 157k（>150k）续接的第七跳交接文档，文档在 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop7-20261211-1815.md`（57 行）。\n\n## 链元信息与完成判定\n- chain_id=多仓库记忆提取管道，hop=7，maxHops 不设、禁末跳标记，终止只看第 4 节未完成项清空；完成判定=written=0 收敛、每批抽查召回通过、recall_diagnose 消费层无退化。\n- 原始目标：用户原话「直接开始分仓库批量跑」，逐仓决策记忆全量提取；节奏每批 20–30 条走正常 write 接口、不加 ov `wait=true`（脚本 `--wait` 才是实际写入开关）。\n- 每批后 `agent_recall_rerank.py` 抽查 1–2 条 `find -o json` 召回，`recall_diagnose` 每 3–5 批；召不回先查 write 路径再查 scope。\n- 工作目录 `D:\\repository\\skills\\scripts\\memory-pipeline`，成功写入走 ov CLI（timeout=120）；代码改动才 commit（不 push），本链仅续跑数据写入；过程产物不留工作区，watchdog 日志/state 落 `$env:TEMP`。\n\n## 第 4 节未完成项\n- 先确认 hop4 写进程（PID 4328，若仍存活）已结束，在跑就等其结束、读最新 state，切勿并发第二个写进程覆盖 extract_state.json。\n- 无写进程后后台+心跳启动 `python extract_decisions.py --cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25`（cwd=scripts\\memory-pipeline），多轮跑到 written=0，每轮 done 自动跳过。\n- 失败 sha `3f7afb4afcee2f4ca2c6a2a60a75feb2eb1b3c0e` 由 cn_password 拦为 skipped，除非显式要入库才另议脱敏改写。\n- 全批 written=0 + 抽查通过则清第 4 节、链路终止、不排程；再触顶且未完成项非空则交接 hop=8（target=new）。\n\n## 2026-12-11 执行进度\n- 按第 9 节先回报目标与待办、不重跑已完成项；PID 4328 全程存活（cpu=1.7，17:17:57 起），active `ov.exe` 做 `ov search dedup_key:bug_fix:...` 去重，state mtime 18:17:12→18:34:25，健康非卡死。\n- 计数：done_sha=466、decisions=405 不变；category_done 536→694、category_keys 465→604。\n- 在 `$env:TEMP` 起后台监控 `mempipe-hop7-monitor.ps1`（job `pwsh-162a9edfc8dc4c1b`），心跳 #1–#25（18:17:40–18:29:41）后因重复调用护栏改单进程阻塞等待省 token。\n- 18:34:58 仍 STILL_RUNNING（ov 子进程 2 个），未完成项非空且已投入较多预算，按契约决定交接 hop=8（target=new）；未改代码、未并发第二个写进程。\n- 已完成不重跑：hop1/2 写路径 `extract_decisions.py:228` + 中文口令脱敏/三态容错（commit 06521b275，2 files 43+/13-）、首批 estate-manage/common-flowable 写 15 条 find 命中 87%、hop3/4/5、hop4 后台 `mempipe-hop4-r1` 起跑、hop6 判活；py_compile + selftest exit=0。\n\n## 约束、锚点与已知坑\n- 成本已触顶禁止宽搜/整读/重复勘察，下一跳直接开跑；read 在首次探索未派子代理前被 explore-outsource 门拦，已知绝对路径改 offset/limit 分页或 pwsh `Get-Content`，p0_log_read 额度可能耗尽。\n- PowerShell 中文乱码设 `[Console]::OutputEncoding=UTF8` + `$env:PYTHONIOENCODING='utf-8'`；`--check` 须在 cwd=scripts\\memory-pipeline 跑；stdout 缓冲致 watchdog STALL 假阳性，以 mtime/进程/ov 子进程判活。\n- 失败写入临时 md 被 finally 删除，看完整 stderr 用 monkeypatch `extract_decisions.ov` 捕获，不要绕过脱敏把明文口令入库；`extract_state.json`/`changed_files_ab_report.json` 为 modified、`_*.py`/`ov_*.py` 为 untracked，非本会话产物别清理，仅 `__pycache__` 由 py_compile 生成。\n- 锚点：`extract_decisions.py:223-246` 三态、`:285-374` process_repo（`:301` sha done skip/`:344` marker/`:355/365` check failed skipped/`:372` written≥limit）、`:502-549` main（`:509` --limit）；`write_memory.py:21/26/29/49-62` check 脱敏。\n- 状态 done_sha/category_done 为 list、category_keys 为 dict；计划 `D:\\plan\\skills\\session-53720a89-a1e4-4009-87a3-1be6ba2e8d0f.md`（approved，commit 06521b275）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

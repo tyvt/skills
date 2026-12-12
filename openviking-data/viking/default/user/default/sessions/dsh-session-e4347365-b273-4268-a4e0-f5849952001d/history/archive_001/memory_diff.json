@@ -1,0 +1,46 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-e4347365-b273-4268-a4e0-f5849952001d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T13:21:39.683074+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/定时任务/openviking错误记忆每周修正队列.md",
+                "memory_type": "entities",
+                "after": "# OpenViking错误记忆每周修正队列\ngithub.com-tyvt-skills 的每周定时任务，在 `D:\\repository\\skills` 运行 `python scripts/memory_correction.py process` 自动处理 OpenViking 错误记忆修正队列。\n\n## 触发与配置\n- 每周日 03:00（Asia/Shanghai）触发，自 2026-12-13 起；rrule `DTSTART;TZID=Asia/Shanghai:20261213T030000 / RRULE:FREQ=WEEKLY;BYDAY=SU`。\n- 任务 ID：`schedule-e158e236-2411-4179-a5c8-b2ab9d932f07`，status=active，updatedAt 2026-12-10T02:27:27.434Z。\n- target.kind=new，cwd 为 `D:\\repository\\skills`，agentPreset=standard；下次投递 2026-12-13 03:00（Asia/Shanghai）。\n\n## 执行流程\n- 全自动处理 pending 条目：自愈→哈希校验→delete 用 `ov rm` / overwrite 用 `ov write`→回读验证→清空 pending。\n- 用户已定调删除+覆盖无需人工确认。\n\n## 回报与约束\n- 回报命令输出：done/failed/refuse/pending_left 计数与 audit_log 路径。\n- 若返回非零，只报告失败原因，不重跑已完成步骤，不改动脚本。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/定时任务/每日禅道工时日志生成.md",
+                "memory_type": "entities",
+                "after": "# 每日禅道工时日志生成\ngithub.com-tyvt-skills 的每日定时任务，处理刚结束的前一自然日（Asia/Shanghai，记为 D）的禅道工时补全，全自动写入禅道库无需人工确认。\n\n## 触发与配置\n- 每周一至周五 00:00（Asia/Shanghai）触发；rrule `FREQ=WEEKLY;INTERVAL=1;BYDAY=MO,TU,WE,TH,FR`。\n- 任务 ID：`schedule-78e071ef-6feb-4d59-ad04-67c6cffedc50`，status=active，updatedAt 2026-12-10T16:00:00.451Z。\n- target.kind=new，cwd 为 `C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace`，agentPreset=standard；下次投递 2026-12-14 00:00（Asia/Shanghai）。\n\n## 核心标准（用户 2026-11-25 确认）\n- 不能只修正已有日志格式：当天由 tiany 修复/解决的 bug 必须先转成禅道任务，再为每个任务记录工时。\n- 工作内容 work 一律用禅道任务标题（zt_task.name），严禁用 `提交:` 开头的仓库/分支/hash/时间串。\n- 单个 bug 工时不得固定 0.5h，按实际用时估算；当天总工时不固定 8h，按当天最后一次代码提交时间换算。\n- 工时精度硬约束：consumed 只能到 0.1h（一位小数），禁止 0.53/0.54/0.55 这类 0.01 精度值。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/定时任务/每周五生成前端周报excel.md",
+                "memory_type": "entities",
+                "after": "# 每周五生成前端周报Excel\ngithub.com-tyvt-skills 的每周定时任务，生成当周【前端研发周报】Excel（负责人田野，含本人完成的后端任务），自主完成不反复提问。\n\n## 触发与配置\n- 每周五 16:00（Asia/Shanghai）触发；rrule `DTSTART;TZID=Asia/Shanghai:20261211T160000 / RRULE:FREQ=WEEKLY;BYDAY=FR`。\n- 任务 ID：`schedule-5daa2898-941b-4687-98a8-b60c555f62df`，status=active，updatedAt 2026-12-11T08:00:00.518Z。\n- target.kind=new，cwd 为 `C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace`，agentPreset=standard；下次投递 2026-12-18 16:00（Asia/Shanghai）。\n\n## 模板与结构\n- 时间范围本周一至周五，下周计划为下周一至周五；参考工作区最近一份周报（如 `研发-前端-田野-本周工作总结(2026.11.23-11.27).xlsx`），用 openpyxl 沿用表头/列结构/样式/填写口径。\n- 两个 sheet：「本周工作总结」「下周工作计划」；各 12 列：序号|负责人|项目名称|分支名称|禅道ID|工作内容|开始时间(yyyy/mm/dd)|结束时间(yyyy/mm/dd)|完成时长(h)/预计时长(h)|任务类型|目前进度|备注。\n- 标题行形如「研发部YYYY.MM.DD 至 YYYY.MM.DD 工作总结/工作计划」；任务类型主要为「功能开发」「BUG修复」；禅道ID 形如「任务2604」「Bug6714」；备注常见「功能开发完成并自测通过」「缺陷修复完成并自测通过」。\n- 后端任务同样纳入：任务类型填「功能开发」，工作内容保留「后端/【后端】」前缀，备注写「后端开发完成并自测通过」或「后端修复完成并自测通过」。\n\n## 数据来源与输出\n- 禅道经 DBX 连接新库（account=tiany，表 zt_effort/zt_task/zt_bug）拉取本周一至周五田野登记记录，work 即标题据此归类，后端口径记录不得剔除；补查本周完成且 finishedBy/closedBy=tiany 的任务（无日志取 consumed 再 estimate）；结合会话历史补漏；负责人统一填「田野」。\n- 下周计划必填：拉取 assignedTo=tiany 且 status 未 closed/resolved 的 Bug、未 closed/done/cancel 的任务逐条写入；预计时长任务取 estimate（无则 left）、Bug 填 0.5；进度与备注按禅道状态写。\n- 保存到工作区根目录，命名 `研发-前端-田野-本周工作总结(YYYY.MM.DD-MM.DD).xlsx`，完成后用 present 展示文件。\n- 本机终端 GBK 解码 UTF-8 会中文乱码：openpyxl 读到的中文先写入 $env:TEMP 的 UTF-8 临时文件再用 read 工具读取，不要据乱码判断内容。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/定时任务/每日基金交易数据同步.md",
+                "memory_type": "entities",
+                "before": "# 每日基金交易数据同步\ngithub.com-tyvt-skills 的每日定时任务，在 `D:\\repository\\fund` 运行 `python daily_sync_and_regen.py` 同步当日市场数据。\n\n## 触发与行为\n- 每日 00:00（Asia/Shanghai）触发，工作目录 `D:\\repository\\fund`。\n- 脚本同步当日市场数据；仅当出现新交易日（max(trade_date) 推进）时才重生成回测 HTML，否则跳过。\n- 回报重点：同步前/后的 max(trade_date)、是否拉到新数据、是否重生成 HTML、日志路径 `output/daily_sync_and_regen.log`。\n\n## 约束\n- 若脚本返回非零，只报告失败原因，不重跑已完成步骤。",
+                "after": "# 每日基金交易数据同步\ngithub.com-tyvt-skills 的每日定时任务，在 `D:\\repository\\fund` 运行 `python daily_sync_and_regen.py` 同步当日市场数据。\n\n## 任务配置\n- 每日 00:00（Asia/Shanghai）触发，工作目录 `D:\\repository\\fund`。\n- 任务 ID：`schedule-5d62b849-f834-4898-bd0c-36a2a585a6bc`，status=active。\n- rrule：`DTSTART;TZID=Asia/Shanghai:20261201T000000 / RRULE:FREQ=DAILY`；下次投递 2026-12-12 00:00（Asia/Shanghai）。\n- target.kind=new：新建独立会话，cwd 为 `D:\\repository\\fund`，agentPreset=standard；updatedAt 2026-12-10T16:00:00.763Z。\n\n## 执行与报告口径\n- 脚本同步当日市场数据；仅当出现新交易日（max(trade_date) 推进）时才重生成回测 HTML，否则跳过。\n- 输出贴回会话，重点报告：同步前/后的 max(trade_date)、是否拉到新数据、是否重生成 HTML、日志路径 `output/daily_sync_and_regen.log`。\n\n## 约束\n- 若脚本返回非零，只报告失败原因，不重跑已完成步骤。"
+            }
+        ],
+        "deletes": [
+            {
+                "uri": "viking://user/default/memories/entities/agent工具/每日交易数据同步任务.md",
+                "memory_type": "entities",
+                "deleted_content": "# 每日交易数据同步任务\n每日交易数据同步任务是长期保留的每日定时任务，每天 00:00（Asia/Shanghai）在 D:\\repository\\fund 运行 python daily_sync_and_regen.py 同步市场数据。\n\n## 任务配置\n- 任务 ID：`schedule-5d62b849-f834-4898-bd0c-36a2a585a6bc`，status=active。\n- rrule：`DTSTART;TZID=Asia/Shanghai:20261201T000000 / RRULE:FREQ=DAILY`，即每天 00:00；下次投递 2026-12-12 00:00（Asia/Shanghai）。\n- target.kind=new：新建独立会话，cwd 为 D:\\repository\\fund，agentPreset=standard。\n- updatedAt 2026-12-10T16:00:00.763Z。\n\n## 执行与报告口径\n- 脚本同步当日市场数据，仅当出现新交易日（max(trade_date) 推进）时才重生成回测 HTML，否则跳过。\n- 输出贴回会话，重点报告：同步前/后的 max(trade_date)、是否拉到新数据、是否重生成 HTML、日志路径 `output/daily_sync_and_regen.log`。\n- 若脚本返回非零，只报告失败原因，不重跑已完成步骤。"
+            }
+        ]
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 3,
+        "total_updates": 1,
+        "total_deletes": 1,
+        "total_skipped": 0
+    }
+}

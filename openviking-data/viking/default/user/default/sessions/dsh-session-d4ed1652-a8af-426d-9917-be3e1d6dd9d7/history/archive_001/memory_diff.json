@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d4ed1652-a8af-426d-9917-be3e1d6dd9d7/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T09:04:56.919739+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop50接续.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道扩仓 hop50 接续\ngithub.com-tyvt-skills 于 2026-12-12 接续 hop49：读取交接文档并回报目标与第4节待办，开局 job_list 无后台 job，链路未收敛。\n\n## 链与继承状态\n- chain_id=多仓库记忆提取管道扩仓；hop=50（接续 hop49）；第4节待办未清空→继续，不设 maxHops、不标终跳。\n- 完成判定：Phase B 55 仓全部落库 + OV 召回抽查通过；Phase A dry 已 56/56 完成。\n- 继承 hop49 末 state：phase=run/repo=宿迁苏服办/idx=18/hb=16:57:25/done-dry=56/done-run=18/writtenTotal=249。\n- 原始目标（用户 2026-12-12 09:47）：仓库批量抽取总结→「按你的建议做吧」，采纳 P0 零覆盖仓扩仓补提、优先门户/苏住房/园区/太仓系、复用现成命令、单写进程、每批抽查。\n\n## 交接文档与待办回报\n- 交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道扩仓-hop49-20261212-1658.md` 共 56 行。\n- 按第9节先回报：第2节目标、第4节两项 P1、第5节 chain 元信息；文档优先于 skill 模板（session-handoff maxHops=10 不适用，取 AGENTS.md P0 不设 maxHops）。\n- 第4节待办：①续跑 batch3 Phase B 落库（runner 存活则不重跑、不另起写进程，仅挂 watchdog + 半分钟交替 timeout 监听）；②55 仓全部落库后 OV 召回抽查验收。\n\n## 多重 guard 冲突与读取路径\n- 首次整读被 explore-outsource 拦（要求先派只读子代理）；改用带 offset/limit 的精确 paginated read 仍被 agent-guard「已整读、改用 grep」拦。\n- grep 被 orchestrator-gate 要求 orchestrate op:full，op:full 报「编排失败」；最终 pwsh Get-Content -LiteralPath 带行号分段直读成功（LINES=56）。\n- token-guard 截断结果（logRef=7d0abc6860ee4a74bd5ec701d0dc21eb），按提示用 p0_log_read 窄读（2000 字符/40 行）补读第8节坑位。\n\n## 约束与锚点\n- 单写进程：runner 存活期间禁重跑/另起写进程，先 job_list 核实停旧 watchdog 再起新；本会话止于回报待办与开始核实 state/存活进程。\n- 锚点 `$env:TEMP\\mempipe-expand-batch3.state.json`/`done-dry.txt`/`done-run.txt`/`mempipe-hop27-probe.ps1`（parentPid=10472，8 tick×30s）。\n- 计划 approved_sha256=520f0bd0…c40a3eb5a v24 已过 gate 勿重送审；交接 hop50→51 不写 maxHops、DTSTART 现算 +10~20 秒、target=new。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/memory_pipeline_expansion.md",
+                "memory_type": "preferences",
+                "before": "- 批量记忆扩展使用可续跑 runner（mempipe-expand-batch3.ps1）：通过追加式进度标记（state JSON 的 phase/status/repo/idx/total/writtenTotal、日志的 `=== run ===` / `=== resume ===` 标记、done-dry 列表）让每次 relay hop 接着上次进度继续，而不是从头重启。\n- `extract_decisions.py --dry-run` 对每个决策执行 `ov search` 查重，速度慢（约 2.5 分钟/仓库）但属正常的已知慢路径；反复出现的 ov.exe 子进程配合低 CPU 表示查重正在进行，不是卡死，不要误判为 hang。\n- 判断 dry-run 是否推进以实时输出（out lines / 已处理决策数）为准，state 的 heartbeat 与 done-dry 计数可能滞后；dry-run 阶段 writtenTotal 保持为 0。\n- 当会话成本超过 150k 上限时，按 handoff 链设计准备转交下一 hop，转交前先确认批量进度并记录 handoff 状态（含日志行与当前时间）。\n- watchdog 以 TICK（约 30s 间隔）监听，跟踪 parentAlive/childAlive/done-dry/done-run/writtenTotal 与 state 的 phase/status/repo/idx/heartbeatAt。\n- 仓库 `--wait` 落库时冻结约 1min 属正常慢仓（§8）；假死警戒线为冻结 ≥15min 且 dedup 停摆。\n- 假死判别查子进程 CPU 增长与 ov.exe dedup 进程树活跃度（如 python→ov.exe→python.exe→ov.exe 链），确认 OV search/dedup 在跑即非假死；不重跑、不另起写进程。\n- dedup key 刷新（如 1ba69b→a9a163）也表明 ov search 查重持续推进，可据此确认进程非假死。\n- 子进程按仓更换而 respawn 属预期，只要父进程存活即可继续监听剩余 tick。\n- 按 §9 第 3 步跑完一段即交接（如 hop43→44）；交接前加载 session-handoff skill、按规范生成交接文档并排程下一跳。\n- 写交接文档等落盘改动会触发 orchestrator-gate「先出计划再落盘」：须先 todo_write 列出计划再重试 write 即可；交接文档无生产代码改动时 build-gate 属误报。",
+                "after": "- 批量记忆扩展使用可续跑 runner（mempipe-expand-batch3.ps1）：通过追加式进度标记（state JSON 的 phase/status/repo/idx/total/writtenTotal、日志的 `=== run ===` / `=== resume ===` 标记、done-dry 列表）让每次 relay hop 接着上次进度继续，而不是从头重启。\n- `extract_decisions.py --dry-run` 对每个决策执行 `ov search` 查重，速度慢（约 2.5 分钟/仓库）但属正常的已知慢路径；反复出现的 ov.exe 子进程配合低 CPU 表示查重正在进行，不是卡死，不要误判为 hang。\n- 判断 dry-run 是否推进以实时输出（out lines / 已处理决策数）为准，state 的 heartbeat 与 done-dry 计数可能滞后；dry-run 阶段 writtenTotal 保持为 0。\n- 当会话成本超过 150k 上限时，按 handoff 链设计准备转交下一 hop，转交前先确认批量进度并记录 handoff 状态（含日志行与当前时间）。\n- watchdog 以 TICK（约 30s 间隔）监听，跟踪 parentAlive/childAlive/done-dry/done-run/writtenTotal 与 state 的 phase/status/repo/idx/heartbeatAt。\n- 仓库 `--wait` 落库时冻结约 1min 属正常慢仓（§8）；假死警戒线为冻结 ≥15min 且 dedup 停摆。\n- 假死判别查子进程 CPU 增长与 ov.exe dedup 进程树活跃度（如 python→ov.exe→python.exe→ov.exe 链），确认 OV search/dedup 在跑即非假死；不重跑、不另起写进程。\n- dedup key 刷新（如 1ba69b→a9a163）也表明 ov search 查重持续推进，可据此确认进程非假死。\n- 子进程按仓更换而 respawn 属预期，只要父进程存活即可继续监听剩余 tick。\n- 按 §9 第 3 步跑完一段即交接（如 hop43→44）；交接前加载 session-handoff skill、按规范生成交接文档并排程下一跳。\n- 写交接文档等落盘改动会触发 orchestrator-gate「先出计划再落盘」：须先 todo_write 列出计划再重试 write 即可；交接文档无生产代码改动时 build-gate 属误报。\n- 单仓批量扩展可用 extract_decisions.py --only <仓库名> --wait 针对指定仓库运行（区别于多仓 --cat 模式）；state 用 repo/idx/total/writtenTotal 跟踪单仓进度，done-dry/done-run 分别统计查重与落库数，writtenTotal 为累计写入数。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

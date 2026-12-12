@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-021a987c-c37b-4365-bef6-9f5ede9b7bef/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T08:56:21.457886+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/项目/story1546c端登录真实用户改造.md",
+                "memory_type": "entities",
+                "after": "# Story1546 C端登录真实用户改造\n租赁合同备案 C 端登录、真实用户隔离与去 mock 改造任务，在交接链 cend-login-realuser 中于 2026-12-11 推进到 hop12（文档与 reminder 一致）。\n\n## 任务目标与验收\n- 修复 applicantType 为 Null 未洗；C 端列表按登录用户 applicant_user_id 隔离，无申请人ID者不可见\n- 新增 C 端登录页、生成真实用户并用真实用户测试，删除所有 mock 逻辑\n- 账号密码+图形验证码登录；仅生产用苏服办 SSO，其余环境用账号密码；前端补登录页与跳转\n- 提交方式锁定：仅本地 commit（不推送、无禅道回写）\n- 验收：非生产账号密码+验证码、仅生产 SSO；真实用户可登录；mine 按 applicant_user_id 隔离；build:h5 通过+agent-browser 截图+用户确认后本地 commit\n\n## 进展\n- hop1–hop11 已完成：根因定位、计划三稿+审核+人工确认+frontmatter 回填、mine 兜底(hop7)、common-framework 验证码服务层(hop8)、JDK21 编译与环境排障(hop10)、基线前端 build\n- hop11 直注 service 失败已完整回退，工作区干净可编译\n- hop12 待办：解结构障碍、captcha 端点、/user/login 与 login.mode 开关、建真实用户、生产 SSO loginByTicket、JDK21 package 验证、前端登录页+401跳转+去 mock+验证门+本地 commit\n\n## 技术约束与决策\n- zhi3-presale 直依赖 szfc-mgmt/common-api，不依赖 common-framework，编译期看不到 hop8 的验证码服务\n- 采用推荐方案①：在 zhi3-presale 自建轻量验证码（BufferedImage + RedisService），不再注入 CtAuthPictureCodeService\n- RedisService(com.zhishu.common.redis.service.RedisService)在 zhi3-presale 已有多处现成 import，编译期可见可用，含 setCacheObject/getCacheObject/deleteObject\n- hop8 参考实现在 CtAuthPictureCodeServiceImpl：generateCaptchaForClient/verifyCaptchaForClient，以 clientCodeKey(\"client:\"+clientId) 存 Redis 并一次性删除防重放\n- captcha 端点规划为 /leaseContract/c/user/captcha；CendLoginVo 含 token/userId/userName/idNumberMask"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -12,6 +12,9 @@ github.com-tyvt-skills 的工具调用卫生与自愈技能，把工具错误归
 - FS_EDIT_NOT_FOUND / FS_AMBIGUOUS_EDIT：用唯一且完整的片段做 old_string，或加上下文、用 replace_all。
 - FS_NOT_FOUND / FS_NOT_TEXT：先 glob 校验路径；图片用 read_image，非 UTF-8 源码用 pwsh 的 Get-Content -Encoding。
 - INVALID_ARGS 且 arguments 为空：长上下文退化信号，连续 2 次立即收尾换会话或压缩上下文，不要继续刷重试。
+- SEARCH_FAILED / WEB_*：换关键词或换 URL，WEB_BLOCKED_URL 是被拦截的域名。
+- DBX_TOOL_ERROR（达梦无效表/列名）：先查 ALL_TABLES / ALL_TAB_COLUMNS，dbx_describe_table 返回 No columns found 不算列清单。
+- INVALID_ARGUMENT（OpenViking detail）：detail 不能配 mode=list。
 
 ## 执行与检索边界
 - TOOL_TIMEOUT：拆小命令、加 timeoutMs 或 run_in_background 再 job_output；session_search 超时先缩小范围，不原样重试。
@@ -25,9 +28,9 @@ github.com-tyvt-skills 的工具调用卫生与自愈技能，把工具错误归
 {
   "category": "工作流",
   "name": "tool_call_hygiene",
-  "source_extraction_id": "99e21afa074d48278176ab9c31d69c35",
+  "source_extraction_id": "d2e9b8d8916c4ac58b5d519e47180c0e",
   "peer_id": "github.com-tyvt-skills",
-  "version": 2,
+  "version": 3,
   "memory_type": "entities"
 }
 -->

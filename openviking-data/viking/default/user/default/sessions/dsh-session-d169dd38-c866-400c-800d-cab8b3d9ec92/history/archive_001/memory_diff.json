@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-d169dd38-c866-400c-800d-cab8b3d9ec92/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T13:46:00.543092+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/multi_repo_memory_pipeline.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道\ngithub.com-tyvt-skills 以定时交接链（chain_id=多仓库记忆提取管道，无 maxHops）逐仓全量补提决策记忆，逐跳推进至 written=0 收敛。\n\n## 目标与写入契约\n- 用户原话「直接开始分仓库批量跑」：每批 20–30 条走正常 write 接口、不加 ov `wait=true`（脚本 `--wait` 是实际写入开关）。\n- `--limit 25` 为每仓上限：单进程遍历所有仓库、每仓最多 25 条，长时运行正常；严禁并发起第二个写进程。\n- loop 语义：等 priorGuard+writer 退出 → phase1 clear → phase2 起批，每轮 after<=before（written=0）即 converged。\n- 验收＝逐仓决策记忆全量提取、每批召回抽查通过、消费层不退化。\n\n## 判活与抽查\n- 判活四件套：loop state 的 status/lastHeartbeat/counts、writer/guard/loop 进程与父子关系、ov.exe dedup 子进程（ppid=writer）、pipeline state mtime/bytes。\n- 健康推进信号：phase1-wait-prior + writer 存活 + dedup key 连换 + counts 递增 → 继续等，不重跑、不重起。\n- 卡死信号：writer 退出但 guard/loop 不推进、ov 子进程消失且 heartbeat 长时间不动、status 不变且无 writer 继任。\n- 每批后用 agent_recall_rerank.py 抽查 1–2 条 find -o json；召不回先查 write 路径再查 scope；recall_diagnose 每 3–5 批一次。\n- 红线：counts 递增才是主体温计，不据 bytes/mtime 或 counts 单字段持平判卡死；OpenViking 检索失败即换、不重试同形态。\n\n## 守候脚本与交接\n- 守候脚本 mempipe-hop15-guard.ps1（等 writer→起一批→退出）、mempipe-hop16-loop.ps1（phase1 等全退→phase2 循环→after<=before 判 converged）。\n- 终止：status=converged（written=0）+ 抽查通过 → 清空未完成项、回报终止、不排程。\n- 未收敛再触顶 → 照模板交接（如 hop60→hop61），target=new、无 maxHops、30s 内启动新会话。\n- 排程 schedule_create：DTSTART 取当前本地时刻+约15s（Asia/Shanghai），RRULE:FREQ=DAILY;COUNT=1，一次性投递；prompt 仅含交接文档路径+读第9节+chain 元信息+一句目标。\n- 禁止重跑：hop18 limit 语义与失败 sha 结论、各跳判活口径与抽查方法、已跑过的 recall_diagnose。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop61交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop61 交接\ngithub.com-tyvt-skills 于 2026-12-11 21:42 对多仓库记忆提取管道作出 hop61 判活与抽查结论，并按第 9 节交接 hop61→hop62；交接文档因 gate 拦截待补写。\n\n## 判活状态\n- 本跳结论：链路健康、持续推进、非卡死、非收敛；status=phase1-wait-prior，未完成项非空，不满足终止条件。\n- counts 2452→2494（+42，约 1–2 批落地）；pipeline bytes 280869→285925（+5056）。\n- ov dedup key 从 bug_fix:e27dbe78… 变为 bug_fix:6aede33c0a8741c5，表明已换；writer 25360 与 hop52–60 为同一写进程，未并发第二进程。\n- guard/loop/ov 子进程链均存活；hop60 刚补跑 diagnose，本跳重新累计中不重跑。\n\n## 抽查结果\n- zhi2-web-admin bug_fix 查询的 find_count=12、grep_expand=8、rerank rank 14→1，与基线一致，消费层未退化。\n\n## 交接与阻塞\n- 先产出交接文档，目标路径 D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop61-20261211-2142.md。\n- 首次 write 被 orchestrator-gate 拦下：编码/样式改动必须先出计划再落盘。\n- 本会话尚未用 todo_write 列出计划；需先列出本轮要改的文件/步骤（多步标 in_progress/pending）再重试编辑；全项目任何 cwd 首次落地改动前均要求先出计划。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop45交接.md",
+                "memory_type": "entities",
+                "before": "# 多仓库记忆提取管道 hop45 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道链在 2026-12-11 hop45 会话增量判活：链路健康、持续写入但未收敛，本跳召回抽查已执行且通过、交接文档因 gate 待补写，下一跳 46。\n\n## 接续元信息与目标\n- chain_id=多仓库记忆提取管道；hop=45（下一跳 46）；不设 maxHops、禁标最后一跳，终止只看第 6 节清空。\n- 接手 hop44 交接文档，回报目标与待办；第 6 节未完成项三项：判活+续跑至 written=0、每批抽查召回、失败 sha 当前不动；不重跑第 3 节。\n- 原始目标「直接开始分仓库批量跑」：每批 20–30 条走正常 write、`--wait` 是脚本写入开关非 ov 选项；验收=written=0 收敛+每批抽查召回通过+消费层不退化。\n\n## hop45 增量判活结论\n- 判活时点 2026-12-11 20:58:34：writer 4328（python，extract_decisions.py --cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25，17:17:57 起）、guard 26068（19:26:03）、loop 36516（19:33:18）三进程存活。\n- ov.exe 子进程 pid=39068（ppid=4328）20:58:33 跑 ov search dedup_key:deploy_env:e69d873f95848873 --limit 3；类别由 hop44 的 config 变为 deploy_env，证明 writer 推进不同类别、非卡死。\n- loop state status=phase1-wait-prior、lastHeartbeat=20:58:21、counts=2243（与 hop44 末持平）；pipeline extract_state.json mtime=20:56:20、bytes=254087；未收敛、phase1 等待期符合预期。\n- 本跳召回抽查已执行：`agent_recall_rerank` 查询 `zhi2-web-admin bug_fix`（scope `entities/bug_root_cause/`）find_count=12、grep_expand=8、rerank 14→1，与 hop16–44 基线一致，消费层未退化；结果被 token-guard 截断（logRef=1ca8aaa668bc4b78925d2c0f8ece9e2f），需窄读；recall_diagnose 待累计到阈值再跑。\n\n## 禁重跑与待办\n- 禁重跑第 3 节：hop18 --limit 25 每仓上限语义、hop19–43 判活口径与抽查方法；不据 stdout/瞬时 mtime/单字段持平判卡死，严禁并发第二个写进程。\n- 每批抽查 agent_recall_rerank.py \"<repo> <cat> 决策\" --json（基线 find_count=12、rerank 14→1），recall_diagnose 每 3–5 批；召不回先查 write 路径 extract_decisions.py:228 再查 scope。\n- 失败 sha 3f7afb4afcee2f4ca2c6a2a60a75feb2eb1b3c0e 由 cn_password 拦为 skipped，当前不动；守候脚本 mempipe-hop15-guard.ps1 与 mempipe-hop16-loop.ps1。\n- hop45 交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop45-20261211-2058.md` 首次 write 被 orchestrator-gate 拦下（编码/样式改动须先出计划）：本会话需先 todo_write 列出待改文件/步骤（多步标 in_progress/pending）再重试；截至抽查完成交接文档尚未落盘。",
+                "after": "# 多仓库记忆提取管道 hop45 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道链在 2026-12-11 hop45 增量判活：链路健康、持续写入但未收敛，本跳召回抽查已执行且通过，交接文档因 gate 待补写。\n\n## 接续与验收\n- chain_id=多仓库记忆提取管道；hop=45、下一跳 46；不设 maxHops、禁标最后一跳，终止只看第 6 节清空。\n- 接手 hop44 交接文档并回报目标/待办；第 6 节未完成项：判活+续跑至 written=0、每批抽查召回、失败 sha 当前不动；不重跑第 3 节。\n- 原始目标「直接开始分仓库批量跑」：每批 20–30 条走正常 write；`--wait` 是脚本写入开关非 ov 选项；验收=written=0 收敛+每批抽查召回通过+消费层不退化。\n\n## 判活状态\n- 2026-12-11 20:58:34：writer 4328（python，extract_decisions.py --cat bug_fix,bug_root_cause,config,deploy_env --wait --limit 25，17:17:57 起）、guard 26068（19:26:03）、loop 36516（19:33:18）存活。\n- ov.exe pid=39068（ppid=4328）20:58:33 跑 ov search dedup_key:deploy_env:e69d873f95848873 --limit 3；类别由 hop44 config 变 deploy_env，证明 writer 推进不同类别、非卡死。\n- loop state status=phase1-wait-prior、lastHeartbeat=20:58:21、counts=2243（同 hop44 末）；extract_state.json mtime=20:56:20、bytes=254087；未收敛，phase1 等待期符合预期。\n\n## 抽查与禁重跑\n- `agent_recall_rerank` 查询 `zhi2-web-admin bug_fix`（scope `entities/bug_root_cause/`）find_count=12、grep_expand=8、rerank 14→1，与 hop16–44 基线一致，消费层未退化；结果被 token-guard 截断（logRef=1ca8aaa668bc4b78925d2c0f8ece9e2f），需窄读；recall_diagnose 待阈值后跑。\n- 禁重跑第 3 节：hop18 --limit 25 每仓上限语义、hop19–43 判活口径与抽查方法；不据 stdout/瞬时 mtime/单字段持平判卡死，严禁并发第二个写进程。\n- 每批抽查 agent_recall_rerank.py \"<repo> <cat> 决策\" --json（基线 find_count=12、rerank 14→1），recall_diagnose 每 3–5 批；召不回先查 extract_decisions.py:228 write 路径，再查 scope。\n\n## 待办与阻塞\n- 失败 sha 3f7afb4afcee2f4ca2c6a2a60a75feb2eb1b3c0e 由 cn_password 拦为 skipped，当前不动；守候脚本 mempipe-hop15-guard.ps1 与 mempipe-hop16-loop.ps1。\n- 交接文档 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop45-20261211-2058.md` 首次 write 被 orchestrator-gate 拦下（编码/样式改动须先出计划）：需先 todo_write 列出待改文件/步骤（多步标 in_progress/pending）再重试；截至抽查完成尚未落盘。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-437c1240-f823-4c1c-8d00-32e192937968/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T04:11:50.353677+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道扩仓hop4交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道扩仓 hop4 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道扩仓链 2026-12-12 读取交接文档续接 hop4，从其余零覆盖仓批次接续；本跳未改代码、未起写进程。\n\n## 链元信息与目标\n- chain_id=多仓库记忆提取管道扩仓，hop=4，maxHops=10；原始目标：用户 2026-12-12 09:47「我目前的仓库批量抽取完成了哪些，还有哪些可做，总结一下」后回「按你的建议做吧」采纳 P0：对零覆盖仓扩仓补提，先门户/苏住房/园区/太仓系，复用现成命令、单写进程、每批抽查；验收＝零覆盖仓在 OV 产出记忆文件且抽查召回可用。\n- 完成判定＝第 4 节全部清空；文档第 9 节要求先回报目标与待办、不重跑第 3 节已完成项，第 4 节未清空须继续 hop、不因跳数停。\n- 约束：单写进程（同一时刻不得起第二个 extract_decisions.py）；代码改动已确认且 plan gate 过（approved_sha256=520f0bd0…c40a3eb5a v24，仅覆盖既有改动），新改动须重送审+人工确认；--dry-run 不写状态；state 备份在 TEMP 不进仓库。\n\n## 本跳已完成（勿重做）\n- hop3 继承：extract_decisions.py 修复已 commit 446f0c6eb(main) 并 push，py_compile/selftest/园区V0 dry-run(written=583) 全绿；园区系 12 仓批次 12/12 exit=0、written 合计 190、write_failed=0；state 备份 extract_state.bak-hop2-20261212111208.json。\n- item1 召回抽查【通过】：ov find 以「3592 园区物管 维修资金使用备案申请 退回弹框」单次命中 6 条（score 0.91–0.95），均为批次写入 bug_fix/-V0-* 与 bug_root_cause/-V0-8dde6bc7-*，frontmatter 带 source_repo: 园区V0 + commit_sha；按仓名召回命中「苏州市区租赁一件事H5/租赁一件事V1/i淮安」等；读 -V0-8dde6bc7-bug_root_cause.md 确认字段完整。\n- item2 state 差额 24【已结案】：state done_sha=476/category_done=3837（基线 466/3633），增量 214；批次日志 dup 求和=24、written=190；214=written 190+dup 24，差额即 dup 跳过——decision-dup 追加 done_sha(extract_decisions.py:316)、category-dup 追加 category_done(:361) 均不计 written，属设计行为非污染/非重复计数。\n\n## 第 4 节待办（按优先级）\n- [P1] 其余 43 组零覆盖仓批次（门户H5/后端、苏住房防汛C端、太仓系、宿迁系、昆山系、江阴H5、考评子系统、苏州市房地产监测、相城G、扬州/泰兴/通州/锡山/建湖/家园区、6 个共享子模块组）；复制 $env:TEMP\\mempipe-expand-batch1.ps1 改 $repos/日志名、单写进程逐仓 --wait、比对 written/write_failed，日志/failed/uris 落新 TEMP 文件名勿覆盖 hop3 日志。\n- [P1] 分类扩面：config.yaml:49 categories 仅 4 类、决策信号只落 decisions 321 条；改脚本须重走 plan gate。\n- [P2] bug_root_cause 结构损坏：桶目录 19 条 ov find 检索不到、根级 5 条文件名截断（如 -C--3dee5abd、-V3--c57b437e）；ov ls 见根级 7 文件+子目录 -/-2-0/-C/-G/-H5/-V3/estate-manage。\n- [P3] 跨仓污染（MicroCommunityWeb top 全为 zhi2-web-admin、无仓级过滤）、state 提交决策（extract_state.json tracked 且 dirty，现 476/3837/decisions=1/category_keys=1、hop3 未提交）、过程产物清理（收尾删 $env:TEMP\\mempipe-expand-batch1.* 与 dsh-spill-*）。\n\n## 锚点与已知坑\n- extract_decisions.py（hop3 改并提交 446f0c6eb）关键段 :285-300（SKIP_REASONS+解析清洗）、:305-392（跳过点记账+断言）、:316 decision-dup 追加 done_sha。\n- 坑：ov ls 按 40 列折行、按 ^\\d+\\. file 计数勿匹配 .md$；ov find 按仓名混入既有精编记忆(peers/*)，验证批次写入须用正文特征词并核对 frontmatter source_repo/commit_sha；PowerShell -like '[dry-run] ov write*' 的 [...] 是通配符字符类会报错、改用 -match '^\\[dry-run\\]'。\n- 坑：push 首次 schannel 握手失败→git -c http.version=HTTP/1.1 push origin main 成功；git status 大量无关脏 OV-data 文件、提交须显式限定单文件；plan_review 已 24 轮 pass 勿重复送审。\n- 冲突处理：文档第 5 节 hop=4/maxHops=10，会话提醒称第 5 跳且禁 maxHops；按 AGENTS.md P0（链路不设硬终止、文档优先）继续、无硬终止。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

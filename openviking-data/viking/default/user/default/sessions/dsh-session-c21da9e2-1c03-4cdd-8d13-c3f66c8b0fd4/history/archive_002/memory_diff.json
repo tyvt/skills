@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c21da9e2-1c03-4cdd-8d13-c3f66c8b0fd4/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T09:00:26.743921+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/首批决策记忆提取执行.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 启动首批决策记忆提取（后台任务 pwsh-f1957527a15d415e，每仓上限 20 条，四类 bug_fix/bug_root_cause/config/deploy_env）。结果 estate-manage/common-flowable 写入 15 条成功，但第 16 条 common-framework-3f7afb4a（bug_fix）的 ov write 重试 3 次后抛出 OpenViking API Error，进程崩溃退出（exit code 1）。经确认该 URI 未落库（NOT_FOUND）、服务健康（VikingFS），判定为真失败而非假超时；前 15 条已写入且 state 已保存，无重复风险；失败具体原因被 PowerShell 编码截断未查明，需受控测试写入拿完整错误后再决定是否继续。\n# 2026-12-11 (Friday) ChatLog:\n**assistant [peer=github.com-tyvt-skills]**: 直接启动第一批（20 条，四类，后台执行，日志可观测）。\n**user [peer=github.com-tyvt-skills]**: started background job pwsh-f1957527a15d415e\n**assistant [peer=github.com-tyvt-skills]**: 第一批已启动。读它的输出确认写入结果。\n**user [peer=github.com-tyvt-skills]**: [retry] uri=viking://user/default/memories/entities/bug_fix/estate-manage/common-framework-3f7afb4a-bug_fix.md attempt=1/3 delay=2s err=entities/bug_fix/estate-manage/common-framework-3f7afb4a-bug_fix.md --from-file C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpgwkj9mr8.md\n\n�q�� OpenViking API Error ������\n[retry] uri=viking://user/default/memories/entities/bug_fix/estate-manage/common-framework-3f7afb4a-bug_fix.md attempt=2/3 delay=2s err=entities/bug_fix/estate-manage/common-framework-3f7afb4a-bug_fix.md --from-file C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpgwkj9mr8.md\n\n�q�� OpenViking API Error ������\n[estate-manage/common-flowable] written=15 skipped=0\nTraceback (most recent call last):\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 532, in <module>\n    main()\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 516, in main\n    w, s = process_repo(name, path, a.dry_run, a.limit, state,\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 356, in process_repo\n    _write_commit(content, uri)\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 275, in _write_commit\n    return _write_with_retry(uri, tmp)\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\extract_decisions.py\", line 228, in _write_with_retry\n    ov([\"write\", uri, \"--from-file\", tmp])   # ȥ --wait���ύ�����أ������ verify_written У��\n  File \"D:\\repository\\skills\\scripts\\memory-pipeline\\write_memory.py\", line 33, in ov\n    raise RuntimeError(f\"ov ʧ��: {' '.join(args[:3])} :: {p.stderr[:200]}\")\nRuntimeError: ov ʧ��: write viking://user/default/memories/entities/bug_fix/estate-manage/common-framework-3f7afb4a-bug_fix.md --from-file :: ov write viking://user/default/memories/entities/bug_fix/estate-manage/common-framework-3f7afb4a-bug_fix.md --from-file C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpgwkj9mr8.md\n\n�q�� OpenViking API Error ������\n[status: completed, exit code: 1]\n**assistant [peer=github.com-tyvt-skills]**: 第一批出现真实写入失败：`common-flowable` 写入 15 条成功，但 `common-framework` 那条 `ov write` 重试 3 次后抛 API Error 并导致进程崩溃（state 已在前一仓保存）。先确认这条失败 URI 到底落库没有——这是判断\"假超时\"还是\"真失败\"的唯一事实点。\n**user [peer=github.com-tyvt-skills]**: Error: NOT_FOUND: File not found: viking://user/default/memories/entities/bug_fix/estate-manage/common-framework-3f7afb4a-bug_fix.md\n**user [peer=github.com-tyvt-skills]**: OpenViking is healthy (service initialized, storage: VikingFS)\n**assistant [peer=github.com-tyvt-skills]**: 第一批实际结果:**15 条成功落库,但第 16 条(`common-framework-3f7afb4a`)ov write 重试 3 次全失败、进程崩溃退出(exit 1)**。服务健康、该 URI 未落库——是真失败,不是假超时。前 15 条已写入且 state 已保存,没有重复风险。\n\n失败原因被 PowerShell 编码截断了(只见 \"OpenViking API Error\")。做一次受控测试写入拿完整错误,区分\"服务端普遍故障\"还是\"该条内容/限流问题\"——这是决定是否继续的唯一事实点。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/开发工具/memory_pipeline.md",
+                "memory_type": "entities",
+                "after": "# memory-pipeline 决策记忆提取脚本\n位于 D:\\repository\\skills\\scripts\\memory-pipeline 的脚本集，用于从代码仓库增量提取决策记忆并写入 OpenViking。\n\n## 核心脚本与参数\n- extract_decisions.py 为 Phase2 决策记忆提取入口，用法 python extract_decisions.py --only <repo> --wait 或 --wait --limit 20。\n- 参数：--check 自检配置与关键词不写、--selftest 纯函数单测、--only 只处理指定仓（name 或 group/name）、--dry-run 只打印将写命令、--wait 实际执行写入、--limit 每仓最多决策数（默认 MAX_PER_REPO）、--cat 按类过滤（逗号分隔，默认全类）。\n- --cat 可选分类为 bug_fix、bug_root_cause、config、deploy_env、decision。\n- 每仓经 process_repo 处理后按仓 _state_save 保存状态，并对 pending_uris 执行 verify_written 校验落库。\n\n## 写入机制\n- 去重依赖 extract_state.json 的 done_sha 列表，该文件约 939 行。\n- _write_with_retry 调用 ov([\"write\", uri, \"--from-file\", tmp])，明确不带 ov 的 --wait，以规避服务端语义处理导致的假超时，落库由 verify_written 校验；写入失败重试 3 次、间隔 2 秒。\n- 脚本自身的 --wait 仅表示\"实际执行写入\"开关，与 ov 命令的 --wait 不是同一层；用户要求\"正常 write、不加 wait=true\"。\n- write_memory.py 的 URI_PREFIX 为 viking://user/default/memories/entities/decisions/，写入前校验 frontmatter 必需字段 decision_id、source_repo、commit_sha、created 并做脱敏扫描；ov CLI 走非 memory_store，不触发会话抽取链路。\n\n## 关键文件与既定结论\n- 关键文件包括 extract_decisions.py、write_memory.py、extract_state.json、changed_files_ab_report.json、recall_anchors.json。\n- 管道落点计划已 approved；扩量方向为 bug_fix / bug_root_cause / config / deploy_env 四类，不做 decision retrofit。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/记忆回写工具限制与绕过.md",
+                "memory_type": "preferences",
+                "before": "- `ov write --wait` 会触发 embedding，Ollama 断连时失败；改用 `ov write --from-file` 不带 `--wait` 后 `ov read` 回读校验，frontmatter 写入不依赖 embedding。\n- `--processing-mode vectors_only` 可跳过语义生成以避免断连；逐条 write+回读每条含两次 ov 调用，批量较慢属正常。\n- 后台 apply 卡住或反复 embedding 断连时先停掉旧进程，重新执行（幂等，跳过已完成），并先统计实际落盘条数再决定补写范围。\n- CLI/MCP 写含空格 URI 时服务端把空格规范化为下划线，无法直接写含空格旧文件；MCP write 会误建下划线重复空壳文件且正文丢失，被误覆盖文件须恢复完整内容。\n- 含空格 URI 确实无法写入时如实标注为 skipped，不谎报成功。",
+                "after": "- `ov write --wait` 会触发 embedding，Ollama 断连时失败；改用 `ov write --from-file` 不带 `--wait` 后 `ov read` 回读校验，frontmatter 写入不依赖 embedding。\n- `--processing-mode vectors_only` 可跳过语义生成以避免断连；逐条 write+回读每条含两次 ov 调用，批量较慢属正常。\n- 后台 apply 卡住或反复 embedding 断连时先停掉旧进程，重新执行（幂等，跳过已完成），并先统计实际落盘条数再决定补写范围。\n- CLI/MCP 写含空格 URI 时服务端把空格规范化为下划线，无法直接写含空格旧文件；MCP write 会误建下划线重复空壳文件且正文丢失，被误覆盖文件须恢复完整内容。\n- 含空格 URI 确实无法写入时如实标注为 skipped，不谎报成功。\n- 探针写入成功可确认 MCP 写通道正常；此时单条 CLI write 失败通常是 CLI 侧针对该条的内容或限流问题，不是服务端整体故障，可用 UTF-8 环境单次复现 CLI 写入获取完整错误。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

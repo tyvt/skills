@@ -1,0 +1,41 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c8d56f11-18ca-4790-bc49-0795f4beb3f0/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T03:19:57.211887+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/12/推送被网络阻断.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12 尝试将本地 commit 10fcc0a5d 推送到 origin/main 失败：PUSH_EXIT=128，无法访问 https://github.com/tyvt/skills.git/，github.com 443 端口连接 21075ms 超时（Could not connect to server），已确认无代理配置。skill-ab-fix-expand 链条在 hop3 仍未完成，本地领先 origin/main 4 个 commit，准备交接 hop4；不改代码、不重跑测试。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: HEAD: 10fcc0a5d fix(skill-ab-bench): 修 WS 描述+CR 判据并扩测三 skill\nAHEAD_BEFORE: 4\nREMOTE_HEAD_BEFORE: 5178aa7ae\n--- PUSH ---\nPUSH_EXIT: 128\nAHEAD_AFTER: 4\nLOCAL_HEAD: 10fcc0a5d\nREMOTE_HEAD_AFTER: 5178aa7ae\n[stderr]\nfatal: unable to access 'https://github.com/tyvt/skills.git/': Failed to connect to github.com port 443 after 21075 ms: Could not connect to server\n**assistant [peer=github.com-tyvt-skills]**: Push failed again — same network block (`Failed to connect to github.com port 443 after 21075 ms`), not a code/permission issue. Section 4 still non-empty (push pending), hop=3 < 10 → per chain rule, hand off to hop4. Let me load the handoff skill for the exact procedure."
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/skill_ab_fix_expand_hop3交接.md",
+                "memory_type": "entities",
+                "after": "# skill-ab-fix-expand hop3 交接\ngithub.com-tyvt-skills 于 2026-12-12 11:16 准备写出 skill-ab-fix-expand 任务的 hop3 交接文档并交接至 hop4，写入被 orchestrator-gate 拦截，待补写。\n\n## 交接原因\n- 本跳推送失败，原因为网络问题而非代码问题。\n- 第 4 节仍有未完成项，预算告警已触发。\n- 决定交接至第 4 跳。\n\n## 交接安排\n- 目标路径为 D:\\plan\\skills\\HANDOFF-CHAIN-skill-ab-fix-expand-hop3-20261212-1116.md。\n\n## 写入阻塞\n- 首次 write 被 orchestrator-gate 拦下：编码/样式改动必须先出计划再落盘。\n- 本会话尚未用 todo_write 列出计划，需先用 todo_write 列出本轮要改的文件与步骤（多步标 in_progress/pending）再重试编辑；截至会话结束交接文档尚未落盘。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/explore_outsource_rule.md",
+                "memory_type": "entities",
+                "before": "# Explore-outsource 规则\ngithub.com-tyvt-skills 找信息时须先派只读 dsh-explore 子代理的探索外包规则（P0-2）。\n\n## 触发与豁免\n- 本会话首次探索、未知根目录、跨模块、同类批量≥3、预估连续试错≥2 一律先派只读子代理；已派则忽略门控。agent-guard·exploration 会拦主会话第 3 次同 pattern。\n- 精确路径的 read/PowerShell 探测豁免；子代理会话（header.parentSession 存在）整体豁免 agent-guard·exploration，代理内可放开试错。\n- 已知坑：已知绝对路径文件在会话内首次 `read` 会被 explore-outsource 门拦截，须先派只读子代理再用 `read offset/limit` 分段读才拿到正文（2026-12-11 验证）。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档会乱码且只显开头、拒绝逐字转述，勿依赖其输出；2026-12-11 orchestrator 也可能直接报“编排失败”，此时已知绝对路径可改由主控精确 read/pwsh 局部读取。\n\n## 派发方式\n- Team Lead 用 `spawn_teammate`（context: fresh）派只读代理，prompt 只用 read/grep/glob/pwsh，写明业务目标与具体绝对根目录。多对象并行用 workflow 或多个 teammate，主控不串行。\n- 编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位、返回文件:行号与摘要、不修改文件。\n- 触发 `ORCHESTRATION_REQUIRED` 时宿主不得直跑；`op:\"full\"` 走 generate_command→security_guard→_run_pwsh 真实执行并回传 exit/stdout/stderr，`op:\"tool\"` 只做纯文本加工。\n- 编排器结构化执行需绝对 workdir、安全 program/args，shell 元字符须走已有授权流程，否则报 `INVALID_EXECUTION`；勿用结构化执行或「确定性快路径」绕过 op:full 读盘（2026-12-11 验证）。\n\n## 主控限制\n- 产出 ≤30 行（超长即新污染）：命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到写“未命中+已排除关键词”，不盲搜。拿到行号后 offset/limit 局部读、不整读（>300 行被 agent-guard·exploration 规则1 拦）。\n- `grep` 指定具体 path、不用工作区根、include 只一个 glob；`glob` 填具体子目录和扩展名、不指向受保护容器或其上层；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。",
+                "after": "# Explore-outsource 规则\ngithub.com-tyvt-skills 找信息时须先派只读 dsh-explore 子代理的探索外包规则（P0-2）。\n\n## 触发与豁免\n- 本会话首次探索、未知根目录、跨模块、同类批量≥3、预估连续试错≥2 一律先派只读子代理；已派则忽略门控。agent-guard·exploration 会拦主会话第 3 次同 pattern。\n- 精确路径的 read/PowerShell 探测豁免；子代理会话（header.parentSession 存在）整体豁免 agent-guard·exploration，代理内可放开试错。\n- 已知坑：已知绝对路径文件在会话内首次 `read` 会被 explore-outsource 门拦截，须先派只读子代理再用 `read offset/limit` 分段读才拿到正文（2026-12-11 验证）。\n- 已知坑（2026-12-12 验证）：对单个明确文件路径执行 `grep` 也会触发 `ORCHESTRATION_REQUIRED`、禁止宿主直跑，须改用 `orchestrate {op:\"full\"}`；\"缩到单文件/单模块直跑\"豁免只覆盖精确 read/pwsh，不覆盖 grep/检索。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档会乱码且只显开头、拒绝逐字转述，勿依赖其输出；2026-12-11 orchestrator 也可能直接报“编排失败”，此时已知绝对路径可改由主控精确 read/pwsh 局部读取。\n\n## 派发方式\n- Team Lead 用 `spawn_teammate`（context: fresh）派只读代理，prompt 只用 read/grep/glob/pwsh，写明业务目标与具体绝对根目录。多对象并行用 workflow 或多个 teammate，主控不串行。\n- 编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位、返回文件:行号与摘要、不修改文件。\n- 触发 `ORCHESTRATION_REQUIRED` 时宿主不得直跑；`op:\"full\"` 走 generate_command→security_guard→_run_pwsh 真实执行并回传 exit/stdout/stderr，`op:\"tool\"` 只做纯文本加工。\n- 编排器结构化执行需绝对 workdir、安全 program/args，shell 元字符须走已有授权流程，否则报 `INVALID_EXECUTION`；勿用结构化执行或「确定性快路径」绕过 op:full 读盘（2026-12-11 验证）。\n\n## 主控限制\n- 产出 ≤30 行（超长即新污染）：命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到写“未命中+已排除关键词”，不盲搜。拿到行号后 offset/limit 局部读、不整读（>300 行被 agent-guard·exploration 规则1 拦）。\n- `grep` 指定具体 path、不用工作区根、include 只一个 glob；`glob` 填具体子目录和扩展名、不指向受保护容器或其上层；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/探索与检索编排约束.md",
+                "memory_type": "preferences",
+                "before": "- 首次探索前先派 dsh-explore 只读子代理；未知根/跨模块/批量≥3 一律先派，主控只收 ≤30 行结论并带 offset/limit 局部读；确需主控直探的精确 read/pwsh 豁免。\n- 同形态失败即改道，不重复重试；OpenViking 失败改用 session_search/grep，profile 固定 404 例外跳过。\n- 已整读过的文档不要重复整读，可用 grep 定位关键行；日志/结果截断时用 `p0_log_read` 窄读（2000 字符/40 行）。\n- 大文件/大目录内 grep/检索必须走 `orchestrate {op:\"full\", request:\"...\"}` 真实执行 pwsh Select-String/rg，禁止宿主直跑；`op:\"tool\"` 只做文本加工不执行命令；确需直跑窄命令先缩到单文件/单模块。\n- 读大 state 文件（extract_state.json 约 208KB）时不要 ConvertFrom-Json 后整串插值打印 sha 数组，只取 done_sha/category_done 的 `.Count`。",
+                "after": "- 首次探索前先派 dsh-explore 只读子代理；未知根/跨模块/批量≥3 一律先派，主控只收 ≤30 行结论并带 offset/limit 局部读；确需主控直探的精确 read/pwsh 豁免。\n- 同形态失败即改道，不重复重试；OpenViking 失败改用 session_search/grep，profile 固定 404 例外跳过。\n- 已整读过的文档不要重复整读，可用 grep 定位关键行；日志/结果截断时用 `p0_log_read` 窄读（2000 字符/40 行）。\n- 大文件/大目录内 grep/检索必须走 `orchestrate {op:\"full\", request:\"...\"}` 真实执行 pwsh Select-String/rg，禁止宿主直跑；`op:\"tool\"` 只做文本加工不执行命令；确需直跑窄命令先缩到单文件/单模块；但 grep/检索即便精确单文件也会触发 ORCHESTRATION_REQUIRED、仍须走 op:full（2026-12-12 验证）。\n- 读大 state 文件（extract_state.json 约 208KB）时不要 ConvertFrom-Json 后整串插值打印 sha 数组，只取 done_sha/category_done 的 `.Count`。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

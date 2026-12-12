@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-9ee36dce-08f4-4965-9f0b-da69bc5dbe9d/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T12:32:01.430002+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/多仓库记忆提取管道hop33交接.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道 hop33 交接\ngithub.com-tyvt-skills 的多仓库记忆提取管道链 2026-12-11 第三十三跳交接文档，路径为 `D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop33-20261211-202901.md`。\n\n## 文档信息\n- 文件名时间标记为 20261211-202901，对应 2026-12-11 20:29:01（Asia/Shanghai）。\n- 文件在 2026-12-11 会话中新建。\n- 按既有交接模板撰写并更新了判活/判断值。\n\n## 链上下文\n- 属于多仓库记忆提取管道链式交接文档系列，为第 33 跳。\n- 与该链 hop7、hop13、hop20、hop21、hop26 等交接文档同属同一链式任务系列。\n- 该链不设 maxHops、禁标末跳，终止只看未完成项清空。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/explore_outsource_rule.md",
+                "memory_type": "entities",
+                "before": "# Explore-outsource 规则\ngithub.com-tyvt-skills 找信息时须先派只读 dsh-explore 子代理的探索外包规则。\n\n## 触发与豁免\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；未知根目录、跨模块搜索、同类批量至少 3 项一律先派，预估连续试错至少 2 次也要先派（agent-guard·exploration 会拦主会话第 3 次同 pattern）；已派子代理则忽略门控错误。\n- 精确 read 或 PowerShell 探测在路径/命令明确时豁免；子代理会话（header.parentSession 存在）整体豁免 agent-guard·exploration，代理内可放开试错。\n- 已知坑：交接文档等已知绝对路径文件，会话内首次 `read` 会被 explore-outsource 门拦截；先派只读子代理满足门禁，再对该文件 `read offset/limit` 分段读即可拿到正文（2026-12-11 验证）。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档，正文可能乱码且只显示开头，子代理拒绝逐字转述；不要依赖该输出取原文。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录。\n- 多对象并行用 workflow 或多个 teammate 同时派发，主控不串行；无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位、返回文件:行号与摘要、不修改文件。\n- `orchestrate {op:\"tool\"}` 只做纯文本加工，不执行 pwsh/构建/读盘；真实执行本地命令/检索必须用 `op:\"full\"`（generate_command→security_guard→_run_pwsh，回传 exit/stdout/stderr）；确需直跑窄命令先缩到单文件/单模块。\n\n## 主控限制\n- 子代理产出与主收均不超过 30 行（超过即新一轮上下文污染）：输出命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到写未命中与已排除关键词，不盲搜。拿到行号后用 offset/limit 局部读、不整读（>300 行会被 agent-guard·exploration 规则1 拦截）。\n- `grep` 必须指定具体 path、不能用工作区根，include 只写一个 glob；`glob` 不得指向受保护容器本身或其上层，改填具体子目录和扩展名；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。",
+                "after": "# Explore-outsource 规则\ngithub.com-tyvt-skills 找信息时须先派只读 dsh-explore 子代理的探索外包规则。\n\n## 触发与豁免\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；未知根目录、跨模块、同类批量至少 3 项一律先派，预估连续试错至少 2 次也要先派（agent-guard·exploration 会拦主会话第 3 次同 pattern）；已派子代理则忽略门控错误。\n- 精确 read 或 PowerShell 探测在路径/命令明确时豁免；子代理会话（header.parentSession 存在）整体豁免 agent-guard·exploration，代理内可放开试错。\n- 已知坑：交接文档等已知绝对路径文件，会话内首次 `read` 会被 explore-outsource 门拦截；先派只读子代理满足门禁，再 `read offset/limit` 分段读即可拿到正文（2026-12-11 验证）。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档，正文可能乱码且只显示开头，子代理拒绝逐字转述；不要依赖该输出取原文。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录。\n- 多对象并行用 workflow 或多个 teammate 同时派发，主控不串行；无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位、返回文件:行号与摘要、不修改文件。\n\n## 主控限制\n- 子代理产出与主收均不超过 30 行（超过即新一轮上下文污染）：输出命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到写未命中与已排除关键词，不盲搜。拿到行号后用 offset/limit 局部读、不整读（>300 行会被 agent-guard·exploration 规则1 拦截）。\n- `grep` 必须指定具体 path、不能用工作区根，include 只写一个 glob；`glob` 不得指向受保护容器本身或其上层，改填具体子目录和扩展名；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

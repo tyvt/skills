@@ -1,0 +1,43 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c182e237-1b03-4ccf-810c-8e4a5a58287b/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T12:06:48.518624+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/后端登录接口成功返回令牌.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 19:55:37，POST /leaseContract/c/user/login 返回 code=200 和 token，真实用户登录成功，标志 C 端后端登录打通。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: ...复查 PASSWORD_TIME 已填充、DEPT_ID=102240 保持。参照真实用户值（password_time 约 2027 年、update_password_time 当日）设定。\n  - **登录 200+token 达成（19:55:37）**：`POST /leaseContract/c/user/login` → `{\"code\":200,\"msg\":\"操作成功\",\"data\":{\"token\":\"[REDACTED]\",\"userId\":\"2094740000000000001\",\"userName\":\"C*******\",\"idNumberMask\":\"320500*********001\"}}`。..."
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/用户密码时间字段修复.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 19:53，因 AuthServiceImpl.java:466-468 倒置空值检查导致 token 签发时 password_time 为空触发 NPE，通过 DBX 将真实用户 PASSWORD_TIME 更新为 2027-02-11 19:53:00，影响 1 行，DEPT_ID=102240 保持不变。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: ...但 token 签发仍失败。\n  - **根因定位（新，非 dept）**：common-framework 日志 `AuthServiceImpl.java:590` 抛 `java.lang.NullPointerException: date must not be null`，栈指向 `createToken(AuthServiceImpl.java:468)`。源码 `common-framework\\src\\main\\java\\com\\zhishu\\security\\auth\\service\\impl\\AuthServiceImpl.java:466-468`：`if (sysUser.getPasswordTime() == null) { ... sd.format(sysUser.getPasswordTime()); }` —— 倒置空值检查，password_time 为 null 时反而格式化 null → NPE。dept NPE（旧根因）已由 hop27 数据修复解决，本跳是新根因。\n  - **数据修复（可逆，同 DEPT_ID 修复授权口径）**：DBX 连接 `b88a0070-0b16-4e5a-bf22-82392b8e7e70`（门户Dameng-dev2）：`UPDATE COMMON_FRAMEWORK.SYS_USER SET PASSWORD_TIME = TO_DATE('2027-02-11 19:53:00','YYYY-MM-DD HH24:MI:SS') WHERE USER_ID = 2094740000000000001 AND USER_NAME = '{{ov_privacy:default:viking://~/privacy/credential/suzhou-lease-h5-local-cend-login#/values/username}}' AND PASSWORD_TIME IS NULL` → 1 行。..."
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/前端登录验证门受阻.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，前端 UI 登录未通过：agent-browser 填值只写入 DOM value、未触发 input 事件，v-model 未同步导致 handleLogin 判空拦截；需用 eval 原生 setter 加 input 事件逐字段赋值，并重新获取浏览器当前验证码（与 API 验证码是独立 clientId）。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: ...25: ## 未完成（按优先级，hop30 直接动手）\n26: 1. 【前端验证门 - 当前卡点】UI 登录未通过：用 agent-browser 的 `fill`/`type --clear` 填三个 input，DOM value 确实写入（eval 读回 `{{ov_privacy:default:viking://~/privacy/credential/suzhou-lease-h5-local-cend-login#/values/username}}`/`{{ov_privacy:default:viking://~/privacy/credential/suzhou-lease-h5-local-cend-login#/values/password}}`/`H4yS`），但点击\"登 录\"后跳 `请填写账号、密码和验证码` toast（index.vue:26-29 的判断），URL 仍 `http://localhost:8202/#/` —— **说明 v-model 未同步到 Vue ref**（agent-browser 的 CDP 输入未触发 uni-app input 的 input 事件）。下跳须改用能触发 input 事件的方式：例如在 `agent-browser eval` 里用原生 setter + `dispatchEvent(new Event('input',{bubbles:true}))` 逐字段赋值，或用 `keyboard`/聚焦后真实键入；务必重新取当前页面验证码（浏览器 captcha 与 API captcha 是各自独立 clientId，勿复用 API 那套）。浏览器 captcha 提取法：`agent-browser eval 'document...."
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/本地启动公共框架服务.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，用户授权本地启动服务后，本地构建 common-framework 成功并以 java -jar 启动，Started CommonFrameworkApplication 且 Nacos 注册 192.168.1.129:9211 成功；服务进程须保持存活，否则登录验证退回 503。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: ...**用户明确授权\"你可以本地启动服务啊\"** → 本地构建启动该服务。\n  - 本地构建：`mvn -pl common-framework -am -DskipTests package`（JDK21 temurin21-jdk 21.0.13-9.0，workdir=`D:\\repository\\苏州市房地产检测V3后端仓库-wt-story1546-cend`）BUILD SUCCESS 27s → `common-framework\\target\\common-framework-3.0.0-SNAPSHOT.jar`（314MB）。注意 `-Dgit.commit.id.skip=true` 会被 PowerShell 解析成生命周期阶段导致失败，勿加。\n  - 本地启动：`java -jar .\\common-framework-3.0.0-SNAPSHOT.jar`（JDK21，`JAVA_TOOL_OPTIONS='-Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8'`，workdir=...\\common-framework\\target，stdout→`$env:TEMP/cend-hop29-common-framework.log`，后台 job `pwsh-8e4039df6b0140ed`）。**Started CommonFrameworkApplication in 19.277s，Nacos 注册 `common-framework 192.168.1.129:9211 register finished`（namespace suzhou-shiqu-fangchanzonghe）**。服务进程须保持存活。\n  - 复测登录：19:52:57 getUserResult **code=200 dataNull=false**、userNull=false（common-framework 已通）；..."
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/11/提交方式锁定为仅本地提交.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，用户通过 ask 锁定提交方式：仅本地 commit，不推送、无禅道回写；前端仓与后端 worktree 分别提交，用户确认前禁止 commit。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository----------H5]**: ...- 提交方式（ask 锁定）：**仅本地 commit（不推送、无禅道回写）**。\n- 验收口径：非生产账号密码+图形验证码登录、仅生产苏服办 SSO；真实用户可登录；mine 按 applicant_user_id 隔离（后端兜底）；...\n...\n**user [peer=D--repository----------H5]**: ...删后 JS 语法无关（Java），按 Maven build 校验。\n28: 3. 【本地 commit】用户已锁定\"仅本地 commit（不推送、无禅道回写）\"。前端仓 `D:\\repository\\苏州市区租赁一件事H5`（git status：M src/App.vue、M src/api/leaseContract.js、M src/api/request.js、M src/pages.json、?? src/pages/login/）与后端 worktree `D:\\repository\\苏州市房地产检测V3后端仓库-wt-story1546-cend` 分别提交（按 submodule-commit 规则）；提交前一次性校验脏文件范围、删 `_review.json` 等过程产物。前端因验证门尚未用户确认，**禁止在确认前 commit**。\n30: ## 关键决策与约束\n31: - chain_id=cend-login-realuser；..."
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 5,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

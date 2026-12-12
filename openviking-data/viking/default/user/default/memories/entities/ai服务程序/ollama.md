@@ -29,6 +29,8 @@ verdict_note: 本机实机核对：ollama 0.40.16在跑(记忆记11-02装的0.40
 - 2026-11-14 确认本机无独显（仅 Intel UHD 770 核显 + 基础 Radeon R5 430），嵌入实际为 CPU/共享内存推理
 - temperature、top_p、num_predict 对嵌入无作用，不要加入 Modelfile
 - 并行度按上下文倍数占显存，8192 上下文下上限为 2，勿设 4；2026-12-11 已将用户级环境变量 OLLAMA_NUM_PARALLEL=2 设好（重启 Ollama 后生效），与 OpenViking 的 embedding.max_concurrent=2 对齐
+- 据 GitHub issue #8778、#6792 讨论（2025-02）：Ollama 不允许 embedding 模型并行 completions（server/sched.go 限制），故 OLLAMA_NUM_PARALLEL 对嵌入模型无效
+- 同一模型多次加载当时不受支持（ticket #3902），临时方案是运行多个 server 并用反向代理（litellm、ollama_proxy、nginx）统一接口
 - 2026-12-11 实测运行时：F16 权重 + `-np 1`（单槽），`--flash-attn auto`、`-c 8192`、`-b/-ub 1024`、`--keep 4`；18 线程、AboveNormal 优先级、affinity 全开，6 物理核/12 逻辑核
 - 2026-12-11 实测 CPU 仅 0.41 核、内存 236MB，资源几乎闲置但延迟高：OpenViking 并发 2 与 Ollama 单槽错配，请求在 Ollama 排队
 
@@ -42,8 +44,8 @@ verdict_note: 本机实机核对：ollama 0.40.16在跑(记忆记11-02装的0.40
 {
   "category": "AI服务程序",
   "name": "ollama",
-  "source_extraction_id": "ce8eea326edf4cb3a79c8a1b5a8b85b1",
-  "version": 5,
+  "source_extraction_id": "9ea01ea47e47457f9f99060a5e6a5d85",
+  "version": 6,
   "memory_type": "entities"
 }
 -->

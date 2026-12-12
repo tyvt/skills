@@ -1,0 +1,35 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-ce1f7b38-5b32-4bba-803b-f9b58e9dee49/history/archive_003",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T02:49:55.482450+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/memories/entities/租赁备案c端技术/租赁合同c端后端实现要点.md",
+                "memory_type": "entities",
+                "after": "# 租赁合同C端后端实现要点（story1546 cend worktree）\nStory1546 C端租赁合同备案后端 worktree `D:\\repository\\苏州市房地产检测V3后端仓库-wt-story1546-cend` 的 Service/Controller 实现与 2026-12-12 暂存单排查。\n\n## 文件位置\n- 后端 worktree 根 `D:\\repository\\苏州市房地产检测V3后端仓库-wt-story1546-cend`。\n- Service：`zhi3-presale/src/main/java/com/zhishu/presale/leaseContract/contract/service/impl/LeaseContractServiceImpl.java`。\n- Controller：`zhi3-presale/src/main/java/com/zhishu/presale/leaseContract/contract/controller/LeaseContractCendController.java`。\n\n## mine 隔离逻辑\n- `mine(CendMineQueryDto)` 在 Service :1895；隔离键 applicantUserId 取登录态 `SecurityUtils.isLogin()`→`LoginInfo.getUserId()`（:1903-1906），异常时置 null（:1908-1909）。\n- :1912-1924 P0①兜底：applicantUserId 为空则直接返回空（counts 四态 0、空 list、total=0），防无归属（NULL applicantType）单据泄漏到 C端 mine。\n- 正常路径用 `mineBaseWrapper(applicantUserId, bizState)` 做 count/分页；四态口径：已备案 > 已驳回 > 审核中 > 待提交。\n- Controller `/mine`:185、`/verificationInfo`:144、`/coOwner/save`:250，`currentUserId()` 在 :72。\n\n## save 与建档\n- `save(LeaseContractSaveDto)` 在 :726：leaseContractId 为空报「主数据ID不能为空,请先完成产权核验」；非 PENDING_SUBMIT+REJECT 报「当前状态不可编辑」。\n- property 暂存分支（:740-747）：仅 applicantType 非空时 `updateById` 补 applicantType 后 return id，不写 applicantUserId、不触发全量校验/要件校验。\n- 建档（propertyRightVerification）落库（:244-263）：channel=WINDOW:252、applicantType:254、applicantUserId:256、bizState=PENDING_SUBMIT:257、entryContractCode=ZLLR+yyyyMMdd+4位流水:259。\n- Controller `/propertyRightVerification`(:134-138) 与 `/save`(:158-161) 均由 `currentUserId()` 注入 applicantUserId 字符串。\n\n## 待提交为0排查（2026-12-12）\n- 2026-12-12 浏览器登录态调 `/leaseContract/c/mine` 返回 code=200、counts 四态全 0、list 空、total=\"0\"。\n- 初步假设：暂存记录未被 mine 查到；若建档时 applicantUserId 为空则触发隔离兜底返回空。拟查浏览器 localStorage 的 leaseContractId 再调 detail 核实隔离键（尚未定论）。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/工具/orchestrate执行规则.md",
+                "memory_type": "entities",
+                "after": "# orchestrate 编排器执行规则\nDSH 环境中执行命令、构建、检索本地文件必须经 orchestrate 编排器，宿主禁止直跑。\n\n## 操作模式\n- `op:\"full\"`：真实执行，走 generate_command→security_guard→_run_pwsh 并回传 exit/stdout/stderr；用于命令、构建、检索、读盘。\n- `op:\"tool\"`：仅纯文本加工，不执行 pwsh（模型只会回「我没有执行能力」），不可用于构建/命令/读盘。\n- 规则全局强制；确需直跑窄命令时先缩到单文件/单模块。\n\n## 触发与用法\n- 大目录/全仓 grep 会触发 ORCHESTRATION_REQUIRED 错误，需改用 `orchestrate {op:\"full\", request:\"...\"}`。\n- request 写明检索意图与返回格式，例如「在全仓/大目录内检索该模式并返回命中文件与行号（op:full 会真实执行 pwsh Select-String/rg）」。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/database_tool/dbx_connections.md",
+                "memory_type": "entities",
+                "before": "# DBX 数据库连接清单\nDBX MCP 已配置的数据库连接清单，含连接 ID、类型、主机、端口与默认库，供禅道查询和业务库回写时选用。\n\n## 禅道连接\n- 新禅道：ID `4027e274-2f63-49e6-8a8d-5f25eb1e6c5e`，mysql，192.168.1.87:13306，库 zentao（标准禅道查询连接）\n- 老禅道：ID `e04d6343-852e-40cb-b822-b205b071f6a6`，mysql，mysql.zhi.com:3306，库 zentao\n\n## 房产与门户达梦连接\n- 房地产监测V3：ID `d4e4e9b7-06e4-4487-b8bf-4c4270255c61`，dameng，dameng.v2.fangchanzonghe.shiqu.suzhou.dev.zhi.com:5236\n- 苏住房测试：ID `70d787c5-043c-41eb-9721-e4538276e305`，dameng，dameng.v2.suzhufang.shiqu.suzhou.test.zhi.com:5236\n- 苏住房dev：ID `131f47ca-1268-433d-9e81-c9fc32831b86`，dameng，172.9.1.1:5236\n- 门户Dameng-dev：ID `cd09bd70-ae23-44a9-8aaa-540f5e1c3318`，dameng，192.168.1.101:15236，库 ZHISHU_PORTAL\n- 门户Dameng-dev2：ID `b88a0070-0b16-4e5a-bf22-82392b8e7e70`，dameng，dameng.v2.fangchanzonghe.shiqu.suzhou.dev.zhi.com:5236，库 ZHISHU_PORTAL\n\n## 物管与自治达梦连接\n- 榆林G-物管后端(Dameng)：ID `b08963ef-5200-44d7-bb17-b251dcd9d525`，dameng，dameng.v2.wuguan.all.yulin.test.zhi.com:5236，库 COMMON_FRAMEWORK\n- 惠山dev-自治模块(Dameng)：ID `6b8a0640-2a7e-412c-b69c-48ba9266c846`，dameng，dameng.v2.product.huishan.wuxi.dev.zhi.com:5236\n- 自治-test-192.168.1.110：ID `4907c1ed-c7fd-4aa8-b9d7-f4b580022631`，dameng，192.168.1.110:15236，库 ZHISHU_AUTONOMY\n- 自治-惠山dev-5236：ID `317db4b2-9855-41f6-83aa-b6910d6e107a`，dameng，dameng.v2.benefit.xishan.wuxi.dev.zhi.com:5236，库 ZHISHU_AUTONOMY\n\n## 园区与存量房达梦连接\n- 园区benefit-dev-Dameng：ID `dcdf34d5-33ef-4308-951c-968aed384b1c`，dameng，dameng.v2.benefit.yuanqu.suzhou.dev.zhi.com:5236，库 ZHISHU_MAINTENANCE\n- 园区benefit-dev-Dameng-auth：ID `ced4af6e-997b-47af-aee0-3e1729b188b8`，dameng，dameng.v2.benefit.yuanqu.suzhou.dev.zhi.com:5236，库 ZHISHU_MAINTENANCE\n- 达梦 Dameng_w6zs：ID `955b8940-19ca-42b9-a2fe-e55d7b032e23`，dameng，dameng.v2.cunliangfang.all.huaian.dev.zhi.com:5236",
+                "after": "# DBX 数据库连接清单\nDBX MCP 已配置的数据库连接清单，含连接 ID、类型、主机、端口与默认库，供禅道查询和业务库回写时选用。\n\n## 禅道连接\n- 新禅道：ID `4027e274-2f63-49e6-8a8d-5f25eb1e6c5e`，mysql，192.168.1.87:13306，库 zentao（标准禅道查询连接）\n- 老禅道：ID `e04d6343-852e-40cb-b822-b205b071f6a6`，mysql，mysql.zhi.com:3306，库 zentao\n\n## 房产与门户达梦连接\n- 房地产监测V3：ID `d4e4e9b7-06e4-4487-b8bf-4c4270255c61`，dameng，dameng.v2.fangchanzonghe.shiqu.suzhou.dev.zhi.com:5236；2026-12-12 确认仅 1 张表，不含 lease_contract 业务表\n- 苏住房测试：ID `70d787c5-043c-41eb-9721-e4538276e305`，dameng，dameng.v2.suzhufang.shiqu.suzhou.test.zhi.com:5236\n- 苏住房dev：ID `131f47ca-1268-433d-9e81-c9fc32831b86`，dameng，172.9.1.1:5236\n- 门户Dameng-dev：ID `cd09bd70-ae23-44a9-8aaa-540f5e1c3318`，dameng，192.168.1.101:15236，库 ZHISHU_PORTAL\n- 门户Dameng-dev2：ID `b88a0070-0b16-4e5a-bf22-82392b8e7e70`，dameng，dameng.v2.fangchanzonghe.shiqu.suzhou.dev.zhi.com:5236，库 ZHISHU_PORTAL\n\n## 物管与自治达梦连接\n- 榆林G-物管后端(Dameng)：ID `b08963ef-5200-44d7-bb17-b251dcd9d525`，dameng，dameng.v2.wuguan.all.yulin.test.zhi.com:5236，库 COMMON_FRAMEWORK\n- 惠山dev-自治模块(Dameng)：ID `6b8a0640-2a7e-412c-b69c-48ba9266c846`，dameng，dameng.v2.product.huishan.wuxi.dev.zhi.com:5236\n- 自治-test-192.168.1.110：ID `4907c1ed-c7fd-4aa8-b9d7-f4b580022631`，dameng，192.168.1.110:15236，库 ZHISHU_AUTONOMY\n- 自治-惠山dev-5236：ID `317db4b2-9855-41f6-83aa-b6910d6e107a`，dameng，dameng.v2.benefit.xishan.wuxi.dev.zhi.com:5236，库 ZHISHU_AUTONOMY\n\n## 园区与存量房达梦连接\n- 园区benefit-dev-Dameng：ID `dcdf34d5-33ef-4308-951c-968aed384b1c`，dameng，dameng.v2.benefit.yuanqu.suzhou.dev.zhi.com:5236，库 ZHISHU_MAINTENANCE\n- 园区benefit-dev-Dameng-auth：ID `ced4af6e-997b-47af-aee0-3e1729b188b8`，dameng，dameng.v2.benefit.yuanqu.suzhou.dev.zhi.com:5236，库 ZHISHU_MAINTENANCE\n- 达梦 Dameng_w6zs（淮安存量房开发）：ID `955b8940-19ca-42b9-a2fe-e55d7b032e23`，dameng，dameng.v2.cunliangfang.all.huaian.dev.zhi.com:5236"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 2,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

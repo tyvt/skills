@@ -1,0 +1,50 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-7c41f8b7-66da-44c9-9c02-5e1ddf9bb4de/history/archive_006",
+    "trace_id": null,
+    "extracted_at": "2026-12-12T02:07:49.097493+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/12/产权核验字典计划文件更新.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12，用户报告 `D:/plan/苏州市区租赁一件事H5/chain-propertyVerify-dict-hop2.md` 已成功更新；该更新针对 cend-lease-propertyVerify-dict 链的第二跳计划。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=D--repository----------H5]**: The file D:\\plan\\苏州市区租赁一件事H5\\chain-propertyVerify-dict-hop2.md has been updated successfully."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/租赁h5字典/institution_region_dict.md",
+                "memory_type": "entities",
+                "after": "# ECONOMIC_INSTITUTIONS_REGION 字典\nECONOMIC_INSTITUTIONS_REGION 是苏州市区租赁一件事H5产权核验页行政区域复用的系统字典。\n\n## 字典值\n- 经纪机构-行政区域字典共 11 项：0全部、1张家港市、2常熟市、3太仓市、4昆山市、5吴江区、6吴中区、7相城区、8姑苏区、9苏州工业园区、10苏州高新区。\n- 对应 `src\\utils\\leaseContractForm.js:6-19` REGION_LABEL_TO_DICT。\n- 2026-12-12 核对：1–10 与后端 `LeaseContractRegionEnum` 逐项一致。\n- 2026-12-12 决策：下拉排除「全部」。\n\n## 复用结论\n- 该字典按核对结果走复用路径。\n- 字典值定义须保持与既有映射一致。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/租赁h5字典/real_estate_certtype.md",
+                "memory_type": "entities",
+                "after": "# real_estate_certType 字典\nreal_estate_certType 是苏州市区租赁一件事H5产权核验页产证类型复用的系统字典。\n\n## 字典值\n- 权证类型字典共 2 项：0不动产权证、1房产证。\n- 对应 `src\\utils\\leaseContractForm.js:21-24` CERT_TYPE_TO_OBLIGEE。\n- 2026-12-12 核对：0/1 与 `CERT_TYPE_TO_OBLIGEE` 一致。\n- label 以 DB 实值为准；`V3.0.0-20261012-001.sql:344-353` 注释「不动产证」勿照抄。\n\n## 复用结论\n- 该字典按核对结果走复用路径。\n- 字典值定义须保持与既有映射一致。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/租赁h5环境/dameng_dict_env.md",
+                "memory_type": "entities",
+                "after": "# Dameng-dev2 字典环境\nDBX/门户Dameng-dev2 是产权核验字典 SQL 核对与落库的目标环境。\n\n## 数据库事实\n- 数据库标识为 `b88a0070-0b16-4e5a-bf22-82392b8e7e70`。\n- `ECONOMIC_INSTITUTIONS_REGION` 与 `real_estate_certType` 两个 dict_type 已存在且与前端映射一致；无需新建，SQL 只需幂等 DELETE+INSERT。\n- DBX 查询 `SYS_DICT` 须带 schema 前缀 `COMMON_FRAMEWORK.` 且列加别名限定，否则报「有歧义的列名 [DICT_TYPE]」。\n\n## SQL 约束\n- 后端字典 SQL 目录为 `zhi3-presale\\src\\main\\resources\\liquibase\\presale\\dm\\sql\\changelog\\`（或 manual/，待定）。\n- 范式 `V3.0.0-20261014-001.sql`：SYS_DICT_TYPE 14 列、SYS_DICT_DATA 18 列，采用 DELETE+INSERT。"
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository----------H5/memories/events/2026/12/12/产权核验字典交接文档创建.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-12 用户创建了交接链文档 `D:/plan/苏州市区租赁一件事H5/HANDOFF-CHAIN-cend-lease-propertyVerify-dict-hop2-20261212-1003.md`。\n# 2026-12-12 (Saturday) ChatLog:\n**user [peer=D--repository----------H5]**: <path>D:\\plan\\苏州市区租赁一件事H5\\HANDOFF-CHAIN-cend-lease-propertyVerify-dict-hop2-20261212-1003.md</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/租赁h5环境/property_verify_dict.md",
+                "memory_type": "entities",
+                "before": "# 产权核验字典改造任务\n产权核验页行政区域与产证类型改用系统字典的后端 SQL 与前端改接任务，独立于登录链。\n\n## 目标与决策\n- 目标：行政区域、产证类型均用字典，参考原有字典项，在后端仓库生成字典插入 SQL。\n- 用户拍板：值对得上复用旧仓库字典、对不上新建；范围含 SQL + 前端改接字典。\n- 链路 chain_id=cend-lease-propertyVerify-dict：hop1 只读探查完成、hop2 待实施；无 maxHops，不标最后一跳。\n- 验收：后端生成幂等字典 SQL（按上述判定）；前端 propertyVerify.vue 从硬编码改 getDicts，提交值语义不变。\n\n## 字典探查结论\n- 旧仓库 `D:\\repository\\租赁一件事V1` 租赁 domain 仅 CERT_TYPE（证件类型）/WARRANT_NO（不动产权证号），`租赁一件事V0` 仅 regionName/cityRegionECode；无产权核验专用字典可照搬。\n- DBX/门户Dameng-dev2（DB `b88a0070-0b16-4e5a-bf22-82392b8e7e70`）两 dict_type 已存在且与前端映射一致；无需新建，SQL 只需幂等 DELETE+INSERT。\n- `ECONOMIC_INSTITUTIONS_REGION`（经纪机构-行政区域，11 项）：0全部/1张家港市/2常熟市/3太仓市/4昆山市/5吴江区/6吴中区/7相城区/8姑苏区/9苏州工业园区/10苏州高新区，对应 leaseContractForm.js:6-19 REGION_LABEL_TO_DICT。\n- `real_estate_certType`（权证类型，2 项）：0不动产权证/1房产证，对应 leaseContractForm.js:21-24 CERT_TYPE_TO_OBLIGEE；label 以 DB 实值为准，V3.0.0-20261012-001.sql:344-353 注释「不动产证」勿照抄。\n- DBX 查 SYS_DICT 须带 schema 前缀 `COMMON_FRAMEWORK.` 且列加别名限定，否则报「有歧义的列名 [DICT_TYPE]」。\n\n## 文件锚点与接口\n- 前端 `D:\\repository\\苏州市区租赁一件事H5\\src\\pages\\leaseContract\\propertyVerify.vue`：form 初值:18、regions:19、certTypes:25、区域 picker:151、产证 picker:160。\n- 映射 `src\\utils\\leaseContractForm.js`：REGION_LABEL_TO_DICT:6-19、CERT_TYPE_TO_OBLIGEE:21-24、buildVerificationPayload:50-62、resolveRegionLabel:99-105；提交 administrativeArea 0-10 / obligeeCardType 0-1 不得回归；label→dictValue 需定「直接用字典 value」或「保留 label 兼容层」。\n- 后端字典 SQL 目录 `zhi3-presale\\src\\main\\resources\\liquibase\\presale\\dm\\sql\\changelog\\`（或 manual/，待定），范式 V3.0.0-20261014-001.sql（SYS_DICT_TYPE 14 列/SYS_DICT_DATA 18 列 DELETE+INSERT）。\n- `SysDictDataController.java:50-52` POST /system/dictData/listByType（body {\"dictType\":\"...\"}，无权限注解，返回 List<SysDictData>）、feign RemoteDictService.java:23；前端 H5 暂无 getDicts 封装（src/api 仅 appendix.js/leaseContract.js/request.js）。\n- 改动前须走 dsh-plan-gate（4 段式计划→plan_review→人工确认→回填 approved_sha256），前端验证门未过禁 commit。",
+                "after": "# 产权核验字典改造任务\n产权核验页行政区域与产证类型改用系统字典，包含后端 SQL 与前端改接，独立于登录链。\n\n## 目标与决策\n- 目标：行政区域、产证类型均用字典，参考原有字典项，在后端仓库生成字典插入 SQL。\n- 决策（含用户拍板与 2026-12-12 确认）：值对得上/与原来枚举一致就复用旧仓库或现有字典，对不上则新增插入 SQL；范围含 SQL + 前端改接字典。\n- 链路 chain_id=cend-lease-propertyVerify-dict：hop1 只读探查完成、hop2 待实施；无 maxHops，不标最后一跳。\n- 验收：后端生成幂等字典 SQL；前端 propertyVerify.vue 从硬编码改 getDicts，提交值语义不变。\n\n## 探查与限制\n- 旧仓库 `D:\\repository\\租赁一件事V1` 租赁 domain 仅 CERT_TYPE（证件类型）/WARRANT_NO（不动产权证号），`租赁一件事V0` 仅 regionName/cityRegionECode；无产权核验专用字典可照搬。\n- 改动前须走 dsh-plan-gate（4 段式计划→plan_review→人工确认→回填 approved_sha256），前端验证门未过禁 commit。\n\n## 文件锚点与接口\n- 前端 `D:\\repository\\苏州市区租赁一件事H5\\src\\pages\\leaseContract\\propertyVerify.vue`：form 初值:18、regions:19、certTypes:25、区域 picker:151、产证 picker:160。\n- 映射 `src\\utils\\leaseContractForm.js`：buildVerificationPayload:50-62、resolveRegionLabel:99-105；提交 administrativeArea 0-10 / obligeeCardType 0-1 不得回归；字典映射定义见对应字典卡片。\n- label→dictValue 的旧待定点需在实现中收口：直接用字典 value 或保留 label 兼容层；2026-12-12 已确认 label 不改。\n- `SysDictDataController.java:50-52` POST /system/dictData/listByType（body `{\"dictType\":\"...\"}`，无权限注解，返回 List<SysDictData>）、feign `RemoteDictService.java:23`；前端 H5 暂无 getDicts 封装（src/api 仅 appendix.js/leaseContract.js/request.js）。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 5,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

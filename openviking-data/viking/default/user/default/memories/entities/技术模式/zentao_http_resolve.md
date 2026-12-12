@@ -2,10 +2,10 @@
 禅道 bug 从 active 到 resolved 并填写解决方案需要 HTTP 表单提交；DBX 绕过时必须在同一事务写入 `zt_action`。
 
 ## 审计信息
-- 审计状态为 valid；最后核对时间 2026-12-10T15:12:52+08:00；结论为抽检 file-line 证据一致，具体证据包括 SysMsgVo 无 `readFlag`、`flood-token-v1@request.ts-208` 等，且无隐私泄露、测试垃圾或幻觉。
+- 审计状态为 valid；最后核对时间 2026-12-10T15:12:52+08:00；结论为抽检 file-line 证据一致（如 SysMsgVo 无 `readFlag`、`flood-token-v1@request.ts-208`），未见隐私泄露、测试垃圾或幻觉。
 - 2026-11-29T03:27:35+08:00 的审计确认技能目录含 HTTP 回写字段 `resolvedBuild` 和 `resolution`。
 - 会话 `10c9e5a2-a290-4d2f-903a-f6b3dabeb01a` 的请求三已验证，解决方案 comment 写入 `zt_action` id=81682；基线为 `8cd518d`。
-- 源文件为 `C:/Users/Administrator/.dsh/skills/zentao-analyzer/zentao_resolve.py` 和 `SKILL.md` 的“六、回写禅道”章节。
+- 相关技能路径为 `C:\Users\Administrator\.\dsh\skills\zentao-analyzer`，主 SKILL.md 正文只读、细节按子场景读取；主文“六、回写禅道”章节涵盖 HTTP 回写字段。
 
 ## 表单规则
 - 表单 `<form id="zin_bug_resolve_{id}_form">` 中的 `<input name="uid">` 必须原样返回；缺少 uid 时提交只会重新渲染页面。
@@ -24,8 +24,8 @@
 {
   "category": "技术模式",
   "name": "zentao_http_resolve",
-  "source_extraction_id": "4242abeac8d94afaa47ac36212d41f1b",
-  "version": 5,
+  "source_extraction_id": "429323e431944d1abd5cb3024d4b7341",
+  "version": 6,
   "memory_type": "entities"
 }
 -->

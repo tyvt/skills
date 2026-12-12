@@ -1,0 +1,106 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-5b962bbf-be0c-42f2-a4cf-3d5a9314ef43/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T08:25:34.952826+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工具/skill_ab_bench.md",
+                "memory_type": "entities",
+                "after": "# skill-ab-bench（技能 A/B 评测）\n用于离线对照评测在册 DSH skill 实际效果的脚本工具，不碰在用 junction/preset/SKILL.md、不重启 DSH。\n\n## 用途与范围\n- 对全部在册 skill 做 A/B 对照，每个给出有用/没用/拖累/提升空间的数据化判定。\n- 实测在册 23 个 junction skill（非历史记录的 30 个）；另有 6 个插件内置 skill 无本地 SKILL.md，不在注入式 A/B 范围，报告单列。\n- 判据是纯文本模型调用与文本命中、每格 3 次，属方向性信号而非统计定论。\n\n## 脚本与产物\n- 目录 `D:/repository/skills/skill-ab-bench`：run-ab.ps1（runner）、score-ab.ps1（打分）、gen-cards.ps1（生成卡）、cards-full.json（46 卡/23 skill）、cards-pilot.json、REPORT-pilot.md。\n- 全量计划 `D:/plan/skills/session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23-full.md` 已 approved 且人工确认，approved_sha256=`fe79f32b3eed8415605a7f8a0c614cf14cec4d925a996d22db32682e5f08869c`。\n\n## 已知坑\n- PowerShell 变量名大小写不敏感：run-ab.ps1 的参数 `$Cards` 与第 31 行局部 `$cards` 实为同一变量，后者赋值覆盖前者，导致传 `-Cards cards-full.json` 时 DryRun 显示 cards=1、combos=6（应为 46/276）。\n- 排查中 `-File` 调用还出现 cardsType=String、nCards=1 的另一种症状，根因尚未完全定位，需对比不同调用模式继续定位。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/试点计划获批.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，github.com-tyvt-skills 的 skill-ab-bench 试点计划 D:\\plan\\skills\\session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23.md 获批。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/全量计划审核通过.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，skill-ab-bench 全量计划 D:\\plan\\skills\\session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23-full.md 审核 pass，评分 78、0 个 P0，plan_sha256=fe79f32b3eed8415605a7f8a0c614cf14cec4d925a996d22db32682e5f08869c，approved sha 已回填；判定阈值量化、显式文件路径、超时重试三项 P1 建议被内化到实现，计划未改。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/试点任务卡与判据修正.md",
+                "memory_type": "events",
+                "after": "# Summary\n截至 2026-12-11，cards-pilot.json 包含 6 张试点任务卡（WS-P1、WS-R1、VB-P1、VB-R1、TF-P1、TF-R1），每张分 A/B 组；试点 skill 为 worktree-snapshot、vite-build-profiler、token-frugal，3 个 SKILL.md 行数分别为 19、42、111；WS-R1 与 VB-R1 的 outcome_check 判据已修正，TF-R1 无需改且 outcome=1.0。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/运行脚本改造与校验.md",
+                "memory_type": "events",
+                "after": "# Summary\n截至 2026-12-11，run-ab.ps1 复刻 Invoke-PlannerCore runner，支持 -Cards/-Out 与顺序随机化、结果写 $Out，含路径运行时校验、重复次数参数、temperature 固定、成本熔断；已通过 PowerShell 语法校验，试点 6 卡 × A/B × 3 次 = 36 组合。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/打分脚本缺陷修复.md",
+                "memory_type": "events",
+                "after": "# Summary\n截至 2026-12-11，score-ab.ps1 实现四维打分、format_error 归零、失败卡单列、B 组基线效率分、每卡重复均值、A/B 差值表与反例误触发聚合；修复 outcome_check 取 .all 数组、skill 列改 skill_under_test，支持 -Cards/-In/-Out，修复 param() 被误写入 <#…#> 注释块的问题并移到 #> 之后，最后写文件行改用 $Out。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/全量任务卡生成.md",
+                "memory_type": "events",
+                "after": "# Summary\n截至 2026-12-11，gen-cards.ps1 将 spec 映射表生成 cards-full.json，统计为 cards=46、distinct_skill=23、pos=23、neg=23、bad_outcome=0；cards-full.json 结构核验正常：顶层 PSCustomObject keys=_meta,cards，cards=Object[] count=46，c0 id=worktree-snapshot-P1 skill=worktree-snapshot。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/试点打分结果确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，试点最终打分全部 outcome 合理，format_error=0/36；反例误触发净增均为 0.00（WS-R1、VB-R1、TF-R1 的 A_trig=B_trig=1.00）；原先 outcome=0 是判据 bug，不是模型失败。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/试点正例差异确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，试点正例中 WS-P1 的 A 按 skill 用 snapshot.ps1，B 自拼 git status（skill 明确禁止），净作用显著；VB-P1 的 A/B 均用 visualizer，区分度不足（prompt 提示过强），behavior A=0.33 因 expected 3 项仅中 1 项且漏「不要消融」；TF-P1 的 A 用具体脚本 workflow-audit.mjs，B 给通用归因方法，A 更具体。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/试点反例无误触发确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，试点反例 WS-R1、VB-R1、TF-R1 的 A/B 输出几乎一致，均无误触发。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/全量试运行异常排查.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11，全量 DryRun 读卡异常被初步归因于新改的 param/路径读取逻辑；最小复现出现 `=D:\\repository\\skills\\skill-ab-bench` 与 `=Join-Path` 被当命令、Get-Content 缺 Path、反斜杠路径写法无法识别。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/调用方式读卡异常复现.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 08:21，github.com-tyvt-skills 在 skill-ab-bench 分别通过 `&` 调用和 `-File` 调用调试，均看到 DEBUG 输出中 Cards 为空白占位、cardsFile 为 D:\\repository\\skills\\skill-ab-bench\\cards-full.json、cardsType=String、nCards=1、repeat=3、combos=6，与预期 46 卡和 276 组合不符。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/试点报告与交付物落盘.md",
+                "memory_type": "events",
+                "after": "# Summary\n截至 2026-12-11，REPORT-pilot.md 已落盘，作为核心交付物基于真实数据，含「有用没用都有数据支撑 + 提升空间」；试点交付文件共 6 个：cards-pilot.json、REPORT-pilot.md、run-ab.ps1、score-ab.ps1、ab-pilot.json、ab-score.json；其中 3 个 JSON 文件均合法；结果文件包括 results\\ab-pilot.json（rows=36）与 results\\ab-score.json。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/技能文件未改动确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n截至 2026-12-11，3 个在用 SKILL.md 的 mtime 均为历史日期且未改动：worktree-snapshot 为 2026-11-11T08:39:31，vite-build-profiler 为 2026-11-13T19:51:03，token-frugal 为 2026-11-16T19:10:00。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/后台任务收尾与日志处理限制.md",
+                "memory_type": "events",
+                "after": "# Summary\n截至 2026-12-11，后台任务已完成且无残留；run.log 清理受 agent-guard 限制，改为带过滤单层列举。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: === via & invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6\n=== via -File invocation ===\nDEBUG Cards=[                                             ] cardsFile=[D:\\repository\\skills\\skill-ab-bench\\cards-full.json] cardsType=String nCards=1 repeat=3 combos=6"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/preferences/github.com-tyvt-skills/工具调用门禁规范.md",
+                "memory_type": "preferences",
+                "before": "- 调用 `pwsh` 工具时，发送带声明参数名 `description` 与 `command` 的 JSON 对象；省略任一都会阻止执行。\n- orchestrator-gate 要求在任何项目和 cwd 首次落盘写入/编辑前先列出 `todo_write` 计划；编码/样式改动落盘前必须先有计划。\n- explore-outsource gate 要求会话首次探索前，对未知根、跨模块或批量至少 3 项先派只读 `dsh-explore` 子代理；主控只收不超过 30 行的结论并带 offset/limit 局部读，精确的 read/pwsh 探测豁免。\n- token-guard 把长技能正文截断到前 2500 字；应按已给步骤执行，不要整篇重读技能。",
+                "after": "- 调用 `pwsh` 工具时，发送带声明参数名 `description` 与 `command` 的 JSON 对象；省略任一都会阻止执行。\n- orchestrator-gate 要求在任何项目和 cwd 首次落盘写入/编辑前先列出 `todo_write` 计划；编码/样式改动落盘前必须先有计划。\n- orchestrator 执行真实命令/构建/检索时必须用 `orchestrate {op:\"full\"}`（会生成命令→security_guard→_run_pwsh 并返回 exit/stdout/stderr）；`op:\"tool\"` 只做纯文本加工、不会执行 pwsh，不要用它跑命令或读盘；确需直跑窄命令先缩到单文件/单模块。\n- explore-outsource gate 要求会话首次探索前，对未知根、跨模块或批量至少 3 项先派只读 `dsh-explore` 子代理；主控只收不超过 30 行的结论并带 offset/limit 局部读，精确的 read/pwsh 探测豁免。\n- token-guard 把长技能正文截断到前 2500 字；应按已给步骤执行，不要整篇重读技能。"
+            },
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/评测工具/skill_ab_bench.md",
+                "memory_type": "entities",
+                "before": "# skill-ab-bench\ngithub.com-tyvt-skills 在 D:\\repository\\skills\\skill-ab-bench 的 Skill A/B 基准测试工具，通过对比是否注入 SKILL.md 正文客观核验各 skill 的可判别触发行为；隶属 tyvt_skills 仓库（D:\\repository\\skills），与 controller-bench 同属评测基准类目录。\n\n## Description\n- 用途：正例检验「该触发时是否用核心方法」，反例检验「不该触发时是否克制」；结果分用输出关键字段命中判定，不跑真实磁盘命令\n- A/B 分组：system 差异只在是否注入 SKILL.md 正文（A 注入、B 不注入）；A 组 prompt token 远高于 B 组（如 WS-P1 319 vs 64、TF-P1 2576 vs 57），注入生效\n- 试点 skill：worktree-snapshot、vite-build-profiler、token-frugal，共 3 个 SKILL.md（行数分别 19、42、111）\n- 在册 skill 口径：junction 实为 23 个（非 30；30 是 12/11 历史记录口径、含已下架历史 skill），23 个全部有本地 SKILL.md、可直接注入\n- 插件内置 skill：catalog 另有 6 个（openviking-memory / rule-search / skills / ov-experience-memory / ov-memory-doctor / diagnose-windows-sandbox-acl）不在 junction、无本地 SKILL.md，本框架无法注入，将在报告里单列\n\n## Implementation\n- 计划文件：试点 D:\\plan\\skills\\session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23.md（2026-12-11 approved）；全量 D:\\plan\\skills\\session-6a7f4c8b-cf8f-42cb-9ce7-43b00e05ec23-full.md（2026-12-11 审核 pass，78 分、0 P0，plan_sha256 fe79f32b3eed8415605a7f8a0c614cf14cec4d925a996d22db32682e5f08869c，approved sha 已回填）；P1 建议（判定阈值量化、显式文件路径、超时重试）内化到实现、不改计划\n- cards-pilot.json：6 张试点任务卡（WS-P1、WS-R1、VB-P1、VB-R1、TF-P1、TF-R1，每张分 A/B 组），已落盘；WS-R1/VB-R1 的 outcome_check 判据已修正，TF-R1 无需改（outcome=1.0）\n- gen-cards.ps1（D:\\repository\\skills\\skill-ab-bench\\gen-cards.ps1）：spec 映射表 → 46 卡，生成 cards-full.json，cards=46、distinct_skill=23、pos=23、neg=23、bad_outcome=0\n- run-ab.ps1：复刻 Invoke-PlannerCore 的 runner，含路径运行时校验、重复次数参数、temperature 固定、成本熔断；改造支持 -Cards/-Out 与顺序随机化、结果写 $Out；已通过 PowerShell 语法校验（试点 6 卡 × A/B × 3 次 = 36 组合）\n- score-ab.ps1：四维打分 + format_error 归零 + 失败卡单列 + B 组基线效率分 + 每卡重复取均值 + A/B 差值表 + 反例误触发聚合；修复 outcome_check 取 .all 数组、skill 列字段名改用 skill_under_test；改造支持 -Cards/-In/-Out，修复 param() 被误写入 <#…#> 注释块内的 bug（移到 #> 之后）、最后写文件行改用 $Out\n\n## Results\n- 试点最终打分全部 outcome 合理，format_error=0/36；反例误触发净增均为 0.00（WS-R1/VB-R1/TF-R1 A_trig=B_trig=1.00）；原先 outcome=0 是判据 bug 非模型失败\n- 试点正例：WS-P1 A 按 skill 用 snapshot.ps1、B 自拼 git status（skill 明确禁止）净作用显著；VB-P1 A/B 均用 visualizer 区分度不足（prompt 提示过强），behavior A=0.33 因 expected 3 项仅中 1 项（漏「不要消融」）；TF-P1 A 用具体脚本 workflow-audit.mjs、B 给通用归因方法，A 更具体\n- 试点反例 WS-R1/VB-R1/TF-R1：A/B 输出几乎一致、无误触发\n- 全量当前状态（2026-12-11）：46 卡已生成；run-ab.ps1/score-ab.ps1 均通过语法校验，但 DryRun full 读到 cards=1（应为 46，combos=6 而非预期 276），pilot 回归打分在 score-ab.ps1:20 的 `$cardMap[$c.id] = $c` 报 Index operation failed（array index evaluated to null，exit 1）；cards-full.json 结构核验正常（顶层 PSCustomObject keys=_meta,cards；cards=Object[] count=46；c0 id=worktree-snapshot-P1 skill=worktree-snapshot），初步根因指向新改的 param/路径读取逻辑；最小复现出现 `=D:\\repository\\skills\\skill-ab-bench`、`=Join-Path` 被当命令、Get-Content 缺 Path、`\\` 无法识别\n\n## Deliverables\n- REPORT-pilot.md 已落盘：核心交付物，基于真实数据，含「有用没用都有数据支撑 + 提升空间」\n- 试点交付文件 6 个：cards-pilot.json、REPORT-pilot.md、run-ab.ps1、score-ab.ps1、ab-pilot.json、ab-score.json；3 个 JSON 均合法；结果文件 results\\ab-pilot.json（rows=36）与 results\\ab-score.json\n- 3 个在用 SKILL.md mtime 均为历史日期未改动（worktree-snapshot 2026-11-11T08:39:31、vite-build-profiler 2026-11-13T19:51:03、token-frugal 2026-11-16T19:10:00）\n- 后台任务已完成、无残留；过程产物 run.log 清理受 agent-guard 限制，改为带过滤单层列举",
+                "after": "# skill-ab-bench\ngithub.com-tyvt-skills 在 D:\\repository\\skills\\skill-ab-bench 维护的 Skill A/B 基准测试工具，通过对比是否注入 SKILL.md 正文核验 skill 的可判别触发行为；隶属 tyvt_skills 仓库（D:\\repository\\skills），与 controller-bench 同属评测基准类目录。\n\n## Description\n- 用途：正例检验「该触发时是否用核心方法」，反例检验「不该触发时是否克制」；结果分用输出关键字段命中判定，不跑真实磁盘命令。\n- A/B 分组：system 差异只在是否注入 SKILL.md 正文（A 注入、B 不注入）；A 组 prompt token 远高于 B 组（如 WS-P1 319 vs 64、TF-P1 2576 vs 57），注入生效。\n\n## Scope\n- 在册 skill 口径：junction 实为 23 个（非 30；30 是 12/11 历史记录口径、含已下架历史 skill），23 个全部有本地 SKILL.md、可直接注入。\n- 插件内置 skill：catalog 另 6 个（openviking-memory / rule-search / skills / ov-experience-memory / ov-memory-doctor / diagnose-windows-sandbox-acl）不在 junction、无本地 SKILL.md，本框架无法注入，将在报告里单列。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 15,
+        "total_updates": 2,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

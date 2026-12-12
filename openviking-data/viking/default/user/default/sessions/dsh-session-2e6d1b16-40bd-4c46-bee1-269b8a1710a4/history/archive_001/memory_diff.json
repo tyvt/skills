@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-2e6d1b16-40bd-4c46-bee1-269b8a1710a4/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T10:57:20.678714+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/技术文档/skill_ab_redesign_hop9.md",
+                "memory_type": "entities",
+                "after": "# skill A/B 评测重构 hop8/hop9 接续\ngithub.com-tyvt-skills 在 hop9 接收 hop8 交接文档，确认全量 pilot 与 score 已落盘，待补 rubric、定稿 REPORT 并仅本地提交。\n\n## 链状态与确认\n- chain_id=skill-ab-redesign；hop8 写 `D:\\plan\\skills\\HANDOFF-CHAIN-skill-ab-redesign-hop8-20261211-1852.md`（67 行，第9节＝新会话第一步），本会话为 hop9，maxHops=10。\n- 冲突处理：AGENTS.md 通用 P0「交接链路不设 maxHops」被本次 P0 注入的 maxHops=10 覆盖；按用户「以文档为准」采用 10，hop≥10 或第4节清空即终止。\n- 三项确认不推翻：最小 agentic harness（真连网关、tool_calls 已证可行）、先跑 5 skill pilot、仅本地提交不推送。\n- 硬约束：不改在用 23 个 SKILL.md/junction/preset；「需修描述」改 SKILL.md 须单独确认；不重启 DSH。\n- 工作目录 `D:\\repository\\skills\\skill-ab-bench\\`（git 根在上一级 skills），计划 approved_sha256=6f6d9c3603cf6bddde85a0af3619d33561a5169ebe92a5872823bccdae91dd70。\n\n## 已完成（勿重跑）\n- 全量 pilot：2026-12-11 18:14:52 dump `results/ab-v2.json` bytes=1237930、rows=360（解析须 ConvertFrom-Json -AsHashtable），harness PID 17052 于 18:15 正常退出；17:05:06 启动、约70分钟（网关延迟高、正常）。\n- score 聚合：`pwsh score-v2.ps1 -Results results\\ab-v2.json -Out results\\ab-v2-score.json` 成功，scored rows=360、format_error=75、skills=5，CI 已算。\n- rubric_score.py 修 3 bug（py_compile=0）：PROMPT.format 撞 JSON 花括号改 `{{\"score\"..}}` 转义；score_one 加 6 次重试+递增退避；main 每行后 sleep(20) 降速；dryrun 未走 score_one 故 hop3 未暴露。\n\n## 未完成（P1，按序）\n- rubric 补全：`results/rubric-v2.json` 90 行仅 8 有效（全 WS-skill、score 3-5、avg 3.75），82 行 WinError 10061（网关对 cursor/grok-4.7 连发约8次后拒连）；无重试/6次退避/20s 间隔三形态均止步 8/90；已杀 PID 34732，隔离单发 grok 恢复（HTTP 200、16.9s）；建议分 skill 分批、每批≤6、批间≥60s，持续限流则诚实标注降级、不伪造分。\n- REPORT 定稿：第 1/3/26-27 行用 edit 更新标题状态与第五节「未产出」→ 每 skill 四臂成功率+CI95、A−C token 差、rubric 分（或降级标注）、四选一结论挂数据（保留全文/瘦身为 C/需修描述指出句/建议删除）；多臂 n 差异大、下结论带 n 与 CI 警示，禁整篇 write。\n- 收尾：清 __pycache__/$env:TEMP 日志与 marker、停残留后台、仅本地 git commit（不推送），提交前窄范围核对脏文件/子模块、禁裸 git status。\n\n## 判据、坑与数据\n- 判据红线：禁 expected_skill_behavior 子串正则/outcome_check 单通用词；判据对象=产物/结构化值/轨迹(verify.py)；json_type 期望用 `want`、`type` 是判别式（勿回退）。\n- 坑：解析 ab-v2.json 必须 -AsHashtable（普通 ConvertFrom-Json 因空属性名报错、曾误判 DEAD_INCOMPLETE）；别把 Python 管道 Tee-Object 的 log tail 当进度（stdout 块缓冲）；勿经 pwsh Get-Content 读中文文档（UTF-8 管道乱码），用 read offset/limit 分页；agent-guard 拦裸递归与根目录 glob、build-gate 的 npm build 不适用（用 python -m py_compile）；勿重做旧 276 全量/旧 cards-pilot/full、文本子串判据，判活用 Win32_Process 不用 job_list。\n- score 摘录（A−C_pt；臂序 n/pass/rate/ci95/avg_pt/avg_ms）：worktree-snapshot 272.3｜A17/11/.6471[.413,.8269]/2138.9/5917.4·B17/16/.9412[.7302,.9895]/2164.8/6901.3·C17/10/.5882[.3601,.7839]/1866.6/8613.9·D17/13/.7647[.5274,.9045]/2104.1/8248.9；session-handoff 5475.5｜A15/12/.8[.5481,.9295]/8417/15048.1·B15/9/.6[.3575,.8018]/4096.9/11940.2·C13/12/.9231[.6669,.9863]/2941.5/10945·D16/9/.5625[.3318,.769]/3946/14814.6；deploy-env 7642.9｜A6/3/.5[.1876,.8124]/10311.3/15012.5·B18/10/.5556[.3372,.7544]/2559.8/10663.4·C16/6/.375[.1848,.6136]/2668.4/9199.3·D14/7/.5[.268,.732]/1967.5/10568.4；agent-browser 3413.5｜A6/6/1[.6097,1]/8182/10693.5·B8/7/.875[.5291,.9776]/4504.5/13446.9·C11/11/1[.7412,1]/4768.5/12390.2·D7/4/.5714[.2505,.8418]/5436.3/15658.6；concise-report 1567.1｜四臂均 n18/p9/r.5/ci[.2903,.7097]/ms A5857.7·B5424.4·C4928.7·D5431.4（pt A3124.2·B1505·C1557.1·D1648.1）。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

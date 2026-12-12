@@ -1,0 +1,21 @@
+---
+decision_id: -G/zhi2-web-admin-2022a85b-bug_fix
+source_repo: 苏住房G/zhi2-web-admin
+commit_sha: 2022a85b5c7f6fd89476e118ad9133587f384db7
+created: 2026-09-16
+dedup_key: bug_fix:d68bf9c55c8b3002
+memory_type: bug_fix
+---
+
+# fix(ruoyi): update todo task navigation to handle missing dataId gracefully
+
+
+
+- Modified the `resolveTodoTaskNavigation` function to include `detailId` as a fallback for `dataId`.
+- Enhanced error handling in navigation to display an error message when the business key is missing, improving user feedback and robustness.
+
+<!-- MEMORY_FIELDS
+{
+  "version": 1
+}
+-->

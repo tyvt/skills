@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c2efe8ba-581c-4c4b-a021-83b7829d77df/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T12:14:47.756431+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/events/2026/12/11/记忆提取管道交接下一跳.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 20:11，多仓库记忆提取管道在 phase1 的健康检查通过但未收敛：writer 进程 4328 仍在运行，状态为 phase1-wait-prior，counts 从 1909 增至 1934、category_done 从 1443 增至 1476，20:11:48 出现新的 ov.exe 子进程。助手据交接协议第9节决定交接给下一跳 hop28，计划在 30 秒内完成新文档与调度，并先创建了交接文档 D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop28-20261211-2012.md。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=github.com-tyvt-skills]**: LOOP  {\"lastHeartbeat\":\"2026-12-11 20:11:19\",\"status\":\"phase1-wait-prior\",\"nextPid\":null,\"counts\":1934}\n\nGUARD {\"lastHeartbeat\":\"2026-12-11 20:11:34\",\"status\":\"waiting-4328\",\"nextPid\":null}\n\nProcessId ParentProcessId Name       CreationDate\n--------- --------------- ----       ------------\n     4328           10808 python.exe 2026/12/11 17:17:57\n    26068           30296 pwsh.exe   2026/12/11 19:26:03\n    36516           25692 pwsh.exe   2026/12/11 19:33:18\n     2684            4328 ov.exe     2026/12/11 20:11:48\n    37964           10884 ov.exe     2026/12/11 20:11:48\n\nPIPE mtime=20:11:48 done_sha=466 category_done=1476 total=4661476\nNOW   20:11:49\n**assistant [peer=github.com-tyvt-skills]**: Chain is healthy and advancing (counts 1909→1934, category_done 1443→1476, fresh ov.exe children at 20:11:48), but not converged — writer 4328 still running, status `phase1-wait-prior`. Both checks pass. Per section 9, I'll hand off to hop28 (new doc + schedule within 30s). Writing the handoff doc first.\n**user [peer=github.com-tyvt-skills]**: <path>D:\\plan\\skills\\HANDOFF-CHAIN-多仓库记忆提取管道-hop28-20261211-2012.md</path>\n<type>file</type>\n<content>\nCreated file\n</content>"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/explore_outsource_rule.md",
+                "memory_type": "entities",
+                "before": "# Explore-outsource 规则\n这是 github.com-tyvt-skills 在需要发现信息时、主控探索前必须先派只读 dsh-explore 子代理的规则。\n\n## 触发与豁免\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；未知根目录、跨模块搜索、同类批量至少 3 项一律先派；预估连续试错至少 2 次的查找也先派，agent-guard·exploration 会拦主会话第 3 次同 pattern。\n- 已派子代理则忽略该门控错误；精确 read 或 PowerShell 探测在路径或命令明确时豁免；agent-guard·exploration 对子代理会话（header.parentSession 存在）整体豁免，代理内可放开试错。\n- 已知坑：对交接文档等已知绝对路径文件，会话内首次 `read` 会被 explore-outsource 门拦截；先派只读子代理满足门禁后，再对该具体文件用 `read offset/limit` 分段读取即可拿到正文（2026-12-11 验证）。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档，返回正文可能乱码且只显示到开头，子代理会拒绝逐字转述；不要依赖该输出取原文。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 要求只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录。\n- 子代理产出不超过 30 行：命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到就写未命中与已排除关键词，不要盲搜。\n- 多对象并行时用 workflow 或多个 teammate 同时派发，主控不串行；无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位并返回文件:行号与摘要、不修改文件。\n- `orchestrate {op:\"tool\"}` 只做纯文本加工，不会执行 pwsh、构建或读盘；要真实执行本地命令/检索必须用 `op:\"full\"`（generate_command→security_guard→_run_pwsh，回传 exit/stdout/stderr）；确需直跑窄命令时先缩到单文件/单模块。\n\n## 主控限制\n- 主控只收不超过 30 行结论，并用 offset/limit 做局部读取；子代理产出超过 30 行本身就是新一轮上下文污染。\n- 主会话拿到行号后做局部读，不要再整读；agent-guard·exploration 规则1 会拦 >300 行整读。\n- `grep` 必须指定具体 path，不能使用工作区根；include 只写一个 glob。`glob` 不得指向受保护容器本身或其上层，改填具体子目录和扩展名；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。",
+                "after": "# Explore-outsource 规则\n这是 github.com-tyvt-skills 在需要发现信息时、主控探索前必须先派只读 dsh-explore 子代理的规则。\n\n## 触发与豁免\n- 按 P0-2，本会话首次探索前先派只读 `dsh-explore` 子代理；未知根目录、跨模块搜索、同类批量至少 3 项一律先派；预估连续试错至少 2 次也要先派（agent-guard·exploration 会拦主会话第 3 次同 pattern）。已派子代理则忽略该门控错误。\n- 精确 read 或 PowerShell 探测在路径/命令明确时豁免；子代理会话（header.parentSession 存在）整体豁免 agent-guard·exploration，代理内可放开试错。\n- 已知坑：交接文档等已知绝对路径文件，会话内首次 `read` 会被 explore-outsource 门拦截；先派只读子代理满足门禁，再对该文件 `read offset/limit` 分段读即可拿到正文（2026-12-11 验证）。\n- 已知坑：orchestrator 子代理用 `pwsh Get-Content -Raw -Encoding UTF8` 读交接文档，正文可能乱码且只显示开头，子代理拒绝逐字转述；不要依赖该输出取原文。\n\n## 派发方式\n- Team Lead 场景用 `spawn_teammate`（context: fresh）派只读探索代理，prompt 只用只读工具（read/grep/glob/pwsh），写明业务目标与具体绝对路径根目录。\n- 子代理产出不超过 30 行：命中文件:行号 + 每条约一句说明 + 推荐下一步窄命令；找不到写未命中与已排除关键词，不盲搜。\n- 多对象并行用 workflow 或多个 teammate 同时派发，主控不串行；无 Team 的编排器场景用 `orchestrate {op:\"full\"}`，request 写明只检索定位、返回文件:行号与摘要、不修改文件。\n- `orchestrate {op:\"tool\"}` 只做纯文本加工，不执行 pwsh/构建/读盘；要真实执行本地命令/检索必须用 `op:\"full\"`（generate_command→security_guard→_run_pwsh，回传 exit/stdout/stderr）；确需直跑窄命令先缩到单文件/单模块。\n\n## 主控限制\n- 主控只收不超过 30 行结论（子代理产出超过 30 行即新一轮上下文污染），并用 offset/limit 局部读、拿到行号后不整读（>300 行会被 agent-guard·exploration 规则1 拦截）。\n- `grep` 必须指定具体 path、不能用工作区根，include 只写一个 glob；`glob` 不得指向受保护容器本身或其上层，改填具体子目录和扩展名；未知目录先用 `mcp__openviking__search(mode=context, detail=abstract)` 定位文件。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

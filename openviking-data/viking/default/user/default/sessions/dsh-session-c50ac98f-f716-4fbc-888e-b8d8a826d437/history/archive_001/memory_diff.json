@@ -1,0 +1,23 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-c50ac98f-f716-4fbc-888e-b8d8a826d437/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T11:27:03.202801+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/github.com-tyvt-skills/memories/entities/工作流/memory_pipeline.md",
+                "memory_type": "entities",
+                "after": "# 多仓库记忆提取管道\ngithub.com-tyvt-skills 用于在多个仓库批量提取决策记忆的本地数据管道，因成本限制按 session-handoff 链分跳续跑；本链仅补提数据、不改代码。\n\n## 项目布局\n- 工作目录 `D:\\repository\\skills\\scripts\\memory-pipeline`。\n- 主脚本 `extract_decisions.py`（按仓遍历、sha 去重、写 ov），召回抽查 `agent_recall_rerank.py`，诊断 `recall_diagnose.py`，召回库 `memory_rerank_lib.py`，消费监控 `recall_consumer_monitor.py`，写入 `write_memory.py`，导入 `import_repos.py`。\n- pipeline state 为 `scripts\\memory-pipeline\\extract_state.json`，键含 done_sha/decisions/category_done/category_keys。\n\n## 运行约束\n- 每批 20–30 条走正常 write 接口；ov 写入不加 `wait=true`，脚本 `--wait` 是「实际执行写入」开关、非 ov 选项。\n- 成功写入走 ov CLI（timeout=120）；每批后 `agent_recall_rerank.py` 抽查 1–2 条 `find -o json` 召回，`recall_diagnose` 每 3–5 批一次；召不回先查 write 路径、再查 scope，不先怀疑索引。\n- 多轮跑至 `written=0` 收敛，每轮 done 自动跳过；未收敛时禁止并发第二个写进程。\n- 仅代码改动才 commit（不 push）；用户要求不在工作区残留过程产物，watchdog 日志/state 落 `$env:TEMP`。\n\n## 已知坑\n- `extract_state.json` 整读超字节阈值，须 grep 定位 + ConvertFrom-Json 统计；`category_done`/`category_keys` 是数组，统计取 `.Count`。\n- `pwsh -Command` 内联 here-string 含 `Get-Date -Format 'HH:mm:ss'` 会触发 ParserError；改用 write 工具落独立 `.ps1` 再 `pwsh -File` 执行。\n- stdout 被 Python 缓冲时 watchdog STALL 为假阳性，以 state mtime、进程与 ov 子进程判活，勿误判卡死重跑。\n- 失败 sha `3f7afb4afcee2f4ca2c6a2a60a75feb2eb1b3c0e` 被 cn_password 规则拦为 skipped，除非显式要求才另议脱敏改写。"
+            }
+        ],
+        "updates": [],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 0,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

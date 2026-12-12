@@ -10,6 +10,7 @@
 - `rows` 中存在的行包括 `turnBoundary`、`sessionStats`、`contextActivity`、`tokenUsage`、`contextPressure`、`title`、`modelSelection`、`workingDirectory`、`todos`、`plan` 和 `sessionListMetadata`。
 - `tokenUsage` 包含 `totals`（`uncachedInputTokens`、`outputTokens`、`cacheReadTokens`、`cacheWriteTokens`）以及每个 turn/step 的最近用量。
 - `contextActivity.days` 按天记录 tokens、requests、按提供方/模型划分的成本、turns 和工具调用。
+- 2026-12-11 起 projection cache 不再包含 `skills` 字段（schema 变更）；统计 skill 调用改从原始会话日志 `~/.dsh/sessions` 获取。
 
 ## 标题渲染
 - CJK 标题在终端中显示为 mojibake，但字节是正确的；通过 latin-1/cp1252 转换为 utf-8/gbk/gb18030 会失败。
@@ -19,8 +20,8 @@
 {
   "category": "dados",
   "name": "dsh_session_cache",
-  "source_extraction_id": "fe24d887fe5342169556eb7cb71eb47a",
-  "version": 1,
+  "source_extraction_id": "4e9de2d073454edc9312d480d68d70e3",
+  "version": 2,
   "memory_type": "entities"
 }
 -->

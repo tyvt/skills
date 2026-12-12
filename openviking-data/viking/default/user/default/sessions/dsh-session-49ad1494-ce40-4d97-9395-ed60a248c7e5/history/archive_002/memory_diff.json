@@ -1,0 +1,30 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-49ad1494-ce40-4d97-9395-ed60a248c7e5/history/archive_002",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T10:10:29.397477+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/gitlab.zhi.com-zhi-suzhou-shiqu-suzhufang-fe-zhi2-web-admin-h5-g-unlimited/memories/entities/技术模式/public_benefit_donut.md",
+                "memory_type": "entities",
+                "after": "# 苏住房G 公共收益监管账户环形图结构\nhome/v2 页面 PublicBenefit.vue 中「公共收益监管账户结构构成」环形图的代码位置、配置与展示逻辑。\n## 文件与入口\n- 文件：`zhi2-web-admin/src/views/home/v2/components/PublicBenefit.vue`，仓库根 D:\\repository\\苏住房G。\n- 模板 `.pb__donut` 容器用 `:option=\"donutOption\"` 渲染 EChartsBox，加载态用 HomeValueSkeleton（variant chart、高 176px）；标题为「公共收益监管账户结构构成（业委会/物管会/物业企业）」。\n- 上方三张统计卡点击跳转监管账户列表，按管理主体类型过滤（0 业委会、2 物管会、1 物业企业）。\n## 环形图配置\n- `donutOption`：DONUT_NAMES = ['业委会开户数','物管会开户数','物业企业开户数']，DONUT_COLORS = ['#005ad8','#ef4444','#84cc16']；数据来自 d.owners/committee/company.total。\n- 外环 pie radius ['48%','76%']、center ['50%','50%']，label 设 formatter:'{b}'、overflow:'none'，labelLine length 10 / length2 18（已做防标签截断设置）。\n- 内环 pie radius ['0%','47%']，中心文字为「监管账户 + summary.account.total」，silent 且 tooltip 关闭。\n- 全 0 时用等分占位 value:1 并沿用 DONUT_COLORS 饱和色避免发灰；tooltip 用 realValue 显示真实开户数。\n## 布局与访问\n- `.pb__layout` flex 横向 gap 20px，`.pb__side` 占 39%；窄屏（max-width 767px）改上下堆叠，`.pb__donut` 固定高 200px。\n- 部署注册表项目 key 为 `suzhufang-g`（无 `suzhufang` 记录，否则报环境记录未找到），local 地址 http://localhost:8165/。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/技能/captcha_recognizer.md",
+                "memory_type": "entities",
+                "before": "# captcha-recognizer 验证码识别技能\n用本地 magpie 视觉网关识别算术型或字母数字图片验证码，供 Playwright/E2E 与脚本自动登录使用。\n\n## 能力与前置\n- 核心脚本 `scripts/solve-captcha.mjs` 调 `http://127.0.0.1:3425/v1/chat/completions`，模型 `auto/deepseek-v4.1-flash`；勿用不支持识图的 `auto/hy3`。\n- 已知目标：苏州市房地产综合服务平台（商品房）`/api/v3.0/code` 返回 `{code, data: base64图片, captchaOnOff:true, uuid}`，算术图需填运算结果加 `uuid`。\n- 前置：magpie 网关可用，key `MAGPIE_GATEWAY_KEY` 默认 `magpie`，Node ≥18。\n\n## 用法\n- 识别单图：`node scripts/solve-captcha.mjs <图片路径> [--json]`，支持 stdin base64；`--vote=K` 多次取众数、`--upscale=N` 放大、`--model=NAME` 覆盖模型。\n- `--json` 输出 `answer`/`raw`/`confidence`（high=算式自算、medium=纯结果或文本、low=离谱值）。\n- `scripts/captcha-login.mjs` 一条命令闭环登录：uuid 与图片同源、走 stdin base64 不落盘、空答案换图、字段自动探测、默认抗噪；优先 HTTP 级登录，uni-app 验证码框用 `type` 而非 `fill`。",
+                "after": "# captcha-recognizer 验证码识别技能\n用本地 magpie 视觉网关识别算术型或字母数字图片验证码，供 Playwright/E2E 与脚本自动登录使用。\n\n## 能力与前置\n- 核心脚本 `scripts/solve-captcha.mjs` 调 `http://127.0.0.1:3425/v1/chat/completions`，模型 `auto/deepseek-v4.1-flash`；勿用不支持识图的 `auto/hy3`。\n- 已知目标：苏州市房地产综合服务平台（商品房）`/api/v3.0/code` 返回 `{code, data: base64图片, captchaOnOff:true, uuid}`，算术图需填运算结果加 `uuid`。\n- 前置：magpie 网关可用，Node ≥18；环境变量 `MAGPIE_GATEWAY_KEY` 默认 `magpie`、`CAPTCHA_VISION_MODEL` 默认 `auto/deepseek-v4.1-flash`、`CAPTCHA_GATEWAY_URL` 默认 `http://127.0.0.1:3425/v1/chat/completions`。\n\n## 用法\n- 识别单图：`node scripts/solve-captcha.mjs <图片路径> [--json]`，支持 stdin base64（可带 data: 前缀）。\n- 抗噪参数：`--vote=K`（K≥1，默认 3）K 次独立识别取众数，K>1 时 temperature=0.3 增加采样多样性、平票按 confidence 优先；`--upscale=N`（默认 2，并与 vote 取 `vote=max(vote,N)`）在提示中强调放大图片细节；`--model=NAME` 覆盖默认模型。\n- `--json` 输出 `answer`/`raw`/`confidence`（high=算式自算、medium=纯结果或文本、low=离谱值，answer 可能为空）；退出码 0 成功、1 失败。\n- `scripts/captcha-login.mjs` 一条命令闭环登录：uuid 与图片同源、走 stdin base64 不落盘、空答案换图、字段自动探测、默认抗噪；优先 HTTP 级登录，uni-app 验证码框用 `type` 而非 `fill`。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 1,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}

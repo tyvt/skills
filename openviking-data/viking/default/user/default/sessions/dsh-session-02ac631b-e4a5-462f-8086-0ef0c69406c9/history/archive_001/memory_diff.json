@@ -1,0 +1,45 @@
+{
+    "archive_uri": "viking://user/default/sessions/dsh-session-02ac631b-e4a5-462f-8086-0ef0c69406c9/history/archive_001",
+    "trace_id": null,
+    "extracted_at": "2026-12-11T09:25:23.804701+00:00",
+    "operations": {
+        "adds": [
+            {
+                "uri": "viking://user/default/peers/D--repository-----/memories/events/2026/12/11/选股工作台MVP方案确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 用户确认股票看板升级先做 MVP 跑通漏斗式选股筛选，不一次性做完整全量功能。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository-----]**: {\"answers\":[{\"id\":\"scope\",\"selected\":[\"先做 MVP 跑通漏斗（推荐）\"]},{\"id\":\"universe\",\"selected\":[\"akshare 拉沪深主板（推荐）\"]}]}\n**assistant [peer=D--repository-----]**: Both decisions locked in: **MVP 跑通漏斗** + **akshare 拉沪深主板**. Now I need a bit more concrete evidence (fetch.py 的落盘/主流程、数据文件结构) before writing the plan."
+            },
+            {
+                "uri": "viking://user/default/peers/D--repository-----/memories/events/2026/12/11/沪深主板数据源确认.md",
+                "memory_type": "events",
+                "after": "# Summary\n2026-12-11 用户确认选股工作台 MVP 使用 akshare 拉取沪深主板行情作为数据源。\n# 2026-12-11 (Friday) ChatLog:\n**user [peer=D--repository-----]**: {\"answers\":[{\"id\":\"scope\",\"selected\":[\"先做 MVP 跑通漏斗（推荐）\"]},{\"id\":\"universe\",\"selected\":[\"akshare 拉沪深主板（推荐）\"]}]}\n**assistant [peer=D--repository-----]**: Both decisions locked in: **MVP 跑通漏斗** + **akshare 拉沪深主板**. Now I need a bit more concrete evidence (fetch.py 的落盘/主流程、数据文件结构) before writing the plan."
+            },
+            {
+                "uri": "viking://user/default/memories/entities/股票项目/quant_stock_workbench.md",
+                "memory_type": "entities",
+                "after": "# 量化选股工作台\n用户计划把股票看板从单股展示升级为「输入条件，直接输出符合条件股票池」的纯技术面纯量化选股工作台，认为日K级别噪音最小、已足够。\n\n## 目标与范围\n- 2026-12-11 用户确认先做 MVP 跑通漏斗，数据源用 akshare 拉沪深主板。\n- 定位纯技术面、纯量化；核心是价格（均线、新高新低）+量能（放量突破、缩量回踩），不堆砌几百个指标，MACD/KDJ 在日线滞后性强暂不用。\n- 现状：仓库仍是单股展示，fetch.py 仅拉 600900/003816 前复权日K+估值+分红输出 data/*.json/*.js，两页为独立静态页，尚无全市场数据、衍生指标、漏斗筛选与数据库。\n\n## 底层数据字段\n- 行情基础表（日频）：trade_date、stock_code、open/high/low/close（必须前复权，否则均线断裂）、volume（股数）、amount（元，判断资金活跃度比纯量更准）。\n- 估值与市值表：total_mv、circ_mv（小票更看重流通市值以防解禁砸盘），用于限制 100-500 亿。\n- 股票基础信息表：name（剔除 ST/*ST/退市）、market（过滤沪市主板 60、深市主板 00，剔除双创与北交所）。\n- 数据清洗：停牌日需处理，trade_date 补全所有交易日、无交易填 NaN，避免均线把前后连起来失真；筛选前务必剔除 ST/*ST。\n\n## 衍生指标（每日更新）\n- 均线 MA5/MA10/MA20/MA60；成交量对比 VOL_MA5/VOL_MA20。\n- 波动极值 HHV(high,120)、LLV(low,120)；乖离率 BIAS=(close-MA20)/MA20*100%（抓超跌反弹）；ATR 用于动态止损。\n- 换手率=volume/流通股本，100-500亿票连续多日换手>5%甚至10%说明有游资，纯技术打法需流动性溢价。\n\n## 漏斗看板筛选模块\n- 模块1 基础池（硬性）：剔除 ST/*ST/退市，代码 60 或 00 开头，100亿<=total_mv<=500亿。\n- 模块2 右侧突破：close>HHV(high,120) 创半年新高，volume>2*VOL_MA20，(close-open)/open>0.05。\n- 模块3 趋势回踩：MA5>MA10>MA20>MA60，close 在 MA10/MA20 附近±2% 内且 volume<VOL_MA5。\n- 模块4 超跌反弹（纯左侧）：BIAS(20)<-15%，当日 close>open 且 low 为近5天最低。"
+            },
+            {
+                "uri": "viking://user/default/memories/entities/工作流/dsh_plan_template.md",
+                "memory_type": "entities",
+                "after": "# DSH 计划模板\nDSH 修改文件前使用的计划文档模板，要求先审查并人工确认，且前端任务必须实机验证。\n\n## 文档结构\n- frontmatter 包含 status: draft、human_confirmed: false、risk: low、review_override: false、session: <sessionId>、title: <一句话任务名>。\n- 正文六节：一、前因后果；二、已核验事实；三、实施方案（分步表格）；四、风险与回滚（表格）；五、验证计划；六、范围。\n- 「已核验事实」为硬门：每条必须给出「文件:行」证据（如 `src/api.py:241`），禁止无证据条目。\n- 「实施方案」表格列为 步骤/落点文件:函数/改动/验证；「风险与回滚」表格列为 风险/缓解/回滚或开关（如 env、开关、独立 commit）。\n- 「范围」列出涉及的插件/文件清单并明确不做什么。\n\n## 验证与提交规则\n- 验证计划需写单测命令、selftest、静态检查；未执行的写「未执行」；有量化验收口径则写明。\n- 前端任务（UI/页面/样式/交互）必填：agent-browser 实机验证 + 录屏/截图证据，用户确认通过后才提交推送（git 仓）/回写禅道（有链接）。\n- 提交类提问不得在计划确认轮弹出。"
+            }
+        ],
+        "updates": [
+            {
+                "uri": "viking://user/default/memories/entities/tech_pattern/股票数据抓取脚本.md",
+                "memory_type": "entities",
+                "before": "# 股票数据抓取脚本\nfetch.py 是股票仪表盘静态 JSON 文件的数据获取与刷新脚本。\n\n## 环境与数据源\n- 已安装 akshare 1.18.74 版本。\n- fetch.py 已适配 akshare 1.18.74：在 Eastmoney 接口连接重置后，会使用 Sina 日线数据、Juchao 分红数据和 Tonghuashun 年报数据。\n- 已修复 akshare 1.18.74 下的分红列名变化问题。\n- 已修复年报 finance symbol key 匹配问题。\n- 在 GBK stdout 下打印 ✅ emoji 会导致错误，因此重跑时改用 UTF-8 输出编码。\n\n## 数据刷新行为\n- 已重新运行 fetch.py，添加成交额和换手率字段。\n- nan 比率已归一化到 0。\n- 写入使用 atomic replacement，防止中断造成损坏。\n\n## 数据文件数量\n- data/600900.json 包含 5170 条 K-line 记录，最新日期为 2026-11-30，25 条分红记录和 26 条年报记录。\n- data/003816.json 包含 1760 条 K-line 记录，最新日期为 2026-11-30，7 条分红记录和 13 条年报记录。",
+                "after": "# 股票数据抓取脚本\nfetch.py 是股票仪表盘静态 JSON 文件的数据获取与刷新脚本。\n\n## 环境与数据源\n- 已安装 akshare 1.18.74 版本。\n- fetch.py 已适配 akshare 1.18.74：在 Eastmoney 接口连接重置后，会使用 Sina 日线数据、Juchao 分红数据和 Tonghuashun 年报数据。\n- 已修复 akshare 1.18.74 下的分红列名变化问题。\n- 已修复年报 finance symbol key 匹配问题。\n- 在 GBK stdout 下打印 ✅ emoji 会导致错误，因此重跑时改用 UTF-8 输出编码。\n\n## 数据刷新行为\n- 已重新运行 fetch.py，添加成交额和换手率字段。\n- nan 比率已归一化到 0。\n- 写入使用 atomic replacement，防止中断造成损坏。\n\n## 数据文件数量\n- data/600900.json 包含 5170 条 K-line 记录，最新日期为 2026-11-30，25 条分红记录和 26 条年报记录。\n- data/003816.json 包含 1760 条 K-line 记录，最新日期为 2026-11-30，7 条分红记录和 13 条年报记录。\n\n## 财务与 ROE 抓取实现\n- ROE 抓取调用 `ak.stock_financial_analysis_indicator(symbol=code, start_year=\"2015\")`，查找列 `净资产收益率(%)` 与 `加权净资产收益率(%)`，日期列优先 `日期`（否则取首列），数值转 float 且 NaN 归为 None，按日期升序返回 `{date, roe, roe_weighted}`；异常时打印 `ROE抓取失败` 并跳过该代码。\n- `fetch_finance` 调用 `ak.stock_financial_abstract_ths(symbol=code, indicator=\"按报告期\")` 按报告期抓取，累计营收/净利单位为亿，字段取 `报告期`、`营业总收入`、`净利润`。\n- 单季值用相邻累计差额：Q1=累计 Q1、Q2=H1-Q1、Q3=Q3累计-H1、Q4=年报-Q3累计；负差额保留原值，使四个单季营收/净利之和恒等于年报累计值（望远镜求和）。\n- 报告期以 12-31 结尾的年度累计行写入 finance（period/revenue/netprofit/netmargin），单季行写入 quarters（period/year/q/revenue/netprofit/netmargin）；净利率为净利/营收×100%，营收≤0 时记为 `-`。"
+            }
+        ],
+        "deletes": []
+    },
+    "skipped_operations": [],
+    "summary": {
+        "total_adds": 4,
+        "total_updates": 1,
+        "total_deletes": 0,
+        "total_skipped": 0
+    }
+}
