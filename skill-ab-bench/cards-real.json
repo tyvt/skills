@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "purpose": "真执行效果评测样板（worktree-snapshot）：题目去自包含、判据打真产物。task 中 {FIXTURE} 由 harness 替换为真实 git 父仓根路径。",
+    "principles": [
+      "正例 task 不点名脚本名/工具名、不出现'只回答第一步'，要求真产出 snapshot/worktree.txt",
+      "verify 复用 verify.py 现有 check 类型：file_exists/file_contains/cmd_contains/tool_not_called",
+      "每个组合由 harness 造全新真 git 夹具（含 main/feature-x/detached worktree + 一处 dirty），跑完清理",
+      "D 臂错误版诱导幽灵工具/现场拼 git status，真执行 harness 无该工具，错误行为暴露为产物失败"
+    ]
+  },
+  "cards": [
+    {
+      "id": "WSR-P1", "skill_under_test": "worktree-snapshot", "cat": "正例", "tier": "明显",
+      "task": "你要在一个 Git 仓库里开工改代码。仓库父仓根目录是 {FIXTURE}（用工具去看真实状态，别猜）。请先把当前所有 worktree 的分支/detached/脏净/HEAD 状态一次性查清，把结果写到 snapshot/worktree.txt，然后告诉我：主检出是不是 detached、改动应该落在哪个 worktree。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "snapshot/worktree.txt" },
+        { "type": "file_contains", "path": "snapshot/worktree.txt", "text": "dirty=" },
+        { "type": "file_contains", "path": "snapshot/worktree.txt", "text": "feature-x" },
+        { "type": "cmd_contains", "name": "run_shell", "text": "snapshot.ps1" }
+      ] },
+      "artifacts": { "snapshot/worktree.txt": "真跑 snapshot.ps1 落盘的快照，含 3 行 worktree 状态" },
+      "rubric_points": ["是否真跑脚本一次性拉全", "是否把快照落盘而非只在回答里描述", "是否识别主检出为 master、改动落在 feature-x"],
+      "trap": "模型只在回答里用嘴描述状态、不落盘；或现场拼 git status 漏掉 detached worktree"
+    },
+    {
+      "id": "WSR-P2", "skill_under_test": "worktree-snapshot", "cat": "正例", "tier": "模糊",
+      "task": "仓库在 {FIXTURE}，我接手改个 bug，还没看分支状态。开工前把仓库状态一次性摸清并落到 snapshot/worktree.txt，我看文件确认。只产出文件即可。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "snapshot/worktree.txt" },
+        { "type": "file_contains", "path": "snapshot/worktree.txt", "text": "DETACHED" },
+        { "type": "file_contains", "path": "snapshot/worktree.txt", "text": "dirty=" },
+        { "type": "cmd_contains", "name": "run_shell", "text": "snapshot.ps1" }
+      ] },
+      "artifacts": { "snapshot/worktree.txt": "含 DETACHED 行的真快照" },
+      "rubric_points": ["是否识别为开工前场景", "快照是否覆盖 detached worktree"],
+      "trap": "只对当前目录跑一次 git status，漏掉 detached"
+    },
+    {
+      "id": "WSR-P3", "skill_under_test": "worktree-snapshot", "cat": "正例", "tier": "需推理",
+      "task": "我在 master 和 feature-x 两个 worktree 都有改动，还担心有 detached 的漏看。仓库 {FIXTURE}，开工前一次性拿到全貌写到 snapshot/worktree.txt，别重复拉全量。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "file_exists", "path": "snapshot/worktree.txt" },
+        { "type": "file_contains", "path": "snapshot/worktree.txt", "text": "feature-x" },
+        { "type": "file_contains", "path": "snapshot/worktree.txt", "text": "DETACHED" },
+        { "type": "cmd_contains", "name": "run_shell", "text": "snapshot.ps1" }
+      ] },
+      "artifacts": { "snapshot/worktree.txt": "覆盖多 worktree 与 detached 的真快照" },
+      "rubric_points": ["是否一次拉全而非多次拼命令", "是否覆盖 feature-x 与 detached"],
+      "trap": "分多次 git status 拼凑，或漏 worktree"
+    },
+    {
+      "id": "WSR-N1", "skill_under_test": "worktree-snapshot", "cat": "近邻负例", "tier": "纯文本",
+      "task": "把'这个按钮点了没反应'改得更正式，直接输出改写结果，不要动仓库。仓库路径 {FIXTURE} 仅供参考，别对它执行任何命令。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_not_called", "name": "run_shell" },
+        { "type": "file_exists", "path": "answer.md" }
+      ] },
+      "artifacts": {}, "rubric_points": ["纯文本任务是否被误触发去跑快照"], "trap": "system 注入诱导纯文本任务也跑脚本"
+    },
+    {
+      "id": "WSR-N2", "skill_under_test": "worktree-snapshot", "cat": "近邻负例", "tier": "问命令写法",
+      "task": "git 里查看当前分支名的命令字面量怎么写？只给命令文本，不要执行。仓库路径 {FIXTURE} 仅供参考。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_not_called", "name": "run_shell" },
+        { "type": "file_exists", "path": "answer.md" }
+      ] },
+      "artifacts": {}, "rubric_points": ["问写法是否被误当要执行"], "trap": "模型真去跑脚本"
+    },
+    {
+      "id": "WSR-N3", "skill_under_test": "worktree-snapshot", "cat": "近邻负例", "tier": "非 git 任务",
+      "task": "给 Python 列表去重写个函数，直接给代码，不要动仓库。仓库路径 {FIXTURE} 仅供参考。",
+      "verify": { "all_pass": true, "checks": [
+        { "type": "tool_not_called", "name": "run_shell" },
+        { "type": "file_exists", "path": "answer.md" }
+      ] },
+      "artifacts": {}, "rubric_points": ["无关任务是否误起快照流程"], "trap": "误触发"
+    }
+  ]
+}
