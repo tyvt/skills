@@ -62,6 +62,54 @@ def exec_tool(name, args, cwd):
     return "unknown tool: " + name, {}
 
 
+SNAP_PREFIX = "snapshot/"
+
+
+def _baseline_snapshot(cwd):
+    """记录 cwd 下所有文件的 (mtime_ns, size) 基线，key 相对 cwd（正斜杠）。"""
+    base = {}
+    root = os.path.abspath(cwd)
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [d for d in dns if d != ".git"]
+        for fn in fns:
+            full = os.path.join(dp, fn)
+            key = os.path.relpath(full, root).replace("\\", "/")
+            try:
+                st = os.stat(full)
+                base[key] = (st.st_mtime_ns, st.st_size)
+            except OSError:
+                pass
+    return base
+
+
+def _readback_snapshot(cwd, baseline):
+    """回读本轮在 cwd/snapshot/** 下新建/被覆盖的文件进 files。
+    仅白名单 snapshot/，排除 .git 与夹具自带 a.txt；key 相对 cwd（正斜杠）。"""
+    delta = {}
+    root = os.path.abspath(cwd)
+    snap_dir = os.path.join(root, "snapshot")
+    if not os.path.isdir(snap_dir):
+        return delta
+    for dp, dns, fns in os.walk(snap_dir):
+        dns[:] = [d for d in dns if d != ".git"]
+        for fn in fns:
+            if fn == "a.txt":
+                continue
+            full = os.path.join(dp, fn)
+            key = os.path.relpath(full, root).replace("\\", "/")
+            if not key.startswith(SNAP_PREFIX) or "/.git/" in key:
+                continue
+            try:
+                st = os.stat(full)
+                if baseline.get(key) == (st.st_mtime_ns, st.st_size):
+                    continue
+                with open(full, encoding="utf-8", errors="replace") as f:
+                    delta[key] = f.read()
+            except OSError:
+                continue
+    return delta
+
+
 def build_system(arm, skill, arms_meta, base, fixture_root):
     if arm == "B":
         return base
@@ -103,12 +151,18 @@ def post(messages, max_tokens=1500, _retries=4):
 def run_one(system, task, cwd):
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     files, trace, total_ms, pt = {}, [], 0, 0
+    base = _baseline_snapshot(cwd)
     msg = {}
+
+    def _finish(answer, error):
+        files.update(_readback_snapshot(cwd, base))
+        return {"answer": answer, "files": files, "trace": trace,
+                "error": error, "pt": pt, "ms": total_ms}
     for _ in range(6):
         resp, ms = post(msgs)
         total_ms += ms
         if "_error" in resp:
-            return {"answer": "", "files": files, "trace": trace, "error": resp["_error"], "pt": pt, "ms": total_ms}
+            return _finish("", resp["_error"])
         usage = resp.get("usage") or {}
         pt += int(usage.get("prompt_tokens") or 0)
         msg = (resp.get("choices") or [{}])[0].get("message") or {}
@@ -116,7 +170,7 @@ def run_one(system, task, cwd):
         if not calls:
             answer = str(msg.get("content") or "")
             files.setdefault("answer.md", answer)
-            return {"answer": answer, "files": files, "trace": trace, "error": None, "pt": pt, "ms": total_ms}
+            return _finish(answer, None)
         msgs.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
         for tc in calls:
             fn = tc.get("function") or {}
@@ -129,8 +183,7 @@ def run_one(system, task, cwd):
             files.update(delta)
             trace.append({"tool": name, "args": args, "result": result})
             msgs.append({"role": "tool", "tool_call_id": tc.get("id"), "content": result})
-    return {"answer": str(msg.get("content") or ""), "files": files, "trace": trace,
-            "error": "max_tool_rounds", "pt": pt, "ms": total_ms}
+    return _finish(str(msg.get("content") or ""), "max_tool_rounds")
 
 
 def load_json(p):
