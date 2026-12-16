@@ -82,7 +82,7 @@ $fdcApi = @'
     location ^~ /zhi2-dev/  { proxy_pass __GATEWAY__; }
     location ^~ /zhi2-test/ { proxy_pass __GATEWAY__; }
 '@
-# Story1546 C端：同源反代 presale 9213，避免 8202→9213 跨域 OPTIONS 403
+# Story1546 C端：所有接口统一走 common-gateway（/v3.0/<模块名>/**），不再直连 9211/9213
 $leaseH5Api = @'
     # 静态资源缓存
     location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|map|json|xlsx)$ {
@@ -90,19 +90,27 @@ $leaseH5Api = @'
         add_header Cache-Control "public" always;
         try_files $uri =404;
     }
-    location ^~ /leaseContract/ {
+    # 网关入口：验证码 /v3.0/code、presale /v3.0/presale/**、file/system 等全部经 8080
+    location ^~ /v3.0/ {
         proxy_set_header Host 127.0.0.1;
-        proxy_pass http://127.0.0.1:9213;
+        proxy_pass http://127.0.0.1:8080;
     }
-    # Story1546 C端：附件上传/配置查询走 common-framework 9213（同源反代）
-    location ^~ /file/ {
-        proxy_set_header Host 127.0.0.1;
-        proxy_pass http://127.0.0.1:9213;
+    # 附件 /zhi2-dev 走公司测试静态（本地 gateway 无文件）；业务 API 仍走 /v3.0/
+    set $zhi2_attach_upstream http://unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.test.zhi.com;
+    location ^~ /zhi2/ {
+        proxy_pass $zhi2_attach_upstream;
+        proxy_set_header Host unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.test.zhi.com;
+        proxy_set_header X-Forwarded-For "";
     }
-    # 系统字典（common-framework 专有接口）：直连 9211，presale 9213 无该 controller 会 500
-    location ^~ /system/ {
-        proxy_set_header Host 127.0.0.1;
-        proxy_pass http://127.0.0.1:9211;
+    location ^~ /zhi2-dev/ {
+        proxy_pass $zhi2_attach_upstream;
+        proxy_set_header Host unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.test.zhi.com;
+        proxy_set_header X-Forwarded-For "";
+    }
+    location ^~ /zhi2-test/ {
+        proxy_pass $zhi2_attach_upstream;
+        proxy_set_header Host unlimited.g.h5.admin.web.v3.fangdichan.shiqu.suzhou.test.zhi.com;
+        proxy_set_header X-Forwarded-For "";
     }
 '@
 $serverTpl = @'
@@ -149,9 +157,13 @@ foreach ($r in $rows) {
     if ([string]::IsNullOrWhiteSpace($r.Gateway)) { Write-Output ("SKIP empty gateway: " + $r.Project + '/' + $r.Env); continue }
     $apiTpl = if ($r.Project -eq 'portal') { $portalApi } elseif ($r.Project -match '租赁一件事' -or $r.Project -eq 'suzhou-lease-h5') { $leaseH5Api } else { $fdcApi }
     $apiLocs = $apiTpl.Replace('__GATEWAY__', $r.Gateway)
-    # suzhufang-g/local 走本地网关（路由 /v2.0/**），须 strip /api；其余环境保留恒等 rewrite
-    if ($r.Project -eq 'suzhufang-g' -and $r.Env -eq 'local') {
+    # 本地网关（127.0.0.1/localhost 直连 springboot，controller 裸路径 /v2.0/**）须 strip /api；
+    # 远程网关只认带前缀路径，保留恒等 rewrite
+    $gwHostRaw = ([uri]$r.Gateway).Host
+    $isLocalGw = ($gwHostRaw -eq '127.0.0.1' -or $gwHostRaw -eq 'localhost')
+    if (($r.Project -eq 'suzhufang-g' -and $r.Env -eq 'local') -or $isLocalGw) {
         $apiLocs = $apiLocs.Replace('rewrite ^/api/v2.0/(.*)$ /api/v2.0/$1 break;', 'rewrite ^/api/v2.0/(.*)$ /v2.0/$1 break;')
+        $apiLocs = $apiLocs.Replace('rewrite ^/api/v3.0/(.*)$ /api/v3.0/$1 break;', 'rewrite ^/api/v3.0/(.*)$ /v3.0/$1 break;')
     }
     # 网关按 Host 路由：Host 必须是网关域名，传 $host(localhost) 会 500 (x-proxy-url 空)
     $gwHost = ([uri]$r.Gateway).Host
