@@ -11,6 +11,8 @@
 - `worktree-snapshot` — 开工前一次性拉全 worktree/子模块快照
 - `repo-safety` — Git 提交/推送/worktree 隔离安全底线
 - `submodule-commit` — 子模块改动固定提交顺序
+- `plan-review-jsonbridge` — 计划经 jsonbridge 直连 plan_reviewer 送审与审批回填
+- `matt-pocock-skills-gitlab-init` — 为 GitLab 仓库初始化 Matt Pocock skills 结构
 
 ### Token / 成本治理
 - `dsh-token-policy` — DSH 会话 token 与编排器路由阈值细则
@@ -25,9 +27,19 @@
 - `deploy-dashboard-audit` — 部署看板强制合规审计（缺 conf／网关槽位错配／凭据缺失／网关不通；退出码即门禁）
 - `captcha-recognizer` — 图片验证码 OCR（算术/文本型）用于自动化登录
 - `tool-call-hygiene` — 工具调用失败自愈手册 + 失败率审计
+- `backend-live-verify-cleanup` — 本地后端接口实测与过程产物清理
+- `frontend-form-state-forensics` — Vue 表单加载值不一致/Pinia 状态残留排查
+- `frontend-layout-geometry-repro` — 后台列表页右侧留白按截图视口复现
+- `frontend-live-evidence-verify-cleanup` — 前端修复后实机验证取证与清理
+- `dist-served-bundle-forensics` — 判别浏览器实际运行构建产物新老版本
+- `maven-local-backend-classpath-boot` — Maven 多模块后端隔离启动与 classpath 引导
+- `liquibase-dameng-column-change` — 达梦库幂等新增可空列的 Liquibase changeSet
 
 ### 禅道 / 协作
 - `zentao-analyzer` — 禅道 Bug/任务分析与回写、批量查询、周报
+- `deck-issue-triage` — 用 deck 工具对 GitLab issue 查重、新建 BUG/规划
+- `deck-issue-handoff-closeout` — 接续 handoff 时同步 deck issue 分诊状态并收口
+- `glab-cross-repo-issue-create` — deck 绑定仓与目标仓不一致时用 glab 建 issue
 
 ### OpenViking 记忆
 - `openviking-memory` — OpenViking 记忆库文件级快照备份（git 内，换机可恢复）
