@@ -1,0 +1,271 @@
+<!doctype html>
+<!--
+  PROTOTYPE / STUB — throwaway, 用完即弃。
+  问题："一份「记忆净助力」报告应该长什么样？"（wayfinder 地图 #1 · 票 #4）
+  三变体：?variant=1 汇报卡片 / 2 科学报告 / 3 决策仪表盘，底部浮动条切换。
+  全部数字为【虚构示例】，只用来验证 #2 协议口径的呈现是否可执行、结论是否可读。
+  数据口径依 #2：净助力=开组一次做对率−关组一次做对率；配对 bootstrap 95% CI；
+  差值>0 且 CI 下界>0→「帮了忙」，CI 含 0→「未证实」，上界<0→「有害」。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>记忆净助力报告 · STUB 原型</title>
+<style>
+  :root{
+    --ok:#1f9d55; --warn:#b8860b; --bad:#c0392b; --ink:#1f2430; --muted:#6b7280;
+    --line:#e5e7eb; --bg:#f7f8fa; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--bg)}
+  .topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 20px;background:#111827;color:#fff}
+  .topbar b{font-size:16px}
+  .stub-tag{margin-left:auto;font-size:12px;padding:3px 9px;border:1px solid #f59e0b;color:#fbbf24;border-radius:999px;letter-spacing:.5px}
+  main{max-width:1080px;margin:0 auto;padding:26px 20px 110px}
+  .variant{display:none}
+  .variant.active{display:block}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:18px;margin:30px 0 12px;border-left:4px solid currentColor;padding-left:9px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:2fr 1fr}
+  @media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+  .kpi{font-size:48px;font-weight:800;line-height:1}
+  .kpi small{font-size:18px;font-weight:600}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+  .b-ok{background:#e7f7ee;color:var(--ok)} .b-warn{background:#fdf3d7;color:var(--warn)} .b-bad{background:#fbe9e7;color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{background:#f3f4f6;font-weight:600;color:#374151}
+  td.c,th.c{text-align:center}
+  .yes{color:var(--ok);font-weight:700} .no{color:var(--bad);font-weight:700}
+  .axis{position:relative;height:34px;margin:26px 4px 8px;background:linear-gradient(90deg,#f3f4f6,#f3f4f6);border-radius:6px}
+  .axis .zero{position:absolute;left:25%;top:-6px;bottom:-6px;width:2px;background:#374151}
+  .axis .zero span{position:absolute;top:-20px;left:-8px;font-size:11px;color:#374151}
+  .axis .ci{position:absolute;left:27.5%;width:70%;top:12px;height:10px;background:rgba(31,157,85,.25);border-radius:5px}
+  .axis .pt{position:absolute;left:62.5%;top:6px;width:4px;height:22px;background:var(--ok);border-radius:2px}
+  .axis .pt span{position:absolute;top:-20px;left:-24px;font-size:12px;font-weight:700;color:var(--ok)}
+  .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:11px;color:#fff;text-align:center;line-height:26px}
+  .seg1{background:var(--ok)} .seg2{background:#e0a800} .seg3{background:var(--bad)}
+  .legend{font-size:12px;color:var(--muted);margin-top:6px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 12px;vertical-align:-1px}
+  details{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+  summary{cursor:pointer;font-weight:600;color:#374151}
+  ul{margin:8px 0 0;padding-left:20px} li{margin:4px 0}
+  a{color:#2563eb;text-decoration:none} a:hover{text-decoration:underline}
+  .note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:18px}
+  /* v2 dark */
+  .v2 body{background:#0f172a;color:#e2e8f0}
+  .v2 .card{background:#1e293b;border-color:#334155;color:#e2e8f0}
+  .v2 th{background:#334155;color:#cbd5e1} .v2 td,.v2 th{border-color:#334155}
+  .v2 h2{color:#38bdf8} .v2 .sub{color:#94a3b8}
+  .v2 .note{background:#1e293b;border-color:#38bdf8;color:#7dd3fc}
+  .v2 .axis{background:#334155} .v2 .axis .zero{background:#e2e8f0} .v2 .axis .zero span{color:#e2e8f0}
+  /* v3 gauge */
+  .gauge{display:flex;align-items:center;gap:18px}
+  .dial{width:150px;height:150px;border-radius:50%;position:relative;flex:none;
+    background:conic-gradient(from 210deg,var(--bad) 0deg 60deg,#e0a800 60deg 120deg,var(--ok) 120deg 180deg,#e0a800 180deg 240deg,var(--bad) 240deg 300deg,#e0a800 300deg 360deg);}
+  .dial:after{content:"";position:absolute;inset:26px;background:var(--card);border-radius:50%}
+  .needle{position:absolute;left:50%;top:50%;width:3px;height:52px;background:#374151;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(18deg);z-index:2;border-radius:2px}
+  .gauge .lab{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+  .gauge .lab b{font-size:24px;color:var(--ok)}
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .flow .step{flex:1 1 180px;background:#fff;border:1px solid var(--line);border-top:3px solid #7c3aed;border-radius:8px;padding:12px;font-size:13px}
+  .flow .step.next{border-top-color:#f59e0b}
+  .flow .arrow{align-self:center;color:#9ca3af;font-size:18px}
+  .stack{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:11px;color:#fff;text-align:center;line-height:26px}
+  .seg1{background:var(--ok)} .seg2{background:#e0a800} .seg3{background:var(--bad)}
+  .axis{position:relative;height:34px;margin:26px 4px 8px;background:#f3f4f6;border-radius:6px}
+  .axis .zero{position:absolute;left:25%;top:-6px;bottom:-6px;width:2px;background:#374151}
+  .axis .zero span{position:absolute;top:-20px;left:-8px;font-size:11px;color:#374151}
+  .axis .ci{position:absolute;left:27.5%;width:70%;top:12px;height:10px;background:rgba(31,157,85,.25);border-radius:5px}
+  .axis .pt{position:absolute;left:62.5%;top:6px;width:4px;height:22px;background:var(--ok);border-radius:2px}
+  .axis .pt span{position:absolute;top:-20px;left:-24px;font-size:12px;font-weight:700;color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="topbar"><b>记忆净助力报告</b><span style="color:#9ca3af;font-size:13px">wayfinder 地图#1 · 票#4 · STUB</span><span class="stub-tag">虚构数据 · 用完即弃</span></div>
+<main>
+
+<!-- ========== 变体 1：汇报卡片 ========== -->
+<section class="variant" data-v="1">
+  <h1>变体 ① 汇报卡片</h1>
+  <p class="sub">给老板/本人一页纸：一个数字 + 判读 + 分组，30 秒读完。</p>
+  <div class="note">⚠ 全部数字<strong>虚构</strong>，仅验证呈现是否可读；口径依 #2（净助力=开组一次做对率−关组一次做对率；配对 bootstrap 95% CI）。</div>
+
+  <div class="card">
+    <div class="grid g3">
+      <div><div style="color:var(--muted);font-size:13px">净助力（开 − 关）</div><div class="kpi" style="color:var(--ok)">+30<small>pp</small></div></div>
+      <div><div style="color:var(--muted);font-size:13px">配对 bootstrap 95% CI</div><div style="font-size:26px;font-weight:700;margin-top:12px">[+2pp, +58pp]</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:13px;margin-bottom:10px">判读（#2 口径）</div><span class="badge b-ok">帮了忙</span><div style="font-size:12px;color:var(--muted);margin-top:8px">差值&gt;0 且 CI 下界&gt;0</div></div>
+    </div>
+    <div class="axis" title="CI 相对 0 的位置决定判读">
+      <div class="zero"><span>0</span></div><div class="ci"></div><div class="pt"><span>+30pp</span></div>
+    </div>
+    <div class="legend" style="text-align:center">CI 整体落在 0 右侧 →「帮了忙」；跨过 0 →「未证实」；上界&lt;0 →「有害」</div>
+  </div>
+
+  <h2 style="color:var(--ok)">关键数字</h2>
+  <div class="grid g3">
+    <div class="card"><div style="color:var(--muted);font-size:13px">开组一次做对率</div><div style="font-size:32px;font-weight:800">70%</div><div class="legend">7 / 10 对</div></div>
+    <div class="card"><div style="color:var(--muted);font-size:13px">关组一次做对率</div><div style="font-size:32px;font-weight:800">40%</div><div class="legend">4 / 10 对</div></div>
+    <div class="card"><div style="color:var(--muted);font-size:13px">样本</div><div style="font-size:32px;font-weight:800">10<small style="font-size:16px"> 对</small></div><div class="legend">5 对试点占优后扩至 10 对</div></div>
+  </div>
+
+  <h2 style="color:var(--ok)">分组明细（三级 · 分母=有用户验收的票）</h2>
+  <div class="card">
+    <div style="margin-bottom:10px"><b>开组（记忆 full）</b>
+      <div class="stack"><div class="seg1" style="width:70%">一次做对 70%</div><div class="seg2" style="width:10%">10%</div><div class="seg3" style="width:20%">20%</div></div></div>
+    <div><b>关组（记忆 off）</b>
+      <div class="stack"><div class="seg1" style="width:40%">一次做对 40%</div><div class="seg2" style="width:20%">20%</div><div class="seg3" style="width:40%">未做对 40%</div></div></div>
+    <div class="legend"><i class="seg1"></i>一次做对 <i class="seg2"></i>返工后做对 <i class="seg3"></i>未做对</div>
+  </div>
+
+  <h2 style="color:var(--ok)">证据链接 &amp; 局限</h2>
+  <div class="grid g2">
+    <div class="card"><b>证据</b><ul>
+      <li><a href="https://github.com/tyvt/skills/issues/2">#2 实验协议与判读口径</a></li>
+      <li><a href="https://github.com/tyvt/skills/issues/6">#6 因果设计（配对 A/B）</a></li>
+      <li><a href="ab-experiment-log.md">ab-experiment-log.md（每对一行，stub）</a></li>
+    </ul></div>
+    <div class="card"><details open><summary>局限说明</summary><ul>
+      <li>数据虚构，仅验呈现格式</li><li>10 对样本，CI 偏宽、估计不稳</li><li>盲评一致性未记录</li>
+    </ul></details></div>
+  </div>
+</section>
+
+<!-- ========== 变体 2：科学报告 ========== -->
+<section class="variant" data-v="2">
+  <h1>变体 ② 科学报告</h1>
+  <p class="sub">给审计/复核：逐对数据 + 判读规则 + 方法学注记，可回溯每一步。</p>
+  <div class="note">⚠ 全部<strong>虚构示例</strong>。口径依 #2：净助力 = 开组一次做对率 − 关组一次做对率；配对 bootstrap 95% CI。</div>
+
+  <div class="card">
+    <h2 style="margin-top:0">结果摘要</h2>
+    <table>
+      <tr><th>净助力</th><th>95% CI</th><th>判读规则</th><th>结论</th></tr>
+      <tr><td style="font-size:22px;font-weight:800;color:var(--ok)">+30pp</td><td>[+2pp, +58pp]</td>
+          <td>差值&gt;0 且下界&gt;0 → 帮了忙<br>含 0 → 未证实；上界&lt;0 → 有害</td>
+          <td><span class="badge b-ok">帮了忙</span></td></tr>
+    </table>
+  </div>
+
+  <h2>配对明细（10 对 · 开✓=首次验收通过且无返工）</h2>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>任务</th><th class="c">开组</th><th class="c">关组</th><th>验收语（信号）</th></tr>
+      <tr><td>1</td><td>定义原子任务与「改善」</td><td class="c yes">✓</td><td class="c yes">✓</td><td>确认通过</td></tr>
+      <tr><td>2</td><td>因果设计选择</td><td class="c yes">✓</td><td class="c no">✗</td><td>要求补 A/B 对比</td></tr>
+      <tr><td>3</td><td>可观测信号盘点</td><td class="c yes">✓</td><td class="c yes">✓</td><td>OK</td></tr>
+      <tr><td>4</td><td>记忆开关可行性</td><td class="c yes">✓</td><td class="c no">✗</td><td>证据不足，重查</td></tr>
+      <tr><td>5</td><td>实验协议判读口径</td><td class="c yes">✓</td><td class="c no">✗</td><td>打回补判读门槛</td></tr>
+      <tr><td>6</td><td>助力报告样子 stub</td><td class="c no">✗</td><td class="c no">✗</td><td>需重做</td></tr>
+      <tr><td>7</td><td>grilling 任务甲</td><td class="c yes">✓</td><td class="c yes">✓</td><td>通过</td></tr>
+      <tr><td>8</td><td>task 任务乙</td><td class="c no">✗</td><td class="c no">✗</td><td>打回补充</td></tr>
+      <tr><td>9</td><td>prototype 任务丙</td><td class="c yes">✓</td><td class="c yes">✓</td><td>确认</td></tr>
+      <tr><td>10</td><td>grilling 任务丁</td><td class="c no">✗</td><td class="c no">✗</td><td>无结论</td></tr>
+    </table>
+    <div class="legend">开组 7/10 一次做对；关组 4/10。无一对「关优于开」（开✗关✓ = 0）。</div>
+  </div>
+
+  <h2>三级分组明细</h2>
+  <div class="card">
+    <table><tr><th>组别</th><th class="c">一次做对</th><th class="c">返工后做对</th><th class="c">未做对</th><th class="c">分母</th></tr>
+      <tr><td>开组 full</td><td class="c">7 (70%)</td><td class="c">1 (10%)</td><td class="c">2 (20%)</td><td class="c">10</td></tr>
+      <tr><td>关组 off</td><td class="c">4 (40%)</td><td class="c">2 (20%)</td><td class="c">4 (40%)</td><td class="c">10</td></tr></table>
+    <div class="legend">分母只含有用户验收的票（grilling/prototype/task；research 不计）。</div>
+  </div>
+
+  <h2>方法学注记与局限</h2>
+  <div class="card"><ul>
+    <li>同题面 → 两个全新会话（一开 full、一关 off），随机先后、盲评，不动原票、不互看产出（#6）。</li>
+    <li>全固定：同模型/同提示词/同环境 + 冻结同一份记忆快照 + 核验注入日志；异常作废重跑（#2）。</li>
+    <li><strong>局限</strong>：数据虚构；10 对 CI 宽；盲评者间一致性未记录；单仓单场景，外推有限；记录文件为 stub。</li>
+  </ul>
+  <p style="margin-top:14px"><b>证据：</b><a href="https://github.com/tyvt/skills/issues/2">#2</a> · <a href="https://github.com/tyvt/skills/issues/6">#6</a> · <a href="ab-experiment-log.md">ab-experiment-log.md</a> · <a href="observable-signals.md">observable-signals.md</a></p>
+  </div>
+</section>
+
+<!-- ========== 变体 3：决策仪表盘 ========== -->
+<section class="variant" data-v="3">
+  <h1>变体 ③ 决策仪表盘</h1>
+  <p class="sub">给实验负责人：判读量规 + 试点→扩样决策流 + 配对散点，决定脚本下一步吐什么。</p>
+  <div class="note">⚠ 全部<strong>虚构示例</strong>。判读依 #2：CI 相对 0 的位置决定结论与是否继续。</div>
+
+  <div class="card">
+    <div class="gauge">
+      <div class="dial"><div class="needle"></div><div class="lab"><b>+30pp</b>CI 下界 +2pp</div></div>
+      <div><div style="color:var(--muted);font-size:13px">当前判读</div><div style="font-size:30px;font-weight:800;color:var(--ok);margin:4px 0">帮了忙</div>
+        <p style="margin:0;color:var(--muted)">CI [+2, +58]pp 整体在 0 右侧，下界&gt;0。<br>若下界跨 0 → 自动改判「未证实」。</p></div>
+    </div>
+  </div>
+
+  <h2 style="color:#7c3aed">决策流：试点 → 扩样 → 判读</h2>
+  <div class="flow">
+    <div class="step"><b>① 5 对试点</b>开组占优（+20pp，CI 含 0）→「未证实但占优」</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>② 扩至 10 对</b>试点占优才扩样，否则停报「未证实」（#2）</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>③ 判读</b>净助力 +30pp，CI 下界 +2pp → 帮了忙</div>
+    <div class="arrow">→</div>
+    <div class="step next"><b>④ 下一步</b>写 spec + 脚本（fog：入口/输出格式待本协议与报告定稿）</div>
+  </div>
+
+  <h2 style="color:#7c3aed">配对散点（每对：开组 vs 关组是否一次做对）</h2>
+  <div class="card">
+    <svg class="scatter" viewBox="0 0 520 220" width="100%" aria-label="配对散点：开组一次做对7，关组4，无一对关优于开">
+      <line x1="50" y1="20" x2="50" y2="185" stroke="#9ca3af"/><line x1="50" y1="185" x2="500" y2="185" stroke="#9ca3af"/>
+      <text x="12" y="30" font-size="12" fill="#6b7280">开✓</text><text x="12" y="185" font-size="12" fill="#6b7280">开✗</text>
+      <text x="70" y="205" font-size="12" fill="#6b7280">关✗</text><text x="430" y="205" font-size="12" fill="#6b7280">关✓</text>
+      <circle cx="150" cy="60" r="9" fill="#1f9d55" opacity=".8"/><circle cx="205" cy="95" r="9" fill="#1f9d55" opacity=".8"/><circle cx="260" cy="55" r="9" fill="#1f9d55" opacity=".8"/>
+      <circle cx="360" cy="65" r="9" fill="#2563eb" opacity=".8"/><circle cx="400" cy="100" r="9" fill="#2563eb" opacity=".8"/><circle cx="440" cy="55" r="9" fill="#2563eb" opacity=".8"/><circle cx="470" cy="120" r="9" fill="#2563eb" opacity=".8"/>
+      <circle cx="100" cy="160" r="9" fill="#c0392b" opacity=".7"/><circle cx="160" cy="172" r="9" fill="#c0392b" opacity=".7"/><circle cx="230" cy="150" r="9" fill="#c0392b" opacity=".7"/>
+    </svg>
+    <div class="legend"><i style="background:#1f9d55"></i>开✓关✗ (3)　<i style="background:#2563eb"></i>双✓ (4)　<i style="background:#c0392b"></i>双✗ (3)　开✗关✓ (0)</div>
+  </div>
+
+  <h2 style="color:#7c3aed">三级分组 &amp; 局限</h2>
+  <div class="grid g2">
+    <div class="card"><b>三级分组</b><table style="margin-top:8px">
+      <tr><th>组</th><th class="c">一次做对</th><th class="c">返工后</th><th class="c">未做对</th></tr>
+      <tr><td>开</td><td class="c">70%</td><td class="c">10%</td><td class="c">20%</td></tr>
+      <tr><td>关</td><td class="c">40%</td><td class="c">20%</td><td class="c">40%</td></tr></table></div>
+    <div class="card"><details open><summary>局限 / 下一步</summary><ul>
+      <li>数据虚构，10 对 CI 偏宽</li><li>需记盲评者间一致性</li>
+      <li>fog：脚本入口与输出格式待 #2/#4 定稿后 graduate 成新票</li>
+    </ul></details><p style="font-size:13px;margin-top:10px"><a href="https://github.com/tyvt/skills/issues/2">#2 协议</a> · <a href="ab-experiment-log.md">实验记录</a></p></div>
+  </div>
+</section>
+
+</main>
+
+<div class="floating">
+  <span>变体</span>
+  <button data-go="1">① 汇报卡片</button>
+  <button data-go="2">② 科学报告</button>
+  <button data-go="3">③ 决策仪表盘</button>
+  <span class="stub-tag" style="margin-left:8px">虚构数据</span>
+</div>
+
+<script>
+(function(){
+  var sections=[].slice.call(document.querySelectorAll('.variant'));
+  var buttons=[].slice.call(document.querySelectorAll('[data-go]'));
+  function show(n){
+    n=(n>=1&&n<=3)?n:1;
+    sections.forEach(function(s){s.classList.toggle('active',+s.getAttribute('data-v')===n);});
+    document.body.classList.toggle('v2',n===2);
+    buttons.forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-go')===n);});
+    try{history.replaceState(null,'','?variant='+n);}catch(e){}
+    window.scrollTo(0,0);
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){show(+b.getAttribute('data-go'));});});
+  var m=/[?&]variant=([1-3])/.exec(location.search);
+  show(m?+m[1]:1);
+})();
+</script>
+</body>
+</html>
